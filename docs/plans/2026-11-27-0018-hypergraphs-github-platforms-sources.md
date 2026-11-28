@@ -1,9 +1,9 @@
 ---
 title: Hypergraphs and layered graphs, GitHub platform and alternatives, 2026-11-27 sources
-status: approved
+status: superseded
 issue: "#1071"
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 Tracking issue: #1071 (kept from plan 0017). Successor to
@@ -12,6 +12,8 @@ and keep their IDs, so there is one live plan, and `make reconcile`, which reads
 checks all of it.
 
 ## Current status
+
+**Superseded 2026-11-28 by [plan 0019](2026-11-28-0019-owner-gated-carryover.md).** Its open rows (N9, N38, N56, N62 and the `13-*` rows) moved there with their IDs; read that plan instead.
 
 **Read this first: what to do next and how.**
 
