@@ -24,6 +24,11 @@ checks all of it.
 **Next:** nothing for an agent until the owner unblocks a row or names new work. Pending owner decisions
 and their defaults are in [§ Owner decisions](#owner-decisions-2026-11-28).
 
+**How to resume:** when the owner unblocks a row, take its files and first step from
+[§ Source map](#source-map) and run it as a lane per [§ The loop](#the-loop-parallel-lanes-in-worktrees)
+(worktree per row, parallel subagents, serial merges). Several unblocked rows run in parallel if their
+files don't overlap.
+
 **Owner-gated, don't start:** every row in [§ Remaining work](#remaining-work). Each row's own text
 gives its gate.
 
@@ -62,17 +67,42 @@ Lead defaults, applied unless the owner overrides them.
 | Community coverage for non-Claude Code harnesses (deferred from plan 0018 N87) | Deferred: `cc-community/` holds Claude Code-only tools, so no doc owns it. Reopens as a row when the owner names a target doc. |
 | Tracker | #1071 stays the tracking issue. |
 
-## The loop
+## The loop (parallel lanes in worktrees)
 
-Same loop as [plan 0018 § The loop](2026-11-27-0018-hypergraphs-github-platforms-sources.md#the-loop),
-for any row the owner unblocks: one worktree per lane from `origin/main`, two falsifier passes per
-content PR, one PR per row with the row struck in that PR, serial merges pinned to the reviewed head
-commit, and a progress comment on #1071 after each merge.
+When the owner unblocks one or more rows, run them as parallel lanes:
+
+1. **One worktree per row**, from `origin/main`, outside the main checkout (`git worktree add -b <type>/<slug> <dir> origin/main`, with a timeout; disk is tight). The lead stays on `main` and never edits a lane's files.
+2. **One subagent per worktree**, run in the background, at most three at once. Content lanes get the [lane brief](../../.claude/skills/adding-research-source/references/lane-brief.md) plus the row's task list. The brief forbids skills, `.claude/` edits, plans, hubs, indexes and the glossary; the lane commits by topic and stops (no push, no PR).
+3. **No two lanes touch the same file.** The source map below gives each row its files; a source that fits a file another row owns moves to that row.
+4. **Two falsifier passes per content lane** ([falsifier briefs](../../.claude/skills/adding-research-source/references/falsifier-briefs.md)): pass 1 re-checks every claim at source, pass 2 checks the diff (scope, lost facts, duplicate definitions, anchors, abbreviations). The lead verifies each finding and applies it in the worktree.
+5. **The lead integrates and ships:** hub, index and glossary rows; a `changelog.d/` fragment; the row struck in the same PR; `make check_docs check_status check_coverage check_frontmatter`, `make test` and `make reconcile` before pushing.
+6. **PRs open in parallel, merges stay serial.** Before each merge, diff the PR's link-check failures against `main` (a failure counts only if it is in the PR's diff or fails a local recheck), bring the branch up to date, wait for the required checks (CodeFactor, CodeQL) on that head, merge pinned to it, confirm MERGED, then delete the worktree and both branches.
+7. **Report** after each merge: a comment on #1071 and a short progress line (shipped, next, percent, ETA).
+
+Code rows (13-A5, 13-A7, 13-A8, N56) also follow strict TDD (RED first) for any module change; a code PR gets one fresh reviewer (tier 2), or the strongest model for workflow, token or permission changes (tier 3).
 
 ## Source map
 
-Each row names its own files and issue. History and source tables for the shipped rows stay in
-[plan 0018](2026-11-27-0018-hypergraphs-github-platforms-sources.md) and its predecessors.
+Files and external references per row, so a new session doesn't have to map the repo again.
+
+| Row | Files and functions | External references | First step once unblocked |
+|---|---|---|---|
+| N9 | Leads landed in the docs shipped by #1031 to #1041; issue #1009 | Cole Medin's YouTube channel; the ai-that-works repo (no licence: read and cite only) | Owner picks a transcript route (yt-dlp and headless browsers hit YouTube's sign-in check from this Codespace); then one lane triages transcripts like the ai-that-works pass |
+| N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse`: `.github/workflows/sync-real-feed.yml` (weekly sync), `validate.yml`, `gh-pages.yaml` | Work in a paperverse session: find out why the weekly sync PR doesn't merge on its own, fix it, add `triage/kb-papers` as a source, run one catch-up sync |
+| N56 | `scripts/cc_cache_usage.py`, `tests/test_cc_cache_usage.py`; `docs/cc-native/context-memory/CC-prompt-caching-behavior.md` | Claude Code `/usage` "Prompt cache (main)" (the owner pasted it 2026-11-25); cachemiss (external code: needs owner approval to run) | On approval: run cachemiss on the same session, compare the three sets of numbers, write the result in the caching doc |
+| N62 | `docs/non-cc/coding-agents/codebuff-analysis.md`, `docs/non-cc/knowledge-management/opennote-analysis.md`, `docs/non-cc/reference/frognano-analysis.md` (`status:`); `docs/cc-community/CC-community-reimplementations-landscape.md` (clawcodex label); `docs/non-cc/context-memory/redis-iris-analysis.md` and `docs/sdlc-lcm/agent-substrate-rubric.md` (Shared and Distributed cells) | Each project's own README and site | Apply the owner's call per item; one PR |
+| 13-A5 | `.github/workflows/issue-triage.yaml` (pins `qte77/gha-issue-triage`, where `decide()` lives) | `qte77/gha-issue-triage` | When about 50 shadowed issues carry the shadow section: sweep `hi` against the existing labels and decide |
+| 13-A7 | `.github/workflows/decision-model-eval.yaml`, `.github/scripts/lib/decide_counts.py`, `tests/test_decide_counts.py`, `.github/scripts/data/gold/baseline.json` | `qte77/gha-rxiv-paper-eval` (pinned in `rxiv-paper-eval.yaml`) | Only part (3), the chat-call disagreement sample, and only on an owner go |
+| 13-A8 | `.github/scripts/data/gold/` (`papers.*`, `issues.*`, `README.md`) | The weekly paper runs under `triage/rxiv/` | Add a second paper week as a held-out set, real off-topic issues, then the owner's spot-check of about 20 items |
+| 13-O5 | None in this repo | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
+| 13-O10 | None in this repo (`qte77/ldnmxx-hack`, `qte77/qte77.github.io` were fixed) | The owner's private checklist | Owner closes the checklist |
+
+Shared references:
+
+- **Conventions:** [CONTRIBUTING.md](../../CONTRIBUTING.md) (doc format, `(read YYYY-MM-DD)` rule, release flow in § Release & Changelog), [AGENTS.md](../../AGENTS.md), [AGENT_LEARNINGS.md](../../AGENT_LEARNINGS.md).
+- **Placement and hubs:** [adding-research-source skill](../../.claude/skills/adding-research-source/SKILL.md), [topic hubs](../_topics/README.md), [glossary](../glossary.md).
+- **Checks:** `make lint` runs every doc check and the link check last; required PR checks are CodeFactor and CodeQL on an up-to-date head.
+- **History:** shipped rows and their source tables stay in [plan 0018](2026-11-27-0018-hypergraphs-github-platforms-sources.md) and its predecessors.
 
 ## Remaining work
 
