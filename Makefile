@@ -315,9 +315,8 @@ kb-papers: ## Export arXiv papers cited in docs/ but not in the rxiv feed to tri
 
 # Changelog fragments + version bump. Tools run ephemerally via pipx (no repo
 # venv); config lives in pyproject.toml ([tool.scriv] / [tool.bumpversion]).
-# Cutting a release is operator-driven via the GHA workflows — see CONTRIBUTING.md
-# "Release & Changelog": bump-my-version (dispatch) -> tag-release (auto) ->
-# publish-release (dispatch). SCRIV overridable for a local install.
+# Cutting a release: CONTRIBUTING.md "Release & Changelog" (single source; not
+# repeated here so it can't go stale). SCRIV overridable for a local install.
 SCRIV ?= pipx run --spec 'scriv[toml]' scriv
 
 changelog_new: ## Create + stage a changelog fragment under changelog.d/ (one per PR)
