@@ -31,5 +31,41 @@
   "https://www.microsoft.com/microsoft-365/RoadmapFeatureRSS/545896": {
     "quote": "GA date: October CY2026",
     "ms_date": null
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview": {
+    "quote": "All four paths produce the same kind of artifact",
+    "ms_date": "2026-11-17T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/": {
+    "quote": "Makers who build in Lovable and deploy to your tenant",
+    "ms_date": "2026-11-17T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/managed-runtime-security-governance": {
+    "quote": "App code runs inside a sandboxed iframe within the managed host",
+    "ms_date": "2026-11-24T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/licensing-faq": {
+    "quote": "Users with a Power Apps Premium license don't consume Copilot Credits when they run apps",
+    "ms_date": "2026-11-17T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/licensing-credits": {
+    "quote": "at 0.1 Copilot Credits per call (1 credit covers 10 API calls)",
+    "ms_date": "2026-11-17T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/security-compliance": {
+    "quote": "Manage security and compliance for Microsoft Copilot Managed Runtime (preview)",
+    "ms_date": "2026-11-17T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance": {
+    "quote": "The default environment group includes 12 Microsoft first-party MCP (Model Context Protocol) servers",
+    "ms_date": "2026-11-17T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance#first-party-connectors": {
+    "quote": "The default environment group includes 19 Microsoft first-party connectors",
+    "ms_date": "2026-11-17T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/configure-lovable": {
+    "quote": "requires a Lovable Business or Enterprise plan",
+    "ms_date": "2026-11-17T00:00:00Z"
   }
 }
