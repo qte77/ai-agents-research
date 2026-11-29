@@ -134,7 +134,7 @@ the first-party site (not stated, as of 2026-06-16).
 | [pi-coding-agent PyPI][pi-pypi] | Separate community package by Ashutosh Sharma (MIT, v0.6.0 2026-06-12); distinct from earendil-works/pi |
 | [omnigent-analysis.md][omnigent-doc] | Pi named as peer harness alongside Claude Code and Codex in Omnigent meta-harness |
 | [DEV.to Pi overview][pi-devto] | Third-party overview of Pi architecture and extensibility |
-| Dan Saattrup Smart blog, https://www.saattrupdan.com/posts/2026-06-02-agentic-coding-v3-pi (plain text: the site returns 402 to the link checker; page read 2026-11-29) | Practitioner writeup on Pi in Neovim workflow, 2026-06-02 |
+| Dan Saattrup Smart blog, `https://www.saattrupdan.com/posts/2026-06-02-agentic-coding-v3-pi` (plain text: the site returns 402 to the link checker; page read 2026-11-29) | Practitioner writeup on Pi in Neovim workflow, 2026-06-02 |
 | [can1357/oh-my-pi README][omp-gh] | omp fork description, provider/tool/LSP/DAP counts, Rust-core line count, install commands, accessed 2026-09-24 |
 | [omp.sh][omp-site] | Homepage "omp²" framing (Rust core, no-WSL Windows support) |
 | `gh api repos/can1357/oh-my-pi` | Stars (39,946), forks (4,640), license (MIT), checked 2026-11-26 |
