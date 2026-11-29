@@ -29,6 +29,10 @@ buyer's guide.
 For the broader security-certification chart see Paul Jerimy's [Security Certification Roadmap][jerimy-site]
 (repo [pauljerimy/SecCertRoadmapHTML][jerimy-repo], licence CC BY-SA 4.0 per its LICENSE.txt, last push
 2024-08-20, read 2026-11-29); nothing is copied from it.
+A community fork, [N1ckw1ck/CybersecCerts-Mapping][n1ck-repo] (CC BY-SA 4.0, 2 stars), updates the chart
+for 2026: its changelog reaches v2.0.6 on 2026-10-26 and its chart file lists 478 certifications. Its AI
+entries are GIAC Machine Learning Engineer and Mile2 C)AICSO; the chart file has no SecAI+, AIGP or AAISM
+entry (read 2026-11-29).
 
 ## Neutral and governance bodies
 
@@ -38,7 +42,7 @@ For the broader security-certification chart see Paul Jerimy's [Security Certifi
 | CompTIA AgentOps+ (AG0-001) | Announced; "Coming Q2 2027"; a draft objectives preview is linked | Deploying and running agents in production: single and multi-agent design, MCP servers and OpenAPI tools, RAG, policy as code and emergency stop, agent identity and secrets, OpenTelemetry tracing, CI/CD with evaluation gates, incident response | Architecture, deployment and configuration 30%, Governance, security and compliance 22%, Observability, performance and cost 23%, Agent operations 25% |
 | CompTIA AI Agent Essentials | Course with a CompCert assessment (not a proctored exam); no launch date on the page | Agent workflows, autonomy and tool use, memory, least-privilege tool access, human review, testing and monitoring; aimed at non-technical and lightly technical roles | None published |
 | IAPP AIGP | Proctored; Body of Knowledge v2.1 effective 2026-02-02 (approved 2025-09-09) | Scope names generative and agentic AI; Domain IV lists agentic architectures among deployment options to weigh | Published as question ranges: I 16-20, II 19-23, III 21-25, IV 21-25 (domains: foundations; laws and frameworks; governing development; governing deployment and use) |
-| ISACA AAIA, AAISM, AAIR | Proctored add-ons gated by an existing ISACA or related credential; available | No page mentions agents or LLMs | None on pages. Domains only, e.g. AAISM: governance and programme management, AI technologies and controls, AI risk management |
+| ISACA AAIA, AAISM, AAIR | Add-ons that require an existing credential (AAISM: active CISM or CISSP; AAIA: active CISA or a qualified designation; AAIR also accepts proven IT-risk or advisory experience); available | No page mentions agents or LLMs | None on pages. Domains only, e.g. AAISM: governance and programme management, AI technologies and controls, AI risk management |
 | ISACA AAIG | Beta; application period closed, beta in progress | Same: no agent wording | None on page |
 | GIAC GASAE | Proctored, hands-on (CyberLive); exam version from 2026-04-10 has a 70% pass mark | Applies LLMs, RAG and "agentic AI" to detection and response; objectives include characteristics of agentic AI | None on page; 82 questions, 3 hours |
 | GIAC GAIPT | Presale per the GIAC catalogue; affiliated course SEC536 on penetration-testing AI systems; page not readable | Offensive testing of AI systems (catalogue text only) | None read |
@@ -52,14 +56,14 @@ For the broader security-certification chart see Paul Jerimy's [Security Certifi
 |---|---|---|---|
 | AWS Certified Generative AI Developer, Professional (AIP-C01) | Proctored; current exam guide; no launch date on the page | Task 2.1 "Implement agentic AI solutions and tool integrations": multi-agent systems with Strands Agents and AWS Agent Squad, MCP for agent-tool interaction, stopping conditions, circuit breakers, human review via Step Functions. Model training is explicitly out of scope | FM integration, data and compliance 31%; Implementation and integration 26%; Safety, security and governance 20%; Operational efficiency 12%; Testing and troubleshooting 11% |
 | Microsoft Azure AI Apps and Agents Developer Associate (AI-103) | Proctored; current, skills measured as of 2026-04-16; no beta label on the credential page | Agents on Microsoft Foundry: retrieval, function calling, memory, multi-agent orchestration, approval flows, oversight modes and tool-access controls, tracing and evaluation | Plan and manage 25-30%; GenAI and agentic solutions 30-35%; vision 10-15%; text analysis 10-15%; information extraction 10-15% |
-| NVIDIA NCP-AAI (Agentic AI, Professional) | "Coming soon" on the page; 60-70 questions, 120 minutes, $200 | Architecting, developing, deploying and governing multi-agent solutions: reasoning, planning, memory, evaluation, human-in-the-loop, guardrails | Agent architecture and design 15%; Agent development 15%; Evaluation and tuning 13%; Deployment and scaling 13%; Cognition, planning and memory 10%; Knowledge integration 10%; NVIDIA platform 7%; Run, monitor, maintain 5%; Safety, ethics, compliance 5%; Human-AI interaction 5% |
+| NVIDIA NCP-AAI (Agentic AI, Professional) | "Coming soon" on the page; 60-70 questions, 120 minutes, $200 | Architecting, developing, deploying and governing multi-agent solutions: reasoning, planning, memory, evaluation, human-in-the-loop, guardrails | Agent architecture and design 15%; Agent development 15%; Evaluation and tuning 13%; Deployment and scaling 13%; Cognition, planning and memory 10%; Knowledge integration 10%; NVIDIA platform 7%; Run, monitor, maintain 5%; Safety, ethics, compliance 5%; Human-AI interaction 5% (the listed weights sum to 98%) |
 | Databricks Context Engineer Associate | Proctored; offered; 45 questions, 90 minutes, $200, valid 2 years | Context for agent systems: system prompts, retrieval, memory, tool integration through protocols such as MCP, compaction and trimming, multi-agent and long-horizon context, governance | Not on the page (in the exam guide, unread) |
 | Databricks Generative AI Engineer Associate | Proctored; offered | RAG and LLM chains; the page text has no agent mention | Design 14%; Data preparation 14%; Application development 30%; Assembling and deploying 22%; Governance 8%; Evaluation and monitoring 12% |
 | Anthropic Claude Certified Architect: Foundations | Partner-only proctored exam; available to partners from 2026-03-12 | Aimed at solution architects who design and build agent systems with Claude | None published |
 | Anthropic Developer: Foundations, Associate: Foundations, Architect: Professional | Partner-only proctored; marked "New" in the 2026-07-23 article | Developer track includes the Claude API, tool use and agent development; Professional covers integration architecture, governance and evaluation | None published |
 | OpenAI Academy courses | Course badges and certificates of completion, which OpenAI states "are not certifications" | Courses include Agents and Workflows and Design and Build Agentic Systems | None; 80% pass on each course assessment |
 | OpenAI Certifications | Announced 2025-12-09 as a path from the AI Foundations course toward a fuller credential; the Certified app is invite-only for ChatGPT Enterprise and Edu workspaces | No agent topic stated for the credential itself | None published |
-| Hugging Face Agents Course certificates | Course certificates, not proctored | Fundamentals certificate needs 80% on the Unit 1 quiz | None |
+| Hugging Face Agents Course certificates | Course certificates, not proctored | The Unit 1 certificate needs the unit completed and 80% on its final quiz | None |
 
 ## Dated timeline (first-party dates only)
 
@@ -94,8 +98,8 @@ AWS, NVIDIA, Databricks, ISACA and LF publish no launch date on the pages read, 
 4. **MCP is now an examinable object** in a neutral exam (MCPA, 24% on security and governance), a cloud
    professional exam (AIP-C01), a data-platform exam (Databricks Context Engineer) and a planned operations
    exam (AgentOps+). The pages read for AI-103 and NCP-AAI did not mention it.
-5. **Security and governance bodies treat AI as an add-on.** ISACA's four credentials are gated behind
-   existing designations and name no agent topic; SecAI+ puts 40% on securing AI systems without naming agents
+5. **Security and governance bodies treat AI as an add-on.** Three of ISACA's four credentials require
+   an existing designation (AAIG also accepts six years of governance experience) and none names an agent topic; SecAI+ puts 40% on securing AI systems without naming agents
    (Neutral: ISACA rows, SecAI+). Agent security appears first in CSA's draft and CompTIA's planned exam.
 6. **Entry tier and builder tier are splitting**: course-based agent literacy (AI Agent Essentials, OpenAI
    Academy) next to proctored builder exams.
@@ -139,6 +143,7 @@ IBM, Oracle. The GIAC and Linux Foundation catalogues were read in part only.
 | [OpenAI Academy courses][openai-academy], [Certifications launch][openai-certs], [Certified app][openai-app] | Badge status, announcement, app access |
 | [Hugging Face Agents Course][hf-cert] | Certificate criteria |
 | [Security Certification Roadmap][jerimy-site], [repo][jerimy-repo] | Broader security-cert chart, licence and last push |
+| [N1ckw1ck/CybersecCerts-Mapping][n1ck-repo] | 2026 community fork of the chart: licence, changelog version, AI entries |
 
 [secai]: https://www.comptia.org/en-us/certifications/secai/
 [agentops]: https://www.comptia.org/en-us/certifications/agentops/
@@ -168,6 +173,7 @@ IBM, Oracle. The GIAC and Linux Foundation catalogues were read in part only.
 [hf-cert]: https://huggingface.co/learn/agents-course/en/unit1/get-your-certificate
 [jerimy-site]: https://pauljerimy.com
 [jerimy-repo]: https://github.com/PaulJerimy/SecCertRoadmapHTML
+[n1ck-repo]: https://github.com/N1ckw1ck/CybersecCerts-Mapping
 [ai-sec-maestro]: ai-security-governance-analysis.md#1-maestro-cloud-security-alliance
 [ai-sec-mcp]: ai-security-governance-analysis.md#mcp-ecosystem-security
 [identity-auth]: agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal
