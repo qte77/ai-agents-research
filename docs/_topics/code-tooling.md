@@ -14,6 +14,7 @@ only; see [the hub index](README.md).
 | [repo-to-docs-tools-landscape.md](../non-cc/knowledge-management/repo-to-docs-tools-landscape.md) | Tools that generate docs from a repository | non-cc |
 | [deepwiki-analysis.md](../non-cc/knowledge-management/deepwiki-analysis.md) | DeepWiki: repo wikis with chat Q&A | non-cc |
 | [code-review-products-landscape.md](../non-cc/infrastructure/code-review-products-landscape.md) | Standalone AI PR-review products; open-code-review (hybrid deterministic + LLM, rubric-scored) | non-cc |
+| [code-review-products-landscape.md § Static-analysis incumbents](../non-cc/infrastructure/code-review-products-landscape.md#static-analysis-incumbents) | CodeFactor, Codacy, SonarQube, DeepSource, Qlty and CodeScene: rule-based platforms and their AI features | non-cc |
 | [jev-analysis.md](../non-cc/infrastructure/jev-analysis.md) | Jev (TypeSafe) system-one classifier as a pre-CI code-review gate, rubric-scored; measured qte77/feelings pilot | non-cc |
 | [agent-code-analysis-landscape.md](../sdlc-lcm/agent-code-analysis-landscape.md) | Static and dynamic code analysis for and by coding agents | sdlc-lcm |
 | [CC-code-tooling-landscape.md § Research: do code maps help coding agents?](../cc-community/CC-code-tooling-landscape.md#research-do-code-maps-help-coding-agents) | Code-map MCP servers with Claude Code: better localization, not better fixes (arXiv 2611.07286) | cc-community |
