@@ -31,19 +31,25 @@ read -r cwd agent model version cost duration lines_added lines_removed \
 lines_changed="+${lines_added}/-${lines_removed}"
 tokens="${tokens_in}/${tokens_out}"
 
-# Subtract autocompact buffer to get TRUE usable space
-# Priority: env var > observed default (16.5%)
-# Numeric check first, then pass the value with -v: never interpolate an env var into awk program text.
-if [[ "${CLAUDE_AUTOCOMPACT_PCT_OVERRIDE:-}" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
-    AUTOCOMPACT_BUFFER_PCT=$(awk -v p="$CLAUDE_AUTOCOMPACT_PCT_OVERRIDE" 'BEGIN {print 100 - p}')
-else
-    # Docs claim CLAUDE_AUTOCOMPACT_PCT_OVERRIDE default is 95% (5% buffer),
-    # but /context shows 16.5% buffer and compaction triggers at ~78-85% (issues #18264, #18241).
-    # FIXME: Using observed 16.5% until Claude Code fixes the discrepancy.
-    AUTOCOMPACT_BUFFER_PCT=16.5
+# TRUE usable space = room left before autocompact fires. Autocompact fires about 33K tokens below
+# the auto-compact window (observed on Claude Code 2.1.332; the docs give "about 967K" on a native 1M
+# model and state no default buffer). The window is the model's context size, or
+# CLAUDE_CODE_AUTO_COMPACT_WINDOW raised to the 100K minimum and capped at the context size.
+# Values reach awk only through -v, after a numeric check. A maintained, tested version (k/M
+# suffixes, used-vs-trigger display) is .claude/scripts/statusline.sh in qte77/claude-code-plugins.
+ctx_size=$(echo "$input" | jq -r '.context_window.context_window_size // 200000')
+[[ $ctx_size =~ ^[0-9]+$ ]] && [ "$ctx_size" -gt 0 ] || ctx_size=200000
+window=$ctx_size
+if [[ "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-}" =~ ^[0-9]+$ ]]; then
+    window=$(awk -v w="$CLAUDE_CODE_AUTO_COMPACT_WINDOW" -v c="$ctx_size" 'BEGIN {if (w < 100000) w = 100000; if (w > c) w = c; print w}')
 fi
-
-true_free_pct=$(awk "BEGIN {print $remaining_pct - $AUTOCOMPACT_BUFFER_PCT}")
+trigger=$((window - 33000))
+# CLAUDE_AUTOCOMPACT_PCT_OVERRIDE (1-100) is a share of the window and can only lower the trigger.
+if [[ "${CLAUDE_AUTOCOMPACT_PCT_OVERRIDE:-}" =~ ^[0-9]+([.][0-9]+)?$ ]]; then
+    trigger=$(awk -v w="$window" -v p="$CLAUDE_AUTOCOMPACT_PCT_OVERRIDE" -v t="$trigger" 'BEGIN {o = w * p / 100; print (p >= 1 && p <= 100 && o < t ? o : t)}')
+fi
+# Free share of the window: tokens left before the trigger.
+true_free_pct=$(awk -v r="$remaining_pct" -v c="$ctx_size" -v t="$trigger" -v w="$window" 'BEGIN {print (t - (100 - r) * c / 100) * 100 / w}')
 remaining=$(echo "$true_free_pct" | awk '{printf "%.2f", $1/100}' | sed 's/^0\./\./')
 
 # Color remaining based on TRUE free space threshold (warn when running LOW)
