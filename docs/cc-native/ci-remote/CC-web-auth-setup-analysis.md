@@ -285,7 +285,7 @@ against that notice, not infer.
 - **What to configure**: for direct API use, turn retention on per workspace on the Console data retention page (other ZDR
   workspaces keep ZDR); Claude Code on the Anthropic API follows its workspace; Claude Code on Bedrock or Google Cloud follows the cloud
   environment's retention setting, and the retained data stays with the provider; on Foundry retention is per Azure
-  subscription, so a ZDR subscription needs a separate one; Claude Enterprise with ZDR gets an admin-console control for the Primary Owner.
+  subscription, so a ZDR subscription needs a separate one; for Claude Enterprise with ZDR, Anthropic says it is releasing an admin-console control so the Primary Owner can change the retention setting.
 
 ### Compliance API
 
