@@ -103,6 +103,8 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N93~~ | ~~Fold in developer adoption surveys (owner 2026-11-29): Stack Overflow 2023 to 2025 AI figures with their denominators~~ | agent | shipped (`coding-agents-comparison-landscape.md`; the DigitalOcean and Spacelift listicles were leads only, not cited) |
 | ~~N92~~ | ~~Fold in AI-assisted SAST/DAST (owner 2026-11-29): Forrester SAST Wave blog, vendor AI autofix, AI in DAST, the OWASP solution taxonomy, threat categories of AI-generated code~~ | agent | shipped (`agent-code-analysis-landscape.md`; vendor listicles were leads only, not cited) |
 | ~~N95~~ | ~~Doc graph site review (owner 2026-11-29): show only the topic hubs the filtered docs connect to; title the date panel "Timeline"~~ | agent | shipped (`ui/doc-graph.html`; checked in a headless browser: the oldest Created bar leaves one hub, clearing restores all 19) |
+| ~~N99~~ | ~~Fold in Help Center content on Cowork, Chrome and computer use (owner 2026-11-29)~~ | agent | shipped (`CC-cowork-plugins-enterprise-analysis.md`, `CC-chrome-extension-analysis.md`, `computer-use-agents-landscape.md`) |
+| ~~N101~~ | ~~Fold in the Gartner AST Magic Quadrant and Luxor Code Reviewer (owner 2026-11-29)~~ | agent | shipped (`agent-code-analysis-landscape.md`, `code-review-products-landscape.md`; gartner.com bot-blocked, so the MQ is cited through vendor landing pages) |
 
 Shared references:
 

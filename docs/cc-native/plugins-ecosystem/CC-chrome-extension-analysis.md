@@ -3,7 +3,7 @@ title: Claude Chrome Extension Analysis
 source: https://claude.com/claude-for-chrome
 purpose: Evaluate the Claude Chrome extension (Claude in Chrome) for relevance to CC-based workflows.
 created: 2026-03-07
-updated: 2026-11-19
+updated: 2026-11-29
 validated_links_on: 2026-11-19
 status: assess
 ---
@@ -56,6 +56,22 @@ configuration.
 Comparison with other agent browsers and the injection landscape:
 [browser-agents-landscape.md](../../non-cc/agents/browser-agents-landscape.md#safety-prompt-injection-from-web-content).
 
+### Admin controls and the Cowork built-in browser (documented, read 2026-11-29)
+
+Per the [admin controls article][chrome-admin], Team and Enterprise owners manage the extension under
+Organization settings: an organization-wide toggle (on by default on Team; on by default on Enterprise
+unless already disabled; off until an owner enables it in HIPAA organizations), one allowlist and
+blocklist that also govern the Cowork built-in browser, managed deployment through Chrome management
+tools, and a separate step to enable the Cowork side panel (on Enterprise, an admin first enables Cowork in the cloud for the organization). A blocked URL
+typed by hand still loads with a policy banner and Claude's tools disabled on that page. The 1Password
+integration for sign-ins is off by default.
+
+Cowork also has its own [built-in browser][chrome-builtin] in Claude Desktop, with the same browsing
+capabilities and safeguards (first-use permission, a blocklist for high-risk sites, per-action safety
+checks), no extension needed and no access to the user's own tabs or logins unless cookies are imported.
+If the extension is installed it stays the default for Cowork web tasks; users choose under Settings >
+Cowork > Preferred browser, and Team and Enterprise owners can turn off cookie import.
+
 ## Applicability
 
 | Aspect | Fit | Rationale |
@@ -79,6 +95,8 @@ Comparison with other agent browsers and the injection landscape:
 | [Use Claude Code with Chrome][chrome-cc] | `--chrome`, `/chrome`, prerequisites, ZDR, HIPAA |
 | [Use Claude in Chrome safely][chrome-safe] | Risks, safeguards, beta wording, 0.08% figure |
 | [Claude in Chrome permissions guide][chrome-perm] | Approval modes, protected actions |
+| [Claude in Chrome admin controls][chrome-admin] | Org toggle, shared allow/blocklist, deployment, Cowork side panel (read 2026-11-29) |
+| [Use the built-in browser in Claude Cowork][chrome-builtin] | Built-in browser vs extension, preferred browser, cookie import (read 2026-11-29) |
 | [Mitigating prompt injections in browser use][chrome-pi] | 2025-11-24 robustness post |
 
 [chrome-product]: https://claude.com/claude-for-chrome
@@ -87,3 +105,5 @@ Comparison with other agent browsers and the injection landscape:
 [chrome-safe]: https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely
 [chrome-perm]: https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide
 [chrome-pi]: https://www.anthropic.com/research/prompt-injection-defenses
+[chrome-admin]: https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls
+[chrome-builtin]: https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork

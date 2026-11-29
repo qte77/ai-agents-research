@@ -3,12 +3,12 @@ title: CC Cowork, Plugins & Enterprise Analysis
 source: https://claude.com/blog/cowork-plugins-across-enterprise
 purpose: Analysis of Claude's Cowork enterprise platform, plugin architecture, and connector ecosystem for potential relevance to projects using Claude Code.
 created: 2026-03-07
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-11-12
 status: hold
 ---
 
-**Details:** Rolling out across paid plans (not labelled generally available; checked 2026-11-26); "computer use" screen-interaction capability remains research preview (Cowork and Claude Code); Plugin architecture in active rollout
+**Details:** Rolling out across paid plans (not labelled generally available; checked 2026-11-26); "computer use" screen-interaction: the support article uses no research-preview label for Pro, Max and Ultra (an absence on the current page) and calls it beta on Team and Enterprise, where it works only in the unified experience; the Claude Code desktop docs still say the Code tab's computer use is not available on Team or Enterprise (read 2026-11-29; see [computer-use landscape](../../non-cc/agents/computer-use-agents-landscape.md)); Plugin architecture in active rollout
 
 > **Disambiguation.** This doc covers Anthropic's own **Cowork**. **Microsoft Copilot Cowork** is a
 > different, Microsoft-branded product that Microsoft says it "integrated the technology behind
@@ -42,11 +42,39 @@ status: hold
 - Starter templates or custom-built configurations ([source][cowork-blog])
 - Claude-guided questionnaires for tailor-made solutions ([source][cowork-blog])
 - Per-user provisioning and auto-installation ([source][cowork-blog])
-- OpenTelemetry support for usage tracking, cost monitoring, tool activity audits ([source][cowork-blog])
+- OpenTelemetry support for usage tracking, cost monitoring, tool activity audits ([source][cowork-blog]); detail under [OpenTelemetry monitoring](#opentelemetry-monitoring)
 
 #### Enterprise Connectors
 
 Google Workspace (Calendar, Drive, Gmail), Docusign, Apollo, Clay, Outreach, Similarweb, MSCI, LegalZoom, FactSet, WordPress, Harvey.
+
+#### Connector permission model (documented, read 2026-11-29)
+
+- **Tool access modes load connectors, they do not grant permission.** Three per-conversation settings
+  (Auto, the default; Always available; On demand) decide when connector tool definitions enter the
+  context; the article's guidance is Always available for fewer than 10 connectors and On demand for
+  10 or more ([tool access][tool-access]). Permissions are separate (below).
+- **Write-tool approvals (Team and Enterprise).** An owner setting for "Always allow" on connector
+  tools is off by default; while off, write-capable tools need approval per task, and read-only tools
+  skip it only if the connector annotates them as read-only, which most custom connectors do not
+  ([Cowork admin article][cw-admin]). On Enterprise the most restrictive layer wins over role grants.
+- **Remote MCP connectors** connect from Anthropic's cloud, not the user's machine, in every client
+  including Cowork and Desktop, so the server must be publicly reachable on port 443 or allowlist
+  Anthropic's IP ranges. Only owners (or an Enterprise custom role with library access) add them to
+  Team and Enterprise; authentication is OAuth, optionally with a fixed header credential that every
+  user of the connector then shares ([remote MCP][remote-mcp]).
+- **Auto-connect (Enterprise-managed auth).** Admins authorize a connector once per organization via the
+  identity provider (generally available) or Claude-issued auth (beta), scoped by role; Claude checks
+  organization membership only, not SSO or MFA ([auto-connect][auto-connect], read 2026-11-29).
+
+#### Microsoft 365 connector security model (documented, read 2026-11-29)
+
+A delegated-permission proxy: users reach only what they already can, content is fetched per query and
+not cached, and a Microsoft Entra Global Administrator must consent once. Team and Enterprise add an
+owner-enable step first. Admins can narrow it by revoking individual Graph permissions in Entra (for
+example `Mail.Read` blocks Outlook). Conditional Access group and MFA policies work; location and
+network restrictions do not, because requests come from Anthropic's IPs. It does not evaluate Purview
+data loss prevention, and sensitivity-label blocking is beta on Enterprise ([M365 security guide][m365-sec]).
 
 #### Pre-Built Plugin Templates
 
@@ -70,6 +98,55 @@ Claude coordinates tasks across Excel and PowerPoint — running analyses in one
 - UX updates: All Cowork users
 - Admin controls (branding, provisioning, MCP controls): Team and Enterprise
 - Excel/PowerPoint cross-app: Research preview, paid plans, Mac and Windows ([source][cowork-blog])
+
+## Safety, Admin Controls and Monitoring (Help Center, read 2026-11-29)
+
+### Safety and approval model
+
+Per the [safety article][cw-safe], Cowork tasks run in an isolated cloud environment that cannot reach
+the user's network, but isolation limits where code runs, not what Claude can read or do through granted
+access. The article frames prompt injection as needing two conditions together: Claude reads content
+outside the trust boundary and can take harmful actions. Listed layers: reinforcement-learning training,
+content classifiers, action screening in "Automatically approve" mode (connector tools set to "Always
+allow" are not screened unless marked destructive), deletion prompts, and per-app permission for
+computer use. "Skip all approvals" runs with no checks. Computer use has no sandbox and no per-action
+permission checks beyond per-app approval, so the article advises caution there ([computer use][cw-cu]).
+It also warns that scheduled tasks run unattended in the cloud, so it advises low-risk tasks first.
+
+### Admin controls and data handling
+
+From the [Team and Enterprise article][cw-admin]:
+
+- **Toggles.** Cowork is on by default and off by default in HIPAA organizations; "Run Cowork in the
+  cloud" is a separate toggle (on by default on Team, off on Enterprise, where a custom role must also
+  grant it); the built-in browser, "Automatically approve" mode and connector "Always allow" have their
+  own settings.
+- **Local history.** Local sessions keep conversation history on the user's computer, outside standard
+  retention and not centrally deletable; Enterprise admins can retrieve it through the Compliance API,
+  and deletion endpoints for local sessions are not yet available.
+- **Compliance API** captures Cowork sessions from Claude, Desktop and Mobile.
+- **HIPAA.** The business associate agreement covers Cowork sessions in Desktop only after the HIPAA
+  configuration is applied to local mode, and cloud sessions are then unavailable.
+- **EDR sensor.** Admins can run an endpoint detection and response sensor inside the local-session VM
+  (beta on macOS and Windows; not for cloud sessions).
+
+### OpenTelemetry monitoring
+
+Per the [OpenTelemetry article][cw-otel]: Team and Enterprise, covering cloud and local sessions (Desktop
+version minimums are stated there). Events cover prompts, tool and MCP calls, file access, skill and
+plugin use, approval decisions and API requests, linked by a `prompt.id`. Admins set an OTLP endpoint
+(HTTP/JSON or HTTP/protobuf) with auth headers under Organization settings. Prompt text and tool inputs
+are metadata-only unless the `otlpContentCapture` device policy enables them, and it does not apply to
+cloud-run scheduled tasks or web and mobile sessions. User emails and connected folder paths are always
+included. The article treats the Compliance API as a separate audit trail that can run alongside it.
+
+### Unified chat and Cowork, scheduled tasks
+
+The [unified experience][unified] merges chat and Cowork into one conversation; it is rolling out on
+Pro, Max and Ultra and, on Team and Enterprise, only where the "Chat and Cowork unified" setting is on (read 2026-11-29). Its
+permission setting is Auto (rolling out as default on Pro, Max, Ultra, Team) or Manual (Enterprise
+default). [Scheduled tasks][sched] are on all paid plans, run in the cloud when the computer is off,
+and each run is its own Cowork session; a task tied to a local folder needs the computer awake.
 
 ## Applicability
 
@@ -176,6 +253,9 @@ Cowork ([source][np-blog]).
 - [Cowork & Plugins announcement][cowork-blog]
 - [Claude for Financial Advisors][fa-blog]
 - [Expanding Claude for Nonprofits][np-blog]
+- [Use Cowork safely][cw-safe] · [Cowork on Team and Enterprise][cw-admin] · [Cowork OpenTelemetry][cw-otel]
+- [Manage Claude's tool access][tool-access] · [Custom connectors via remote MCP][remote-mcp] · [Auto-connect apps][auto-connect]
+- [Microsoft 365 connector security guide][m365-sec] · [Cowork and chat are one Claude][unified] · [Scheduled tasks][sched] · [Computer use in Cowork][cw-cu]
 - [CC Skills docs][cc-skills]
 - [Agent SDK Plugins docs][sdk-plugins]
 - [Agent SDK Skills docs][sdk-skills]
@@ -184,6 +264,16 @@ Cowork ([source][np-blog]).
 [cowork-blog]: https://claude.com/blog/cowork-plugins-across-enterprise
 [fa-blog]: https://claude.com/blog/claude-for-financial-advisors
 [np-blog]: https://claude.com/blog/expanding-claude-for-nonprofits
+[cw-safe]: https://support.claude.com/en/articles/13364135-use-claude-cowork-safely
+[cw-admin]: https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans
+[cw-otel]: https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry
+[tool-access]: https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access
+[remote-mcp]: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
+[auto-connect]: https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude
+[m365-sec]: https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide
+[unified]: https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude
+[sched]: https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork
+[cw-cu]: https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork
 [cc-skills]: https://code.claude.com/docs/en/skills
 [sdk-plugins]: https://code.claude.com/docs/en/agent-sdk/plugins
 [sdk-skills]: https://code.claude.com/docs/en/agent-sdk/skills
