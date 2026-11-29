@@ -1,8 +1,8 @@
 ---
 title: CC First-Party Documentation Index
-purpose: Canonical Anthropic URLs for CC, Agent SDK, Anthropic SDK, API, and best practices.
+purpose: Canonical Anthropic URLs for CC, Agent SDK, Anthropic SDK, API, best practices, and the help center.
 created: 2026-03-28
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-10-15
 status: reference
 ---
@@ -71,6 +71,46 @@ status: reference
 | Tool use overview | <https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview> |
 | Text editor tool | <https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool> |
 | Building effective agents | <https://www.anthropic.com/engineering/building-effective-agents> |
+
+## Help center and release notes (support.claude.com)
+
+The Claude Help Center is Anthropic's support site for the Claude apps and plans: the collections below cover account and plan management, team administration, connectors, privacy and safeguards, alongside a Claude Code and an API and Console collection. It is end-user and admin help; the developer references are the `code.claude.com` and `platform.claude.com` sections above.
+
+| Collection | Articles (read 2026-11-29) | URL |
+|------------|----------------------------|-----|
+| Claude | 92 | <https://support.claude.com/en/collections/4078531-claude> |
+| Pro, Max, and Ultra plans | 16 | <https://support.claude.com/en/collections/5953830-pro-max-and-ultra-plans> |
+| Team and Enterprise plans | 91 | <https://support.claude.com/en/collections/9387370-team-and-enterprise-plans> |
+| Identity management (SSO, JIT, SCIM) | 15 | <https://support.claude.com/en/collections/17270717-identity-management-sso-jit-scim> |
+| Claude Cowork | 14 | <https://support.claude.com/en/collections/19667525-claude-cowork> |
+| Claude Code | 20 | <https://support.claude.com/en/collections/14445694-claude-code> |
+| Claude Desktop | 9 | <https://support.claude.com/en/collections/16163169-claude-desktop> |
+| Claude Mobile apps | 16 | <https://support.claude.com/en/collections/9387080-claude-mobile-apps> |
+| Claude API and Console | 43 | <https://support.claude.com/en/collections/5370014-claude-api-and-console> |
+| Connectors | 19 | <https://support.claude.com/en/collections/15399129-connectors> |
+| Claude in Chrome | 5 | <https://support.claude.com/en/collections/18031491-claude-in-chrome> |
+| Claude for Education | 4 | <https://support.claude.com/en/collections/12630177-claude-for-education> |
+| Privacy and legal | 26 | <https://support.claude.com/en/collections/4078534-privacy-and-legal> |
+| Safeguards | 18 | <https://support.claude.com/en/collections/4078535-safeguards> |
+| Amazon Bedrock | 6 | <https://support.claude.com/en/collections/4078537-amazon-bedrock> |
+
+| Page | URL |
+|------|-----|
+| Release notes (dated product updates for the Claude apps, newest first, read 2026-11-29) | <https://support.claude.com/en/articles/12138966-release-notes> |
+
+### Comparable vendor help centers
+
+Pointers only; each landing page was read on 2026-11-29.
+
+| Vendor | URL | Scope (per its landing page) |
+|--------|-----|------------------------------|
+| OpenAI | <https://help.openai.com/en/> | Help Center: account and billing, API, ChatGPT plans, Codex |
+| OpenAI | <https://help.openai.com/en/articles/6825453-chatgpt-release-notes> | ChatGPT release notes |
+| Google | <https://support.google.com/gemini> | Gemini Apps Help: tips, tutorials and FAQs |
+| GitHub | <https://docs.github.com/en/copilot> | GitHub Copilot documentation |
+| Microsoft | <https://support.microsoft.com/en-us/microsoft-365-copilot/> | Get help with Copilot across Word, Excel, PowerPoint, Outlook and Teams |
+| Mistral | <https://help.mistral.ai/en/> | Help Center: subscription help, Vibe, trust and security, models |
+| xAI | <https://docs.x.ai/overview> | Grok API documentation (developer docs; no separate help center found) |
 
 ## GitHub Resources
 
