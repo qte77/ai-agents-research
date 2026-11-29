@@ -43,7 +43,7 @@ Each rung scaffolds the next; together they describe the environment built *arou
 | **Flow engineering** | a structured multi-stage pipeline (reflect → generate → test → fix → validate) | **Itamar Friedman** / CodiumAI, [AlphaCodium][alphacodium] (arXiv 2401.08500, Jan 2024; +2.3× pass@5) | Established in code-gen |
 | **Spec engineering / SDD** | machine-readable specs as the agent's source of truth | GitHub Spec-Kit (Sep 2025), Kiro (2025); [Fowler on SDD tools][fowler-sdd] | Emerging→mainstream |
 
-**Nesting:** Spec → **Harness** {Instructions, State, Verification, Scope, Session-Lifecycle} → {Context → Prompt} + {Loop → Graph} + {Loop → Flow}. Context engineering runs *inside* the harness each turn; loop engineering *schedules above* the model turn but *below* the harness definition; graph engineering wires multiple already-built loop-nodes into a topology, sitting beside flow engineering rather than beneath it; flow engineering is a per-task workflow inside a loop tick; spec engineering is the *pre-harness* authoring step.
+**Nesting:** Spec → **Harness** {Instructions, State, Verification, Scope, Session-Lifecycle} → {Context → Prompt} + {Loop → Graph} + {Loop → Flow}. Context engineering runs *inside* the harness each turn; loop engineering *schedules above* the model turn but *below* the harness definition; graph engineering wires multiple already-built loop-nodes into a topology, sitting beside flow engineering rather than beneath it; flow engineering is a per-task workflow inside a loop tick; spec engineering is the *pre-harness* authoring step. Running many such loops across repos as one system is a layer above this line; we call it estate engineering ([§ Above the loop](#above-the-loop-estate-engineering-our-extension), our own extension).
 
 > This repo's **ACE-FCA** context rules (40–60% utilization, compaction triggers, subagent isolation) are an independent convergent implementation of Anthropic's context-engineering framework (`compress` = compaction, `isolate` = subagents) — now citable against a [first-party source][anthropic-ce].
 
@@ -130,6 +130,51 @@ One cluster, not seven corroborations: the sources below date from 2026-06-07 to
 **Design lens — "pointable" work (single-source, practitioner claim; Lindenberg, *Point It at Something*, LinkedIn, 2026-11-21, `linkedin.com/pulse/point-something-which-work-agent-can-finish-alone-andré-lindenberg-sfm6e`):** a job is safe to leave an agent on alone when an original it cannot edit judges the result; checks are ranked by who could have fooled them (agent-written tests weakest, an uneditable original strongest). The one measured example is [rust-anything][rust-anything], whose README (MIT, created 2026-11-16, 8,615★ in about a week via `gh api`, 2026-11-23; adoption beyond stars not shown) reports 15,861 of 17,224 recorded Prettier runs fully in Rust, all 17,224 matching, 7.9% handed back to Prettier. Those are the project's own figures; the ladder framing itself is not independently corroborated. The article was not re-fetched in this pass (LinkedIn); its content rests on the triage read of 2026-11-23.
 
 **Design lens — three kinds of debt (Lindenberg, *Comprehension Debt: What a Codebase Map Can Pay Back*, LinkedIn, 2026-11-07, `linkedin.com/pulse/comprehension-debt-what-codebase-map-can-pay-back-andré-lindenberg-x10rf`):** split the debt into code (technical), people's shared understanding (cognitive) and unwritten goals (intent), and buy a different fix for each. The split is corroborated outside the newsletter: [Storey, arXiv:2603.22106][storey-debt] (2026-03, v4 2026-04) proposes a "Triple Debt Model" of technical, cognitive and intent debt; the Thoughtworks Radar lists [Codebase cognitive debt][tw-cognitive] (Vol. 35, 15 April 2026, ring Caution; no longer on the current edition); [Osmani's Comprehension Debt essay][osmani-comp] (2026-03) is the practitioner origin of the term as cited here, though one source credits another coiner (unresolved). It connects to the loop risk above: unattended loops grow comprehension debt.
+
+### Above the loop: estate engineering (our extension)
+
+**This is our proposal, not an established term.** The four rings above end at one loop. Running many
+loops across many repos adds a further layer: designing how those loops work as one governed system,
+with shared goals, state that crosses repos, eval gates on what the loops ship, learnings that travel
+between repos, and the few points where a human approves. We call it **estate engineering**, after the
+"agentic estate" that the qte77 [operating model][qte77-opmodel] steers. Four web searches on 2026-11-29
+("interloop", fleet or orchestration engineering, systems engineering for agents, meta-loop; result
+snippets only) found no established name for this layer.
+
+**Nearest outside framings (both vendor blogs).** MindStudio's [loop of loops][mindstudio-lol]
+(2026-06-25) has a parent loop coordinate child loops, each running its own repeating task.
+TrueFoundry's [fleet article][truefoundry-fleet] (Boyu Wang, 2026-06-15, updated 2026-11-27; the German
+edition was read) says loops come in fleets that share state, compete for the same models and tools,
+and trigger each other, and recommends per-loop ownership, lifecycle policy, eval gates,
+decommissioning and billing. Neither names a discipline.
+
+**How it fits this doc.**
+
+- **Rings:** the ring diagram is Olumide's and stays at four. Estate engineering would be a fifth ring
+  around the loop, drawn by us, not by the diagram's author.
+- **Outermost-ring debate:** whichever reading of "harness" holds, one harness or one loop belongs to
+  one agent's work; an estate spans several harnesses and loops, so it sits outside both readings.
+- **Beside graph engineering:** a graph wires loops into one pipeline; an estate runs many pipelines
+  and kinds of work under shared goals. LangChain's four stacked loops (above) stay inside one agent.
+- **Five-layer stack:** not a sixth layer. The stack describes how the work in each repo is done;
+  estate engineering is the part of Feedback and Compound (Layers 4–5) that crosses repos, plus the
+  goals that direct it.
+
+**Reference implementation (ours, partly dormant; read 2026-11-29).**
+
+- [qte77/qte77 operating model][qte77-opmodel]: one human steers from the top (goals, a few approval
+  gates) while evidence flows back up, intervening by exception; "two loops, one apex" places a dev loop
+  and an office loop under one `goals.json`, with the intended flow goal → plan tagged with a goal ID →
+  parallel fan-out → eval-gated PRs → exception review.
+- [polyforge-orchestrator][polyforge] (dev loop): `cc-parallel.sh` runs one Claude Code prompt across
+  many repos in parallel; `contributions.schema.json` defines the cross-project task state it writes;
+  `learnings-sync.sh` distils local session data into learnings committed to this repo; `estate-status.sh`
+  is a read-only sweep of open PRs, issues, alerts and CI across the estate.
+- [office-forge-orchestrator][office-forge] (office loop): `sessions.sh` opens one parallel Claude Code
+  session per managed project.
+- **Caveat:** the apex is not live. `goals.json` holds no goals, and [STATUS.md][qte77-status] calls the
+  rails "dormant-but-ready". What runs today is fan-out, shared task state, learnings sync and status
+  sweeps; goal-directed steering is designed, not shipped.
 
 ## §2. The "-driven development" ladder
 
@@ -295,6 +340,8 @@ What AI and agent credentials examine across certification bodies and platform v
 | [cobusgreyling/loop-engineering][loop-eng] | Concrete loop-engineering reference — production patterns, readiness/scaffold/cost CLIs, CC/Grok/Codex starter kits |
 | [GitHub Spec-Kit][spec-kit] · [OpenSpec][openspec] · [BMAD-METHOD][bmad] · [Kiro specs][kiro] | SDD frameworks |
 | [qte77/open-agentic-coding-harness][oach] | Reference implementation (sibling repo) |
+| [qte77 operating model][qte77-opmodel] · [STATUS.md][qte77-status] · [polyforge-orchestrator][polyforge] · [office-forge-orchestrator][office-forge] | Estate engineering: our own steering model and its dev/office loops; goals still empty (read 2026-11-29) |
+| [MindStudio, loop of loops][mindstudio-lol] · [TrueFoundry, loop engineering fleet][truefoundry-fleet] | Nearest outside framings of many loops run together (vendor blogs, read 2026-11-29) |
 | Tobi Lütke / Karpathy (X, Jun 2025); Dave Farley (davefarley.net / courses.cd.training); Geoffrey Huntley Ralph loop (2025) | Attributions cited in prose (no stable/linkable URL) |
 | Zach Lloyd / Warp — *We are now factory engineers, not product engineers* (LinkedIn memo, 2026) | Industry framing of the "-engineering" shift: build the system that builds the product (LinkedIn — not link-checked) |
 | *Talking AI* podcast — agentic development & the future of engineering (Hatchworks, 2026) | Practitioner perspective on the agentic-engineering shift (LinkedIn — not link-checked) |
@@ -323,6 +370,12 @@ What AI and agent credentials examine across certification bodies and platform v
 [bmad]: https://github.com/bmad-code-org/BMAD-METHOD
 [kiro]: https://kiro.dev/docs/specs/
 [oach]: https://qte77.github.io/open-agentic-coding-harness/
+[qte77-opmodel]: https://github.com/qte77/qte77/blob/main/docs/operating-model.md
+[qte77-status]: https://github.com/qte77/qte77/blob/main/STATUS.md
+[polyforge]: https://github.com/qte77/polyforge-orchestrator
+[office-forge]: https://github.com/qte77/office-forge-orchestrator
+[mindstudio-lol]: https://www.mindstudio.ai/blog/what-is-loop-of-loops-ai-agents-recurring-work/
+[truefoundry-fleet]: https://www.truefoundry.com/de/blog/loop-engineering-fleet-runtime
 [double-diamond]: https://www.designcouncil.org.uk/our-resources/the-double-diamond/
 [sutton-barto]: http://incompleteideas.net/book/the-book-2nd.html
 [epa]: ../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#6-explore-plan-act-loop
