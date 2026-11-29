@@ -2,7 +2,7 @@
 title: CC Prompt Caching Behavior — Server-Side Mechanism and Session Economics
 purpose: How Anthropic's server-side prompt caching works in CC sessions — what's cached, matching, TTL, hit rates, and cost impact.
 created: 2026-03-27
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-11-09
 status: adopt
 ---
@@ -382,13 +382,13 @@ Source: [prompt caching docs][caching], "What invalidates the cache" section and
 | Model | A model reads only some other models' blocks; the page has a switch matrix (for example Fable 5.2 blocks are read only by Fable 5.2 and Mythos 5.2) |
 | Account | Fable 5.2, Mythos 5.2, Sonnet 5.5 and Haiku 5.5 blocks work only in the producing account or a linked one. "Account" means the organization on the Claude API, Platform on AWS, Google Cloud (Anthropic managed) and Foundry; the AWS account on Bedrock; the project on Google Cloud (Google managed) |
 
-**Unusable block.** A block the new model or account cannot read never causes an error: the API drops it for that request, does not bill it, and Claude answers without that reasoning. The dropped entry is listed in `input_transformations` (reasons `model_binding_mismatch`, `organization_binding_mismatch`) when the `anthropic-beta: thinking-binding-controls-2026-08-01` header is sent. The history is not changed, so the block is readable again on the original model or account. A prefix-check failure is separate: `prefix_mismatch_behavior` chooses between a 400 and dropping the failing blocks (`"drop_block"`, which needs that beta header and adaptive thinking); with the setting unset, behaviour varies by model (some let the blocks through), and Message Batches items never get the 400.
+**Unusable block.** A block the new model or account cannot read never causes an error: the API drops it for that request, does not bill it, and Claude answers without that reasoning. The dropped entry is listed in `input_transformations` (reasons `model_binding_mismatch`, `organization_binding_mismatch`) when the `anthropic-beta: thinking-binding-controls-2026-08-01` header is sent. The API does not change the messages, so after a model switch the blocks are read again on the original model; the page says a move to another account "works the same way" as long as the full history is sent (read 2026-11-29). Separately, the API can also leave out a block from another account "if that account is no longer in good standing"; the request still succeeds. A prefix-check failure is separate: `prefix_mismatch_behavior` chooses between a 400 and dropping the failing blocks (`"drop_block"`, which needs that beta header and adaptive thinking); with the setting unset, behaviour varies by model (some let the blocks through), and Message Batches items never get the 400.
 
 **Cost of dropping.** The docs say Claude can spend more output tokens re-deriving reasoning it cannot read, and that dropping invalidates the prompt cache from the first dropped block onward. This is the "Dropped thinking blocks" row in the [invalidation table](#api-level-invalidation-platform-docs) above.
 
-**In Claude Code (owner observation, CC v2.1.330).** After signing in to a different organization, CC showed a notice that Claude cannot use thinking from another organization. The text said the earlier thinking was written under the other org and is not deleted, that resuming signed in to that org makes it usable again, and that the next responses may be slower and use more tokens because Claude rereads the session and writes new thinking. It linked the preserved-thinking page. This is a single observation, not in the CC changelog through 2.1.330; it matches the documented account-bound drop, and the cost it names matches the cache effect above. Whether it applies to every affected model or sign-in path is unverified.
+**In Claude Code (owner observation, CC v2.1.330).** After signing in to a different organization, CC showed a notice that Claude cannot use thinking from another organization. The text said the earlier thinking was written under the other org and is not deleted, that resuming signed in to that org makes it usable again, and that the next responses may be slower and use more tokens because Claude rereads the session and writes new thinking. It linked the preserved-thinking page. A second owner sighting on 2026-11-28 showed the same text, and the session carried on after it without an error, which fits the documented no-error drop. Neither sighting tested switching back to the first organization, so "use it again" rests on CC's notice and the docs, not on a test. The notice is not in the CC changelog through 2.1.330; it matches the documented account-bound drop, and the cost it names matches the cache effect above. Whether it applies to every affected model or sign-in path is unverified.
 
-Source: [Preserved thinking][pthink] and [Fix a thinking block bound to a different conversation][pthink-fix] (read 2026-11-23)
+Source: [Preserved thinking][pthink] and [Fix a thinking block bound to a different conversation][pthink-fix] (read 2026-11-23, account rules re-read 2026-11-29)
 
 ## Cache Scope
 
