@@ -79,7 +79,7 @@ the two modes above. Analyst view: Forrester's blog announcing its SAST Wave and
 says modern SAST products use AI to triage and prioritise flaws and to suggest fixes, and that a few
 vendors are starting to use SAST for OWASP Top 10 LLM flaws. It names ten evaluated vendors (Black Duck, Checkmarx,
 GitHub, GitLab, HCLSoftware, Mend.io, OpenText, Snyk, Sonar, Veracode). The ranking is in the paywalled report, which
-we did not read, so no leaders are named here. Gartner's 2025 Magic Quadrant for Application Security
+we did not read, so no Forrester leaders are named here. Gartner's 2025 Magic Quadrant for Application Security
 Testing (dated 2025-10-06) evaluated 16 vendors, according to [Black Duck's landing page][bd-mq-ast]; the
 report itself and its Peer Insights market page are on gartner.com (bot-blocked, not link-checked), and we
 did not read them. Two placements are known only as vendor claims: Black Duck says it placed highest in

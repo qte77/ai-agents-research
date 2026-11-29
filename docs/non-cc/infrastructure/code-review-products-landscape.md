@@ -32,12 +32,12 @@ For related code-review tooling — Qodo's cross-repo review, and the Code-Revie
 - [GitHub Copilot code review](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review) — built into GitHub, generally available; requested by hand or automatically via a branch-ruleset rule, billed in AI credits plus GitHub Actions minutes, and shares the repository's MCP config with the Copilot cloud agent (read-only tools only: unverified). Details: [github-copilot-cloud-agent-analysis.md § Automatic code review](../agents/github-copilot-cloud-agent-analysis.md#automatic-code-review).
 - [Luxor Code Reviewer][luxor] — a GitHub App in Luxor's Agent Cloud; the page says it runs "on GitHub and
   Cursor Origin" (GitLab and Bitbucket are not named). It reviews when a PR is opened or updated (drafts once
-  marked ready) or when `@luxor-reviewer` is mentioned, reads the repository's AGENTS.md or CLAUDE.md, and
-  never merges on its own ([docs][luxor-docs]). [Pricing][luxor-pricing]: $1.00 per review regardless of PR
+  marked ready) or when `@luxor-reviewer` is mentioned ([docs][luxor-docs]); the product page says it reads the
+  repository's AGENTS.md or CLAUDE.md and never merges on its own. [Pricing][luxor-pricing]: $1.00 per review regardless of PR
   size; Team plan $250 a month ($200 billed yearly) with $100 monthly credits. Its product page shows a
   vendor-run benchmark (68.9% recall on 122 production bugs, scored by a three-LLM judge panel, against
-  Greptile, Devin, Cursor, CodeRabbit, Copilot and Graphite at 3.3-36.1%); the method is not independently
-  checked. No source repository or adoption figures found. All three pages carry a banner addressed to AI
+  Greptile, Devin, Cursor, CodeRabbit, Copilot and Graphite at 3.3-36.1%, without mapping each figure to a
+  competitor); the method is not independently checked. No source repository or adoption figures found. The product and pricing pages carry a banner addressed to AI
   agents asking them to install Luxor's skill and run its onboarding script; it was not followed (all read
   2026-11-29).
 
