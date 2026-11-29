@@ -221,7 +221,7 @@ What AI and agent credentials examine across certification bodies and platform v
 - **[CompTIA DataAI][ct-dataai]** (DY0-001): launched 2024-07-25, for highly experienced data-science professionals; maths and statistics, modeling, machine learning, operations (read 2026-11-29).
 - **[CompTIA SecurityX][ct-securityx]** (CAS-005): senior security architecture and engineering. Its page cites AI as an emerging trend and lists generative AI under security-engineering automation, but it is not an AI-specific exam (read 2026-11-29).
 - **[CompTIA CloudNetX][ct-cloudnetx]** (CNX-001): network architecture, security and troubleshooting; its page does not mention AI, so it is adjacent, not AI-specific (read 2026-11-29).
-- **Where they sit:** CompTIA's [product-series post][ct-series] (2026-04-30) places DataAI, SecurityX and CloudNetX in the Xpert series and SecAI+ in the Expansion series; it does not place AgentOps+. Its [career-roadmap post][ct-roadmap] (2024-12-18) describes the career-path tool and names none of the AI certifications.
+- **Where they sit:** CompTIA's [product-series post][ct-series] (2026-04-30) places DataAI, SecurityX and CloudNetX in the Xpert series and SecAI+ in the Expansion series; it does not place AgentOps+. Its [career-roadmap post][ct-roadmap] (2024-12-18) describes the career-path tool and names none of the AI certifications (both read 2026-11-29).
 
 ## Cross-References
 
