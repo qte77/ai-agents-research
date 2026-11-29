@@ -106,11 +106,10 @@ Pointers only; each landing page was read on 2026-11-29.
 |--------|-----|------------------------------|
 | OpenAI | <https://help.openai.com/en/> | Help Center: account and billing, API, ChatGPT plans, Codex |
 | OpenAI | <https://help.openai.com/en/articles/6825453-chatgpt-release-notes> | ChatGPT release notes |
-| Google | <https://support.google.com/gemini> | Gemini Apps Help: tips, tutorials and FAQs |
+| Google | <https://support.google.com/gemini> | Gemini Apps Help: guides for the Gemini apps (e.g. getting started with Gems) |
 | GitHub | <https://docs.github.com/en/copilot> | GitHub Copilot documentation |
 | Microsoft | <https://support.microsoft.com/en-us/microsoft-365-copilot/> | Get help with Copilot across Word, Excel, PowerPoint, Outlook and Teams |
 | Mistral | <https://help.mistral.ai/en/> | Help Center: subscription help, Vibe, trust and security, models |
-| xAI | <https://docs.x.ai/overview> | Grok API documentation (developer docs; no separate help center found) |
 
 ## GitHub Resources
 
