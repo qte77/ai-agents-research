@@ -141,6 +141,10 @@ between repos, and the few points where a human approves. We call it **estate en
 ("interloop", fleet or orchestration engineering, systems engineering for agents, meta-loop; result
 snippets only) found no established name for this layer.
 
+![Five concentric rings around the model: prompt, context, harness and loop engineering, with a dashed outer ring for estate engineering](images/engineering-rings-estate.svg)
+
+*Our drawing: the inner four rings and their dates follow Olumide's diagram above; the dashed estate ring is our extension.*
+
 **Nearest outside framings (both vendor blogs).** MindStudio's [loop of loops][mindstudio-lol]
 (2026-06-25) has a parent loop coordinate child loops, each running its own repeating task.
 TrueFoundry's [fleet article][truefoundry-fleet] (Boyu Wang, 2026-06-15, updated 2026-11-27; the German
@@ -150,8 +154,8 @@ decommissioning and billing. Neither names a discipline.
 
 **How it fits this doc.**
 
-- **Rings:** the ring diagram is Olumide's and stays at four. Estate engineering would be a fifth ring
-  around the loop, drawn by us, not by the diagram's author.
+- **Rings:** Olumide's diagram stays at four rings. The drawing above adds estate engineering as a
+  fifth ring around the loop; that ring is ours, not the diagram's author's.
 - **Outermost-ring debate:** whichever reading of "harness" holds, one harness or one loop belongs to
   one agent's work; an estate spans several harnesses and loops, so it sits outside both readings.
 - **Beside graph engineering:** a graph wires loops into one pipeline; an estate runs many pipelines

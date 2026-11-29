@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 680" font-family="system-ui, -apple-system, sans-serif" font-size="13" role="img" aria-labelledby="t d">
+  <title id="t">Five engineering rings: prompt, context, harness, loop, estate</title>
+  <desc id="d">Concentric rings around the model, inner to outer: prompt engineering (2022 to 2024), context engineering (2025), harness engineering (early 2026), loop engineering (2026), and a dashed outer ring, estate engineering, which is our proposed extension. The inner four follow Shittu Olumide's diagram.</desc>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1a1a2e;
+      --muted: #6b7280;
+      --r1: #dbeafe; --r1s: #3b82f6;
+      --r2: #dcfce7; --r2s: #22c55e;
+      --r3: #fef3c7; --r3s: #f59e0b;
+      --r4: #fee2e2; --r4s: #ef4444;
+      --ours: #f3e8ff; --ourss: #a855f7;
+      --core: #e5e7eb; --cores: #6b7280;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --r1: #1e3a5f; --r1s: #58a6ff;
+        --r2: #1a3a2a; --r2s: #3fb950;
+        --r3: #3d2e00; --r3s: #d29922;
+        --r4: #4a1d1d; --r4s: #f85149;
+        --ours: #2a1a3e; --ourss: #bc8cff;
+        --core: #21262d; --cores: #8b949e;
+      }
+    }
+    .bg { fill: var(--bg); }
+    .name { fill: var(--fg); font-weight: 600; text-anchor: middle; }
+    .date { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+    .note { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+  </style>
+  <rect class="bg" width="640" height="680"/>
+
+  <!-- outermost first so inner rings paint on top -->
+  <circle cx="320" cy="320" r="300" style="fill: var(--ours); stroke: var(--ourss); stroke-width: 2; stroke-dasharray: 8 5"/>
+  <circle cx="320" cy="320" r="240" style="fill: var(--r4); stroke: var(--r4s); stroke-width: 1.5"/>
+  <circle cx="320" cy="320" r="180" style="fill: var(--r3); stroke: var(--r3s); stroke-width: 1.5"/>
+  <circle cx="320" cy="320" r="120" style="fill: var(--r2); stroke: var(--r2s); stroke-width: 1.5"/>
+  <circle cx="320" cy="320" r="60" style="fill: var(--r1); stroke: var(--r1s); stroke-width: 1.5"/>
+  <circle cx="320" cy="320" r="22" style="fill: var(--core); stroke: var(--cores); stroke-width: 1"/>
+  <text class="date" x="320" y="324">model</text>
+
+  <!-- ring labels sit in the top band of each ring -->
+  <text class="name" x="320" y="280">Prompt</text>
+  <text class="date" x="320" y="293">2022–2024</text>
+
+  <text class="name" x="320" y="230">Context</text>
+  <text class="date" x="320" y="245">2025</text>
+
+  <text class="name" x="320" y="170">Harness</text>
+  <text class="date" x="320" y="185">early 2026</text>
+
+  <text class="name" x="320" y="110">Loop</text>
+  <text class="date" x="320" y="125">2026</text>
+
+  <text class="name" x="320" y="46">Estate (our extension)</text>
+  <text class="date" x="320" y="61">many loops as one governed system</text>
+
+  <!-- what the estate ring adds, in its lower band -->
+  <text class="date" x="320" y="576">shared goals · cross-repo state · eval gates</text>
+  <text class="date" x="320" y="592">learnings shared · human approvals</text>
+
+  <text class="note" x="320" y="648">Inner four rings and dates after Shittu Olumide's diagram; the estate ring is ours.</text>
+  <text class="note" x="320" y="666">Dates mark when a term spread, not when the practice began.</text>
+</svg>
