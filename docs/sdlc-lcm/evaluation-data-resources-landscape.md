@@ -3,7 +3,7 @@ title: Evaluation & Data Resources Landscape
 purpose: Catalog of agent/LLM evaluation frameworks, agentic benchmarks, and evaluation datasets — the tools, benchmarks, and data behind the metrics defined in the evaluation-metrics landscape.
 status: research
 created: 2026-06-14
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-11-18
 ---
 
@@ -71,6 +71,14 @@ Observability-first platforms with strong eval features — **LangWatch, Evident
 **General & real-world agent**: [METR HCAST](https://evaluations.metr.org/) (pre-release autonomy; time-horizon, reward-hacking rate), [τ-bench](https://sierra.ai/blog/benchmarking-ai-agents) & [τ²-bench](https://arxiv.org/abs/2506.07982) (simulated-user tool use), [AgentBoard](https://arxiv.org/abs/2401.13178), [TheAgentCompany](https://arxiv.org/abs/2412.14161), [Exgentic](https://www.exgentic.ai/) (IBM unified protocol; open general-agent leaderboard; [General Agent Evaluation](https://arxiv.org/abs/2602.22953), 2026-02-26, v2 2026-05-11, is the paper behind it; its abstract does not state the "top 0.73 success @ $8.54/task" figure quoted in [agent-evaluation-metrics-landscape.md](agent-evaluation-metrics-landscape.md), so treat that figure as paper-body-reported and unverified here — the site's `results.csv` lists per-benchmark scores with no date column, e.g. 0.88 on TauBench-Telecom for Smolagent + gemini-3-pro).
 
 **Reward hacking (coding agents)**: [EvilGenie](https://arxiv.org/abs/2511.21654) (LiveCodeBench tasks where agents can hardcode tests or edit test files; detection via held-out tests, LLM judges and test-file edits; covers Claude Code, Codex, Gemini CLI). Context: [ai-security-governance-analysis.md § Reward Hacking](ai-security-governance-analysis.md#reward-hacking-and-evaluation-awareness-research).
+
+**Agents building agents**: [Singularity-Bench][singbench-paper] ("Can Agents Build Agents?", Zhou et al.; v1 2026-11-12, v2 2026-11-16) gives an agent a long task (4 to 12 hours) of building a piece of the stack used to develop stronger agents, scored against a human-built reference on the same hardware (§ 3). Its six tasks are training a small language model from scratch, mid-training for RL, a multi-turn RL system for a coding agent, an FP8 serving engine, a coding-agent harness and a serverless orchestrator for 28 models (§ 3.1, read 2026-11-29). The Singularity-Index is the mean over tasks of agent score divided by the human baseline (inverted for perplexity), so 1.0 means parity on average; a failed task counts as 0 and ratios are not capped (§ 3.2). Figures differ between the two first-party sources, so each is attributed:
+
+- Abstract (v2): 11 agents from 7 frontier models and 2 harnesses; "Opus 5.5 with Claude Code" matches or beats the human baseline on all six tasks at an index of 1.25; the other agents average 0.60 (read 2026-11-29).
+- [Project page][singbench-page]: 13 agents from 9 models and 3 harnesses (Claude Code, Codex and Muse Code; the third harness appears only on the page); top index 1.251; the other 12 average 0.62 (read 2026-11-29). The page is later or broader than the abstract; the paper text does not reconcile the two, and I did not find an explanation in the part read.
+- Reward hacking: the paper's red team (§ 4, covering 9 of the 10 OWASP agentic categories) reports that plain Harbor v0.15.0 is vulnerable on all six tasks (landmines run with verifier privileges, hidden sidecar processes, swapped packages, API-allowlist abuse), and that adding an LLM judge does not close this. Breakwater, the authors' Harbor extension (binary fingerprinting, API router, process termination, an external log the agent cannot reach, a restricted pre-verification phase), blocks every attack in their tables (§ 4.3); the project page puts this at 28 of 28 attacks. Author-run, not independently replicated. Related: Reward hacking line above.
+- Harbor: the paper does not link the framework. The v0.15.0 it names matches a tag of [harbor-framework/harbor][harbor-gh] (tag dated 2026-06-19, read 2026-11-29), which makes it the same framework by strong inference, not by anything the paper states. The corpus's existing Harbor mention is in [agent-skill-evolution-research-landscape.md § NVlabs Skill2Env](../non-cc/frameworks/agent-skill-evolution-research-landscape.md#nvlabs-skill2env).
+- Code: [Infini-AI-Lab/singularity-bench][singbench-gh], MIT per its LICENSE (22 stars, created 2026-11-13, read 2026-11-29).
 
 **LLM**: [LiveBench](https://livebench.ai/) (self-described contamination-free, with a LiveBench 2.0 edition per its page title; the earlier "18 tasks, top models <70%" figure is undated and was not re-sourced on 2026-11-18).
 
@@ -249,6 +257,10 @@ Entries below fail the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well
 
 Each framework, benchmark, and dataset links to its first-party page (repo / Hugging Face / arXiv) inline in the tables above. Agent-readiness-scoring sources (checked 2026-10-15; DevTool Arena and Lightsage re-checked 2026-10-22; Cloudflare checked 2026-11-14):
 
+[singbench-paper]: https://arxiv.org/abs/2611.16591
+[singbench-page]: https://infini-ai-lab.github.io/singularity-bench/
+[singbench-gh]: https://github.com/Infini-AI-Lab/singularity-bench
+[harbor-gh]: https://github.com/harbor-framework/harbor
 [ora]: https://ora.ai
 [cf-agent-ready]: https://blog.cloudflare.com/agent-readiness/
 [ark]: https://github.com/qte77/agent-readiness-kit
