@@ -98,6 +98,11 @@ Files and external references per row, so a new session doesn't have to map the 
 | 13-O5 | None in this repo | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
 | 13-O10 | None in this repo (`qte77/ldnmxx-hack`, `qte77/qte77.github.io` were fixed) | The owner's private checklist | Owner closes the checklist |
 | ~~N97~~ | ~~Fold in the AI100 2026 report and AI-related certifications (owner 2026-11-29): CompTIA AgentOps+, DataAI, SecurityX, CloudNetX, CompTIA's own roadmap pages, the Paul Jerimy security-cert roadmap~~ | agent | shipped (`ai100-report-analysis.md`, `agentic-engineering-disciplines-landscape.md`; the reseller PDFs were replaced by CompTIA's own pages) |
+| ~~N96~~ | ~~Fold in the Claude Help Center (owner 2026-11-29): support.claude.com collections and release notes, plus comparable vendor help centers~~ | agent | shipped (`CC-first-party-docs-index.md`; xAI left out: only API docs found, no help center) |
+| ~~N94~~ | ~~Fold in code-review incumbents and ARTEX/Claude-BugHunter (owner 2026-11-29): CodeFactor, Codacy, SonarQube, DeepSource, Qlty, CodeScene; refresh the two offensive-agent rows~~ | agent | shipped (`code-review-products-landscape.md`, `agentic-ai-vulnerability-landscape.md`; Flare, PhishEye and Flair AI alternatives pages out of scope) |
+| ~~N93~~ | ~~Fold in developer adoption surveys (owner 2026-11-29): Stack Overflow 2023 to 2025 AI figures with their denominators~~ | agent | shipped (`coding-agents-comparison-landscape.md`; the DigitalOcean and Spacelift listicles were leads only, not cited) |
+| ~~N92~~ | ~~Fold in AI-assisted SAST/DAST (owner 2026-11-29): Forrester SAST Wave blog, vendor AI autofix, AI in DAST, the OWASP solution taxonomy, threat categories of AI-generated code~~ | agent | shipped (`agent-code-analysis-landscape.md`; vendor listicles were leads only, not cited) |
+| ~~N95~~ | ~~Doc graph site review (owner 2026-11-29): show only the topic hubs the filtered docs connect to; title the date panel "Timeline"~~ | agent | shipped (`ui/doc-graph.html`; checked in a headless browser: the oldest Created bar leaves one hub, clearing restores all 19) |
 
 Shared references:
 
