@@ -113,6 +113,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N99~~ | ~~Fold in Help Center content on Cowork, Chrome and computer use (owner 2026-11-29)~~ | agent | shipped (`CC-cowork-plugins-enterprise-analysis.md`, `CC-chrome-extension-analysis.md`, `computer-use-agents-landscape.md`) |
 | ~~N101~~ | ~~Fold in the Gartner AST Magic Quadrant and Luxor Code Reviewer (owner 2026-11-29)~~ | agent | shipped (`agent-code-analysis-landscape.md`, `code-review-products-landscape.md`; gartner.com bot-blocked, so the MQ is cited through vendor landing pages) |
 | ~~N110~~ | ~~Link Paul Jerimy's IT Career Roadmap from the certifications doc (owner 2026-11-29)~~ | agent | shipped (`ai-certifications-landscape.md`: the October 2019 chart has no AI or agent roles; no licence stated, so linked only; repo name case fixed) |
+| ~~N109~~ | ~~Add a layer above loop engineering to the prompt/context/harness/loop picture (owner 2026-11-29)~~ | agent | shipped (`agentic-engineering-disciplines-landscape.md` § Above the loop: named estate engineering as our own extension, with qte77, polyforge and office-forge as the partly dormant reference; the rings diagram stays as drawn) |
 
 Shared references:
 
