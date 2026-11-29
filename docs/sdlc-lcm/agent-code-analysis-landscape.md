@@ -74,7 +74,8 @@ or rules files, and fix or flag vulnerable sibling code the agent may copy. Pred
 
 ### AI-assisted commercial SAST/DAST
 
-Analyst view: Forrester's blog announcing its SAST Wave and buyer's guide ([Worthington, 2026-01-05][forrester-sast])
+Static and dynamic application security testing (SAST, DAST) are the security-scanner subset of
+the two modes above. Analyst view: Forrester's blog announcing its SAST Wave and buyer's guide ([Worthington, 2026-01-05][forrester-sast])
 says modern SAST products use AI to triage and prioritise flaws and to suggest fixes, and that a few
 vendors are starting to use SAST for OWASP Top 10 LLM flaws. It names ten evaluated vendors (Black Duck, Checkmarx,
 GitHub, GitLab, HCLSoftware, Mend.io, OpenText, Snyk, Sonar, Veracode). The ranking is in the paywalled report, which
@@ -83,7 +84,7 @@ we did not read, so no leaders are named here.
 **AI autofix** (documented at each vendor's own docs, read 2026-11-29; none benchmarked here, and all
 vendors tell the reader to review the output). GitHub's Copilot Autofix is in the [CodeQL row](#1-static-analysis-sca--analyzing-agent-code) above.
 
-- **Veracode Fix** ([docs][veracode-fix]) — AI patches for SAST findings (IDE and CLI) and SCA findings (CLI and source-control
+- **Veracode Fix** ([docs][veracode-fix]) — AI patches for SAST findings (IDE and CLI) and dependency findings from software composition analysis (CLI and source-control
   integration); the page carries no GA or beta label (read 2026-11-29).
 - **Snyk Agent Fix** ([docs][snyk-fix], formerly DeepCode AI Fix) — an LLM drafts fixes for Snyk Code findings and Snyk rescans each candidate;
   the page carries no GA or beta label (read 2026-11-29).
@@ -240,7 +241,7 @@ synthesis opportunity, not an existing CC feature.
   `mas-security-framework.md`). The corpus does not yet cite this list by name; new
   agent-analysis work should reference it directly. _(The 10 category names are behind a
   gated report PDF and are not enumerated here — verify at source.)_
-- **OWASP Gen AI Security Project solution taxonomy** ([SAST/DAST/IAST category][owasp-tax]) — a
+- **OWASP Gen AI Security Project solution taxonomy** ([SAST/DAST/IAST category][owasp-tax]; IAST is interactive application security testing) — a
   directory-style listing of solutions whose entries read like vendor-supplied descriptions. The page states no submission
   or vetting process and no endorsement (read 2026-11-29), so treat it as a lead list, not a ranking. The project's
   [solutions initiative][owasp-init] describes a maintained directory and landscape guides.
