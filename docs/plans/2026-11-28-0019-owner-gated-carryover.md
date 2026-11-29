@@ -122,6 +122,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N110~~ | ~~Link Paul Jerimy's IT Career Roadmap from the certifications doc (owner 2026-11-29)~~ | agent | shipped (`ai-certifications-landscape.md`: the October 2019 chart has no AI or agent roles; no licence stated, so linked only; repo name case fixed) |
 | ~~N109~~ | ~~Add a layer above loop engineering to the prompt/context/harness/loop picture (owner 2026-11-29)~~ | agent | shipped (`agentic-engineering-disciplines-landscape.md` § Above the loop: named estate engineering as our own extension, with qte77, polyforge and office-forge as the partly dormant reference; the rings diagram stays as drawn) |
 | ~~N111~~ | ~~PrismML Ternary Bonsai for agentic coding (owner wrote "2.6"; the vendor's release is 2.5) (owner 2026-11-29)~~ | agent | shipped (`agent-frameworks-infrastructure-landscape.md` §5; vendor-only scores flagged) |
+| ~~N112~~ | ~~Draw the estate layer into the rings picture (owner 2026-11-29: "estate engineering is fine for now")~~ | agent | shipped (`docs/sdlc-lcm/images/engineering-rings-estate.svg`, embedded in § Above the loop) |
 
 Shared references:
 
