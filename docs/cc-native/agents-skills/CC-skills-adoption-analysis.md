@@ -431,7 +431,8 @@ points not stated elsewhere in this doc:
   Available to install (listed on a Discover tab), Required (cannot be turned off, and stays on in
   Claude Code sessions that sync the account's plugins) and Not available (hidden). Groups inherit the
   organization setting, and when a member's groups disagree the **most permissive** setting wins
-  (Required > Installed by default > Available > Not available). The article says groups are meant to enable
+  (Required > Installed by default > Available > Not available). This is the reverse of role
+  precedence, where the most restrictive level wins ([managed settings](../configuration/CC-managed-settings-fleet-analysis.md)). The article says groups are meant to enable
   access, not to act as a security boundary, so a hard block means setting Not available organization-wide.
   Because plugin hooks, subagents and MCP servers run on the member's machine in Claude Code, the
   article advises reviewing a plugin's hooks before marking it Required.

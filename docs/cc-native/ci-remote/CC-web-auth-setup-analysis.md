@@ -278,7 +278,7 @@ Claude Enterprise, and Amazon Bedrock, Google Cloud Agent Platform or Microsoft 
 plans and organizations with standard retention see no change. The article says the Fable 5, 5.1 and 5.2 models share the
 underlying model with the matching Mythos releases, with extra safeguards; it also says some ZDR organizations receive a notice
 that they may use Fable with ZDR, so whether a given Fable release is designated covered for your organization is something to check
-against that notice, not infer.
+against that notice, not infer. Model-level retention facts live in [CC-models-reference.md](../configuration/CC-models-reference.md).
 
 - **Handling**: no Anthropic personnel read retained data by default; review happens only through a logged,
   controlled path, for example after an automated safety flag; deletion is automatic after 30 days except flagged or legally required content.

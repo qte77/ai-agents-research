@@ -102,7 +102,8 @@ that isn't valid JSON stops Claude Code from starting.
 ## Server-side policy: inference hooks (Enterprise)
 
 Managed settings are enforced on the device. **Inference hooks** enforce policy inside Anthropic's
-infrastructure instead, so they reach clients the device channels can't. They are unrelated to Claude
+infrastructure instead, so they apply per organization rather than per device (but not to usage
+through Amazon Bedrock or Google Cloud; see the limits below). They are unrelated to Claude
 Code's own [hooks][mods] despite the name. Per the Help Center, they are "generally available to Enterprise plans"
 and cover Claude, Claude Code, Cowork and the other Enterprise products; only Owners and Primary Owners
 turn them on ([overview][hc-inference-hooks], read 2026-11-29). The platform docs ([Inference hooks][pd-inference-hooks],

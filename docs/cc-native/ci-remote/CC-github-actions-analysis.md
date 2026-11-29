@@ -322,7 +322,9 @@ runs-on:
 
 Anthropic also runs **Code Review** as a hosted service, which is a different product from the
 workflow templates above: no workflow file or API key lives in your repository, and Anthropic's
-infrastructure runs the review. The Help Center describes it as available on Team and Enterprise plans,
+infrastructure runs the review. It does need the Claude GitHub App with read and write access to
+contents, issues and pull requests. Review depth levels are compared in the
+[official plugins landscape](../plugins-ecosystem/CC-official-plugins-landscape.md). The Help Center describes it as available on Team and Enterprise plans,
 not for organizations with zero data retention (ZDR), and billed through usage credits separately from
 the plan's included usage ([setup article][hc-code-review], read 2026-11-29).
 
