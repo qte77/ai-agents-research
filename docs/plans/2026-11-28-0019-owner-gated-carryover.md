@@ -20,6 +20,10 @@ checks all of it.
 - **Opened 2026-11-28** when the owner asked to close plan 0018 and move its open items on. It adds no
   new work: every row below is owner- or data-gated and came over unchanged.
 - **Shipped 2026-11-28 to 11-29 under this plan:** #1150 (M365 drift monitor watches the Copilot Managed Runtime pages), #1151 and #1154 (release steps live only in CONTRIBUTING; the Makefile and CHANGELOG point there), #1153 (preserved-thinking account rules re-read), #1155 and #1157 (reusable-workflow pins and their comments), and release v0.30.0 (#1156).
+- **Fold-in batch, owner 2026-11-29 (rows N92 to N101):** #1162 (doc graph: connected hubs, Timeline), #1163
+  (AI-assisted SAST/DAST), #1164 (developer surveys), #1165 (code-review incumbents), #1166 (Claude Help
+  Center), #1167 (AI100, CompTIA), #1169 (Gartner AST Magic Quadrant, Luxor), #1170 and #1171 (Help
+  Center content and admin pages), and the certifications comparison (N98) in the PR carrying this line.
 - **In flight:** nothing.
 
 **Next:** nothing for an agent until the owner unblocks a row or names new work. Pending owner decisions
@@ -67,6 +71,7 @@ Lead defaults, applied unless the owner overrides them.
 | Link-check excludes for hosts that block the runner every week (akamai.com, splunk.com, kdnuggets.com, humansecurity.com) | No excludes (owner decision 2026-11-29); recheck locally and treat a failure outside the PR's diff as green. |
 | Community coverage for non-Claude Code harnesses (deferred from plan 0018 N87) | Deferred: `cc-community/` holds Claude Code-only tools, so no doc owns it. Reopens as a row when the owner names a target doc. |
 | Tracker | #1071 stays the tracking issue. |
+| Monthly certification watch (proposed 2026-11-29: a monitor of the first-party exam pages behind `ai-certifications-landscape.md`, upserting one issue) | Not built; it adds a workflow, so it waits for the owner's go. |
 
 ## The loop (parallel lanes in worktrees)
 
