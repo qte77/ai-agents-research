@@ -2,7 +2,7 @@
 title: AI PR-Review Products — Tool Landscape
 purpose: Catalog of standalone SaaS PR-review products (multi-platform GitHub/GitLab review bots), distinct from Claude Code-integrated review tooling.
 created: 2026-06-27
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-10-24
 status: research
 ---
@@ -57,6 +57,32 @@ review; a session viewer records and replays past runs. Scored 2026-09-30 agains
 
 `scored 2026-09-30`
 
+### Static-analysis incumbents
+
+Rule-based code-quality platforms that teams often compare with the AI reviewers above. All
+statements are vendor-site claims, read 2026-11-29; none of them labels a feature GA or beta on the
+pages read, so status is unconfirmed.
+
+- **[CodeFactor][codefactor]:** automated review for GitHub and Bitbucket repositories. Its home page
+  names no LLM or AI feature, only a "for Humans and AI" tagline; the "Autofix" badges there sit on
+  linter integrations.
+- **[Codacy][codacy]:** code-quality and security platform (SAST, SCA, secrets, coverage). Its home
+  page lists an AI Reviewer for pull requests (fix suggestions, summaries, false-positive detection),
+  AI auto-fix and AI guardrails for agent-written code.
+- **[SonarQube][sonarqube]:** static analysis for bugs, vulnerabilities and maintainability. Its page
+  says AI CodeFix uses LLMs to suggest fixes in the IDE or pull request, and lists agent-oriented
+  products (a remediation agent, an MCP server). Sonar's SAST and AI CodeFix angle is covered in
+  [agent-code-analysis-landscape.md](../../sdlc-lcm/agent-code-analysis-landscape.md), not repeated here.
+- **[DeepSource][deepsource]:** presents itself as an AI code review platform: 5,000+ deterministic
+  rules plus an AI review agent, and an Autofix section whose page does not say whether the patches
+  are AI-generated.
+- **Code Climate / [Qlty][qlty]:** Qlty is from the makers of Code Climate and offers a code-quality
+  and coverage platform with an open-source CLI and AI-generated fix suggestions. Whether Code
+  Climate's own quality product was retired in favour of Qlty is unverified: Code Climate's home page
+  no longer mentions it, and Qlty's docs only state the shared makers.
+- **[CodeScene][codescene]:** technical-debt platform built on its CodeHealth metric, with a PR
+  refactoring agent and a CodeHealth MCP server (offered as a free trial) for guarding AI-generated code.
+
 ## Cross-References
 
 - [CC-code-tooling-landscape.md](../../cc-community/CC-code-tooling-landscape.md) — code-review tooling in the Claude Code docs: Qodo (cross-repo review) and Code-Review-Graph (AST blast-radius MCP)
@@ -84,7 +110,14 @@ where the roundup was flagged as out-of-scope for a `cc-community` doc.
 | [open-code-review README][open-code-review] | Hybrid deterministic + LLM-agent architecture, deployment modes, license and star count verified 2026-09-30 |
 | [Qodo: Auto Approval Workflows and Agent Session Review][qodo-auto-approval] | Vendor announcement, 2026-11-18, read 2026-11-20 (Beta/Research Preview status, guards, approval semantics) |
 | [Agent substrate rubric][rubric] | Six-property scoring rubric applied above |
+| Vendor sites: [CodeFactor][codefactor], [Codacy][codacy], [SonarQube][sonarqube], [DeepSource][deepsource], [Qlty][qlty], [CodeScene][codescene] | Static-analysis incumbents: what each is and its AI features, read 2026-11-29 |
 
 [open-code-review]: https://github.com/alibaba/open-code-review
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
 [qodo-auto-approval]: https://www.qodo.ai/blog/introducing-auto-approval-workflows-and-agent-session-review
+[codefactor]: https://www.codefactor.io/
+[codacy]: https://www.codacy.com/
+[sonarqube]: https://www.sonarsource.com/products/sonarqube/
+[deepsource]: https://deepsource.com/
+[qlty]: https://qlty.sh/
+[codescene]: https://codescene.com/
