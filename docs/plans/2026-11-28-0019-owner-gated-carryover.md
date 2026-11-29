@@ -97,6 +97,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | 13-A8 | `.github/scripts/data/gold/` (`papers.*`, `issues.*`, `README.md`) | The weekly paper runs under `triage/rxiv/` | Add a second paper week as a held-out set, real off-topic issues, then the owner's spot-check of about 20 items |
 | 13-O5 | None in this repo | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
 | 13-O10 | None in this repo (`qte77/ldnmxx-hack`, `qte77/qte77.github.io` were fixed) | The owner's private checklist | Owner closes the checklist |
+| ~~N94~~ | ~~Fold in code-review incumbents and ARTEX/Claude-BugHunter (owner 2026-11-29): CodeFactor, Codacy, SonarQube, DeepSource, Qlty, CodeScene; refresh the two offensive-agent rows~~ | agent | shipped (`code-review-products-landscape.md`, `agentic-ai-vulnerability-landscape.md`; Flare, PhishEye and Flair AI alternatives pages out of scope) |
 
 Shared references:
 
