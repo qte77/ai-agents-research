@@ -4,7 +4,7 @@ source: https://generativeprogrammer.com/p/12-agentic-harness-patterns-from
 purpose: Taxonomy of reusable harness-level patterns extracted from the Claude Code source leak.
 status: research
 created: 2026-04-06
-updated: 2026-11-28
+updated: 2026-11-29
 validated_links_on: 2026-11-18
 ---
 
@@ -250,9 +250,25 @@ A concrete application of Context-Isolated Subagents + Fork-Join Parallelism to 
 
 **Companion products**: [Claude Security][claude-security] (managed hosted product for multi-project vuln discovery with false-positive reduction); [Project Glasswing][glasswing], announced 2026-04-07, an Anthropic initiative with named launch partners (AWS, Apple, Microsoft, the Linux Foundation and others) to secure critical software using the gated Claude Mythos Preview. On 2026-10-06 Anthropic launched an expanded Cyber Verification Program with three access tiers and said existing Glasswing members "will transition to the Specialized Access tier".
 
+**CVP tiers and conditions** (Help Center [program article][hc-cvp], updated 2026-10-06, and [security requirements][hc-cvp-reqs], read 2026-11-29):
+
+| Tier | Intended work | Who can apply | Approved users |
+|---|---|---|---|
+| Defense Access | Security operations, incident response, malware analysis, detection engineering, vulnerability triage | Organizations and individuals on Pro, Max, Ultra, Team, Enterprise or API | No default limit; individual access covers only you |
+| Red Team Access | Authorized penetration testing, red teaming, exploit development | Organizations only, on Enterprise or API | Up to 75 |
+| Specialized Access | Authorized testing of critical infrastructure and the highest-severity techniques; reviewed in depth with the US government | Organizations only, on Enterprise or API | Up to 25 |
+
+- **Retention and scope**: data retention is required for everyone enrolled (an organization with a data-retention exemption for Fable or Mythos models can use CVP with ZDR for internal use); individual Defense Access has no ZDR. Use is internal by default, and security work for customers needs a separate approval.
+- **Requirements** (stated by Anthropic as conditions the customer must meet): every tier needs a named security contact, personal sign-in (no shared seats), user profiles kept on for attribution, and 72-hour (24 hours for a security incident) breach reporting. From 2026-12-15 Defense Access requires phishing-resistant MFA and no static or long-lived API keys (until then keys must be rotated at least every 7 days); Red Team adds company-domain accounts, managed devices, offboarding within three business days, logged network-egress allow-lists and background checks.
+
+Related Help Center text on agent use ([Using agents according to our Usage Policy][hc-agent-policy], read 2026-11-29; the page carries no absolute date) gives non-exhaustive examples in four categories agents must not be used for: surveillance or unauthorized data collection, harmful content (for example phishing sites or impersonation), scaled abuse (spam, DDoS, coordinated inauthentic behavior) and unauthorized system access (malware, privilege escalation, unauthorized financial transactions). It does not mention the CVP, which is what adjusts the cyber safeguards for approved work.
+
 [dcrh]: https://github.com/anthropics/defending-code-reference-harness
 [glasswing]: https://www.anthropic.com/glasswing
 [claude-security]: https://claude.com/product/claude-security
+[hc-cvp]: https://support.claude.com/en/articles/14604842-cyber-verification-program
+[hc-cvp-reqs]: https://support.claude.com/en/articles/17202708-cyber-verification-program-security-requirements
+[hc-agent-policy]: https://support.claude.com/en/articles/12005017-using-agents-according-to-our-usage-policy
 [skill-issue-post]: https://www.hlyr.dev/blog/skill-issue-harness-engineering-for-coding-agents
 [humanlayer]: https://www.humanlayer.dev/
 [aiw-talks]: https://github.com/ai-that-works/ai-that-works/tree/main
