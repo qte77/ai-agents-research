@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Types of changes**: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`
 
+How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING.md § Release & Changelog](CONTRIBUTING.md#release--changelog).
+
 <!-- scriv-insert-here -->
 
 ## [0.29.0] - 2026-11-28
