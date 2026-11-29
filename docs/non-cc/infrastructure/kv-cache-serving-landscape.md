@@ -183,12 +183,12 @@ file or licence field (read 2026-11-29), so treat it as all rights reserved.
   the KV board fell to 100%, 99%, 90% and 49% at 0.1x, 0.25x, 0.5x and 1x replay speed, and step
   sizing to 39% (0.1x) and 23% (0.25x).
 - **Authors' caveats:** setups are "quite contrived" (models told the protocol and, in the main results,
-  fine-tuned to read the signal); frontier models managed only with scaffolding and did worse; the KV
+  fine-tuned to read the signal); frontier models can learn the protocol in context only "with some scaffolding", and accuracy rises with model capability; the KV
   channel needs a shared helper model; the step channel is fragile under load; a monitor trained on one
   GPU type did not transfer to another.
 - **Mitigations proposed:** run the monitor on a separate engine instance; batch-invariant kernels
-  (step sizing); per-user cache isolation or salting (KV board); test outputs for bit-identity across
-  idle and busy configurations.
+  (step sizing); per-user cache isolation (KV board). In a comment, an author adds testing outputs for
+  bit-identity across idle and busy configurations.
 
 Evidence level: proof-of-concept under lab conditions, not an observed attack. It links to cache
 isolation above, not to the CPU-side [detokenization leak](../../sdlc-lcm/detokenization-leaks-analysis.md).
