@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-11-27
+updated: 2026-11-29
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -159,6 +159,14 @@ What follows is evidence from papers and the corpus, with each source's own scop
   (Samway et al., 2026-10-12, ProgramBench) reports teams costing roughly 3 to 7 times a solo agent, planning
   being the most valuable stage to delegate (a lead delegating only planning matched an all-stage lead at half the
   cost), and cheap models working as planners but not implementers.
+- **Count the extra compute before crediting the team.** [Recursive Collective Intelligence][rci-2611]
+  (Lixuan He and 11 others, 2026-11-24, cs.MA) argues that most reported team gains are already explained by a
+  plain vote over independent answers, and sets an equal-budget ladder: beat a single agent, then a
+  compute-matched majority vote, then compute-matched pass@n. In the authors' results, forwarding split facts
+  between agents clears the top rung at three model scales (on HiddenBench at 27B, +0.310 over pass@n, Table 2);
+  identical 27B agents form hubs and gain 18 percentage points over a group without transfers; and groups whose next generation learns from their own label-free output
+  improve for four to six generations on PlanBench, HiddenBench and Hanabi. No code link on the abstract page
+  (read 2026-11-29). Our reading: the ladder is a usable test for any multi-agent claim in this corpus; ask which rung it beat.
 - **Silent failure compounds in multi-step runs.** The corpus's [silent-failure taxonomy][silent] (a single
   production runtime, 22 incidents) names error swallowing and chained fabrication as classes; it is a case study
   of one system, so treat it as a failure catalogue, not a rate.
@@ -199,6 +207,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [When Agents Coordinate][coord-2608] | Coordination networks over 1,902 runs |
 | [MS-Eval][ms-eval] | Sub-agent delegation benchmark |
 | [Scaling Inference-Time Compute with Teams of Coding Agents][teams-2610] | Team compute allocation on ProgramBench |
+| [Recursive Collective Intelligence][rci-2611] | Equal-budget ladder (single agent, majority vote, pass@n), fact forwarding, hubs, label-free generations (read 2026-11-29) |
 | [Scaling Swarms to Thousands of Agents][hf-swarms] | Hugging Face PyBot field report: 1,000-agent run, scaling and Git lessons (read 2026-11-27) |
 
 [air]: air-analysis.md
@@ -225,4 +234,5 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [coord-2608]: https://arxiv.org/abs/2608.16801
 [ms-eval]: https://arxiv.org/abs/2610.22869
 [teams-2610]: https://arxiv.org/abs/2610.17471
+[rci-2611]: https://arxiv.org/abs/2611.32606
 [hf-swarms]: https://huggingfaceswarms-scaling-swarms.hf.space/

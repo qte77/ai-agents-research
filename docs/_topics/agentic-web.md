@@ -7,7 +7,7 @@ sites identify, admit and charge agents. Pointers only; see [the hub index](READ
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
-| [browser-agents-landscape.md § Agentic browsers and in-browser agents](../non-cc/agents/browser-agents-landscape.md#agentic-browsers-and-in-browser-agents) | Agentic browsers and in-browser agents | non-cc |
+| [browser-agents-landscape.md § Agentic browsers and in-browser agents](../non-cc/agents/browser-agents-landscape.md#agentic-browsers-and-in-browser-agents) | Agentic browsers and in-browser agents; OpenCLI (a CLI that drives the user's logged-in Chrome, Apache-2.0) | non-cc |
 | [browser-agents-landscape.md § Claude in Chrome vs DevTools MCP vs Playwright MCP](../non-cc/agents/browser-agents-landscape.md#claude-in-chrome-vs-devtools-mcp-vs-playwright-mcp) | Claude in Chrome vs Chrome DevTools MCP vs Playwright MCP | non-cc |
 | [browser-agents-landscape.md § WebMCP](../non-cc/agents/browser-agents-landscape.md#webmcp) | WebMCP: W3C community-group draft, Chrome and Edge origin trials | non-cc |
 | [browser-agents-landscape.md § Hosted agent browsers](../non-cc/agents/browser-agents-landscape.md#hosted-agent-browsers) | Hosted agent browsers | non-cc |
