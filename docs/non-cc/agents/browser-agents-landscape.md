@@ -3,7 +3,7 @@ title: Browser Agents Landscape
 source: https://code.claude.com/docs/en/chrome
 purpose: "Landscape of agents that use websites: agentic browsers, Claude in Chrome vs Chrome DevTools MCP vs Playwright MCP, WebMCP, hosted agent browsers, dated benchmarks, and prompt-injection safety."
 created: 2026-11-19
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-11-19
 status: reference
 ---
@@ -51,6 +51,19 @@ Framework side, from repo metadata on 2026-11-19: [browser-use][bu-gh] (MIT, 121
 stars). Details of the first two are in the existing
 [alternatives table](../../cc-native/plugins-ecosystem/CC-web-scraping-plugins-analysis.md#alternative-mcp-options-brief);
 the scraping catalog covers [Magnitude, Lightpanda and the accessibility-tree approach][scrape-cat].
+
+**Logged-in-browser CLI: [OpenCLI][opencli-gh]** (Apache-2.0, 31,390 stars, v2.0.3 released
+2026-11-07, read 2026-11-29; the repo's last push is the same day). Per its README it drives the
+user's own Chrome through a Browser Bridge extension plus a small local daemon, so an agent reuses
+existing logins instead of a fresh profile. Commands answer in JSON by default (`ok`/`data` or an
+error object, nonzero exit on failure); `opencli browser` primitives (open, click, fill, extract,
+network) take a named `--session`, and built-in site adapters turn common sites into fixed commands.
+The repo ships agent skills (README documents four: `opencli-browser`, `opencli-adapter-author`,
+`opencli-autofix`, `opencli-usage`; the `skills/` directory also lists a fifth, `smart-search`),
+installed with `npx skills add`. Evidence level: documented by the project itself; not independently
+tested here. Security: everything runs with the user's logged-in sessions, and third-party plugins
+(`opencli plugin install github:user/repo`) and community adapters execute with that same access, so
+they are code from strangers acting as you. See [Safety](#safety-prompt-injection-from-web-content).
 
 ## Claude in Chrome vs DevTools MCP vs Playwright MCP
 
@@ -163,6 +176,10 @@ a statement about that vendor's judge until run data is public.
 - **WebMCP** adds a second trust problem: tools declared by a page are page-controlled input (see
   its [security questionnaire][webmcp-sec]).
 
+- **OpenCLI (documented tool, our reading on risk).** It reuses the user's real logged-in Chrome
+  sessions by design, so a prompt-injected agent or an untrusted adapter or plugin acts with those
+  accounts; the project's per-profile aliases and session leases limit tab sprawl, not trust.
+
 Operating rule (our reading): use an isolated profile, allow-list sites, and keep banking, health
 and credential flows away from any agent-driven browser. Cross-reference:
 [vulnerability landscape](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md).
@@ -179,6 +196,7 @@ and credential flows away from any agent-driven browser. Cross-reference:
 | [WebMCP repo][webmcp-gh], [spec source][webmcp-bs], [status][webmcp-status], [security][webmcp-sec], [Chrome docs][webmcp-chrome], [origin trial post][webmcp-ot] | WebMCP proposal and status |
 | [Atlas launch][atlas], [Atlas hardening][atlas-hard], [Gemini in Chrome][gem-chrome], [Comet launch][comet], [Comet page][comet-page] | Agentic browser state |
 | [browser-use][bu-gh], [Stagehand][stagehand-gh], [steel-browser][steel-gh] | Licence, stars, activity |
+| [OpenCLI][opencli-gh] | Licence, stars, release, README (extension + daemon, JSON contract, skills, plugins) |
 | [WebArena][webarena], [WebVoyager][webvoyager], [Online-Mind2Web][om-paper], [repo][om-gh], [BrowseComp][browsecomp] | Benchmarks |
 | [HAL][hal], [Steel aggregator][steel-lb] | Online-Mind2Web leaderboards |
 | [VisBrowse-Bench][visbrowse], [HyWe][hywe], [Veer][veer] | 2026 paper leads |
@@ -207,6 +225,7 @@ and credential flows away from any agent-driven browser. Cross-reference:
 [bu-gh]: https://github.com/browser-use/browser-use
 [stagehand-gh]: https://github.com/browserbase/stagehand
 [steel-gh]: https://github.com/steel-dev/steel-browser
+[opencli-gh]: https://github.com/jackwener/OpenCLI
 [webarena]: https://arxiv.org/abs/2307.13854
 [webvoyager]: https://arxiv.org/abs/2401.13919
 [om-paper]: https://arxiv.org/abs/2504.01382
