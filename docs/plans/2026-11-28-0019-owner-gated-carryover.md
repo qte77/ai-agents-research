@@ -112,6 +112,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N100~~ | ~~Fold in Help Center admin and governance content (owner 2026-11-29): managed settings, skills provisioning, Code Review, retention, cost~~ | agent | shipped (`CC-managed-settings-fleet-analysis.md`, `CC-skills-adoption-analysis.md`, `CC-github-actions-analysis.md`, `CC-web-auth-setup-analysis.md`, `CC-agentic-harness-patterns-analysis.md`, `CC-session-cost-analysis.md`) |
 | ~~N99~~ | ~~Fold in Help Center content on Cowork, Chrome and computer use (owner 2026-11-29)~~ | agent | shipped (`CC-cowork-plugins-enterprise-analysis.md`, `CC-chrome-extension-analysis.md`, `computer-use-agents-landscape.md`) |
 | ~~N101~~ | ~~Fold in the Gartner AST Magic Quadrant and Luxor Code Reviewer (owner 2026-11-29)~~ | agent | shipped (`agent-code-analysis-landscape.md`, `code-review-products-landscape.md`; gartner.com bot-blocked, so the MQ is cited through vendor landing pages) |
+| ~~N109~~ | ~~Add a layer above loop engineering to the prompt/context/harness/loop picture (owner 2026-11-29)~~ | agent | shipped (`agentic-engineering-disciplines-landscape.md` § Above the loop: named estate engineering as our own extension, with qte77, polyforge and office-forge as the partly dormant reference; the rings diagram stays as drawn) |
 
 Shared references:
 
