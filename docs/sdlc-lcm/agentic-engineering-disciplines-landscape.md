@@ -216,14 +216,12 @@ Where this knowledge base mentions or does the pattern. "Mentions" means the doc
 
 ## Skills and certifications
 
-CompTIA has announced a vendor-neutral certification for operating AI agents. All details are from CompTIA's own pages (read 2026-11-29); an exam page states what CompTIA plans to test, not that the skills are proven.
+What AI and agent credentials examine across certification bodies and platform vendors, including CompTIA AgentOps+ and SecAI+ and the Paul Jerimy chart, is compared in [ai-certifications-landscape.md][ai-certs]. CompTIA's adjacent credentials are listed here. All details are from CompTIA's own pages (read 2026-11-29); an exam page states what CompTIA plans to test, not that the skills are proven.
 
-- **[CompTIA AgentOps+][ct-agentops]** (exam AG0-001): listed as "Coming Q2 2027", so not yet released, and the page does not mention a beta (read 2026-11-29). Aimed at experienced DevOps, cloud and IT-operations staff; recommended experience is 3-4 years in such a role and 6-12 months of AI/ML exposure. Domains: agent architecture, deployment and configuration (30%); agent operations (25%); observability, performance and cost management (23%); governance, security and compliance (22%).
 - **[CompTIA DataAI][ct-dataai]** (DY0-001): launched 2024-07-25, for highly experienced data-science professionals; maths and statistics, modeling, machine learning, operations (read 2026-11-29).
 - **[CompTIA SecurityX][ct-securityx]** (CAS-005): senior security architecture and engineering. Its page cites AI as an emerging trend and lists generative AI under security-engineering automation, but it is not an AI-specific exam (read 2026-11-29).
 - **[CompTIA CloudNetX][ct-cloudnetx]** (CNX-001): network architecture, security and troubleshooting; its page does not mention AI, so it is adjacent, not AI-specific (read 2026-11-29).
-- **Where they sit:** CompTIA's [product-series post][ct-series] (2026-04-30) places DataAI, SecurityX and CloudNetX in the Xpert series and SecAI+ in the Expansion series; it does not place AgentOps+. Its [career-roadmap post][ct-roadmap] (2024-12-18) describes the career-path tool and names none of the AI certifications.
-- **[Paul Jerimy Security Certification Roadmap][pj-roadmap]**: a community-maintained chart of security certifications; source repo [PaulJerimy/SecCertRoadmapHTML][pj-repo], CC-BY-SA-4.0 per its LICENSE.txt, 1,233 stars, last push 2024-08-20 (read 2026-11-29). The page lists 481 certifications as of July 2024 and no AI-specific certification; the nearest entry is GIAC GMLE (machine-learning engineering).
+- **Where they sit:** CompTIA's [product-series post][ct-series] (2026-04-30) places DataAI, SecurityX and CloudNetX in the Xpert series and SecAI+ in the Expansion series; it does not place AgentOps+. Its [career-roadmap post][ct-roadmap] (2024-12-18) describes the career-path tool and names none of the AI certifications (both read 2026-11-29).
 
 ## Cross-References
 
@@ -269,9 +267,8 @@ CompTIA has announced a vendor-neutral certification for operating AI agents. Al
 | André Lindenberg — *Laws Instead of Diffs* (LinkedIn, 2026-09-19; `linkedin.com/pulse/laws-instead-diffs-andré-lindenberg-wxlmf`) | Design lens: proof-gated compiler as a harder Level-4 bet (LinkedIn — not link-checked) |
 | [bendlang/bend][bend-repo] | Apache-2.0, 23,165★ (`gh api`, 2026-09-30); proof-gated language, HN launch |
 | [Bend Hacker News thread][bend-hn] | 616 points/327 comments (2026-09-30); "vibecode all the laws" skepticism quoted |
-| [CompTIA AgentOps+][ct-agentops] · [DataAI][ct-dataai] · [SecurityX][ct-securityx] · [CloudNetX][ct-cloudnetx] | Exam pages: codes, status, domains (read 2026-11-29) |
+| [CompTIA DataAI][ct-dataai] · [SecurityX][ct-securityx] · [CloudNetX][ct-cloudnetx] | Exam pages: codes, status, domains (read 2026-11-29) |
 | [CompTIA product series][ct-series] · [career roadmap post][ct-roadmap] | First-party certification series and career-path tool (read 2026-11-29) |
-| [Paul Jerimy roadmap][pj-roadmap] · [repo][pj-repo] | Community security-cert chart; licence, stars, last push (read 2026-11-29) |
 | [Databricks — Guide to Agentic Systems and AI Agents][databricks-guide] | Vendor guidance: shadow period, test before scaling, regression tests before a model swap, named owner per workflow (read 2026-11-23) |
 | [Martin Kleppmann — AI and formal verification][kleppmann-sel4] | seL4: 8,700 LOC / 20 person-years / 200,000 Isabelle lines (2025-12-08) |
 | [AlphaCodium (arXiv 2401.08500)][alphacodium] | Flow engineering; Itamar Friedman / CodiumAI |
@@ -392,11 +389,9 @@ CompTIA has announced a vendor-neutral certification for operating AI agents. Al
 [simpliaxis-rings]: https://www.simpliaxis.com/resources/prompt-context-loop-harness-engineering
 [loop-study]: https://arxiv.org/abs/2608.21884
 [harness-survey]: https://arxiv.org/abs/2606.20683
-[ct-agentops]: https://www.comptia.org/en-us/certifications/agentops/
+[ai-certs]: ai-certifications-landscape.md
 [ct-dataai]: https://www.comptia.org/en-us/certifications/dataai/
 [ct-securityx]: https://www.comptia.org/en-us/certifications/securityx/
 [ct-cloudnetx]: https://www.comptia.org/en-us/certifications/cloudnetx/
 [ct-series]: https://www.comptia.org/en-us/blog/comptias-product-series-explained-the-roadmap-from-foundational-skills-to-expert-credentials/
 [ct-roadmap]: https://www.comptia.org/en-us/blog/plot-your-next-move-with-the-new-comptia-career-roadmap/
-[pj-roadmap]: https://www.pauljerimy.com/security-certification-roadmap/
-[pj-repo]: https://github.com/PaulJerimy/SecCertRoadmapHTML
