@@ -47,9 +47,7 @@ From the [Key Takeaways][takeaways] page (read 2026-11-29), paraphrased:
 - The sandbox-escape and multi-agent-attack claims are the report's own reading of reported
   incidents; they support, but do not replace, first-party evidence for any specific control. Our
   sandboxing coverage starts at [CC-sandboxing-analysis.md][sandboxing].
-- The software-development disruption claim is a high-level panel statement; our evidence-based
-  coverage of developer productivity sits in the
-  [disciplines landscape](../../sdlc-lcm/agentic-engineering-disciplines-landscape.md).
+- The software-development disruption claim is a high-level panel statement, not a measurement.
 - For threat and risk frameworks that map to these concerns, see
   [agentic attack surfaces][attack-surfaces] and the [NIST AI RMF section][nist-rmf].
 
