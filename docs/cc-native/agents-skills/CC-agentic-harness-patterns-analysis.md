@@ -227,6 +227,7 @@ Pattern taxonomist by trade: Kubernetes patterns -> Camel patterns -> Prompt pat
 - ["Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems" (arXiv 2604.14228)](https://arxiv.org/abs/2604.14228) — academic design-space analysis of CC's source (Liu et al., 2026); companion code: [VILA-Lab/Dive-into-Claude-Code](https://github.com/VILA-Lab/Dive-into-Claude-Code)
 - ["Applying Anthropic Primitives at Large Enterprises: Harness Paradigm for Knowledge Work" (arXiv 2608.20622)](https://arxiv.org/abs/2608.20622) — Salapa, 2026-08-20; harness-as-enterprise-infrastructure position paper
 - ["An Empirical Study of Harness Design for Coding Agents" (arXiv 2609.20804)](https://arxiv.org/abs/2609.20804) — Fan et al. (UMass Amherst / Zoom / Emory / UNC Charlotte), 2026-09-17; 176-setting component ablation study
+- [Harness Engineering: A Source-Code Study of Eleven Systems (arXiv 2609.00006)][barbaste-harness] — Barbaste et al.; abs page and HTML read 2026-11-29; second edition of an April 2026 study
 
 ## Security-Domain Application: Defending Code Reference Harness
 
@@ -303,6 +304,18 @@ It compares CC against a second system ("OpenClaw") to show how deployment conte
 
 [salapa-harness]: https://arxiv.org/abs/2608.20622
 [fan-harness-study]: https://arxiv.org/abs/2609.20804
+
+## Eleven-System Source-Code Study (arXiv 2609.00006)
+
+[Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents][barbaste-harness] (Barbaste, Darrigol, Vu, Wiltberger; abs page lists v1 as submitted 15 Jul 2026, with a 2609 ID; cs.SE, cross-list cs.MA) is a second, substantially expanded edition of an April 2026 study (the paper calls it "this study's April 2026 edition"); the abs page says the corpus grew from eight to eleven systems. We found no citation of the April edition elsewhere in this repository; its own arXiv ID is not known to us. Like the design-space paper above it works from source code, but across systems instead of one. The 83-page paper has no code link on its abs page or in the part of the text read (read 2026-11-29).
+
+- **Corpus:** Claude Code, Codex CLI, Gemini CLI, Mistral Vibe, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode and OpenClaw, with Omnigent analysed as a meta-harness contrast, not one of the eleven (read 2026-11-29).
+- **Structure:** each system is mapped to seven subsystems (agent loop, LLM integration, tools and actions, memory and context, safety and permissions, orchestration, extensibility; § 2.3), yielding 13 cross-cutting observations, a catalog of 29 design patterns, 18 design recommendations and a 90-line minimum-viable-harness scaffold (abstract; read 2026-11-29).
+- **Adoption counts (abstract):** SKILL.md skills lead MCP, 9 of 11 against 8 of 11, and ACP (not expanded in the text read) ships in six systems; the abstract also reports that no runtime imports a general-purpose agentic framework, and the text adds that none retrieves code with vector embeddings (read 2026-11-29). These are the authors' reading of source snapshots, not vendor statements.
+
+How it relates to this doc: the 29 patterns are the authors' own catalog and were not compared here against Ibryam's 12 above. For feature-by-feature vendor-doc comparison of the same tools, see the [Cross-Harness Matrix](#cross-harness-matrix-checked-2026-11-15), which rests on documentation, not source reading.
+
+[barbaste-harness]: https://arxiv.org/abs/2609.00006
 
 ## Cross-Harness Matrix (checked 2026-11-15)
 

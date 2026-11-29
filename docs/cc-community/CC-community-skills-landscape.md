@@ -9,7 +9,7 @@ validated_links_on: 2026-10-11
 
 ## Summary
 
-Nine community skill libraries demonstrate distinct models for packaging CC capabilities: gstack enforces cognitive mode-switching through role-locked skills, pm-skills delivers professional frameworks as installable plugins, claude-code-best-practice curates a knowledge index of CC patterns and open questions, claude-howto delivers example-driven learning with production-ready templates, superpowers enforces a complete TDD-driven development methodology with subagent orchestration, agent-skills encodes Google engineering practices across the full SDLC, caveman compresses agent output via telegraphic-speech intensity levels, and last30days fans out real-time social research across 14+ platforms with engagement-scored synthesis, and agent-native packages composable cross-agent meta-skills installed à la carte via the `@agent-native/skills` CLI. Two later additions (2026-09-30, scored against the [agent substrate rubric][rubric]): coleam00/excalidraw-diagram-skill (a single diagram-generation skill with no license file) and cloudflare/security-audit-skill (a six-phase audit skill with adversarial validation and a JSON-schema-verified findings trail — the strongest `Traceable` score in this set). A third addition (2026-10-06, not rubric-scored — every skills·* cell is already filled in the census, so a new row would not move one): cathrynlavery/diagram-design, an editorial diagram-generation skill (44 diagram types by live file count; the README tagline says 42) spanning five hosts (Claude Code, Codex, GitHub Copilot, Factory Droid, Pi). A fourth addition (2026-10-11, also not rubric-scored — a new diagram/illustration row does not move a filled skills census cell): wheresryan22/anatomy, a Claude Code Agent Skill that turns a technical idea into an audited, interactive isometric SVG/WebGL/3D figure of a real machine. A fifth (2026-11-14, not rubric-scored): GoogleChrome/modern-web-guidance, a browser-vendor skill that retrieves current web-platform guides on demand through a bundled CLI, packaged as plugins for Claude Code and other hosts. A sixth (2026-11-25, not rubric-scored): scottduncanai/pid-to-knowledge-graph, a single-domain skill that turns piping and instrumentation diagram (P&ID) PDFs into a process knowledge graph.
+Nine community skill libraries demonstrate distinct models for packaging CC capabilities: gstack enforces cognitive mode-switching through role-locked skills, pm-skills delivers professional frameworks as installable plugins, claude-code-best-practice curates a knowledge index of CC patterns and open questions, claude-howto delivers example-driven learning with production-ready templates, superpowers enforces a complete TDD-driven development methodology with subagent orchestration, agent-skills encodes Google engineering practices across the full SDLC, caveman compresses agent output via telegraphic-speech intensity levels, and last30days fans out real-time social research across 14+ platforms with engagement-scored synthesis, and agent-native packages composable cross-agent meta-skills installed à la carte via the `@agent-native/skills` CLI. Two later additions (2026-09-30, scored against the [agent substrate rubric][rubric]): coleam00/excalidraw-diagram-skill (a single diagram-generation skill with no license file) and cloudflare/security-audit-skill (a six-phase audit skill with adversarial validation and a JSON-schema-verified findings trail — the strongest `Traceable` score in this set). A third addition (2026-10-06, not rubric-scored — every skills·* cell is already filled in the census, so a new row would not move one): cathrynlavery/diagram-design, an editorial diagram-generation skill (44 diagram types by live file count; the README tagline says 42) spanning five hosts (Claude Code, Codex, GitHub Copilot, Factory Droid, Pi). A fourth addition (2026-10-11, also not rubric-scored — a new diagram/illustration row does not move a filled skills census cell): wheresryan22/anatomy, a Claude Code Agent Skill that turns a technical idea into an audited, interactive isometric SVG/WebGL/3D figure of a real machine. A fifth (2026-11-14, not rubric-scored): GoogleChrome/modern-web-guidance, a browser-vendor skill that retrieves current web-platform guides on demand through a bundled CLI, packaged as plugins for Claude Code and other hosts. A sixth (2026-11-25, not rubric-scored): scottduncanai/pid-to-knowledge-graph, a single-domain skill that turns piping and instrumentation diagram (P&ID) PDFs into a process knowledge graph. A seventh (2026-11-29, not rubric-scored): erkamyaman/unslop-anything, a rule-based detector for AI-looking UI and UX in app code.
 
 ## gstack (Garry Tan)
 
@@ -649,6 +649,37 @@ domain example rather than a recommendation. Related graph coverage:
 ontology-constrained extraction in
 [semantic-layers-data-catalog-landscape.md](../non-cc/infrastructure/semantic-layers-data-catalog-landscape.md#ontology-generation-and-ontology-constrained-extraction).
 
+## erkamyaman/unslop-anything
+
+**Repo**: [erkamyaman/unslop-anything][unslop-repo] | **Stars**: 565 (checked 2026-11-29) | **License**: MIT
+(`LICENSE` file) | **Release**: v3.3.0, 2026-11-29 (`gh api`, 2026-11-29)
+
+Despite the name, it targets AI-looking **user interfaces**, not AI-written prose: the repo description
+says it finds and fixes AI-looking UI and UX in mobile apps, web apps and websites. It is an Agent Skill
+(`SKILL.md`, an on-demand `reference/` folder and a detector script) that first looks at user friction
+and then runs a code detector.
+
+- **Detector.** The README says 33 rules (read 2026-11-29; the detector source defines 33 rule ids) that
+  read SwiftUI, UIKit, Compose, Android XML, React Native, Flutter, Ionic, React, Vue, Svelte, Astro, HTML,
+  CSS and Tailwind classes, with no model, network or dependencies. Examples: purple gradients, nested cards,
+  gradient text, emoji icons, unvirtualized lists, text that ignores the user's font size, missing alt text.
+  It reads code, not running screens, which the README itself lists as a limit.
+- **CI use.** `npx unslop-anything detect <paths> [--json]`. Exit code 2 means findings, 0 clean (source
+  and README, read 2026-11-29); exit 1 covers usage errors, unreadable files or nothing scanned (source).
+  `--fail-on critical|noticeable|minor` (default `minor`) sets the failing threshold; per the README no
+  rule is currently rated critical, so `critical` never fails a scan.
+- **Packaging.** Installed as a skill folder for Claude Code, Codex, Cursor, OpenCode, Gemini CLI and
+  GitHub Copilot, with `npx skills add`, or as a Claude Code plugin (`.claude-plugin/` with
+  `marketplace.json` and `plugin.json`; `/plugin marketplace add erkamyaman/unslop-anything`); a Codex
+  plugin manifest ships too.
+
+**Maturity.** Evidence is the project's own README: the "5,008,684 app reviews" it says the rules draw on
+is an unverified vendor claim, and no measured benefit or named independent users were found. At 565 stars
+it is below the 1,000-star bar in the
+[pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter); it is kept
+at the owner's request (2026-11-29) as a watch entry. Its deterministic-detector-plus-skill split is the
+useful pattern: the CI gate does not depend on a model.
+
 ## Cross-References
 
 - [CC-skills-adoption-analysis.md](../cc-native/agents-skills/CC-skills-adoption-analysis.md) — native skills format and adoption
@@ -695,6 +726,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [cathrynlavery/diagram-design][diagram-design] | Editorial diagram-design skill for Claude Code, Codex, Copilot, Droid, Pi — 44 types by live count, README tagline says 42 (73.7K stars, MIT; `gh api` checked 2026-11-26) |
 | [cursor/plugins pstack][pstack-repo] | Playbook-router skill pack (22 playbooks) for Cursor, installable in Claude Code (MIT; `gh api` 2026-11-20) |
 | [wheresryan22/anatomy][anatomy] | Isometric interactive figure-generation Agent Skill, audited geometry + screenshot verification loop (29.3K stars, MIT; `gh api` checked 2026-11-26) |
+| [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
 | [scottduncanai/pid-to-knowledge-graph][pidkg-repo] | P&ID-to-knowledge-graph Claude skill (431 stars, MIT, created and last pushed 2026-11-08; `gh api` checked 2026-11-26) |
 
 [agent-skills]: https://github.com/addyosmani/agent-skills
@@ -734,3 +766,4 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [mwg-docs]: https://developer.chrome.com/docs/modern-web-guidance
 [mwg-evals]: https://googlechrome.github.io/modern-web-guidance-src/
 [pidkg-repo]: https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph
+[unslop-repo]: https://github.com/erkamyaman/unslop-anything
