@@ -60,8 +60,8 @@ review; a session viewer records and replays past runs. Scored 2026-09-30 agains
 ### Static-analysis incumbents
 
 Rule-based code-quality platforms that teams often compare with the AI reviewers above. All
-statements are vendor-site claims, read 2026-11-29; none of them labels a feature GA or beta on the
-pages read, so status is unconfirmed.
+statements are vendor-site claims from the home or product pages read 2026-11-29; GA or beta
+status was not found on those pages, so it is unconfirmed.
 
 - **[CodeFactor][codefactor]:** automated review for GitHub and Bitbucket repositories. Its home page
   names no LLM or AI feature, only a "for Humans and AI" tagline; the "Autofix" badges there sit on
@@ -74,12 +74,13 @@ pages read, so status is unconfirmed.
   products (a remediation agent, an MCP server). Sonar's SAST and AI CodeFix angle is covered in
   [agent-code-analysis-landscape.md](../../sdlc-lcm/agent-code-analysis-landscape.md), not repeated here.
 - **[DeepSource][deepsource]:** presents itself as an AI code review platform: 5,000+ deterministic
-  rules plus an AI review agent, and an Autofix section whose page does not say whether the patches
-  are AI-generated.
+  rules plus an AI review agent, and an Autofix section of pre-generated patches whose page does not
+  say how they are produced (one sample check there is labelled "Autofix™ AI").
 - **Code Climate / [Qlty][qlty]:** Qlty is from the makers of Code Climate and offers a code-quality
-  and coverage platform with an open-source CLI and AI-generated fix suggestions. Whether Code
-  Climate's own quality product was retired in favour of Qlty is unverified: Code Climate's home page
-  no longer mentions it, and Qlty's docs only state the shared makers.
+  and coverage platform with a source-available CLI (Business Source License 1.1 per its LICENSE
+  file; the site calls it Fair Source) and AI-generated fix suggestions. Qlty's docs have a
+  "Migrating from Code Climate" section, but no page read states that Code Climate's quality product
+  was retired; Code Climate's home page now describes a different product.
 - **[CodeScene][codescene]:** technical-debt platform built on its CodeHealth metric, with a PR
   refactoring agent and a CodeHealth MCP server (offered as a free trial) for guarding AI-generated code.
 
