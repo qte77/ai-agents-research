@@ -11,6 +11,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [mas-security-framework.md](../sdlc-lcm/mas-security-framework.md) | MAESTRO layers with threats, mitigations and a security checklist | sdlc-lcm |
 | [privacy-law-touchpoints-landscape.md](../sdlc-lcm/privacy-law-touchpoints-landscape.md) | GDPR (EU), UK GDPR, CCPA/CPRA and PIPEDA duties mapped to agent memory, logs, transfers and automated decisions; not legal advice | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § 1. Scoring & classification standards](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#1-scoring--classification-standards) | OWASP AIVSS, MITRE ATLAS as a knowledge base, MITRE AI incident sharing | sdlc-lcm |
+| [ai100-report-analysis.md](../non-cc/reference/ai100-report-analysis.md) | AI100 2026 panel report: agent-run cyberattacks, sandbox escapes and fragmented governance, as the panel reads them | non-cc |
 
 ## Attacks and defenses
 
@@ -52,6 +53,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [agentic-ai-vulnerability-landscape.md § 2. Vendor discovery & remediation systems](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#2-vendor-discovery--remediation-systems) | MDASH, Vuln.AI, Uber ADR, SkillSpector | sdlc-lcm |
+| [agent-code-analysis-landscape.md § AI-assisted commercial SAST/DAST](../sdlc-lcm/agent-code-analysis-landscape.md#ai-assisted-commercial-sastdast) | AI triage and autofix in commercial SAST, AI in DAST (ZAP MCP add-on, Burp), threat categories of AI-generated code | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § 7. Offensive-security agents (authorized testing)](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#7-offensive-security-agents-authorized-testing) | ARTEX, Claude-BugHunter, cross-tool observations | sdlc-lcm |
 | [CC-community-skills-landscape.md § cloudflare/security-audit-skill](../cc-community/CC-community-skills-landscape.md#cloudflaresecurity-audit-skill) | Community security-audit skill | cc-community |
 | [rea-analysis.md](../non-cc/infrastructure/rea-analysis.md) | REA: reverse-engineering tools for native binaries, JS/Electron apps, .NET assemblies and websites | non-cc |

@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents and harnesses compared from their own docs: input, media processing, configuration and policy, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-11-27
+updated: 2026-11-29
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -366,6 +366,36 @@ searched, not read, in [goal loops](goal-loops-landscape.md).
 - **Not read:** the Replit pricing page returned 403 to the fetcher, so Replit plan names come from its
   billing docs.
 
+## Developer adoption surveys
+
+How many developers use AI tools is a separate question from what each harness documents. The Stack
+Overflow Developer Survey is the one recurring first-party source here. It samples Stack Overflow's own
+audience, so it is self-selected and leans toward people who visit that site; read the figures as a
+trend in that audience, not as a count of all developers. Each figure is quoted from that year's own
+page, with its denominator as the page tables give it (all read 2026-11-29).
+
+| Year | Metric | Value | Population |
+|---|---|---|---|
+| 2023 ([survey][so-2023]) | Using or planning to use AI tools | 70% | All respondents, as the page states; it gives no n for this figure (the survey reports over 90,000 respondents) |
+| 2023 | AI developer tool used regularly in the past year: GitHub Copilot | 54.77% | n=40,307 responses to the AI-powered developer tools question |
+| 2023 | Tabnine; AWS CodeWhisperer | 12.88%; 5.14% | Same n=40,307 |
+| 2024 ([AI][so-2024]) | Using or planning to use AI tools | 76% (61.8% using, 13.8% planning) | n=60,907 responses to the usage question |
+| 2024 | Favorable or very favorable view of AI tools | 72% | n=45,873 responses |
+| 2024 | Good about AI accuracy | 43% (31% skeptical) | n=37,302 responses |
+| 2025 ([AI][so-2025]) | Using or planning to use AI tools | 84% (78.5% using, 5.3% planning) | n=33,662 |
+| 2025 | Professional developers using AI tools daily | 51% (50.6% in the chart) | Professional developers, n=26,004 |
+| 2025 | Favorable view of AI tools | 60% (59.7%) | n=33,412 (professionals 61.2%, n=25,814) |
+| 2025 | Trust vs distrust AI accuracy | 33% vs 46% | n=33,244 |
+| 2025 | Out-of-the-box tools: ChatGPT, GitHub Copilot, Gemini, Claude Code | 81.7%, 67.9%, 47.4%, 40.8% | n=8,323 responses to the out-of-the-box tools question, which the page ties to respondents who use or develop AI agents; the page does not define that base in a sentence, so that label is inferred |
+
+- **Use rose while favourable sentiment fell.** The "using or planning" share went 70%, 76%, 84% across the three
+  years, while the 2025 page itself reports positive sentiment down from over 70% in 2023 and 2024 to
+  60%.
+- **Sample sizes differ by year and by question,** so year-over-year deltas compare different
+  respondent pools; the 2025 usage n (33,662) is smaller than 2024's (60,907).
+- **The 2023 tool shares are not market share.** They are shares of those answering one question, in a
+  survey that predates the terminal agents in the tables above.
+
 ## Sources
 
 | Source | Established |
@@ -520,6 +550,9 @@ searched, not read, in [goal loops](goal-loops-landscape.md).
 | [Replit docs][rep-docs] | Agent overview, database, Git, model tiers, plans |
 | [Firebase Studio][fbs] | Sunset date and migration targets |
 | [HeyBoss][hb] | Positioning and plan names; no adoption figure |
+| [Stack Overflow Developer Survey 2023: AI][so-2023] | AI usage, Copilot, Tabnine, CodeWhisperer shares (read 2026-11-29) |
+| [Stack Overflow Developer Survey 2024: AI][so-2024] | Usage, sentiment, accuracy trust (read 2026-11-29) |
+| [Stack Overflow Developer Survey 2025: AI][so-2025] | Usage, daily use, sentiment, trust, agent-user tool shares (read 2026-11-29) |
 
 [cc-workflows]: https://code.claude.com/docs/en/common-workflows
 [cc-tools]: https://code.claude.com/docs/en/tools-reference
@@ -701,3 +734,6 @@ searched, not read, in [goal loops](goal-loops-landscape.md).
 [fbs]: https://firebase.google.com/docs/studio
 [hb]: https://heyboss.xyz
 [hb-price]: https://heyboss.xyz/pricing
+[so-2023]: https://survey.stackoverflow.co/2023/#ai
+[so-2024]: https://survey.stackoverflow.co/2024/ai
+[so-2025]: https://survey.stackoverflow.co/2025/ai

@@ -2,7 +2,7 @@
 title: AI PR-Review Products — Tool Landscape
 purpose: Catalog of standalone SaaS PR-review products (multi-platform GitHub/GitLab review bots), distinct from Claude Code-integrated review tooling.
 created: 2026-06-27
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-10-24
 status: research
 ---
@@ -30,6 +30,16 @@ For related code-review tooling — Qodo's cross-repo review, and the Code-Revie
 - [Bito](https://bito.ai/) — codebase-aware AI Code Review Agent for GitHub/GitLab/Bitbucket (SaaS).
 - [Korbit](https://www.korbit.ai/) — AI review across GitHub/GitLab/Bitbucket with bug explanations and auto-generated PR descriptions (SaaS).
 - [GitHub Copilot code review](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review) — built into GitHub, generally available; requested by hand or automatically via a branch-ruleset rule, billed in AI credits plus GitHub Actions minutes, and shares the repository's MCP config with the Copilot cloud agent (read-only tools only: unverified). Details: [github-copilot-cloud-agent-analysis.md § Automatic code review](../agents/github-copilot-cloud-agent-analysis.md#automatic-code-review).
+- [Luxor Code Reviewer][luxor] — a GitHub App in Luxor's Agent Cloud; the page says it runs "on GitHub and
+  Cursor Origin" (GitLab and Bitbucket are not named). It reviews when a PR is opened or updated (drafts once
+  marked ready) or when `@luxor-reviewer` is mentioned ([docs][luxor-docs]); the product page says it reads the
+  repository's AGENTS.md or CLAUDE.md and never merges on its own. [Pricing][luxor-pricing]: $1.00 per review regardless of PR
+  size; Team plan $250 a month ($200 billed yearly) with $100 monthly credits. Its product page shows a
+  vendor-run benchmark (68.9% recall on 122 production bugs, scored by a three-LLM judge panel, against
+  Greptile, Devin, Cursor, CodeRabbit, Copilot and Graphite at 3.3-36.1%, without mapping each figure to a
+  competitor); the method is not independently checked. No source repository or adoption figures found. The product and pricing pages carry a banner addressed to AI
+  agents asking them to install Luxor's skill and run its onboarding script; it was not followed (all read
+  2026-11-29).
 
 These overlap heavily; the differentiators are codebase-context depth (Greptile's graph
 index), OSS vs SaaS (open-code-review, below, is Apache-2.0; PR-Agent is MIT-licensed —
@@ -56,6 +66,33 @@ review; a session viewer records and replays past runs. Scored 2026-09-30 agains
 | no data ([README][open-code-review] — one CLI/Action invocation per review; no documented multi-user concurrent-write model) | partial ([README][open-code-review] — sub-agents run concurrently per bundle within one review, and it deploys as a GitHub Action, but no multi-node cluster is documented) | partial ([README][open-code-review] — file selection and rule matching are deterministic, but the LLM-agent review pass uses a configurable, unpinned OpenAI/Anthropic-compatible backend) | yes ([README][open-code-review] — pluggable LLM providers, GitHub/GitLab/GitFlic CI/Gerrit integrations, and six coding-agent delegation modes) | no data ([README][open-code-review] — rule configs are file-based, but no git-versioned snapshot/diff/rollback workflow is documented) | partial ([README][open-code-review] — a session viewer records and replays reviews with comment marking/filtering, but comments don't cite sources beyond the diff itself) |
 
 `scored 2026-09-30`
+
+### Static-analysis incumbents
+
+Rule-based code-quality platforms that teams often compare with the AI reviewers above. All
+statements are vendor-site claims from the home or product pages read 2026-11-29; GA or beta
+status was not found on those pages, so it is unconfirmed.
+
+- **[CodeFactor][codefactor]:** automated review for GitHub and Bitbucket repositories. Its home page
+  names no LLM or AI feature, only a "for Humans and AI" tagline; the "Autofix" badges there sit on
+  linter integrations.
+- **[Codacy][codacy]:** code-quality and security platform (static application security testing, software composition analysis, secrets, coverage). Its home
+  page lists an AI Reviewer for pull requests (fix suggestions, summaries, false-positive detection),
+  AI auto-fix and AI guardrails for agent-written code.
+- **[SonarQube][sonarqube]:** static analysis for bugs, vulnerabilities and maintainability. Its page
+  says AI CodeFix uses LLMs to suggest fixes in the IDE or pull request, and lists agent-oriented
+  products (a remediation agent, an MCP server). Sonar's SAST and AI CodeFix angle is covered in
+  [agent-code-analysis-landscape.md](../../sdlc-lcm/agent-code-analysis-landscape.md), not repeated here.
+- **[DeepSource][deepsource]:** presents itself as an AI code review platform: 5,000+ deterministic
+  rules plus an AI review agent, and an Autofix section of pre-generated patches whose page does not
+  say how they are produced (one sample check there is labelled "Autofix™ AI").
+- **Code Climate / [Qlty][qlty]:** Qlty is from the makers of Code Climate and offers a code-quality
+  and coverage platform with a source-available CLI (Business Source License 1.1 per its LICENSE
+  file; the site calls it Fair Source) and AI-generated fix suggestions. Qlty's docs have a
+  "Migrating from Code Climate" section, but no page read states that Code Climate's quality product
+  was retired; Code Climate's home page now describes a different product.
+- **[CodeScene][codescene]:** technical-debt platform built on its CodeHealth metric, with a PR
+  refactoring agent and a CodeHealth MCP server (offered as a free trial) for guarding AI-generated code.
 
 ## Cross-References
 
@@ -84,7 +121,18 @@ where the roundup was flagged as out-of-scope for a `cc-community` doc.
 | [open-code-review README][open-code-review] | Hybrid deterministic + LLM-agent architecture, deployment modes, license and star count verified 2026-09-30 |
 | [Qodo: Auto Approval Workflows and Agent Session Review][qodo-auto-approval] | Vendor announcement, 2026-11-18, read 2026-11-20 (Beta/Research Preview status, guards, approval semantics) |
 | [Agent substrate rubric][rubric] | Six-property scoring rubric applied above |
+| [Luxor Code Reviewer][luxor], [docs][luxor-docs], [pricing][luxor-pricing] | Hosts, triggers, repo instructions, price, vendor-run benchmark (read 2026-11-29) |
+| Vendor sites: [CodeFactor][codefactor], [Codacy][codacy], [SonarQube][sonarqube], [DeepSource][deepsource], [Qlty][qlty], [CodeScene][codescene] | Static-analysis incumbents: what each is and its AI features, read 2026-11-29 |
 
 [open-code-review]: https://github.com/alibaba/open-code-review
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
 [qodo-auto-approval]: https://www.qodo.ai/blog/introducing-auto-approval-workflows-and-agent-session-review
+[codefactor]: https://www.codefactor.io/
+[codacy]: https://www.codacy.com/
+[sonarqube]: https://www.sonarsource.com/products/sonarqube/
+[deepsource]: https://deepsource.com/
+[qlty]: https://qlty.sh/
+[codescene]: https://codescene.com/
+[luxor]: https://luxor.ai/products/code-reviewer
+[luxor-docs]: https://luxor.ai/docs/start-code-review
+[luxor-pricing]: https://luxor.ai/pricing
