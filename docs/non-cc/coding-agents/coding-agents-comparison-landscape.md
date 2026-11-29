@@ -376,8 +376,8 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 
 | Year | Metric | Value | Population |
 |---|---|---|---|
-| 2023 ([survey][so-2023]) | Using or planning to use AI tools | 70% | All respondents; the page states no denominator (the survey reports over 90,000 respondents) |
-| 2023 | Most used AI developer tool: GitHub Copilot | 54.77% | n=40,307 responses to the AI-powered developer tools question |
+| 2023 ([survey][so-2023]) | Using or planning to use AI tools | 70% | All respondents, as the page states; it gives no n for this figure (the survey reports over 90,000 respondents) |
+| 2023 | AI developer tool used regularly in the past year: GitHub Copilot | 54.77% | n=40,307 responses to the AI-powered developer tools question |
 | 2023 | Tabnine; AWS CodeWhisperer | 12.88%; 5.14% | Same n=40,307 |
 | 2024 ([AI][so-2024]) | Using or planning to use AI tools | 76% (61.8% using, 13.8% planning) | n=60,907 responses to the usage question |
 | 2024 | Favorable or very favorable view of AI tools | 72% | n=45,873 responses |
