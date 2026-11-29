@@ -3,7 +3,7 @@ title: CC Official Plugins Landscape
 source: https://www.firecrawl.dev/blog/best-claude-code-plugins
 purpose: Catalog the official CC plugin ecosystem, assess coverage gaps in this research repo, and provide adoption guidance per plugin.
 created: 2026-03-12
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-10-18
 status: reference
 ---
@@ -124,13 +124,18 @@ The README names the classes covered as common web vulnerabilities: injection, X
 |---|---|
 | `SECURITY_GUIDANCE_DISABLE=1` | Turns the whole plugin off |
 | `ENABLE_PATTERN_RULES=0` | Turns off the pattern warnings |
-| `ENABLE_CODE_SECURITY_REVIEW=0` | Turns off both LLM reviews (Stop and commit/push) and the no-credentials notice |
+| `ENABLE_SECURITY_REMINDER=0` | Older name for `SECURITY_GUIDANCE_DISABLE=1` ([hook source][sg-hook-src]) |
+| `ENABLE_CODE_SECURITY_REVIEW=0` | Turns off both LLM reviews (Stop and commit/push) and the no-credentials notice; also skips the Agent SDK install (see below) |
 | `ENABLE_STOP_REVIEW=0` | Stop review only; the README suggests it for multi-agent or shared-worktree setups, where another agent can move `HEAD` between turns |
 | `ENABLE_COMMIT_REVIEW=0` | Commit/push review only |
 
+**Agent SDK bootstrap** ([bootstrap script][sg-sdk-src], [switch check][sg-base-src]): the commit and push review always runs on the Claude Agent SDK, and the Stop review does on cloud-provider and Claude apps gateway sign-ins (on the Anthropic API path it calls the API directly, see Credentials above). The SDK needs Python 3.10 or later; with an older hook Python, the plugin looks for a 3.10+ interpreter in well-known install locations. When the hooks' Python can't import the SDK, the plugin builds a venv at `~/.claude/security/agent-sdk-venv` (or under `SECURITY_WARNINGS_STATE_DIR`, or `CLAUDE_CONFIG_DIR/security`); the source calls it "a few hundred MB". The build is tried at every `SessionStart` and at most every 5 minutes from the `PostToolUse` hooks. A `pip install` gets 120 s; after one runs out of time the plugin waits an hour before trying again, after one is killed by a signal (for example out of memory) it waits 24 hours, and a build already in progress is left alone for 5 minutes. Once the venv imports the SDK, the bootstrap stops there. It is skipped entirely when `SECURITY_GUIDANCE_DISABLE=1` (also `true`, `yes` or `on`), `ENABLE_SECURITY_REMINDER=0` or `ENABLE_CODE_SECURITY_REVIEW=0` is set, or both `ENABLE_STOP_REVIEW=0` and `ENABLE_COMMIT_REVIEW=0`. The switches are read inside the hook scripts, so the hook processes still start ([hooks.json][sg-hooks] has no conditions) and then exit early.
+
 **Reported by another session (2026-11-22, one Codespace; not re-checked here)**: only the pattern warnings ran, with the log reporting no credentials for the LLM reviews; the per-prompt hook ran in under a second at the median, and its timeouts clustered on 2026-11-11 to 11-15. A later look at the local debug log (it rotates at 1 MB and then covered only about 15 minutes) showed 35 `UserPromptSubmit` runs taking 0.1 s to 20 s and no credentials line, so these figures are not confirmed. The snapshot works on a temporary copy of the git index, per the hook source.
 
-**Fit assessment**: **Adopt the pattern warnings; turn the LLM reviews on per repo.** Where no credentials reach the plugin, set `ENABLE_CODE_SECURITY_REVIEW=0`: the reviews can't run there, and the switch also drops the per-prompt untracked-file listing (the per-prompt baseline of tracked files still runs). Where several agents share a worktree, the README's switch is `ENABLE_STOP_REVIEW=0`, which keeps the commit and push reviews. Where the reviews do run, they catch multi-file issues that regexes miss, at the cost of a model call when a turn ends and one review per commit or push (Opus by default; set a cheaper model to spend less). It complements, not replaces, tests and SAST (the README's own limitation). The earlier version of this section described a `PreToolUse` hook that blocked edits on 9 patterns with no cost outside edits ([Firecrawl blog][firecrawl-blog]); v2.0.21 does none of these.
+**Observed here (2026-11-29, one Codespace, from the plugin's own log `~/.claude/security/log.txt` and file times; not a benchmark)**: earlier that day the SDK venv held only 36 KB and the SDK did not import (seen once, not re-checked). A `pip install` ran out of time at about 19:13 UTC; the SDK's files in the venv are dated about 19:20 UTC, inside the one-hour wait after a timeout, and how they got there isn't established. At 20:25 UTC the venv (442 MB, SDK 0.2.189) imported the SDK. The hook logs each `UserPromptSubmit` run with its baseline and untracked-listing times. Of 207 runs from 16:31 to 19:18 UTC, the median took 2.1 s, 56 took over 5 s and the slowest 25 s; the runs over 8 s were spread across the whole span, 13 of them between 19:08 and 19:18. From 19:54 UTC, after a gap in the log, the median run took 0.07 s and none took over 5 s. What caused the slow runs isn't established; the cost was not a fixed delay per prompt.
+
+**Fit assessment**: **Adopt the pattern warnings; turn the LLM reviews on per repo.** Where no credentials reach the plugin, set `ENABLE_CODE_SECURITY_REVIEW=0`: the reviews can't run there, and the switch also skips the Agent SDK venv and drops the per-prompt untracked-file listing (the per-prompt baseline of tracked files still runs). Where several agents share a worktree, the README's switch is `ENABLE_STOP_REVIEW=0`, which keeps the commit and push reviews. Where the reviews do run, they catch multi-file issues that regexes miss, at the cost of a model call when a turn ends and one review per commit or push (Opus by default; set a cheaper model to spend less). It complements, not replaces, tests and SAST (the README's own limitation). The earlier version of this section described a `PreToolUse` hook that blocked edits on 9 patterns with no cost outside edits ([Firecrawl blog][firecrawl-blog]); v2.0.21 does none of these.
 
 **Interaction with CC's bash layer**: the pattern layer covers edit tools only, not `Bash`; the `Bash` hooks start commit and push reviews and don't block commands. For blocking dangerous commands, use CC's permission model (`Bash(pattern:*)` syntax, see [CC-bash-mode-analysis.md](../configuration/CC-bash-mode-analysis.md)).
 
@@ -299,6 +304,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [security-guidance plugin README][sg-readme] — three layers, credentials, switches, privacy, review cost log (v2.0.21, 2026-11-22)
 - [security-guidance hooks.json][sg-hooks] — hook events, matchers and timeouts (v2.0.21, 2026-11-22)
 - [security-guidance hook script][sg-hook-src] — `UserPromptSubmit` baseline and untracked-snapshot gating (v2.0.21, 2026-11-22)
+- [security-guidance Agent SDK bootstrap][sg-sdk-src] — venv location and size, retry cooldowns, pip timeout (v2.0.21, read 2026-11-29)
+- [security-guidance switch check][sg-base-src] — which switches skip the SDK install (v2.0.21, read 2026-11-29)
 - Another session's report, 2026-11-22 — the plugin's local debug log and hook timings in one Codespace (not re-checked; see the section)
 - CC 2.1.302, this session, 2026-10-18 — observed that the installed `code-review` plugin's skill is listed separately as `code-review:code-review` alongside the bundled `code-review` skill
 
@@ -317,6 +324,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [sg-readme]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/README.md
 [sg-hooks]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/hooks.json
 [sg-hook-src]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/security_reminder_hook.py
+[sg-sdk-src]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/ensure_agent_sdk.py
+[sg-base-src]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/_base.py
 [labs-design]: https://www.anthropic.com/news/claude-design-anthropic-labs
 [cm-readme]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/README.md
 [cm-plugin-json]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/.claude-plugin/plugin.json
