@@ -3,7 +3,7 @@ title: Owner-gated carry-over from plans 0016 to 0018
 status: approved
 issue: "#1071"
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 Tracking issue: #1071 (kept from plan 0018). Successor to
@@ -19,6 +19,7 @@ checks all of it.
   (#1122 to #1148), release v0.29.0 (#1144), and the plan 0018 status tidy (#1149).
 - **Opened 2026-11-28** when the owner asked to close plan 0018 and move its open items on. It adds no
   new work: every row below is owner- or data-gated and came over unchanged.
+- **Shipped 2026-11-28 to 11-29 under this plan:** #1150 (M365 drift monitor watches the Copilot Managed Runtime pages), #1151 and #1154 (release steps live only in CONTRIBUTING; the Makefile and CHANGELOG point there), #1153 (preserved-thinking account rules re-read), #1155 and #1157 (reusable-workflow pins and their comments), and release v0.30.0 (#1156).
 - **In flight:** nothing.
 
 **Next:** nothing for an agent until the owner unblocks a row or names new work. Pending owner decisions
@@ -62,8 +63,8 @@ Lead defaults, applied unless the owner overrides them.
 
 | Topic | Default |
 |---|---|
-| Next release (minor) | On the owner's word. Waiting fragments: N89 to N91 and the follow-ups merged after v0.29.0. |
-| Link-check excludes for hosts that block the runner every week (akamai.com, splunk.com, kdnuggets.com, humansecurity.com) | No excludes; recheck locally and treat a failure outside the PR's diff as green (owner rule). |
+| Next release (minor) | On the owner's word. v0.30.0 shipped 2026-11-29 (#1156) with every fragment then waiting. |
+| Link-check excludes for hosts that block the runner every week (akamai.com, splunk.com, kdnuggets.com, humansecurity.com) | No excludes (owner decision 2026-11-29); recheck locally and treat a failure outside the PR's diff as green. |
 | Community coverage for non-Claude Code harnesses (deferred from plan 0018 N87) | Deferred: `cc-community/` holds Claude Code-only tools, so no doc owns it. Reopens as a row when the owner names a target doc. |
 | Tracker | #1071 stays the tracking issue. |
 
