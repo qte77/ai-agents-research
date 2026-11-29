@@ -64,16 +64,21 @@ not available on Team or Enterprise plans", with macOS 14 or later plus Accessib
 Recording permissions; the current page no longer uses the "research preview" label that the 2026-03-23
 release note used at launch ([release notes][claude-release-notes]). Access is per app, with fixed
 control tiers by app category (view only for browsers and trading platforms, click only for terminals
-and IDEs, full control for the rest; read 2026-11-19). The docs state that, unlike the sandboxed Bash
+and IDEs, full control for the rest). The docs state that, unlike the sandboxed Bash
 tool, it runs on your actual desktop. The support article [Let Claude use your computer in
 Cowork][claude-cowork-cu] says Claude tries connectors first, then a browser, and uses screen control
 only if neither works; it states there is no sandbox between Claude and your apps, and that background
-operation is the default on macOS 15 or later. For Team and Enterprise it says computer use is in beta,
+operation is the default on macOS 15 or later (a separate feature from the macOS 14 minimum above,
+not a conflict). For Team and Enterprise it says computer use is in beta,
 off until an owner turns it on, rolling out gradually, and works only in the new unified Claude
 experience (not in tasks started with the "Cowork" option, and not in Claude Code); the 2026-11-20
-release-notes entry confirms the beta, the unified-experience requirement and the gradual rollout. This does not conflict with the desktop docs, which describe the
-Code tab only (all read 2026-11-29). For the Cowork product and enterprise controls see the
+release-notes entry confirms the beta, the unified-experience requirement and the gradual rollout.
+This does not conflict with the desktop docs, which describe the Code tab only (all read 2026-11-29;
+the dropped label is an absence on the current pages). For the Cowork product and enterprise controls see the
 [Cowork enterprise analysis][cowork-ent].
+
+**Pointer only:** Claude in Chrome (browser extension) is a browser agent and is covered under the
+[browser-agents topic](browser-agents-landscape.md), not here.
 
 ## Other vendors
 

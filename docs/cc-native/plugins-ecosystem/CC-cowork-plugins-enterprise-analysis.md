@@ -8,7 +8,7 @@ validated_links_on: 2026-11-12
 status: hold
 ---
 
-**Details:** Rolling out across paid plans (not labelled generally available; checked 2026-11-26); "computer use" screen-interaction: the support article names no research-preview label for Pro, Max and Ultra and calls it beta on Team and Enterprise, where it works only in the unified experience (read 2026-11-29; see [computer-use landscape](../../non-cc/agents/computer-use-agents-landscape.md)); Plugin architecture in active rollout
+**Details:** Rolling out across paid plans (not labelled generally available; checked 2026-11-26); "computer use" screen-interaction: the support article uses no research-preview label for Pro, Max and Ultra (an absence on the current page) and calls it beta on Team and Enterprise, where it works only in the unified experience; the Claude Code desktop docs still say the Code tab's computer use is not available on Team or Enterprise (read 2026-11-29; see [computer-use landscape](../../non-cc/agents/computer-use-agents-landscape.md)); Plugin architecture in active rollout
 
 > **Disambiguation.** This doc covers Anthropic's own **Cowork**. **Microsoft Copilot Cowork** is a
 > different, Microsoft-branded product that Microsoft says it "integrated the technology behind
