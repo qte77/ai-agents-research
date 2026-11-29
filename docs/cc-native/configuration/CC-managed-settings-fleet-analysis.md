@@ -3,8 +3,8 @@ title: CC Managed Settings and Fleet Policy
 source: https://code.claude.com/docs/en/managed-settings
 purpose: "How an organization distributes Claude Code policy to a fleet of machines and cloud sessions: delivery channels, precedence, fail-closed startup, managed-only keys, and checking a policy is in force."
 created: 2026-11-20
-updated: 2026-11-20
-validated_links_on: 2026-11-20
+updated: 2026-11-29
+validated_links_on: 2026-11-29
 status: assess
 ---
 
@@ -99,6 +99,71 @@ that isn't valid JSON stops Claude Code from starting.
 - `claude doctor` lists dropped entries and, from v2.1.248, a `Managed settings (remote)` line with the
   fetch outcome.
 
+## Server-side policy: inference hooks (Enterprise)
+
+Managed settings are enforced on the device. **Inference hooks** enforce policy inside Anthropic's
+infrastructure instead, so they reach clients the device channels can't. They are unrelated to Claude
+Code's own [hooks][mods] despite the name. Per the Help Center, they are "generally available to Enterprise plans"
+and cover Claude, Claude Code, Cowork and the other Enterprise products; only Owners and Primary Owners
+turn them on ([overview][hc-inference-hooks], read 2026-11-29). The platform docs ([Inference hooks][pd-inference-hooks],
+read 2026-11-29) add the mechanics:
+
+- **Flow**: before inference, Anthropic POSTs the conversation transcript to an HTTPS "AI security
+  server" the organization or its vendor runs, signed per the Standard Webhooks spec, and waits for an
+  `allow` or `deny` verdict. Two events: `prompt`, and `tool_call` (only with "Validate tool calls" on).
+  A denied request never reaches the model.
+- **Failure handling**: the verdict timeout defaults to 5 seconds; on timeout or error the
+  organization's failure-handling setting either blocks the request or lets it through uninspected.
+  Sustained failures trip a circuit breaker that applies that setting to every request until the
+  server recovers.
+- **Rollout**: shadow mode (observe verdicts without blocking), a rollout percentage, and role
+  exclusions.
+- **Limits stated by the docs**: allow or deny only (no prompt rewriting or redaction); attachments
+  arrive as metadata plus extracted text, never raw bytes, so image-only content isn't inspected; system
+  prompts aren't sent; some claude.ai-internal tool calls and voice-mode calls can be missing; not
+  available on Amazon Bedrock or Google Cloud, or for Claude Platform (API) organizations.
+- **Versus the Compliance API**: hooks act inline before inference; the [Compliance API][web-auth-compliance]
+  retrieves activity after the fact.
+
+Typical uses are data loss prevention, real-time transcript archival and custom policy engines. The
+managed-settings channels above remain the way to lock Claude Code's local behavior.
+
+## Identity and roles (Team and Enterprise)
+
+Who an organization's managed policy applies to is set in the claude.ai admin console, outside the
+settings channels. Documented, read 2026-11-29:
+
+- **Custom roles (Enterprise)**: assigned to groups, and only members whose role is set to "Custom" are
+  governed by them. A role grants capabilities (chat, Claude Code, cloud sessions, fast mode, dynamic
+  workflows and others), eight admin-permission areas at No access, Can view or Can manage, connector
+  permissions (always allow, needs approval, blocked) and model access with optional effort caps.
+  Changes can take up to 15 minutes ([custom roles][hc-custom-roles]).
+- **Precedence**: across the four levels (platform override, organization toggle, role, the member's
+  own setting) the most restrictive wins, so an organization-level off switch can't be overridden by a
+  role. Across a member's several roles the result is the union: one role can't remove what another grants.
+- **Provisioning**: invite-only is the default; just-in-time (JIT) provisioning is on Team and
+  Enterprise and never removes members; SCIM directory sync is Enterprise only and provisions and
+  deprovisions from the identity provider (IdP). Group mappings set role and seat tier, and custom-role
+  groups sync from the IdP only under SCIM ([JIT and SCIM setup][hc-provisioning]). A sync shows a preview of
+  adds and removals first ([how SCIM sync works][hc-scim-sync]).
+
+The managed `disableWorkflows` key and the matching role capability are covered in
+[CC-dynamic-workflows-analysis.md § Disabling][workflows-disable]. The Help Center states that when
+both a managed setting and a role restrict workflows for a user, the more restrictive applies
+([Claude Code FAQ][hc-cc-faq], read 2026-11-29).
+
+## Usage analytics and contribution metrics
+
+Owners and Primary Owners on Team, plus Admins on Enterprise, see **Analytics > Claude Code** with a
+Usage tab (lines accepted, suggestion accept rate, activity trends, per-user totals with CSV export,
+daily refresh) and a Value tab (estimated productivity lift, cost per commit, annual value, with
+adjustable inputs). Contribution metrics are labelled a public beta (read 2026-11-29): they correlate
+Claude Code sessions with GitHub pull requests and commits through the Claude GitHub App, need GitHub
+Cloud, and are unavailable to Console users and to organizations with zero data retention (ZDR). Claude Code
+2.0.28 is the first version that reports ([usage analytics][hc-analytics]). Programmatic access and telemetry
+export are in [CC-monitoring-telemetry-analysis.md][telemetry-cost]; the Analytics permission area for custom roles is
+view-only.
+
 ## Fleet scope: what this doesn't give you
 
 Managed settings distribute **policy**, not an inventory. The pages read for this doc describe no
@@ -130,6 +195,13 @@ Microsoft, Salesforce, MCP Registry; MCP = Model Context Protocol), see
 | [Configure server-managed settings][cc-server-managed] | Plans and roles, group configurations, fetch and cache behavior, `forceRemoteSettingsRefresh`, limits (read 2026-11-20) |
 | [Set up Claude Code for your organization][cc-admin-setup] | Admin checklist: what to enforce, usage visibility, verification (read 2026-11-20) |
 | [Agent view][cc-agent-view] | `claude agents`, research preview, local background sessions, `disableAgentView` (read 2026-11-20) |
+| [Inference hooks overview][hc-inference-hooks] | Help Center: Enterprise availability, Owner-only enablement, scope across products (read 2026-11-29) |
+| [Inference hooks (platform docs)][pd-inference-hooks] | Events, verdicts, timeout, failure handling, rollout modes, limits (read 2026-11-29) |
+| [Manage custom roles on Enterprise plans][hc-custom-roles] | Capabilities, admin permissions, precedence, additive roles (read 2026-11-29) |
+| [Set up JIT or SCIM provisioning][hc-provisioning] | Provisioning modes, plan availability, group mappings (read 2026-11-29) |
+| [How SCIM sync works][hc-scim-sync] | Sync triggers and preview (read 2026-11-29) |
+| [Claude Code usage analytics][hc-analytics] | Usage and Value tabs, contribution metrics beta, requirements (read 2026-11-29) |
+| [Claude Code FAQ][hc-cc-faq] | Dynamic-workflows controls and precedence (read 2026-11-29) |
 | [anthropics/claude-code MDM examples][cc-mdm-examples] | Starter templates for Jamf, Iru, Intune and Group Policy |
 
 [cc-managed]: https://code.claude.com/docs/en/managed-settings
@@ -142,6 +214,15 @@ Microsoft, Salesforce, MCP Registry; MCP = Model Context Protocol), see
 [cowork-enterprise]: ../plugins-ecosystem/CC-cowork-plugins-enterprise-analysis.md
 [agent-identity]: ../../sdlc-lcm/agent-identity-auth-landscape.md
 [cc-mdm-examples]: https://github.com/anthropics/claude-code/tree/main/examples/mdm
+[hc-inference-hooks]: https://support.claude.com/en/articles/16059458-inference-hooks-overview
+[pd-inference-hooks]: https://platform.claude.com/docs/en/manage-claude/inference-hooks
+[hc-custom-roles]: https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans
+[hc-provisioning]: https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning
+[hc-scim-sync]: https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations
+[hc-analytics]: https://support.claude.com/en/articles/12157520-claude-code-usage-analytics
+[hc-cc-faq]: https://support.claude.com/en/articles/12386420-claude-code-faq
+[web-auth-compliance]: ../ci-remote/CC-web-auth-setup-analysis.md#compliance-api
+[workflows-disable]: ../agents-skills/CC-dynamic-workflows-analysis.md#disabling
 [env-precedence]: CC-env-vars-reference.md#configuration-methods
 [perm-bypass]: ../sandboxing/CC-permissions-bypass-analysis.md
 [mods]: ../plugins-ecosystem/CC-mods-function-hooks-analysis.md
