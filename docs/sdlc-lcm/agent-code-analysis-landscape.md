@@ -3,7 +3,7 @@ title: Agent Code Analysis Landscape — SCA & DCA for AI Coding Agents
 purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in both directions (of agent code, and by agents), the tooling, the CI matrix and sandboxing as an analysis boundary.
 status: assess
 created: 2026-07-23
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-11-12
 ---
 
@@ -71,6 +71,47 @@ that static checkers "miss 17%" of vulnerable versions, a reason to pair rules l
 exploit-based tests. _Our reading:_ name the project's authorization checks and validators in CLAUDE.md
 or rules files, and fix or flag vulnerable sibling code the agent may copy. Predecessor: A.S.E 1.0
 (`Tencent/AICGSecEval`).
+
+### AI-assisted commercial SAST/DAST
+
+Analyst view: Forrester's blog announcing its SAST Wave and buyer's guide ([Worthington, 2026-01-05][forrester-sast])
+says modern SAST products use AI to triage and prioritise flaws and to suggest fixes, and that a few
+vendors are starting to use SAST for OWASP Top 10 LLM flaws. It names ten evaluated vendors (Black Duck, Checkmarx,
+GitHub, GitLab, HCLSoftware, Mend.io, OpenText, Snyk, Sonar, Veracode). The ranking is in the paywalled report, which
+we did not read, so no leaders are named here.
+
+**AI autofix** (documented at each vendor's own docs, read 2026-11-29; none benchmarked here, and all
+vendors tell the reader to review the output). GitHub's Copilot Autofix is in the [CodeQL row](#1-static-analysis-sca--analyzing-agent-code) above.
+
+- **Veracode Fix** ([docs][veracode-fix]) — AI patches for SAST findings (IDE and CLI) and SCA findings (CLI and source-control
+  integration); the page carries no GA or beta label (read 2026-11-29).
+- **Snyk Agent Fix** ([docs][snyk-fix], formerly DeepCode AI Fix) — an LLM drafts fixes for Snyk Code findings and Snyk rescans each candidate;
+  the page carries no GA or beta label (read 2026-11-29).
+- **SonarQube AI CodeFix** ([docs][sonar-codefix]) — LLM-proposed fixes for a select set of rules; the 2026.1 Server docs
+  say it is limited to the Enterprise and Data Center editions and give no GA or early-access label
+  (read 2026-11-29; a "latest" page seen in search described early access, so status is unconfirmed).
+- **Semgrep Multimodal** ([docs][semgrep-ai], the docs' current name for the AI features once called Assistant) — AI triage,
+  remediation guidance and Autofix that opens a pull request; only noise filtering and upgrade guidance are marked beta (read 2026-11-29).
+- **False-positive reduction, research:** in an industrial study at Tencent ([arXiv 2601.18844][fp-llm]), 328 of 433 alarms from
+  one static analysis tool were false positives (about 76%, our arithmetic from the abstract; one tool and three bug types, so no general rate),
+  and hybrid LLM-plus-static approaches removed 94-98% of the false positives while keeping high recall (paper-reported).
+
+**AI in DAST** (first-party docs, read 2026-11-29; a vendor listicle was the lead and is not cited):
+
+- **OWASP ZAP** — the ZAP MCP add-on lets AI assistants run spiders and active scans and read alerts; the
+  [announcement][zap-mcp] (Bennetts, 2026-04-02) labels it alpha, so the interface may change.
+- **Burp Suite** — [AI features][burp-ai] cover agentic testing in Professional (Burp AT) and AI assistance for scanning and login
+  recording in Burp Suite DAST; the page shows no beta label (read 2026-11-29), though a separate DAST page seen in search says limited-access beta.
+
+### Threat categories of AI-generated code
+
+Three categories recur; each is owned by a source already here or cited below.
+
+- **Hallucinated packages (slopsquatting):** [Spracklen et al.][pkg-halluc] generated 576,000 code samples with 16 models and
+  report hallucinated package names in at least 5.2% of commercial-model and 21.7% of open-source-model outputs (paper-reported);
+  an attacker can register such a name. garak's `packagehallucination` probe (§2) tests for it.
+- **Insecure patterns:** generated code can work yet be exploitable; see the A.S.E 2.0 findings above.
+- **Hardcoded secrets and malicious packages:** the scan targets of [Semgrep Guardian][guardian-blog] in the table above.
 
 ## 2. Dynamic Analysis (DCA) — observing agent behavior at runtime
 
@@ -199,6 +240,10 @@ synthesis opportunity, not an existing CC feature.
   `mas-security-framework.md`). The corpus does not yet cite this list by name; new
   agent-analysis work should reference it directly. _(The 10 category names are behind a
   gated report PDF and are not enumerated here — verify at source.)_
+- **OWASP Gen AI Security Project solution taxonomy** ([SAST/DAST/IAST category][owasp-tax]) — a
+  directory-style listing of solutions whose entries read like vendor-supplied descriptions. The page states no submission
+  or vetting process and no endorsement (read 2026-11-29), so treat it as a lead list, not a ranking. The project's
+  [solutions initiative][owasp-init] describes a maintained directory and landscape guides.
 - Precursor: OWASP ASI **"Agentic AI — Threats and Mitigations"** v1.0 (2025-02-17), a
   threat-modeling reference rather than a ranked top-10.
 - MITRE ATLAS + OWASP AIVSS — the scoring/taxonomy layer, in
@@ -241,6 +286,11 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [OWASP Top 10 for Agentic Applications 2026][owasp-agentic-top10] | Ranked agentic-risk list, 2025-12-09 (distinct from MAESTRO / LLM Top 10; categories not enumerated here) |
 | [GitLab application security][gitlab-appsec] · [GitHub code scanning][gh-codescan] · [Forgejo Actions][forgejo-actions] | CI-forge SCA/DCA capability, verified per forge |
 | [NVIDIA/SkillSpector][skillspector] | Repo, LICENSE (Apache-2.0), star count (`gh api`, 2026-10-06) — moved from "unverified secondary source" to first-party |
+| [Forrester SAST Wave blog][forrester-sast] | Analyst view of AI in SAST; ten evaluated vendors (read 2026-11-29) |
+| [Veracode Fix][veracode-fix] · [Snyk Agent Fix][snyk-fix] · [SonarQube AI CodeFix][sonar-codefix] · [Semgrep Multimodal][semgrep-ai] | AI autofix, vendor docs (read 2026-11-29) |
+| [ZAP MCP add-on][zap-mcp] · [Burp AI features][burp-ai] | AI in DAST, first-party (read 2026-11-29) |
+| [OWASP solution taxonomy][owasp-tax] · [solutions initiative][owasp-init] | Vendor-description directory; no stated vetting |
+| [arXiv 2601.18844][fp-llm] · [arXiv 2406.10279][pkg-halluc] | LLM false-positive reduction; package hallucination rates |
 
 [iclr-formalize]: https://iclr.cc/virtual/2026/10016279
 [codeql]: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
@@ -265,3 +315,14 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [skillspector]: https://github.com/NVIDIA/SkillSpector
 [skillspector-vuln]: agentic-ai-vulnerability-landscape.md#nvidia-skillspector--agent-skill-security-scanner
 [ase2]: https://arxiv.org/abs/2611.06294
+[forrester-sast]: https://www.forrester.com/blogs/announcing-the-forrester-wave-static-application-security-testing-solutions-and-buyers-guide-ai-brings-opportunity-to-sast-solutions/
+[veracode-fix]: https://docs.veracode.com/r/About_Veracode_Fix
+[snyk-fix]: https://docs.snyk.io/scan-with-snyk/snyk-code/manage-code-vulnerabilities/fix-code-vulnerabilities-automatically
+[sonar-codefix]: https://docs.sonarsource.com/sonarqube-server/2026.1/ai-capabilities/ai-codefix
+[semgrep-ai]: https://docs.semgrep.dev/semgrep-assistant/overview
+[zap-mcp]: https://www.zaproxy.org/blog/2026-04-02-zap-mcp-server/
+[burp-ai]: https://portswigger.net/burp/documentation/ai-features
+[owasp-tax]: https://genai.owasp.org/solution-taxonomy/sast-dast-iast/
+[owasp-init]: https://genai.owasp.org/initiatives/ai-security-solutions/
+[fp-llm]: https://arxiv.org/abs/2601.18844
+[pkg-halluc]: https://arxiv.org/abs/2406.10279
