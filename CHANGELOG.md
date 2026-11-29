@@ -13,6 +13,26 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.30.0] - 2026-11-29
+
+### Added
+
+- CC web auth: headless sign-in and billing rows for Cline, Aider, Amp, Windsurf (Devin Desktop) and Pi in the other-coding-CLIs table, read from vendor docs 2026-11-28 (plan 0018 N89).
+
+### Changed
+
+- Cross-Harness Matrix: re-checked the "not documented" cells for OpenCode sandbox, Aider sandbox, hooks, skills and subagents, and Amp local sandbox against each vendor's whole docs site and repository (read 2026-11-28); OpenCode's sandbox cell now cites its repository security policy; nine harness docs link the matrix.
+
+- Microsoft 365 Copilot analysis, Managed Runtime section: Lovable relation, nine admin pages (governance, roles, inventory, monitoring, security and compliance, licensing and credits, admin FAQ, architecture) and the dropped Learn preview notices, read 2026-11-28 (plan 0018 N91).
+
+- M365 drift monitor: watches nine Copilot Managed Runtime entries (overview, admin overview, security, licensing FAQ, credits, security and compliance, governance connector and MCP-server counts, Lovable setup), each with a verbatim quote and its current `ms.date`.
+
+- `Makefile`: the release comment points to CONTRIBUTING "Release & Changelog" instead of repeating the steps, which had gone stale (the Release is published by `release.yaml`, not a manual dispatch).
+
+- `CHANGELOG.md`: a line under the header points to CONTRIBUTING § Release & Changelog for fragments and releases.
+
+- `CC-prompt-caching-behavior.md` § Preserved thinking: account rules re-read 2026-11-29. "Readable again on the original account" is now attributed to the docs ("works the same way" as a model switch, with the full history sent); the "no longer in good standing" exception is added; a second sighting of the Claude Code notice (2026-11-28) records that the session carried on, and that switching back was not tested.
+
 ## [0.29.0] - 2026-11-28
 
 ### Added
