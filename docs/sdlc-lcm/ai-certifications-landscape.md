@@ -28,7 +28,8 @@ buyer's guide.
 
 For the broader security-certification chart see Paul Jerimy's [Security Certification Roadmap][jerimy-site]
 (repo [pauljerimy/SecCertRoadmapHTML][jerimy-repo], licence CC BY-SA 4.0 per its LICENSE.txt, last push
-2024-08-20, read 2026-11-29); nothing is copied from it.
+2024-08-20, read 2026-11-29); its page lists 481 certifications as of July 2024, none AI-specific (the
+nearest is GIAC GMLE). Nothing is copied from it.
 A community fork, [N1ckw1ck/CybersecCerts-Mapping][n1ck-repo] (CC BY-SA 4.0, 2 stars), updates the chart
 for 2026: its changelog reaches v2.0.6 on 2026-10-26 and its chart file lists 478 certifications. Its AI
 entries are GIAC Machine Learning Engineer and Mile2 C)AICSO; the chart file has no SecAI+, AIGP or AAISM
@@ -39,7 +40,7 @@ entry (read 2026-11-29).
 | Credential (code) | Kind and status (read 2026-11-29) | Agent-related content | Domain weights |
 |---|---|---|---|
 | CompTIA SecAI+ (CY0-001) | Exam (delivery not stated on the page); launched 2026-02-17 | No agent topic named. Closest: defending AI-driven threats and "Integrate GRC into AI projects" | Basic AI concepts 17%, Securing AI systems 40%, AI-assisted security 24%, AI governance, risk and compliance 19% |
-| CompTIA AgentOps+ (AG0-001) | Announced; "Coming Q2 2027"; a draft objectives preview is linked | Deploying and running agents in production: single and multi-agent design, MCP servers and OpenAPI tools, retrieval-augmented generation (RAG), policy as code and emergency stop, agent identity and secrets, OpenTelemetry tracing, CI/CD with evaluation gates, incident response | Architecture, deployment and configuration 30%, Governance, security and compliance 22%, Observability, performance and cost 23%, Agent operations 25% |
+| CompTIA AgentOps+ (AG0-001) | Announced; "Coming Q2 2027"; a draft objectives preview is linked | Aimed at experienced DevOps, cloud and IT-operations staff (3-4 years in role, 6-12 months of AI/ML exposure). Deploying and running agents in production: single and multi-agent design, MCP servers and OpenAPI tools, retrieval-augmented generation (RAG), policy as code and emergency stop, agent identity and secrets, OpenTelemetry tracing, CI/CD with evaluation gates, incident response | Architecture, deployment and configuration 30%, Governance, security and compliance 22%, Observability, performance and cost 23%, Agent operations 25% |
 | CompTIA AI Agent Essentials | Course with a CompCert assessment (not a proctored exam); no launch date on the page | Agent workflows, autonomy and tool use, memory, least-privilege tool access, human review, testing and monitoring; aimed at non-technical and lightly technical roles | None published |
 | IAPP AIGP | Exam (delivery not stated on the page); Body of Knowledge v2.1 effective 2026-02-02 (approved 2025-09-09) | Scope names generative and agentic AI; Domain IV lists agentic architectures among deployment options to weigh | Published as question ranges: I 16-20, II 19-23, III 21-25, IV 21-25 (domains: foundations; laws and frameworks; governing development; governing deployment and use) |
 | ISACA AAIA, AAISM, AAIR | Add-ons that require an existing credential (AAISM: active CISM or CISSP; AAIA: active CISA or a qualified designation; AAIR also accepts proven IT-risk or advisory experience); available; the AAISM content outline updates on 2027-05-18 | No page mentions agents or LLMs | None on pages. Domains only, e.g. AAISM: governance and programme management, AI technologies and controls, AI risk management |
@@ -112,6 +113,8 @@ missing from a page is not proof it is absent from the exam.
 
 ## Cross-references
 
+- CompTIA's adjacent credentials (DataAI, SecurityX, CloudNetX) and its series placement:
+  [Skills and certifications][disciplines-certs].
 - Microsoft's agent credentials (AI-103 in context, AB-620, AB-100, AI-500): [Microsoft 365 Copilot,
   training and certification][ms-certs]. GitHub's GH-600: [GitHub certifications][gh-certs].
 - Frameworks these exams cite for agent threats and controls (MAESTRO, MITRE ATLAS, NIST AI RMF):
@@ -165,6 +168,7 @@ IBM, Oracle. The GIAC and Linux Foundation catalogues were read in part only.
 [csa-agentic]: https://labs.cloudsecurityalliance.org/agentic/agentic-taise-body-of-knowledge-v1/
 [aws-guide]: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html
 [aws-d2]: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain2.html
+[disciplines-certs]: agentic-engineering-disciplines-landscape.md#skills-and-certifications
 [aws-cert]: https://aws.amazon.com/certification/certified-generative-ai-developer-professional/
 [ms-certs]: ../non-cc/agents/microsoft-365-copilot-analysis.md#training-and-certification
 [gh-certs]: ../non-cc/agents/github-copilot-cloud-agent-analysis.md#github-certifications

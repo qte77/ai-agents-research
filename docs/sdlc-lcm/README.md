@@ -30,6 +30,7 @@ Lifecycle management specs for the qte77 coding agent ecosystem.
 | [github-platform-capabilities-analysis.md](github-platform-capabilities-analysis.md) | GitHub's own platform by plan tier: Actions, Codespaces and dev containers, rulesets, org and enterprise features, agent surfaces |
 | [agentic-sdlc-patterns.md](agentic-sdlc-patterns.md) | Emerging patterns: ADLC, Agentic SDLC, Spec-Driven Development |
 | [agentic-engineering-disciplines-landscape.md](agentic-engineering-disciplines-landscape.md) | Synthesis: "-engineering" disciplines (prompt→spec) + "-driven-dev" methodologies (TDD→EDD→SDD) in a five-layer credo stack |
+| [ai-certifications-landscape.md](ai-certifications-landscape.md) | AI and agent credentials compared: what CompTIA, IAPP, ISACA, GIAC, LF, CSA, AWS, Microsoft, NVIDIA, Databricks, Anthropic and OpenAI examine about agents; dated launches; trajectory |
 | [goal-tracking-attribution-landscape.md](goal-tracking-attribution-landscape.md) | Top-down goals → bottom-up attribution: the goal→spec→build→learning loop, qte77-estate worked examples, and the commercial OKR/PM baseline |
 | [multi-agent-onboarding-outlook.md](multi-agent-onboarding-outlook.md) | Multi-agent support: CC, Kiro, Cursor, Gemini CLI, AGENTS.md convergence |
 | [mas-design-principles.md](mas-design-principles.md) | MAS design principles from 12-Factor Agents, Anthropic harnesses, PydanticAI |
