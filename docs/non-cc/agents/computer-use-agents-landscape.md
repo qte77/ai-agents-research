@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-11-27
+updated: 2026-11-29
 validated_links_on: 2026-11-19
 status: reference
 ---
@@ -58,21 +58,22 @@ latency, coordinate hallucination, weak scrolling, spreadsheet interaction and n
 known limitations, and say not to use it for tasks needing perfect precision without human
 oversight.
 
-**Claude Desktop (documented, research preview).** The [Claude Code desktop docs][claude-desktop]
-call computer use a "research preview" on macOS and Windows for Pro, Max and Ultra plans, not
-available on Team or Enterprise, off by default, with macOS 14 or later plus Accessibility and
-Screen Recording permissions. Access is per app, with fixed control tiers by app category (view
-only for browsers and trading platforms, click only for terminals and IDEs, full control for the
-rest). The docs state that, unlike the sandboxed Bash tool, it runs on your actual desktop. The
-support article [Let Claude use your computer in Cowork][claude-cowork-cu] says Claude tries
-connectors first, then a browser, and uses screen control only if neither works; it also states
-there is no sandbox between Claude and your apps, that Team and Enterprise do not have computer
-use, and that background-window operation needs macOS 15 or later (a separate feature from the
-macOS 14 minimum above, not a conflict). For the Cowork product and enterprise controls see the
+**Claude Desktop (documented, read 2026-11-29).** The [Claude Code desktop docs][claude-desktop] say
+computer use in the Code tab is available on macOS and Windows for Pro, Max and Ultra plans and "is
+not available on Team or Enterprise plans", with macOS 14 or later plus Accessibility and Screen
+Recording permissions; the current page no longer uses the "research preview" label that the 2026-03-23
+release note used at launch ([release notes][claude-release-notes]). Access is per app, with fixed
+control tiers by app category (view only for browsers and trading platforms, click only for terminals
+and IDEs, full control for the rest; read 2026-11-19). The docs state that, unlike the sandboxed Bash
+tool, it runs on your actual desktop. The support article [Let Claude use your computer in
+Cowork][claude-cowork-cu] says Claude tries connectors first, then a browser, and uses screen control
+only if neither works; it states there is no sandbox between Claude and your apps, and that background
+operation is the default on macOS 15 or later. For Team and Enterprise it says computer use is in beta,
+off until an owner turns it on, rolling out gradually, and works only in the new unified Claude
+experience (not in tasks started with the "Cowork" option, and not in Claude Code); the 2026-11-20
+release-notes entry says the same. This does not conflict with the desktop docs, which describe the
+Code tab only (all read 2026-11-29). For the Cowork product and enterprise controls see the
 [Cowork enterprise analysis][cowork-ent].
-
-**Pointer only:** Claude in Chrome (browser extension) is a browser agent and is covered under the
-[browser-agents topic](browser-agents-landscape.md), not here.
 
 ## Other vendors
 
@@ -213,10 +214,11 @@ strongly as for screen agents.
 | Source | Content |
 | ------ | ------- |
 | [Claude computer use tool docs][claude-cu] | Versions, models, headers, limits, security (read 2026-11-19) |
-| [Claude Code desktop docs][claude-desktop] | Desktop computer use: research preview, plans, macOS 14, permission tiers, not sandboxed |
+| [Claude Code desktop docs][claude-desktop] | Desktop computer use: Code tab plans (not Team or Enterprise), macOS 14, permission tiers, not sandboxed (read 2026-11-29) |
 | [agent-desktop][agent-desktop] | Accessibility-tree desktop CLI; latest release v1.3.1 published 2026-11-13 (GitHub API, 2026-11-19) |
+| [Claude Help Center release notes][claude-release-notes] | 2026-03-23 launch entry and 2026-11-20 Team and Enterprise beta entry (read 2026-11-29) |
 | [Cowork enterprise analysis][cowork-ent] | Existing corpus coverage of Cowork |
-| [Let Claude use your computer in Cowork][claude-cowork-cu] | Desktop computer use, permissions, no-sandbox statement |
+| [Let Claude use your computer in Cowork][claude-cowork-cu] | Desktop computer use, permissions, no-sandbox statement, Team and Enterprise beta (read 2026-11-29) |
 | [MCP for Blender][blender-mcp] | Socket add-on, nine tools, code-execution and socket warnings, telemetry defaults (README; GitHub API 2026-11-24) |
 | [Bonsai docs][bonsai-docs] · [IfcOpenShell][ifcopenshell] | Bonsai Studio as the IFC authoring add-on; licences from the `COPYING` files; release `bonsai-0.9.0` (GitHub API 2026-11-24) |
 | [Bonsai_mcp][bonsai-mcp] · [ifc-bonsai-mcp][ifc-bonsai-mcp] | Community IFC MCP bridges (READMEs; GitHub API 2026-11-24) |
@@ -233,6 +235,7 @@ strongly as for screen agents.
 | [OSWorld-Science][osworld-science], [cua-speedrun][cua-speedrun], [Safe Autonomy][sacua], [VeriCUA][vericua] | 2026 paper leads |
 
 [claude-cu]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
+[claude-release-notes]: https://support.claude.com/en/articles/12138966-release-notes
 [claude-cowork-cu]: https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork
 [openai-cu]: https://developers.openai.com/api/docs/guides/tools-computer-use
 [gemini-cu]: https://aistudio.google.com/docs/computer-use
