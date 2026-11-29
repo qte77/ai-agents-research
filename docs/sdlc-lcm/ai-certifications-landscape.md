@@ -27,13 +27,19 @@ buyer's guide.
 | Partner-only credential | A proctored exam open only to members of a vendor's partner programme | Claude Certified Architect and siblings |
 
 For the broader security-certification chart see Paul Jerimy's [Security Certification Roadmap][jerimy-site]
-(repo [pauljerimy/SecCertRoadmapHTML][jerimy-repo], licence CC BY-SA 4.0 per its LICENSE.txt, last push
+(repo [PaulJerimy/SecCertRoadmapHTML][jerimy-repo], licence CC BY-SA 4.0 per its LICENSE.txt, last push
 2024-08-20, read 2026-11-29); its page lists 481 certifications as of July 2024, none AI-specific (the
 nearest is GIAC GMLE). Nothing is copied from it.
 A community fork, [N1ckw1ck/CybersecCerts-Mapping][n1ck-repo] (CC BY-SA 4.0, 2 stars), updates the chart
 for 2026: its changelog reaches v2.0.6 on 2026-10-26 and its chart file lists 478 certifications. Its AI
 entries are GIAC Machine Learning Engineer and Mile2 C)AICSO; the chart file has no SecAI+, AIGP or AAISM
 entry (read 2026-11-29).
+The same author's [IT Career Roadmap][jerimy-it-png] is a single image dated "Updated October 2019"
+(titled 2020): job titles on eight tracks plus a clerical strip, from early to extended career, against Glassdoor salary
+averages, meant to be read with CompTIA's certification roadmap. Its analytics roles are data analyst, data
+scientist, data engineer and business intelligence, beside database roles; it has no AI, machine-learning or agent role.
+The chart calls itself anecdotal ("Created by a random system admin for fun based on anecdotal observation").
+Its [page][jerimy-it-page] states no licence, so it is linked, not copied (read 2026-11-29).
 
 ## Neutral and governance bodies
 
@@ -151,6 +157,7 @@ IBM, Oracle. The GIAC and Linux Foundation catalogues were read in part only.
 | [OpenAI Academy courses][openai-academy], [Certifications launch][openai-certs], [Certified app][openai-app] | Badge status, announcement, app access |
 | [Hugging Face Agents Course][hf-cert] | Certificate criteria |
 | [Security Certification Roadmap][jerimy-site], [repo][jerimy-repo] | Broader security-cert chart, licence and last push |
+| [IT Career Roadmap page][jerimy-it-page], [image][jerimy-it-png] | General IT career chart (2020 edition, October 2019; anecdotal by its own note): tracks, salary axis, no AI roles |
 | [N1ckw1ck/CybersecCerts-Mapping][n1ck-repo] | 2026 community fork of the chart: licence, changelog version, AI entries |
 
 [secai]: https://www.comptia.org/en-us/certifications/secai/
@@ -185,6 +192,8 @@ IBM, Oracle. The GIAC and Linux Foundation catalogues were read in part only.
 [hf-cert]: https://huggingface.co/learn/agents-course/en/unit1/get-your-certificate
 [jerimy-site]: https://pauljerimy.com
 [jerimy-repo]: https://github.com/PaulJerimy/SecCertRoadmapHTML
+[jerimy-it-page]: https://pauljerimy.com/it-career-roadmap/
+[jerimy-it-png]: https://pauljerimy.com/wp-content/uploads/2020/10/IT_CareerPaths2020HighRes.png
 [n1ck-repo]: https://github.com/N1ckw1ck/CybersecCerts-Mapping
 [ai-sec-maestro]: ai-security-governance-analysis.md#1-maestro-cloud-security-alliance
 [ai-sec-mcp]: ai-security-governance-analysis.md#mcp-ecosystem-security
