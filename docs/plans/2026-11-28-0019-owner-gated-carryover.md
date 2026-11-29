@@ -97,6 +97,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | 13-A8 | `.github/scripts/data/gold/` (`papers.*`, `issues.*`, `README.md`) | The weekly paper runs under `triage/rxiv/` | Add a second paper week as a held-out set, real off-topic issues, then the owner's spot-check of about 20 items |
 | 13-O5 | None in this repo | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
 | 13-O10 | None in this repo (`qte77/ldnmxx-hack`, `qte77/qte77.github.io` were fixed) | The owner's private checklist | Owner closes the checklist |
+| ~~N96~~ | ~~Fold in the Claude Help Center (owner 2026-11-29): support.claude.com collections and release notes, plus comparable vendor help centers~~ | agent | shipped (`CC-first-party-docs-index.md`; xAI left out: only API docs found, no help center) |
 
 Shared references:
 
