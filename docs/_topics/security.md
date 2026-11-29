@@ -21,7 +21,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [agentic-ai-vulnerability-landscape.md § Prompt injection: attacks and defenses](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#prompt-injection-attacks-and-defenses) | Attack taxonomy, defenses, benchmarks, Claude Code's documented surface | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § 6. Novel attack & defense research](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#6-novel-attack--defense-research) | Guardrail DoS, defensive misdirection, ContextLeak, Mind Viruses | sdlc-lcm |
 | [ai-security-governance-analysis.md § MCP Ecosystem Security](../sdlc-lcm/ai-security-governance-analysis.md#mcp-ecosystem-security) | MCP threats mapped to MAESTRO and ATLAS, with mitigations | sdlc-lcm |
-| [browser-agents-landscape.md § Safety: prompt injection from web content](../non-cc/agents/browser-agents-landscape.md#safety-prompt-injection-from-web-content) | Prompt injection from web content for browser agents | non-cc |
+| [browser-agents-landscape.md § Safety: prompt injection from web content](../non-cc/agents/browser-agents-landscape.md#safety-prompt-injection-from-web-content) | Prompt injection from web content for browser agents; OpenCLI plugins and adapters run with the user's logged-in sessions | non-cc |
 | [computer-use-agents-landscape.md § Safety](../non-cc/agents/computer-use-agents-landscape.md#safety) | Computer-use safety guidance | non-cc |
 | [detokenization-leaks-analysis.md](../sdlc-lcm/detokenization-leaks-analysis.md) | Cache-timing side channel that reconstructs local LLM output | sdlc-lcm |
 
