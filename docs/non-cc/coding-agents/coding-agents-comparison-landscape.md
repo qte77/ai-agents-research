@@ -388,7 +388,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | 2025 | Trust vs distrust AI accuracy | 33% vs 46% | n=33,244 |
 | 2025 | Out-of-the-box tools: ChatGPT, GitHub Copilot, Gemini, Claude Code | 81.7%, 67.9%, 47.4%, 40.8% | n=8,323 responses to the out-of-the-box tools question, which the page ties to respondents who use or develop AI agents; the page does not define that base in a sentence, so that label is inferred |
 
-- **Use rose while trust fell.** The "using or planning" share went 70%, 76%, 84% across the three
+- **Use rose while favourable sentiment fell.** The "using or planning" share went 70%, 76%, 84% across the three
   years, while the 2025 page itself reports positive sentiment down from over 70% in 2023 and 2024 to
   60%.
 - **Sample sizes differ by year and by question,** so year-over-year deltas compare different
