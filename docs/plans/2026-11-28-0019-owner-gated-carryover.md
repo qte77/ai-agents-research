@@ -98,6 +98,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | 13-O5 | None in this repo | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
 | 13-O10 | None in this repo (`qte77/ldnmxx-hack`, `qte77/qte77.github.io` were fixed) | The owner's private checklist | Owner closes the checklist |
 | ~~N95~~ | ~~Doc graph site review (owner 2026-11-29): show only the topic hubs the filtered docs connect to; title the date panel "Timeline"~~ | agent | shipped (`ui/doc-graph.html`; checked in a headless browser: the oldest Created bar leaves one hub, clearing restores all 19) |
+| ~~N99~~ | ~~Fold in Help Center content on Cowork, Chrome and computer use (owner 2026-11-29)~~ | agent | shipped (`CC-cowork-plugins-enterprise-analysis.md`, `CC-chrome-extension-analysis.md`, `computer-use-agents-landscape.md`) |
 
 Shared references:
 
