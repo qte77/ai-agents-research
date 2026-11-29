@@ -167,7 +167,7 @@ decommissioning and billing. Neither names a discipline.
   and an office loop under one `goals.json`, with the intended flow goal → plan tagged with a goal ID →
   parallel fan-out → eval-gated PRs → exception review.
 - [polyforge-orchestrator][polyforge] (dev loop): `cc-parallel.sh` runs one Claude Code prompt across
-  many repos in parallel; `contributions.schema.json` defines the cross-project task state it writes;
+  many repos in parallel; `contributions.schema.json` describes itself as the cross-project task state that script writes;
   `learnings-sync.sh` distils local session data into learnings committed to this repo; `estate-status.sh`
   is a read-only sweep of open PRs, issues, alerts and CI across the estate.
 - [office-forge-orchestrator][office-forge] (office loop): `sessions.sh` opens one parallel Claude Code
