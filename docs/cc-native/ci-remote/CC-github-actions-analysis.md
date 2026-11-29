@@ -324,7 +324,7 @@ Anthropic also runs **Code Review** as a hosted service, which is a different pr
 workflow templates above: no workflow file or API key lives in your repository, and Anthropic's
 infrastructure runs the review. The Help Center describes it as available on Team and Enterprise plans,
 not for organizations with zero data retention (ZDR), and billed through usage credits separately from
-the plan's included usage ([setup article][hc-code-review], read 2026-11-29; the article is dated 2026-10-20).
+the plan's included usage ([setup article][hc-code-review], read 2026-11-29).
 
 | Aspect | Documented behavior (read 2026-11-29) |
 |---|---|
