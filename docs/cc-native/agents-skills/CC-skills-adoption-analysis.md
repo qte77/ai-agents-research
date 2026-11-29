@@ -3,7 +3,7 @@ title: Claude Code Skills Adoption - Implementation Summary
 purpose: Implementation summary of adopting Claude Code Skills for modular agent capabilities, including format analysis and ecosystem context.
 status: adopt
 created: 2026-01-11
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-10-23
 ---
 
@@ -420,6 +420,35 @@ Checked 2026-11-23 against the [skills page][cc-skills] (synced-skills section),
 - **Namespaces.** Synced skills carry the name `anthropic-skills:<name>`, and the short name works when nothing else uses it (changelog v2.1.281 shows the short name in the `/` menu, `/skills`, `/context` and the `/plugin` Installed list). The skills page documents `anthropic-skills` as reserved: a local skill or command with a name in it does not load (changelog v2.1.282 adds workflow commands). Changelog v2.1.282 reserved both `anthropic-skills` and `claude-ai`; v2.1.283 **reverted the `claude-ai` reservation**, so only `anthropic-skills` stays reserved as of the changelog copy read 2026-11-23 (CLI v2.1.330).
 - **What the list shows per skill.** The skills page documents a **claude.ai sync** group in `/skills`, and `/skill-doctor` for what each skill costs in context and how often it is used (changelog: added to show unused skills and their context cost). Changelog v2.1.280 added each skill's source, token estimate and on/off state to the VS Code slash-commands dialog. Owner observation, CLI v2.1.330, one screen, possibly partial: the terminal list showed a source tag (for example `claude.ai`, `claude.ai sync`), an on/off marker, an approximate token cost and a usage line. Examples only: `google-workspace` as claude.ai sync, about 247 tokens, never used; `pdf` about 115 tokens, used once 33 days ago; `docx`, `computer-use` and `chrome-browser` shown as off. The skills page does not document these columns, so treat the exact layout as observed, not specified.
 
+### Organization Plugin Marketplaces: Distribution Modes and Limits
+
+The Help Center article [Manage plugins for your organization][hc-org-plugins] (read 2026-11-29) covers the
+admin side of the sync above: Team and Enterprise owners, and Enterprise members with a custom role that manages the
+organization's libraries, run marketplaces under Organization settings > Plugins & skills. Documented
+points not stated elsewhere in this doc:
+
+- **Four installation preferences per plugin**: Installed by default (members can turn it off),
+  Available to install (listed on a Discover tab), Required (cannot be turned off, and stays on in
+  Claude Code sessions that sync the account's plugins) and Not available (hidden). Groups inherit the
+  organization setting, and when a member's groups disagree the **most permissive** setting wins
+  (Required > Installed by default > Available > Not available). The article says groups are meant to enable
+  access, not to act as a security boundary, so a hard block means setting Not available organization-wide.
+  Because plugin hooks, subagents and MCP servers run on the member's machine in Claude Code, the
+  article advises reviewing a plugin's hooks before marking it Required.
+- **Allow and block lists**: `strictKnownMarketplaces` and `blockedMarketplaces` in the managed
+  settings entered in the admin console restrict which Git marketplaces members and admins can add; a
+  source on both lists is blocked. Existing marketplaces and uploaded ZIP files aren't re-checked, and
+  a device-level `managed-settings.json` governs only Claude Code on that device (device channels:
+  [CC-managed-settings-fleet-analysis.md](../configuration/CC-managed-settings-fleet-analysis.md)).
+- **Sources and limits**: manual ZIP upload (200 MB maximum) or sync from a private or internal
+  GitHub or GitLab repository (GitLab support is labelled beta); 1,000 plugins per marketplace, 64-character
+  lowercase names, a 30-minute sync timeout; a failed sync leaves members on the last synced version.
+  Automatic sync is described inconsistently within the article (a merge to the followed branch in one
+  place, a merged plugin version bump to the default branch with no sync on direct pushes in another),
+  so treat that trigger as unverified.
+- **Prerequisite**: Cowork and Skills must both be enabled; turning Skills off also removes synced
+  skills and plugins from Claude Code, which `syncClaudeAiSkills` and `syncClaudeAiPlugins` can stop without that.
+
 ## Bundled reference skill: `/claude-api` (2026-11-25)
 
 **What it is.** A skill built into Claude Code for building on the Claude API and the
@@ -500,6 +529,7 @@ Update `.claude/settings.json` to adopt Skills:
 [gh-skills-apache]: https://github.com/anthropics/skills/commit/2c5958e
 [skills-sh]: https://skills.sh/
 [org-skills]: https://support.claude.com/en/articles/13119606
+[hc-org-plugins]: https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization
 [ms-skills]: https://learn.microsoft.com/en-us/agent-framework/agents/skills
 [hashi-skills]: https://www.hashicorp.com/en/blog/introducing-hashicorp-agent-skills
 [cc-schema-bug]: https://github.com/anthropics/claude-code/issues/25795
