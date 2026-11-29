@@ -41,7 +41,7 @@ ctx_size=$(echo "$input" | jq -r '.context_window.context_window_size // 200000'
 [[ $ctx_size =~ ^[0-9]+$ ]] && [ "$ctx_size" -gt 0 ] || ctx_size=200000
 window=$ctx_size
 if [[ "${CLAUDE_CODE_AUTO_COMPACT_WINDOW:-}" =~ ^[0-9]+$ ]]; then
-    window=$(awk -v w="$CLAUDE_CODE_AUTO_COMPACT_WINDOW" -v c="$ctx_size" 'BEGIN {if (w < 100000) w = 100000; if (w > c) w = c; print w}')
+    window=$(awk -v w="$CLAUDE_CODE_AUTO_COMPACT_WINDOW" -v c="$ctx_size" 'BEGIN {if (w < 100000) w = 100000; if (w > c) w = c; print w + 0}')
 fi
 trigger=$((window - 33000))
 # CLAUDE_AUTOCOMPACT_PCT_OVERRIDE (1-100) is a share of the window and can only lower the trigger.
