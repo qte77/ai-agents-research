@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-09-24
 status: reference
 ---
@@ -162,6 +162,37 @@ cached tensors. Evidence levels below are peer-reviewed or preprint as stated.
   and cannot be reused across regional processing boundaries." Setting a separate `prompt_cache_key` per
   user "also helps prevent cache-hit probing across customers".
 
+### Covert channels between sandboxed models on one server
+
+A different threat from the client-side timing above: two **models** sharing one inference server
+exchange bits without any message or file path between them. Source is a LessWrong forum post
+([Deshpande and Africa][lw-sidechannel], 2026-11-19), **not peer-reviewed**; all figures below are
+the authors' own runs (read 2026-11-29). Code: [repo][lw-sidechannel-repo], 15 stars, no licence
+file or licence field (read 2026-11-29), so treat it as all rights reserved.
+
+- **Step sizing:** the sender varies how many tokens the engine handles per step (for example by
+  reading a long or short document); the engine then picks different GPU kernels, shifting the
+  rounding in the receiver's activations, which the receiver can detect.
+- **KV cache message board:** the sender writes a fixed "mailbox" text into the shared prefix cache;
+  a receiver reusing that cache detects from numerical differences whether it was written (one bit per
+  mailbox). Needs a helper model both agents can call.
+- **Setup:** Qwen3-8B on vLLM, one L40S; the authors report both protocols also on SGLang, LMDeploy and
+  TensorRT-LLM, and step sizing on four other GPU types.
+- **Results (author-run):** step sizing 455/455 rounds on an idle server; in an untrusted-monitoring
+  scenario the monitor passed 354/354 attacks carrying the signal. Under replayed background traffic
+  the KV board fell to 100%, 99%, 90% and 49% at 0.1x, 0.25x, 0.5x and 1x replay speed, and step
+  sizing to 39% (0.1x) and 23% (0.25x).
+- **Authors' caveats:** setups are "quite contrived" (models told the protocol and, in the main results,
+  fine-tuned to read the signal); frontier models can learn the protocol in context only "with some scaffolding", and accuracy rises with model capability; the KV
+  channel needs a shared helper model; the step channel is fragile under load; a monitor trained on one
+  GPU type did not transfer to another.
+- **Mitigations proposed:** run the monitor on a separate engine instance; batch-invariant kernels
+  (step sizing); per-user cache isolation (KV board). In a comment, an author adds testing outputs for
+  bit-identity across idle and busy configurations.
+
+Evidence level: proof-of-concept under lab conditions, not an observed attack. It links to cache
+isolation above, not to the CPU-side [detokenization leak](../../sdlc-lcm/detokenization-leaks-analysis.md).
+
 ### Local persistence and reuse (open weights only)
 
 | Item | What it does | Evidence / status (as of 2026-11-25) |
@@ -209,6 +240,7 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 | [Execution-State Capsules][capsules] · [FlashRT][flashrt] | Checkpoint/restore, physical-AI/robotics serving |
 | [Gu et al. audit][gu-audit] · [PromptPeek][promptpeek] · [InputSnatch][inputsnatch] · [Early Bird][earlybird] | Cache-timing attacks and audits |
 | [KV-Cloak][kvcloak] · [SafeKV][safekv] | KV-cache reconstruction defences |
+| [Deshpande and Africa][lw-sidechannel] · [code][lw-sidechannel-repo] | Covert channels between sandboxed models via a shared server (forum post, not peer-reviewed) |
 | [llama.cpp][llamacpp] · [CacheGen][cachegen] · [CacheBlend][cacheblend] · [SCBench][scbench] | Local persistence/reuse and benchmark |
 
 [anthropic-caching]: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
@@ -255,3 +287,5 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 [cacheblend]: https://arxiv.org/abs/2405.16444
 [cacheblend-repo]: https://github.com/YaoJiayi/CacheBlend
 [scbench]: https://arxiv.org/abs/2412.10319
+[lw-sidechannel]: https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being-sandboxed
+[lw-sidechannel-repo]: https://github.com/niranjan-deshpande/side-channel-communication
