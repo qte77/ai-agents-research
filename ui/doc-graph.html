@@ -98,9 +98,9 @@
         <div id="facets"></div>
       </details>
       <details class="panel">
-        <summary id="tl-title">Updated</summary>
+        <summary id="tl-title">Timeline</summary>
         <div class="facet">
-          <select id="tl-date" aria-label="Timeline date"><option value="updated">Updated</option><option value="created">Added</option></select>
+          <select id="tl-date" aria-label="Timeline date"><option value="updated">Updated</option><option value="created">Created</option></select>
           <select id="tl-window" aria-label="Timeline span"><option value="90">last 90 days</option><option value="all">full history</option></select>
           <div id="timeline" role="group" aria-labelledby="tl-title"></div>
           <p id="tl-readout"><span id="tl-text">Click a bar, then another bar for a range.</span>
@@ -175,7 +175,7 @@
           topicColour[id] = "hsl(" + Math.round(h % 360) + ", 55%, " + (dark ? 62 : 42) + "%)";
         });
         var mode = "folder"; // switched to "topic" once the filters exist (end of render)
-        // The date the timeline and the age colour use: "updated" or "created" (shown as Added).
+        // The date the timeline and the age colour use: "updated" or "created".
         var dateKey = "updated", newest = "", oldest = "";
         function mix(a, b, t) { // two #rrggbb tokens, t in [0, 1]
           var out = "#";
@@ -240,7 +240,7 @@
         function buildLegend() {
           legend.textContent = "";
           var items = mode === "topic"
-            ? hubIds.filter(function (id) { return checked[id]; }).map(function (id) { return [hubLabel(data.nodes.filter(function (n) { return n.id === id; })[0]), topicColour[id]]; })
+            ? hubIds.filter(hubShown).map(function (id) { return [hubLabel(data.nodes.filter(function (n) { return n.id === id; })[0]), topicColour[id]]; })
               .concat([["no hub", token("--text-muted")]])
             : mode === "age"
               ? (newest ? [["oldest " + oldest, token("--border")], ["newest " + newest, token("--primary")]] : [])
@@ -305,8 +305,18 @@
           });
         }
         function rangeOk(n) { return !range || (!!n[dateKey] && n[dateKey] >= range.from && n[dateKey] <= range.to); }
+        // A hub shows only while it is checked and at least one doc passing the filters lists it, so a
+        // narrowed view keeps just the topics it connects to (set by refreshLiveHubs in applyFilter).
+        var liveHub = {};
+        function refreshLiveHubs() {
+          liveHub = {};
+          docs.forEach(function (n) {
+            if (hubOk(n) && chipOk(n) && rangeOk(n)) { n.hubs.forEach(function (h) { liveHub[h] = true; }); }
+          });
+        }
+        function hubShown(id) { return !!checked[id] && !!liveHub[id]; }
         function visible(n) {
-          if (isHub(n)) { return checked[n.id]; }
+          if (isHub(n)) { return hubShown(n.id); }
           if (n.bucket === "_topics") { return true; }
           return hubOk(n) && chipOk(n) && rangeOk(n);
         }
@@ -326,7 +336,7 @@
           return (h >>> 0) / 4294967296;
         }
         function seedLayout() {
-          var on = hubIds.filter(function (id) { return checked[id]; });
+          var on = hubIds.filter(hubShown);
           var vis = docs.filter(visible), ring = 140 + 30 * Math.sqrt(vis.length), at = {}, ups = [];
           on.forEach(function (id, i) {
             var a = 2 * Math.PI * i / on.length - Math.PI / 2;
@@ -395,6 +405,7 @@
           stopTimer = setTimeout(step, RUN_MS);
         }
         function applyFilter() {
+          refreshLiveHubs();
           nodes.update(data.nodes.map(function (n) { return { id: n.id, hidden: !visible(n) }; }));
           // Reason: a focus set from before the filter change could leave every visible node dimmed.
           if (focus) { focus = null; paint(); }
@@ -497,7 +508,7 @@
             d.b.disabled = !c;
             d.b.style.height = Math.max(c / peak * 100, 4) + "%";
             d.b.title = span + ": " + c;
-            d.b.setAttribute("aria-label", span + ": " + c + " docs " + (dateKey === "created" ? "added" : "updated"));
+            d.b.setAttribute("aria-label", span + ": " + c + " docs " + (dateKey === "created" ? "created" : "updated"));
           });
         }
         function buildTimeline(win) {
@@ -523,14 +534,13 @@
             })({ from: iso(end - (i * step + step - 1) * DAY), to: iso(end - i * step * DAY) });
           }
         }
-        // Switch the date (Updated or Added): new span, new bars, and the age colours follow.
+        // Switch the date (Updated or Created): new span, new bars, and the age colours follow.
         function useDate(key) {
           dateKey = key;
           newest = docs.reduce(function (m, n) { return n[key] && n[key] > m ? n[key] : m; }, "");
           oldest = docs.reduce(function (m, n) { return n[key] && (!m || n[key] < m) ? n[key] : m; }, "");
-          var name = key === "created" ? "Added" : "Updated";
           // No dates: say so and drop the span picker (the title is the panel's summary).
-          document.getElementById("tl-title").textContent = newest ? name : name + " (no dates in data)";
+          document.getElementById("tl-title").textContent = newest ? "Timeline" : "Timeline (no dates in data)";
           document.getElementById("tl-window").hidden = !newest;
           // Reason: bar spans depend on the date, so a set range is cleared (buildTimeline resets it).
           buildTimeline(document.getElementById("tl-window").value);
