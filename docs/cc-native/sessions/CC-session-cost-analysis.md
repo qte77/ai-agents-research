@@ -2,7 +2,7 @@
 title: CC Session Cost Analysis from Transcript JSONL
 purpose: Extract per-session cost and token usage from CC transcript files using jq.
 created: 2026-03-27
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-10-26
 status: adopt
 ---
@@ -218,6 +218,8 @@ The [statusline][statusline] receives pre-aggregated cost/usage JSON via stdin o
 
 **Metering by sign-in method.** ["Models, usage, and limits in Claude Code"][cc-usage-metering] states "How you signed in determines how usage is metered" — but its table names only two flows, not a general subscription-vs-Enterprise split: "Claude Enterprise seat (via `/login`)" gets "A pool of usage included in your organization's plan, reset on a rolling window," while "API key (Console, Bedrock, Vertex, or Microsoft Foundry)" gets "Pay-as-you-go, billed per token to that cloud or Console account. No hard stop; the account is charged for what it uses." The article does not describe a separate row for a personal Pro/Max/Team subscriber signed in via `/login` — that case falls under the shared five-hour plan limit described above ([usage-limits][usage-limits], [usage-credits][usage-credits]) instead of either of this table's two rows.
 
+**Claude Code on Team and Enterprise plans.** Per [Use Claude Code with your Team or Enterprise plan][cc-team-plan] (help center, read 2026-11-29): Claude Code is included with every Team seat, Premium seats giving more usage; new and self-serve Enterprise plans include it in the single Enterprise seat, while older Enterprise plans use Chat + Claude Code seats (usage-based billing) or Premium seats (seat-based billing). Usage-based Enterprise plans have no per-seat limits and bill consumption at API rates; Team and seat-based Enterprise plans can turn on usage credits to continue past included limits, and monthly API credits on Team plans can't be used in Claude Code. IDE usage is limited and billed like terminal usage. On a HIPAA-ready Enterprise plan the page says Claude Code is covered by the Business Associate Agreement only after the Primary Owner applies the HIPAA configuration (or ZDR for Claude Code), and the VS Code and JetBrains extensions are not covered.
+
 **API credits and scripted runs.** Max, Ultra and Team plans also include monthly Claude Platform API credits, which are separate from these plan limits and don't cover interactive Claude Code. Which pool a `claude -p`, Agent SDK, cloud-session or scheduled-task run draws on, and what the terms say about scripted use, is in [CC-web-auth-setup-analysis.md § What a Scripted Run Bills](../ci-remote/CC-web-auth-setup-analysis.md#what-a-scripted-run-bills) (checked 2026-11-15).
 
 **Owner observation** (claude.ai Settings > Usage, observed 2026-09-23): the usage page splits usage per product — Claude Code / Chats / Cowork / Other. None of the three help-center articles cited above documents this per-product split; [usage-limits][usage-limits] states only that the three surfaces share one limit, not how the dashboard breaks it out.
@@ -250,13 +252,13 @@ The [statusline][statusline] receives pre-aggregated cost/usage JSON via stdin o
 Frequency, verbatim:
 
 - **Pro**: *"Up to once per weekly usage period, whether or not the full allowance is used that time."*
-- **Max, Ultra (frequency unverified) and Team (Premium seats)**: *"When you reach a five-hour usage limit, within your weekly limit."*
+- **Max, Ultra with a temporary limit, and Team (Premium seats)**: *"When you reach a five-hour usage limit, within your weekly limit."* The wrap-up article words the Ultra case as "unverified Ultra users"; the [Pro, Max or Ultra plan article][cc-individual-plan] (read 2026-11-29) resolves it: verified Ultra accounts have no five-hour limit, so the allowance doesn't apply, and an Ultra account with a temporary limit gets it "the same way as on the Max plan until the limit is removed". Both articles agree on Pro and Max.
 
 It counts toward the weekly limit without increasing it, and the response ends when it completes, the allowance runs out, or it's interrupted; if usage credits are enabled, the included allowance is used first and the response then continues on credits at standard rates, subject to any spend limit.
 
 What it is not, verbatim (from separate sentences, not a single stitched quote): *"The Wrap-Up Allowance is not a credit, promotional credit, or usage credit."* *"It has no cash value and is not transferable."* *"It can't be exchanged or refunded."* *"It can't be requested, saved, or carried over to a later response or usage period."* Anthropic may change, pause, or discontinue it at any time without notice.
 
-Eligibility requires all of: Pro, Max, Ultra (listed as "an Ultra plan with a temporary limit"), or a Team plan with a Premium seat, in good standing; **CC v2.1.277 or later**, signed in with a Claude account (not an API key, a third-party cloud provider, or claude.ai chats); an unpublished minimum account/organization age; and inclusion in a gradual rollout.
+Eligibility requires all of: Pro, Max, Ultra with a temporary limit (verified Ultra has no five-hour limit to hit), or a Team plan with a Premium seat, in good standing; **CC v2.1.277 or later**, signed in with a Claude account (not an API key, a third-party cloud provider, or claude.ai chats); an unpublished minimum account/organization age; and inclusion in a gradual rollout.
 
 ### Local tools vs plan usage
 
@@ -345,6 +347,8 @@ The Message Batches API runs large request volumes asynchronously. This section 
 | claude.ai Settings > Usage, observed 2026-09-23 | Per-product usage split (Claude Code / Chats / Cowork / Other); undocumented in the help-center articles above |
 | CodeBurn v0.9.25 CLI (`--help`, `plan --help`, `export --help`, `quota --help`), 2026-09-24 | `plan`/`export --billing`/`quota` subcommand behavior |
 | [Usage limit best practices][usage-best-practices] | General claude.ai usage-limit factors and prompt-level best practices; not CC-specific (accessed 2026-10-15) |
+| [Use Claude Code with your Pro, Max or Ultra plan][cc-individual-plan] | Limits by plan, verified Ultra has no five-hour limit, wrap-up allowance by plan (read 2026-11-29) |
+| [Use Claude Code with your Team or Enterprise plan][cc-team-plan] | Seat types, usage-based vs seat-based limits, usage credits, HIPAA note (read 2026-11-29) |
 | [Claude Code wrap-up allowance][wrap-up-allowance] | Wrap-up allowance mechanics, frequency by plan, eligibility (CC v2.1.277+), what it is and isn't (accessed 2026-10-15) |
 | [TypeScript Agent SDK reference][ts-sdk-ref] | `SDKResultMessage` field names and types (`total_cost_usd`, `usage`, `modelUsage`, `duration_api_ms`, `num_turns`, …) (accessed 2026-10-15) |
 | [Track cost and usage][cost-tracking] | `usage` vs `modelUsage` vs `total_cost_usd` scope, subagent accounting, cross-call accumulation since CC v2.1.277 (accessed 2026-10-15) |
@@ -367,6 +371,8 @@ The Message Batches API runs large request volumes asynchronously. This section 
 [cc-usage-metering]: https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code
 [limit-reset]: https://support.claude.com/en/articles/17007452-what-is-a-limit-reset
 [fable-plan]: https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan
+[cc-individual-plan]: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan
+[cc-team-plan]: https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan
 [cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [binary-arch]: ../configuration/CC-binary-architecture.md#stats-and-usage-data-flow
 [usage-tooling]: ../../cc-community/CC-usage-tooling-landscape.md
