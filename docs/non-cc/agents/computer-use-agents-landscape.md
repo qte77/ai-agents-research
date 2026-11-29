@@ -71,7 +71,7 @@ only if neither works; it states there is no sandbox between Claude and your app
 operation is the default on macOS 15 or later. For Team and Enterprise it says computer use is in beta,
 off until an owner turns it on, rolling out gradually, and works only in the new unified Claude
 experience (not in tasks started with the "Cowork" option, and not in Claude Code); the 2026-11-20
-release-notes entry says the same. This does not conflict with the desktop docs, which describe the
+release-notes entry confirms the beta, the unified-experience requirement and the gradual rollout. This does not conflict with the desktop docs, which describe the
 Code tab only (all read 2026-11-29). For the Cowork product and enterprise controls see the
 [Cowork enterprise analysis][cowork-ent].
 

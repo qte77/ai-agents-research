@@ -62,7 +62,7 @@ Per the [admin controls article][chrome-admin], Team and Enterprise owners manag
 Organization settings: an organization-wide toggle (on by default on Team; on by default on Enterprise
 unless already disabled; off until an owner enables it in HIPAA organizations), one allowlist and
 blocklist that also govern the Cowork built-in browser, managed deployment through Chrome management
-tools, and a separate step to enable the Cowork side panel (requires Cowork in the cloud). A blocked URL
+tools, and a separate step to enable the Cowork side panel (on Enterprise, an admin first enables Cowork in the cloud for the organization). A blocked URL
 typed by hand still loads with a policy banner and Claude's tools disabled on that page. The 1Password
 integration for sign-ins is off by default.
 

@@ -74,8 +74,7 @@ not cached, and a Microsoft Entra Global Administrator must consent once. Team a
 owner-enable step first. Admins can narrow it by revoking individual Graph permissions in Entra (for
 example `Mail.Read` blocks Outlook). Conditional Access group and MFA policies work; location and
 network restrictions do not, because requests come from Anthropic's IPs. It does not evaluate Purview
-data loss prevention, and sensitivity-label blocking is beta on Enterprise and skips several content
-types ([M365 security guide][m365-sec]).
+data loss prevention, and sensitivity-label blocking is beta on Enterprise ([M365 security guide][m365-sec]).
 
 #### Pre-Built Plugin Templates
 
@@ -139,12 +138,12 @@ plugin use, approval decisions and API requests, linked by a `prompt.id`. Admins
 (HTTP/JSON or HTTP/protobuf) with auth headers under Organization settings. Prompt text and tool inputs
 are metadata-only unless the `otlpContentCapture` device policy enables them, and it does not apply to
 cloud-run scheduled tasks or web and mobile sessions. User emails and connected folder paths are always
-included. It does not replace compliance audit logging.
+included. The article treats the Compliance API as a separate audit trail that can run alongside it.
 
 ### Unified chat and Cowork, scheduled tasks
 
 The [unified experience][unified] merges chat and Cowork into one conversation; it is rolling out on
-Pro, Max and Ultra and, on Team and Enterprise, only where an owner turns it on (read 2026-11-29). Its
+Pro, Max and Ultra and, on Team and Enterprise, only where the "Chat and Cowork unified" setting is on (read 2026-11-29). Its
 permission setting is Auto (rolling out as default on Pro, Max, Ultra, Team) or Manual (Enterprise
 default). [Scheduled tasks][sched] are on all paid plans, run in the cloud when the computer is off,
 and each run is its own Cowork session; a task tied to a local folder needs the computer awake.
