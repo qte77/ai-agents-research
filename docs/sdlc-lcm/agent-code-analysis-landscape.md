@@ -79,7 +79,12 @@ the two modes above. Analyst view: Forrester's blog announcing its SAST Wave and
 says modern SAST products use AI to triage and prioritise flaws and to suggest fixes, and that a few
 vendors are starting to use SAST for OWASP Top 10 LLM flaws. It names ten evaluated vendors (Black Duck, Checkmarx,
 GitHub, GitLab, HCLSoftware, Mend.io, OpenText, Snyk, Sonar, Veracode). The ranking is in the paywalled report, which
-we did not read, so no leaders are named here.
+we did not read, so no leaders are named here. Gartner's 2025 Magic Quadrant for Application Security
+Testing (dated 2025-10-06) evaluated 16 vendors, according to [Black Duck's landing page][bd-mq-ast]; the
+report itself and its Peer Insights market page are on gartner.com (bot-blocked, not link-checked), and we
+did not read them. Two placements are known only as vendor claims: Black Duck says it placed highest in
+Ability to Execute for the sixth time in a row, and OpenText's landing page (opentext.com; it rejects the link
+checker, so not link-checked) says it was named a Leader for the 11th year in a row (both read 2026-11-29).
 
 **AI autofix** (documented at each vendor's own docs, read 2026-11-29; none benchmarked here, and all
 vendors tell the reader to review the output). GitHub's Copilot Autofix is in the [CodeQL row](#1-static-analysis-sca--analyzing-agent-code) above.
@@ -288,6 +293,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [GitLab application security][gitlab-appsec] · [GitHub code scanning][gh-codescan] · [Forgejo Actions][forgejo-actions] | CI-forge SCA/DCA capability, verified per forge |
 | [NVIDIA/SkillSpector][skillspector] | Repo, LICENSE (Apache-2.0), star count (`gh api`, 2026-10-06) — moved from "unverified secondary source" to first-party |
 | [Forrester SAST Wave blog][forrester-sast] | Analyst view of AI in SAST; ten evaluated vendors (read 2026-11-29) |
+| [Black Duck: Gartner MQ for AST][bd-mq-ast] | Report title and date, 16 evaluated vendors, Black Duck's own placement claim (read 2026-11-29) |
+| OpenText: Gartner MQ for AST (opentext.com, not link-checked) | OpenText's own Leader claim (read 2026-11-29) |
 | [Veracode Fix][veracode-fix] · [Snyk Agent Fix][snyk-fix] · [SonarQube AI CodeFix][sonar-codefix] · [Semgrep Multimodal][semgrep-ai] | AI autofix, vendor docs (read 2026-11-29) |
 | [ZAP MCP add-on][zap-mcp] · [Burp AI features][burp-ai] | AI in DAST, first-party (read 2026-11-29) |
 | [OWASP solution taxonomy][owasp-tax] · [solutions initiative][owasp-init] | Vendor-description directory; no stated vetting |
@@ -317,6 +324,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [skillspector-vuln]: agentic-ai-vulnerability-landscape.md#nvidia-skillspector--agent-skill-security-scanner
 [ase2]: https://arxiv.org/abs/2611.06294
 [forrester-sast]: https://www.forrester.com/blogs/announcing-the-forrester-wave-static-application-security-testing-solutions-and-buyers-guide-ai-brings-opportunity-to-sast-solutions/
+[bd-mq-ast]: https://www.blackduck.com/resources/analyst-reports/gartner-magic-quadrant-appsec.html
 [veracode-fix]: https://docs.veracode.com/r/About_Veracode_Fix
 [snyk-fix]: https://docs.snyk.io/scan-with-snyk/snyk-code/manage-code-vulnerabilities/fix-code-vulnerabilities-automatically
 [sonar-codefix]: https://docs.sonarsource.com/sonarqube-server/2026.1/ai-capabilities/ai-codefix
