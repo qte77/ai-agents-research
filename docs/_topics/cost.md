@@ -58,6 +58,7 @@ that lower them, and the tools that measure them. Pointers only; see [the hub in
 | [context-management.md](../cc-native/examples/rules/context-management.md) | Example rule: context-utilization target and compaction triggers | cc-native |
 | [kv-cache-serving-landscape.md](../non-cc/infrastructure/kv-cache-serving-landscape.md) | KV cache in serving: vendor prompt-caching APIs and open serving-stack internals | non-cc |
 | [kv-cache-serving-landscape.md § Cache timing, isolation and local reuse](../non-cc/infrastructure/kv-cache-serving-landscape.md#cache-timing-isolation-and-local-reuse) | Vendor prompt-cache isolation, what timing reveals, and local KV cache persistence with open weights (llama.cpp slots, CacheGen, CacheBlend) | non-cc |
+| [agent-frameworks-infrastructure-landscape.md § 5. Foundation Models for Agents](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#5-foundation-models-for-agents) | Open-weight models for agents, including PrismML's ternary-weight Bonsai 2.5 27B (5.93 GB, vendor-quoted 204 tokens/s on an RTX 4090; vendor-reported coding scores) | non-cc |
 
 ## Measuring
 

@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-11-27
+updated: 2026-11-29
 validated_links_on: 2026-11-27
 ---
 
@@ -286,6 +286,7 @@ Frontier model facts and pricing change fast and live in [CC-models-reference.md
 - [DeepSeek V3.2 / V3.2-Speciale / R1](https://api-docs.deepseek.com/news/news251201) — reasoning-first, agent-trained models (V3.2-Speciale synthesized 1,800+ environments, 85K+ instructions; integrates thinking into tool use). Cost-efficient OSS.
 - [Devstral (Mistral)](https://mistral.ai/news/devstral) — Apache-2.0 agentic-coding model family (All Hands AI / OpenHands lineage). Devstral Small 2 (24B) hits 68.0% SWE-Bench Verified (123B: 72.2%) — the top open-source agentic-coding scores; runs on a single RTX 4090 / 32GB Mac, ~30–50× cheaper than Sonnet, and is a listed [Claude Code model backend](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512) via OpenAI-compatible routing. Capabilities are folding into the unified Mistral Small 4 line.
 - [Arcee Foundation Models (AFM)](https://www.arcee.ai/) — ~4.5B CPU-optimized enterprise model for private/offline deployment.
+- [Ternary Bonsai 2.5 27B (PrismML)][prismml-bonsai25] — a ternary-weight compression of Qwen3.8 27B pitched for agentic coding and multi-step tool use, announced 2026-11-24, weights Apache-2.0. Vendor-reported scores (base / Bonsai 2 / Bonsai 2.5): SWE-bench Verified 80.6 / 60.8 / 75.6, Terminal-Bench 2.1 70.8 / 52.8 / 60.1, AppWorld 93.2 / 51.2 / 90.5; 291 tokens/s on one H100 and 204 on an RTX 4090, both with multi-token prediction. The [model card][prismml-bonsai25-hf] gives 1.76 bits per weight, 5.93 GB against 53.8 GB at FP16, and warns that its Q2_0 file needs stock llama.cpp b11556 or later: older builds load it and produce garbage. Neither page cites a third-party evaluation (read 2026-11-29). Unrelated to the Bonsai IFC add-on in [computer-use-agents-landscape.md](../agents/computer-use-agents-landscape.md).
 - [UniRL (Tencent Hunyuan)](https://github.com/Tencent-Hunyuan/UniRL) — unified RL **post-training** framework: one loop (sample → score → advantage → policy update → weight sync) across diffusion, autoregressive VLM/LLM, and unified models, with team algorithms Flow-DPPO / DRPO / CPPO. *Training infrastructure, not an agent or a model an agent calls* — listed as the RL post-training layer behind agent-oriented multimodal models (Hunyuan, Qwen, Stable Diffusion).
 
 ## 6. Specialist Models Agents Call as Tools
@@ -674,6 +675,8 @@ Harness², OpenHuman and ToolCallJudge additions (§1, §3) — first-party chec
 | [Pax and the Pydantic AI Harness beta][pax-article] | Pax beta announcement 2026-11-25, `pydantic-ai-pax`, vendor benchmark claim, 1.0 expected in about a month (read 2026-11-27) |
 | [pydantic/pydantic-ai][pydantic-ai-gh] `gh api` metadata, `/license`, `src/` listing | MIT; contains `pydantic_ai_harness` and `pydantic_ai_pax` packages (read 2026-11-27) |
 | [Building your own CLI Coding Agent with Pydantic-AI][fowler-pai] | Author Ben O'Mahony (Thoughtworks), published 2025-08-27; practitioner write-up (read 2026-11-27) |
+| [Ternary Bonsai 2.5 27B announcement][prismml-bonsai25] | 2026-11-24, Apache-2.0 weights, Qwen3.8 27B base, vendor benchmark table and MTP speeds (read 2026-11-29) |
+| [Ternary-Bonsai-2.5-27B-GGUF model card][prismml-bonsai25-hf] | Licence apache-2.0, 1.76 bits per weight, 5.93 GB vs 53.8 GB FP16, llama.cpp b11556 minimum for Q2_0 (read 2026-11-29) |
 | O'Reilly catalog page for *Agentic GraphRAG* (plain text, `https://www.oreilly.com/library/view/agentic-graphrag/9798341623163/`) | Returned 403 to the fetch tool on 2026-11-27, so not link-checked or read; cited as a plain-text URL |
 
 [harness2-gh]: https://github.com/google-research/harness2
@@ -773,3 +776,5 @@ RAG and retrieval refresh (§7) — first-party pages read 2026-11-21:
 [pax-article]: https://pydantic.dev/articles/pax-harness-beta
 [pydantic-ai-gh]: https://github.com/pydantic/pydantic-ai
 [fowler-pai]: https://martinfowler.com/articles/build-own-coding-agent.html
+[prismml-bonsai25]: https://prismml.com/news/bonsai-2-5-27b
+[prismml-bonsai25-hf]: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF
