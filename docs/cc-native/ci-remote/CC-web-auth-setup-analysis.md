@@ -3,7 +3,7 @@ title: CC Web Setup, Authentication & API Key Usage
 source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: How to set up Claude Code on the web, connect GitHub, authenticate with API keys for non-interactive use, connect remote sessions, and the Claude Console admin surface an org API key touches.
 created: 2026-03-24
-updated: 2026-11-28
+updated: 2026-11-29
 validated_links_on: 2026-11-15
 status: assess
 ---
@@ -268,6 +268,33 @@ Two different retention clocks are easy to conflate; they cover different copies
 
 Zero data retention (ZDR) for "Claude Code with API keys" applies when the organization is on the Commercial Terms of Service and has a ZDR arrangement enabled (contact Anthropic sales; enablement is per-organization and does not extend automatically to other orgs under the same account). If Claude Code's metrics logging is enabled, productivity/usage-statistics data is exempted from ZDR and may still be retained. Claude Code on **Claude Enterprise** has a separate ZDR offering, not this one. Claude Code is **not** covered by HIPAA readiness at all, and any usage through the **Console itself (including the Playground)** is outside ZDR regardless of the organization's arrangement.
 
+### Covered-Model 30-Day Retention for ZDR Organizations
+
+The Help Center article [Data retention practices for covered models][hc-covered] (read 2026-11-29) adds an exception to the
+ZDR paragraph above. Prompts and outputs of **covered models** (it names Mythos-class models and future
+models Anthropic designates) are retained for 30 days "on every platform where these models are offered", under a policy
+dated as effective 2026-06-09. It affects only organizations that run ZDR: Console workspaces with ZDR, Claude Code with ZDR on
+Claude Enterprise, and Amazon Bedrock, Google Cloud Agent Platform or Microsoft Foundry with ZDR. Consumer
+plans and organizations with standard retention see no change. The article says the Fable 5, 5.1 and 5.2 models share the
+underlying model with the matching Mythos releases, with extra safeguards; it also says some ZDR organizations receive a notice
+that they may use Fable with ZDR, so whether a given Fable release is designated covered for your organization is something to check
+against that notice, not infer. Model-level retention facts live in [CC-models-reference.md](../configuration/CC-models-reference.md).
+
+- **Handling**: no Anthropic personnel read retained data by default; review happens only through a logged,
+  controlled path, for example after an automated safety flag; deletion is automatic after 30 days except flagged or legally required content.
+- **What to configure**: for direct API use, turn retention on per workspace on the Console data retention page (other ZDR
+  workspaces keep ZDR); Claude Code on the Anthropic API follows its workspace; Claude Code on Bedrock or Google Cloud follows the cloud
+  environment's retention setting, and the retained data stays with the provider; on Foundry retention is per Azure
+  subscription, so a ZDR subscription needs a separate one; for Claude Enterprise with ZDR, Anthropic says it is releasing an admin-console control so the Primary Owner can change the retention setting.
+
+### Compliance API
+
+The Help Center article [Access the Compliance API][hc-compliance-api] (read 2026-11-29) describes it as a way to pull activity
+feed events, chat data and file content programmatically, with audit-log events now included. It is available to Enterprise
+plan organizations and Claude Platform customers in Claude chats (dedicated government deployments use a separate API). On
+Claude Enterprise **only the Primary Owner can turn it on**, under Organization settings > API, and Owners can create keys limited to their own
+organization. It acts after the fact; the inline counterpart is [inference hooks](../configuration/CC-managed-settings-fleet-analysis.md#server-side-policy-inference-hooks-enterprise).
+
 ### Acceptable Use Policy (Pointer)
 
 Agentic use is explicitly in scope of Anthropic's Usage Policy, not a gap it leaves unaddressed. Under "Additional Use Case Guidelines," the policy states, verbatim: "Agentic use cases must comply with the Usage Policy." ([source][aup]) This document does not interpret what that requires for any specific automation — read the policy itself.
@@ -459,6 +486,8 @@ One line each, where they bear on running agents against a Console key:
 [console-files]: https://platform.claude.com/docs/en/build-with-claude/files
 [console-skills]: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
 [support-playground]: https://support.claude.com/en/articles/8606378
+[hc-covered]: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models
+[hc-compliance-api]: https://support.claude.com/en/articles/13015708-access-the-compliance-api
 [marketplace-connectors]: https://claude.com/marketplace/connectors-plugins
 [aup]: https://www.anthropic.com/legal/aup
 [session-cost]: ../sessions/CC-session-cost-analysis.md#shared-plan-usage-across-claude-products

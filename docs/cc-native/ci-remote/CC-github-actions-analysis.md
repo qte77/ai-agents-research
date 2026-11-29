@@ -3,7 +3,7 @@ title: CC GitHub Actions — claude-code-action & Claude GitHub App
 source: https://code.claude.com/docs/en/github-actions
 purpose: Evaluate Claude Code GitHub Actions for PR automation, code review, issue triage, and scheduled workflows — setup, capabilities, limitations, and cost.
 created: 2026-03-12
-updated: 2026-11-26
+updated: 2026-11-29
 validated_links_on: 2026-06-22
 status: research
 ---
@@ -83,7 +83,7 @@ Checkbox list of workflow templates to install into `.github/workflows/`:
 | Template | What it does |
 |---|---|
 | **@Claude Code** | Tag `@claude` in issues and PR comments to trigger interactive responses |
-| **Claude Code Review** | Automated review on every new PR (no mention required) |
+| **Claude Code Review** | Automated review on every new PR (no mention required); a workflow in your repo, not the [managed Code Review product](#managed-code-review-separate-from-the-action) |
 
 More templates (issue triage, CI fixes, scheduled reports) at [`claude-code-action/examples/`][gha-examples] — install manually after the wizard.
 
@@ -318,6 +318,32 @@ runs-on:
 
 **CC-specific guidance**: Claude Code is primarily I/O-bound (API calls to Anthropic), not CPU-bound. Standard 2-core runners are sufficient for most `@claude` workflows. Consider larger runners only when: (1) the repo checkout + dependency install is slow, (2) Claude invokes heavy build/test commands via Bash, or (3) you need static IPs for network-restricted environments.
 
+## Managed Code Review (separate from the action)
+
+Anthropic also runs **Code Review** as a hosted service, which is a different product from the
+workflow templates above: no workflow file or API key lives in your repository, and Anthropic's
+infrastructure runs the review. It does need the Claude GitHub App with read and write access to
+contents, issues and pull requests. Review depth levels are compared in the
+[official plugins landscape](../plugins-ecosystem/CC-official-plugins-landscape.md). The Help Center describes it as available on Team and Enterprise plans,
+not for organizations with zero data retention (ZDR), and billed through usage credits separately from
+the plan's included usage ([setup article][hc-code-review], read 2026-11-29).
+
+| Aspect | Documented behavior (read 2026-11-29) |
+|---|---|
+| Setup | An Owner or Primary Owner enables it under Organization settings > Claude Code, installs the Claude GitHub App (read and write on contents, issues and pull requests) and picks repositories |
+| Triggers | Per repository: once after PR creation, after every push, or manual (`@claude review` as a top-level PR comment at its start, by a user with owner, member or collaborator access, on an open non-draft PR). The first manual comment also opts that PR into later push-triggered reviews |
+| How it reviews | Several agents analyze the diff in parallel, a verification step filters false positives, findings are deduplicated and ranked, then posted as inline comments |
+| Severities | Normal (fix before merge), Nit, Pre-existing (bug not introduced by the PR) |
+| Stated cost and time | "20 minutes on average"; "averages $15–25", scaling with PR size and complexity; every-push triggers multiply the cost per push |
+| Guidance files | `CLAUDE.md` files (new violations flagged as nits) and a `REVIEW.md` at the repository root for review-only rules; both are additive to the default correctness checks |
+| Controls | A monthly spend cap for the Code Review service under Organization settings > Usage; an analytics dashboard (PRs reviewed, weekly cost, auto-resolved comments); not grantable through a custom role |
+| Authority | Reviews don't approve or block a PR |
+
+Evidence level: documented by the vendor; the cost and duration figures are the vendor's averages, not
+measured here. Choosing between the two: the action is code you version and tune (prompts, models,
+`--max-turns`); the managed product trades that control for no workflow maintenance and per-review
+billing. The local `/code-review` plugin is in [CC-official-plugins-landscape.md][official-code-review].
+
 ## Fit Assessment
 
 **Adopt for `@claude` interactive use.** The mention-based workflow is low-friction — install app, add secret, copy workflow, start mentioning. Ideal for PR feedback, issue triage, and ad-hoc code questions.
@@ -377,6 +403,8 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 - [claude-code-action `action.yml`](https://github.com/anthropics/claude-code-action/blob/main/action.yml)
 
 [cc-gha-docs]: https://code.claude.com/docs/en/github-actions
+[hc-code-review]: https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code
+[official-code-review]: ../plugins-ecosystem/CC-official-plugins-landscape.md#code-review
 [claude-app]: https://github.com/apps/claude
 [cc-bedrock]: https://code.claude.com/docs/en/amazon-bedrock
 [cc-vertex]: https://code.claude.com/docs/en/google-vertex-ai
