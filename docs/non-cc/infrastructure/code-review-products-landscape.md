@@ -66,7 +66,7 @@ status was not found on those pages, so it is unconfirmed.
 - **[CodeFactor][codefactor]:** automated review for GitHub and Bitbucket repositories. Its home page
   names no LLM or AI feature, only a "for Humans and AI" tagline; the "Autofix" badges there sit on
   linter integrations.
-- **[Codacy][codacy]:** code-quality and security platform (SAST, SCA, secrets, coverage). Its home
+- **[Codacy][codacy]:** code-quality and security platform (static application security testing, software composition analysis, secrets, coverage). Its home
   page lists an AI Reviewer for pull requests (fix suggestions, summaries, false-positive detection),
   AI auto-fix and AI guardrails for agent-written code.
 - **[SonarQube][sonarqube]:** static analysis for bugs, vulnerabilities and maintainability. Its page
