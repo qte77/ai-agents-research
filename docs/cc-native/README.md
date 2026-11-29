@@ -19,4 +19,4 @@ Deep-dive analyses of Anthropic-native Claude Code features and internals.
 
 | Document | Coverage |
 |----------|----------|
-| [CC-first-party-docs-index.md](CC-first-party-docs-index.md) | Canonical Anthropic URLs for CC, Agent SDK, API, hooks, and best practices |
+| [CC-first-party-docs-index.md](CC-first-party-docs-index.md) | Canonical Anthropic URLs for CC, Agent SDK, API, hooks, best practices, the Claude Help Center and release notes |
