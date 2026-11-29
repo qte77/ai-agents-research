@@ -90,18 +90,18 @@ vendors tell the reader to review the output). GitHub's Copilot Autofix is in th
 - **SonarQube AI CodeFix** ([docs][sonar-codefix]) — LLM-proposed fixes for a select set of rules; the 2026.1 Server docs
   say it is limited to the Enterprise and Data Center editions and give no GA or early-access label
   (read 2026-11-29; a "latest" page seen in search described early access, so status is unconfirmed).
-- **Semgrep Multimodal** ([docs][semgrep-ai], the docs' current name for the AI features once called Assistant) — AI triage,
+- **Semgrep Multimodal** ([docs][semgrep-ai], the docs' current name for Semgrep's AI features; the page URL still reads `semgrep-assistant`) — AI triage,
   remediation guidance and Autofix that opens a pull request; only noise filtering and upgrade guidance are marked beta (read 2026-11-29).
 - **False-positive reduction, research:** in an industrial study at Tencent ([arXiv 2601.18844][fp-llm]), 328 of 433 alarms from
-  one static analysis tool were false positives (about 76%, our arithmetic from the abstract; one tool and three bug types, so no general rate),
+  Tencent's enterprise-customised static analysis tool were false positives (about 76%, our arithmetic from the abstract; one company's tool and three bug types, so no general rate),
   and hybrid LLM-plus-static approaches removed 94-98% of the false positives while keeping high recall (paper-reported).
 
 **AI in DAST** (first-party docs, read 2026-11-29; a vendor listicle was the lead and is not cited):
 
 - **OWASP ZAP** — the ZAP MCP add-on lets AI assistants run spiders and active scans and read alerts; the
   [announcement][zap-mcp] (Bennetts, 2026-04-02) labels it alpha, so the interface may change.
-- **Burp Suite** — [AI features][burp-ai] cover agentic testing in Professional (Burp AT) and AI assistance for scanning and login
-  recording in Burp Suite DAST; the page shows no beta label (read 2026-11-29), though a separate DAST page seen in search says limited-access beta.
+- **Burp Suite** — [AI features][burp-ai] cover agentic testing in Professional (Burp AT) and AI assistance for scanning and
+  authentication workflows in Burp Suite DAST; the page shows no beta label (read 2026-11-29), though a separate DAST page seen in search says limited-access beta.
 
 ### Threat categories of AI-generated code
 
