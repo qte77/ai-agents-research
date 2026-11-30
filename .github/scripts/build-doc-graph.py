@@ -10,10 +10,12 @@ Usage:
 
 Exit codes:
     0 = graph written
+    1 = graph invalid against docs/schema/doc-graph.schema.json (problems on stderr, nothing written)
     2 = fatal error (no docs/ under --root)
 """
 
 import argparse
+import json
 import subprocess
 import sys
 from collections import Counter
@@ -21,7 +23,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.doc_coverage import hub_filing  # noqa: E402
-from lib.doc_graph import build_graph, load_corpus, parse_git_log, site_graph, to_json  # noqa: E402
+from lib.doc_graph import (  # noqa: E402
+    SITE_SCHEMA_PATH, build_graph, load_corpus, parse_git_log, site_graph, to_json, validate_site_graph,
+)
 
 
 def git_dates(root: Path) -> dict[str, tuple[str, str]]:
@@ -58,6 +62,12 @@ def main() -> None:
 
     docs = load_corpus(args.root)
     graph = site_graph(build_graph(docs), hub_filing(docs), git_dates(args.root))
+    problems = validate_site_graph(graph, json.loads(SITE_SCHEMA_PATH.read_text(encoding="utf-8")))
+    if problems:
+        print(f"ERROR: doc graph invalid ({len(problems)} problems), nothing written:", file=sys.stderr)
+        for p in problems:
+            print(f"  {p}", file=sys.stderr)
+        sys.exit(1)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(to_json(graph), encoding="utf-8")
     # Reason: same count as the page's checkboxes, which leave the hubs themselves to their own boxes.
