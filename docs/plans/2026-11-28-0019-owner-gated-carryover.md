@@ -130,6 +130,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N117~~ | ~~Doc graph as a versioned, checked contract (owner 2026-11-30, GeoLibre concepts): `schema_version`, `docs/schema/doc-graph.schema.json`, fail-fast validation in the builder~~ | agent | shipped (`lib/doc_graph.py` `validate_site_graph`, exit 1 on an invalid graph; a "regenerate in the same PR" check does not apply because `ui/doc-graph.json` is built at deploy and never committed; an MCP query server stays the owner's call) |
 | ~~N118~~ | ~~KB fixes from the owner review (2026-11-30): RCI failure modes and table check, Luxor injection wording and Tenki history, certification duplicated phrase~~ | agent | shipped (orchestrators, code-review products and certifications landscapes) |
 | ~~N119~~ | ~~Apple autonomous-agent reports (owner 2026-11-30, four news URLs): fold in and falsify against first-party sources~~ | agent | shipped (computer-use agents landscape, Other vendors row; no claim confirmed first-party) |
+| ~~N120~~ | ~~Falsify "estate engineering is new" (owner 2026-11-30): prior art for the term and the concept~~ | agent | shipped (disciplines landscape: "agent estate", control plane and fleet prior art; the multi-estate level above stays an owner decision, see the PR) |
 
 Shared references:
 
