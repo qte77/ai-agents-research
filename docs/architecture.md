@@ -48,7 +48,7 @@ ai-agents-research/
 ├── ui/                        # gh-pages site: the doc graph (doc-graph.html), a root redirect (index.html), assets
 ├── changelog.d/               # scriv changelog fragments (collected on release)
 └── .github/
-    ├── workflows/             # content-monitor crons, link-rot, m365-drift + plan-reconcile health monitors, manual model evals, lint, release, Pages
+    ├── workflows/             # content-monitor crons, link-rot, m365-drift + plan-reconcile health monitors, newsletter reminder, manual model evals, lint, release, Pages
     ├── actions/               # Composite actions (create-triage-pr)
     ├── scripts/               # Monitor scripts, plan-reconcile.py + shared lib/
     └── state/                 # Per-monitor fingerprint files (committed)
@@ -103,6 +103,8 @@ for a dated event the doc predicts; once it passes, the entry is reported even i
 A seventh — `plan-reconcile-monitor` (Monday 14:00 UTC) — runs `make reconcile` weekly and upserts (then auto-closes) a single `plan-drift` issue when a row of the newest plan disagrees with the live state of the PRs/issues it cites, so a merged blocker can't stay "blocked" between sessions. It fails the job, rather than filing an issue, when `gh` can't authenticate.
 
 An eighth — `decision-model-eval` (1st of each month, 15:00 UTC; also manual) — is a drift check for the decision models (plan 0013 row A7): it reruns both G1 gold sets with Clef, Clef-flash and Jev 1.13.0, writes `metrics.json`, compares with the committed `.github/scripts/data/gold/baseline.json` (ROC-AUC drop above 0.03, or a recommended `hi` moving by 0.05 or more; Brier shown, not flagged) and upserts (then auto-closes) a single `decision-drift` issue. Manual runs show the same comparison in the run summary without touching the issue. A manual run on 2026-11-12 reproduced the Clef and Clef-flash baseline exactly.
+
+A ninth — `newsletter-reminder` (Monday 08:00 UTC) — is a reminder, not a monitor: it fetches nothing and opens a single `newsletter-check` issue asking for the weekly manual check of André Lindenberg's *Artificial Engineering* newsletter on LinkedIn, or comments on that issue if it is still open. The check itself stays manual, in a local session (owner decision, 2026-11-23; the reminder issue was added at the owner's request on 2026-11-30); closing the issue marks it done. A machine-local Claude Code `SessionStart` hook may show the same reminder in local sessions; it is not part of the repo.
 
 **On-demand refresh (session-driven, not CI):** `.claude/workflows/refresh-docs.js` is a Claude Code Workflow-tool script (companion to the `adding-research-source` skill's `batch-sources` workflow) that re-verifies a given list of docs against their first-party sources — one read-only checker agent per doc plus an adversarial verifier per proposed correction set — and returns a corrections list the session then applies. The link-rot monitor guards URL *liveness*; `refresh-docs` guards claim *currency* (version gates, counts, renamed features). First run: the 2026-07-23 stale-cohort refresh (27 docs with `validated_links: 2026-03-*`).
 
