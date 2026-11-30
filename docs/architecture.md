@@ -2,7 +2,7 @@
 title: Architecture - ai-agents-research
 purpose: Document hierarchy, conventions, and downstream consumer relationships for the ai-agents-research repository
 created: 2026-03-22
-updated: 2026-11-21
+updated: 2026-11-30
 validated_links_on: 2026-11-21
 status: reference
 ---
@@ -126,7 +126,7 @@ The rxiv triage job additionally runs `markdownlint-cli2` against the assembled 
 
 **Build metadata:** every page shows the release version (`pyproject.toml`), last-modified date and commit link. The deploy writes `build.json` with `scripts/build-site-info.py` (pure logic in `pages_build.site_info`), and `ui/build-info.js` renders it.
 
-**Live site:** <https://qte77.github.io/ai-agents-research/> — the doc graph at `/doc-graph.html`; `index.html` only redirects to it (plan 0016 N44: a separate landing page repeated the README and went stale). Docs without frontmatter dates (topic hubs, folder READMEs, examples) take their first and last commit dates from one `git log` pass in `build-doc-graph.py`, so the Pages checkout fetches full history; the details panel marks those dates as "first commit in this repo" or "last commit". A frontmatter `created` is the date the content first existed, upstream included, and survives moves and imports (`docs/schema/frontmatter.schema.json`).
+**Live site:** <https://qte77.github.io/ai-agents-research/> — the doc graph at `/doc-graph.html`; `index.html` only redirects to it (plan 0016 N44: a separate landing page repeated the README and went stale). Docs without frontmatter dates (topic hubs, folder READMEs, examples) take their first and last commit dates from one `git log` pass in `build-doc-graph.py`, so the Pages checkout fetches full history; the details panel marks those dates as "first commit in this repo" or "last commit". A frontmatter `created` is the date the doc first existed as a file, upstream included, and survives moves and imports (`docs/schema/frontmatter.schema.json`).
 
 ### Published site (gh-pages)
 
