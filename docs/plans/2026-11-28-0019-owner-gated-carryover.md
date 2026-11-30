@@ -129,6 +129,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N116~~ | ~~Falsify the doc-graph `created` dates (owner 2026-11-30, item 3): audit 328 docs against rename-aware git first-add and Agents-eval history; define `created`; correct the three imports that post-date their upstream origin~~ | agent | shipped (schema defines `created`; three Agents-eval imports re-dated to their upstream first commits; graph labels git-filled dates) |
 | ~~N117~~ | ~~Doc graph as a versioned, checked contract (owner 2026-11-30, GeoLibre concepts): `schema_version`, `docs/schema/doc-graph.schema.json`, fail-fast validation in the builder~~ | agent | shipped (`lib/doc_graph.py` `validate_site_graph`, exit 1 on an invalid graph; a "regenerate in the same PR" check does not apply because `ui/doc-graph.json` is built at deploy and never committed; an MCP query server stays the owner's call) |
 | ~~N118~~ | ~~KB fixes from the owner review (2026-11-30): RCI failure modes and table check, Luxor injection wording and Tenki history, certification duplicated phrase~~ | agent | shipped (orchestrators, code-review products and certifications landscapes) |
+| ~~N119~~ | ~~Apple autonomous-agent reports (owner 2026-11-30, four news URLs): fold in and falsify against first-party sources~~ | agent | shipped (computer-use agents landscape, Other vendors row; no claim confirmed first-party) |
 
 Shared references:
 
