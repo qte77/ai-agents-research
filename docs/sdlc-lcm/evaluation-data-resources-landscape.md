@@ -3,7 +3,7 @@ title: Evaluation & Data Resources Landscape
 purpose: Catalog of agent/LLM evaluation frameworks, agentic benchmarks, and evaluation datasets — the tools, benchmarks, and data behind the metrics defined in the evaluation-metrics landscape.
 status: research
 created: 2026-06-14
-updated: 2026-11-29
+updated: 2026-11-30
 validated_links_on: 2026-11-18
 ---
 
@@ -80,7 +80,7 @@ Observability-first platforms with strong eval features — **LangWatch, Evident
 - Harbor: the paper does not link the framework. The v0.15.0 it names matches a tag of [harbor-framework/harbor][harbor-gh] (tag dated 2026-06-19, read 2026-11-29), which makes it the same framework by strong inference, not by anything the paper states. The corpus's existing Harbor mention is in [agent-skill-evolution-research-landscape.md § NVlabs Skill2Env](../non-cc/frameworks/agent-skill-evolution-research-landscape.md#nvlabs-skill2env).
 - Code: [Infini-AI-Lab/singularity-bench][singbench-gh], MIT per its LICENSE (22 stars, created 2026-11-13, read 2026-11-29).
 
-**LLM**: [LiveBench](https://livebench.ai/) (self-described contamination-free, with a LiveBench 2.0 edition per its page title; the earlier "18 tasks, top models <70%" figure is undated and was not re-sourced on 2026-11-18).
+**LLM**: [LiveBench](https://livebench.ai/) ([paper][livebench-paper], White et al., 2024; revised 2025-04-18) (self-described contamination-free, with a LiveBench 2.0 edition per its page title; the earlier "18 tasks, top models <70%" figure is undated and was not re-sourced on 2026-11-18).
 
 **Web agent** (dated browser benchmarks: [browser-agents-landscape.md](../non-cc/agents/browser-agents-landscape.md#browser-benchmarks-with-dates)): [WebArena](https://arxiv.org/abs/2307.13854), [BrowseComp](https://www.evidentlyai.com/blog/ai-agent-benchmarks) (1,266 multi-hop questions), [BrowserGym](https://arxiv.org/abs/2412.05467), [OSWorld][osworld-paper] (desktop; the 2024 paper reports humans above 72.36% against 12.24% for the best model then, as of 2024-04-11; OSWorld 2.0 reports 20.6% best binary completion in the paper, as of v2 2026-07-13, and a higher site-file figure — see Benchmark status and validity below), [AppWorld](https://www.evidentlyai.com/blog/ai-agent-benchmarks).
 
@@ -211,7 +211,7 @@ ask for is short:
 
 | Dataset | Link | Content | Size |
 |---|---|---|---|
-| PeerRead | [github](https://github.com/allenai/PeerRead) | Paper drafts + expert peer reviews + decisions (JSONL) | 14K drafts, 10K+ reviews |
+| PeerRead | [github](https://github.com/allenai/PeerRead), [arxiv][peerread-paper] | Paper drafts + expert peer reviews + decisions (JSONL) | 14K drafts, 10K+ reviews |
 | BigSurvey | [pdf](https://www.ijcai.org/proceedings/2022/0591.pdf) | Survey papers + referenced abstracts | 7K surveys, 430K abstracts |
 | scientific_papers | [hf](https://huggingface.co/datasets/armanc/scientific_papers) | Long structured arXiv/PubMed papers | 300K+ |
 | FEVER | [site](https://fever.ai/dataset/fever.html) | Fact extraction & verification | 185.4K |
@@ -220,6 +220,13 @@ ask for is short:
 | Plancraft | [arxiv](https://arxiv.org/abs/2412.21033) | Agent planning (text + multimodal) | — |
 | IDAT | [arxiv](https://arxiv.org/abs/2407.08898) | Interactive task-solving agent eval | — |
 | PDEBench | [github](https://github.com/pdebench/PDEBench) | SciML on partial differential equations | — |
+
+### Graph-based multi-agent research (from the Agents-eval reading list)
+
+Two papers from the [Agents-eval][agents-eval] reading list that are research results, not tools or datasets. Neither abstract page links code (read 2026-11-30).
+
+- **AgentNet** ([Martinkus et al., 2022][agentnet-gnn]): "Agent-based Graph Neural Networks", a graph-level model in which trained neural agents walk a graph and together decide the output, with cost that does not grow with graph size. It is a graph-learning paper, not an LLM-agent one, and is distinct from the computer-use AgentNet in [computer-use-agents-landscape.md](../non-cc/agents/computer-use-agents-landscape.md).
+- **MAGEC** ([Goeckner et al., 2024][magec]): a graph-neural-network multi-agent reinforcement-learning method trained with PPO (Proximal Policy Optimization) for multi-robot patrolling that keeps working under robot loss, limited visibility and degraded communication. Robotics scope; relevant here only as a coordination-under-failure reference.
 
 ## Cross-References
 
@@ -323,3 +330,8 @@ EDD-methodology sources:
 [mink]: https://arxiv.org/abs/2310.16789
 [timetravel]: https://arxiv.org/abs/2308.08493
 [constat]: https://arxiv.org/abs/2405.16281
+[livebench-paper]: https://arxiv.org/abs/2406.19314
+[peerread-paper]: https://arxiv.org/abs/1804.09635
+[agentnet-gnn]: https://arxiv.org/abs/2206.11010
+[magec]: https://arxiv.org/abs/2403.13093
+[agents-eval]: https://github.com/qte77/Agents-eval
