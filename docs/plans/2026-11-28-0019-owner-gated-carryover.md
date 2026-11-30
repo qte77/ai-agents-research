@@ -26,6 +26,9 @@ checks all of it.
   Center content and admin pages), and the certifications comparison (N98) in the PR carrying this line.
 - **Off-plan, 2026-11-30:** #1196 (security-guidance: install the Agent SDK into the hooks' Python so
   the plugin skips its venv) and #1197 (`newsletter-reminder.yaml`, a weekly newsletter-check issue).
+- **Owner review, 2026-11-30:** #1199 to #1201 and #1203 to #1207 (N118 to N125; #1207 landed the
+  bot outputs of #1186 to #1188 and #1190 in signed commits). N126 and N127 track ajoa's deferred
+  cert-demand and career-page work.
 - **In flight:** nothing.
 
 **Next:** nothing for an agent until the owner unblocks a row or names new work. Pending owner decisions
@@ -73,7 +76,7 @@ Lead defaults, applied unless the owner overrides them.
 | Link-check excludes for hosts that block the runner every week (akamai.com, splunk.com, kdnuggets.com, humansecurity.com) | No excludes (owner decision 2026-11-29); recheck locally and treat a failure outside the PR's diff as green. |
 | Community coverage for non-Claude Code harnesses (deferred from plan 0018 N87) | Deferred: `cc-community/` holds Claude Code-only tools, so no doc owns it. Reopens as a row when the owner names a target doc. |
 | Tracker | #1071 stays the tracking issue. |
-| Monthly certification watch (proposed 2026-11-29: a monitor of the first-party exam pages behind `ai-certifications-landscape.md`, upserting one issue) | Not built; it adds a workflow, so it waits for the owner's go. |
+| Monthly certification watch (proposed 2026-11-29: a monitor of the first-party exam pages behind `ai-certifications-landscape.md`, upserting one issue) | Not built; it adds a workflow, so it waits for the owner's go. ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) are deferred too; see N126. |
 | KB-currency workflows (proposed 2026-11-30): an issue listing docs whose `updated` date is stale, folded into the refresh-docs reminder; a drift watch on `claude-plugins-official`; a check of cited GitHub repos for archived, renamed or relicensed state; more manual sources in the newsletter reminder | Not built; each adds a workflow, so they wait for the owner's go, like the certification watch. |
 
 ## The loop (parallel lanes in worktrees)
@@ -105,6 +108,8 @@ Files and external references per row, so a new session doesn't have to map the 
 | 13-A8 | `.github/scripts/data/gold/` (`papers.*`, `issues.*`, `README.md`) | The weekly paper runs under `triage/rxiv/` | Add a second paper week as a held-out set, real off-topic issues, then the owner's spot-check of about 20 items |
 | 13-O5 | None in this repo | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
 | 13-O10 | None in this repo (`qte77/ldnmxx-hack`, `qte77/qte77.github.io` were fixed) | The owner's private checklist | Owner closes the checklist |
+| N126 | `docs/sdlc-lcm/ai-certifications-landscape.md` (the exam names) | `qte77/agentic-job-offer-to-application-kit#544` (cert demand from job ads, deferred by ajoa's owner 2026-11-30) | Read the format #544 asks for; ajoa reads the list, it does not copy it |
+| N127 | None in this repo yet | `qte77/agentic-job-offer-to-application-kit#544` and `#545` (salary bands per role family with a minimum-n rule, deferred 2026-11-30); `qte77/qte77.github.io` if the owner picks it | Owner names the site; pages use only ajoa's anonymised aggregates |
 | ~~N97~~ | ~~Fold in the AI100 2026 report and AI-related certifications (owner 2026-11-29): CompTIA AgentOps+, DataAI, SecurityX, CloudNetX, CompTIA's own roadmap pages, the Paul Jerimy security-cert roadmap~~ | agent | shipped (`ai100-report-analysis.md`, `agentic-engineering-disciplines-landscape.md`; the reseller PDFs were replaced by CompTIA's own pages) |
 | ~~N96~~ | ~~Fold in the Claude Help Center (owner 2026-11-29): support.claude.com collections and release notes, plus comparable vendor help centers~~ | agent | shipped (`CC-first-party-docs-index.md`; xAI left out: only API docs found, no help center) |
 | ~~N94~~ | ~~Fold in code-review incumbents and ARTEX/Claude-BugHunter (owner 2026-11-29): CodeFactor, Codacy, SonarQube, DeepSource, Qlty, CodeScene; refresh the two offensive-agent rows~~ | agent | shipped (`code-review-products-landscape.md`, `agentic-ai-vulnerability-landscape.md`; Flare, PhishEye and Flair AI alternatives pages out of scope) |
@@ -160,3 +165,5 @@ Shared references:
 | 13-A8 | Gold-set refresh against the in-sample caveat: add a second paper week as a held-out set, a human spot-check of about 20 items, and real (not planted) off-topic issues | agent + owner spot-check | Second paper set and an issue set with real negatives in `.github/scripts/data/gold/`; H1 numbers re-reported out of sample |
 | 13-O5 | Stale token variables. **Done 2026-11-13 as far as the container allows:** `GH_TOKEN` comes from this codespace's devcontainer mapping of an expired PAT secret; the mapping was already dropped upstream on 2026-07-22, but the codespace was never rebuilt. It is now removed from the machine's environment file and unset for new shells. Running processes keep it until a container rebuild, which is the full fix. `GITHUB_TOKEN` is the Codespaces-issued token and the commit signer uses it, so it stays; network calls to other repos keep needing the per-session workaround | owner | **Deferred by the owner 2026-11-22.** When resumed: Codespace rebuilt (owner) |
 | 13-O10 | Cloudflare account details in public repos (owner audit 2026-11-13, checked at source). Shipped: `qte77/ldnmxx-hack#373` and `#374` (the account id is no longer pinned in the repo; `.env.example` carries a placeholder), `qte77/qte77.github.io#62` (a draft link removed). The open decisions (git history, the live Worker hostname, CI secrets) and the step-by-step removal guide sit in the owner's private notes, not in this public plan, so it doesn't point at where the old values still are. An account id itself can't be changed; a new one means a new account | owner | **Deferred by the owner 2026-11-22.** When resumed: Owner closes the private checklist |
+| N126 | Certification-name list for ajoa's cert-demand counts (owner 2026-11-30; cross-links `qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens #544 and names the format; the list ships here and #544 links to it |
+| N127 | Career pages on ajoa's anonymised trend data (owner 2026-11-30; cross-links `qte77/agentic-job-offer-to-application-kit#544` and `#545`) | owner | The owner names the site and ajoa has shipped the aggregates with its minimum-n rule |
