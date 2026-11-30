@@ -123,6 +123,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N109~~ | ~~Add a layer above loop engineering to the prompt/context/harness/loop picture (owner 2026-11-29)~~ | agent | shipped (`agentic-engineering-disciplines-landscape.md` § Above the loop: named estate engineering as our own extension, with qte77, polyforge and office-forge as the partly dormant reference; the rings diagram stays as drawn) |
 | ~~N111~~ | ~~PrismML Ternary Bonsai for agentic coding (owner wrote "2.6"; the vendor's release is 2.5) (owner 2026-11-29)~~ | agent | shipped (`agent-frameworks-infrastructure-landscape.md` §5; vendor-only scores flagged) |
 | ~~N112~~ | ~~Draw the estate layer into the rings picture (owner 2026-11-29: "estate engineering is fine for now")~~ | agent | shipped (`docs/sdlc-lcm/images/engineering-rings-estate.svg`, embedded in § Above the loop) |
+| ~~N113~~ | ~~Date the estate ring (owner 2026-11-30: "when we started using polyfetch … but at least Nov 2026")~~ | agent | shipped (ring dated "practice from Mar 2026 · named Nov 2026" from the orchestrator repos' creation dates; caption in § Above the loop) |
 
 Shared references:
 
