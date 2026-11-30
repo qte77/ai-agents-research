@@ -45,10 +45,10 @@ For related code-review tooling — Qodo's cross-repo review, and the Code-Revie
   page for page to luxor.ai (tenki.cloud/code-reviewer to luxor.ai/code-reviewer, tenki.cloud/about to
   luxor.ai/about), and Tenki's GitHub repos are marked deprecated in favour of copies in the
   [LuxorLabs][luxorlabs] org that keep the Tenki name (`tenki-mcp` still installs a `tenki-mcp` command beside
-  `luxor-mcp`). The luxor.ai about page lists a Code Reviewer launch in February 2026 (all checked 2026-11-30).
+  `luxor-mcp`). The luxor.ai about page (now at luxor.ai/company/about) lists a Code Reviewer launch in February 2026 (all checked 2026-11-30).
   No Luxor or Tenki page we read says Tenki was renamed, and we did not find a Tenki-hosted page naming a Code
-  Reviewer (the Wayback Machine timed out), so "Luxor Code Reviewer is the former Tenki Code Reviewer" stays our
-  inference, though a strong one.
+  Reviewer (the Wayback Machine timed out), so that Luxor Code Reviewer is the former Tenki Code Reviewer stays our
+  inference, consistent with the redirects and the February 2026 launch date.
 
 These overlap heavily; the differentiators are codebase-context depth (Greptile's graph
 index), OSS vs SaaS (open-code-review, below, is Apache-2.0; PR-Agent is MIT-licensed —
