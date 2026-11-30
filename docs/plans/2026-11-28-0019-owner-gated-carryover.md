@@ -134,6 +134,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N118~~ | ~~KB fixes from the owner review (2026-11-30): RCI failure modes and table check, Luxor injection wording and Tenki history, certification duplicated phrase~~ | agent | shipped (orchestrators, code-review products and certifications landscapes) |
 | ~~N119~~ | ~~Apple autonomous-agent reports (owner 2026-11-30, four news URLs): fold in and falsify against first-party sources~~ | agent | shipped (computer-use agents landscape, Other vendors row; no claim confirmed first-party) |
 | ~~N120~~ | ~~Falsify "estate engineering is new" (owner 2026-11-30): prior art for the term and the concept~~ | agent | shipped (disciplines landscape: "agent estate", control plane and fleet prior art; the multi-estate level above stays an owner decision, see the PR) |
+| ~~N122~~ | ~~System of estates and the dated qte77 "estate" use (owner 2026-11-30)~~ | agent | shipped (disciplines landscape: SoS prior art via SEBoK and ISO 21839/21840/21841; "estate" not borrowed) |
 
 Shared references:
 
