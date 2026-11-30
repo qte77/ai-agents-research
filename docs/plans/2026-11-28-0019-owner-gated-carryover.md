@@ -124,6 +124,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N111~~ | ~~PrismML Ternary Bonsai for agentic coding (owner wrote "2.6"; the vendor's release is 2.5) (owner 2026-11-29)~~ | agent | shipped (`agent-frameworks-infrastructure-landscape.md` §5; vendor-only scores flagged) |
 | ~~N112~~ | ~~Draw the estate layer into the rings picture (owner 2026-11-29: "estate engineering is fine for now")~~ | agent | shipped (`docs/sdlc-lcm/images/engineering-rings-estate.svg`, embedded in § Above the loop) |
 | ~~N113~~ | ~~Date the estate ring (owner 2026-11-30: "when we started using polyfetch … but at least Nov 2026")~~ | agent | shipped (ring dated "practice from Mar 2026 · named Nov 2026" from the orchestrator repos' creation dates; caption in § Above the loop) |
+| ~~N116~~ | ~~Falsify the doc-graph `created` dates (owner 2026-11-30, item 3): audit 328 docs against rename-aware git first-add and Agents-eval history; define `created`; correct the three imports that post-date their upstream origin~~ | agent | shipped (schema defines `created`; three Agents-eval imports re-dated to their upstream first commits; graph labels git-filled dates) |
 
 Shared references:
 

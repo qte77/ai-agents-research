@@ -19,7 +19,7 @@ papers_analyzed: 263+
 coverage_period: 2022-10 to 2026-02
 related_documents:
 - further_reading.md
-created: 2025-09-02
+created: 2025-08-24
 updated: 2026-03-01
 version: 3.2.0
 validated_links_on: 2026-03-12

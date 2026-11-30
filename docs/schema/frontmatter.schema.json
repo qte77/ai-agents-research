@@ -28,6 +28,7 @@
     "created": {
       "type": "string",
       "format": "date",
+      "description": "Date the content first existed, in this repo or upstream (e.g. imported from Agents-eval); a move, rename, import or archive keeps that date. Docs without it get their first commit in this repo.",
       "x-rdf": "dcterms:created"
     },
     "updated": {
