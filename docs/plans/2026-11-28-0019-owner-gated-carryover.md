@@ -134,6 +134,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N118~~ | ~~KB fixes from the owner review (2026-11-30): RCI failure modes and table check, Luxor injection wording and Tenki history, certification duplicated phrase~~ | agent | shipped (orchestrators, code-review products and certifications landscapes) |
 | ~~N119~~ | ~~Apple autonomous-agent reports (owner 2026-11-30, four news URLs): fold in and falsify against first-party sources~~ | agent | shipped (computer-use agents landscape, Other vendors row; no claim confirmed first-party) |
 | ~~N120~~ | ~~Falsify "estate engineering is new" (owner 2026-11-30): prior art for the term and the concept~~ | agent | shipped (disciplines landscape: "agent estate", control plane and fleet prior art; the multi-estate level above stays an owner decision, see the PR) |
+| ~~N121~~ | ~~Harden the newsletter reminder against relabelling (owner 2026-11-30)~~ | agent | shipped (match only bot-authored issues with the reminder title) |
 | ~~N123~~ | ~~Falsify the Xcode 26.3 and Luxor/Tenki claims (owner 2026-11-30)~~ | agent | shipped (Xcode 26.3 was a release candidate on 2026-02-03; Tenki-to-Luxor rename still unstated, evidence added) |
 
 Shared references:
