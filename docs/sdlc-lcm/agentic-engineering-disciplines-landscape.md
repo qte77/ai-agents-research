@@ -147,7 +147,7 @@ visualization, interoperability, security); and Spotify's Fleet Management appli
 Spotify's repositories", where its background coding agent had more than 1,500 merged pull requests
 ([2025-11-06][spotify-honk]). These cover inventory, identity and fleet-wide changes; the shared goals, eval
 gates and learnings that travel between repos are the part we add. We did not take the word from them: qte77
-has called its repo set an estate since 2026-06-18 ([qte77/qte77#109][qte77-109]), before the earliest outside
+has called its repo set an estate since at least 2026-06-18 ([qte77/qte77#109][qte77-109], the earliest use we found), before the earliest outside
 use of "agent estate" we could date (AvePoint, 2026-08-14; [Rezolve][rezolve-estate], 2026-08-17). Web search
 cannot filter by date, so earlier outside uses may exist. The engineering framing is ours.
 
@@ -156,7 +156,7 @@ cannot filter by date, so earlier outside uses may exist. The engineering framin
 *Our drawing: the inner four rings and their dates follow Olumide's diagram above; the dashed estate ring is our extension.
 Its dates are ours too: the practice starts with the first qte77 orchestrator repos (polyforge-orchestrator created
 2026-03-17, office-forge-orchestrator 2026-03-27, with polyfetch-scrape following on 2026-04-23), and the layer was named
-estate engineering here on 2026-11-29. The word "estate" for the qte77 repo set is older, in use since 2026-06-18.*
+estate engineering here on 2026-11-29. The word "estate" for the qte77 repo set is older, in use since at least 2026-06-18.*
 
 **Nearest outside framings (both vendor blogs).** MindStudio's [loop of loops][mindstudio-lol]
 (2026-06-25) has a parent loop coordinate child loops, each running its own repeating task.
@@ -180,17 +180,17 @@ decommissioning and billing. Neither names a discipline.
 **One level up: a system of estates (our working term, 2026-11-30).** Estate engineering steers one
 estate: one owner, one set of guardrails and KPIs. Steering several estates that each keep their own
 owner, guardrails and KPIs is a different problem, and systems engineering already names its shape: a
-system of systems (SoS). The [SEBoK][sebok-sos] defines an SoS as a "Set of systems or system elements
+system of systems (SoS). The [SEBoK][sebok-sos] quotes the ISO/IEC/IEEE 21839 definition of an SoS: a "Set of systems or system elements
 that interact to provide a unique capability that none of the constituent systems can accomplish on its
 own". Citing Maier (1998), it names operational and managerial independence of the component systems "the
 two principal distinguishing characteristics"; a set of systems without them is not an SoS, however large.
-It sorts SoS into four types by how much central authority they have: directed, acknowledged,
+It sorts SoS into four types by how independent the constituents are of a central authority: directed, acknowledged,
 collaborative and virtual (citing Maier 1998, Dahmann and Baldwin 2008 and ISO/IEC/IEEE 21839). The
 standards are ISO/IEC/IEEE [21839:2019][iso-21839] (SoS considerations in life cycle stages),
 [21840:2019][iso-21840] (using ISO/IEC/IEEE 15288 for SoS) and [21841:2019][iso-21841] (taxonomy); ISO
-lists all three as published, each expected to be replaced by a new edition. We call the agent case a
+lists all three as published and each as expected to be replaced; the second edition of 21839 is listed as under publication (read 2026-11-30). We call the agent case a
 **system of estates**: estates that keep their own owners, guardrails and KPIs but share some goals,
-evidence or learnings. In SEBoK's terms, separately owned estates would be acknowledged or collaborative
+evidence or learnings. In SEBoK's terms, separately owned estates would be acknowledged, collaborative or, with no shared manager or purpose, virtual
 (our reading); qte77 is one owner's estate, so this level is not something it runs today. Web searches on
 2026-11-30 found no use of "system of estates" in this sense (search only, not proof of absence).
 Maier's paper itself was not read (the publisher blocked automated fetches), so the Maier attribution
