@@ -3,9 +3,9 @@ name: Newsletter reminder
 
 # Weekly reminder to check André Lindenberg's "Artificial Engineering" newsletter on LinkedIn for
 # new issues. It only opens a `newsletter-check` issue and fetches nothing: the check itself stays
-# manual, in a local session (owner decision,
-# 2026-11-23); this reminder issue was added at the owner's request on 2026-11-30. Close the issue once the week's check is
-# done; if it is still open at the next run, it gets a comment instead of a duplicate.
+# manual, in a local session (owner decision, 2026-11-23); this reminder was added at the owner's
+# request on 2026-11-30. Close the issue once the week's check is done; if it is still open at the
+# next run, it gets a comment instead of a duplicate.
 
 on:
   schedule:
