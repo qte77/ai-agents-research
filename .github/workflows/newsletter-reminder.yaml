@@ -3,7 +3,8 @@ name: Newsletter reminder
 
 # Weekly reminder to check André Lindenberg's "Artificial Engineering" newsletter on LinkedIn for
 # new issues. It only opens a `newsletter-check` issue and fetches nothing: the check itself stays
-# manual, in a local session (owner decision, 2026-11-23). Close the issue once the week's check is
+# manual, in a local session (owner decision,
+# 2026-11-23); this reminder issue was added at the owner's request on 2026-11-30. Close the issue once the week's check is
 # done; if it is still open at the next run, it gets a comment instead of a duplicate.
 
 on:
@@ -34,7 +35,7 @@ jobs:
           today="$(date -u +%Y-%m-%d)"
           num="$(gh issue list --state open --label newsletter-check --json number --jq '.[0].number // empty')"
           if [ -n "$num" ]; then
-            gh issue comment "$num" --body "Still open on $today: last week's check is not done yet."
+            gh issue comment "$num" --body "Reminder: still open on $today."
             echo "Commented on open issue #$num"
             exit 0
           fi
