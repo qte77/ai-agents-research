@@ -3,7 +3,7 @@ title: Owner-gated carry-over from plans 0016 to 0018
 status: approved
 issue: "#1071"
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 Tracking issue: #1071 (kept from plan 0018). Successor to
@@ -24,6 +24,8 @@ checks all of it.
   (AI-assisted SAST/DAST), #1164 (developer surveys), #1165 (code-review incumbents), #1166 (Claude Help
   Center), #1167 (AI100, CompTIA), #1169 (Gartner AST Magic Quadrant, Luxor), #1170 and #1171 (Help
   Center content and admin pages), and the certifications comparison (N98) in the PR carrying this line.
+- **Off-plan, 2026-11-30:** #1196 (security-guidance: install the Agent SDK into the hooks' Python so
+  the plugin skips its venv) and #1197 (`newsletter-reminder.yaml`, a weekly newsletter-check issue).
 - **In flight:** nothing.
 
 **Next:** nothing for an agent until the owner unblocks a row or names new work. Pending owner decisions
@@ -72,6 +74,7 @@ Lead defaults, applied unless the owner overrides them.
 | Community coverage for non-Claude Code harnesses (deferred from plan 0018 N87) | Deferred: `cc-community/` holds Claude Code-only tools, so no doc owns it. Reopens as a row when the owner names a target doc. |
 | Tracker | #1071 stays the tracking issue. |
 | Monthly certification watch (proposed 2026-11-29: a monitor of the first-party exam pages behind `ai-certifications-landscape.md`, upserting one issue) | Not built; it adds a workflow, so it waits for the owner's go. |
+| KB-currency workflows (proposed 2026-11-30): an issue listing docs whose `updated` date is stale, folded into the refresh-docs reminder; a drift watch on `claude-plugins-official`; a check of cited GitHub repos for archived, renamed or relicensed state; more manual sources in the newsletter reminder | Not built; each adds a workflow, so they wait for the owner's go, like the certification watch. |
 
 ## The loop (parallel lanes in worktrees)
 
