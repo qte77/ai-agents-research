@@ -135,6 +135,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N119~~ | ~~Apple autonomous-agent reports (owner 2026-11-30, four news URLs): fold in and falsify against first-party sources~~ | agent | shipped (computer-use agents landscape, Other vendors row; no claim confirmed first-party) |
 | ~~N120~~ | ~~Falsify "estate engineering is new" (owner 2026-11-30): prior art for the term and the concept~~ | agent | shipped (disciplines landscape: "agent estate", control plane and fleet prior art; the multi-estate level above stays an owner decision, see the PR) |
 | ~~N121~~ | ~~Harden the newsletter reminder against relabelling (owner 2026-11-30)~~ | agent | shipped (match only bot-authored issues with the reminder title) |
+| ~~N122~~ | ~~System of estates and the dated qte77 "estate" use (owner 2026-11-30)~~ | agent | shipped (disciplines landscape: SoS prior art via SEBoK and ISO 21839/21840/21841; "estate" not borrowed) |
 | ~~N123~~ | ~~Falsify the Xcode 26.3 and Luxor/Tenki claims (owner 2026-11-30)~~ | agent | shipped (Xcode 26.3 was a release candidate on 2026-02-03; Tenki-to-Luxor rename still unstated, evidence added) |
 
 Shared references:

@@ -146,15 +146,17 @@ calls Agent 365 "the control plane for AI agents" ([2025-11-18][ms-agent365]: re
 visualization, interoperability, security); and Spotify's Fleet Management applies code changes "across all of
 Spotify's repositories", where its background coding agent had more than 1,500 merged pull requests
 ([2025-11-06][spotify-honk]). These cover inventory, identity and fleet-wide changes; the shared goals, eval
-gates and learnings that travel between repos are the part we add. So "estate" is borrowed, and the engineering
-framing is ours.
+gates and learnings that travel between repos are the part we add. We did not take the word from them: qte77
+has called its repo set an estate since at least 2026-06-18 ([qte77/qte77#109][qte77-109], the earliest use we found), before the earliest outside
+use of "agent estate" we could date (AvePoint, 2026-08-14; [Rezolve][rezolve-estate], 2026-08-17). Web search
+cannot filter by date, so earlier outside uses may exist. The engineering framing is ours.
 
 ![Five concentric rings around the model: prompt, context, harness and loop engineering, with a dashed outer ring for estate engineering](images/engineering-rings-estate.svg)
 
 *Our drawing: the inner four rings and their dates follow Olumide's diagram above; the dashed estate ring is our extension.
 Its dates are ours too: the practice starts with the first qte77 orchestrator repos (polyforge-orchestrator created
 2026-03-17, office-forge-orchestrator 2026-03-27, with polyfetch-scrape following on 2026-04-23), and the layer was named
-estate engineering here on 2026-11-29. The word "estate" for the qte77 repo set is older, in use since June 2026.*
+estate engineering here on 2026-11-29. The word "estate" for the qte77 repo set is older, in use since at least 2026-06-18.*
 
 **Nearest outside framings (both vendor blogs).** MindStudio's [loop of loops][mindstudio-lol]
 (2026-06-25) has a parent loop coordinate child loops, each running its own repeating task.
@@ -174,6 +176,25 @@ decommissioning and billing. Neither names a discipline.
 - **Five-layer stack:** not a sixth layer. The stack describes how the work in each repo is done;
   estate engineering is the part of Feedback and Compound (Layers 4–5) that crosses repos, plus the
   goals that direct it.
+
+**One level up: a system of estates (our working term, 2026-11-30).** Estate engineering steers one
+estate: one owner, one set of guardrails and KPIs. Steering several estates that each keep their own
+owner, guardrails and KPIs is a different problem, and systems engineering already names its shape: a
+system of systems (SoS). The [SEBoK][sebok-sos] quotes the ISO/IEC/IEEE 21839 definition of an SoS: a "Set of systems or system elements
+that interact to provide a unique capability that none of the constituent systems can accomplish on its
+own". Citing Maier (1998), it names operational and managerial independence of the component systems "the
+two principal distinguishing characteristics"; a set of systems without them is not an SoS, however large.
+It sorts SoS into four types by how independent the constituents are of a central authority: directed, acknowledged,
+collaborative and virtual (citing Maier 1998, Dahmann and Baldwin 2008 and ISO/IEC/IEEE 21839). The
+standards are ISO/IEC/IEEE [21839:2019][iso-21839] (SoS considerations in life cycle stages),
+[21840:2019][iso-21840] (using ISO/IEC/IEEE 15288 for SoS) and [21841:2019][iso-21841] (taxonomy); ISO
+lists all three as published and each as expected to be replaced; the second edition of 21839 is listed as under publication (read 2026-11-30). We call the agent case a
+**system of estates**: estates that keep their own owners, guardrails and KPIs but share some goals,
+evidence or learnings. In SEBoK's terms, separately owned estates would be acknowledged, collaborative or, with no shared manager or purpose, virtual
+(our reading); qte77 is one owner's estate, so this level is not something it runs today. Web searches on
+2026-11-30 found no use of "system of estates" in this sense (search only, not proof of absence).
+Maier's paper itself was not read (the publisher blocked automated fetches), so the Maier attribution
+rests on SEBoK.
 
 **Reference implementation (ours, partly dormant; read 2026-11-29).**
 
@@ -357,7 +378,8 @@ What AI and agent credentials examine across certification bodies and platform v
 | [qte77/open-agentic-coding-harness][oach] | Reference implementation (sibling repo) |
 | [qte77 operating model][qte77-opmodel] · [STATUS.md][qte77-status] · [polyforge-orchestrator][polyforge] · [office-forge-orchestrator][office-forge] | Estate engineering: our own steering model and its dev/office loops; goals still empty (read 2026-11-29) |
 | [MindStudio, loop of loops][mindstudio-lol] · [TrueFoundry, loop engineering fleet][truefoundry-fleet] | Nearest outside framings of many loops run together (vendor blogs, read 2026-11-29) |
-| [AvePoint, AI agent management][avepoint-estate] · [Microsoft Agent 365][ms-agent365] · [Spotify, Honk part 1][spotify-honk] | Prior art for "agent estate", the agent control plane and fleet-wide agent changes across repos (vendor and engineering blogs, read 2026-11-30) |
+| [SEBoK, Systems of Systems][sebok-sos] · [ISO/IEC/IEEE 21839][iso-21839] · [21840][iso-21840] · [21841][iso-21841] | System-of-systems definition, Maier's two distinguishing characteristics, the four SoS types and the standards, for the system-of-estates level (read 2026-11-30) |
+| [AvePoint, AI agent management][avepoint-estate] · [Microsoft Agent 365][ms-agent365] · [Spotify, Honk part 1][spotify-honk] · [Rezolve, agent estate][rezolve-estate] · [qte77/qte77#109][qte77-109] | Prior art for "agent estate", the agent control plane and fleet-wide agent changes across repos (vendor and engineering blogs, read 2026-11-30) |
 | Tobi Lütke / Karpathy (X, Jun 2025); Dave Farley (davefarley.net / courses.cd.training); Geoffrey Huntley Ralph loop (2025) | Attributions cited in prose (no stable/linkable URL) |
 | Zach Lloyd / Warp — *We are now factory engineers, not product engineers* (LinkedIn memo, 2026) | Industry framing of the "-engineering" shift: build the system that builds the product (LinkedIn — not link-checked) |
 | *Talking AI* podcast — agentic development & the future of engineering (Hatchworks, 2026) | Practitioner perspective on the agentic-engineering shift (LinkedIn — not link-checked) |
@@ -391,8 +413,14 @@ What AI and agent credentials examine across certification bodies and platform v
 [polyforge]: https://github.com/qte77/polyforge-orchestrator
 [office-forge]: https://github.com/qte77/office-forge-orchestrator
 [avepoint-estate]: https://www.avepoint.com/topics/ai-agent-management
+[rezolve-estate]: https://www.rezolve.ai/blog/ai-agent-governance-what-it-takes-to-run-an-agent-estate
+[qte77-109]: https://github.com/qte77/qte77/pull/109
 [ms-agent365]: https://www.microsoft.com/en-us/microsoft-365/blog/2025/11/18/microsoft-agent-365-the-control-plane-for-ai-agents/
 [spotify-honk]: https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1
+[sebok-sos]: https://sebokwiki.org/wiki/Systems_of_Systems_(SoS)
+[iso-21839]: https://www.iso.org/standard/71955.html
+[iso-21840]: https://www.iso.org/standard/71956.html
+[iso-21841]: https://www.iso.org/standard/71957.html
 [mindstudio-lol]: https://www.mindstudio.ai/blog/what-is-loop-of-loops-ai-agents-recurring-work/
 [truefoundry-fleet]: https://www.truefoundry.com/de/blog/loop-engineering-fleet-runtime
 [double-diamond]: https://www.designcouncil.org.uk/our-resources/the-double-diamond/
