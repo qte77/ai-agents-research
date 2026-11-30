@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-11-29
+updated: 2026-11-30
 validated_links_on: 2026-11-25
 status: assess
 ---
@@ -143,7 +143,10 @@ snippets only) found no established name for this layer.
 
 ![Five concentric rings around the model: prompt, context, harness and loop engineering, with a dashed outer ring for estate engineering](images/engineering-rings-estate.svg)
 
-*Our drawing: the inner four rings and their dates follow Olumide's diagram above; the dashed estate ring is our extension.*
+*Our drawing: the inner four rings and their dates follow Olumide's diagram above; the dashed estate ring is our extension.
+Its dates are ours too: the practice starts with the first qte77 orchestrator repos (polyforge-orchestrator created
+2026-03-17, office-forge-orchestrator 2026-03-27, with polyfetch-scrape following on 2026-04-23), and the layer was named
+estate engineering here on 2026-11-29. The word "estate" for the qte77 repo set is older, in use since June 2026.*
 
 **Nearest outside framings (both vendor blogs).** MindStudio's [loop of loops][mindstudio-lol]
 (2026-06-25) has a parent loop coordinate child loops, each running its own repeating task.
