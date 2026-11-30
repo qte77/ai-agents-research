@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 680" font-family="system-ui, -apple-system, sans-serif" font-size="13" role="img" aria-labelledby="t d">
   <title id="t">Five engineering rings: prompt, context, harness, loop, estate</title>
-  <desc id="d">Concentric rings around the model, inner to outer: prompt engineering (2022 to 2024), context engineering (2025), harness engineering (early 2026), loop engineering (2026), and a dashed outer ring, estate engineering, which is our proposed extension. The inner four follow Shittu Olumide's diagram.</desc>
+  <desc id="d">Concentric rings around the model, inner to outer: prompt engineering (2022 to 2024), context engineering (2025), harness engineering (early 2026), loop engineering (2026), and a dashed outer ring, estate engineering (practised from March 2026, named November 2026), which is our proposed extension. The inner four follow Shittu Olumide's diagram.</desc>
   <style>
     :root {
       --bg: #ffffff;
@@ -56,11 +56,12 @@
   <text class="date" x="320" y="125">2026</text>
 
   <text class="name" x="320" y="46">Estate (our extension)</text>
-  <text class="date" x="320" y="61">many loops as one governed system</text>
+  <text class="date" x="320" y="61">practice from Mar 2026 · named Nov 2026</text>
 
   <!-- what the estate ring adds, in its lower band -->
-  <text class="date" x="320" y="576">shared goals · cross-repo state · eval gates</text>
-  <text class="date" x="320" y="592">learnings shared · human approvals</text>
+  <text class="date" x="320" y="576">many loops as one governed system:</text>
+  <text class="date" x="320" y="592">shared goals · cross-repo state · eval gates</text>
+  <text class="date" x="320" y="608">learnings shared · human approvals</text>
 
   <text class="note" x="320" y="648">Inner four rings and dates after Shittu Olumide's diagram; the estate ring is ours.</text>
   <text class="note" x="320" y="666">Dates mark when a term spread, not when the practice began.</text>
