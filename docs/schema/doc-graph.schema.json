@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Doc graph site JSON",
+  "description": "Contract for ui/doc-graph.json, the output of site_graph in .github/scripts/lib/doc_graph.py. Read by validate_site_graph, which build-doc-graph.py runs before writing. Bump schema_version.const on any breaking change to the shape.",
+  "type": "object",
+  "required": ["schema_version", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "nodes": {"type": "array", "items": {"$ref": "#/$defs/node"}},
+    "edges": {
+      "description": "One undirected linked pair [a, b] of node ids, a < b.",
+      "type": "array",
+      "items": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "title", "bucket", "hubs", "status", "doc_type", "platforms", "purpose",
+                   "created", "updated", "dates_from", "intro", "doc_count"],
+      "properties": {
+        "id": {"type": "string"},
+        "title": {"type": "string"},
+        "bucket": {"type": "string"},
+        "hubs": {"type": "array", "items": {"type": "string"}},
+        "status": {"type": ["string", "null"]},
+        "doc_type": {"enum": ["analysis", "landscape", "reference", "spec", "runbook", "other"]},
+        "platforms": {"type": "array", "items": {"type": "string"}},
+        "purpose": {"type": ["string", "null"]},
+        "created": {"type": ["string", "null"]},
+        "updated": {"type": ["string", "null"]},
+        "dates_from": {"type": "array", "items": {"enum": ["created", "updated"]}},
+        "intro": {"type": ["string", "null"]},
+        "doc_count": {"type": ["integer", "null"]},
+        "filing": {"enum": ["hubbed", "not-hub-content", "exempt", "unfiled"]}
+      }
+    }
+  }
+}

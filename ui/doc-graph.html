@@ -630,7 +630,7 @@
           var dl = el("dl");
           function when(key) {
             var v = n[key];
-            return v ? v + (n.dates_from && n.dates_from.indexOf(key) >= 0 ? " (from git history)" : "") : "";
+            return v ? v + (n.dates_from && n.dates_from.indexOf(key) >= 0 ? (key === "created" ? " (first commit in this repo)" : " (last commit)") : "") : "";
           }
           var rows = [["Docs listed", isHub(n) ? String(n.doc_count || 0) : ""],
                       ["Status", plain ? n.status || "" : ""],

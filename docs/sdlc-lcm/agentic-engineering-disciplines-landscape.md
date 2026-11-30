@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-11-29
+updated: 2026-11-30
 validated_links_on: 2026-11-25
 status: assess
 ---
@@ -139,11 +139,22 @@ with shared goals, state that crosses repos, eval gates on what the loops ship, 
 between repos, and the few points where a human approves. We call it **estate engineering**, after the
 "agentic estate" that the qte77 [operating model][qte77-opmodel] steers. Four web searches on 2026-11-29
 ("interloop", fleet or orchestration engineering, systems engineering for agents, meta-loop; result
-snippets only) found no established name for this layer.
+snippets only) found no established name for this layer as an engineering discipline. The word and the
+governance idea are older, though (prior-art check 2026-11-30): AvePoint (vendor, [2026-08-14][avepoint-estate])
+calls the discipline of governing "an organization's entire AI agent estate" AI agent management; Microsoft
+calls Agent 365 "the control plane for AI agents" ([2025-11-18][ms-agent365]: registry, access control,
+visualization, interoperability, security); and Spotify's Fleet Management applies code changes "across all of
+Spotify's repositories", where its background coding agent had more than 1,500 merged pull requests
+([2025-11-06][spotify-honk]). These cover inventory, identity and fleet-wide changes; the shared goals, eval
+gates and learnings that travel between repos are the part we add. So "estate" is borrowed, and the engineering
+framing is ours.
 
 ![Five concentric rings around the model: prompt, context, harness and loop engineering, with a dashed outer ring for estate engineering](images/engineering-rings-estate.svg)
 
-*Our drawing: the inner four rings and their dates follow Olumide's diagram above; the dashed estate ring is our extension.*
+*Our drawing: the inner four rings and their dates follow Olumide's diagram above; the dashed estate ring is our extension.
+Its dates are ours too: the practice starts with the first qte77 orchestrator repos (polyforge-orchestrator created
+2026-03-17, office-forge-orchestrator 2026-03-27, with polyfetch-scrape following on 2026-04-23), and the layer was named
+estate engineering here on 2026-11-29. The word "estate" for the qte77 repo set is older, in use since June 2026.*
 
 **Nearest outside framings (both vendor blogs).** MindStudio's [loop of loops][mindstudio-lol]
 (2026-06-25) has a parent loop coordinate child loops, each running its own repeating task.
@@ -346,6 +357,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | [qte77/open-agentic-coding-harness][oach] | Reference implementation (sibling repo) |
 | [qte77 operating model][qte77-opmodel] · [STATUS.md][qte77-status] · [polyforge-orchestrator][polyforge] · [office-forge-orchestrator][office-forge] | Estate engineering: our own steering model and its dev/office loops; goals still empty (read 2026-11-29) |
 | [MindStudio, loop of loops][mindstudio-lol] · [TrueFoundry, loop engineering fleet][truefoundry-fleet] | Nearest outside framings of many loops run together (vendor blogs, read 2026-11-29) |
+| [AvePoint, AI agent management][avepoint-estate] · [Microsoft Agent 365][ms-agent365] · [Spotify, Honk part 1][spotify-honk] | Prior art for "agent estate", the agent control plane and fleet-wide agent changes across repos (vendor and engineering blogs, read 2026-11-30) |
 | Tobi Lütke / Karpathy (X, Jun 2025); Dave Farley (davefarley.net / courses.cd.training); Geoffrey Huntley Ralph loop (2025) | Attributions cited in prose (no stable/linkable URL) |
 | Zach Lloyd / Warp — *We are now factory engineers, not product engineers* (LinkedIn memo, 2026) | Industry framing of the "-engineering" shift: build the system that builds the product (LinkedIn — not link-checked) |
 | *Talking AI* podcast — agentic development & the future of engineering (Hatchworks, 2026) | Practitioner perspective on the agentic-engineering shift (LinkedIn — not link-checked) |
@@ -378,6 +390,9 @@ What AI and agent credentials examine across certification bodies and platform v
 [qte77-status]: https://github.com/qte77/qte77/blob/main/STATUS.md
 [polyforge]: https://github.com/qte77/polyforge-orchestrator
 [office-forge]: https://github.com/qte77/office-forge-orchestrator
+[avepoint-estate]: https://www.avepoint.com/topics/ai-agent-management
+[ms-agent365]: https://www.microsoft.com/en-us/microsoft-365/blog/2025/11/18/microsoft-agent-365-the-control-plane-for-ai-agents/
+[spotify-honk]: https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1
 [mindstudio-lol]: https://www.mindstudio.ai/blog/what-is-loop-of-loops-ai-agents-recurring-work/
 [truefoundry-fleet]: https://www.truefoundry.com/de/blog/loop-engineering-fleet-runtime
 [double-diamond]: https://www.designcouncil.org.uk/our-resources/the-double-diamond/

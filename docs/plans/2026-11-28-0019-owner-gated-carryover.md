@@ -3,7 +3,7 @@ title: Owner-gated carry-over from plans 0016 to 0018
 status: approved
 issue: "#1071"
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 Tracking issue: #1071 (kept from plan 0018). Successor to
@@ -24,6 +24,8 @@ checks all of it.
   (AI-assisted SAST/DAST), #1164 (developer surveys), #1165 (code-review incumbents), #1166 (Claude Help
   Center), #1167 (AI100, CompTIA), #1169 (Gartner AST Magic Quadrant, Luxor), #1170 and #1171 (Help
   Center content and admin pages), and the certifications comparison (N98) in the PR carrying this line.
+- **Off-plan, 2026-11-30:** #1196 (security-guidance: install the Agent SDK into the hooks' Python so
+  the plugin skips its venv) and #1197 (`newsletter-reminder.yaml`, a weekly newsletter-check issue).
 - **In flight:** nothing.
 
 **Next:** nothing for an agent until the owner unblocks a row or names new work. Pending owner decisions
@@ -72,6 +74,7 @@ Lead defaults, applied unless the owner overrides them.
 | Community coverage for non-Claude Code harnesses (deferred from plan 0018 N87) | Deferred: `cc-community/` holds Claude Code-only tools, so no doc owns it. Reopens as a row when the owner names a target doc. |
 | Tracker | #1071 stays the tracking issue. |
 | Monthly certification watch (proposed 2026-11-29: a monitor of the first-party exam pages behind `ai-certifications-landscape.md`, upserting one issue) | Not built; it adds a workflow, so it waits for the owner's go. |
+| KB-currency workflows (proposed 2026-11-30): an issue listing docs whose `updated` date is stale, folded into the refresh-docs reminder; a drift watch on `claude-plugins-official`; a check of cited GitHub repos for archived, renamed or relicensed state; more manual sources in the newsletter reminder | Not built; each adds a workflow, so they wait for the owner's go, like the certification watch. |
 
 ## The loop (parallel lanes in worktrees)
 
@@ -123,6 +126,15 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N109~~ | ~~Add a layer above loop engineering to the prompt/context/harness/loop picture (owner 2026-11-29)~~ | agent | shipped (`agentic-engineering-disciplines-landscape.md` § Above the loop: named estate engineering as our own extension, with qte77, polyforge and office-forge as the partly dormant reference; the rings diagram stays as drawn) |
 | ~~N111~~ | ~~PrismML Ternary Bonsai for agentic coding (owner wrote "2.6"; the vendor's release is 2.5) (owner 2026-11-29)~~ | agent | shipped (`agent-frameworks-infrastructure-landscape.md` §5; vendor-only scores flagged) |
 | ~~N112~~ | ~~Draw the estate layer into the rings picture (owner 2026-11-29: "estate engineering is fine for now")~~ | agent | shipped (`docs/sdlc-lcm/images/engineering-rings-estate.svg`, embedded in § Above the loop) |
+| ~~N113~~ | ~~Date the estate ring (owner 2026-11-30: "when we started using polyfetch … but at least Nov 2026")~~ | agent | shipped (ring dated "practice from Mar 2026 · named Nov 2026" from the orchestrator repos' creation dates; caption in § Above the loop) |
+| ~~N114~~ | ~~Fold in all papers cited in qte77/Agents-eval (owner 2026-11-30)~~ | agent | shipped (`evaluation-data-resources-landscape.md`: AgentNet and MAGEC added, arXiv links for PeerRead and LiveBench; of the 278 arXiv IDs, 109 more were already cited in live docs and 163 only in `docs/archive/further_reading.md` (promoting them is the owner's call); 1105.1072 is a PeerRead sample input, not a citation; UI-TARS (2501.12326) is covered by name in `computer-use-agents-landscape.md`; DOI, OpenReview and ACL links were already cited) |
+| ~~N115~~ | ~~Lindenberg newsletter 2026-11-28, "Semantic Layer or Ontology?" (weekly check 2026-11-30)~~ | agent | shipped (`semantic-layers-data-catalog-landscape.md`: Auto Ontology 1.3.0 ReAct rewrite and three buyer questions; Strands Box and Ephyra dropped, under the adoption bar) |
+| ~~N116~~ | ~~Falsify the doc-graph `created` dates (owner 2026-11-30, item 3): audit 328 docs against rename-aware git first-add and Agents-eval history; define `created`; correct the three imports that post-date their upstream origin~~ | agent | shipped (schema defines `created`; three Agents-eval imports re-dated to their upstream first commits; graph labels git-filled dates) |
+| ~~N117~~ | ~~Doc graph as a versioned, checked contract (owner 2026-11-30, GeoLibre concepts): `schema_version`, `docs/schema/doc-graph.schema.json`, fail-fast validation in the builder~~ | agent | shipped (`lib/doc_graph.py` `validate_site_graph`, exit 1 on an invalid graph; a "regenerate in the same PR" check does not apply because `ui/doc-graph.json` is built at deploy and never committed; an MCP query server stays the owner's call) |
+| ~~N118~~ | ~~KB fixes from the owner review (2026-11-30): RCI failure modes and table check, Luxor injection wording and Tenki history, certification duplicated phrase~~ | agent | shipped (orchestrators, code-review products and certifications landscapes) |
+| ~~N119~~ | ~~Apple autonomous-agent reports (owner 2026-11-30, four news URLs): fold in and falsify against first-party sources~~ | agent | shipped (computer-use agents landscape, Other vendors row; no claim confirmed first-party) |
+| ~~N120~~ | ~~Falsify "estate engineering is new" (owner 2026-11-30): prior art for the term and the concept~~ | agent | shipped (disciplines landscape: "agent estate", control plane and fleet prior art; the multi-estate level above stays an owner decision, see the PR) |
+| ~~N121~~ | ~~Harden the newsletter reminder against relabelling (owner 2026-11-30)~~ | agent | shipped (match only bot-authored issues with the reminder title) |
 
 Shared references:
 

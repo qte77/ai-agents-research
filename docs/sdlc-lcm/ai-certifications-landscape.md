@@ -2,7 +2,7 @@
 title: AI and Agent Certifications Landscape
 purpose: What certification bodies and platform vendors now test about AI agents, by credential, domain weights and dated launches, with a labelled inference on where the market is heading.
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 validated_links_on: 2026-11-29
 status: reference
 ---
@@ -100,8 +100,8 @@ AWS, NVIDIA, Databricks, ISACA and LF publish no launch date on the pages read, 
    NCP-AAI). Of the agent-specific credentials in these tables, the Anthropic ones, MCPA and Databricks
    Context Engineer are readable as live exams, and the Anthropic ones are partner-only. Microsoft's and GitHub's agent exams
    (AB-620, AI-500, GH-600) are covered in their own docs (see [Cross-references](#cross-references)).
-3. **The same operational themes recur across vendors and bodies**: guardrails, human approval,
-   guardrails or human approval (AgentOps+, AI-103, AIP-C01, NCP-AAI), limits on tool access (AI Agent
+3. **The same operational themes recur across vendors and bodies**: guardrails or human approval
+   (AgentOps+, AI-103, AIP-C01, NCP-AAI), limits on tool access (AI Agent
    Essentials, AI-103) and tracing or evaluation (AgentOps+, AI-103, NCP-AAI). This is a
    convergence on topics, not on a shared standard.
 4. **MCP is now an examinable object** in a neutral exam (MCPA, whose whole blueprint is MCP), a cloud

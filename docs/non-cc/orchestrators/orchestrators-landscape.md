@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-11-29
+updated: 2026-11-30
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -163,9 +163,15 @@ What follows is evidence from papers and the corpus, with each source's own scop
   (Lixuan He and 11 others, 2026-11-24, cs.MA) argues that most reported team gains are already explained by a
   plain vote over independent answers, and sets an equal-budget ladder: beat a single agent, then a
   compute-matched majority vote, then compute-matched pass@n. In the authors' results, forwarding split facts
-  between agents clears the top rung at three model scales (on HiddenBench at 27B, +0.310 over pass@n, Table 2);
-  identical 27B agents form hubs and gain 18 percentage points over a group without transfers; and groups whose next generation learns from their own label-free output
-  improve for four to six generations on PlanBench, HiddenBench and Hanabi. No code link on the abstract page
+  between agents clears the top rung at three model scales, 9B, 27B and 35B-A3B (on HiddenBench at 27B, +0.310
+  over compute-matched pass@n, Table 2); identical 27B agents form hubs and gain 18 percentage points over a group
+  without transfers (0.677 against 0.496, Table 3); and groups whose next generation learns from their own
+  label-free output improve for four to six generations on PlanBench, HiddenBench and Hanabi. The paper also lists
+  how teams fail: errors correlated across agents, conformity to the majority, coordination taking about two
+  thirds of the tokens, errors spreading from agent to agent, persuasive but wrong arguments, conclusions drawn from
+  partial facts and votes swayed by decoys. It warns that reused evaluation sets add noise, that extra compute
+  alone explains many reported gains and that learning per generation shrinks. In its tests debate, DeLM and
+  AOrchestra never beat the compute-matched vote, and on GPQA-Diamond blackboard and debate stayed at level 0. No code link on the abstract page
   (read 2026-11-29). Our reading: the ladder is a usable test for any multi-agent claim in this corpus; ask which rung it beat.
 - **Silent failure compounds in multi-step runs.** The corpus's [silent-failure taxonomy][silent] (a single
   production runtime, 22 incidents) names error swallowing and chained fabrication as classes; it is a case study

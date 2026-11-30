@@ -206,6 +206,10 @@ def build_graph(docs: dict[str, str]) -> dict:
     }
 
 
+SCHEMA_VERSION = 1  # Reason: must equal schema_version.const in docs/schema/doc-graph.schema.json
+SITE_SCHEMA_PATH = Path(__file__).resolve().parents[3] / "docs" / "schema" / "doc-graph.schema.json"
+
+
 def site_graph(graph: dict, filing: dict[str, str] | None = None,
                git_dates: dict[str, tuple[str, str]] | None = None) -> dict:
     """Slim projection for the Pages site: each doc's title, bucket, hubs and facets (status,
@@ -244,7 +248,37 @@ def site_graph(graph: dict, filing: dict[str, str] | None = None,
                       "doc_count": len(listed.get(n["id"], ())) if is_hub else None})
     for n in nodes if filing else ():
         n["filing"] = filing[n["id"]]
-    return {"nodes": nodes, "edges": [list(p) for p in sorted(pairs)]}
+    return {"schema_version": SCHEMA_VERSION, "nodes": nodes, "edges": [list(p) for p in sorted(pairs)]}
+
+
+def validate_site_graph(graph: dict, schema: dict) -> list[str]:
+    """Problems found in a site graph against ``docs/schema/doc-graph.schema.json``; empty when valid.
+
+    Stdlib only, so it checks just what the schema states: the ``schema_version`` const, required
+    keys, the ``enum`` of each node field, unique node ids and edge endpoints that are node ids.
+    """
+    problems = []
+    want = schema["properties"]["schema_version"]["const"]
+    if graph.get("schema_version") != want:
+        problems.append(f"schema_version is {graph.get('schema_version')!r}, schema says {want}")
+    problems += [f"missing top-level key {k!r}" for k in schema["required"] if k not in graph]
+    node_schema = schema["$defs"]["node"]
+    ids: set[str] = set()
+    for i, n in enumerate(graph.get("nodes", [])):
+        nid = n.get("id", f"#{i}")
+        if nid in ids:
+            problems.append(f"duplicate node id {nid!r}")
+        ids.add(nid)
+        problems += [f"node {nid!r} lacks {k!r}" for k in node_schema["required"] if k not in n]
+        for k, rule in node_schema["properties"].items():
+            if k in n and "enum" in rule and n[k] not in rule["enum"]:
+                problems.append(f"node {nid!r} {k} {n[k]!r} not in {rule['enum']}")
+            if k in n and k == "dates_from":
+                problems += [f"node {nid!r} dates_from {v!r} not in {rule['items']['enum']}"
+                             for v in n[k] if v not in rule["items"]["enum"]]
+    for a, b in graph.get("edges", []):
+        problems += [f"edge endpoint {x!r} is not a node id" for x in (a, b) if x not in ids]
+    return problems
 
 
 def to_json(graph: dict) -> str:

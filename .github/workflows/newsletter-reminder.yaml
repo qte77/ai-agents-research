@@ -1,0 +1,55 @@
+---
+name: Newsletter reminder
+
+# Weekly reminder to check André Lindenberg's "Artificial Engineering" newsletter on LinkedIn for
+# new issues. It only opens a `newsletter-check` issue and fetches nothing: the check itself stays
+# manual, in a local session (owner decision, 2026-11-23); this reminder was added at the owner's
+# request on 2026-11-30. Close the issue once the week's check is done; if it is still open at the
+# next run, it gets a comment instead of a duplicate.
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'  # Mon 08:00 UTC — free slot (other monitors run 09 to 14)
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: newsletter-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Open or bump the newsletter-check issue
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Upsert reminder issue
+        run: |
+          set -euo pipefail
+          gh label create newsletter-check --color FBCA04 \
+            --description "Weekly manual newsletter check" --force
+          today="$(date -u +%Y-%m-%d)"
+          # Match only this workflow's own issues (bot author + title), so relabelling another
+          # issue `newsletter-check` cannot redirect the reminder comment to it.
+          num="$(gh issue list --state open --label newsletter-check --author app/github-actions \
+            --json number,title \
+            --jq '[.[] | select(.title | startswith("Newsletter check due"))][0].number // empty')"
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "Reminder: still open on $today."
+            echo "Commented on open issue #$num"
+            exit 0
+          fi
+          cat > issue-body.md <<'EOF'
+          Weekly reminder from `newsletter-reminder.yaml`. Nothing was fetched.
+
+          1. Open André Lindenberg's *Artificial Engineering* newsletter on LinkedIn and list the issues published since the last check.
+          2. Fold new leads in as for any other source (`adding-research-source` skill), one PR per topic; cite LinkedIn URLs in backticks marked "not link-checked", as earlier newsletter citations in `docs/` do.
+          3. Close this issue.
+
+          A machine-local Claude Code `SessionStart` hook may show the same reminder in local sessions; it is not part of the repo.
+          EOF
+          gh issue create --title "Newsletter check due ($today)" --label newsletter-check --body-file issue-body.md

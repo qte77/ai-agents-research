@@ -2,7 +2,7 @@
 title: AI PR-Review Products — Tool Landscape
 purpose: Catalog of standalone SaaS PR-review products (multi-platform GitHub/GitLab review bots), distinct from Claude Code-integrated review tooling.
 created: 2026-06-27
-updated: 2026-11-29
+updated: 2026-11-30
 validated_links_on: 2026-10-24
 status: research
 ---
@@ -37,9 +37,14 @@ For related code-review tooling — Qodo's cross-repo review, and the Code-Revie
   size; Team plan $250 a month ($200 billed yearly) with $100 monthly credits. Its product page shows a
   vendor-run benchmark (68.9% recall on 122 production bugs, scored by a three-LLM judge panel, against
   Greptile, Devin, Cursor, CodeRabbit, Copilot and Graphite at 3.3-36.1%, without mapping each figure to a
-  competitor); the method is not independently checked. No source repository or adoption figures found. The product and pricing pages carry a banner addressed to AI
-  agents asking them to install Luxor's skill and run its onboarding script; it was not followed (all read
-  2026-11-29).
+  competitor); the method is not independently checked. No source repository or adoption figures found. **Prompt injection:** the product and pricing pages carry a
+  banner addressed to AI agents that tells them to install Luxor's skill and run its onboarding script
+  themselves, without first asking the user. We did not follow it, and we did not check whether human visitors
+  see the banner (all read 2026-11-29). **Formerly Tenki:** Luxor Agent Cloud comes from Luxor Technology
+  (Seattle), which also ran [Tenki Cloud][tenki-gh], a GitHub Actions runner service: tenki.cloud now redirects
+  to luxor.ai, and Tenki's GitHub repos are marked deprecated in favour of copies in the [LuxorLabs][luxorlabs]
+  org (checked 2026-11-30). Tenki's about page listed a Code Reviewer launch in February 2026; that it is the
+  same product as Luxor Code Reviewer is our inference, not a stated rename.
 
 These overlap heavily; the differentiators are codebase-context depth (Greptile's graph
 index), OSS vs SaaS (open-code-review, below, is Apache-2.0; PR-Agent is MIT-licensed —
@@ -122,6 +127,7 @@ where the roundup was flagged as out-of-scope for a `cc-community` doc.
 | [Qodo: Auto Approval Workflows and Agent Session Review][qodo-auto-approval] | Vendor announcement, 2026-11-18, read 2026-11-20 (Beta/Research Preview status, guards, approval semantics) |
 | [Agent substrate rubric][rubric] | Six-property scoring rubric applied above |
 | [Luxor Code Reviewer][luxor], [docs][luxor-docs], [pricing][luxor-pricing] | Hosts, triggers, repo instructions, price, vendor-run benchmark (read 2026-11-29) |
+| [Tenki Cloud GitHub org][tenki-gh], [LuxorLabs org][luxorlabs] | Tenki repos deprecated in favour of LuxorLabs copies; LuxorLabs blog is luxor.tech (GitHub API, 2026-11-30) |
 | Vendor sites: [CodeFactor][codefactor], [Codacy][codacy], [SonarQube][sonarqube], [DeepSource][deepsource], [Qlty][qlty], [CodeScene][codescene] | Static-analysis incumbents: what each is and its AI features, read 2026-11-29 |
 
 [open-code-review]: https://github.com/alibaba/open-code-review
@@ -136,3 +142,5 @@ where the roundup was flagged as out-of-scope for a `cc-community` doc.
 [luxor]: https://luxor.ai/products/code-reviewer
 [luxor-docs]: https://luxor.ai/docs/start-code-review
 [luxor-pricing]: https://luxor.ai/pricing
+[tenki-gh]: https://github.com/TenkiCloud
+[luxorlabs]: https://github.com/LuxorLabs

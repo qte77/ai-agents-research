@@ -349,3 +349,56 @@ class LoadCorpusTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SiteSchemaTests(unittest.TestCase):
+    """The site JSON is a versioned, checked contract (docs/schema/doc-graph.schema.json)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.schema = json.loads(dg.SITE_SCHEMA_PATH.read_text(encoding="utf-8"))
+
+    def fresh(self):
+        corpus = {"docs/a.md": "# A\n\n[b](b.md)\n", "docs/b.md": "# B\n"}
+        return dg.site_graph(dg.build_graph(corpus), {p: "unfiled" for p in corpus})
+
+    def test_site_graph_carries_schema_version(self):
+        self.assertEqual(self.fresh()["schema_version"], self.schema["properties"]["schema_version"]["const"])
+
+    def test_valid_graph_has_no_problems(self):
+        self.assertEqual(dg.validate_site_graph(self.fresh(), self.schema), [])
+
+    def test_dangling_edge_is_reported(self):
+        g = self.fresh()
+        g["edges"].append(["docs/a.md", "docs/missing.md"])
+        self.assertTrue(any("docs/missing.md" in p for p in dg.validate_site_graph(g, self.schema)))
+
+    def test_unknown_kind_is_reported(self):
+        g = self.fresh()
+        g["nodes"][0]["doc_type"] = "bogus"
+        self.assertTrue(any("doc_type" in p for p in dg.validate_site_graph(g, self.schema)))
+
+    def test_duplicate_id_is_reported(self):
+        g = self.fresh()
+        g["nodes"].append(dict(g["nodes"][0]))
+        self.assertTrue(any("duplicate" in p for p in dg.validate_site_graph(g, self.schema)))
+
+    def test_wrong_version_is_reported(self):
+        g = self.fresh()
+        g["schema_version"] = 999
+        self.assertTrue(any("schema_version" in p for p in dg.validate_site_graph(g, self.schema)))
+
+    def test_missing_required_key_is_reported(self):
+        g = self.fresh()
+        del g["edges"]
+        del g["nodes"][0]["title"]
+        problems = dg.validate_site_graph(g, self.schema)
+        self.assertTrue(any("edges" in p for p in problems))
+        self.assertTrue(any("title" in p for p in problems))
+
+    def test_real_corpus_validates_clean(self):
+        root = Path(__file__).resolve().parents[1]
+        docs = dg.load_corpus(root)
+        from lib.doc_coverage import hub_filing  # noqa: E402
+        graph = dg.site_graph(dg.build_graph(docs), hub_filing(docs))
+        self.assertEqual(dg.validate_site_graph(graph, self.schema), [])
