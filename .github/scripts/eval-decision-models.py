@@ -101,7 +101,8 @@ def summarize(set_name: str, model_key: str, records: list[dict]) -> tuple[list[
     accuracy = sum((p >= 0.5) == y for p, y in zip(probs, labels, strict=True)) / len(probs)
     metrics["accuracy"], metrics["brier"] = accuracy, brier(probs, labels)
     lines.append(f"Accuracy at 0.5: {fmt(accuracy)}. Brier: {fmt(metrics['brier'])}.")
-    if set_name == "papers":
+    # Reason: AUC follows the set's kind (paper sets have enough negatives to rank), not its name.
+    if SETS[set_name][0] is paper_state:
         ci = bootstrap_ci(roc_auc, probs, labels, n=BOOTSTRAP_N, seed=SEED)
         ci_text = "n/a" if ci is None else f"{fmt(ci[0])}–{fmt(ci[1])}"
         metrics["auc"], metrics["auc_ci"] = roc_auc(probs, labels), ci
