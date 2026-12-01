@@ -2,7 +2,7 @@
 title: System-1 Decision Models Landscape
 purpose: "Survey of alternatives to TypeSafe's Jev: fast, typed-output classifiers (one forward pass, no free text) for agent routing, guardrails and verification, scored against the agent substrate rubric."
 created: 2026-09-30
-updated: 2026-11-26
+updated: 2026-12-01
 validated_links_on: 2026-11-11
 status: assess
 ---
@@ -724,12 +724,39 @@ agent-strict prompt) agreed with the gold labelling pass on 89 of 100, per the g
 
 Read these numbers with four limits:
 
-- **In-sample.** `hi` was picked on the same items it is reported on.
+- **In-sample.** `hi` was picked on the same items it is reported on. The held-out check below
+  tests it on a later week.
 - **Agent labels.** The labels come from two agent passes, not human annotation.
-- **One week of papers.** The paper set is one week's top-100 ranked pool.
+- **One week of papers.** The paper set is one week's top-100 ranked pool; the held-out check
+  adds one more week.
 - **Issue negatives.** The issue set's only 3 negatives are planted test fixtures, so it measures
   false rejects, not false accepts. That is why no AUC is reported for it, and why the issue
   threshold is not a deployable setting.
+
+**Held-out check (W48 papers, run 2026-12-01; one run)**: the same workflow ran the three models
+over a second, independently labelled paper set from a later week (100 items, 50 yes / 50 no; see
+the [gold-set README][gold-sets] § Set 3). All 300 calls returned a probability.
+
+| Model | Accuracy at 0.5 | Brier | ROC-AUC (95% bootstrap CI) | At `hi` 0.75: acted, false accepts, false rejects | Recommended `hi` (coverage) |
+|---|---|---|---|---|---|
+| Clef-flash | 0.71 | 0.181 | 0.930 (0.875–0.975) | 68, 11, 0 | 0.90 (0.29) |
+| Clef | 0.78 | 0.153 | 0.947 (0.901–0.980) | 78, 12, 0 | 0.90 (0.50) |
+| Jev 1.13.0 | 0.74 | 0.162 | 0.946 (0.903–0.980) | 76, 12, 0 | 0.90 (0.49) |
+
+Ranking held up: each model's ROC-AUC is within about 0.03 of its value on Set 1 (W40). The
+threshold did not. At the `hi` chosen on Set 1 (0.75), Clef's acted answers are wrong 12 times in
+78 (15%) instead of 4 in 90, all of them false accepts, and the same fixed rule now picks 0.90,
+which sends half the papers to review. All 12 of Clef's false accepts, and all 12 of Jev's, are
+papers the labellers marked low-confidence. Of Clef's 12, 7 use an LLM agent to get a result in
+another field, which the W48 labellers were told counts as NO (the gold README records that
+clarification for Set 3 only, so part of the gap may come from where the labels draw the line,
+not from the models); 3 are papers the two labelling passes split on, and 2 are benchmarks. On
+the 54 high-confidence items, Clef and Jev make no error at 0.75. So the gap sits on the
+borderline of the relevance question, not in the ranking, and a `hi` picked on one week shouldn't
+be deployed without a held-out check. The production chat-model call agreed with the W48 labels
+on 83 of 100 (89 on Set 1). The run's own summary printed no ROC-AUC for this set (the check
+matched the set name `papers` only, fixed in the same change); the values above were recomputed
+from the run's per-item records with the workflow's own functions and seed.
 
 On these sets, Clef beats Clef-flash on every metric, and Clef and Jev are within the bootstrap
 intervals of each other on papers; one week of 100 papers can't separate them. Clef's input price is
@@ -1694,7 +1721,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Workers AI pricing page][workers-ai-pricing] | Current per-model input-token prices for clef/clef-flash/clef-omni, page marked "Last updated Oct 9, 2026"; fetched 2026-10-11 |
 | [Hugging Face model card — Cloudflare/clef][clef-hf] | License, base model (`Qwen/Qwen3.8-27B`), architecture, Decision Index comparison table including general-reasoning rows; fetched 2026-10-11 |
 | [Hugging Face model card — Cloudflare/clef-flash][clef-flash-hf] | License, base model (`Qwen/Qwen3.5-9B`), architecture, Decision Index comparison table; fetched 2026-10-11 |
-| [`decision-model-eval.yaml`][decision-eval-wf] runs 42847138765 (2026-11-10) and 43101398070 (2026-11-11) over the [G1 gold sets][gold-sets], GitHub Actions | Observed Clef, Clef-flash and Jev 1.13.0 calibration on this repo's 100-paper and 62-issue gold sets (accuracy, Brier, ROC-AUC, threshold sweep); runtime observation |
+| [`decision-model-eval.yaml`][decision-eval-wf] runs 42847138765 (2026-11-10), 43101398070 (2026-11-11) and 46740592843 (2026-12-01, held-out W48 set) over the [G1 gold sets][gold-sets], GitHub Actions | Observed Clef, Clef-flash and Jev 1.13.0 calibration on this repo's 100-paper and 62-issue gold sets and the 100-paper held-out set (accuracy, Brier, ROC-AUC, threshold sweep); runtime observation |
 | Hugging Face API, `models/Cloudflare/clef-omni` | Confirms clef-omni is public (`license: apache-2.0`), lists weight files; checked 2026-10-11 |
 | Hugging Face Space data, `multimodalart/jev-decision-index/data/index.json` | Partial (~40%) search for a `clef` entry — none found, consistent with the HF cards' own "internal run" label; checked 2026-10-11 |
 | `sgl-project/sglang` PR #42721 | Confirms Cloudflare's SGLang-support PR is real and merged, and its own title names the `/v1/systemone` path; checked via `gh api`, 2026-10-11 |
