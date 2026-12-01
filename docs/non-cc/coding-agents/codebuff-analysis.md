@@ -71,7 +71,7 @@ Codebuff occupies a similar terminal-agent niche to [GitHub Copilot CLI][copilot
 
 ## Action Items
 
-- Run Freebuff on a representative internal codebase and compare output quality against current tooling.
+- Only if Freebuff stays available after the Codebuff shutdown: run it on a representative internal codebase and compare output quality against current tooling.
 - Review the data handling of any model router before routing proprietary code through it.
 - Track whether independent third-party benchmarks corroborate the 61 % vs 53 % claim.
 
