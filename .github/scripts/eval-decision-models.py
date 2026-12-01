@@ -44,6 +44,7 @@ GOLD_DIR = Path(__file__).parent / "data" / "gold"
 SETS = {
     "papers": (paper_state, PAPER_QUESTION),
     "issues": (issue_state, ISSUE_QUESTION),
+    "papers-w48": (paper_state, PAPER_QUESTION),
 }
 GRID = [round(0.5 + 0.05 * i, 2) for i in range(10)]  # 0.50 .. 0.95
 # Pre-registered rule (fixed before any run): recommend the smallest hi whose acted decisions
