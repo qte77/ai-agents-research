@@ -20,7 +20,7 @@ Multiple community projects have reimplemented or deconstructed Claude Code's ar
 | [shareAI-lab/learn-claude-code][learn] | Python / TypeScript | Educational | 80.9K (checked 2026-11-26) | MIT | LOW |
 | [Twigpine/openclaude][openclaude] (formerly Gitlawb) | TypeScript 99.7% | Leak-derived | 34.5K (checked 2026-11-26) | NOTICE: Anthropic-proprietary derived code; contributors' changes MIT where permissible | MEDIUM |
 | [coder/claudecode.nvim][nvim] | Lua | Cleanroom | 3.2K (checked 2026-11-26) | MIT | LOW |
-| [agentforce314/clawcodex][clawcodex] | TypeScript and Python (by bytes, checked 2026-11-26) | Spec-derived (README says "ported from the TypeScript reference implementation"; no leak named, read 2026-12-01) | 927 | MIT | MEDIUM |
+| [agentforce314/clawcodex][clawcodex] | TypeScript and Python (by bytes, checked 2026-11-26) | Leak-derived (inferred: README says "Based on Claude Code TypeScript source", which Anthropic does not publish; no leak named, read 2026-12-01) | 927 | MIT | MEDIUM |
 | [razakiau/claude-code][zack] (formerly zackautocracy) | TypeScript | Leak-derived (snapshot) | 1.0K | — | **HIGH** |
 
 ## Provenance & Risk Classification
@@ -116,7 +116,7 @@ Cross-ref: [CC-ide-integration-protocol.md](../cc-native/configuration/CC-ide-in
 
 ## agentforce314/clawcodex (ClawCodex)
 
-**Repo**: [agentforce314/clawcodex][clawcodex] | **Stars**: 927 (`gh api`, checked 2026-11-26) | **License**: MIT | **Approach**: Spec-derived
+**Repo**: [agentforce314/clawcodex][clawcodex] | **Stars**: 927 (`gh api`, checked 2026-11-26) | **License**: MIT | **Approach**: Leak-derived (inferred)
 
 Production-oriented Python rebuild of a Claude Code-style agent harness, described as "real architecture, reliable CLI agent" with new features released weekly. ~233,520 lines across 1,093 Python files (Python 3.10+), accessed 2026-06-16.
 
@@ -128,7 +128,7 @@ Production-oriented Python rebuild of a Claude Code-style agent harness, describ
 
 **Benchmarks (self-reported)**: the repository README now reports Terminal-Bench 2.1 at 80.9% (72 of 89 tasks, pass@1) on Claude Opus 5, and an `/eco` mode that cut Bash-output tokens by 80% (92,989 → 17,767 across 27 replayed command outputs) (README, read 2026-11-22). The SWE-bench Verified figure the June README gave is no longer stated there.
 
-**Provenance note**: Spec-derived, not cleanroom. The README (read 2026-12-01) says the project was "ported from the TypeScript reference implementation" and is "based on Claude Code TypeScript source", and it does not name or link a leak, so Leak-derived is not established; the exact origin of that TypeScript reference is unverified. Cite with this note and do not reproduce internal feature names as confirmed. MEDIUM risk for citation.
+**Provenance note**: Leak-derived by inference, not cleanroom. The README (read 2026-12-01) says the project was "Ported from the TypeScript reference implementation" and is "Based on Claude Code TypeScript source". Anthropic does not publish that source, so this fits the "built from alleged proprietary source code" definition better than "specifications"; the README itself names no leak, and the TypeScript files in the repository at HEAD are its own UI packages, not a copy of that source (checked 2026-12-01). Reference existence only; do not cite code or link to specific files. MEDIUM risk for citation, as for openclaude.
 
 **Adoption**: **Assess** — Benchmark numbers are self-reported, and 927 stars and no external validation of its benchmark methodology warrant monitoring before deeper integration. The multi-LLM angle distinguishes it from other reimplementations in this landscape.
 
@@ -172,7 +172,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [shareAI-lab/learn-claude-code][learn] | Educational harness engineering course |
 | [Twigpine/openclaude][openclaude] | Multi-provider CLI (leak-derived) |
 | [coder/claudecode.nvim][nvim] | Cleanroom Neovim IDE integration (Lua, MIT) |
-| [agentforce314/clawcodex][clawcodex] | Spec-derived Python reimplementation; Terminal-Bench and token-compression results, tool inventory, multi-LLM support |
+| [agentforce314/clawcodex][clawcodex] | Python reimplementation (leak-derived, inferred); Terminal-Bench and token-compression results, tool inventory, multi-LLM support |
 | [razakiau/claude-code][zack] | Source snapshot powering ccunpacked.dev (leak-derived) |
 
 [claw]: https://github.com/ultraworkers/claw-code
