@@ -69,8 +69,8 @@ decisions made there.
 | Link-check excludes for hosts that block the runner | None (owner 2026-11-29). Recheck locally. |
 | Community coverage for non-Claude Code harnesses (plan 0018 N87) | Deferred until the owner names a target doc. |
 | Monthly certification watch; KB-currency workflows (proposed 2026-11-29 and 11-30) | Not built. Each adds a workflow, so each waits for the owner's go. |
-| N130 spend: one manual eval run on the held-out set (100 items × 3 baseline models) | Go. It is the same per-item cost as the monthly run. |
-| Add the held-out set to the scheduled monthly run (+100 items × 3 models a month, about +60%) | Go, so the monthly run reports out of sample from then on. |
+| N130 spend: one manual eval run on the held-out set (100 items × 3 baseline models) | Go (owner approved 2026-12-01). It is the same per-item cost as the monthly run. |
+| Add the held-out set to the scheduled monthly run (+100 items × 3 models a month, about +60%) | Go (owner approved 2026-12-01), so the monthly run reports out of sample from then on. |
 | Real (not planted) off-topic issues for the issue set (13-A8) | Hold. The gold README's scan of 401 qte77-tracker titles found none. Copying outside authors' issue text into the repo conflicts with the external-input rule. |
 | N131 link fixes | Go. Fix only links that are dead on a local recheck. |
 | N132 drift-flag tuning | Hold until the owner decides. |
