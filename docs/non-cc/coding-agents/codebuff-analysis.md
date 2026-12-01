@@ -3,14 +3,14 @@ title: Codebuff — Terminal Coding Agent Analysis
 source: https://github.com/CodebuffAI/codebuff
 purpose: Evaluate Codebuff as an open-source, terminal-based multi-agent coding assistant for potential adoption alongside or instead of Claude Code.
 created: 2026-06-16
-updated: 2026-11-26
+updated: 2026-12-01
 validated_links_on: 2026-06-16
-status: assess
+status: hold
 ---
 
 ## What It Is
 
-Codebuff is an open-source (Apache-2.0), terminal-based AI coding agent that modifies codebases through natural language instructions. It is installed as a global npm package (`npm install -g codebuff`) and operates entirely in the CLI — no IDE plugin required. The project is maintained under the [CodebuffAI][github-repo] GitHub organisation and is Y Combinator-backed. The repo (now CodebuffAI/freebuff, "The free coding agent"; the old `CodebuffAI/codebuff` URL redirects) holds 14.3 k stars and about 13.5 k commits (checked 2026-11-26). The [pricing page][pricing] states Codebuff is shutting down on December 1, 2026 and new purchases are closed; the free Freebuff product continues.
+Codebuff is an open-source (Apache-2.0), terminal-based AI coding agent that modifies codebases through natural language instructions. It is installed as a global npm package (`npm install -g codebuff`) and operates entirely in the CLI — no IDE plugin required. The project is maintained under the [CodebuffAI][github-repo] GitHub organisation and is Y Combinator-backed. The repo (now CodebuffAI/freebuff, "The free coding agent"; the old `CodebuffAI/codebuff` URL redirects) holds 14.3 k stars and about 13.5 k commits (checked 2026-11-26). The [pricing page][pricing] says Codebuff is shutting down on December 1, 2026 so new purchases are closed, and points to the free Freebuff product (read 2026-12-01).
 
 A free no-subscription variant called **Freebuff** (`npm install -g freebuff`) is available; it requires no credits or configuration and uses the same CLI interface ([README][readme-freebuff]).
 
@@ -67,11 +67,11 @@ An earlier README claimed Codebuff outperforms Claude Code on its internal evalu
 
 Codebuff occupies a similar terminal-agent niche to [GitHub Copilot CLI][copilot-ref] but with a fully open-source core and multi-agent orchestration rather than a single-model approach. It differs from Claude Code in being model-agnostic and community-extensible via TypeScript agent definitions.
 
-**Verdict: Assess.** The open-source core, free tier, and SDK integration path make it worth evaluating in a controlled project, but the paid tiers are closed and Codebuff itself shuts down on 2026-12-01, so evaluate Freebuff rather than the paid product, and treat the vendor-only benchmarks with caution.
+**Verdict: Hold.** Codebuff is not recommended (shutdown on 2026-12-01, read 2026-12-01). The open-source core, free tier, and SDK integration path could still justify a look at Freebuff in a controlled project, but the paid tiers are closed and Codebuff itself shuts down on 2026-12-01, so evaluate Freebuff rather than the paid product, and treat the vendor-only benchmarks with caution.
 
 ## Action Items
 
-- Run Freebuff on a representative internal codebase and compare output quality against current tooling.
+- Only if Freebuff stays available after the Codebuff shutdown: run it on a representative internal codebase and compare output quality against current tooling.
 - Review the data handling of any model router before routing proprietary code through it.
 - Track whether independent third-party benchmarks corroborate the 61 % vs 53 % claim.
 
