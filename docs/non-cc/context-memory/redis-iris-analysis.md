@@ -3,7 +3,7 @@ title: Redis Iris Analysis
 source: https://redis.io/docs/latest/develop/ai/context-engine/
 purpose: Analysis of Redis Iris (Agent Memory, Context Retriever/Gateway), scored against the agent-substrate rubric as a lead for the Shared and Distributed cells.
 created: 2026-10-02
-updated: 2026-11-26
+updated: 2026-12-01
 validated_links_on: 2026-10-02
 status: assess
 ---
@@ -51,13 +51,13 @@ streams live changes from relational databases into Redis "within seconds" (land
 
 ### Rubric (Context Retriever — Context subject)
 
-Scored 2026-10-02, evidence from [Redis Iris docs][redis-iris-docs] unless noted.
+Scored 2026-10-02, evidence from [Redis Iris docs][redis-iris-docs] unless noted; the Shared and Distributed cells were re-scored on 2026-12-01 (read 2026-12-01) and kept at `partial`.
 
 `subject: context`
 
 | Shared | Distributed | Reproducible | Adaptable | Versionable | Traceable |
 |---|---|---|---|---|---|
-| **partial** [docs][redis-iris-docs] ("Business context is captured once and shared across all agents" — but the current Gateway docs say any agent with Gateway access can call every tool including data-modifying ones, so a "read-only per generated tool, access-tag filtering" rationale is unverified (this cell was scored on the Context Retriever wording); matches the rubric's own "shared read-only" `partial` example) | **partial** [docs][redis-iris-docs] (Data Integration/RDI documents a real-time change-data-capture sync "across machines or services" — source relational databases to Redis Cloud, "within seconds" — which is the specific sync protocol the rubric's `yes` bar names as typical evidence; scored `partial` rather than `yes` because this is a one-directional freshness pipeline into the store, not documented clustering/scaling of the Context Retriever service itself) | no data [docs][redis-iris-docs] (tool generation is schema-driven, which reads as deterministic, but the docs never state this explicitly or document pinning/versioning of the generation step) | yes [docs][redis-iris-docs] ("Tools are generated from your data model, not hand-coded per agent"; "Define once, reuse everywhere") | no data [docs][redis-iris-docs] (no snapshot/diff/rollback of the data model documented) | no data [docs][redis-iris-docs] (access-tag filtering is governance, not output citation or an audit trail linking a tool call back to its data) |
+| **partial** [docs][redis-iris-docs] (re-scored 2026-12-01 on the current Context Gateway wording, read 2026-12-01: one Gateway serves several agents, "Define your data model once, reuse it across all agents" is on the Iris landing page, and the concepts page says cache entries are "shared by callers with access to the same Gateway" while handles belong to the caller that created them. Access is Gateway-wide, so an agent can call every tool including data-modifying ones, but no concurrency, locking or merge semantics are documented, so `yes` is not met; matches the rubric's `partial` bar, a shared store without defined concurrency; score unchanged) | **partial** [docs][redis-iris-docs] (re-scored 2026-12-01, read 2026-12-01: the Gateway is a remote MCP endpoint over Redis databases the customer owns, with managed (Redis Cloud) and self-managed deployment, and Data Integration "streams live changes from relational databases into Redis within seconds" (landing page), a sync between separate services, which is what the rubric's Distributed row names as evidence. The concepts pages document no clustering, replication or horizontal scaling of the Gateway itself, so `yes` is not met; score unchanged) | no data [docs][redis-iris-docs] (tool generation is schema-driven, which reads as deterministic, but the docs never state this explicitly or document pinning/versioning of the generation step) | yes [docs][redis-iris-docs] ("Tools are generated from your data model, not hand-coded per agent"; "Define once, reuse everywhere") | no data [docs][redis-iris-docs] (no snapshot/diff/rollback of the data model documented) | no data [docs][redis-iris-docs] (access-tag filtering is governance, not output citation or an audit trail linking a tool call back to its data) |
 
 **This is the first row in the corpus to score `partial` on context·Distributed and context·Shared** — both
 previously fully open per [the reference architecture's "What stays open"][open-cells] (no row reached
