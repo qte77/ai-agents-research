@@ -1,10 +1,12 @@
 ---
 title: Owner-gated carry-over from plans 0016 to 0018
-status: approved
+status: superseded
 issue: "#1071"
 created: 2026-11-28
-updated: 2026-11-30
+updated: 2026-12-01
 ---
+
+**Superseded 2026-12-01 by [plan 0020](2026-12-01-0020-gold-set-refresh-and-carryover.md)**, which holds every open row below. This file keeps the history.
 
 Tracking issue: #1071 (kept from plan 0018). Successor to
 [plan 0018](2026-11-27-0018-hypergraphs-github-platforms-sources.md): its open rows moved here unchanged
