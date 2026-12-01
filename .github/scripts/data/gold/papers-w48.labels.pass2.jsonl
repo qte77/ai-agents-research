@@ -1,0 +1,100 @@
+{"id": "2611.29969", "label": true, "confidence": "high", "rationale": "Trains a tool-selecting agent with RL and credit assignment over tool choices."}
+{"id": "2611.30090", "label": true, "confidence": "high", "rationale": "Post-trains LLM agents for long-document reasoning."}
+{"id": "2611.30259", "label": true, "confidence": "high", "rationale": "Analyses validity of LLM-agent security benchmark verdicts."}
+{"id": "2611.30350", "label": true, "confidence": "high", "rationale": "Benchmarks coding agents on repository cleanup."}
+{"id": "2611.30405", "label": true, "confidence": "high", "rationale": "Online learning to reduce drift in LLM coding agents."}
+{"id": "2611.30438", "label": false, "confidence": "low", "rationale": "Driving-system orchestration is control work; LLM-agent role unclear."}
+{"id": "2611.30559", "label": true, "confidence": "high", "rationale": "Trains educational LLM agents with state-verified RL."}
+{"id": "2611.30874", "label": false, "confidence": "high", "rationale": "Classical multi-agent path finding, no LLM agent."}
+{"id": "2611.30983", "label": true, "confidence": "high", "rationale": "Benchmarks and trains GUI agents for clinical workflows."}
+{"id": "2611.30989", "label": true, "confidence": "low", "rationale": "Benchmarks VLM/VLA systems on physical goals; agentic but robotics-leaning."}
+{"id": "2611.31033", "label": true, "confidence": "high", "rationale": "Evaluates where AI coding/maths agents fail in formalization, a taxonomy of agent failure modes."}
+{"id": "2611.31063", "label": true, "confidence": "high", "rationale": "Models and benchmarks error propagation in LLM multi-agent systems."}
+{"id": "2611.31201", "label": true, "confidence": "high", "rationale": "Studies prompting, planning and tool use of a frontier-model agentic loop."}
+{"id": "2611.31223", "label": false, "confidence": "low", "rationale": "Telecom network control result that merely uses an LLM interpreter agent."}
+{"id": "2611.31559", "label": true, "confidence": "high", "rationale": "LLM-based agentic user simulation benchmarked against computer-use agents."}
+{"id": "2611.31833", "label": false, "confidence": "high", "rationale": "General interpretability evaluation, not agent focused."}
+{"id": "2611.31873", "label": true, "confidence": "high", "rationale": "Synthesizes evaluation/training tasks for SWE agents."}
+{"id": "2611.31883", "label": true, "confidence": "high", "rationale": "Studies agentic harnesses for video understanding models."}
+{"id": "2611.31895", "label": true, "confidence": "high", "rationale": "RL-trained search-based video generation agents."}
+{"id": "2611.31983", "label": false, "confidence": "low", "rationale": "Hardware prefetcher design result; LLM agents are only the search method."}
+{"id": "2611.32012", "label": false, "confidence": "low", "rationale": "Benchmarks model marketing content quality, mainly generation and detection rather than agent behaviour."}
+{"id": "2611.32016", "label": true, "confidence": "low", "rationale": "Agentic RL for VLM tool-using robot harness; robotics boundary."}
+{"id": "2611.32031", "label": false, "confidence": "high", "rationale": "Zero-shot coordination with RL agents, not LLM based."}
+{"id": "2611.32046", "label": false, "confidence": "low", "rationale": "Urban drainage control result using LLM agents as method."}
+{"id": "2611.32114", "label": false, "confidence": "high", "rationale": "Medical imaging method, no LLM agent."}
+{"id": "2611.32152", "label": false, "confidence": "low", "rationale": "Video world-model plausibility metrics; the agentic evaluator is incidental."}
+{"id": "2611.32185", "label": false, "confidence": "low", "rationale": "Robot state estimation result using an agentic workflow as method."}
+{"id": "2611.32196", "label": false, "confidence": "low", "rationale": "Video editing result; agent is the method."}
+{"id": "2611.32209", "label": true, "confidence": "low", "rationale": "LLM driving agent with memory and a second-decision reasoning loop."}
+{"id": "2611.32238", "label": false, "confidence": "low", "rationale": "Robot manipulation policy learning; the agent is not the contribution."}
+{"id": "2611.32245", "label": false, "confidence": "low", "rationale": "Robot skill composition with VLA policies; mainly a robotics result."}
+{"id": "2611.32285", "label": true, "confidence": "low", "rationale": "Benchmarks LLM motion planning and executable spatial reasoning; boundary with pure spatial reasoning."}
+{"id": "2611.32321", "label": true, "confidence": "high", "rationale": "Benchmarks AI agents in Figma UI design."}
+{"id": "2611.32510", "label": false, "confidence": "high", "rationale": "VLA driving planner without LLM-agent focus."}
+{"id": "2611.32550", "label": false, "confidence": "high", "rationale": "Map quality evaluation for robotics."}
+{"id": "2611.32649", "label": true, "confidence": "high", "rationale": "Benchmarks in-context learning of computer-use and robot-use agents."}
+{"id": "2611.32660", "label": true, "confidence": "high", "rationale": "Builds deep search agents."}
+{"id": "2611.32686", "label": true, "confidence": "high", "rationale": "Identifies backend LLMs of tool-using agents, an agent security topic."}
+{"id": "2611.32760", "label": false, "confidence": "high", "rationale": "Path planning for vessels, no LLM."}
+{"id": "2611.32772", "label": true, "confidence": "high", "rationale": "Agentic text-to-SQL with knowledge tools."}
+{"id": "2611.32803", "label": false, "confidence": "low", "rationale": "Multi-robot manipulation benchmark and method; robotics focus."}
+{"id": "2611.32813", "label": false, "confidence": "low", "rationale": "Robot manipulation skill composition; robotics result."}
+{"id": "2611.32917", "label": true, "confidence": "high", "rationale": "Reranking that makes deep search agents more accurate and efficient."}
+{"id": "2611.32951", "label": true, "confidence": "low", "rationale": "Evolves agent harnesses with tools and planner for omnimodal understanding."}
+{"id": "2611.32958", "label": true, "confidence": "high", "rationale": "Runtime security defence for AI agents including multi-agent coordination."}
+{"id": "2611.32964", "label": false, "confidence": "high", "rationale": "VLM driving evidence benchmark without agent focus."}
+{"id": "2611.33031", "label": false, "confidence": "low", "rationale": "Tool-free LLM weight editing for quantization; not an agent study."}
+{"id": "2611.33035", "label": false, "confidence": "high", "rationale": "Survey of AI for RAN control, not LLM agents."}
+{"id": "2611.33054", "label": false, "confidence": "low", "rationale": "Embodied-model safety benchmark of decision modes; not clearly LLM-agent tool use."}
+{"id": "2611.33098", "label": true, "confidence": "high", "rationale": "Multi-agent coding harness delegating subtasks to small subagents."}
+{"id": "2611.33145", "label": false, "confidence": "low", "rationale": "Embodied spatial-reasoning VLM benchmark, mainly spatial QA and navigation."}
+{"id": "2611.33242", "label": true, "confidence": "high", "rationale": "Benchmarks routing reliability in LLM multi-agent systems."}
+{"id": "2611.33335", "label": false, "confidence": "high", "rationale": "Carbon storage surrogate dataset, application of ML."}
+{"id": "2611.33453", "label": false, "confidence": "low", "rationale": "Hardware security result using an LLM multi-agent method."}
+{"id": "2611.33457", "label": true, "confidence": "high", "rationale": "Coding agents with playfulness feedback for game development."}
+{"id": "2611.33486", "label": true, "confidence": "high", "rationale": "Benchmarks LLM vulnerability discovery agents."}
+{"id": "2611.33563", "label": true, "confidence": "high", "rationale": "Multi-agent LLM collaboration for hypothesis generation."}
+{"id": "2611.33605", "label": true, "confidence": "high", "rationale": "Agent safety during tool failure recovery."}
+{"id": "2611.33612", "label": true, "confidence": "high", "rationale": "Tool-use agents with procedural memory."}
+{"id": "2611.33700", "label": true, "confidence": "high", "rationale": "Self-evolving LLM data analytics agent."}
+{"id": "2611.33705", "label": false, "confidence": "low", "rationale": "Simulation asset generation result using agents as method."}
+{"id": "2611.33706", "label": true, "confidence": "high", "rationale": "Evidence-seeking visual agent for multimodal reasoning."}
+{"id": "2611.33735", "label": false, "confidence": "low", "rationale": "Device-cloud systems result; agent orchestration is not the main contribution."}
+{"id": "2611.33777", "label": true, "confidence": "low", "rationale": "Agentic RL for medical VQA with tool-like inspection."}
+{"id": "2611.33791", "label": false, "confidence": "low", "rationale": "Document extraction benchmark; coding agents are only evaluated subjects."}
+{"id": "2611.33808", "label": false, "confidence": "low", "rationale": "Video anomaly vision result using tool evolution as method."}
+{"id": "2611.33821", "label": false, "confidence": "low", "rationale": "Radiotherapy planning result using an LLM agent as method."}
+{"id": "2611.33848", "label": true, "confidence": "high", "rationale": "Benchmarks LLMs in interactive experimentation."}
+{"id": "2611.33893", "label": true, "confidence": "high", "rationale": "Empirical study of parallel subagents in coding agents."}
+{"id": "2611.33897", "label": true, "confidence": "high", "rationale": "Trains tool-use medical reasoning agents."}
+{"id": "2611.33909", "label": true, "confidence": "high", "rationale": "Skill evolution for tool-using medical agents."}
+{"id": "2611.33961", "label": false, "confidence": "low", "rationale": "Physics discovery result using an LLM agent as method."}
+{"id": "2611.33973", "label": false, "confidence": "low", "rationale": "RTL hardware generation result; weight editing is the core."}
+{"id": "2611.34036", "label": false, "confidence": "low", "rationale": "Vision-language model adaptation result using an agent as method."}
+{"id": "2611.34042", "label": false, "confidence": "low", "rationale": "Studies LLM learner simulation fidelity, not agents or tools."}
+{"id": "2611.34044", "label": true, "confidence": "low", "rationale": "Evaluates and improves LLM user simulators in multi-step workflows for assistant evaluation."}
+{"id": "2611.34112", "label": true, "confidence": "low", "rationale": "Review unifying agent orchestration with gating and cascades."}
+{"id": "2611.34121", "label": true, "confidence": "high", "rationale": "Safety of tool-using LLM agents with high-impact actions."}
+{"id": "2611.34132", "label": true, "confidence": "high", "rationale": "Agentic verifier using tools and role-separated LLM agents."}
+{"id": "2611.34158", "label": false, "confidence": "low", "rationale": "Task allocation in team games, not LLM-based."}
+{"id": "2611.34181", "label": false, "confidence": "low", "rationale": "Adversarial image purification defence; vision result."}
+{"id": "2611.34254", "label": true, "confidence": "high", "rationale": "Benchmarks LLM agents in chemistry research environments."}
+{"id": "2611.34270", "label": false, "confidence": "low", "rationale": "LLM-coupled monitoring in manufacturing; application."}
+{"id": "2611.34278", "label": true, "confidence": "high", "rationale": "Security of latent communication in multi-agent LLM systems."}
+{"id": "2611.34290", "label": false, "confidence": "low", "rationale": "Video generation result using multi-agent method."}
+{"id": "2611.34303", "label": true, "confidence": "high", "rationale": "Benchmarks agent self-evolution across languages."}
+{"id": "2611.34400", "label": true, "confidence": "high", "rationale": "Benchmarks self-evolving LLM agents."}
+{"id": "2611.34529", "label": false, "confidence": "high", "rationale": "General foundation model release; agentic data is a minor stage."}
+{"id": "2611.34540", "label": false, "confidence": "high", "rationale": "UAV control, no LLM agent."}
+{"id": "2611.34591", "label": false, "confidence": "low", "rationale": "Industrial anomaly detection result using an agent as method."}
+{"id": "2611.34603", "label": true, "confidence": "high", "rationale": "Attacks belief of vision-language agents."}
+{"id": "2611.34614", "label": false, "confidence": "low", "rationale": "VLA driving planner, not LLM agent."}
+{"id": "2611.34656", "label": false, "confidence": "high", "rationale": "Model-based RL, no LLM agent."}
+{"id": "2611.34675", "label": false, "confidence": "low", "rationale": "Robot policy self-improvement result."}
+{"id": "2611.34778", "label": true, "confidence": "high", "rationale": "Studies harness design for VLM robot-use agents with tools."}
+{"id": "2611.34818", "label": false, "confidence": "high", "rationale": "Multi-UAV deep RL, no LLM."}
+{"id": "2611.34920", "label": true, "confidence": "high", "rationale": "Benchmarks multi-user voice agent task completion."}
+{"id": "2611.34925", "label": false, "confidence": "high", "rationale": "Marine robotics simulation benchmark; LLM planner is only one baseline."}
+{"id": "2611.34934", "label": true, "confidence": "high", "rationale": "Evaluates monitors of AI agent misbehaviour."}
+{"id": "2611.34943", "label": false, "confidence": "low", "rationale": "Point tracking vision result using a VLM agent as method."}

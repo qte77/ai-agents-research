@@ -2,6 +2,7 @@
 
 Run: python3 -m unittest discover -s tests
 """
+import importlib.util
 import json
 import sys
 import tempfile
@@ -120,6 +121,32 @@ class TransientTests(unittest.TestCase):
     def test_auth_and_shape_errors_are_not(self):
         for error in ("HTTP 401 Unauthorized", "missing CF_WORKERS_AI_TOKEN", None):
             self.assertFalse(de.is_transient(error), error)
+
+
+class GoldSetFilesTests(unittest.TestCase):
+    @staticmethod
+    def _ids(path):
+        return [json.loads(line)["id"] for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+    def test_every_registered_set_has_items_and_labels_with_matching_ids(self):
+        scripts = Path(__file__).resolve().parents[1] / ".github" / "scripts"
+        spec = importlib.util.spec_from_file_location("eval_decision_models", scripts / "eval-decision-models.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for name in module.SETS:
+            with self.subTest(set=name):
+                items = module.GOLD_DIR / f"{name}.items.jsonl"
+                labels = module.GOLD_DIR / f"{name}.labels.jsonl"
+                self.assertTrue(items.is_file(), f"missing {items.name}")
+                self.assertTrue(labels.is_file(), f"missing {labels.name}")
+                item_ids, label_ids = self._ids(items), self._ids(labels)
+                self.assertEqual(len(item_ids), len(set(item_ids)), "duplicate item ids")
+                self.assertEqual(len(label_ids), len(set(label_ids)), "duplicate label ids")
+                self.assertEqual(set(item_ids), set(label_ids))
+                for line in labels.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        # Reason: load_gold() applies bool(), so a string "false" would silently count as YES.
+                        self.assertIsInstance(json.loads(line)["label"], bool)
 
 
 if __name__ == "__main__":
