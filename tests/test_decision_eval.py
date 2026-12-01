@@ -143,6 +143,10 @@ class GoldSetFilesTests(unittest.TestCase):
                 self.assertEqual(len(item_ids), len(set(item_ids)), "duplicate item ids")
                 self.assertEqual(len(label_ids), len(set(label_ids)), "duplicate label ids")
                 self.assertEqual(set(item_ids), set(label_ids))
+                for line in labels.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        # Reason: load_gold() applies bool(), so a string "false" would silently count as YES.
+                        self.assertIsInstance(json.loads(line)["label"], bool)
 
 
 if __name__ == "__main__":

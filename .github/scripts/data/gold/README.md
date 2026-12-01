@@ -229,7 +229,7 @@ row H1).
 
 [`baseline.json`](baseline.json) holds the metrics of the first full runs (Clef and Clef-flash
 2026-11-10, Jev 1.13.0 2026-11-11; plan 0012 row H1). On the 1st of each month the workflow reruns
-both sets with those three models and compares (plan 0013 row A7): an ROC-AUC drop above 0.03 or a
+all three sets with those three models and compares (`papers-w48` once N130 adds its baseline keys) (plan 0013 row A7): an ROC-AUC drop above 0.03 or a
 recommended `hi` moving by 0.05 or more opens or updates one `decision-drift` issue. Brier is shown
 but not flagged. The thresholds are a starting point: the baseline is a single run per model, so
 run-to-run noise isn't measured yet, and the `hi` grid steps by 0.05, so any step counts. Move the

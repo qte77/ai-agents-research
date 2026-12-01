@@ -154,7 +154,7 @@ The lead then:
   - Triggers: a monthly cron on the 1st at 15:00 UTC, and a manual dispatch with the inputs
     `models`, `sets` and `limit`.
   - The scheduled run uses the defaults `MODELS=clef:clef-flash,clef:clef,jev:jev-1.13.0` and
-    `SETS=papers,issues` in the "Run eval" step.
+    `SETS=papers,issues,papers-w48` in the "Run eval" step (papers-w48 added by N129).
   - Findings go to a `decision-drift` issue.
 - **Gold sets:** `.github/scripts/data/gold/`.
   - W40 papers: `papers.items.jsonl` (100), `papers.labels.jsonl` (77 YES, 23 NO) and

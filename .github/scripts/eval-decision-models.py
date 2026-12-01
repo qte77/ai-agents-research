@@ -13,7 +13,7 @@ LLM_BASE_URL for the `clef` backend, TYPESAFE_API_KEY for `jev`.
 
 Usage:
     python eval-decision-models.py --decide-dir DIR [--models clef:clef-flash,clef:clef]
-        [--sets papers,issues] [--limit N] [--out DIR] [--baseline FILE]
+        [--sets papers,issues,papers-w48] [--limit N] [--out DIR] [--baseline FILE]
 
 Exit codes: 0 = report written; 1 = a model answered no item at all (auth or endpoint failure).
 """
@@ -158,7 +158,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--decide-dir", type=Path, required=True, help="qte77/.github actions/decide directory")
     parser.add_argument("--models", default="clef:clef-flash,clef:clef", help="backend:model pairs, comma-separated")
-    parser.add_argument("--sets", default="papers,issues", help="gold sets, comma-separated")
+    parser.add_argument("--sets", default="papers,issues,papers-w48", help="gold sets, comma-separated")
     parser.add_argument("--limit", type=int, default=0, help="first N items per set (0 = all)")
     parser.add_argument("--out", type=Path, default=Path("decision-eval-output"))
     parser.add_argument("--baseline", type=Path, help="baseline.json to compare with (writes drift.md)")
