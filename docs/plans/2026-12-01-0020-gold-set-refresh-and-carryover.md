@@ -21,8 +21,9 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
    pool) and L3 (code and tests for the new set) at the same time. Wave 2 runs L1 and L2 (two blind
    labelling passes) at the same time, once L0's items file exists. The lead reconciles the labels and
    ships one PR. The briefs are in [§ N129 lanes](#n129-lanes).
-2. **N131, suspect links from #865.** One small lane. It shares no file with N129, so it can run
-   next to wave 1 or wave 2, as long as there are no more than three lanes at once.
+2. **N62 and N131, docs lanes.** N62 applies the owner's 2026-12-01 calls; N131 rechecks the suspect
+   links from #865. They share no file with N129 or with each other, so each takes a free slot next to
+   wave 1 or wave 2, as long as there are no more than three lanes at once.
 3. **N130, out-of-sample report.** Starts after N129 merges: one manual run of the eval workflow, then
    the report and the baseline entry in one PR.
 4. **N38 is not a lane here.** It is lanes D, S1, S2 and S3 of `qte77/paperverse`'s
@@ -31,9 +32,9 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 **How to run:** follow [§ The loop](#the-loop). Spawn each wave's lanes in one message, each as a
 background subagent with its own git worktree. The lead stays on `main` and only integrates.
 
-**Stop when:** N129, N130 and N131 are merged, or the owner pauses the arc. Before stopping, write
-the pause point into this section. The owner rows (N9, N56, N62, N127, N132, 13-A7, the spot-check part of
-13-A8, 13-O5, 13-O10) wait for one owner sitting; 13-A5 and N126 wait on data. Their defaults are in
+**Stop when:** N129, N130, N131 and N62 are merged, or the owner pauses the arc. Before stopping, write
+the pause point into this section. The owner rows (N9, N56, N127, N132, the spot-check part of 13-A8, 13-O5,
+13-O10) wait for one owner sitting; 13-A5 and N126 wait on data. Their defaults are in
 [§ Owner decisions](#owner-decisions).
 
 **Watch-outs:**
@@ -74,6 +75,8 @@ decisions made there.
 | Real (not planted) off-topic issues for the issue set (13-A8) | Hold. The gold README's scan of 401 qte77-tracker titles found none. Copying outside authors' issue text into the repo conflicts with the external-input rule. |
 | N131 link fixes | Go. Fix only links that are dead on a local recheck. |
 | N132 drift-flag tuning | Hold until the owner decides. |
+| N62 calls from the N61 refresh | Go with the lead's recommendations (owner 2026-12-01). The recommended "Port" label for clawcodex is not a class in the doc's provenance table, so the lane picks the existing class the evidence supports. |
+| 13-A7 part (3), chat-call disagreement sample | Dropped (owner 2026-12-01). |
 
 ## The loop
 
@@ -181,9 +184,8 @@ The lead then:
 | N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187. Observed 2026-12-01: the four weekly `sync-real-feed.yml` runs from 11-04 to 11-25 succeeded; paperverse's `main` rules require signatures and the CodeFactor and CodeQL checks | Run it in a paperverse session from that plan's handoff |
 | N9 | Docs shipped by #1031 to #1041; #1009 | Cole Medin's YouTube channel | Owner picks a transcript route (YouTube's sign-in check blocks yt-dlp and headless browsers from this Codespace) |
 | N56 | `scripts/cc_cache_usage.py`, `tests/test_cc_cache_usage.py`, `docs/cc-native/context-memory/CC-prompt-caching-behavior.md` (cachemiss is cited at :211 and :441) | cachemiss (external code, source read 2026-11-25, never run) | On approval: compare the three sets of numbers on one session and write up the result in the caching doc |
-| N62 | `codebuff-analysis.md`, `opennote-analysis.md`, `frognano-analysis.md` (all `status: assess`); `CC-community-reimplementations-landscape.md`:23 and § agentforce314/clawcodex (:117; clawcodex is labelled "Cleanroom"); `redis-iris-analysis.md` and `agent-substrate-rubric.md` | Each project's README | Apply the owner's call for each item in one PR |
+| N62 | `docs/non-cc/coding-agents/codebuff-analysis.md`, `docs/non-cc/knowledge-management/opennote-analysis.md` (`status: assess` today); `docs/cc-community/CC-community-reimplementations-landscape.md`: clawcodex table row :23, § agentforce314/clawcodex :117 (provenance note :131), sources row :175, classification table :28-33; `docs/non-cc/context-memory/redis-iris-analysis.md` (score table :40, § Context Retriever :44) and `docs/sdlc-lcm/agent-substrate-rubric.md` | agentforce314/clawcodex README; the Redis Iris docs | One content lane with the lane brief and both falsifier passes |
 | 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
-| 13-A7 | `decision-model-eval.yaml`, `lib/decide_counts.py`, `tests/test_decide_counts.py` | `qte77/gha-rxiv-paper-eval` | Part (3) only, and only on an owner go |
 | 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
 | 13-O10 | None (fixes shipped in `qte77/ldnmxx-hack` and `qte77/qte77.github.io`) | The owner's private checklist | Owner closes the checklist |
 | N126 | `docs/sdlc-lcm/ai-certifications-landscape.md` | `qte77/agentic-job-offer-to-application-kit#544` (open, deferred) | Read the format #544 asks for |
@@ -207,9 +209,9 @@ The lead then:
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | N9 | Cole Medin's channel as research leads (#1009; the ai-that-works part shipped in #1031 to #1041) | owner | The owner picks a transcript route, or drops the channel and #1009 closes |
 | N56 | Compare `scripts/cc_cache_usage.py` with Claude Code `/usage` "Prompt cache (main)" and a cachemiss run on one session. The owner pasted `/usage` on 2026-11-25: 46 main-thread requests, 99% of input from cache, no misses | owner | Approval to run cachemiss (external code); the three sets of numbers agree, or the caching doc explains the differences; offer the prediction column to cachemiss only if they agree |
-| N62 | Owner calls from the N61 refresh: `status:` for codebuff, opennote (both shutting down) and frognano (now public); the "Cleanroom" label for clawcodex (agentforce314/clawcodex; its README says it was ported from the TypeScript reference); re-scoring the redis-iris Shared and Distributed cells, which were scored on the old Context Retriever wording | owner | Lead default: keep `status: assess` and the hedged text. Done when each call is made and applied |
+| N62 | Apply the owner's calls from the N61 refresh (owner 2026-12-01): set `status: hold` on `codebuff-analysis.md` and `opennote-analysis.md` (both shutting down); keep `frognano-analysis.md` at `assess` (code and weights now public); replace clawcodex's "Cleanroom" label with the class its evidence supports (its README says it was ported from the TypeScript reference: Leak-derived if that reference is the leaked Claude Code source, Spec-derived otherwise, per the doc's § Provenance & Risk Classification); re-score the redis-iris Shared and Distributed cells against the current Context Retriever docs (they were scored on the old wording) | agent | One merged PR with the status changes, the clawcodex label at :23, :117 and :175, and the re-scored cells in `redis-iris-analysis.md`:40 and `agent-substrate-rubric.md`, each cell re-read at source |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
-| 13-A7 | Decision-model drift checks. Parts (1) (`#813`) and (2) (`#875`) shipped. A same-day manual rerun reproduced the Clef and Clef-flash baseline exactly (Jev not re-run). Pin model versions (`jev-1.13.0`, `clef`) and re-run the gold sets before any bump. Left: (3) run the chat call on about 10% of papers and track how often it disagrees | owner (deferred by the owner 2026-11-22) | Resume only on an owner go |
+| ~~13-A7~~ | ~~Decision-model drift checks~~ | owner | Parts (1) (`#813`) and (2) (`#875`) shipped; part (3), the chat-call disagreement sample, dropped by the owner 2026-12-01 |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22) | Owner has rebuilt the Codespace |
 | 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes | owner (deferred 2026-11-22) | Owner has closed the private checklist |
 | N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens `#544` and names the format; the list ships here |
