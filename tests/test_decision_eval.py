@@ -153,6 +153,24 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class SummarizeAucTests(unittest.TestCase):
+    def test_every_paper_set_reports_auc_and_issue_sets_do_not(self):
+        scripts = Path(__file__).resolve().parents[1] / ".github" / "scripts"
+        spec = importlib.util.spec_from_file_location("eval_decision_models", scripts / "eval-decision-models.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        records = [{"label": y, "probability": p, "error": None}
+                   for y, p in [(True, 0.9), (True, 0.8), (False, 0.3), (False, 0.6)]]
+        for name, (state_fn, _question) in module.SETS.items():
+            with self.subTest(set=name):
+                _lines, metrics = module.summarize(name, "clef:clef", records)
+                if state_fn is de.paper_state:
+                    self.assertEqual(metrics["auc"], 1.0)
+                    self.assertIsNotNone(metrics["auc_ci"])
+                else:
+                    self.assertIsNone(metrics["auc"])
+
+
 class CompareToBaselineTests(unittest.TestCase):
     BASE = {
         "papers/clef:clef": {"auc": 0.970, "brier": 0.061, "recommended_hi": 0.75},

@@ -1,5 +1,5 @@
 {
-  "source": "decision-model-eval.yaml runs 42847138765 (Clef, 2026-11-10) and 43101398070 (Jev, 2026-11-11); numbers as reported in docs/non-cc/reference/system-1-decision-models-landscape.md",
+  "source": "decision-model-eval.yaml runs 42847138765 (Clef, 2026-11-10) and 43101398070 (Jev, 2026-11-11); numbers as reported in docs/non-cc/reference/system-1-decision-models-landscape.md; papers-w48 from run 46740592843 (all three models, 2026-12-01; ROC-AUC recomputed from its records.jsonl with the workflow's functions and seed, plan 0020 row N130)",
   "decide_ref": "qte77/.github 43ad1211e962f82fab823377dcc7272054d8196c",
   "metrics": {
     "papers/clef:clef-flash": {"accuracy": 0.85, "brier": 0.089, "auc": 0.958, "auc_ci": [0.916, 0.987], "recommended_hi": 0.80},
@@ -7,6 +7,9 @@
     "papers/jev:jev-1.13.0": {"accuracy": 0.92, "brier": 0.055, "auc": 0.968, "auc_ci": [0.921, 0.997], "recommended_hi": 0.70},
     "issues/clef:clef-flash": {"accuracy": 0.935, "brier": 0.071, "auc": null, "auc_ci": null, "recommended_hi": 0.70},
     "issues/clef:clef": {"accuracy": 0.984, "brier": 0.009, "auc": null, "auc_ci": null, "recommended_hi": 0.50},
-    "issues/jev:jev-1.13.0": {"accuracy": 1.0, "brier": 0.009, "auc": null, "auc_ci": null, "recommended_hi": 0.50}
+    "issues/jev:jev-1.13.0": {"accuracy": 1.0, "brier": 0.009, "auc": null, "auc_ci": null, "recommended_hi": 0.50},
+    "papers-w48/clef:clef-flash": {"accuracy": 0.71, "brier": 0.181, "auc": 0.930, "auc_ci": [0.875, 0.975], "recommended_hi": 0.90},
+    "papers-w48/clef:clef": {"accuracy": 0.78, "brier": 0.153, "auc": 0.947, "auc_ci": [0.901, 0.980], "recommended_hi": 0.90},
+    "papers-w48/jev:jev-1.13.0": {"accuracy": 0.74, "brier": 0.162, "auc": 0.946, "auc_ci": [0.903, 0.980], "recommended_hi": 0.90}
   }
 }

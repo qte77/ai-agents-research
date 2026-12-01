@@ -157,7 +157,8 @@ issues. Use the paper set for false-accept behaviour.
 
 A held-out paper set from a later week, so the `hi` chosen on Set 1 can be tested out of sample
 (plan 0020 row N129, `docs/plans/2026-12-01-0020-gold-set-refresh-and-carryover.md`). The
-question, criterion, `{topic}` string and label basis are the same as Set 1. No W48 paper is in
+question, criterion and `{topic}` string are the same as Set 1; the labellers also got the
+clarification in the process disclosure below, which Set 1's labelling doesn't record. No W48 paper is in
 Set 1.
 
 ### Selection rule
@@ -201,7 +202,8 @@ On agreed items the pass 1 confidence and rationale are kept.
 **Observed, for context only (compared after labelling):** these labels agree with the W48
 production run on 83/100 of the pool. 16 are papers production accepted and this set labels NO; 1
 (`2611.31883`) is the reverse. Production accepted 65 of 100 and this set labels 50 YES, so the
-class balance differs from Set 1 (77 YES). Per-model results on this set are row N130's job.
+class balance differs from Set 1 (77 YES). Per-model results on this set (plan 0020 row N130) are in
+[`system-1-decision-models-landscape.md`](../../../../docs/non-cc/reference/system-1-decision-models-landscape.md).
 
 ## Second pass and reconciliation
 
@@ -229,7 +231,8 @@ row H1).
 
 [`baseline.json`](baseline.json) holds the metrics of the first full runs (Clef and Clef-flash
 2026-11-10, Jev 1.13.0 2026-11-11; plan 0012 row H1). On the 1st of each month the workflow reruns
-all three sets with those three models and compares (`papers-w48` once N130 adds its baseline keys) (plan 0013 row A7): an ROC-AUC drop above 0.03 or a
+all three sets with those three models and compares (plan 0013 row A7; `papers-w48` keys from the
+2026-12-01 held-out run, plan 0020 row N130): an ROC-AUC drop above 0.03 or a
 recommended `hi` moving by 0.05 or more opens or updates one `decision-drift` issue. Brier is shown
 but not flagged. The thresholds are a starting point: the baseline is a single run per model, so
 run-to-run noise isn't measured yet, and the `hi` grid steps by 0.05, so any step counts. Move the

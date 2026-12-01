@@ -13,7 +13,8 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 
 ## Handoff (read first)
 
-**State on 2026-12-01:** nothing in flight. Plan 0019 closed with N128 (#1211). Next free row ID: N133.
+**State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N133.
 
 **Next, in order** (agent rows; each one's files are in [§ Source map](#source-map)):
 
@@ -202,7 +203,7 @@ The lead then:
 | Row | Item | Gate | Done when |
 |---|---|---|---|
 | ~~N129~~ | ~~Held-out paper gold set from the W48 production run (13-A8 part 1)~~ | agent | Shipped 2026-12-01: `papers-w48.*` with two blind passes (94/100, κ 0.88, six splits to NO; 50 YES / 50 NO), README § Set 3, `SETS` entry and the ids test |
-| N130 | Out-of-sample H1 report: run the eval on `papers-w48`, then report clef at the `hi` chosen on W40 (0.75) against the W48 labels (13-A8 part 2) | agent, after N129 | Numbers in `system-1-decision-models-landscape.md` and the gold README; `papers-w48/*` keys in `baseline.json` |
+| ~~N130~~ | ~~Out-of-sample H1 report: run the eval on `papers-w48`, then report clef at the `hi` chosen on W40 (0.75) against the W48 labels (13-A8 part 2)~~ | agent | Shipped 2026-12-01: one run (46740592843). ROC-AUC held (0.930 to 0.947, each within about 0.03 of W40); at `hi` 0.75 Clef acts on 78 with 12 false accepts, all on low-confidence labels, and the rule now picks 0.90. Numbers in the landscape doc, `papers-w48/*` keys in `baseline.json`; the eval script's AUC check now follows the set's kind, not its name |
 | ~~N131~~ | ~~Recheck the suspect links from `#865`~~ | agent | Shipped 2026-12-01: the Copilot features page 301s, repointed to the AI features cheat sheet; `agents/run/tools` is live (the 500 was transient); vuln.cs.berkeley.edu is up but fails certificate verification in non-browser clients (likely a missing intermediate), kept as the primary source with no exclude |
 | N132 | Drift-flag tuning: flag only moves above 0.05 or moves repeated two months running, and only for models a consumer uses (proposed 2026-12-01 after `#1210` flagged models no consumer uses) | owner | Owner decides; if go, a TDD change to `compare_to_baseline` and the README thresholds |
 | 13-A8 | Gold-set refresh against the in-sample caveat. The paper parts are N129 and N130. Left here: the owner's spot-check of about 20 items (the lead pre-stages them from the low-confidence and split items), and real off-topic issues (default: hold) | owner | Spot-check done and any label changes applied; the owner has decided on real negatives |
