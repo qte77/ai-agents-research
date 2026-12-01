@@ -144,6 +144,7 @@ Files and external references per row, so a new session doesn't have to map the 
 | ~~N123~~ | ~~Falsify the Xcode 26.3 and Luxor/Tenki claims (owner 2026-11-30)~~ | agent | shipped (Xcode 26.3 was a release candidate on 2026-02-03; Tenki-to-Luxor rename still unstated, evidence added) |
 | ~~N124~~ | ~~Resolve the M365 drift report #1189 (handover 2026-11-30)~~ | agent | shipped (retirement rows re-read; page revised 2026-11-24, retired models still listed) |
 | ~~N125~~ | ~~Land the 2026-11-30 bot PRs #1186, #1187, #1188 and #1190 (owner 2026-11-30)~~ | agent | shipped (their unchanged output recreated in signed commits; the bot PRs closed as superseded) |
+| ~~N128~~ | ~~Land the 2026-12-01 rxiv triage bot PR #1209 (N125 method)~~ | agent | shipped (its unchanged output recreated in a signed commit; #1209 closed as superseded) |
 
 Shared references:
 
