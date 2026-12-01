@@ -1,8 +1,8 @@
 # Gold sets for relevance decisions
 
-Two small, independently-labelled gold sets for calibrating the two production relevance
-filters this repo depends on: the rxiv paper-eval filter (`qte77/gha-rxiv-paper-eval`, used by
-`.github/workflows/rxiv-paper-eval.yaml`) and the issue-triage relevance filter
+Small, independently-labelled gold sets (two paper sets and one issue set) for calibrating the two
+production relevance filters this repo depends on: the rxiv paper-eval filter
+(`qte77/gha-rxiv-paper-eval`, used by `.github/workflows/rxiv-paper-eval.yaml`) and the issue-triage relevance filter
 (`qte77/gha-issue-triage`). Plan 0012 row G1
 (`docs/plans/2026-10-10-0012-decision-models-estate.md`).
 
@@ -152,6 +152,56 @@ itself the honest finding here.
 false rejects (relevant issues scored irrelevant) well but false accepts hardly at all, and any
 AUC on it has a very wide interval. It is not a population-representative sample of off-topic
 issues. Use the paper set for false-accept behaviour.
+
+## Set 3 — held-out papers W48 (`papers-w48.items.jsonl` / `papers-w48.labels.jsonl`)
+
+A held-out paper set from a later week, so the `hi` chosen on Set 1 can be tested out of sample
+(plan 0020 row N129, `docs/plans/2026-12-01-0020-gold-set-refresh-and-carryover.md`). The
+question, criterion, `{topic}` string and label basis are the same as Set 1. No W48 paper is in
+Set 1.
+
+### Selection rule
+
+The same reconstruction as Set 1, from the W48 production run's artifact `rxiv-eval-arxiv-2026-w48`
+(run `46613658255`, expires 2027-03-01): its `feed.csv` (2,012 rows) ranked by
+`scripts/eval_papers.py` of `qte77/gha-rxiv-paper-eval` at the commit the workflow pins now
+(`8d8fdbd438ef674906fe46db77a72fee095e2f3a`, v0.7.1; Set 1 used v0.5.0). That version still ranks by
+topic-keyword overlap with `categories=""`, `max_papers=0` and `max_llm_calls=100`. A score tie at
+the cut-off is broken by feed order (a stable sort). **Self-check:** all 65 papers in
+`triage/rxiv/data/arxiv-2026-W48.jsonl` (the accepted ones) are in the pool. Items are in arXiv-ID
+order, with abstracts trimmed to about 1,600 characters at a word boundary.
+
+### Labelling
+
+Two blind agent passes (2026-12-01), each in its own worktree with `triage/rxiv/` removed, so
+neither saw production verdicts, the artifact or the other pass. Pass 2's raw verdicts are in
+`papers-w48.labels.pass2.jsonl`; pass 1's equal the reconciled labels except on the six splits below,
+whose rationales record both verdicts.
+
+**Process disclosure:** both passes first labelled from abstracts cut to a few hundred characters.
+The lead rejected those drafts and both re-read every item in full. Both then got the same
+clarification of the criterion's "applications of machine learning in other fields" clause: YES
+only when the paper's main contribution is the LLM agent or reasoning system itself, NO when it is
+mainly a result in another field that uses an LLM agent as its method. Pass 1 got it with its
+full-text redo, pass 2 after its full-text redo. Neither saw the other's labels.
+
+| | count |
+|---|---|
+| Total | 100 |
+| Labelled relevant (YES) | 50 |
+| Labelled irrelevant (NO) | 50 |
+| High confidence | 54 |
+| Low confidence | 46 |
+
+**Agreement:** 94 / 100 (Cohen's κ 0.88). The six splits (`2611.32196`, `2611.32285`,
+`2611.33808`, `2611.34112`, `2611.34181`, `2611.34656`) were reconciled to **NO** by the
+criterion's tie-break, as for Set 1, each with `confidence: "low"` and a rationale noting the split.
+On agreed items the pass 1 confidence and rationale are kept.
+
+**Observed, for context only (compared after labelling):** these labels agree with the W48
+production run on 83/100 of the pool. 16 are papers production accepted and this set labels NO; 1
+(`2611.31883`) is the reverse. Production accepted 65 of 100 and this set labels 50 YES, so the
+class balance differs from Set 1 (77 YES). Per-model results on this set are row N130's job.
 
 ## Second pass and reconciliation
 

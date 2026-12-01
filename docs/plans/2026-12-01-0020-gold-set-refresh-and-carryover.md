@@ -201,7 +201,7 @@ The lead then:
 
 | Row | Item | Gate | Done when |
 |---|---|---|---|
-| N129 | Held-out paper gold set from the W48 production run: pool, two blind labelling passes, reconciliation, `SETS` entry with a test (13-A8 part 1) | agent | `papers-w48.*` and the README section merged; `make test` green |
+| ~~N129~~ | ~~Held-out paper gold set from the W48 production run (13-A8 part 1)~~ | agent | Shipped 2026-12-01: `papers-w48.*` with two blind passes (94/100, κ 0.88, six splits to NO; 50 YES / 50 NO), README § Set 3, `SETS` entry and the ids test |
 | N130 | Out-of-sample H1 report: run the eval on `papers-w48`, then report clef at the `hi` chosen on W40 (0.75) against the W48 labels (13-A8 part 2) | agent, after N129 | Numbers in `system-1-decision-models-landscape.md` and the gold README; `papers-w48/*` keys in `baseline.json` |
 | ~~N131~~ | ~~Recheck the suspect links from `#865`~~ | agent | Shipped 2026-12-01: the Copilot features page 301s, repointed to the AI features cheat sheet; `agents/run/tools` is live (the 500 was transient); vuln.cs.berkeley.edu is up but fails certificate verification in non-browser clients (likely a missing intermediate), kept as the primary source with no exclude |
 | N132 | Drift-flag tuning: flag only moves above 0.05 or moves repeated two months running, and only for models a consumer uses (proposed 2026-12-01 after `#1210` flagged models no consumer uses) | owner | Owner decides; if go, a TDD change to `compare_to_baseline` and the README thresholds |

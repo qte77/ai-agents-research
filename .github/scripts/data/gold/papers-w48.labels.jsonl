@@ -25,11 +25,11 @@
 {"id": "2611.32114", "label": false, "confidence": "high", "rationale": "Medical imaging pipeline, no LLM agent."}
 {"id": "2611.32152", "label": false, "confidence": "high", "rationale": "Physical-plausibility metrics for robot world-model videos."}
 {"id": "2611.32185", "label": false, "confidence": "low", "rationale": "Agentic framework applied to robot state estimation from video; main result is in vision/robotics."}
-{"id": "2611.32196", "label": true, "confidence": "low", "rationale": "Experience-evolving planner agent with accumulated principles; video-editing task makes it borderline."}
+{"id": "2611.32196", "label": false, "confidence": "low", "rationale": "Split between the two blind passes (pass 1 YES, pass 2 NO); reconciled to NO by the criterion's tie-break 'When unsure, answer NO'. Pass 1: Experience-evolving planner agent with accumulated principles; video-editing task makes it borderline."}
 {"id": "2611.32209", "label": true, "confidence": "low", "rationale": "Training-free LLM driving agent with cross-memory reasoning; builds an LLM agent, driving domain."}
 {"id": "2611.32238", "label": false, "confidence": "low", "rationale": "Main contribution is learned visuomotor policy training; agent only invokes it."}
 {"id": "2611.32245", "label": false, "confidence": "low", "rationale": "Robot skill-envelope geometry tools; main result is robot manipulation."}
-{"id": "2611.32285", "label": false, "confidence": "low", "rationale": "Visual spatial-reasoning benchmark of motion planning outputs; not agent-centred."}
+{"id": "2611.32285", "label": false, "confidence": "low", "rationale": "Split between the two blind passes (pass 1 NO, pass 2 YES); reconciled to NO by the criterion's tie-break 'When unsure, answer NO'. Pass 1: Visual spatial-reasoning benchmark of motion planning outputs; not agent-centred."}
 {"id": "2611.32321", "label": true, "confidence": "high", "rationale": "Benchmark evaluating AI agents on professional UI design."}
 {"id": "2611.32510", "label": false, "confidence": "high", "rationale": "Driving VLA planner, no LLM-agent focus."}
 {"id": "2611.32550", "label": false, "confidence": "high", "rationale": "Robot map quality assessment with autoencoder."}
@@ -63,7 +63,7 @@
 {"id": "2611.33735", "label": false, "confidence": "low", "rationale": "Cloud-edge request routing system for AI glasses; systems contribution."}
 {"id": "2611.33777", "label": true, "confidence": "high", "rationale": "Agentic RL with tool-call credit assignment."}
 {"id": "2611.33791", "label": false, "confidence": "low", "rationale": "Document extraction benchmark; agents only evaluated as systems."}
-{"id": "2611.33808", "label": true, "confidence": "low", "rationale": "Evolves tool library for video agent solvers."}
+{"id": "2611.33808", "label": false, "confidence": "low", "rationale": "Split between the two blind passes (pass 1 YES, pass 2 NO); reconciled to NO by the criterion's tie-break 'When unsure, answer NO'. Pass 1: Evolves tool library for video agent solvers."}
 {"id": "2611.33821", "label": false, "confidence": "low", "rationale": "LLM agent applied to radiotherapy weight tuning; main result in medical physics."}
 {"id": "2611.33848", "label": true, "confidence": "low", "rationale": "Benchmarks LLM sequential experimental reasoning in interactive environment."}
 {"id": "2611.33893", "label": true, "confidence": "high", "rationale": "Empirical study of parallel subagents in LLM coding agents."}
@@ -74,11 +74,11 @@
 {"id": "2611.34036", "label": false, "confidence": "low", "rationale": "LLM agent used as a tool to adapt VLMs; result is a vision few-shot method."}
 {"id": "2611.34042", "label": false, "confidence": "low", "rationale": "Fidelity analysis of LLM learner simulation; education simulation, not agent building."}
 {"id": "2611.34044", "label": true, "confidence": "low", "rationale": "Benchmarks and improves LLM user simulators for evaluating conversational assistants."}
-{"id": "2611.34112", "label": false, "confidence": "low", "rationale": "Systematic review mostly spanning MoE gating and cascades, only partly agent orchestration."}
+{"id": "2611.34112", "label": false, "confidence": "low", "rationale": "Split between the two blind passes (pass 1 NO, pass 2 YES); reconciled to NO by the criterion's tie-break 'When unsure, answer NO'. Pass 1: Systematic review mostly spanning MoE gating and cascades, only partly agent orchestration."}
 {"id": "2611.34121", "label": true, "confidence": "high", "rationale": "Safety of tool-using LLM agents invoking high-impact actions."}
 {"id": "2611.34132", "label": true, "confidence": "high", "rationale": "Agentic verifier system evaluated on agent benchmarks."}
 {"id": "2611.34158", "label": false, "confidence": "high", "rationale": "Learned plus min-cost-flow task allocation, no LLM."}
-{"id": "2611.34181", "label": true, "confidence": "low", "rationale": "Defence evaluation for vision-language agents against adversarial inputs."}
+{"id": "2611.34181", "label": false, "confidence": "low", "rationale": "Split between the two blind passes (pass 1 YES, pass 2 NO); reconciled to NO by the criterion's tie-break 'When unsure, answer NO'. Pass 1: Defence evaluation for vision-language agents against adversarial inputs."}
 {"id": "2611.34254", "label": true, "confidence": "high", "rationale": "Benchmark evaluating LLM agents with tools in chemistry."}
 {"id": "2611.34270", "label": false, "confidence": "high", "rationale": "Manufacturing diagnostics with deep learning and LLM reporting."}
 {"id": "2611.34278", "label": true, "confidence": "high", "rationale": "Security of latent communication in LLM multi-agent systems."}
@@ -90,7 +90,7 @@
 {"id": "2611.34591", "label": false, "confidence": "low", "rationale": "Code-writing inspection agent applied to industrial anomaly detection; main result in vision."}
 {"id": "2611.34603", "label": true, "confidence": "low", "rationale": "Benchmark and multi-agent attack on VLM agents' beliefs; agent safety."}
 {"id": "2611.34614", "label": false, "confidence": "high", "rationale": "Driving VLA planner, no LLM-agent focus."}
-{"id": "2611.34656", "label": true, "confidence": "low", "rationale": "LLM coding agents synthesize policies by reasoning over world-model code."}
+{"id": "2611.34656", "label": false, "confidence": "low", "rationale": "Split between the two blind passes (pass 1 YES, pass 2 NO); reconciled to NO by the criterion's tie-break 'When unsure, answer NO'. Pass 1: LLM coding agents synthesize policies by reasoning over world-model code."}
 {"id": "2611.34675", "label": false, "confidence": "low", "rationale": "Harness-policy co-evolution for robot learning; main result is robot skill acquisition."}
 {"id": "2611.34778", "label": true, "confidence": "low", "rationale": "Large-scale study of agent harness design for VLM robot-use agents."}
 {"id": "2611.34818", "label": false, "confidence": "high", "rationale": "Multi-agent deep RL for UAVs, no LLM."}
