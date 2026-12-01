@@ -38,7 +38,7 @@ the pause point into this section. The owner rows (N9, N56, N62, N127, N132, 13-
 
 **Watch-outs:**
 
-- **Disk:** 2.0 GB free on `/workspaces` on 2026-12-01. A worktree is about 18 MB because objects are
+- **Disk:** 2.0 GB free on the workspace volume on 2026-12-01. A worktree is about 18 MB because objects are
   shared, so three fit. Remove each worktree as soon as its PR merges.
 - **Worktree hygiene:** after each lane returns, check that the main checkout is still clean on `main`.
   Lane edits have leaked onto `main` before.
@@ -111,13 +111,14 @@ README.
 | Lane | Wave | Owns | Brief (beyond the shared limits in step 2) |
 |---|---|---|---|
 | L0 pool | 1 | `papers-w48.items.jsonl` | Rebuild the top-100 candidate pool of the W48 production run with the gold README's § Selection rule. Use the artifact's `feed.csv` and `scripts/eval_papers.py` of `qte77/gha-rxiv-paper-eval` at the commit `rxiv-paper-eval.yaml` pins now (not the README's v0.5.0). If that version no longer ranks by keyword overlap, stop and report back. Self-check: every DOI in `triage/rxiv/data/arxiv-2026-W48.jsonl` is in the pool. Items only, in arXiv-ID order, abstracts trimmed to about 1,600 characters. Write no labels and record no verdicts. Keep the reconstruction script out of the repo. |
-| L3 code | 1 | `.github/scripts/eval-decision-models.py`, `tests/test_decision_eval.py`, `.github/workflows/decision-model-eval.yaml` | TDD. RED: a test that every `SETS` key has an items file and a labels file with the same IDs. Also add `papers-w48` to the workflow's `sets` input description and scheduled default. Leave `SETS` alone: the lane commits the test and stops at RED for the new set, because its data files are not in this worktree. The lead adds the `SETS` entry at integration, which turns the test GREEN. Tier 3 review applies only if the trigger, permissions or secrets change, and they must not. |
+| L3 code | 1 | `.github/scripts/eval-decision-models.py`, `tests/test_decision_eval.py`, `.github/workflows/decision-model-eval.yaml` | TDD. RED: add `papers-w48` to `SETS` (`eval-decision-models.py`:44-47) and a test that every `SETS` key has an items file and a labels file with the same IDs; it fails in this worktree because the data files are not there. Also add `papers-w48` to the workflow's `sets` input (description and default, `decision-model-eval.yaml`:29-32) and to the scheduled fallback (the `SETS` env line of the "Run eval" step, :69). The lead cherry-picks L3's commits after L0's, L1's and L2's data and the reconciled labels, which turns the test GREEN. Tier 3 review applies only if the trigger, permissions or secrets change, and they must not. |
 | L1 label pass 1 | 2 (worktree made by the lead) | `papers-w48.labels.jsonl` (raw pass 1) | Label each item against `AGENT_STRICT_PROMPT` with title and abstract only: `{id, label, confidence, rationale}`. Read nothing under `triage/rxiv/`, no artifact and no other worktree. |
 | L2 label pass 2 | 2 (worktree made by the lead) | `papers-w48.labels.pass2.jsonl` | Same as L1, blind to it. |
 
 Wave 2 worktrees: an auto-isolated worktree starts from `origin/main` and lacks L0's items file. So
-the lead creates the L1 and L2 worktrees with `git worktree add` from `origin/main`, copies only the
-items file into each, and then spawns both lanes, pointed at those directories.
+the lead creates the L1 and L2 worktrees with `git worktree add` from `origin/main`, deletes `triage/rxiv/`
+from each (left uncommitted; the lane stages only its own labels file), copies in only the items
+file, and then spawns both lanes, pointed at those directories.
 
 The lead then:
 
@@ -176,7 +177,7 @@ The lead then:
 
 | Row | Files and functions | External references | First step once unblocked |
 |---|---|---|---|
-| N131 | code.visualstudio.com links are cited in `docs/non-cc/coding-agents/vscode-copilot-chat-analysis.md` (:125-130) and `docs/cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md` (:529-560); take the two that returned 500 from the latest #865 report. vuln.cs.berkeley.edu is in `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md`:653 | #865 (weekly link-rot report, upserted by `link-rot-monitor.yaml`; leave it open) | Recheck each link locally; replace a dead one with its current canonical URL |
+| N131 | `https://code.visualstudio.com/docs/copilot/copilot-vscode-features` (500) at `docs/non-cc/coding-agents/vscode-copilot-chat-analysis.md`:125; `https://code.visualstudio.com/docs/agents/run/tools` (500) at `docs/cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md`:529; `https://vuln.cs.berkeley.edu/` (TLS certificate not trusted) at `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md`:653 | #865 (weekly link-rot report, upserted by `link-rot-monitor.yaml`; leave it open) | Recheck each link locally; replace a dead one with its current canonical URL |
 | N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187. Observed 2026-12-01: the four weekly `sync-real-feed.yml` runs from 11-04 to 11-25 succeeded; paperverse's `main` rules require signatures and the CodeFactor and CodeQL checks | Run it in a paperverse session from that plan's handoff |
 | N9 | Docs shipped by #1031 to #1041; #1009 | Cole Medin's YouTube channel | Owner picks a transcript route (YouTube's sign-in check blocks yt-dlp and headless browsers from this Codespace) |
 | N56 | `scripts/cc_cache_usage.py`, `tests/test_cc_cache_usage.py`, `docs/cc-native/context-memory/CC-prompt-caching-behavior.md` (cachemiss is cited at :211 and :441) | cachemiss (external code, source read 2026-11-25, never run) | On approval: compare the three sets of numbers on one session and write up the result in the caching doc |
@@ -205,11 +206,11 @@ The lead then:
 | 13-A8 | Gold-set refresh against the in-sample caveat. The paper parts are N129 and N130. Left here: the owner's spot-check of about 20 items (the lead pre-stages them from the low-confidence and split items), and real off-topic issues (default: hold) | owner | Spot-check done and any label changes applied; the owner has decided on real negatives |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | N9 | Cole Medin's channel as research leads (#1009; the ai-that-works part shipped in #1031 to #1041) | owner | The owner picks a transcript route, or drops the channel and #1009 closes |
-| N56 | Compare `scripts/cc_cache_usage.py` with Claude Code `/usage` "Prompt cache (main)" and a cachemiss run on one session | owner | Approval to run cachemiss, or the cachemiss leg dropped; the numbers agree, or the caching doc explains the differences |
-| N62 | Owner calls from the N61 refresh: `status:` for codebuff, opennote (both shutting down) and frognano (now public); the "Cleanroom" label for clawcodex (agentforce314/clawcodex; its README says it was ported from the TypeScript reference); re-scoring the redis-iris Shared and Distributed cells | owner | Each call made and applied. Until then, `status: assess` and the hedged text stay |
-| 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept and decided |
-| 13-A7 | Decision-model drift checks. Parts (1) (`#813`) and (2) (`#875`) shipped. Left: (3) run the chat call on about 10% of papers and track how often it disagrees | owner (deferred by the owner 2026-11-22) | Resume only on an owner go |
-| 13-O5 | Stale token variable in the Codespace environment; the full fix is a container rebuild | owner (deferred 2026-11-22) | Owner has rebuilt the Codespace |
+| N56 | Compare `scripts/cc_cache_usage.py` with Claude Code `/usage` "Prompt cache (main)" and a cachemiss run on one session. The owner pasted `/usage` on 2026-11-25: 46 main-thread requests, 99% of input from cache, no misses | owner | Approval to run cachemiss (external code); the three sets of numbers agree, or the caching doc explains the differences; offer the prediction column to cachemiss only if they agree |
+| N62 | Owner calls from the N61 refresh: `status:` for codebuff, opennote (both shutting down) and frognano (now public); the "Cleanroom" label for clawcodex (agentforce314/clawcodex; its README says it was ported from the TypeScript reference); re-scoring the redis-iris Shared and Distributed cells, which were scored on the old Context Retriever wording | owner | Lead default: keep `status: assess` and the hedged text. Done when each call is made and applied |
+| 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
+| 13-A7 | Decision-model drift checks. Parts (1) (`#813`) and (2) (`#875`) shipped. A same-day manual rerun reproduced the Clef and Clef-flash baseline exactly (Jev not re-run). Pin model versions (`jev-1.13.0`, `clef`) and re-run the gold sets before any bump. Left: (3) run the chat call on about 10% of papers and track how often it disagrees | owner (deferred by the owner 2026-11-22) | Resume only on an owner go |
+| 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22) | Owner has rebuilt the Codespace |
 | 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes | owner (deferred 2026-11-22) | Owner has closed the private checklist |
 | N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens `#544` and names the format; the list ships here |
 | N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | owner | Owner names the site; ajoa ships the aggregates with its minimum-n rule |
