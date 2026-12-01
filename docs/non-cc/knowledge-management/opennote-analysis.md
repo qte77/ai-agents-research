@@ -3,14 +3,14 @@ title: "Opennote: AI Tutor Embedded in Note-Taking"
 source: https://www.ycombinator.com/launches/Nwd-opennote-interactive-learning-for-students
 purpose: Track Opennote as an AI-native edtech product with open agent SDKs and a Llama-backed tutoring pipeline
 created: 2026-06-20
-updated: 2026-11-26
+updated: 2026-12-01
 validated_links_on: 2026-06-20
-status: assess
+status: hold
 ---
 
 **Details:**. Also runs on or integrates with: `web`, `google-drive`, `notion`, `api-sdk`.
 
-> **Status note (checked 2026-11-26):** [opennote.com][opennote-site] says Opennote was acquired by Reducto (announced 2026-05-06) and that the app has been sunset and is no longer available. The product description, pricing and adoption text below describe the product as it stood on 2026-06-20 and are kept for the record. The `opennote-dev` SDK repos remain public and MIT-licensed on GitHub; whether they are still maintained is unverified.
+> **Status note (read 2026-12-01):** [opennote.com][opennote-site] says Opennote was acquired by Reducto (announced 2026-05-06) and that the app has been sunset and is no longer available. The product description, pricing and adoption text below describe the product as it stood on 2026-06-20 and are kept for the record. The `opennote-dev` SDK repos remain public and MIT-licensed on GitHub; whether they are still maintained is unverified.
 
 ## What It Is
 
@@ -42,11 +42,10 @@ Per the [YC launch][yc-launch] and [BetaKit coverage][betakit] (the YC page supp
 
 ## Adoption Decision
 
-**Assess.** Early-stage edtech (YC S25, pre-seed) with a differentiated
+**Hold** (the product is sunset, read 2026-12-01). Formerly: early-stage edtech (YC S25, pre-seed) with a differentiated
 AI-in-notes angle and reported traction ("55,000+ students" — vendor figure,
-unaudited). Worth tracking as an example of a Llama-backed tutoring agent with an
-open integration surface; too early for Trial/Adopt without retention data or a
-stable feature set. The primary domain is edtech/tutoring; adjacency to the
+unaudited). It was an example of a Llama-backed tutoring agent with an
+open integration surface; with the app gone there is nothing to trial or adopt. The primary domain is edtech/tutoring; adjacency to the
 corpus is via its open SDKs and document-agent pipeline rather than developer
 tooling.
 

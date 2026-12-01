@@ -4,7 +4,7 @@ source: https://github.com/openai/codex-plugin-cc
 purpose: Analysis of OpenAI's official Claude Code plugin that delegates to Codex — a rival lab building on CC's own hook/slash-command/subagent extension surface.
 platform_scope: [claude-code, codex]
 created: 2026-07-08
-updated: 2026-11-26
+updated: 2026-12-01
 validated_links_on: 2026-09-30
 status: assess
 ---
@@ -21,7 +21,7 @@ built a first-party integration entirely on Claude Code's *own* extension primit
 maintained reference for how the plugin + hook + subagent surface is meant to be composed. It is the
 inverse direction of the community reimplementations catalogued in
 [CC-community-reimplementations-landscape.md](CC-community-reimplementations-landscape.md) (which
-rebuild CC), and distinct from `clawcodex` (a cleanroom Codex *reimplementation*) — this bridges an
+rebuild CC), and distinct from `clawcodex` (a Python *reimplementation* of Claude Code, leak-derived by inference) — this bridges an
 external agent *into* CC.
 
 ## How It Works
