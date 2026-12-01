@@ -3,7 +3,7 @@ title: VS Code Copilot Chat (Agent Mode) Analysis
 source: https://github.com/microsoft/vscode-copilot-chat
 purpose: Analysis of VS Code Copilot Chat extension with focus on agent mode for autonomous multi-file coding tasks.
 created: 2026-06-16
-updated: 2026-11-28
+updated: 2026-12-01
 validated_links_on: 2026-06-16
 status: adopt
 ---
@@ -36,11 +36,12 @@ The original standalone repo ([microsoft/vscode-copilot-chat][gh-repo], MIT,
 Agent mode lets users specify a high-level task in natural language; the AI
 then reasons autonomously about what context it needs, plans the work, edits
 multiple files, runs terminal commands, and self-corrects when errors arise —
-all in a single session. Key properties (verified at [vscode-features][vscode-features],
-2026-06-16):
+all in a single session. Key properties (verified 2026-06-16 at the Copilot features page, which now
+redirects to the [AI features cheat sheet][vscode-features]; the labels in the first bullet re-read there
+2026-12-01):
 
-- **GA status** — agent mode is documented as a current chat mode, not labelled experimental,
-  alongside Ask and Plan; the features page labels cloud sessions, computer use and
+- **GA status** — agent mode is documented as a current chat mode alongside Ask, not labelled
+  experimental, with planning through the `/plan` command (read 2026-12-01); the features page labels cloud sessions, computer use and
   Agents-window extension management experimental and cloud automations, GitHub
   environments and Copilot connectors preview (checked 2026-11-26). The Local harness
   is deprecated and will be removed in February 2027
@@ -115,14 +116,14 @@ like Claude Code's `/goal`.
 |---|---|
 | [microsoft/vscode-copilot-chat (archived)][gh-repo] | MIT license, archived repo notice, feature list; accessed 2026-06-16 |
 | [VS Code Marketplace — GitHub Copilot Chat][marketplace] | v0.48.1 (inferred), 79.5M installs; checked 2026-11-26 |
-| [VS Code Copilot features docs][vscode-features] | Agent mode GA status, tool use, parallel sessions; accessed 2026-06-16 |
+| [VS Code AI features cheat sheet][vscode-features] | Agent mode GA status and feature labels (read 2026-12-01); tool use and parallel sessions accessed 2026-06-16 at the former Copilot features page, which redirects here |
 | [GitHub Copilot plans][gh-plans] | Pricing tiers, sign-up pause notice; accessed 2026-06-16 |
 | [VS Code Copilot setup][vscode-setup] | Free tier details, plan pointers; accessed 2026-06-16 |
 
 [gh-repo]: https://github.com/microsoft/vscode-copilot-chat
 [vscode-main]: https://github.com/microsoft/vscode
 [marketplace]: https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat
-[vscode-features]: https://code.visualstudio.com/docs/copilot/copilot-vscode-features
+[vscode-features]: https://code.visualstudio.com/docs/agents/reference/ai-features-cheat-sheet
 [gh-plans]: https://docs.github.com/en/copilot/get-started/plans
 [vscode-setup]: https://code.visualstudio.com/docs/copilot/setup
 [mcp]: https://modelcontextprotocol.io
