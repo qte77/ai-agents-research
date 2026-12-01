@@ -27,9 +27,9 @@ on:
         type: string
         default: "clef:clef-flash,clef:clef"
       sets:
-        description: "Comma-separated gold sets (papers, issues)."
+        description: "Comma-separated gold sets (papers, issues, papers-w48)."
         type: string
-        default: "papers,issues"
+        default: "papers,issues,papers-w48"
       limit:
         description: "First N items per set (0 = all)."
         type: string
@@ -66,7 +66,7 @@ jobs:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           # Reason: inputs are empty on a schedule; the scheduled run covers every baseline model.
           MODELS: ${{ inputs.models || 'clef:clef-flash,clef:clef,jev:jev-1.13.0' }}
-          SETS: ${{ inputs.sets || 'papers,issues' }}
+          SETS: ${{ inputs.sets || 'papers,issues,papers-w48' }}
           LIMIT: ${{ inputs.limit || '0' }}
         run: |
           set -euo pipefail
