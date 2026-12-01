@@ -32,8 +32,8 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 background subagent with its own git worktree. The lead stays on `main` and only integrates.
 
 **Stop when:** N129, N130 and N131 are merged, or the owner pauses the arc. Before stopping, write
-the pause point into this section. The owner rows (N9, N56, N62, N127, N132, 13-A5, 13-A7, the
-spot-check part of 13-A8, 13-O5, 13-O10, N126) wait for one owner sitting. Their defaults are in
+the pause point into this section. The owner rows (N9, N56, N62, N127, N132, 13-A7, the spot-check part of
+13-A8, 13-O5, 13-O10) wait for one owner sitting; 13-A5 and N126 wait on data. Their defaults are in
 [§ Owner decisions](#owner-decisions).
 
 **Watch-outs:**
@@ -111,9 +111,13 @@ README.
 | Lane | Wave | Owns | Brief (beyond the shared limits in step 2) |
 |---|---|---|---|
 | L0 pool | 1 | `papers-w48.items.jsonl` | Rebuild the top-100 candidate pool of the W48 production run with the gold README's § Selection rule. Use the artifact's `feed.csv` and `scripts/eval_papers.py` of `qte77/gha-rxiv-paper-eval` at the commit `rxiv-paper-eval.yaml` pins now (not the README's v0.5.0). If that version no longer ranks by keyword overlap, stop and report back. Self-check: every DOI in `triage/rxiv/data/arxiv-2026-W48.jsonl` is in the pool. Items only, in arXiv-ID order, abstracts trimmed to about 1,600 characters. Write no labels and record no verdicts. Keep the reconstruction script out of the repo. |
-| L3 code | 1 | `.github/scripts/eval-decision-models.py`, `tests/test_decision_eval.py`, `.github/workflows/decision-model-eval.yaml` | TDD. RED: a test that every `SETS` key has an items file and a labels file with the same IDs. GREEN: add `papers-w48` to `SETS` and to the workflow's `sets` input description and scheduled default. Tier 3 review applies only if the trigger, permissions or secrets change, and they must not. |
-| L1 label pass 1 | 2 | `papers-w48.labels.jsonl` (raw pass 1) | Label each item against `AGENT_STRICT_PROMPT` with title and abstract only: `{id, label, confidence, rationale}`. Read nothing under `triage/rxiv/`, no artifact and no other worktree. |
-| L2 label pass 2 | 2 | `papers-w48.labels.pass2.jsonl` | Same as L1, blind to it. Its worktree starts from `origin/main`, and the lead copies only the items file into it. |
+| L3 code | 1 | `.github/scripts/eval-decision-models.py`, `tests/test_decision_eval.py`, `.github/workflows/decision-model-eval.yaml` | TDD. RED: a test that every `SETS` key has an items file and a labels file with the same IDs. Also add `papers-w48` to the workflow's `sets` input description and scheduled default. Leave `SETS` alone: the lane commits the test and stops at RED for the new set, because its data files are not in this worktree. The lead adds the `SETS` entry at integration, which turns the test GREEN. Tier 3 review applies only if the trigger, permissions or secrets change, and they must not. |
+| L1 label pass 1 | 2 (worktree made by the lead) | `papers-w48.labels.jsonl` (raw pass 1) | Label each item against `AGENT_STRICT_PROMPT` with title and abstract only: `{id, label, confidence, rationale}`. Read nothing under `triage/rxiv/`, no artifact and no other worktree. |
+| L2 label pass 2 | 2 (worktree made by the lead) | `papers-w48.labels.pass2.jsonl` | Same as L1, blind to it. |
+
+Wave 2 worktrees: an auto-isolated worktree starts from `origin/main` and lacks L0's items file. So
+the lead creates the L1 and L2 worktrees with `git worktree add` from `origin/main`, copies only the
+items file into each, and then spawns both lanes, pointed at those directories.
 
 The lead then:
 
@@ -172,11 +176,11 @@ The lead then:
 
 | Row | Files and functions | External references | First step once unblocked |
 |---|---|---|---|
-| N131 | `docs/non-cc/coding-agents/vscode-copilot-chat-analysis.md`, `docs/cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md` (code.visualstudio.com links that returned 500), `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md` (vuln.cs.berkeley.edu) | #865 (weekly link-rot report, upserted by `link-rot-monitor.yaml`; leave it open) | Recheck each link locally; replace a dead one with its current canonical URL |
+| N131 | code.visualstudio.com links are cited in `docs/non-cc/coding-agents/vscode-copilot-chat-analysis.md` (:125-130) and `docs/cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md` (:529-560); take the two that returned 500 from the latest #865 report. vuln.cs.berkeley.edu is in `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md`:653 | #865 (weekly link-rot report, upserted by `link-rot-monitor.yaml`; leave it open) | Recheck each link locally; replace a dead one with its current canonical URL |
 | N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187. Observed 2026-12-01: the four weekly `sync-real-feed.yml` runs from 11-04 to 11-25 succeeded; paperverse's `main` rules require signatures and the CodeFactor and CodeQL checks | Run it in a paperverse session from that plan's handoff |
 | N9 | Docs shipped by #1031 to #1041; #1009 | Cole Medin's YouTube channel | Owner picks a transcript route (YouTube's sign-in check blocks yt-dlp and headless browsers from this Codespace) |
 | N56 | `scripts/cc_cache_usage.py`, `tests/test_cc_cache_usage.py`, `docs/cc-native/context-memory/CC-prompt-caching-behavior.md` (cachemiss is cited at :211 and :441) | cachemiss (external code, source read 2026-11-25, never run) | On approval: compare the three sets of numbers on one session and write up the result in the caching doc |
-| N62 | `codebuff-analysis.md`, `opennote-analysis.md`, `frognano-analysis.md` (all `status: assess`); `CC-community-reimplementations-landscape.md`:18 (the claw-code row is labelled "Cleanroom"); `redis-iris-analysis.md` and `agent-substrate-rubric.md` | Each project's README | Apply the owner's call for each item in one PR |
+| N62 | `codebuff-analysis.md`, `opennote-analysis.md`, `frognano-analysis.md` (all `status: assess`); `CC-community-reimplementations-landscape.md`:23 and § agentforce314/clawcodex (:117; clawcodex is labelled "Cleanroom"); `redis-iris-analysis.md` and `agent-substrate-rubric.md` | Each project's README | Apply the owner's call for each item in one PR |
 | 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
 | 13-A7 | `decision-model-eval.yaml`, `lib/decide_counts.py`, `tests/test_decide_counts.py` | `qte77/gha-rxiv-paper-eval` | Part (3) only, and only on an owner go |
 | 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
@@ -197,12 +201,12 @@ The lead then:
 | N129 | Held-out paper gold set from the W48 production run: pool, two blind labelling passes, reconciliation, `SETS` entry with a test (13-A8 part 1) | agent | `papers-w48.*` and the README section merged; `make test` green |
 | N130 | Out-of-sample H1 report: run the eval on `papers-w48`, then report clef at the `hi` chosen on W40 (0.75) against the W48 labels (13-A8 part 2) | agent, after N129 | Numbers in `system-1-decision-models-landscape.md` and the gold README; `papers-w48/*` keys in `baseline.json` |
 | N131 | Recheck the suspect links from #865 (two code.visualstudio.com pages and vuln.cs.berkeley.edu) | agent | Each link rechecked locally; dead ones replaced in a merged PR; a note on #865 |
-| N132 | Drift-flag tuning: flag only moves above 0.05 or moves repeated two months running, and only for models a consumer uses (proposed 2026-12-01 after #1210 flagged unused models) | owner | Owner decides; if go, a TDD change to `compare_to_baseline` and the README thresholds |
+| N132 | Drift-flag tuning: flag only moves above 0.05 or moves repeated two months running, and only for models a consumer uses (proposed 2026-12-01 after `#1210` flagged models no consumer uses) | owner | Owner decides; if go, a TDD change to `compare_to_baseline` and the README thresholds |
 | 13-A8 | Gold-set refresh against the in-sample caveat. The paper parts are N129 and N130. Left here: the owner's spot-check of about 20 items (the lead pre-stages them from the low-confidence and split items), and real off-topic issues (default: hold) | owner | Spot-check done and any label changes applied; the owner has decided on real negatives |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | N9 | Cole Medin's channel as research leads (#1009; the ai-that-works part shipped in #1031 to #1041) | owner | The owner picks a transcript route, or drops the channel and #1009 closes |
 | N56 | Compare `scripts/cc_cache_usage.py` with Claude Code `/usage` "Prompt cache (main)" and a cachemiss run on one session | owner | Approval to run cachemiss, or the cachemiss leg dropped; the numbers agree, or the caching doc explains the differences |
-| N62 | Owner calls from the N61 refresh: `status:` for codebuff, opennote (both shutting down) and frognano (now public); the claw-code "Cleanroom" label (its README says it was ported from the TypeScript reference); re-scoring the redis-iris Shared and Distributed cells | owner | Each call made and applied. Until then, `status: assess` and the hedged text stay |
+| N62 | Owner calls from the N61 refresh: `status:` for codebuff, opennote (both shutting down) and frognano (now public); the "Cleanroom" label for clawcodex (agentforce314/clawcodex; its README says it was ported from the TypeScript reference); re-scoring the redis-iris Shared and Distributed cells | owner | Each call made and applied. Until then, `status: assess` and the hedged text stay |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept and decided |
 | 13-A7 | Decision-model drift checks. Parts (1) (`#813`) and (2) (`#875`) shipped. Left: (3) run the chat call on about 10% of papers and track how often it disagrees | owner (deferred by the owner 2026-11-22) | Resume only on an owner go |
 | 13-O5 | Stale token variable in the Codespace environment; the full fix is a container rebuild | owner (deferred 2026-11-22) | Owner has rebuilt the Codespace |
