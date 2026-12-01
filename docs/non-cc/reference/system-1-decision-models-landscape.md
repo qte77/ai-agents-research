@@ -744,19 +744,21 @@ the [gold-set README][gold-sets] § Set 3). All 300 calls returned a probability
 | Jev 1.13.0 | 0.74 | 0.162 | 0.946 (0.903–0.980) | 76, 12, 0 | 0.90 (0.49) |
 
 Ranking held up: each model's ROC-AUC is within about 0.03 of its value on Set 1 (W40). The
-threshold did not. At the `hi` chosen on Set 1 (0.75), Clef's acted answers are wrong 12 times in
-78 (15%) instead of 4 in 90, all of them false accepts, and the same fixed rule now picks 0.90,
-which sends half the papers to review. All 12 of Clef's false accepts, and all 12 of Jev's, are
-papers the labellers marked low-confidence. Of Clef's 12, 7 use an LLM agent to get a result in
-another field, which the W48 labellers were told counts as NO (the gold README records that
-clarification for Set 3 only, so part of the gap may come from where the labels draw the line,
-not from the models); 3 are papers the two labelling passes split on, and 2 are benchmarks. On
-the 54 high-confidence items, Clef and Jev make no error at 0.75. So the gap sits on the
-borderline of the relevance question, not in the ranking, and a `hi` picked on one week shouldn't
-be deployed without a held-out check. The production chat-model call agreed with the W48 labels
-on 83 of 100 (89 on Set 1). The run's own summary printed no ROC-AUC for this set (the check
-matched the set name `papers` only, fixed in the same change); the values above were recomputed
-from the run's per-item records with the workflow's own functions and seed.
+threshold did not. The table's 0.75 is Clef's Set 1 pick (Jev's was 0.70, Clef-flash's 0.80),
+used as one common test point. At it, Clef's acted answers are wrong 12 times in 78 (15%)
+instead of 4 in 90, all of them false accepts, and the same fixed rule now picks 0.90 for every
+model, which sends half of Clef's papers to review. All 12 of Clef's false accepts, and all 12 of
+Jev's, are papers the labellers marked low-confidence; 8 of Clef-flash's 11 are. Of Clef's 12, 7
+use an LLM agent to get a result in another field, which the W48 labellers were told counts as
+NO (the gold README records that clarification for Set 3 only, and the models got the criterion
+without it); 3 are papers the two labelling passes split on, and 2 are benchmarks. On the 54
+high-confidence items, Clef and Jev make no error at 0.75 and Clef-flash makes 3. That is
+consistent with the gap sitting on the borderline of the relevance question, where the same
+agent labellers also set the confidence, more than in the ranking. Either way, a `hi` picked on
+one week shouldn't be deployed without a held-out check. The W48 production run agreed with these
+labels on 83 of 100 (89 on Set 1). The run's own summary printed no ROC-AUC for this set (the
+check matched the set name `papers` only, fixed in the same change); the values above were
+recomputed from the run's per-item records with the workflow's own functions and seed.
 
 On these sets, Clef beats Clef-flash on every metric, and Clef and Jev are within the bootstrap
 intervals of each other on papers; one week of 100 papers can't separate them. Clef's input price is

@@ -157,7 +157,8 @@ issues. Use the paper set for false-accept behaviour.
 
 A held-out paper set from a later week, so the `hi` chosen on Set 1 can be tested out of sample
 (plan 0020 row N129, `docs/plans/2026-12-01-0020-gold-set-refresh-and-carryover.md`). The
-question, criterion, `{topic}` string and label basis are the same as Set 1. No W48 paper is in
+question, criterion and `{topic}` string are the same as Set 1; the labellers also got the
+clarification in the process disclosure below, which Set 1's labelling doesn't record. No W48 paper is in
 Set 1.
 
 ### Selection rule
@@ -201,7 +202,8 @@ On agreed items the pass 1 confidence and rationale are kept.
 **Observed, for context only (compared after labelling):** these labels agree with the W48
 production run on 83/100 of the pool. 16 are papers production accepted and this set labels NO; 1
 (`2611.31883`) is the reverse. Production accepted 65 of 100 and this set labels 50 YES, so the
-class balance differs from Set 1 (77 YES). Per-model results on this set are row N130's job.
+class balance differs from Set 1 (77 YES). Per-model results on this set (plan 0020 row N130) are in
+[`system-1-decision-models-landscape.md`](../../../../docs/non-cc/reference/system-1-decision-models-landscape.md).
 
 ## Second pass and reconciliation
 
