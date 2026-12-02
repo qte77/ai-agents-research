@@ -380,13 +380,13 @@ pages and repository files on 2026-12-02; nothing was run.
 
 | Environment | Agent and approval controls | Models and keys | Licence and adoption (read 2026-12-02) |
 |---|---|---|---|
-| Warp ([docs][warp-docs]) | Agent runs in the terminal or as a CLI; per-action autonomy (agent decides, always ask, always allow, never), a command allowlist and a denylist of regex patterns, where the denylist wins and defaults include `curl`, `rm`, `wget` and `eval`; team admins can enforce rules ([permissions][warp-perm]); a cloud Automation Platform runs scheduled or triggered agents ([docs][warp-docs]) | Paid plans offer OpenAI, Anthropic, Google and xAI models plus open-weight ones; BYO key for OpenAI, Anthropic and Google on the Free plan and for orgs of 10 or fewer, Business or Enterprise above that ([BYOK][warp-byok], [pricing][warp-price]); Free plan has no included agent usage ([pricing][warp-price]) | Client repo is AGPL-3.0, with the UI crates MIT, per its README ([repo][warp-repo]); 66,198 stars, release `v0.2026.06.03.09.49.stable_00` (2026-06-03), last push 2026-12-02 (`gh api`) |
+| Warp ([docs][warp-docs]) | Agent runs in the terminal or as a CLI; per-action autonomy (agent decides, always ask, always allow, never), a command allowlist and a denylist of regex patterns, where the denylist wins and the default list includes `curl`, `rm`, `wget` and `eval` among others; "Run until completion" also runs denylisted commands unless a setting is turned off, while rules team admins enforce are never bypassed ([permissions][warp-perm]); a cloud Automation Platform runs scheduled or triggered agents ([docs][warp-docs]) | Paid plans offer OpenAI, Anthropic, Google and xAI models plus open-source ones; BYO key for OpenAI, Anthropic and Google on the Free plan and for orgs of 10 or fewer, Business or Enterprise above that ([BYOK][warp-byok], [pricing][warp-price]); Free plan has no included agent usage ([pricing][warp-price]) | Client repo is AGPL-3.0, with the UI crates MIT, per its README ([repo][warp-repo]); 66,198 stars, release `v0.2026.06.03.09.49.stable_00` (2026-06-03), last push 2026-12-02 (`gh api`) |
 | Wave Terminal ([docs][wave-ai]) | AI panel reads terminal output and widgets; file reads, listings and writes need approval, with a diff preview for writes; running commands with approval is listed as coming soon, and the docs call Wave AI beta ([docs][wave-ai]) | Default service proxies through Wave Cloud (OpenAI); BYOK with OpenAI, OpenRouter, Gemini and Azure OpenAI; local models through Ollama, LM Studio, vLLM and other OpenAI-compatible servers ([docs][wave-ai]) | Apache-2.0 per the LICENSE file ([repo][wave-repo]); 22,774 stars, v0.14.5 released 2026-04-16, last push 2026-11-24 (`gh api`) |
 | iTerm2 AI features ([docs][it2-docs]) | Separate AI plugin you install, plus an explicit consent step; per-capability toggles (check terminal state, run commands, control the terminal, view session contents, write files, act in a browser); an optional command safety check, off by default ([docs][it2-docs]) | Your own key, stored in the Keychain; the page names OpenAI and on-device Apple Intelligence, and lets you add models by endpoint URL ([docs][it2-docs]) | GPL-2.0 per its LICENSE file ([repo][it2-repo]); 18,354 stars, last push 2026-12-02 (`gh api`); the repo publishes no GitHub release |
 
 - **Evidence level.** All three rows are documented behaviour from vendor pages, not tested. The iTerm2
-  page was read only up to its first 100,000 of about 306,000 characters, so features further down, such
-  as AI Chat and its Claude Code integration, are not covered here.
+  row covers the AI settings only; the same page also documents an AI Chat window and a Claude Code
+  integration (a status hook and session workgroup), which are not compared here.
 - **Warp prices.** The pricing page lists plans Free, Build, Max, Business and Enterprise
   ([pricing][warp-price], read 2026-12-02); it shows two unlabelled sets of Build, Max and Business prices, so none are quoted here.
 - **How candidates were found.** Warp, Wave and iTerm2 came from the gap survey; a web search for
@@ -401,7 +401,7 @@ pages and repository files on 2026-12-02; nothing was run.
 | con (`nowledge-co/con-terminal`) | Terminal with an agent panel; 651 stars, below the 1,000 adoption bar, and no named independent users found (`gh api`) | 2026-12-02 | [repo][con-repo] |
 | uniTerm (`itsharex/uniterm`) | Terminal with an autonomous agent; 0 stars (`gh api`) | 2026-12-02 | [repo][uniterm-repo] |
 | KAi (`Omodaka9375/kai`) | AI-native terminal; 6 stars (`gh api`) | 2026-12-02 | [repo][kai-repo] |
-| Open Terminal Agent (`yujieco/open-terminal-agent`) | 0 stars; its README describes early development with no packaged releases (search snippet; repo `gh api` shows 0 stars) | 2026-12-02 | [repo][ota-repo] |
+| Open Terminal Agent (`yujieco/open-terminal-agent`) | Terminal agent with an approval gate; 0 stars (`gh api`); its README says "phase 2 in progress"; first releases v0.2.0 and v0.2.1 on 2026-11-25 | 2026-12-02 | [repo][ota-repo] |
 
 ## Developer adoption surveys
 
