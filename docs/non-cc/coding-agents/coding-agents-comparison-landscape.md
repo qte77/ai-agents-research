@@ -370,8 +370,8 @@ searched, not read, in [goal loops](goal-loops-landscape.md).
 
 A terminal-native agent environment is a terminal emulator that ships its own agent, so the agent sees
 your scrollback and runs commands in the terminal you already have open. Our synthesis, not a vendor
-definition: a CLI agent such as Claude Code runs inside any terminal and is not tied to one,
-while here the terminal and the agent are one product. The control features worth comparing are command
+definition: a CLI agent such as Claude Code runs inside any terminal and is not tied to one (other docs
+here call those terminal-native coding agents), while here the terminal and the agent are one product. The control features worth comparing are command
 approval (allow and deny rules), which model providers it can call, whether you can bring your own key,
 whether it runs locally or in a vendor cloud, and the licence. For JetBrains Air, which orchestrates
 agents rather than embedding one in a terminal, see
@@ -393,15 +393,6 @@ pages and repository files on 2026-12-02; nothing was run.
   terminal emulators with a built-in agent surfaced the small projects in the next table. Ghostty's docs
   index lists no AI feature and was left out; kitty's `kittens` directory has no AI kitten (`gh api`,
   read 2026-12-02). Neither shows absence beyond those pages.
-
-## Not included
-
-| Name | Reason | Date | Link |
-|---|---|---|---|
-| con (`nowledge-co/con-terminal`) | Terminal with an agent panel; 651 stars, below the 1,000 adoption bar, and no named independent users found (`gh api`) | 2026-12-02 | [repo][con-repo] |
-| uniTerm (`itsharex/uniterm`) | Terminal with an autonomous agent; 0 stars (`gh api`) | 2026-12-02 | [repo][uniterm-repo] |
-| KAi (`Omodaka9375/kai`) | AI-native terminal; 6 stars (`gh api`) | 2026-12-02 | [repo][kai-repo] |
-| Open Terminal Agent (`yujieco/open-terminal-agent`) | Terminal agent with an approval gate; 0 stars (`gh api`); its README says "phase 2 in progress"; first releases v0.2.0 and v0.2.1 on 2026-11-25 | 2026-12-02 | [repo][ota-repo] |
 
 ## Developer adoption surveys
 
@@ -432,6 +423,15 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
   respondent pools; the 2025 usage n (33,662) is smaller than 2024's (60,907).
 - **The 2023 tool shares are not market share.** They are shares of those answering one question, in a
   survey that predates the terminal agents in the tables above.
+
+## Not included
+
+| Name | Reason | Date | Link |
+|---|---|---|---|
+| con (`nowledge-co/con-terminal`) | Criterion 3: terminal with an agent panel; 651 stars (`gh api`) and no named independent users found | 2026-12-02 | [repo][con-repo] |
+| uniTerm (`itsharex/uniterm`) | Criterion 3: terminal with an autonomous agent; 0 stars (`gh api`) | 2026-12-02 | [repo][uniterm-repo] |
+| KAi (`Omodaka9375/kai`) | Criterion 3: AI-native terminal; 6 stars (`gh api`) | 2026-12-02 | [repo][kai-repo] |
+| Open Terminal Agent (`yujieco/open-terminal-agent`) | Criterion 3: terminal agent with an approval gate; 0 stars (`gh api`); its README says "phase 2 in progress"; first releases v0.2.0 and v0.2.1 on 2026-11-25 | 2026-12-02 | [repo][ota-repo] |
 
 ## Sources
 
