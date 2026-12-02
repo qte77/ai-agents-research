@@ -4,6 +4,7 @@ Run: python3 -m unittest discover -s tests
 """
 import importlib.util
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -175,42 +176,79 @@ class CompareToBaselineTests(unittest.TestCase):
     BASE = {
         "papers/clef:clef": {"auc": 0.970, "brier": 0.061, "recommended_hi": 0.75},
         "issues/clef:clef": {"auc": None, "brier": 0.009, "recommended_hi": 0.50},
+        "papers/jev:jev-1.13.0": {"auc": 0.950, "brier": 0.080, "recommended_hi": 0.70},
     }
+    CONSUMERS = frozenset({"clef:clef"})
+
+    def compare(self, current):
+        return de.compare_to_baseline(current, self.BASE, consumers=self.CONSUMERS)
 
     def test_no_findings_within_tolerance(self):
         current = {
             "papers/clef:clef": {"auc": 0.950, "brier": 0.070, "recommended_hi": 0.75},
             "issues/clef:clef": {"auc": None, "brier": 0.010, "recommended_hi": 0.50},
         }
-        self.assertEqual(de.compare_to_baseline(current, self.BASE), [])
+        self.assertEqual(self.compare(current), ([], []))
 
     def test_auc_drop_above_tolerance_is_flagged(self):
         current = {"papers/clef:clef": {"auc": 0.930, "brier": 0.061, "recommended_hi": 0.75}}
-        findings = de.compare_to_baseline(current, self.BASE)
-        self.assertEqual(len(findings), 1)
-        self.assertIn("papers/clef:clef", findings[0])
-        self.assertIn("0.970", findings[0])
-        self.assertIn("0.930", findings[0])
+        flags, notes = self.compare(current)
+        self.assertEqual(len(flags), 1)
+        self.assertEqual(notes, [])
+        self.assertIn("papers/clef:clef", flags[0])
+        self.assertIn("0.970", flags[0])
+        self.assertIn("0.930", flags[0])
 
-    def test_hi_move_of_a_step_and_more_is_flagged(self):
+    def test_hi_move_of_one_grid_step_is_noted_not_flagged(self):
+        current = {"papers/clef:clef": {"auc": 0.970, "brier": 0.061, "recommended_hi": 0.80}}
+        flags, notes = self.compare(current)
+        self.assertEqual(flags, [])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("0.75", notes[0])
+        self.assertIn("0.80", notes[0])
+
+    def test_hi_move_above_one_grid_step_is_flagged(self):
         current = {"papers/clef:clef": {"auc": 0.970, "brier": 0.061, "recommended_hi": 0.85}}
-        findings = de.compare_to_baseline(current, self.BASE)
-        self.assertEqual(len(findings), 1)
-        self.assertIn("hi", findings[0])
+        flags, notes = self.compare(current)
+        self.assertEqual(len(flags), 1)
+        self.assertEqual(notes, [])
+        self.assertIn("hi", flags[0])
 
     def test_hi_lost_is_flagged(self):
         current = {"issues/clef:clef": {"auc": None, "brier": 0.2, "recommended_hi": None}}
-        findings = de.compare_to_baseline(current, self.BASE)
-        self.assertEqual(len(findings), 1)
-        self.assertIn("no hi meets the rule", findings[0])
+        flags, _notes = self.compare(current)
+        self.assertEqual(len(flags), 1)
+        self.assertIn("no hi meets the rule", flags[0])
+
+    def test_model_no_consumer_uses_is_noted_not_flagged(self):
+        current = {"papers/jev:jev-1.13.0": {"auc": 0.800, "brier": 0.2, "recommended_hi": 0.90}}
+        flags, notes = self.compare(current)
+        self.assertEqual(flags, [])
+        self.assertEqual(len(notes), 2)
+        self.assertTrue(all("no consumer" in n for n in notes))
+
+    def test_without_a_consumer_list_every_model_counts(self):
+        current = {"papers/jev:jev-1.13.0": {"auc": 0.800, "brier": 0.2, "recommended_hi": 0.90}}
+        flags, notes = de.compare_to_baseline(current, self.BASE)
+        self.assertEqual(len(flags), 2)
+        self.assertEqual(notes, [])
 
     def test_brier_alone_is_never_flagged(self):
         current = {"papers/clef:clef": {"auc": 0.970, "brier": 0.300, "recommended_hi": 0.75}}
-        self.assertEqual(de.compare_to_baseline(current, self.BASE), [])
+        self.assertEqual(self.compare(current), ([], []))
 
     def test_keys_missing_on_either_side_are_skipped(self):
-        current = {"papers/jev:jev-1.13.0": {"auc": 0.5, "brier": 0.3, "recommended_hi": None}}
-        self.assertEqual(de.compare_to_baseline(current, self.BASE), [])
+        current = {"papers/clef:clef-flash": {"auc": 0.5, "brier": 0.3, "recommended_hi": None}}
+        self.assertEqual(self.compare(current), ([], []))
+
+
+class ConsumerModelsTests(unittest.TestCase):
+    def test_weekly_paper_gate_model_is_a_consumer(self):
+        workflow = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "rxiv-paper-eval.yaml"
+        text = workflow.read_text(encoding="utf-8")
+        backend = re.search(r"^\s*decide_backend:\s*(\S+)", text, re.M).group(1)
+        model = re.search(r"^\s*decide_model:\s*(\S+)", text, re.M).group(1)
+        self.assertIn(f"{backend}:{model}", de.CONSUMER_MODELS)
 
 
 class BaselineFileTests(unittest.TestCase):
