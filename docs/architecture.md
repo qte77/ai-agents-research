@@ -2,7 +2,7 @@
 title: Architecture - ai-agents-research
 purpose: Document hierarchy, conventions, and downstream consumer relationships for the ai-agents-research repository
 created: 2026-03-22
-updated: 2026-11-30
+updated: 2026-12-02
 validated_links_on: 2026-11-21
 status: reference
 ---
@@ -102,7 +102,7 @@ for a dated event the doc predicts; once it passes, the entry is reported even i
 
 A seventh — `plan-reconcile-monitor` (Monday 14:00 UTC) — runs `make reconcile` weekly and upserts (then auto-closes) a single `plan-drift` issue when a row of the newest plan disagrees with the live state of the PRs/issues it cites, so a merged blocker can't stay "blocked" between sessions. It fails the job, rather than filing an issue, when `gh` can't authenticate.
 
-An eighth — `decision-model-eval` (1st of each month, 15:00 UTC; also manual) — is a drift check for the decision models (plan 0013 row A7): it reruns the G1 gold sets (papers and issues, plus the held-out `papers-w48` set since plan 0020 rows N129 and N130) with Clef, Clef-flash and Jev 1.13.0, writes `metrics.json`, compares with the committed `.github/scripts/data/gold/baseline.json` (ROC-AUC drop above 0.03, or a recommended `hi` moving by 0.05 or more; Brier shown, not flagged) and upserts (then auto-closes) a single `decision-drift` issue. Manual runs show the same comparison in the run summary without touching the issue. A manual run on 2026-11-12 reproduced the Clef and Clef-flash baseline exactly.
+An eighth — `decision-model-eval` (1st of each month, 15:00 UTC; also manual) — is a drift check for the decision models (plan 0013 row A7): it reruns the G1 gold sets (papers and issues, plus the held-out `papers-w48` set since plan 0020 rows N129 and N130) with Clef, Clef-flash and Jev 1.13.0, writes `metrics.json`, compares with the committed `.github/scripts/data/gold/baseline.json` (for the model a consumer uses, `clef:clef`: ROC-AUC drop above 0.03, or a recommended `hi` moving by more than one 0.05 step; other moves are run-summary notes and warnings since plan 0020 row N132; Brier shown, not flagged) and upserts (then auto-closes) a single `decision-drift` issue. Manual runs show the same comparison in the run summary without touching the issue. A manual run on 2026-11-12 reproduced the Clef and Clef-flash baseline exactly.
 
 A ninth — `newsletter-reminder` (Monday 08:00 UTC) — is a reminder, not a monitor: it fetches nothing and opens a single `newsletter-check` issue asking for the weekly manual check of André Lindenberg's *Artificial Engineering* newsletter on LinkedIn, or comments on that issue if it is still open. The check itself stays manual, in a local session (owner decision, 2026-11-23; the reminder issue was added at the owner's request on 2026-11-30); closing the issue marks it done. A machine-local Claude Code `SessionStart` hook may show the same reminder in local sessions; it is not part of the repo.
 

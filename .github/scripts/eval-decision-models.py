@@ -30,6 +30,7 @@ from lib.decision_eval import (
     PAPER_QUESTION,
     bootstrap_ci,
     brier,
+    CONSUMER_MODELS,
     compare_to_baseline,
     is_transient,
     issue_state,
@@ -131,15 +132,17 @@ def summarize(set_name: str, model_key: str, records: list[dict]) -> tuple[list[
     return lines, metrics
 
 
-def baseline_section(metrics: dict[str, dict], baseline_path: Path) -> tuple[list[str], list[str]]:
-    """Markdown comparison with the committed baseline, and the drift findings."""
+def baseline_section(metrics: dict[str, dict], baseline_path: Path) -> tuple[list[str], list[str], list[str]]:
+    """Markdown comparison with the committed baseline, the drift flags and the unflagged notes."""
     baseline = json.loads(baseline_path.read_text(encoding="utf-8"))["metrics"]
-    findings = compare_to_baseline(metrics, baseline)
+    flags, notes = compare_to_baseline(metrics, baseline, consumers=CONSUMER_MODELS)
     lines = [
         "## Compared with the baseline",
         "",
-        f"Baseline: `{baseline_path.name}`. Flags: ROC-AUC drop above 0.03; recommended `hi` moving by "
-        "0.05 or more, or no longer met. Brier is shown, not flagged.",
+        f"Baseline: `{baseline_path.name}`. Flags, for models a consumer uses "
+        f"({', '.join(sorted(CONSUMER_MODELS))}): ROC-AUC drop above 0.03; recommended `hi` moving by more "
+        "than one 0.05 grid step, or no longer met. A one-step move, and any move on another model, is "
+        "listed as a note. Brier is shown, not flagged.",
         "",
         "| Set / model | ROC-AUC (baseline → now) | Brier (baseline → now) | hi (baseline → now) |",
         "|---|---|---|---|",
@@ -150,9 +153,11 @@ def baseline_section(metrics: dict[str, dict], baseline_path: Path) -> tuple[lis
             f"| {key} | {fmt(b['auc'])} → {fmt(m['auc'])} | {fmt(b['brier'])} → {fmt(m['brier'])} | "
             f"{fmt(b['recommended_hi'], 2)} → {fmt(m['recommended_hi'], 2)} |"
         )
-    lines += ["", "**Drift:** none." if not findings else "**Drift:**", ""]
-    lines += [*[f"- {f}" for f in findings], ""] if findings else []
-    return lines, findings
+    lines += ["", "**Drift:** none." if not flags else "**Drift:**", ""]
+    lines += [*[f"- {f}" for f in flags], ""] if flags else []
+    if notes:
+        lines += ["**Notes (not flagged):**", "", *[f"- {n}" for n in notes], ""]
+    return lines, flags, notes
 
 
 def main() -> None:
@@ -216,9 +221,11 @@ def main() -> None:
                     failed.append(f"{set_name}/{backend}:{model}")
     (args.out / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
     if args.baseline:
-        lines, findings = baseline_section(metrics, args.baseline)
+        lines, findings, notes = baseline_section(metrics, args.baseline)
         summary += lines
         print("\n".join(lines))
+        for note in notes:
+            print(f"::warning::decision drift note: {note}")
         (args.out / "drift.md").write_text("".join(f"- {f}\n" for f in findings), encoding="utf-8")
     (args.out / "summary.md").write_text("\n".join(summary) + "\n", encoding="utf-8")
     if failed:

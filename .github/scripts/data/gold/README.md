@@ -232,8 +232,14 @@ row H1).
 [`baseline.json`](baseline.json) holds the metrics of the first full runs (Clef and Clef-flash
 2026-11-10, Jev 1.13.0 2026-11-11; plan 0012 row H1). On the 1st of each month the workflow reruns
 all three sets with those three models and compares (plan 0013 row A7; `papers-w48` keys from the
-2026-12-01 held-out run, plan 0020 row N130): an ROC-AUC drop above 0.03 or a
-recommended `hi` moving by 0.05 or more opens or updates one `decision-drift` issue. Brier is shown
-but not flagged. The thresholds are a starting point: the baseline is a single run per model, so
-run-to-run noise isn't measured yet, and the `hi` grid steps by 0.05, so any step counts. Move the
+2026-12-01 held-out run, plan 0020 row N130): an ROC-AUC drop above 0.03, a recommended `hi`
+moving by more than one 0.05 grid step, or no `hi` meeting the rule any more opens or updates one
+`decision-drift` issue. Only models a consumer calls are flagged (`CONSUMER_MODELS` in
+`lib/decision_eval.py`: `clef:clef`, the weekly paper gate's model and the issue-triage shadow
+default). A one-step `hi` move, and any finding on another model, is listed under the run summary's
+"Notes (not flagged)" and as a workflow warning, never in the issue (plan 0020 row N132, after `#1210`
+flagged three one-step moves on models nothing uses). Brier is shown but not flagged. The thresholds
+are a starting point: the baseline is a single run per model, so run-to-run noise isn't measured yet.
+A rule that flags a one-step move seen two months running would need the previous run's notes, which
+nothing stores yet. Move the
 baseline only on purpose (a model or `decide()` bump, a gold-set change), in the same PR.
