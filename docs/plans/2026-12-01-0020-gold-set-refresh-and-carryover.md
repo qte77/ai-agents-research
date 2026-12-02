@@ -25,6 +25,11 @@ gold set in `#1222` (its eval run and result PR follow the merge), the N9 titles
 on `#1009`, and the 13-A8 review's proposed label flips, which wait for the owner's confirmation. Later on 2026-12-02: `#1221` to `#1224` merged; the W47 eval
 ran (N136, 0.90 confirmed), which raises owner row N137; the owner deferred N38's `SYNC_PAT`.
 
+**Pause point 2026-12-02 (end):** the result PR `#1225` and v0.31.0 (`#1226`) are out; every agent
+item from the sitting is done. Waiting on the owner: which 13-A8 label flips to apply (default: only
+`2611.34656`), N137 (default: move the gate to 0.90), and the N9 transcript-service check. N38 and
+13-O5/13-O10 stay deferred; N126, N127 and 13-A5 wait on data.
+
 **Next, in order** (agent rows; each one's files are in [§ Source map](#source-map)):
 
 1. **N129, held-out paper set, three parallel lanes.** Wave 1 runs L0 (rebuild the W48 candidate
