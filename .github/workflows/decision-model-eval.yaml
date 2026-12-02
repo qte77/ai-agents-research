@@ -28,7 +28,7 @@ on:
         type: string
         default: "clef:clef-flash,clef:clef"
       sets:
-        description: "Comma-separated gold sets (papers, issues, papers-w48)."
+        description: "Comma-separated gold sets (papers, issues, papers-w48, papers-w47)."
         type: string
         default: "papers,issues,papers-w48"
       limit:

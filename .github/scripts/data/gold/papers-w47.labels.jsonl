@@ -1,0 +1,100 @@
+{"id": "2611.20335", "label": true, "confidence": "high", "other_field": false, "rationale": "Studies how decision models of language-model agents score candidate actions such as tools across agent-decision benchmarks."}
+{"id": "2611.20398", "label": false, "confidence": "low", "other_field": true, "rationale": "Split: pass 1 NO (low), pass 2 YES (low); reconciled to NO by the tie-break. Pass 1: Mainly industrial deployment lessons for a retrieval and knowledge-graph assistant in power plants, where the tool-calling agent was replaced by fixed plans. Pass 2: Analyses an LLM tool-calling agent against explicit execution plans in an industrial LLM assistant; the LLM system design is the contribution, which the clarification keeps YES despite the power-plant setting."}
+{"id": "2611.20399", "label": false, "confidence": "high", "other_field": false, "rationale": "Wireless semantic-communication framework for device-edge inference; not about LLM agents."}
+{"id": "2611.20423", "label": true, "confidence": "low", "other_field": true, "rationale": "Builds a verification framework for financial agents' claims; the contribution is agent reliability tooling, applied in finance."}
+{"id": "2611.20430", "label": true, "confidence": "high", "other_field": false, "rationale": "Multi-agent LLM framework that autonomously runs LLM post-training, compared against coding agents."}
+{"id": "2611.20445", "label": false, "confidence": "high", "other_field": false, "rationale": "Explainable federated learning method; general ML without an LLM-agent focus."}
+{"id": "2611.20488", "label": true, "confidence": "high", "other_field": false, "rationale": "Benchmark evaluating evidence grounding of GUI agents."}
+{"id": "2611.20510", "label": false, "confidence": "high", "other_field": false, "rationale": "End-to-end autonomous driving planner without an LLM agent."}
+{"id": "2611.20528", "label": false, "confidence": "low", "other_field": false, "rationale": "Benchmark of LLMs simulating Linux honeypots in multi-round reconnaissance; LLMs act as simulated environments, not agents."}
+{"id": "2611.20535", "label": true, "confidence": "high", "other_field": false, "rationale": "Benchmark of AI agents that plan and use generation tools to produce long videos."}
+{"id": "2611.20551", "label": true, "confidence": "low", "other_field": true, "rationale": "Builds an LLM agentic framework for end-to-end DEM simulation workflows; the agent system itself is the evaluated contribution."}
+{"id": "2611.20567", "label": false, "confidence": "high", "other_field": false, "rationale": "Statistical prediction and calibration method; not about LLM agents."}
+{"id": "2611.20569", "label": true, "confidence": "high", "other_field": false, "rationale": "Tool dependency graph used as a Q-function for test-time scaling of tool-use agents."}
+{"id": "2611.20595", "label": true, "confidence": "high", "other_field": false, "rationale": "Harness enforcement protecting LLM agents from silent API failures in tool calls."}
+{"id": "2611.20628", "label": false, "confidence": "low", "other_field": false, "rationale": "Split: pass 1 YES (low), pass 2 NO (low); reconciled to NO by the tie-break. Pass 1: Benchmark and environment where language-model agents invoke drawing tools to create pixel art. Pass 2: Benchmark of LM pixel-art generation and editing; the agent drawing environment is a mechanism rather than the main contribution."}
+{"id": "2611.20644", "label": true, "confidence": "high", "other_field": false, "rationale": "Evaluates language-model agents' decisions node by node in imperfect-information games."}
+{"id": "2611.20648", "label": false, "confidence": "high", "other_field": false, "rationale": "Vision-language-action driving policy with rule feedback; robotics/control without an LLM agent."}
+{"id": "2611.20676", "label": false, "confidence": "low", "other_field": false, "rationale": "Vision-language navigation executor and progress verifier for embodied navigation, not clearly an LLM-driven agent."}
+{"id": "2611.20686", "label": false, "confidence": "low", "other_field": true, "rationale": "Mobile hearing-assistance system for DHH users built on an on-device audio-language model; mainly an accessibility application."}
+{"id": "2611.20688", "label": true, "confidence": "high", "other_field": false, "rationale": "Visual harness extending coding agents such as Codex and Claude Code to video editing."}
+{"id": "2611.20695", "label": false, "confidence": "low", "other_field": false, "rationale": "Industrial knowledge QA benchmark for LLMs; not about agents or reasoning systems."}
+{"id": "2611.20699", "label": false, "confidence": "high", "other_field": false, "rationale": "Evaluates one-pass decision models for malware detection; security classification, not LLM agents."}
+{"id": "2611.20711", "label": true, "confidence": "high", "other_field": false, "rationale": "Benchmark of LangGraph/CrewAI agents recovering from injected tool faults."}
+{"id": "2611.20720", "label": false, "confidence": "high", "other_field": false, "rationale": "Teleoperated wheelchair hardware platform; no LLM agent."}
+{"id": "2611.20733", "label": false, "confidence": "low", "other_field": false, "rationale": "Benchmark of LLM memory systems on emotional information; agent framing is not explicit, so under the unsure-means-NO rule it is not an agent paper."}
+{"id": "2611.20736", "label": true, "confidence": "high", "other_field": false, "rationale": "Execution controller deciding when to stop tool-using LLM agent attempts to save cost."}
+{"id": "2611.20741", "label": false, "confidence": "high", "other_field": false, "rationale": "Survey and benchmark of robotic reward models; robotics without an LLM agent."}
+{"id": "2611.20755", "label": true, "confidence": "high", "other_field": false, "rationale": "Process reward model for step-level evaluation of LLM multi-step reasoning."}
+{"id": "2611.20765", "label": false, "confidence": "high", "other_field": false, "rationale": "Adversarial attack on multimodal RL driving policies; no LLM agent."}
+{"id": "2611.20771", "label": true, "confidence": "low", "other_field": false, "rationale": "Small language model post-trained for multi-turn tool use and agentic conversational assistants."}
+{"id": "2611.20779", "label": false, "confidence": "high", "other_field": false, "rationale": "Benchmark of VLMs on EEG signal understanding; not about agents."}
+{"id": "2611.20794", "label": false, "confidence": "high", "other_field": false, "rationale": "Regularization for LLM-encoded uplift estimation in pricing; not about agents."}
+{"id": "2611.20803", "label": false, "confidence": "high", "other_field": false, "rationale": "Educational study of predicting student performance from browsing traces."}
+{"id": "2611.20818", "label": false, "confidence": "low", "other_field": false, "rationale": "PAC-Bayes certificates for LLM safety-judge classifiers; general guardrail generalisation rather than agents."}
+{"id": "2611.20821", "label": false, "confidence": "low", "other_field": false, "rationale": "Text-to-image safety benchmark on cultural harm; the agentic prompt builder is only the construction method."}
+{"id": "2611.20827", "label": true, "confidence": "low", "other_field": true, "rationale": "Builds a multi-agent system that automates microarchitectural reverse engineering; the agent system is the contribution."}
+{"id": "2611.20844", "label": true, "confidence": "high", "other_field": false, "rationale": "Trajectory-level benchmark for interactive language-model agents with exact minimum-action bounds."}
+{"id": "2611.20851", "label": false, "confidence": "high", "other_field": false, "rationale": "Differentiable ray-tracing package for solar power plants; no LLM agent."}
+{"id": "2611.20853", "label": false, "confidence": "high", "other_field": false, "rationale": "EEG-fNIRS motor imagery classification method."}
+{"id": "2611.20868", "label": false, "confidence": "high", "other_field": false, "rationale": "Rhetorical-role classification dataset for Dutch court decisions."}
+{"id": "2611.20873", "label": true, "confidence": "low", "other_field": false, "rationale": "Analyses token traces and energy use of LLM coding agents and subagents in real sessions."}
+{"id": "2611.20882", "label": true, "confidence": "high", "other_field": false, "rationale": "Benchmark evaluating coding agents on application-level program optimization."}
+{"id": "2611.20891", "label": true, "confidence": "high", "other_field": false, "rationale": "Framework for parallel self-improvement in LLM multi-agent systems."}
+{"id": "2611.20915", "label": false, "confidence": "low", "other_field": true, "rationale": "Mainly an edge-computing energy and resource-allocation optimization for a multi-LLM agent architecture."}
+{"id": "2611.20922", "label": true, "confidence": "high", "other_field": false, "rationale": "Shows experienced tool-using agents fail after silent MCP tool changes."}
+{"id": "2611.20924", "label": true, "confidence": "high", "other_field": false, "rationale": "Rule-graded agent environments for Indian workflows evaluating LLM agents."}
+{"id": "2611.20976", "label": false, "confidence": "low", "other_field": false, "rationale": "Continually learned semantic context layer for enterprise text-to-SQL; data-layer contribution rather than an agent."}
+{"id": "2611.20983", "label": true, "confidence": "high", "other_field": false, "rationale": "Parallel best-of-N multi-agent LLM code pipeline with guardrail selection for dataframe questions."}
+{"id": "2611.20988", "label": false, "confidence": "low", "other_field": true, "rationale": "Split: pass 1 NO (low), pass 2 YES (low); reconciled to NO by the tie-break. Pass 1: Organisational knowledge-management protocol evaluated by design-science proof of concept; the LLM-agent system is not clearly the main contribution, so the field-application clause decides NO. Pass 2: Federated protocol for AI agents exchanging tacit knowledge, an agent-to-agent coordination design."}
+{"id": "2611.21001", "label": false, "confidence": "low", "other_field": false, "rationale": "Evaluates audio language models for frustration detection in clinical calls; not about the agent itself."}
+{"id": "2611.21003", "label": false, "confidence": "low", "other_field": false, "rationale": "General open LLM family release whose main contributions are architecture, data pipelines and training stack; agentic use is one target among many."}
+{"id": "2611.21020", "label": true, "confidence": "high", "other_field": false, "rationale": "On-policy distillation for transferring agentic coding capability to smaller models."}
+{"id": "2611.21035", "label": false, "confidence": "high", "other_field": false, "rationale": "Flow-matching navigation planner for agricultural robots; no LLM agent."}
+{"id": "2611.21053", "label": true, "confidence": "low", "other_field": true, "rationale": "Proposes a method for local tool-calling agents using decision models, evaluated on biomedical tools; the agent method is the contribution."}
+{"id": "2611.21056", "label": true, "confidence": "high", "other_field": false, "rationale": "Recursive self-improvement method for coding agents without task evaluation."}
+{"id": "2611.21069", "label": false, "confidence": "high", "other_field": false, "rationale": "Multi-agent RL policy distillation for cooperative driving; no LLM."}
+{"id": "2611.21083", "label": true, "confidence": "low", "other_field": false, "rationale": "Agentic audio understanding framework where large audio-language models iteratively seek evidence with tools."}
+{"id": "2611.21105", "label": false, "confidence": "low", "other_field": false, "rationale": "Benchmark of VLMs in civil engineering scenarios; not about agents."}
+{"id": "2611.21126", "label": false, "confidence": "high", "other_field": false, "rationale": "Feed-forward 4D driving-scene reconstruction."}
+{"id": "2611.21129", "label": true, "confidence": "high", "other_field": false, "rationale": "Runtime service for LLM agents separating reasoning from distributed tool execution."}
+{"id": "2611.21152", "label": true, "confidence": "high", "other_field": false, "rationale": "Pipeline creating verifiable environments to train long-horizon coding agents."}
+{"id": "2611.21176", "label": true, "confidence": "low", "other_field": true, "rationale": "Evaluates LLMs and agentic harnesses on finite element coding and analyses agent self-verification failures."}
+{"id": "2611.21178", "label": false, "confidence": "low", "other_field": true, "rationale": "Tool-augmented small-LM diagnostic system for power-management fault diagnosis; mainly a domain result."}
+{"id": "2611.21208", "label": false, "confidence": "high", "other_field": false, "rationale": "Validates LLM essay scorers in medical education; not about agents."}
+{"id": "2611.21218", "label": false, "confidence": "high", "other_field": false, "rationale": "Medical AI benchmark atlas for LLMs; not about agents."}
+{"id": "2611.21232", "label": false, "confidence": "low", "other_field": true, "rationale": "Design-oriented review of generative-AI smart-home architectures; mainly a home-systems application."}
+{"id": "2611.21240", "label": false, "confidence": "high", "other_field": false, "rationale": "Survey and review of developer personality and perception of AI coding assistants."}
+{"id": "2611.21250", "label": true, "confidence": "high", "other_field": false, "rationale": "Multi-agent reasoning method via latent belief dynamics."}
+{"id": "2611.21273", "label": true, "confidence": "high", "other_field": true, "rationale": "Benchmark of AI agents developing CAE solvers; engineering domain, but the clarification makes it YES because the agent evaluation is the main contribution."}
+{"id": "2611.21291", "label": false, "confidence": "high", "other_field": false, "rationale": "Benchmarking LLMs for linguistic annotation; not about agents."}
+{"id": "2611.21298", "label": true, "confidence": "high", "other_field": false, "rationale": "Programming language for building agentic LLM applications with tool use and model-guided routing."}
+{"id": "2611.21299", "label": true, "confidence": "high", "other_field": true, "rationale": "Agent harness for formal verification of research mathematics; math domain, but the clarification makes it YES because the agent harness is the main contribution."}
+{"id": "2611.21373", "label": false, "confidence": "low", "other_field": true, "rationale": "Split: pass 1 YES (low), pass 2 NO (low); reconciled to NO by the tie-break. Pass 1: Agentic framework with an investigator agent coordinating self-evolving inspector sub-agents for AI-video detection. Pass 2: Multi-agent forensic framework judged on AI-generated-video detection accuracy; mainly a detection result, which the clause pushes to NO."}
+{"id": "2611.21376", "label": false, "confidence": "low", "other_field": false, "rationale": "Atlas of LLM persona biases in decision scenarios plus a crowd audit; mainly fairness and HCI rather than agent systems."}
+{"id": "2611.21382", "label": true, "confidence": "high", "other_field": false, "rationale": "Benchmark evaluating agent model-harness configurations on visual artifact creation tasks."}
+{"id": "2611.21392", "label": true, "confidence": "high", "other_field": false, "rationale": "Video agent framework separating planner and perception sub-agents."}
+{"id": "2611.21404", "label": false, "confidence": "high", "other_field": false, "rationale": "Physics-informed learning for dynamical multi-agent systems; not LLM agents."}
+{"id": "2611.21423", "label": false, "confidence": "high", "other_field": false, "rationale": "Chemical reaction prediction model analysis."}
+{"id": "2611.21485", "label": false, "confidence": "low", "other_field": false, "rationale": "Spatial memory benchmark mainly for vision-language models of embodied scenes, with agentic frameworks only secondary."}
+{"id": "2611.21504", "label": false, "confidence": "high", "other_field": false, "rationale": "Shapley value estimation method for explainability."}
+{"id": "2611.21507", "label": false, "confidence": "high", "other_field": false, "rationale": "Geometric LiDAR ground segmentation."}
+{"id": "2611.21509", "label": false, "confidence": "high", "other_field": false, "rationale": "Statistical theory on FDR control with conformal p-values."}
+{"id": "2611.21517", "label": false, "confidence": "high", "other_field": false, "rationale": "Robot manipulation planning with learned world models; no LLM agent."}
+{"id": "2611.21520", "label": true, "confidence": "high", "other_field": false, "rationale": "Tests text-similarity guardrails for injection propagation in multi-agent relays."}
+{"id": "2611.21524", "label": false, "confidence": "high", "other_field": false, "rationale": "Safe in-context RL via algorithm distillation; no LLM agent."}
+{"id": "2611.21529", "label": true, "confidence": "low", "other_field": false, "rationale": "Studies tool-using explainer models probing an authorization policy over agent tool calls and what small LMs learn from exact verifiers."}
+{"id": "2611.21535", "label": false, "confidence": "high", "other_field": false, "rationale": "Robustness evaluation of LLM sentiment analysis in Spanish political discourse."}
+{"id": "2611.21541", "label": true, "confidence": "high", "other_field": true, "rationale": "Benchmark of autonomous experimental agents in a thermal-physics lab task; the clarification makes it YES because agent evaluation, not a physics result, is the contribution."}
+{"id": "2611.21545", "label": false, "confidence": "low", "other_field": false, "rationale": "Evaluates LLM explanations of rule-system denials; not about agents."}
+{"id": "2611.21550", "label": false, "confidence": "high", "other_field": false, "rationale": "R package for post-hoc interpretability."}
+{"id": "2611.21552", "label": false, "confidence": "high", "other_field": false, "rationale": "Quantum recurrent neural network benchmark."}
+{"id": "2611.21553", "label": false, "confidence": "low", "other_field": false, "rationale": "Proactive streaming VLM framework and dataset; mainly video-model behaviour rather than LLM agents."}
+{"id": "2611.21563", "label": false, "confidence": "high", "other_field": false, "rationale": "Multimodal wildfire risk assessment."}
+{"id": "2611.21577", "label": true, "confidence": "high", "other_field": false, "rationale": "Measures tool-provider misbinding attacks on MCP-based LLM agents."}
+{"id": "2611.21579", "label": false, "confidence": "low", "other_field": true, "rationale": "LLM-assisted generation and validation of cyber exercises; mainly a cybersecurity tooling result."}
+{"id": "2611.21599", "label": false, "confidence": "high", "other_field": false, "rationale": "Lyapunov stability certification for ReLU networks."}
+{"id": "2611.21604", "label": false, "confidence": "high", "other_field": false, "rationale": "MLLM-based face forgery detection."}
+{"id": "2611.21605", "label": true, "confidence": "low", "other_field": false, "rationale": "Trains visual reasoning agents that zoom into ultra-high-resolution images via RL."}
+{"id": "2611.21607", "label": false, "confidence": "high", "other_field": false, "rationale": "Scaling vision-language-action robot policies; robotics without an LLM agent."}
+{"id": "2611.21608", "label": false, "confidence": "high", "other_field": false, "rationale": "Language model architecture change for perplexity; no agent focus."}
