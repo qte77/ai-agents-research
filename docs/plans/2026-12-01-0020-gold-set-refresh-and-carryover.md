@@ -14,8 +14,7 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N138 N133 to N135 add concepts a vendor
-newsletter showed the corpus lacked (owner, 2026-12-02: the concepts only, never the vendor).
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N138.
 
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
 N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
