@@ -3,7 +3,7 @@ title: Claude Code Skills Adoption - Implementation Summary
 purpose: Implementation summary of adopting Claude Code Skills for modular agent capabilities, including format analysis and ecosystem context.
 status: adopt
 created: 2026-01-11
-updated: 2026-11-29
+updated: 2026-12-02
 validated_links_on: 2026-10-23
 ---
 
@@ -319,7 +319,7 @@ The Agent Skills standard has achieved broad cross-industry adoption:
 | [Microsoft Agent Framework][ms-skills] | SDK integration | Implements spec via `FileAgentSkillsProvider`; adds code-defined skills |
 | [HashiCorp Agent Skills][hashi-skills] | Domain skill library | Terraform/Packer skills in SKILL.md format |
 | [anthropics/skills][gh-skills] | Reference skills | Official Anthropic skills: 19 skill folders, also a Claude Code plugin marketplace (190.3k★/22.4k forks, 2026-11-09) |
-| [SylphAI-Inc/atskills][atskills] (`@skills`) | Alternative protocol | Path-based, no-install skill addressing; paired with the [atskills.one][atskills-hub] hub |
+| [SylphAI-Inc/atskills][atskills] (`@skills`) | Alternative protocol | Path-based, no-install skill addressing; a hub at `atskills.one` is planned |
 | [HKUDS/OpenSpace][openspace] | Skill management layer | Evaluates skill quality from task outcomes; Model Context Protocol (MCP)/CLI/Python/dashboard access |
 | [GitSkills dataset][gitskills-paper] | Research dataset | 3,797,117 SKILL.md files across 282,200 GitHub repos (July 2026 snapshot) |
 | [AREX-Skill Library][repo-to-skill-repo] ([paper][repo-to-skill-paper]) | Research system + dataset | DisCo distills 5,000+ verified skills from 1,000 widely-used ML repos |
@@ -352,8 +352,8 @@ only a `SKILL.md`, with no license file.
 **`@skills` — path-based addressing (no install).** [SylphAI-Inc/atskills][atskills]
 (MIT license; a TypeScript protocol core plus a Node.js reference CLI) proposes an
 alternative to the install-then-load model this doc otherwise describes: a skill
-is read directly by path — local, `gh:owner/repo/path`, or via the
-[atskills.one][atskills-hub] hub — and, per the protocol's paper, "reading a skill
+is read directly by path — local, `gh:owner/repo/path`, or, once it ships, a hub at
+`atskills.one` — and, per the protocol's paper, "reading a skill
 is sufficient to use it, so nothing is installed or made resident"
 ([Yin et al., 2026][skills-attention-paper]). The paper frames this as a direct
 response to the same prompt-budget pressure covered in
@@ -361,7 +361,8 @@ response to the same prompt-budget pressure covered in
 model forces skills to compete for limited prompt space, leaving most of a large
 library unused. The protocol is integrated into the [AdaL][adal] agent harness,
 whose site advertises "60,000+ agent skills on atskills.one" reachable via the
-`@skills` syntax (AdaL's own count, not independently verified here).
+`@skills` syntax (AdaL's own count, not independently verified here). The protocol's README says
+the hub "ships later" (read 2026-12-02), and `atskills.one` returned HTTP 503 when checked that day.
 
 **OpenSpace.** [HKUDS/OpenSpace][openspace] (MIT license, 7,725★ as of 2026-09-24)
 is a "skill management layer" that scores skills by real task outcomes rather than
@@ -536,7 +537,6 @@ Update `.claude/settings.json` to adopt Skills:
 [cc-schema-bug]: https://github.com/anthropics/claude-code/issues/25795
 [context-forking-post]: https://www.hlyr.dev/blog/context-forking-to-save-time-trouble-and-tokens
 [atskills]: https://github.com/SylphAI-Inc/atskills
-[atskills-hub]: https://atskills.one
 [adal]: https://adalagent.ai
 [skills-attention-paper]: https://arxiv.org/abs/2608.12610v1
 [gitskills-paper]: https://arxiv.org/abs/2608.10906
