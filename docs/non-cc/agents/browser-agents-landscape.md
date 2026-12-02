@@ -148,14 +148,15 @@ see [orcareplay](../reference/orcareplay-analysis.md); durable workflow replay o
 
 | Tool | Mechanism | Evidence level and caveats |
 | ---- | --------- | -------------------------- |
-| [Stagehand][stagehand-gh] (MIT) | Action and agent caching: with a local `cacheDir`, a repeated instruction replays saved actions with no model call; a Browserbase-managed cache also exists. Keys come from the instruction, page content and options, so a changed page is a cache miss and the model is called again ([caching docs][sh-cache]) | **documented**. The docs do not describe self-healing; a miss just re-runs the model. The managed cache must be enabled by emailing support. Latest release `@browserbasehq/stagehand@3.7.4`, 2026-11-18 (read 2026-12-02) |
+| [Stagehand][stagehand-gh] (MIT) | Action and agent caching: with a local `cacheDir`, a repeated run replays saved actions with no model call, keyed on the instruction, start URL and agent options; the Browserbase-managed cache keys on the instruction, page content and options, so a changed page is a cache miss and the model is called again ([caching docs][sh-cache]). A `selfHeal` option, on by default, lets failed actions recover, and the docs pair it with the cache for sites that change ([reference][sh-ref], [deterministic agent][sh-det]) | **documented**. The docs do not say how self-healing repairs a cached action. The managed cache must be enabled by emailing support. Latest release `@browserbasehq/stagehand@3.7.4`, 2026-11-18 (read 2026-12-02) |
 | [workflow-use][wfu-gh] (AGPL-3.0, 4,273 stars (read 2026-12-02)) | Browser Use runs a task once or watches a recorded session, then stores a parameterised workflow that reruns without AI and falls back to Browser Use if a step fails ([README][wfu-gh]) | **documented, self-described early**: the README says not to use it in production; last release v0.2.11 (2025-11-19), but commits continue (last push 2026-11-30, read 2026-12-02) |
 | [Skyvern][skyvern-gh] (AGPL-3.0, 23,589 stars (read 2026-12-02)) | Code caching: after a successful agent run Skyvern generates code, and later runs execute it instead of querying the model; on failure `ai_fallback` (on by default) re-runs with the agent and regenerates the code ([docs][sky-cache]) | **documented**. Replay needs a self-hosted server; per the docs Skyvern Cloud runs these on the agent instead. The docs page does not state beta or GA |
 | [Playwright test agents][pw-agents] (Apache-2.0) | Planner writes a Markdown test plan, generator emits Playwright tests, healer re-runs failing tests, inspects the live UI, proposes a fix and loops until the test passes or it stops | **documented** in Playwright's own docs. Here the model-written artefact is a conventional test file, replayed by the normal Playwright runner |
 
 **Our reading.** The tools differ on what gets frozen: a per-instruction action cache (Stagehand), a
-generated script (Skyvern, Playwright), or a stored workflow (workflow-use). Only Skyvern, workflow-use
-and the Playwright healer document a model-driven repair step; before adopting any, test how it
+generated script (Skyvern, Playwright), or a stored workflow (workflow-use). Skyvern, workflow-use
+and the Playwright healer document a model-driven repair step, and Stagehand documents a self-healing
+option without saying how it works; before adopting any, test how it
 behaves when a selector or page flow changes on your own app. Costs and reliability gains were not
 measured here.
 
@@ -168,7 +169,7 @@ or a browser SDK). The Playwright agents above and [Magnitude](../infrastructure
 
 | Product | What it does (first-party page) | Evidence level and caveats |
 | ------- | ------------------------------- | -------------------------- |
-| [QA Wolf][qawolf] | An agent plans and runs end-to-end flows you describe, reproduces each failure before notifying you, and sends verified bugs with video, trace and logs to your tracker; offers open-source Playwright and Appium output and a managed "coverage as a service" tier | **vendor claim**; the page states no prices (read 2026-12-02); its customer page names companies such as Drata and Hirevue with self-reported figures ([customers][qawolf-cust]) |
+| [QA Wolf][qawolf] | An agent plans and runs end-to-end flows you describe, reproduces each failure before notifying you, and sends verified bugs with video, trace and logs to your tracker; offers open-source Playwright and Appium output and a managed "coverage as a service" tier | **vendor claim**; plans start at $50 a month per the pricing page ([pricing][qawolf-price], read 2026-12-02); its customer page names companies such as Drata and Hirevue with self-reported figures ([customers][qawolf-cust]) |
 | [Momentic][momentic] | An AI QA agent explores a web or mobile app from a URL or build, files bugs with repro steps and a recording, and turns approved flows into YAML tests via a pull request; recovers failed steps and triages failures | **vendor claim**; the customer page names Notion, Quora and Retool with self-reported figures, not independently verified ([customers][momentic-cust]) |
 
 Both are closed hosted products; no licence applies. Pruning check (CONTRIBUTING): each is a product
@@ -239,8 +240,8 @@ and credential flows away from any agent-driven browser. Cross-reference:
 | [WebMCP repo][webmcp-gh], [spec source][webmcp-bs], [status][webmcp-status], [security][webmcp-sec], [Chrome docs][webmcp-chrome], [origin trial post][webmcp-ot] | WebMCP proposal and status |
 | [Atlas launch][atlas], [Atlas hardening][atlas-hard], [Gemini in Chrome][gem-chrome], [Comet launch][comet], [Comet page][comet-page] | Agentic browser state |
 | [browser-use][bu-gh], [Stagehand][stagehand-gh], [steel-browser][steel-gh] | Licence, stars, activity |
-| [Stagehand caching][sh-cache], [workflow-use][wfu-gh], [Skyvern][skyvern-gh], [Skyvern code caching][sky-cache], [Playwright test agents][pw-agents] | Record-and-replay mechanisms, licences, stars, releases |
-| [QA Wolf][qawolf], [customers][qawolf-cust], [Momentic][momentic], [customers][momentic-cust] | QA-agent products, named users |
+| [Stagehand caching][sh-cache], [Stagehand reference][sh-ref], [deterministic agent][sh-det], [workflow-use][wfu-gh], [Skyvern][skyvern-gh], [Skyvern code caching][sky-cache], [Playwright test agents][pw-agents] | Record-and-replay mechanisms, licences, stars, releases |
+| [QA Wolf][qawolf], [customers][qawolf-cust], [pricing][qawolf-price], [Momentic][momentic], [customers][momentic-cust] | QA-agent products, named users, prices |
 | [OpenCLI][opencli-gh] | Licence, stars, release, README (extension + daemon, JSON contract, skills, plugins) |
 | [WebArena][webarena], [WebVoyager][webvoyager], [Online-Mind2Web][om-paper], [repo][om-gh], [BrowseComp][browsecomp] | Benchmarks |
 | [HAL][hal], [Steel aggregator][steel-lb] | Online-Mind2Web leaderboards |
@@ -271,12 +272,15 @@ and credential flows away from any agent-driven browser. Cross-reference:
 [stagehand-gh]: https://github.com/browserbase/stagehand
 [steel-gh]: https://github.com/steel-dev/steel-browser
 [sh-cache]: https://docs.stagehand.dev/v3/best-practices/caching
+[sh-ref]: https://docs.stagehand.dev/v3/references/stagehand
+[sh-det]: https://docs.stagehand.dev/v3/best-practices/deterministic-agent
 [wfu-gh]: https://github.com/browser-use/workflow-use
 [skyvern-gh]: https://github.com/Skyvern-AI/skyvern
-[sky-cache]: https://skyvern.com/docs/developers/features/code-caching
+[sky-cache]: https://www.skyvern.com/docs/developers/browser-automation#replay-agents-as-cached-code
 [pw-agents]: https://playwright.dev/docs/test-agents
 [qawolf]: https://www.qawolf.com
 [qawolf-cust]: https://www.qawolf.com/customers
+[qawolf-price]: https://www.qawolf.com/pricing
 [momentic]: https://momentic.ai
 [momentic-cust]: https://momentic.ai/customers
 [opencli-gh]: https://github.com/jackwener/OpenCLI
