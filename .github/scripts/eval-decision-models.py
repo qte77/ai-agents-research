@@ -13,7 +13,7 @@ LLM_BASE_URL for the `clef` backend, TYPESAFE_API_KEY for `jev`.
 
 Usage:
     python eval-decision-models.py --decide-dir DIR [--models clef:clef-flash,clef:clef]
-        [--sets papers,issues,papers-w48] [--limit N] [--out DIR] [--baseline FILE]
+        [--sets papers,issues,papers-w48,papers-w47] [--limit N] [--out DIR] [--baseline FILE]
 
 Exit codes: 0 = report written; 1 = a model answered no item at all (auth or endpoint failure).
 """
@@ -46,6 +46,7 @@ SETS = {
     "papers": (paper_state, PAPER_QUESTION),
     "issues": (issue_state, ISSUE_QUESTION),
     "papers-w48": (paper_state, PAPER_QUESTION),
+    "papers-w47": (paper_state, PAPER_QUESTION),
 }
 GRID = [round(0.5 + 0.05 * i, 2) for i in range(10)]  # 0.50 .. 0.95
 # Pre-registered rule (fixed before any run): recommend the smallest hi whose acted decisions
