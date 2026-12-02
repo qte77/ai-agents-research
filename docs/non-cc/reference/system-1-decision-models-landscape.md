@@ -2,7 +2,7 @@
 title: System-1 Decision Models Landscape
 purpose: "Survey of alternatives to TypeSafe's Jev: fast, typed-output classifiers (one forward pass, no free text) for agent routing, guardrails and verification, scored against the agent substrate rubric."
 created: 2026-09-30
-updated: 2026-12-01
+updated: 2026-12-02
 validated_links_on: 2026-11-11
 status: assess
 ---
@@ -755,7 +755,9 @@ without it); 3 are papers the two labelling passes split on, and 2 are benchmark
 high-confidence items, Clef and Jev make no error at 0.75 and Clef-flash makes 3. That is
 consistent with the gap sitting on the borderline of the relevance question, where the same
 agent labellers also set the confidence, more than in the ranking. Either way, a `hi` picked on
-one week shouldn't be deployed without a held-out check. The W48 production run agreed with these
+one week shouldn't be deployed without a held-out check, and on W48 the Set 1 threshold didn't hold. The
+weekly paper triage therefore keeps its chat-model call until a second held-out week, a new labelled
+set like W48, confirms a threshold. The W48 production run agreed with these
 labels on 83 of 100 (89 on Set 1). The run's own summary printed no ROC-AUC for this set (the
 check matched the set name `papers` only, fixed in the same change); the values above were
 recomputed from the run's per-item records with the workflow's own functions and seed.
