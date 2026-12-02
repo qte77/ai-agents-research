@@ -28,5 +28,6 @@ Extension packaging: plugins, MCP servers, marketplaces across the corpus. Point
 | [CC-ide-integration-protocol.md](../cc-native/configuration/CC-ide-integration-protocol.md) | The WebSocket MCP protocol between the CLI and IDE extensions | cc-native |
 | [ag-ui-protocol-landscape.md](../non-cc/protocols/ag-ui-protocol-landscape.md) | Protocol triangle: AG-UI and A2UI (frontend), A2A (agent to agent), MCP (model to tools) | non-cc |
 | [rea-analysis.md](../non-cc/infrastructure/rea-analysis.md) | REA: MCP server and CLI giving coding agents reverse-engineering tools | non-cc |
+| [llm-routers-gateways-landscape.md § MCP gateways](../non-cc/infrastructure/llm-routers-gateways-landscape.md#mcp-gateways) | MCP gateways: one endpoint in front of many MCP servers with auth, tool filtering and call logs (agentgateway, ContextForge, Agent Router, ToolHive, Obot, Docker MCP Gateway, Kong) | non-cc |
 
 Related hubs: [skills.md](skills.md), [harness.md](harness.md).

@@ -14,8 +14,8 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N138 (N133 to N135 belong to
-another session's open work).
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N138 N133 to N135 add concepts a vendor
+newsletter showed the corpus lacked (owner, 2026-12-02: the concepts only, never the vendor).
 
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
 N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
@@ -239,3 +239,6 @@ The lead then:
 | 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes | owner (deferred 2026-11-22, again 2026-12-02) | Owner has closed the private checklist |
 | N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens `#544` and names the format; the list ships here |
 | N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | data | Site named: `qte77.github.io` (owner 2026-12-02). Built once ajoa ships the aggregates with its minimum-n rule |
+| ~~N133~~ | ~~MCP gateways as a category in the routers and gateways landscape~~ | agent | Shipped 2026-12-02: seven gateways with licence, stars and release read via `gh api`; MetaMCP (archived) and Microsoft MCP Gateway (930 stars) in Not included; hub rows in plugins and security |
+| N134 | Record-and-replay and QA-agent sections in the browser agents landscape | agent | Stagehand, workflow-use, Skyvern and Playwright test agents, plus QA Wolf and Momentic, merged with hub rows |
+| N135 | Terminal-native agent environments in the coding agents comparison | agent | Warp, Wave and iTerm2 rows plus a Not included table merged, with a harness hub row |
