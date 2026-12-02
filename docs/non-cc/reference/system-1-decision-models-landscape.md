@@ -724,11 +724,11 @@ agent-strict prompt) agreed with the gold labelling pass on 89 of 100, per the g
 
 Read these numbers with four limits:
 
-- **In-sample.** `hi` was picked on the same items it is reported on. The held-out check below
-  tests it on a later week.
+- **In-sample.** `hi` was picked on the same items it is reported on. The held-out checks below
+  test it on two other weeks.
 - **Agent labels.** The labels come from two agent passes, not human annotation.
-- **One week of papers.** The paper set is one week's top-100 ranked pool; the held-out check
-  adds one more week.
+- **One week of papers.** The paper set is one week's top-100 ranked pool; the held-out checks
+  add two more weeks.
 - **Issue negatives.** The issue set's only 3 negatives are planted test fixtures, so it measures
   false rejects, not false accepts. That is why no AUC is reported for it, and why the issue
   threshold is not a deployable setting.
@@ -757,10 +757,34 @@ consistent with the gap sitting on the borderline of the relevance question, whe
 agent labellers also set the confidence, more than in the ranking. Either way, a `hi` picked on
 one week shouldn't be deployed without a held-out check, and on W48 the Set 1 threshold didn't hold. The
 weekly paper triage therefore keeps its chat-model call until a second held-out week, a new labelled
-set like W48, confirms a threshold. The W48 production run agreed with these
+set like W48, confirms a threshold; W47, below, confirms 0.90. The W48 production run agreed with these
 labels on 83 of 100 (89 on Set 1). The run's own summary printed no ROC-AUC for this set (the
 check matched the set name `papers` only, fixed in the same change); the values above were
 recomputed from the run's per-item records with the workflow's own functions and seed.
+
+**Held-out check (W47 papers, run 2026-12-02; one run)**: the same workflow ran the three models
+over a third independently labelled paper set, from the week before W48 (100 items, 40 yes / 60 no;
+see the [gold-set README][gold-sets] § Set 4). Its labellers had the other-field clarification from
+the start, and its pass rule was written into the README before the run. All 300 calls returned a
+probability.
+
+| Model | Accuracy at 0.5 | Brier | ROC-AUC (95% bootstrap CI) | At `hi` 0.75: acted, false accepts, false rejects | At `hi` 0.90: acted, false accepts, false rejects | Recommended `hi` (coverage) |
+|---|---|---|---|---|---|---|
+| Clef-flash | 0.79 | 0.133 | 0.952 (0.902–0.989) | 77, 8, 2 | 34, 0, 0 | 0.85 (0.53) |
+| Clef | 0.91 | 0.059 | 0.986 (0.968–0.998) | 84, 3, 0 | 66, 0, 0 | 0.70 (0.90) |
+| Jev 1.13.0 | 0.88 | 0.069 | 0.987 (0.969–0.999) | 82, 4, 0 | 63, 1, 0 | 0.65 (0.88) |
+
+The rule is read on Clef only: a `hi` is confirmed when Clef's acted answers at it are wrong at most
+5% of the time, with at least 20 acted, on W47 and on W48. **0.90 is confirmed**: on W47 Clef acts on
+66 papers with no error, on W48 on 50 with 2 wrong. 0.75 passes on W47 alone (3 wrong in 84, all
+false accepts on papers the labellers marked low-confidence; 2 are tagged `other_field`, one of
+those also a split between the two passes) but failed on W48 (12 in 78), so it is not confirmed. Without the 16
+`other_field` items, Clef makes 1 error in 73 acted at 0.75 and none in 61 at 0.90. Ranking held
+again, every model's ROC-AUC above its W48 value. The threshold the fixed rule picks did not hold
+still: for Clef it was 0.75 on W40, 0.90 on W48 and 0.70 on W47, so one week's pick is not a setting.
+The weekly paper triage runs Clef at `decide_hi` 0.75 and sends the band in between to its chat-model
+call. At 0.90 that band would have held 34 of W47's papers and 50 of W48's, against 16 and 22 at 0.75.
+Whether to move the gate is the owner's call (plan 0020 row N137); the workflow is unchanged.
 
 On these sets, Clef beats Clef-flash on every metric, and Clef and Jev are within the bootstrap
 intervals of each other on papers; one week of 100 papers can't separate them. Clef's input price is
@@ -1725,7 +1749,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Workers AI pricing page][workers-ai-pricing] | Current per-model input-token prices for clef/clef-flash/clef-omni, page marked "Last updated Oct 9, 2026"; fetched 2026-10-11 |
 | [Hugging Face model card — Cloudflare/clef][clef-hf] | License, base model (`Qwen/Qwen3.8-27B`), architecture, Decision Index comparison table including general-reasoning rows; fetched 2026-10-11 |
 | [Hugging Face model card — Cloudflare/clef-flash][clef-flash-hf] | License, base model (`Qwen/Qwen3.5-9B`), architecture, Decision Index comparison table; fetched 2026-10-11 |
-| [`decision-model-eval.yaml`][decision-eval-wf] runs 42847138765 (2026-11-10), 43101398070 (2026-11-11) and 46740592843 (2026-12-01, held-out W48 set) over the [G1 gold sets][gold-sets], GitHub Actions | Observed Clef, Clef-flash and Jev 1.13.0 calibration on this repo's 100-paper and 62-issue gold sets and the 100-paper held-out set (accuracy, Brier, ROC-AUC, threshold sweep); runtime observation |
+| [`decision-model-eval.yaml`][decision-eval-wf] runs 42847138765 (2026-11-10), 43101398070 (2026-11-11), 46740592843 (2026-12-01, held-out W48 set) and 46989285671 (2026-12-02, held-out W47 set) over the [G1 gold sets][gold-sets], GitHub Actions | Observed Clef, Clef-flash and Jev 1.13.0 calibration on this repo's 100-paper and 62-issue gold sets and the 100-paper held-out set (accuracy, Brier, ROC-AUC, threshold sweep); runtime observation |
 | Hugging Face API, `models/Cloudflare/clef-omni` | Confirms clef-omni is public (`license: apache-2.0`), lists weight files; checked 2026-10-11 |
 | Hugging Face Space data, `multimodalart/jev-decision-index/data/index.json` | Partial (~40%) search for a `clef` entry — none found, consistent with the HF cards' own "internal run" label; checked 2026-10-11 |
 | `sgl-project/sglang` PR #42721 | Confirms Cloudflare's SGLang-support PR is real and merged, and its own title names the `/v1/systemone` path; checked via `gh api`, 2026-10-11 |
