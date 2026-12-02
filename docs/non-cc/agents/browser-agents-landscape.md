@@ -3,7 +3,7 @@ title: Browser Agents Landscape
 source: https://code.claude.com/docs/en/chrome
 purpose: "Landscape of agents that use websites: agentic browsers, Claude in Chrome vs Chrome DevTools MCP vs Playwright MCP, WebMCP, hosted agent browsers, dated benchmarks, and prompt-injection safety."
 created: 2026-11-19
-updated: 2026-11-29
+updated: 2026-12-02
 validated_links_on: 2026-11-19
 status: reference
 ---
@@ -32,6 +32,10 @@ web pages.
   results (vendor claim).
 - Every vendor says the same about safety: web content is untrusted, injection is not solved, keep
   sensitive work off agent-driven browsers. Numbers are vendor-internal.
+- Record-once, replay-without-a-model automation exists in several shapes, from a documented cache in
+  Stagehand to an early-stage recorder in workflow-use; see
+  [Record-and-replay](#record-and-replay-and-self-healing-automation) and
+  [QA agents](#qa-and-exploratory-testing-agents).
 
 ## Agentic browsers and in-browser agents
 
@@ -132,6 +136,45 @@ Only items checked at first party here; infrastructure already in the [scraping 
 Hosted-vendor pricing, concurrency and "anti-detection" claims were not re-verified here; use the
 catalog's dated rows.
 
+## Record-and-replay and self-healing automation
+
+**Pattern (our words).** An agent explores a task once with a model. Its actions are cached or compiled
+into a script, later runs replay that script with no model calls, and the model is brought back only
+when a step fails (for example the page changed), either to finish the run or to repair the script.
+**Trade-off:** replay is cheaper, faster and repeatable, but it is brittle exactly where the page
+drifts, so every tool below pairs it with a fallback. Replay of coding-agent runs is a different topic:
+see [orcareplay](../reference/orcareplay-analysis.md); durable workflow replay of arbitrary code is in
+[workflow frameworks](../frameworks/workflow-frameworks-landscape.md#durable-execution-the-layer-the-catalog-omits).
+
+| Tool | Mechanism | Evidence level and caveats |
+| ---- | --------- | -------------------------- |
+| [Stagehand][stagehand-gh] (MIT) | Action and agent caching: with a local `cacheDir`, a repeated instruction replays saved actions with no model call; a Browserbase-managed cache also exists. Keys come from the instruction, page content and options, so a changed page is a cache miss and the model is called again ([caching docs][sh-cache]) | **documented**. The docs do not describe self-healing; a miss just re-runs the model. The managed cache must be enabled by emailing support. Latest release `@browserbasehq/stagehand@3.7.4`, 2026-11-18 (read 2026-12-02) |
+| [workflow-use][wfu-gh] (AGPL-3.0, 4,273 stars (read 2026-12-02)) | Browser Use runs a task once or watches a recorded session, then stores a parameterised workflow that reruns without AI and falls back to Browser Use if a step fails ([README][wfu-gh]) | **documented, self-described early**: the README says not to use it in production; last release v0.2.11 (2025-11-19), but commits continue (last push 2026-11-30, read 2026-12-02) |
+| [Skyvern][skyvern-gh] (AGPL-3.0, 23,589 stars (read 2026-12-02)) | Code caching: after a successful agent run Skyvern generates code, and later runs execute it instead of querying the model; on failure `ai_fallback` (on by default) re-runs with the agent and regenerates the code ([docs][sky-cache]) | **documented**. Replay needs a self-hosted server; per the docs Skyvern Cloud runs these on the agent instead. The docs page does not state beta or GA |
+| [Playwright test agents][pw-agents] (Apache-2.0) | Planner writes a Markdown test plan, generator emits Playwright tests, healer re-runs failing tests, inspects the live UI, proposes a fix and loops until the test passes or it stops | **documented** in Playwright's own docs. Here the model-written artefact is a conventional test file, replayed by the normal Playwright runner |
+
+**Our reading.** The tools differ on what gets frozen: a per-instruction action cache (Stagehand), a
+generated script (Skyvern, Playwright), or a stored workflow (workflow-use). Only Skyvern, workflow-use
+and the Playwright healer document a model-driven repair step; before adopting any, test how it
+behaves when a selector or page flow changes on your own app. Costs and reliability gains were not
+measured here.
+
+## QA and exploratory-testing agents
+
+Agents that drive an app's real UI to test it and report bugs, as a product category (as opposed to a
+coding-agent skill, such as `/qa` in the [skills landscape](../../cc-community/CC-community-skills-landscape.md),
+or a browser SDK). The Playwright agents above and [Magnitude](../infrastructure/web-scraping-extraction-landscape.md)
+(vision-first, with a test runner) overlap this category and are not repeated.
+
+| Product | What it does (first-party page) | Evidence level and caveats |
+| ------- | ------------------------------- | -------------------------- |
+| [QA Wolf][qawolf] | An agent plans and runs end-to-end flows you describe, reproduces each failure before notifying you, and sends verified bugs with video, trace and logs to your tracker; offers open-source Playwright and Appium output and a managed "coverage as a service" tier | **vendor claim**; the page states no prices (read 2026-12-02); its customer page names companies such as Drata and Hirevue with self-reported figures ([customers][qawolf-cust]) |
+| [Momentic][momentic] | An AI QA agent explores a web or mobile app from a URL or build, files bugs with repro steps and a recording, and turns approved flows into YAML tests via a pull request; recovers failed steps and triages failures | **vendor claim**; the customer page names Notion, Quora and Retool with self-reported figures, not independently verified ([customers][momentic-cust]) |
+
+Both are closed hosted products; no licence applies. Pruning check (CONTRIBUTING): each is a product
+you can sign up for, alive, and has named users; the figures are self-reported, so none is relied on
+here. All candidates passed, so there is no `## Not included` table.
+
 ## Browser benchmarks with dates
 
 | Benchmark | What it measures | Source and date |
@@ -196,6 +239,8 @@ and credential flows away from any agent-driven browser. Cross-reference:
 | [WebMCP repo][webmcp-gh], [spec source][webmcp-bs], [status][webmcp-status], [security][webmcp-sec], [Chrome docs][webmcp-chrome], [origin trial post][webmcp-ot] | WebMCP proposal and status |
 | [Atlas launch][atlas], [Atlas hardening][atlas-hard], [Gemini in Chrome][gem-chrome], [Comet launch][comet], [Comet page][comet-page] | Agentic browser state |
 | [browser-use][bu-gh], [Stagehand][stagehand-gh], [steel-browser][steel-gh] | Licence, stars, activity |
+| [Stagehand caching][sh-cache], [workflow-use][wfu-gh], [Skyvern][skyvern-gh], [Skyvern code caching][sky-cache], [Playwright test agents][pw-agents] | Record-and-replay mechanisms, licences, stars, releases |
+| [QA Wolf][qawolf], [customers][qawolf-cust], [Momentic][momentic], [customers][momentic-cust] | QA-agent products, named users |
 | [OpenCLI][opencli-gh] | Licence, stars, release, README (extension + daemon, JSON contract, skills, plugins) |
 | [WebArena][webarena], [WebVoyager][webvoyager], [Online-Mind2Web][om-paper], [repo][om-gh], [BrowseComp][browsecomp] | Benchmarks |
 | [HAL][hal], [Steel aggregator][steel-lb] | Online-Mind2Web leaderboards |
@@ -225,6 +270,15 @@ and credential flows away from any agent-driven browser. Cross-reference:
 [bu-gh]: https://github.com/browser-use/browser-use
 [stagehand-gh]: https://github.com/browserbase/stagehand
 [steel-gh]: https://github.com/steel-dev/steel-browser
+[sh-cache]: https://docs.stagehand.dev/v3/best-practices/caching
+[wfu-gh]: https://github.com/browser-use/workflow-use
+[skyvern-gh]: https://github.com/Skyvern-AI/skyvern
+[sky-cache]: https://skyvern.com/docs/developers/features/code-caching
+[pw-agents]: https://playwright.dev/docs/test-agents
+[qawolf]: https://www.qawolf.com
+[qawolf-cust]: https://www.qawolf.com/customers
+[momentic]: https://momentic.ai
+[momentic-cust]: https://momentic.ai/customers
 [opencli-gh]: https://github.com/jackwener/OpenCLI
 [webarena]: https://arxiv.org/abs/2307.13854
 [webvoyager]: https://arxiv.org/abs/2401.13919
