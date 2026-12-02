@@ -3,7 +3,7 @@ title: Out-of-sample gold set and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 Tracking issue: #1071 (kept from plan 0019). Successor to
@@ -14,7 +14,13 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N133.
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N137 (N133 to N135 belong to
+another session's open work).
+
+**Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
+N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
+[§ Owner decisions](#owner-decisions). Order: N132, then the 13-A8 review, N56 and N9 as free lane
+slots allow, then N136, then the release.
 
 **Next, in order** (agent rows; each one's files are in [§ Source map](#source-map)):
 
@@ -67,15 +73,21 @@ decisions made there.
 
 | Topic | Default |
 |---|---|
-| Next release (minor) | On the owner's word. |
+| Next release (minor) | v0.31.0: go (owner 2026-12-02). |
 | Link-check excludes for hosts that block the runner | None (owner 2026-11-29). Recheck locally. |
 | Community coverage for non-Claude Code harnesses (plan 0018 N87) | Deferred until the owner names a target doc. |
 | Monthly certification watch; KB-currency workflows (proposed 2026-11-29 and 11-30) | Not built. Each adds a workflow, so each waits for the owner's go. |
 | N130 spend: one manual eval run on the held-out set (100 items × 3 baseline models) | Go (owner approved 2026-12-01). It is the same per-item cost as the monthly run. |
 | Add the held-out set to the scheduled monthly run (+100 items × 3 models a month, about +60%) | Go (owner approved 2026-12-01), so the monthly run reports out of sample from then on. |
-| Real (not planted) off-topic issues for the issue set (13-A8) | Hold. The gold README's scan of 401 qte77-tracker titles found none. Copying outside authors' issue text into the repo conflicts with the external-input rule. |
+| Real (not planted) off-topic issues for the issue set (13-A8) | Hold (owner confirmed 2026-12-02). The gold README's scan of 401 qte77-tracker titles found none. Copying outside authors' issue text into the repo conflicts with the external-input rule. |
 | N131 link fixes | Go. Fix only links that are dead on a local recheck. |
-| N132 drift-flag tuning | Hold until the owner decides. |
+| N132 drift-flag tuning | Go (owner 2026-12-02). |
+| 13-A8 spot-check method | A fresh agent re-reads each item blind to its label, model scores and the reason it was picked; the lead lists proposed flips with reasons; nothing changes until the owner confirms each (owner 2026-12-02). |
+| N56 cachemiss run | Go (owner 2026-12-02): read its source at the commit run, run it read-only on a copy of one session log in a throwaway directory outside the repo, install nothing into the repo. Offering the prediction column upstream is a post on another project's repo, so it waits for the owner. |
+| N9 transcript route | Titles, descriptions and chapters from the public feed and watch pages now (owner 2026-12-02). The row and `#1009` stay open to check transcript services (quicktube.ai and others); no sign-ups. |
+| N127 site | `qte77.github.io` (owner 2026-12-02). Nothing is built until ajoa ships the aggregates. |
+| N136 spend: one manual eval run on a second held-out paper set | Go (owner 2026-12-02). The new set stays out of the scheduled monthly run until the owner adds it. |
+| 13-O5, 13-O10 | Deferred again (owner 2026-12-02). |
 | N62 calls from the N61 refresh | Go with the lead's recommendations (owner 2026-12-01). The recommended "Port" label for clawcodex is not a class in the doc's provenance table, so the lane picks the existing class the evidence supports. |
 | 13-A7 part (3), chat-call disagreement sample | Dropped (owner 2026-12-01). |
 
@@ -205,15 +217,16 @@ The lead then:
 | ~~N129~~ | ~~Held-out paper gold set from the W48 production run (13-A8 part 1)~~ | agent | Shipped 2026-12-01: `papers-w48.*` with two blind passes (94/100, κ 0.88, six splits to NO; 50 YES / 50 NO), README § Set 3, `SETS` entry and the ids test |
 | ~~N130~~ | ~~Out-of-sample H1 report: run the eval on `papers-w48`, then report clef at the `hi` chosen on W40 (0.75) against the W48 labels (13-A8 part 2)~~ | agent | Shipped 2026-12-01: one run (46740592843). ROC-AUC held (0.930 to 0.947, each within about 0.03 of W40); at `hi` 0.75 Clef acts on 78 with 12 false accepts, all on low-confidence labels, and the rule now picks 0.90. Numbers in the landscape doc, `papers-w48/*` keys in `baseline.json`; the eval script's AUC check now follows the set's kind, not its name |
 | ~~N131~~ | ~~Recheck the suspect links from `#865`~~ | agent | Shipped 2026-12-01: the Copilot features page 301s, repointed to the AI features cheat sheet; `agents/run/tools` is live (the 500 was transient); vuln.cs.berkeley.edu is up but fails certificate verification in non-browser clients (likely a missing intermediate), kept as the primary source with no exclude |
-| N132 | Drift-flag tuning: flag only moves above 0.05 or moves repeated two months running, and only for models a consumer uses (proposed 2026-12-01 after `#1210` flagged models no consumer uses) | owner | Owner decides; if go, a TDD change to `compare_to_baseline` and the README thresholds |
-| 13-A8 | Gold-set refresh against the in-sample caveat. The paper parts are N129 and N130. Left here: the owner's spot-check of about 20 items (the lead pre-stages them from the low-confidence and split items), and real off-topic issues (default: hold) | owner | Spot-check done and any label changes applied; the owner has decided on real negatives |
+| N132 | Drift-flag tuning: flag only moves above 0.05 or moves repeated two months running, and only for models a consumer uses (proposed 2026-12-01 after `#1210` flagged models no consumer uses; go 2026-12-02) | agent | A TDD change to `compare_to_baseline` and the README thresholds; moves it no longer flags still show in the report |
+| N136 | Second held-out paper set, built and labelled the way N129 built W48 from another week's production run, then one eval run and the result in the landscape doc. Decides whether the weekly paper triage's chat-model call can go (`#1219`) | agent | Set, README section and eval result merged; the thresholds under test and the pass rule are written into the README before the run |
+| 13-A8 | Gold-set refresh against the in-sample caveat. The paper parts are N129 and N130. Left here: the owner's spot-check of about 20 items (the lead pre-stages them from the low-confidence and split items), and real off-topic issues (default: hold) | owner | Spot-check done and the owner-confirmed label changes applied. Real negatives: hold (owner 2026-12-02) |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
-| N9 | Cole Medin's channel as research leads (#1009; the ai-that-works part shipped in #1031 to #1041) | owner | The owner picks a transcript route, or drops the channel and #1009 closes |
-| N56 | Compare `scripts/cc_cache_usage.py` with Claude Code `/usage` "Prompt cache (main)" and a cachemiss run on one session. The owner pasted `/usage` on 2026-11-25: 46 main-thread requests, 99% of input from cache, no misses | owner | Approval to run cachemiss (external code); the three sets of numbers agree, or the caching doc explains the differences; offer the prediction column to cachemiss only if they agree |
+| N9 | Cole Medin's channel as research leads (#1009; the ai-that-works part shipped in #1031 to #1041). Route: titles, descriptions and chapters (owner 2026-12-02) | agent, then owner | Leads triaged from titles and descriptions; transcript services (quicktube.ai and others) checked and one picked or ruled out by the owner, then #1009 closes |
+| N56 | Compare `scripts/cc_cache_usage.py` with Claude Code `/usage` "Prompt cache (main)" and a cachemiss run on one session. The owner pasted `/usage` on 2026-11-25: 46 main-thread requests, 99% of input from cache, no misses | agent (run approved 2026-12-02) | The three sets of numbers agree, or the caching doc explains the differences; offer the prediction column to cachemiss only if they agree |
 | ~~N62~~ | ~~Apply the owner's calls from the N61 refresh~~ | agent | Shipped 2026-12-01: Codebuff and Opennote at `status: hold`; frognano unchanged; clawcodex Leak-derived by inference (README: "Based on Claude Code TypeScript source"), MEDIUM risk; redis-iris Shared and Distributed re-read and kept `partial` (the rubric file has no Redis row, and the reference architecture's `partial` cells already match) |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | ~~13-A7~~ | ~~Decision-model drift checks~~ | owner | Parts (1) (`#813`) and (2) (`#875`) shipped; part (3), the chat-call disagreement sample, dropped by the owner 2026-12-01 |
-| 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22) | Owner has rebuilt the Codespace |
-| 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes | owner (deferred 2026-11-22) | Owner has closed the private checklist |
+| 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02) | Owner has rebuilt the Codespace |
+| 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes | owner (deferred 2026-11-22, again 2026-12-02) | Owner has closed the private checklist |
 | N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens `#544` and names the format; the list ships here |
-| N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | owner | Owner names the site; ajoa ships the aggregates with its minimum-n rule |
+| N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | data | Site named: `qte77.github.io` (owner 2026-12-02). Built once ajoa ships the aggregates with its minimum-n rule |
