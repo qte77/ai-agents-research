@@ -8,8 +8,9 @@ name: Decision model eval (G1 gold sets)
 #
 # Plan 0013 row A7 (drift check): also runs monthly on the full gold sets with the three pinned
 # models, compares with .github/scripts/data/gold/baseline.json (the 2026-11-10/11 runs) and opens
-# or updates one `decision-drift` issue when ROC-AUC drops by more than 0.03 or the recommended
-# `hi` moves by 0.05 or more; it closes the issue when a later run is back within bounds. A manual
+# or updates one `decision-drift` issue when, for a model a consumer uses, ROC-AUC drops by more
+# than 0.03 or the recommended `hi` moves by more than one 0.05 step (plan 0020 row N132); other
+# moves are warnings in the summary. It closes the issue when a later run is back within bounds. A manual
 # run shows the same comparison in its summary but never touches the issue (it may use --limit).
 #
 # Secrets used (read by decide() from the environment):

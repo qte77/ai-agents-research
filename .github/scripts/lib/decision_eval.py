@@ -168,30 +168,53 @@ def recommend_hi(rows: list[dict], max_error_rate: float) -> dict | None:
     return None
 
 
+# Models a live consumer calls (plan 0020 row N132): the weekly paper gate in
+# `rxiv-paper-eval.yaml` (`decide_backend: clef`, `decide_model: clef`, kept in sync by a unit test)
+# and the issue-triage shadow mode (`qte77/gha-issue-triage` v0.7.2 `action.yaml` defaults
+# `decide-backend: clef`, `decide-model: clef`; `issue-triage.yaml` sets neither). Drift on any other
+# model is reported as a note, never flagged.
+CONSUMER_MODELS = frozenset({"clef:clef"})
+
+
 def compare_to_baseline(
     current: dict[str, dict],
     baseline: dict[str, dict],
     auc_drop: float = 0.03,
     hi_move: float = 0.05,
-) -> list[str]:
-    """Drift findings for each ``set/backend:model`` key present in both runs (plan 0013 row A7).
+    consumers: frozenset[str] | None = None,
+) -> tuple[list[str], list[str]]:
+    """Drift flags and notes for each ``set/backend:model`` key present in both runs.
 
-    Flags an ROC-AUC drop above ``auc_drop`` and a recommended ``hi`` that moved by ``hi_move`` or
-    more, or that no longer exists. Brier is reported elsewhere but never flagged: it has no agreed
-    threshold.
+    Flags an ROC-AUC drop above ``auc_drop``, a recommended ``hi`` that moved by more than
+    ``hi_move`` or that no longer exists (plan 0013 row A7). A ``hi`` move of exactly one grid step
+    (``hi_move``), and any finding on a model outside ``consumers``, become notes instead (plan 0020
+    row N132). ``consumers=None`` treats every model as consumed. Brier is never flagged: it has no
+    agreed threshold.
     """
-    findings = []
+    flags: list[str] = []
+    notes: list[str] = []
     for key in sorted(current.keys() & baseline.keys()):
         now, base = current[key], baseline[key]
+        found: list[tuple[str, bool]] = []  # (message, flag-worthy)
         if now["auc"] is not None and base["auc"] is not None and base["auc"] - now["auc"] > auc_drop:
-            findings.append(f"{key}: ROC-AUC fell from {base['auc']:.3f} to {now['auc']:.3f}")
-        if base["recommended_hi"] is None:
-            continue
-        if now["recommended_hi"] is None:
-            findings.append(f"{key}: no hi meets the rule now (baseline {base['recommended_hi']:.2f})")
-        # Reason: the sweep grid steps by 0.05, so compare with a small tolerance for float error.
-        elif abs(now["recommended_hi"] - base["recommended_hi"]) >= hi_move - 1e-9:
-            findings.append(
-                f"{key}: recommended hi moved from {base['recommended_hi']:.2f} to {now['recommended_hi']:.2f}"
-            )
-    return findings
+            found.append((f"{key}: ROC-AUC fell from {base['auc']:.3f} to {now['auc']:.3f}", True))
+        if base["recommended_hi"] is not None:
+            if now["recommended_hi"] is None:
+                found.append((f"{key}: no hi meets the rule now (baseline {base['recommended_hi']:.2f})", True))
+            else:
+                moved = abs(now["recommended_hi"] - base["recommended_hi"])
+                message = f"{key}: recommended hi moved from {base['recommended_hi']:.2f} to {now['recommended_hi']:.2f}"
+                # Reason: the sweep grid steps by 0.05, so compare with a small tolerance for float error.
+                if moved > hi_move + 1e-9:
+                    found.append((message, True))
+                elif moved >= hi_move - 1e-9:
+                    found.append((f"{message} (one grid step, not flagged)", False))
+        consumed = consumers is None or key.split("/", 1)[1] in consumers
+        for message, flag in found:
+            if flag and consumed:
+                flags.append(message)
+            elif consumed:
+                notes.append(message)
+            else:
+                notes.append(f"{message} (no consumer uses this model, not flagged)")
+    return flags, notes
