@@ -13,6 +13,144 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.31.0] - 2026-12-02
+
+- Frontmatter `created` now has a definition in the schema: the date the doc first existed as a file, upstream included; moves, renames, imports and archiving keep it, and a doc that absorbs others or is split out of one keeps its own date. Three docs imported from Agents-eval had later dates and now carry their upstream first-commit dates: `agent-evaluation-metrics-landscape` 2025-08-24, `research_integration_analysis` 2025-08-24, `further_reading` 2025-08-10. The doc graph labels dates filled from git as "first commit in this repo" or "last commit" (plan 0019 N116).
+
+### Added
+
+- Claude Help Center admin and governance content folded into six `cc-native` docs (read 2026-11-29): inference hooks, custom roles, SCIM/JIT provisioning and Claude Code usage analytics (managed-settings fleet); the managed Code Review product (GitHub Actions); organization plugin marketplace modes and limits (skills adoption); covered-model 30-day retention and Compliance API enablement (web auth setup); Cyber Verification Program tiers and agent usage-policy categories (harness patterns); Team and Enterprise Claude Code billing and the Ultra wrap-up resolution (session cost).
+
+- Gartner's 2025 Magic Quadrant for Application Security Testing (via vendor landing pages; gartner.com is bot-blocked) in the agent code-analysis landscape, and Luxor Code Reviewer in the code-review products landscape.
+
+- Agent memory landscape (§4): Raw-RAG paper (arXiv 2610.30755; authors' results: raw-history retrieval first in six of seven settings, Mem0 UPDATE/DELETE 4.39% of write decisions, 30.4x faster than EverMemOS) and the Memobase user-profile memory (Apache-2.0, apparently dormant since 2026-01-11).
+
+- `CC-agentic-harness-patterns-analysis.md` § Eleven-System Source-Code Study: arXiv 2609.00006 (eleven coding harnesses, seven subsystems, 29 patterns, SKILL.md 9/11 vs MCP 8/11 adoption), related to the Cross-Harness Matrix.
+
+- `evaluation-data-resources-landscape.md` § 2 Benchmarks: Singularity-Bench (arXiv 2611.16591), with abstract and project-page figures attributed separately, the Harbor reward-hacking finding and Breakwater, and the Harbor v0.15.0 inference.
+
+- `orchestrators-landscape.md` § Multi-Agent Failure Modes: Recursive Collective Intelligence (arXiv 2611.32606), an equal-budget ladder for judging multi-agent gains against majority vote and pass@n.
+
+- `kv-cache-serving-landscape`: covert channels between sandboxed models on a shared inference server (LessWrong forum post, author-run results, authors' caveats, mitigations; code repo has no licence) (read 2026-11-29).
+
+- `browser-agents-landscape`: OpenCLI (logged-in Chrome via extension and daemon, JSON command contract, agent skills) with a session-access security caveat (read 2026-11-29).
+
+- `CC-community-skills-landscape`: erkamyaman/unslop-anything, a deterministic AI-looking-UI detector skill (33 rules, exit code 2 on findings, Claude Code plugin packaging) as a watch entry (read 2026-11-29).
+
+- `agentic-engineering-disciplines-landscape.md` § Above the loop: estate engineering, our own name for a layer above loop engineering (many loops across repos run as one governed system), with the nearest outside framings and the partly dormant qte77 reference implementation.
+
+- `ai-certifications-landscape.md`: Paul Jerimy's IT Career Roadmap (October 2019 chart, no AI or agent roles, linked only), and the SecCertRoadmapHTML repo name in its correct case.
+
+- `agent-frameworks-infrastructure-landscape.md` §5: PrismML Ternary Bonsai 2.5 27B, a ternary-weight Qwen3.8 27B for local agentic coding (vendor-reported scores only).
+
+- `agentic-engineering-disciplines-landscape.md` § Above the loop: our own five-ring SVG (prompt, context, harness, loop, estate engineering), the estate ring marked as our extension.
+
+- `agent-code-analysis-landscape.md`: AI-assisted commercial SAST/DAST (Forrester SAST Wave view, Veracode, Snyk, Sonar and Semgrep autofix, ZAP and Burp AI), AI-generated-code threat categories, and the OWASP solution taxonomy (N92-sast).
+
+- `coding-agents-comparison-landscape.md`: Developer adoption surveys section with the Stack Overflow Developer Survey AI figures for 2023, 2024 and 2025, each with its own denominator and a self-selected-audience caveat (read 2026-11-29).
+
+- `docs/cc-native/CC-first-party-docs-index.md`: a Claude Help Center section (15 collections with article counts, the release notes page) and a table of comparable vendor help centers (OpenAI, Google Gemini, GitHub Copilot, Microsoft Copilot, Mistral), each read 2026-11-29.
+
+- `docs/non-cc/reference/ai100-report-analysis.md`: the 2026 AI100 report (agents, work, governance takeaways); `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md`: new "Skills and certifications" section (CompTIA AgentOps+, DataAI, SecurityX, CloudNetX, and the Paul Jerimy security-cert roadmap).
+
+- `docs/sdlc-lcm/ai-certifications-landscape.md`: what neutral bodies and platform vendors test about AI agents (domains, weights, dated launches), with a labelled trajectory inference.
+
+- Help Center content folded into the Cowork enterprise, Chrome extension and computer-use docs: Cowork safety and approval model, admin controls and data handling, OpenTelemetry content-capture detail, connector permission model, Microsoft 365 connector security, unified chat and Cowork, scheduled tasks, Chrome admin controls and the built-in browser; computer use is now stated as beta on Team and Enterprise in the unified experience only (read 2026-11-29).
+
+- `evaluation-data-resources-landscape.md`: arXiv links for PeerRead and LiveBench, plus AgentNet (graph neural network) and MAGEC (multi-robot coordination) from the Agents-eval reading list.
+
+- Computer-use agents landscape: Apple row for the 2026-11-19 reports of an Apple agentic-AI job listing, marked reported and unconfirmed (listing withdrawn, timing is Gurman's forecast, "analyst" unnamed), next to what Apple has shipped (Xcode 26.3 hosting Claude Agent and Codex, MCP).
+
+- The doc graph JSON now carries a `schema_version` and is described by `docs/schema/doc-graph.schema.json`; `build-doc-graph.py` validates it before writing and exits 1 on a dangling edge, an unknown doc type or hub state, a duplicate id or a wrong version. The idea of checking the graph's contract at build time came from [GeoLibre](https://github.com/opengeos/GeoLibre).
+
+- `newsletter-reminder.yaml`: a weekly workflow (Monday 08:00 UTC) that opens one `newsletter-check` issue for the manual check of the Lindenberg newsletter, or comments on it if it is still open; it fetches nothing. Documented in `docs/architecture.md`.
+
+- Held-out paper gold set `papers-w48` (N129): the W48 production run's top-100 candidate pool, two blind label passes (94/100 agreement, splits reconciled to NO, 50 YES / 50 NO), a test that every gold set's items and labels share their ids, and the set added to the decision-model eval's dispatch and monthly runs.
+
+- Held-out check of the decision models on the W48 paper gold set in
+  `docs/non-cc/reference/system-1-decision-models-landscape.md`: ROC-AUC holds, but the `hi` chosen
+  on W40 (0.75) acts on 12 false accepts for Clef, all on low-confidence labels (plan 0020 row N130).
+- `papers-w48/*` keys in `.github/scripts/data/gold/baseline.json`, so the monthly drift check
+  covers the held-out set.
+
+- Gold set 4: a second held-out paper week (W47, 100 items, 40 YES / 60 NO, κ 0.92) for the
+  decision-model eval, with the threshold pass rule fixed before the run (N136). Not in the monthly run.
+
+### Changed
+
+- `.claude/settings.json` sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW` to `200000` instead of `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` `50`: the percentage applies to the auto-compact window, so with a 200K window set at user level the pair compacted at about 100K ([env vars](https://code.claude.com/docs/en/env-vars)).
+
+- Refreshed the ARTEX and Claude-BugHunter counts and versions (read 2026-11-29) in the vulnerability and CC-community landscapes, and added a static-analysis incumbents subsection (CodeFactor, Codacy, SonarQube, DeepSource, Qlty, CodeScene) to the code-review products landscape.
+
+- Doc graph site: a topic hub shows only while at least one doc passing the current filters (hub boxes, chips, timeline range) lists it, so a narrowed view keeps just the topics it connects to; the date panel is titled "Timeline", and its date choice reads "Updated" or "Created", matching the details panel.
+
+- `CC-official-plugins-landscape.md` § Security Guidance: how the plugin's Agent SDK venv is built (location, size, retry cooldowns, pip timeout), which switches skip it, the older `ENABLE_SECURITY_REMINDER` name, and per-prompt hook timings observed in one Codespace on 2026-11-29.
+
+- `CC-official-plugins-landscape.md`: the security-guidance bootstrap skips the venv when the hooks' Python already has the SDK, and rebuilds a working venv when its 10 s import check fails or times out; a 21:04–21:08 UTC rebuild under high disk I/O pressure, observed.
+- `docs/cc-native/examples/statusline.sh`: free context is measured to the autocompact trigger, about 33K tokens below the auto-compact window (`CLAUDE_CODE_AUTO_COMPACT_WINDOW`, 100K minimum, capped at the context size), replacing the fixed 16.5% buffer.
+
+- `semantic-layers-data-catalog-landscape.md`: NVIDIA Auto Ontology 1.3.0 replaced its LangGraph text-to-SQL pipeline with one ReAct loop (PR #488: 22,601 lines deleted; vendor benchmark figures with no absolute scores), plus a practitioner-sourced buyer-question lens from Lindenberg's 2026-11-28 newsletter.
+
+- Agentic engineering disciplines: the estate-engineering section no longer says the layer has no established name. "Agent estate" (AvePoint), the agent control plane (Microsoft Agent 365) and fleet-wide agent changes across repos (Spotify Fleet Management) predate it, so the word is borrowed and the engineering framing is ours.
+
+- `agentic-engineering-disciplines-landscape.md` § Above the loop: the estate ring in the five-ring SVG is dated (practice from March 2026, named November 2026), with the evidence in the caption.
+
+- Orchestrators landscape: Recursive Collective Intelligence entry now names the three model scales, the Table 3 figures behind the 18-point hub gain, and the failure modes and negative results the paper reports (table numbers rechecked against the HTML).
+- Code-review products landscape: Luxor entry states plainly that its banner tells agents to install and run onboarding without asking the user, and records that Luxor Technology also ran Tenki Cloud (tenki.cloud redirects to luxor.ai; Tenki repos moved to LuxorLabs).
+
+- Microsoft 365 Copilot: the Copilot Studio model-retirement rows record the 2026-11-30 re-read. The Learn page was revised on 2026-11-24, but its availability table still lists the models scheduled to retire, so completion stays unconfirmed (drift report #1189).
+
+- Newsletter reminder: the workflow now comments only on its own open issue (opened by `github-actions`, title starting "Newsletter check due"), so relabelling another issue `newsletter-check` no longer redirects the reminder.
+
+- `CC-official-plugins-landscape.md` § security-guidance: how to skip the Agent SDK venv by installing the SDK into the hooks' own Python (uv `--break-system-packages` on an externally managed interpreter), with its trade-offs.
+
+- Agentic engineering disciplines: the estate-engineering section now dates qte77's own use of "estate" (2026-06-18) before the earliest outside "agent estate" we could date (2026-08-14), so the word is no longer called borrowed. It adds "system of estates" as our working term for steering several independently owned estates, mapped to the system-of-systems prior art (SEBoK; ISO/IEC/IEEE 21839, 21840, 21841).
+
+- Computer-use agents: the Apple row now says Xcode 26.3 was announced as a release candidate on 2026-02-03 and cites its release notes.
+- Code review products: the Luxor entry now records the page-for-page tenki.cloud redirects and the LuxorLabs repos that keep the Tenki name; the Code Reviewer rename stays marked as our inference.
+
+- VS Code Copilot Chat analysis: repointed the Copilot features link, which now redirects, to the VS Code AI features cheat sheet and re-read the feature labels there (N131).
+
+- Owner calls (N62): Codebuff and Opennote move to `status: hold` after their shutdown or sunset was re-read at the vendors' own pages; clawcodex is reclassified from Cleanroom to Leak-derived by inference (MEDIUM risk), because its README says it is based on Claude Code TypeScript source, which Anthropic does not publish; the Redis Iris Shared and Distributed cells are re-scored against the current Context Gateway docs and stay `partial`.
+
+- `docs/architecture.md`: the `decision-model-eval` entry names all three gold sets it reruns,
+  including the held-out `papers-w48` set (plan 0020 rows N129 and N130).
+
+- Plans: plan 0020 replaces plan 0019 and carries its 11 open rows. It adds a held-out W48 paper gold set built in parallel worktree lanes (N129), an out-of-sample report (N130), a recheck of suspect links (N131) and a drift-flag tuning decision (N132). It also has a short handoff and a source map for the decision-model eval.
+
+- `.github/scripts/lib/decision_eval.py`, `.github/scripts/eval-decision-models.py`: the monthly
+  decision-model drift check now flags only the model a consumer uses (`clef:clef`) and only `hi`
+  moves above one 0.05 grid step. One-step moves and other models are listed as notes in the run
+  summary and as workflow warnings (plan 0020 row N132, after `#1210`).
+
+- Decision-models landscape: held-out W47 eval result (run 46989285671). Clef at `hi` 0.90 is
+  confirmed on two held-out weeks; 0.75 is not. Moving the weekly paper gate is an owner call
+  (plan 0020 row N137) (N136).
+
+- Prompt-caching doc: cachemiss v0.2.0 and `scripts/cc_cache_usage.py` run side by side on one session
+  agree to the token; the edge-case differences and the unmatched `/usage` reading are written up (N56).
+
+- Decision models landscape: states that the weekly paper triage keeps its chat-model call until a
+  second held-out labelled week confirms a threshold (follow-up to plan 0020 row N130).
+
+- Plan 0020 records the owner's 2026-12-02 calls: go on N132, the 13-A8 spot-check, N56, N9 (titles
+  and descriptions) and the v0.31.0 release; new row N136 for a second held-out paper set; N127's site
+  named; 13-O5 and 13-O10 deferred again.
+
+### Fixed
+
+- `pi-analysis.md`: the practitioner blog that returns 402 to the link checker is cited as a plain-text URL (the page itself loads); Pi's release is stated once, in the Sources table (v1.7.0, 2026-11-27, read 2026-11-29), instead of a stale version in the body.
+
+- AI certifications landscape: removed a duplicated phrase in finding 3.
+
+- `eval-decision-models.py` reported no ROC-AUC for `papers-w48`: the check keyed on the set name
+  `papers`; it now follows the set's kind.
+
+- Agent frameworks landscape: the six Runtype docs links point at `platform-docs.runtype.com`, where
+  `docs.runtype.com` now permanently redirects.
+- Skills adoption analysis: `atskills.one` is no longer linked as a live hub; the protocol's README
+  says the hub ships later, and the site returned 503 on 2026-12-02.
+
 ## [0.30.0] - 2026-11-29
 
 ### Added
