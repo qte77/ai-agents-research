@@ -2,7 +2,7 @@
 title: CC Prompt Caching Behavior — Server-Side Mechanism and Session Economics
 purpose: How Anthropic's server-side prompt caching works in CC sessions — what's cached, matching, TTL, hit rates, and cost impact.
 created: 2026-03-27
-updated: 2026-11-29
+updated: 2026-12-02
 validated_links_on: 2026-11-09
 status: adopt
 ---
@@ -208,11 +208,25 @@ exceeds the cache lifetime, which defaults to 5 or 60 minutes from the session's
 against the outcome, and the compaction markers. A turn counts as a miss when it writes again part of
 what the previous turn had cached, that is, when it reads less than the previous turn read and wrote;
 a turn that reads the whole cached prefix and writes a large new suffix is a hit. The rule follows the
-rebuilt-token ledger of [cachemiss][cachemiss] (source read, not run, 2026-11-25). On the session in the
+rebuilt-token ledger of [cachemiss][cachemiss] (source read 2026-11-25, run 2026-12-02, see below). On the session in the
 second data point below it counts 14 misses in 1,826 turns, where the earlier rule "writes more than
 it reads" counted 11. The script dedupes on message ID only (keeping the last streamed chunk) and skips
 subagent sidechains, so its counts can differ slightly from the week's table, which also deduped on
 request ID. Run it on your own transcripts before relying on these shares.
+
+Both tools were run on one 47-response main-thread session from 2026-11-25 (cachemiss v0.2.0, commit
+`25521be`, run from a clone without installing; 2026-12-02). They agree to the token: 96.4% of input read
+from cache, 137,872 tokens written (all at the 1-hour lifetime), 118 uncached, 18,364 output, and one miss,
+64,676 tokens rebuilt after a 172-minute gap. Both compute the rebuilt amount the same way, so agreement is
+expected; the differences are in the edges. cachemiss ignores rebuilds under 4,000 tokens, where the script
+counts any rebuilt amount; cachemiss dedupes on request ID and keeps the first chunk, where the script keeps
+the last chunk per message ID; cachemiss reports subagent sidechains as separate chains, where the script
+drops them; and cachemiss labels the first call a cold start, where the script only compares consecutive
+pairs. None of these changed the numbers on this session. A 60-minute gap earlier in the same session came
+back with the API's `previous_message_not_found` reason but wrote only 19 tokens, so neither tool counts it.
+The owner's `/usage` reading for that day (46 main-thread requests, 99% from cache, no misses) matched no
+cut of this session, so either it covered another session or `/usage` measures something else; that is not
+resolved.
 
 ### Second data point: one long session (2026-11-22 to 2026-11-25)
 
@@ -438,7 +452,7 @@ invalidation gotcha on self-hosted backends (`CLAUDE_CODE_ATTRIBUTION_HEADER=0`)
 | [Codespaces timeout][gh-cs-timeout] | Default idle timeout 30 minutes; maximum lifetime 12 hours (read 2026-11-26) |
 | [Settings reference][settings-ref] | `idleCompaction` description, default `true`, v2.1.290+ (read 2026-11-09); conditions list with "about an hour" idle time and the one-hour-TTL requirement (read 2026-11-25) |
 | [Cache diagnostics][cache-diag] | `diagnostics.previous_message_id`, `cache_miss_reason` types, stable status, same-workspace limit (read 2026-11-25) |
-| [cachemiss][cachemiss] | Rebuilt-token rule for a cache miss (tokens the previous call had cached that this call writes again); MIT, source read 2026-11-25, not run |
+| [cachemiss][cachemiss] | Rebuilt-token rule for a cache miss (tokens the previous call had cached that this call writes again); MIT, source read 2026-11-25, v0.2.0 run 2026-12-02 (matches `cc_cache_usage.py` on one session) |
 | [Claude Code caching docs][cc-caching] | Prefix layers, subagent and fork cache sharing, `/usage` "Prompt cache (main)" line, cache scope (read 2026-11-25) |
 | [arXiv 2604.22750][p-spend], [2508.21433][p-complexity], [2610.04433][p-harness-tokens], [2601.06007][p-dontbreak], [2307.03172][p-lost-middle] | Cost-lever papers, abstracts read 2026-11-25 (preprints; 2307.03172 peer-reviewed in 2023) |
 | [Chroma, Context Rot][chroma-rot], [Manus][manus-ctx], [Anthropic, context management][anth-context-mgmt] | Practitioner and vendor sources for the context-size and prompt-stability levers (read 2026-11-25) |
