@@ -20,7 +20,9 @@ another session's open work).
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
 N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
 [§ Owner decisions](#owner-decisions). Order: N132, then the 13-A8 review, N56 and N9 as free lane
-slots allow, then N136, then the release.
+slots allow, then N136, then the release. In flight after the sitting: N132 in `#1224`, N56 in `#1223`, the N136
+gold set in `#1222` (its eval run and result PR follow the merge), the N9 titles-and-descriptions pass
+on `#1009`, and the 13-A8 review's proposed label flips, which wait for the owner's confirmation.
 
 **Next, in order** (agent rows; each one's files are in [§ Source map](#source-map)):
 
