@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents and harnesses compared from their own docs: input, media processing, configuration and policy, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-11-29
+updated: 2026-12-02
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -366,6 +366,43 @@ searched, not read, in [goal loops](goal-loops-landscape.md).
 - **Not read:** the Replit pricing page returned 403 to the fetcher, so Replit plan names come from its
   billing docs.
 
+## Terminal-native agent environments
+
+A terminal-native agent environment is a terminal emulator that ships its own agent, so the agent sees
+your scrollback and runs commands in the terminal you already have open. Our synthesis, not a vendor
+definition: a CLI agent such as Claude Code runs inside any terminal and is not tied to one,
+while here the terminal and the agent are one product. The control features worth comparing are command
+approval (allow and deny rules), which model providers it can call, whether you can bring your own key,
+whether it runs locally or in a vendor cloud, and the licence. For JetBrains Air, which orchestrates
+agents rather than embedding one in a terminal, see
+[Air: What It Is](../orchestrators/air-analysis.md#what-it-is). Rows were read from vendor docs, pricing
+pages and repository files on 2026-12-02; nothing was run.
+
+| Environment | Agent and approval controls | Models and keys | Licence and adoption (read 2026-12-02) |
+|---|---|---|---|
+| Warp ([docs][warp-docs]) | Agent runs in the terminal or as a CLI; per-action autonomy (agent decides, always ask, always allow, never), a command allowlist and a denylist of regex patterns, where the denylist wins and defaults include `curl`, `rm`, `wget` and `eval`; team admins can enforce rules ([permissions][warp-perm]); a cloud Automation Platform runs scheduled or triggered agents ([docs][warp-docs]) | Paid plans offer OpenAI, Anthropic, Google and xAI models plus open-weight ones; BYO key for OpenAI, Anthropic and Google on the Free plan and for orgs of 10 or fewer, Business or Enterprise above that ([BYOK][warp-byok], [pricing][warp-price]); Free plan has no included agent usage ([pricing][warp-price]) | Client repo is AGPL-3.0, with the UI crates MIT, per its README ([repo][warp-repo]); 66,198 stars, release `v0.2026.06.03.09.49.stable_00` (2026-06-03), last push 2026-12-02 (`gh api`) |
+| Wave Terminal ([docs][wave-ai]) | AI panel reads terminal output and widgets; file reads, listings and writes need approval, with a diff preview for writes; running commands with approval is listed as coming soon, and the docs call Wave AI beta ([docs][wave-ai]) | Default service proxies through Wave Cloud (OpenAI); BYOK with OpenAI, OpenRouter, Gemini and Azure OpenAI; local models through Ollama, LM Studio, vLLM and other OpenAI-compatible servers ([docs][wave-ai]) | Apache-2.0 per the LICENSE file ([repo][wave-repo]); 22,774 stars, v0.14.5 released 2026-04-16, last push 2026-11-24 (`gh api`) |
+| iTerm2 AI features ([docs][it2-docs]) | Separate AI plugin you install, plus an explicit consent step; per-capability toggles (check terminal state, run commands, control the terminal, view session contents, write files, act in a browser); an optional command safety check, off by default ([docs][it2-docs]) | Your own key, stored in the Keychain; the page names OpenAI and on-device Apple Intelligence, and lets you add models by endpoint URL ([docs][it2-docs]) | GPL-2.0 per its LICENSE file ([repo][it2-repo]); 18,354 stars, last push 2026-12-02 (`gh api`); the repo publishes no GitHub release |
+
+- **Evidence level.** All three rows are documented behaviour from vendor pages, not tested. The iTerm2
+  page was read only up to its first 100,000 of about 306,000 characters, so features further down, such
+  as AI Chat and its Claude Code integration, are not covered here.
+- **Warp prices.** The pricing page lists plans Free, Build, Max, Business and Enterprise
+  ([pricing][warp-price], read 2026-12-02); it shows two unlabelled sets of Build, Max and Business prices, so none are quoted here.
+- **How candidates were found.** Warp, Wave and iTerm2 came from the gap survey; a web search for
+  terminal emulators with a built-in agent surfaced the small projects in the next table. Ghostty's docs
+  index lists no AI feature and was left out; kitty's `kittens` directory has no AI kitten (`gh api`,
+  read 2026-12-02). Neither shows absence beyond those pages.
+
+## Not included
+
+| Name | Reason | Date | Link |
+|---|---|---|---|
+| con (`nowledge-co/con-terminal`) | Terminal with an agent panel; 651 stars, below the 1,000 adoption bar, and no named independent users found (`gh api`) | 2026-12-02 | [repo][con-repo] |
+| uniTerm (`itsharex/uniterm`) | Terminal with an autonomous agent; 0 stars (`gh api`) | 2026-12-02 | [repo][uniterm-repo] |
+| KAi (`Omodaka9375/kai`) | AI-native terminal; 6 stars (`gh api`) | 2026-12-02 | [repo][kai-repo] |
+| Open Terminal Agent (`yujieco/open-terminal-agent`) | 0 stars; its README describes early development with no packaged releases (search snippet; repo `gh api` shows 0 stars) | 2026-12-02 | [repo][ota-repo] |
+
 ## Developer adoption surveys
 
 How many developers use AI tools is a separate question from what each harness documents. The Stack
@@ -550,6 +587,12 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [Replit docs][rep-docs] | Agent overview, database, Git, model tiers, plans |
 | [Firebase Studio][fbs] | Sunset date and migration targets |
 | [HeyBoss][hb] | Positioning and plan names; no adoption figure |
+| [Warp docs and pricing][warp-docs] | Agent description, plan names, BYO key rule, free-plan usage |
+| [Warp agent permissions][warp-perm], [BYOK][warp-byok] | Autonomy levels, allow and deny lists, supported keys |
+| [warpdotdev/warp][warp-repo] | Licence split, stars, release |
+| [Wave AI docs][wave-ai], [waveterm repo][wave-repo] | Approval, providers, BYOK, beta status; licence, stars, release |
+| [iTerm2 documentation][it2-docs], [iTerm2 repo][it2-repo] | AI plugin, consent, toggles, key storage; licence, stars |
+| [con][con-repo], [uniTerm][uniterm-repo], [KAi][kai-repo], [Open Terminal Agent][ota-repo] | Candidates failing the adoption bar |
 | [Stack Overflow Developer Survey 2023: AI][so-2023] | AI usage, Copilot, Tabnine, CodeWhisperer shares (read 2026-11-29) |
 | [Stack Overflow Developer Survey 2024: AI][so-2024] | Usage, sentiment, accuracy trust (read 2026-11-29) |
 | [Stack Overflow Developer Survey 2025: AI][so-2025] | Usage, daily use, sentiment, trust, agent-user tool shares (read 2026-11-29) |
@@ -737,3 +780,16 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [so-2023]: https://survey.stackoverflow.co/2023/#ai
 [so-2024]: https://survey.stackoverflow.co/2024/ai
 [so-2025]: https://survey.stackoverflow.co/2025/ai
+[warp-docs]: https://docs.warp.dev/
+[warp-price]: https://www.warp.dev/pricing
+[warp-perm]: https://docs.warp.dev/agents/capabilities/agent-profiles-permissions/
+[warp-byok]: https://docs.warp.dev/agents/inference/bring-your-own-api-key/
+[warp-repo]: https://github.com/warpdotdev/warp
+[wave-ai]: https://docs.waveterm.dev/waveai
+[wave-repo]: https://github.com/wavetermdev/waveterm
+[it2-docs]: https://iterm2.com/documentation-one-page.html
+[it2-repo]: https://github.com/gnachman/iTerm2
+[con-repo]: https://github.com/nowledge-co/con-terminal
+[uniterm-repo]: https://github.com/itsharex/uniterm
+[kai-repo]: https://github.com/Omodaka9375/kai
+[ota-repo]: https://github.com/yujieco/open-terminal-agent
