@@ -170,8 +170,9 @@ def recommend_hi(rows: list[dict], max_error_rate: float) -> dict | None:
 
 # Models a live consumer calls (plan 0020 row N132): the weekly paper gate in
 # `rxiv-paper-eval.yaml` (`decide_backend: clef`, `decide_model: clef`, kept in sync by a unit test)
-# and the issue-triage shadow mode, which uses the same default model. Drift on any other model is
-# reported as a note, never flagged.
+# and the issue-triage shadow mode (`qte77/gha-issue-triage` v0.7.2 `action.yaml` defaults
+# `decide-backend: clef`, `decide-model: clef`; `issue-triage.yaml` sets neither). Drift on any other
+# model is reported as a note, never flagged.
 CONSUMER_MODELS = frozenset({"clef:clef"})
 
 
@@ -212,8 +213,8 @@ def compare_to_baseline(
         for message, flag in found:
             if flag and consumed:
                 flags.append(message)
-            elif flag:
-                notes.append(f"{message} (no consumer uses this model, not flagged)")
-            else:
+            elif consumed:
                 notes.append(message)
+            else:
+                notes.append(f"{message} (no consumer uses this model, not flagged)")
     return flags, notes

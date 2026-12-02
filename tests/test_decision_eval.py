@@ -227,6 +227,13 @@ class CompareToBaselineTests(unittest.TestCase):
         self.assertEqual(len(notes), 2)
         self.assertTrue(all("no consumer" in n for n in notes))
 
+    def test_one_step_move_on_a_model_no_consumer_uses_says_so(self):
+        current = {"papers/jev:jev-1.13.0": {"auc": 0.950, "brier": 0.080, "recommended_hi": 0.75}}
+        flags, notes = self.compare(current)
+        self.assertEqual(flags, [])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("no consumer", notes[0])
+
     def test_without_a_consumer_list_every_model_counts(self):
         current = {"papers/jev:jev-1.13.0": {"auc": 0.800, "brier": 0.2, "recommended_hi": 0.90}}
         flags, notes = de.compare_to_baseline(current, self.BASE)

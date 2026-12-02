@@ -236,7 +236,7 @@ all three sets with those three models and compares (plan 0013 row A7; `papers-w
 moving by more than one 0.05 grid step, or no `hi` meeting the rule any more opens or updates one
 `decision-drift` issue. Only models a consumer calls are flagged (`CONSUMER_MODELS` in
 `lib/decision_eval.py`: `clef:clef`, the weekly paper gate's model and the issue-triage shadow
-default). A one-step `hi` move, and any finding on another model, is listed under the run summary's
+default in `qte77/gha-issue-triage` v0.7.2). A one-step `hi` move, and any finding on another model, is listed under the run summary's
 "Notes (not flagged)" and as a workflow warning, never in the issue (plan 0020 row N132, after `#1210`
 flagged three one-step moves on models nothing uses). Brier is shown but not flagged. The thresholds
 are a starting point: the baseline is a single run per model, so run-to-run noise isn't measured yet.
