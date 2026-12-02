@@ -205,6 +205,62 @@ production run on 83/100 of the pool. 16 are papers production accepted and this
 class balance differs from Set 1 (77 YES). Per-model results on this set (plan 0020 row N130) are in
 [`system-1-decision-models-landscape.md`](../../../../docs/non-cc/reference/system-1-decision-models-landscape.md).
 
+## Set 4 — held-out papers W47 (`papers-w47.items.jsonl` / `papers-w47.labels.jsonl`)
+
+A second held-out paper set, so a `hi` threshold can be checked on two weeks before the weekly paper
+triage relies on it (plan 0020 row N136). Question, criterion and `{topic}` string are the same as
+Set 1. No W47 paper is in Set 1 or Set 3.
+
+### Selection rule
+
+The same reconstruction as Set 3, from the W47 production run's artifact `rxiv-eval-arxiv-2026-w47`
+(run `45362104741`, expires 2027-02-22): its `feed.csv` (463 rows) ranked by `scripts/eval_papers.py`
+of `qte77/gha-rxiv-paper-eval` at the same pinned commit as Set 3 (v0.7.1). The score at the cut-off
+is 1: 88 papers scored above it, and feed order took 12 of the 143 tied at 1. **Self-check:** all 45
+papers in `triage/rxiv/data/arxiv-2026-W47.jsonl` are in the pool. Items are in arXiv-ID order, with
+abstracts trimmed to about 1,600 characters at a word boundary.
+
+### Labelling
+
+Two blind agent passes (2026-12-02), each in an empty directory outside the repo holding only the
+items and the criterion, so neither saw production verdicts, the artifact, the other sets or the
+other pass. Unlike Set 3, both passes had the Set 3 clarification of the "applications of machine
+learning in other fields" clause from the start, and both read every abstract in full on the first
+pass. Each also tagged `other_field: true` when that clause or its clarification decided the label
+(in either direction). Pass 1 changed three of its own YES (low) labels to NO (low) on a self-review
+before handing in. Pass 2's raw verdicts are in `papers-w47.labels.pass2.jsonl`; pass 1's equal the
+reconciled labels except on the four splits below.
+
+| | count |
+|---|---|
+| Total | 100 |
+| Labelled relevant (YES) | 40 |
+| Labelled irrelevant (NO) | 60 |
+| High confidence | 67 |
+| Low confidence | 33 |
+| Tagged `other_field` by either pass | 16 |
+
+**Agreement:** 96 / 100 (Cohen's κ 0.92). The four splits (`2611.20398`, `2611.20628`,
+`2611.20988`, `2611.21373`) were reconciled to **NO** by the criterion's tie-break, each with
+`confidence: "low"` and a rationale recording both verdicts. On agreed items the pass 1 confidence
+and rationale are kept.
+
+**Observed, for context only (compared after labelling):** these labels agree with the W47
+production run on 91/100. 7 are papers production accepted and this set labels NO; 2 (`2611.20771`,
+`2611.21605`) are the reverse.
+
+### Pass rule (fixed 2026-12-02, before the eval run)
+
+The run tests two `hi` values for Clef (`clef:clef`, the model the weekly paper triage calls): 0.75,
+the production setting, and 0.90, which the fixed rule picked on Set 3. A value is **confirmed** when
+Clef's acted answers at it (probability ≥ `hi` or ≤ 1 − `hi`) are wrong at most 5% of the time on this
+set, with at least 20 acted answers, and it also met that rule on Set 3. 0.75 failed on Set 3 (12
+wrong in 78), so only 0.90 can be confirmed. The result on all 100 items decides; the result without
+the 16 `other_field` items is reported beside it for context. The other models run too and are
+reported, but the rule is read on Clef only. A confirmed value lets the owner decide whether the
+weekly paper triage drops its chat-model call; nothing changes on its own. The set is not in the
+workflow's default or monthly sets until the owner adds it.
+
 ## Second pass and reconciliation
 
 | Set | Agreement | Disagreements |
