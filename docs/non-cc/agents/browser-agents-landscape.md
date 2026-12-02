@@ -173,8 +173,9 @@ or a browser SDK). The Playwright agents above and [Magnitude](../infrastructure
 | [Momentic][momentic] | An AI QA agent explores a web or mobile app from a URL or build, files bugs with repro steps and a recording, and turns approved flows into YAML tests via a pull request; recovers failed steps and triages failures | **vendor claim**; the customer page names Notion, Quora and Retool with self-reported figures, not independently verified ([customers][momentic-cust]) |
 
 Both are closed hosted products; no licence applies. Pruning check (CONTRIBUTING): each is a product
-you can sign up for, alive, and has named users; the figures are self-reported, so none is relied on
-here. All candidates passed, so there is no `## Not included` table.
+you can sign up for and alive, and meets criterion 3 through customers named on its own customer page.
+Those names and figures are the vendor's, so the figures are not relied on here. Only these two were
+assessed, so there is no `## Not included` table.
 
 ## Browser benchmarks with dates
 
