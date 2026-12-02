@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-11-29
+updated: 2026-12-02
 validated_links_on: 2026-11-27
 ---
 
@@ -508,12 +508,12 @@ code branches on directly, backed by a probability rather than free text.
 [12fa-gh]: https://github.com/humanlayer/12-factor-agents
 [pai-caps]: https://pydantic.dev/articles/pydantic-ai-capabilities
 [toolcalljudge-docs]: https://pydantic.dev/docs/ai/harness/tool-call-judge/
-[runtype-what-is]: https://docs.runtype.com/user-guide/getting-started/what-is-runtype
-[runtype-surfaces]: https://docs.runtype.com/user-guide/products-surfaces/what-are-surfaces
-[runtype-coding-agents]: https://docs.runtype.com/developer-guides/integrations/connect-coding-agents
-[runtype-mcp-server]: https://docs.runtype.com/developer-guides/integrations/runtype-mcp-server
-[runtype-self-hosting]: https://docs.runtype.com/developer-guides/guides/self-hosting
-[runtype-billing]: https://docs.runtype.com/user-guide/settings/billing-and-plans
+[runtype-what-is]: https://platform-docs.runtype.com/user-guide/getting-started/what-is-runtype
+[runtype-surfaces]: https://platform-docs.runtype.com/user-guide/products-surfaces/what-are-surfaces
+[runtype-coding-agents]: https://platform-docs.runtype.com/developer-guides/integrations/connect-coding-agents
+[runtype-mcp-server]: https://platform-docs.runtype.com/developer-guides/integrations/runtype-mcp-server
+[runtype-self-hosting]: https://platform-docs.runtype.com/developer-guides/guides/self-hosting
+[runtype-billing]: https://platform-docs.runtype.com/user-guide/settings/billing-and-plans
 [hydradb]: https://github.com/hydra-db/hydradb
 [hydradb-blog]: https://hydradb.com/blog/ai-context-graph-ontology-infrastructure
 [selfgraph]: https://github.com/hydra-db/selfgraph
