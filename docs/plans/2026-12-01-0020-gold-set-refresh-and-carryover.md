@@ -14,7 +14,7 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N137 (N133 to N135 belong to
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N138 (N133 to N135 belong to
 another session's open work).
 
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
@@ -22,7 +22,8 @@ N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferr
 [§ Owner decisions](#owner-decisions). Order: N132, then the 13-A8 review, N56 and N9 as free lane
 slots allow, then N136, then the release. In flight after the sitting: N132 in `#1224`, N56 in `#1223`, the N136
 gold set in `#1222` (its eval run and result PR follow the merge), the N9 titles-and-descriptions pass
-on `#1009`, and the 13-A8 review's proposed label flips, which wait for the owner's confirmation.
+on `#1009`, and the 13-A8 review's proposed label flips, which wait for the owner's confirmation. Later on 2026-12-02: `#1221` to `#1224` merged; the W47 eval
+ran (N136, 0.90 confirmed), which raises owner row N137; the owner deferred N38's `SYNC_PAT`.
 
 **Next, in order** (agent rows; each one's files are in [§ Source map](#source-map)):
 
@@ -220,9 +221,10 @@ The lead then:
 | ~~N130~~ | ~~Out-of-sample H1 report: run the eval on `papers-w48`, then report clef at the `hi` chosen on W40 (0.75) against the W48 labels (13-A8 part 2)~~ | agent | Shipped 2026-12-01: one run (46740592843). ROC-AUC held (0.930 to 0.947, each within about 0.03 of W40); at `hi` 0.75 Clef acts on 78 with 12 false accepts, all on low-confidence labels, and the rule now picks 0.90. Numbers in the landscape doc, `papers-w48/*` keys in `baseline.json`; the eval script's AUC check now follows the set's kind, not its name |
 | ~~N131~~ | ~~Recheck the suspect links from `#865`~~ | agent | Shipped 2026-12-01: the Copilot features page 301s, repointed to the AI features cheat sheet; `agents/run/tools` is live (the 500 was transient); vuln.cs.berkeley.edu is up but fails certificate verification in non-browser clients (likely a missing intermediate), kept as the primary source with no exclude |
 | ~~N132~~ | ~~Drift-flag tuning: flag only moves above 0.05 or moves repeated two months running, and only for models a consumer uses (go 2026-12-02)~~ | agent | Shipped 2026-12-02: flags only `clef:clef` (the consumers' model) and `hi` moves above one 0.05 step; one-step moves and other models are run-summary notes and workflow warnings. The two-months-running clause isn't built: nothing stores the previous run's notes |
-| N136 | Second held-out paper set, built and labelled the way N129 built W48 from another week's production run, then one eval run and the result in the landscape doc. Decides whether the weekly paper triage's chat-model call can go (`#1219`) | agent | Set, README section and eval result merged; the thresholds under test and the pass rule are written into the README before the run |
+| ~~N136~~ | ~~Second held-out paper set (W47), one eval run, the result in the landscape doc~~ | agent | Shipped 2026-12-02: `papers-w47.*` (`#1222`; 40 YES / 60 NO, κ 0.92) and run 46989285671. Clef at `hi` 0.90 is confirmed on W47 and W48 (66 acted, no error; 50 acted, 2 wrong); 0.75 is not. No `papers-w47` baseline keys while the set is outside the monthly run |
+| N137 | Weekly paper triage gate: move `decide_hi` in `rxiv-paper-eval.yaml` from 0.75 to 0.90, the value N136 confirmed on two held-out weeks. More papers then fall back to the chat-model call (W47: 34 instead of 16 of 100; W48: 50 instead of 22). Recommended default: move to 0.90 | owner | The owner has decided; if yes, a one-line workflow PR ships it |
 | 13-A8 | Gold-set refresh against the in-sample caveat. The paper parts are N129 and N130. Left here: the owner's spot-check of about 20 items (the lead pre-stages them from the low-confidence and split items), and real off-topic issues (default: hold) | owner | Spot-check done and the owner-confirmed label changes applied. Real negatives: hold (owner 2026-12-02) |
-| N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
+| N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | N9 | Cole Medin's channel as research leads (#1009; the ai-that-works part shipped in #1031 to #1041). Route: titles, descriptions and chapters (owner 2026-12-02) | agent, then owner | Leads triaged from titles and descriptions; transcript services (quicktube.ai and others) checked and one picked or ruled out by the owner, then #1009 closes |
 | ~~N56~~ | ~~Compare `scripts/cc_cache_usage.py` with Claude Code `/usage` "Prompt cache (main)" and a cachemiss run on one session~~ | agent | Shipped 2026-12-02: cachemiss v0.2.0 and `cc_cache_usage.py` agree on one session (96.4% of input read from cache, one 64,676-token miss after a 172-minute gap); the caching doc explains where the two tools differ at the edges. The owner's `/usage` reading matches no cut of that session, and the doc says so. Offering the prediction column to cachemiss is a post on another project's repo, so it waits for the owner |
 | ~~N62~~ | ~~Apply the owner's calls from the N61 refresh~~ | agent | Shipped 2026-12-01: Codebuff and Opennote at `status: hold`; frognano unchanged; clawcodex Leak-derived by inference (README: "Based on Claude Code TypeScript source"), MEDIUM risk; redis-iris Shared and Distributed re-read and kept `partial` (the rubric file has no Redis row, and the reference architecture's `partial` cells already match) |

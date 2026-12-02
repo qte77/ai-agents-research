@@ -261,6 +261,11 @@ reported, but the rule is read on Clef only. A confirmed value lets the owner de
 weekly paper triage drops its chat-model call; nothing changes on its own. The set is not in the
 workflow's default or monthly sets until the owner adds it.
 
+**Result (run 46989285671, 2026-12-02):** 0.90 is confirmed (Clef acts on 66 with no error; on Set 3,
+50 with 2 wrong); 0.75 is not (3 wrong in 84 here, but it failed on Set 3). Numbers are in the
+decision-models landscape doc's W47 held-out check. `baseline.json` gets no `papers-w47` keys while
+the set is outside the monthly run; add them from this run in the PR that adds the set.
+
 ## Second pass and reconciliation
 
 | Set | Agreement | Disagreements |
