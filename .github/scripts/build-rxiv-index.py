@@ -126,7 +126,10 @@ def month_key(record: dict) -> str:
     if not record["year"]:
         return "unsorted"
     # Reason: ISO assigns a week to the year holding its Thursday; months follow the same rule.
-    return datetime.date.fromisocalendar(record["year"], record["week"], 4).strftime("%Y-%m")
+    try:
+        return datetime.date.fromisocalendar(record["year"], record["week"], 4).strftime("%Y-%m")
+    except ValueError:  # a data file named with an impossible week, e.g. W00
+        return "unsorted"
 
 
 def _collapse_blank_lines(lines: list[str]) -> str:

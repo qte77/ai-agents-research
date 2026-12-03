@@ -82,6 +82,9 @@ class MonthlyFilesTests(unittest.TestCase):
         self.assertEqual(build_rxiv_index.month_key(_record({}, year=2026, week=44)), "2026-10")  # Mon 10-26, Thu 10-29
         self.assertEqual(build_rxiv_index.month_key(_record({}, year=2026, week=40)), "2026-10")  # Mon 09-28, Thu 10-01
         self.assertEqual(build_rxiv_index.month_key(_record({}, year=0, week=0)), "unsorted")
+        # A file name with an impossible ISO week must not crash the weekly run.
+        self.assertEqual(build_rxiv_index.month_key(_record({}, year=2026, week=0)), "unsorted")
+        self.assertEqual(build_rxiv_index.month_key(_record({}, year=2027, week=53)), "unsorted")
 
     def _write(self, records, week_count=3):
         d = Path(tempfile.mkdtemp())
