@@ -41,6 +41,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 | Tag, controlled vocabulary, taxonomy, thesaurus, ontology, knowledge graph | — | [semantic-layers-data-catalog-landscape.md § Choosing a Structure][structure] |
 | RDF | Resource Description Framework | [semantic-layers-data-catalog-landscape.md § Formal Ontologies & Semantic Web][formal] |
 | OWL | Web Ontology Language | [same section][formal] |
+| Semantic model | dbt/MetricFlow term: entities, measures and dimensions over a dbt model | [semantic-layers-data-catalog-landscape.md § Semantic model, ontology and knowledge graph][semmodel] |
 | SKOS | Simple Knowledge Organization System | [same section][formal] |
 | RDFS | RDF Schema | [same section][formal] |
 | Triple, entailment | — | [same section][formal] (triple: the RDF bullet; entailment: the LeanRDF entry) |
@@ -94,6 +95,7 @@ This page cites only corpus docs; each owner section carries its own sources.
 [higher-order]: non-cc/infrastructure/graph-databases-query-languages-landscape.md#higher-order-and-layered-relationships
 [privacy]: sdlc-lcm/privacy-law-touchpoints-landscape.md#requirements-at-a-glance
 [formal]: non-cc/infrastructure/semantic-layers-data-catalog-landscape.md#formal-ontologies--semantic-web
+[semmodel]: non-cc/infrastructure/semantic-layers-data-catalog-landscape.md#semantic-model-ontology-and-knowledge-graph-as-a-context-layer
 [pg-rdf]: non-cc/infrastructure/graph-databases-query-languages-landscape.md#property-graph-vs-rdf
 [query]: non-cc/infrastructure/graph-databases-query-languages-landscape.md#query-languages
 [lakehouse]: non-cc/infrastructure/data-platforms-lakehouse-landscape.md#data-lake-vs-lakehouse-vs-data-warehouse

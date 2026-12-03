@@ -14,7 +14,7 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N138.
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N142 (N138–N141 are the batch-5 screenshot lanes).
 
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
 N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
@@ -241,3 +241,4 @@ The lead then:
 | ~~N133~~ | ~~MCP gateways as a category in the routers and gateways landscape~~ | agent | Shipped 2026-12-02: seven gateways with licence, stars and release read via `gh api`; MetaMCP (archived) and Microsoft MCP Gateway (930 stars) in Not included; hub rows in plugins and security |
 | ~~N134~~ | ~~Record-and-replay and QA-agent sections in the browser agents landscape~~ | agent | Shipped 2026-12-03: record-and-replay section (Stagehand, workflow-use, Skyvern, Playwright test agents) and QA-agent section (QA Wolf, Momentic) in the browser agents landscape, with hub and index rows |
 | ~~N135~~ | ~~Terminal-native agent environments in the coding agents comparison~~ | agent | Shipped 2026-12-03: Warp, Wave Terminal and iTerm2 rows plus a Not included table in the coding agents comparison, a pointer from the frameworks landscape, and a harness hub row |
+| ~~N138~~ | ~~Ontologies and semantic layers from the screenshot inbox (batch 5)~~ | agent | Shipped 2026-12-03: Helix Foundry in the HelixDB doc and ontology tools section, a semantic model / ontology / knowledge graph subsection, star refreshes, Ontolith and SLayer under Not included, hub and glossary rows |

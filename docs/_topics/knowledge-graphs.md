@@ -11,6 +11,8 @@ see [the hub index](README.md).
 | [CC-code-tooling-landscape.md § codebase-memory-mcp](../cc-community/CC-code-tooling-landscape.md#codebase-memory-mcp-deusdata) | Embedded typed code graph over MCP | cc-community |
 | [CC-community-skills-landscape.md § pid-to-knowledge-graph](../cc-community/CC-community-skills-landscape.md#scottduncanaipid-to-knowledge-graph) | Claude skill that builds a process knowledge graph (JSON + DuckDB) from P&ID (piping and instrumentation diagram) PDFs; early watch entry | cc-community |
 | [helixdb-analysis.md](../non-cc/context-memory/helixdb-analysis.md) | Rust graph-vector database | non-cc |
+| [helixdb-analysis.md § Helix Foundry](../non-cc/context-memory/helixdb-analysis.md#helix-foundry) | Helix Foundry: ontology agent drafts an ontology from connected sources and loads it into HelixDB | non-cc |
+| [semantic-layers-data-catalog-landscape.md § Semantic model, ontology and knowledge graph](../non-cc/infrastructure/semantic-layers-data-catalog-landscape.md#semantic-model-ontology-and-knowledge-graph-as-a-context-layer) | Semantic model vs ontology vs knowledge graph as an agent context layer | non-cc |
 | [latticedb-analysis.md](../non-cc/context-memory/latticedb-analysis.md) | Embedded graph + vector + full-text database | non-cc |
 | [minigraf-analysis.md](../non-cc/context-memory/minigraf-analysis.md) | Embedded bi-temporal Datalog graph database (Rust/Python/WASM/mobile) | non-cc |
 | [semantic-layers-data-catalog-landscape.md § Choosing a Structure](../non-cc/infrastructure/semantic-layers-data-catalog-landscape.md#choosing-a-structure) | Tag list, controlled vocabulary, taxonomy, SKOS thesaurus, OWL ontology and knowledge graph compared: what each is, upkeep, when a KB needs it | non-cc |
