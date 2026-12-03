@@ -164,16 +164,13 @@
       function render(data) {
         var colour = {};
         FOLDERS.forEach(function (f) { colour[f[0]] = token(f[1]); });
-        // Topic colours: one warm hue per hub (no blue, as the brand), stepped by the golden angle.
-        var dark = document.documentElement.dataset.theme === "dark" || (document.documentElement.dataset.theme !== "light" &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches);
+        // Topic colours: the brand arc tokens only (no blue, as the brand), one per hub in turn, so
+        // 19 hubs share 5 colours (interpolated shades blurred into each other). Like the folder and
+        // age colours they are read at render, and a theme change reloads the page.
         var hubIds = data.nodes.filter(isHub).map(function (h) { return h.id; });
+        var ARC = ["--data-positive", "--data-caution", "--data-negative", "--data-alt", "--primary"].map(token);
         var topicColour = {};
-        hubIds.forEach(function (id, i) {
-          var h = (i * 137.5) % 360;
-          if (h > 170 && h < 270) { h += 100; } // skip cyan to blue-violet
-          topicColour[id] = "hsl(" + Math.round(h % 360) + ", 55%, " + (dark ? 62 : 42) + "%)";
-        });
+        hubIds.forEach(function (id, i) { topicColour[id] = ARC[i % ARC.length]; });
         var mode = "folder"; // switched to "topic" once the filters exist (end of render)
         // The date the timeline and the age colour use: "updated" or "created".
         var dateKey = "updated", newest = "", oldest = "";
@@ -379,7 +376,7 @@
           network.setOptions({ edges: { color: edgeColour(f ? 0.15 : 1) } });
         }
         // Reason: vis-network edges inherit the node colour unless the whole colour object is
-        // given each time, and its opacity override can't parse the hsl() topic colours.
+        // given each time, and its opacity override can't parse every colour format.
         function edgeColour(opacity) {
           return { color: token("--border"), highlight: token("--primary"), inherit: false, opacity: opacity };
         }
