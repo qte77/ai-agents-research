@@ -111,7 +111,8 @@ benchmarks when rivals get extra validation data and environment access (all rea
 page; self-reported, not independently replicated).
 
 Contrast with [SkillLift](#skilllift): that method pays oracle rollouts to keep a learned rubric honest,
-while CASD spends none and trusts the analysis pass, so its output has no held-out gate of its own.
+while CASD, per its abstract, needs "neither environment access nor validation data"; our reading is that
+its output therefore has no held-out gate of its own.
 
 `subject: skills`
 
@@ -128,9 +129,10 @@ interval a separate Policy Agent revises it from accumulated decision traces and
 feedback, with the backbone model frozen, and the revised prompt drives the next batch of decisions. The
 abstract reports that across several market regimes and two backbones it "often" improves Sharpe ratio and
 cumulative return over fixed-policy baselines, and that evolved policies shift toward more code-mediated
-analysis (read 2026-12-03; self-reported, backtest-style evaluation). The domain is finance, but the
-mechanism is the same as the skill-level loops above: the reusable procedure governing tool use is the
-thing being edited, with realized outcomes as the signal.
+analysis (read 2026-12-03; self-reported; the PDF describes a backtest over historical prices). The domain is
+finance and the edited artifact is a system prompt rather than a skill, but the loop resembles the
+skill-level ones above (our reading): the procedure governing tool use is edited, with realized outcomes
+as the signal.
 
 `subject: skills`
 
