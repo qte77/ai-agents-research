@@ -2,7 +2,7 @@
 title: Google Cloud Agent Stack Analysis — Gemini Enterprise Agent Platform, ADK, Gemini Enterprise
 purpose: First-party read of what Google Cloud ships for business and developer agents (platform, runtime, identity, gateway, registry, IAM roles, editions, regions), with Claude availability; no prices.
 created: 2026-11-20
-updated: 2026-11-26
+updated: 2026-12-03
 validated_links_on: 2026-11-20
 status: assess
 ---
@@ -39,7 +39,7 @@ Python client with `reasoningEngines` still in IAM permission names.
 | **Agent Identity** | Per-agent identity tied to the agent's lifecycle | GA per release note of 2026-04-22; its newer `agentidentity.googleapis.com` API is in Preview |
 | **Agent Gateway** | Policy enforcement and networking layer for agent, tool and model traffic; Model Armor attaches to it | GA per release notes of 2026-06-18 and 2026-06-24; Agent Gateway for GKE Preview 2026-11-12 |
 | **Agent Registry** | Catalog of agents, Model Context Protocol (MCP) servers, tools and endpoints; comparison in [Agent registries compared][registries], not repeated | GA per release note of 2026-06-18 (standalone skills Preview; cross-cloud registration Limited Preview) |
-| **Managed Agents API** | Config-driven REST API for agents in a managed sandbox | Preview, released 2026-05-19 per [release notes][relnotes] |
+| **Managed Agents API** | Config-driven REST API for agents in a managed sandbox; not Anthropic's Claude Managed Agents ([CC-managed-agents-analysis.md](../../cc-native/agents-skills/CC-managed-agents-analysis.md)) | Preview, released 2026-05-19 per [release notes][relnotes] |
 | **Gemini Enterprise** | Business product: search, assistant, no-code agents, agent marketplace ([overview][ge-overview]) | Editions below; no-code agent builder labelled preview in the editions table |
 | **A2A** | Open agent-to-agent protocol; facts, governance and version caveats (including ADK's "Experimental" A2A badge) are in [ag-ui-protocol-landscape.md § A2A][a2a-corpus], not restated | Agent Runtime lists A2A as a supported way to use agents |
 

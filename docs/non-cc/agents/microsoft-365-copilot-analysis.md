@@ -281,7 +281,8 @@ and a specific completion date. See
   Agentforce, Databricks Genie, Anthropic Claude Managed Agents, Oracle GenAI Agents and Snowflake
   Cortex. Connections are read-only, sync is manual only, and credentials are key-based only
   [a365-connected-platforms]. The Claude Managed Agents connector "is a preview feature", per its
-  own page (ms.date 2026-09-28, read 2026-12-03) [a365-connected-claude]. Observability is listed
+  own page (ms.date 2026-09-28, read 2026-12-03) [a365-connected-claude]; the Anthropic side is in
+  [CC-managed-agents-analysis.md](../../cc-native/agents-skills/CC-managed-agents-analysis.md). Observability is listed
   as "Coming soon" for Oracle and Snowflake; for Databricks Genie it comes through Frontier
   [a365-connected-platforms].
 - **SharePoint's own Skills documentation never mentions Agent 365, Entra Agent ID, or any

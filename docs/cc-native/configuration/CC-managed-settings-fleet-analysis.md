@@ -3,7 +3,7 @@ title: CC Managed Settings and Fleet Policy
 source: https://code.claude.com/docs/en/managed-settings
 purpose: "How an organization distributes Claude Code policy to a fleet of machines and cloud sessions: delivery channels, precedence, fail-closed startup, managed-only keys, and checking a policy is in force."
 created: 2026-11-20
-updated: 2026-11-29
+updated: 2026-12-03
 validated_links_on: 2026-11-29
 status: assess
 ---
@@ -174,6 +174,7 @@ telemetry instead: `agent_id` on events and the `agent.name` attribution on cost
 [agent view][cc-agent-view] (research preview), which manages background sessions on one machine;
 admins can turn it off with `disableAgentView`. Agent lifecycle beyond a session lives elsewhere:
 agents deployed through the Claude Managed Agents API (`/v1/agents`,
+[CC-managed-agents-analysis.md](../agents-skills/CC-managed-agents-analysis.md),
 [CC-cowork-plugins-enterprise-analysis.md][cowork-enterprise]), subagents shipped and versioned
 inside plugins from managed marketplaces ([CC-mods-function-hooks-analysis.md][mods]), and agent
 identity in [agent-identity-auth-landscape.md][agent-identity]. For how Claude Code compares with the enterprise agent registries (AWS, Google,
