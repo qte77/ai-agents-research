@@ -1000,6 +1000,59 @@ sections after this table hold the detail.
 Copilotforce (Salesforce's plugin inside Microsoft 365 Copilot and Teams, announced 2026-11-17) is
 covered in [salesforce-agentforce-analysis.md](salesforce-agentforce-analysis.md#copilotforce-salesforce-inside-microsoft-copilot-announced-2026-11-17).
 
+#### How the products depend on each other (2026-12-03)
+
+A summary of facts stated elsewhere in this doc, with the section that holds the detail and the
+source. Rows marked with a read date add a fact from that page.
+
+| Product | Requires | Gives / affects |
+|---|---|---|
+| Microsoft 365 Copilot | An add-on licence on an eligible base (E3, E5, F1, F3, Business plans); included in E7 ([Licences](#licences-2026-11-18)) | Full Copilot Chat and agent experiences, grounding on SharePoint and Graph data; SharePoint skills, Copilot Search and Analyst come with it ([Timeline](#timeline), [Researcher and Analyst](#researcher-and-analyst)) |
+| Copilot Chat | Nothing extra: "available to all Microsoft 365 users" | Agents grounded on instructions or the web; organisational data needs Copilot Credits or the Copilot licence ([Licences](#licences-2026-11-18)); Copilot Search is not included ([Timeline](#timeline)) |
+| Agent 365 | Microsoft 365 E7, or standalone at USD15 per user per month; E5 is the recommended base ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) | Registry, lifecycle actions and observability for agents; gates the BYO MCP registry, the Package Management API and Conditional Access for agents |
+| Microsoft 365 E7 | A suite licence; no prerequisite stated | E5 plus Microsoft Copilot, the Entra Suite and Agent 365; the gate for Agent 365 Frontier ([Licences](#licences-2026-11-18)) |
+| Entra Agent ID | Entra ID as the identity provider; Conditional Access for agents needs E7, or Agent 365 plus Entra ID P1 or Microsoft 365 E3 ([Roles, identity and licences](#roles-identity-and-licences)) | An agent identity per Foundry agent (from a parent blueprint); Copilot Studio agents get one too, with the creator as sponsor (per [entra-agent-identities], read 2026-12-03); Conditional Access can only block agent identities |
+| Copilot Studio | Available to all Microsoft 365 users; grounding on organisational data needs billing or a licence; whether authoring needs the Copilot licence is unsettled ([Licences](#licences-2026-11-18)) | Agents that Agent 365 lists and that get Entra agent identities; a supported client of the BYO MCP registry |
+| Foundry | An Azure subscription, no seat; Foundry User to build ([Roles, identity and licences](#roles-identity-and-licences)) | Prompt, voice and hosted agents with Entra agent identities; publishes to Teams, Microsoft Copilot and the Entra Agent Registry; agents listed by Agent 365 ([Foundry](#foundry-as-an-agent-platform)) |
+| Frontier | Per program: admin enrolment (Business), the subscription (individuals), or at least one E7 licence and a global admin (Agent 365) ([Frontier](#the-frontier-program)) | Pre-GA features; for Agent 365, 25 "Microsoft 365 Frontier for AI Teammates" licences, the SDK's agent mailbox and notifications, and Databricks Genie observability |
+| Work IQ | Copilot Credits; independent of Microsoft 365 Copilot licensing ([Licences](#licences-2026-11-18)) | Grounding on Microsoft 365 work data over A2A, MCP or REST for agents on any of the platforms above ([Grounding layers](#grounding-layers)) |
+| Copilot Credits | An Azure subscription and a billing policy; not supported in GCC or GCCH ([Licences](#licences-2026-11-18)) | Pays for Work IQ, agents used without a Copilot licence, and Cowork and Managed Runtime usage; newly released services are auto-enrolled into the default policy ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) |
+
+**Agent 365 end to end.**
+
+- **What it is:** an admin-side registry and governance layer, "the observability platform for
+  AI", not an agent builder; GA for the commercial segment on 2026-05-01
+  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+- **How a tenant gets it:** inside Microsoft 365 E7, or standalone at USD15 per user per month
+  [agent365-ga-blog]; or, before buying, through Agent 365 Frontier: a tenant with at least one E7
+  licence, where a global admin accepts the terms and gets 25 Frontier licences
+  ([Frontier](#the-frontier-program)). Agents need no licence of their own: "All agents managed or
+  owned by a licensed user, regardless of type, are covered", per [frontier-agent365] (read
+  2026-12-03).
+- **How admins reach it:** Microsoft 365 admin center > Agents > All agents > Registry. The
+  registry shows risk signals from Defender, Entra and Purview, and its prerequisite is "Your
+  tenant must have an E7 or A365 license", per [a365-registry] (read 2026-12-03).
+- **How developers reach it:** the Agent 365 SDK "connects an agent you already own and run" and
+  "Doesn't build agents"; it lists the Claude Agent SDK among the frameworks it sits beside
+  ([Build paths](#build-paths)). Remote tool servers go through the BYO MCP registry (preview),
+  where Claude Code is a supported client ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+- **How third-party platforms reach it:** connected platforms sync agents from Bedrock, Vertex AI,
+  Agentforce, Databricks Genie, Claude Managed Agents (preview), Oracle and Snowflake, read-only
+  and by manual sync only. Discovery of local agents such as Claude Code through Defender and
+  Intune was announced at GA as coming, not shipped on 2026-05-01
+  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+- **What it does:** one registry and one set of lifecycle actions (approve, block, delete, pin,
+  reassign owner) across agent types; observability, with observability data kept 30 days; a
+  cost view in Copilot Credits by user, group, agent and service, per [agent365-overview] (read
+  2026-12-03).
+- **What it affects:** every agent owned or managed by a licensed user. Copilot Studio agents get
+  an Entra agent identity with the creator as sponsor (per [entra-agent-identities], read
+  2026-12-03); Conditional Access for agents needs E7, or Agent 365 plus Entra ID P1 or Microsoft 365 E3, and
+  can only block agent identities ([Roles, identity and licences](#roles-identity-and-licences)). Its observability
+  honours EU Data Boundary commitments, without Advanced Data Residency ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+  It does not cover SharePoint skills, which have no registry entry or Entra identity
+  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+
 #### Computer-using agents
 
 Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Edge browsing
@@ -1592,6 +1645,8 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Agent 365 GA blog (2026-05-01)][agent365-ga-blog] | GA statement, E7 or standalone USD15 price, local-agent discovery plan naming Claude Code (read 2026-12-03) |
 | [Agent 365 observability: data handling, residency, compliance][a365-data-residency] | EUDB commitment, default-geography storage, no Advanced Data Residency, 30-day retention (read 2026-12-03) |
 | [Agent 365 connected platforms][a365-connected-platforms], [Anthropic Claude connector][a365-connected-claude] | Seven synced platforms, read-only, manual sync, key-based credentials; Claude connector preview (read 2026-12-03) |
+| [Agent 365 registry overview][a365-registry] | Admin path, Defender/Entra/Purview risk signals, E7-or-A365 prerequisite (read 2026-12-03) |
+| [What are agent identities (Entra)][entra-agent-identities] | Copilot Studio agents get an agent identity with the creator as sponsor (read 2026-12-03) |
 | [Conditional Access for agent identities][entra-ca-agents] | Licence prerequisites, Block as the only grant control for agent identities (read 2026-12-03) |
 | [Copilot Cowork models][cowork-models] | Current model picker, regions, EU Data Boundary restriction to GPT models (read 2026-12-03) |
 | [Copilot Search FAQ][copilot-search-faq] | "limited to the Microsoft Copilot app", licence inclusion, not in Copilot Chat (read 2026-12-03) |
@@ -1884,6 +1939,8 @@ re-checked even when Microsoft leaves the page unchanged.
 [a365-connected-platforms]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms
 [a365-connected-claude]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms-anthropic-claude
 [entra-ca-agents]: https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-target-agent-identities
+[a365-registry]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
+[entra-agent-identities]: https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities
 [cowork-models]: https://learn.microsoft.com/en-us/copilot/cowork/cowork-models
 [copilot-search-faq]: https://learn.microsoft.com/en-us/copilot/manage/copilot-search-faq
 [sp-ignite-2026]: https://techcommunity.microsoft.com/blog/spblog/sharepoint-and-onedrive-at-microsoft-ignite-2026-putting-ai-powered-content-to-w/4535416
