@@ -120,14 +120,15 @@ jobs:
       max_llm_calls: ${{ github.event_name == 'pull_request' && 5 || fromJSON(inputs.max_llm_calls || '100') }}
       model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
       enrich: true
-      # Relevance asks a decision model first (plan 0012 P2): Clef 27B, hi 0.75 from the H1
-      # gold-set run; the uncertain band and any escalation fall back to the chat call above.
+      # Relevance asks a decision model first (plan 0012 P2): Clef 27B, hi 0.90 since plan 0020
+      # row N137 (confirmed on the W47 and W48 held-out gold sets; 0.75 came from the in-sample
+      # H1 run); the uncertain band and any escalation fall back to the chat call above.
       # Same agent-strict criterion minus the chat reply-format sentence, kept in sync with
       # AGENT_STRICT_PROMPT by a unit test.
       decide_enabled: true
       decide_backend: clef
       decide_model: clef
-      decide_hi: "0.75"
+      decide_hi: "0.90"
       decide_instructions: "Answer YES only if the paper's main contribution is about: {topic}. That means it builds, trains, evaluates or analyses agents or reasoning systems driven by large language models (tool use, function calling, multi-agent coordination, planning, agent benchmarks or agent safety). Answer NO for general machine-learning methods (optimizers, architectures, sampling, clustering, vision or speech models) without an LLM-agent focus, for robotics or control work without an LLM agent, and for applications of machine learning in other fields. When unsure, answer NO."
       eval_repo: qte77/gha-rxiv-paper-eval
       eval_ref: 8d8fdbd438ef674906fe46db77a72fee095e2f3a  # v0.7.1 — keep in lockstep with the workflow pin above (qte77/gha-rxiv-paper-eval#80)

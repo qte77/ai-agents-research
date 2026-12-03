@@ -782,9 +782,9 @@ those also a split between the two passes) but failed on W48 (12 in 78), so it i
 `other_field` items, Clef makes 1 error in 73 acted at 0.75 and none in 61 at 0.90. Ranking held
 again, every model's ROC-AUC above its W48 value. The threshold the fixed rule picks did not hold
 still: for Clef it was 0.75 on W40, 0.90 on W48 and 0.70 on W47, so one week's pick is not a setting.
-The weekly paper triage runs Clef at `decide_hi` 0.75 and sends the band in between to its chat-model
-call. At 0.90 that band would have held 34 of W47's papers and 50 of W48's, against 16 and 22 at 0.75.
-Whether to move the gate is the owner's call (plan 0020 row N137); the workflow is unchanged.
+The weekly paper triage runs Clef at `decide_hi` 0.90 since 2026-12-03 (plan 0020 row N137, the owner's call;
+0.75 before) and sends the band in between to its chat-model call. On the held-out sets that band holds 34 of
+W47's papers and 50 of W48's, against 16 and 22 at 0.75, so more papers now take the chat-model call.
 
 On these sets, Clef beats Clef-flash on every metric, and Clef and Jev are within the bootstrap
 intervals of each other on papers; one week of 100 papers can't separate them. Clef's input price is
