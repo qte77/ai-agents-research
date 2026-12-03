@@ -1055,9 +1055,46 @@ source. Rows marked with a read date add a fact from that page.
   It does not cover SharePoint skills, which have no registry entry or Entra identity
   ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
 
+#### Microsoft agent estate (2026-12-03)
+
+Agent offerings across Microsoft's product lines and the control plane they share, drawn from
+[What each name is](#what-each-name-is), [Foundry](#foundry-as-an-agent-platform),
+[Studio and Agent Builder](#agent-builder-copilot-studio-and-declarative-agents),
+[Grounding layers](#grounding-layers), [Computer-using agents](#computer-using-agents),
+[Roles, identity and licences](#roles-identity-and-licences) and
+[Governance](#governance-agent-365-covers-agents-not-sharepoint-skills). GitHub Copilot is covered in
+[github-copilot-cloud-agent-analysis.md](github-copilot-cloud-agent-analysis.md) and
+[github-copilot-cli-analysis.md](github-copilot-cli-analysis.md), MXC in
+[microsoft-mxc-analysis.md](../infrastructure/microsoft-mxc-analysis.md). Agent 365 is a
+registry across these lines, not a builder; a line is marked "listed" only where this doc says
+Agent 365 lists it, and no page this corpus read ties GitHub Copilot, the Fabric data agent or MXC
+to Agent 365.
+
+```text
+ BUILD AND RUN, by product line
+  Microsoft 365   Copilot Chat · Researcher/Analyst · Cowork · Agent Builder
+  Power Platform  Copilot Studio (low-code)                          [listed]
+  Azure           Foundry Agent Service (pro-code, Azure sub)        [listed]
+  Any host        Agent 365 SDK (connects agents you already run)    [listed]
+  Fabric          Fabric data agent (F2+ capacity)         [no listing stated]
+  GitHub          Copilot cloud agent · Copilot CLI        [no listing stated]
+  Windows 365     Project Opal (Frontier; Cloud PC)
+  3rd party       Bedrock, Vertex AI, Agentforce, ... (read-only sync) [listed]
+         │ grounding ◄── Microsoft IQ: Work IQ · Fabric IQ (preview) ·
+         │               Foundry IQ (mixed GA/preview)
+ CONTROL PLANE, shared ────────────────────────────────────────────────────────
+  ┌─ Agent 365: registry · lifecycle · observability · cost (E7 or USD15) ─┐
+  └───▲──────────────────▲──────────────────▲───────────────────────────────┘
+      │ identity         │ threat signals   │ data/compliance signals
+  Entra Agent ID      Defender           Purview
+  (Foundry and Studio agents get one; Conditional Access only blocks)
+ CONTAIN (adjacent): MXC sandbox SDK for agent-generated code
+```
+
 #### Overview diagram (2026-12-03)
 
-A picture of the tables above; each box points to facts held in the sections it names
+This zooms into the Microsoft 365 slice of the estate above: a picture of the tables above, scoped
+to licences, use, build and govern inside Microsoft 365 (Agent 365 is its govern box); each box points to facts held in the sections it names
 ([Licences](#licences-2026-11-18), [Governance](#governance-agent-365-covers-agents-not-sharepoint-skills),
 [Build paths](#build-paths), [The Frontier program](#the-frontier-program)). MXC sits outside the
 stack: no Microsoft page this corpus read ties it to Agent 365.
