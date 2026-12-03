@@ -3,7 +3,7 @@ title: Out-of-sample gold set and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-01
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 Tracking issue: #1071 (kept from plan 0019). Successor to
@@ -32,6 +32,9 @@ item from the sitting is done. Waiting on the owner: which 13-A8 label flips to 
 **Owner answers 2026-12-03:** N137 yes (the gate moves to 0.90); release v0.32.0 after the N137 and N9 PRs merge;
 N9 rules out the transcript services, folds the verified leads in and closes `#1009`. 13-A8: the owner asked for the
 candidates' full titles before choosing. The screenshot inbox batch 5 (N138 to N141) shipped in `#1230` to `#1233`.
+Later on 2026-12-03: `#1234` (N137), `#1235` (N9) and v0.32.0 (`#1236`) merged; the owner confirmed only the
+`2611.34656` flip for 13-A8 (the other 10 proposals stay NO), applied with the W48 baseline recomputed.
+Left: N38, 13-O5 and 13-O10 deferred; N126, N127 and 13-A5 wait on data.
 
 **Next, in order** (agent rows; each one's files are in [§ Source map](#source-map)):
 
@@ -231,7 +234,7 @@ The lead then:
 | ~~N132~~ | ~~Drift-flag tuning: flag only moves above 0.05 or moves repeated two months running, and only for models a consumer uses (go 2026-12-02)~~ | agent | Shipped 2026-12-02: flags only `clef:clef` (the consumers' model) and `hi` moves above one 0.05 step; one-step moves and other models are run-summary notes and workflow warnings. The two-months-running clause isn't built: nothing stores the previous run's notes |
 | ~~N136~~ | ~~Second held-out paper set (W47), one eval run, the result in the landscape doc~~ | agent | Shipped 2026-12-02: `papers-w47.*` (`#1222`; 40 YES / 60 NO, κ 0.92) and run 46989285671. Clef at `hi` 0.90 is confirmed on W47 and W48 (66 acted, no error; 50 acted, 2 wrong); 0.75 is not. No `papers-w47` baseline keys while the set is outside the monthly run |
 | ~~N137~~ | ~~Weekly paper triage gate: move `decide_hi` in `rxiv-paper-eval.yaml` from 0.75 to 0.90~~ | owner | Shipped 2026-12-03 (`#1234`, owner's go the same day): `decide_hi: "0.90"` in the workflow; the System-1 landscape doc records the move |
-| 13-A8 | Gold-set refresh against the in-sample caveat. The paper parts are N129 and N130. Left here: the owner's spot-check of about 20 items (the lead pre-stages them from the low-confidence and split items), and real off-topic issues (default: hold) | owner | Spot-check done and the owner-confirmed label changes applied. Real negatives: hold (owner 2026-12-02) |
+| ~~13-A8~~ | ~~Gold-set refresh against the in-sample caveat. The paper parts are N129 and N130. Left here: the owner's spot-check of about 20 items (the lead pre-stages them from the low-confidence and split items), and real off-topic issues (default: hold)~~ | owner | Shipped 2026-12-03 (PR to follow): 18 items re-read blind, 11 changes proposed, the owner confirmed one, so `2611.34656` is now YES in `papers-w48.labels.jsonl` (51 YES / 49 NO); the W48 baseline entries and landscape figures are recomputed from run 46740592843's records. Real negatives: hold (owner 2026-12-02) |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | ~~N9~~ | ~~Cole Medin's channel as research leads (#1009; the ai-that-works part shipped in #1031 to #1041). Route: titles, descriptions and chapters (owner 2026-12-02)~~ | agent, then owner | Shipped 2026-12-03 (`#1235`): transcript services checked and ruled out by the owner (quicktube.ai's API needs an account, no sign-ups; youtube-transcript-api and yt-dlp are blocked from this Codespace). Folded in: a five-type practitioner factory taxonomy and three Not included rows (software-factory landscape), the Google Threat Intelligence report with LLMJacking (vulnerability landscape), the generator–verifier framing (migration validation). "Merge on a check the agent doesn't control" was already covered; sponsored products dropped |
 | ~~N56~~ | ~~Compare `scripts/cc_cache_usage.py` with Claude Code `/usage` "Prompt cache (main)" and a cachemiss run on one session~~ | agent | Shipped 2026-12-02: cachemiss v0.2.0 and `cc_cache_usage.py` agree on one session (96.4% of input read from cache, one 64,676-token miss after a 172-minute gap); the caching doc explains where the two tools differ at the edges. The owner's `/usage` reading matches no cut of that session, and the doc says so. Offering the prediction column to cachemiss is a post on another project's repo, so it waits for the owner |

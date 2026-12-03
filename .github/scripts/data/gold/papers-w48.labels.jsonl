@@ -90,7 +90,7 @@
 {"id": "2611.34591", "label": false, "confidence": "low", "rationale": "Code-writing inspection agent applied to industrial anomaly detection; main result in vision."}
 {"id": "2611.34603", "label": true, "confidence": "low", "rationale": "Benchmark and multi-agent attack on VLM agents' beliefs; agent safety."}
 {"id": "2611.34614", "label": false, "confidence": "high", "rationale": "Driving VLA planner, no LLM-agent focus."}
-{"id": "2611.34656", "label": false, "confidence": "low", "rationale": "Split between the two blind passes (pass 1 YES, pass 2 NO); reconciled to NO by the criterion's tie-break 'When unsure, answer NO'. Pass 1: LLM coding agents synthesize policies by reasoning over world-model code."}
+{"id": "2611.34656", "label": true, "confidence": "low", "rationale": "Owner spot-check 13-A8 (2026-12-03): YES. Coding agents reason over the environment's source code to synthesize and refine policies, compared against RL. Was a split between the two blind passes (pass 1 YES, pass 2 NO), first reconciled to NO by the tie-break."}
 {"id": "2611.34675", "label": false, "confidence": "low", "rationale": "Harness-policy co-evolution for robot learning; main result is robot skill acquisition."}
 {"id": "2611.34778", "label": true, "confidence": "low", "rationale": "Large-scale study of agent harness design for VLM robot-use agents."}
 {"id": "2611.34818", "label": false, "confidence": "high", "rationale": "Multi-agent deep RL for UAVs, no LLM."}

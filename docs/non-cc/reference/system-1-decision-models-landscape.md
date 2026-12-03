@@ -2,7 +2,7 @@
 title: System-1 Decision Models Landscape
 purpose: "Survey of alternatives to TypeSafe's Jev: fast, typed-output classifiers (one forward pass, no free text) for agent routing, guardrails and verification, scored against the agent substrate rubric."
 created: 2026-09-30
-updated: 2026-12-02
+updated: 2026-12-03
 validated_links_on: 2026-11-11
 status: assess
 ---
@@ -734,31 +734,33 @@ Read these numbers with four limits:
   threshold is not a deployable setting.
 
 **Held-out check (W48 papers, run 2026-12-01; one run)**: the same workflow ran the three models
-over a second, independently labelled paper set from a later week (100 items, 50 yes / 50 no; see
-the [gold-set README][gold-sets] § Set 3). All 300 calls returned a probability.
+over a second, independently labelled paper set from a later week (100 items, 51 yes / 49 no; see
+the [gold-set README][gold-sets] § Set 3). All 300 calls returned a probability. The figures below
+use the labels after the owner's 2026-12-03 spot-check, which turned one split, `2611.34656`, to YES;
+they are recomputed from the same run's records (before it: Clef 0.78 accuracy, 12 false accepts at 0.75).
 
 | Model | Accuracy at 0.5 | Brier | ROC-AUC (95% bootstrap CI) | At `hi` 0.75: acted, false accepts, false rejects | Recommended `hi` (coverage) |
 |---|---|---|---|---|---|
-| Clef-flash | 0.71 | 0.181 | 0.930 (0.875–0.975) | 68, 11, 0 | 0.90 (0.29) |
-| Clef | 0.78 | 0.153 | 0.947 (0.901–0.980) | 78, 12, 0 | 0.90 (0.50) |
-| Jev 1.13.0 | 0.74 | 0.162 | 0.946 (0.903–0.980) | 76, 12, 0 | 0.90 (0.49) |
+| Clef-flash | 0.72 | 0.175 | 0.930 (0.876–0.974) | 68, 10, 0 | 0.90 (0.29) |
+| Clef | 0.79 | 0.145 | 0.951 (0.906–0.984) | 78, 11, 0 | 0.90 (0.50) |
+| Jev 1.13.0 | 0.75 | 0.156 | 0.946 (0.904–0.981) | 76, 11, 0 | 0.90 (0.49) |
 
 Ranking held up: each model's ROC-AUC is within about 0.03 of its value on Set 1 (W40). The
 threshold did not. The table's 0.75 is Clef's Set 1 pick (Jev's was 0.70, Clef-flash's 0.80),
-used as one common test point. At it, Clef's acted answers are wrong 12 times in 78 (15%)
+used as one common test point. At it, Clef's acted answers are wrong 11 times in 78 (14%)
 instead of 4 in 90, all of them false accepts, and the same fixed rule now picks 0.90 for every
-model, which sends half of Clef's papers to review. All 12 of Clef's false accepts, and all 12 of
-Jev's, are papers the labellers marked low-confidence; 8 of Clef-flash's 11 are. Of Clef's 12, 7
+model, which sends half of Clef's papers to review. All 11 of Clef's false accepts, and all 11 of
+Jev's, are papers the labellers marked low-confidence; 7 of Clef-flash's 10 are. Of Clef's 11, 7
 use an LLM agent to get a result in another field, which the W48 labellers were told counts as
 NO (the gold README records that clarification for Set 3 only, and the models got the criterion
-without it); 3 are papers the two labelling passes split on, and 2 are benchmarks. On the 54
+without it); 2 are papers the two labelling passes split on, and 2 are benchmarks. On the 54
 high-confidence items, Clef and Jev make no error at 0.75 and Clef-flash makes 3. That is
 consistent with the gap sitting on the borderline of the relevance question, where the same
 agent labellers also set the confidence, more than in the ranking. Either way, a `hi` picked on
 one week shouldn't be deployed without a held-out check, and on W48 the Set 1 threshold didn't hold. The
 weekly paper triage therefore keeps its chat-model call until a second held-out week, a new labelled
 set like W48, confirms a threshold; W47, below, confirms 0.90. The W48 production run agreed with these
-labels on 83 of 100 (89 on Set 1). The run's own summary printed no ROC-AUC for this set (the
+labels on 84 of 100 (89 on Set 1). The run's own summary printed no ROC-AUC for this set (the
 check matched the set name `papers` only, fixed in the same change); the values above were
 recomputed from the run's per-item records with the workflow's own functions and seed.
 
@@ -778,7 +780,7 @@ The rule is read on Clef only: a `hi` is confirmed when Clef's acted answers at 
 5% of the time, with at least 20 acted, on W47 and on W48. **0.90 is confirmed**: on W47 Clef acts on
 66 papers with no error, on W48 on 50 with 2 wrong. 0.75 passes on W47 alone (3 wrong in 84, all
 false accepts on papers the labellers marked low-confidence; 2 are tagged `other_field`, one of
-those also a split between the two passes) but failed on W48 (12 in 78), so it is not confirmed. Without the 16
+those also a split between the two passes) but failed on W48 (11 in 78), so it is not confirmed. Without the 16
 `other_field` items, Clef makes 1 error in 73 acted at 0.75 and none in 61 at 0.90. Ranking held
 again, every model's ROC-AUC above its W48 value. The threshold the fixed rule picks did not hold
 still: for Clef it was 0.75 on W40, 0.90 on W48 and 0.70 on W47, so one week's pick is not a setting.

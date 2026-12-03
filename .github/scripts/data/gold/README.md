@@ -189,19 +189,22 @@ full-text redo, pass 2 after its full-text redo. Neither saw the other's labels.
 | | count |
 |---|---|
 | Total | 100 |
-| Labelled relevant (YES) | 50 |
-| Labelled irrelevant (NO) | 50 |
+| Labelled relevant (YES) | 51 |
+| Labelled irrelevant (NO) | 49 |
 | High confidence | 54 |
 | Low confidence | 46 |
 
 **Agreement:** 94 / 100 (Cohen's κ 0.88). The six splits (`2611.32196`, `2611.32285`,
 `2611.33808`, `2611.34112`, `2611.34181`, `2611.34656`) were reconciled to **NO** by the
 criterion's tie-break, as for Set 1, each with `confidence: "low"` and a rationale noting the split.
+One of them, `2611.34656`, is now YES: the owner's spot-check (plan 0020 row 13-A8, 2026-12-03) re-read
+18 low-confidence and split items blind to their labels, proposed 11 changes, and the owner confirmed only
+this one. It keeps `confidence: "low"`, since the two passes still disagree.
 On agreed items the pass 1 confidence and rationale are kept.
 
 **Observed, for context only (compared after labelling):** these labels agree with the W48
-production run on 83/100 of the pool. 16 are papers production accepted and this set labels NO; 1
-(`2611.31883`) is the reverse. Production accepted 65 of 100 and this set labels 50 YES, so the
+production run on 84/100 of the pool. 15 are papers production accepted and this set labels NO; 1
+(`2611.31883`) is the reverse. Production accepted 65 of 100 and this set labels 51 YES, so the
 class balance differs from Set 1 (77 YES). Per-model results on this set (plan 0020 row N130) are in
 [`system-1-decision-models-landscape.md`](../../../../docs/non-cc/reference/system-1-decision-models-landscape.md).
 
