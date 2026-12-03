@@ -68,7 +68,7 @@ The API index also lists `/v1/memory_stores`, `/v1/dreams`, `/v1/deployments` an
 
 | Topic | Owner section |
 |---|---|
-| Memory stores (separate beta header `agent-memory-2026-07-22`) and dreaming | [CC-memory-system-analysis.md § Enterprise Agent Memory Beyond CC](../context-memory/CC-memory-system-analysis.md#enterprise-agent-memory-beyond-cc) |
+| Memory stores and dreaming | [CC-memory-system-analysis.md § Enterprise Agent Memory Beyond CC](../context-memory/CC-memory-system-analysis.md#enterprise-agent-memory-beyond-cc) |
 | Pricing: tokens plus USD0.08 per session-hour while `running` | [CC-session-cost-analysis.md § Price Modifiers](../sessions/CC-session-cost-analysis.md#price-modifiers-exposed-by-the-usage-object) ([pricing]) |
 | Fast mode on Managed Agents | [CC-fast-mode-analysis.md § Platform availability](../configuration/CC-fast-mode-analysis.md#platform-availability-read-2026-11-08-cc-layer-re-read-2026-11-17) |
 | Agent lifecycle beyond a Claude Code session | [CC-managed-settings-fleet-analysis.md § Fleet scope](../configuration/CC-managed-settings-fleet-analysis.md#fleet-scope-what-this-doesnt-give-you) |
@@ -121,7 +121,7 @@ no ZDR (outside self-hosted Legacy ZDR) or HIPAA eligibility, and Microsoft Foun
 | [Docs llms.txt][llms-txt] | Endpoint list (read 2026-12-03) |
 
 [overview]: https://platform.claude.com/docs/en/managed-agents/overview
-[launch]: https://claude.com/blog/claude-managed-agents
+[launch]: https://claude.com/resources/articles/claude-managed-agents
 [environments]: https://platform.claude.com/docs/en/managed-agents/environments
 [tools]: https://platform.claude.com/docs/en/managed-agents/tools
 [multiagent]: https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration
