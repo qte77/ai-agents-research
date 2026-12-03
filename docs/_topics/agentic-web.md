@@ -11,6 +11,8 @@ sites identify, admit and charge agents. Pointers only; see [the hub index](READ
 | [browser-agents-landscape.md § Claude in Chrome vs DevTools MCP vs Playwright MCP](../non-cc/agents/browser-agents-landscape.md#claude-in-chrome-vs-devtools-mcp-vs-playwright-mcp) | Claude in Chrome vs Chrome DevTools MCP vs Playwright MCP | non-cc |
 | [browser-agents-landscape.md § WebMCP](../non-cc/agents/browser-agents-landscape.md#webmcp) | WebMCP: W3C community-group draft, Chrome and Edge origin trials | non-cc |
 | [browser-agents-landscape.md § Hosted agent browsers](../non-cc/agents/browser-agents-landscape.md#hosted-agent-browsers) | Hosted agent browsers | non-cc |
+| [browser-agents-landscape.md § Record-and-replay and self-healing automation](../non-cc/agents/browser-agents-landscape.md#record-and-replay-and-self-healing-automation) | Record a browser task once, replay it without model calls, and repair it when the page changes (Stagehand, workflow-use, Skyvern, Playwright test agents) | non-cc |
+| [browser-agents-landscape.md § QA and exploratory-testing agents](../non-cc/agents/browser-agents-landscape.md#qa-and-exploratory-testing-agents) | Hosted agents that write and maintain end-to-end tests (QA Wolf, Momentic) | non-cc |
 | [CC-chrome-extension-analysis.md](../cc-native/plugins-ecosystem/CC-chrome-extension-analysis.md) | Claude in Chrome: mechanics, safety, when to use it | cc-native |
 | [CC-community-skills-landscape.md § Browser Automation Architecture](../cc-community/CC-community-skills-landscape.md#browser-automation-architecture) | A community browse daemon using accessibility-tree snapshots | cc-community |
 
