@@ -207,8 +207,8 @@ Overlaps the record-and-replay and QA-agent material in the browser-agents doc; 
 - **Sonar Vortex** — Sonar's June 2026 [post][sonar-vortex] describes a graph navigation engine, reached through the SonarQube CLI
   and MCP server, that lets an agent ask structural questions (callers, implementations, references) in Java, Python, JavaScript/TypeScript,
   C# and Rust instead of text search. Vendor claim, with a method: the post's per-experiment table lists runs on public repositories
-  at Opus 4.8 prices, with mean cost deltas from -36% (Apache Commons Collections refactor) down to -4% (AssertJ), so "up to 36%"
-  is the best case on navigation-heavy refactors, and the post itself says tasks where navigation is not the constraint gain nothing
+  at Opus 4.8 prices, with mean cost deltas from -36% (Apache Commons Collections BloomFilter refactor) to +5% (QuartzNET, which the post
+  says three heavy edit-and-build runs inflated; median -20%), so "up to 36%" is the best case on navigation-heavy refactors, and the post itself says tasks where navigation is not the constraint gain nothing
   (read 2026-12-03). The product is commercial; licensing was not checked.
 - **Hex-Rays IDA MCP** — the vendor's official [MCP server][ida-mcp] for IDA (MIT, 1,720 stars, requires IDA 9.4 or higher with idalib)
   (read 2026-12-03). Its [announcement post][ida-post] says it uses a code-mode design in which the agent writes IDAPython, and reports about

@@ -109,8 +109,9 @@ the vendors' words and are not independently verified.
 
 ## CUA-S1: small decision models from Cua
 
-[Cua][cua] (`trycua/cua`, MIT, 33,797 stars, `gh api` read 2026-12-03) is an open computer-use infrastructure repository (driver, local VMs,
-shared "Spaces"). Its README also presents **CUA-S1**, a family of small, specialised "System 1" models for fast, bounded GUI
+[Cua][cua] (`trycua/cua`, 33,797 stars, `gh api` read 2026-12-03) is a computer-use infrastructure repository (driver, local VMs,
+shared "Spaces"); its README's Licensing section puts the SDK, CLI and daemon under MIT, but Cua Spaces and Cua Driver Bench
+are source-available under FSL-1.1-MIT. Its README also presents **CUA-S1**, a family of small, specialised "System 1" models for fast, bounded GUI
 decisions such as which value belongs in a form field. Its benchmark, `libs/cua-bench-s1`, is narrow: a model scores a closed,
 pre-enumerated set of (element, action) options for one screen state, not open-ended task completion, so it is not comparable to
 the OSWorld numbers below. The README's results table (author-run, read 2026-12-03) shows `cua-s1-4b-0.2` leading on the hard

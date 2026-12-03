@@ -109,7 +109,7 @@ Hermes shares a category with products that give each agent its own computer and
 | [Rakazo][rakazo] | elie222 | Apache-2.0, 9,853 stars | Self-hosted "alternative to Grok Bot"; memory, routines, sandboxes (Docker/E2B/Daytona) (README, `gh api` 2026-11-26) |
 | [OpenMausBot][openmaus] | milind-soni | Apache-2.0 (`enterprise/` source-available), 28,081 stars | Local-first desktop chat over your `claude`/`codex`/`grok` CLIs; per-bot thread memory; permission broker (README) |
 | [Tucano][tucano] | eduwxyz | Apache-2.0, 467 stars | Desktop team of agents over installed harnesses (incl. Hermes, Claude Code); user-approvable memory, Model Context Protocol (MCP) gateway with approvals (README) |
-| [OpenBot][openbot] | CopilotKit | MIT (memory service separately licensed), 13,607 stars; the earlier OpenMuse/OpenFuse repo (`CopilotKit/openfuse`) says in its README that it is no longer maintained and was merged into OpenBot (read 2026-12-03) | See [AG-UI landscape](../protocols/ag-ui-protocol-landscape.md#openbot-copilotkit-governed-ai-coworker-template) (Agent-User Interaction Protocol) |
+| [OpenBot][openbot] | CopilotKit | MIT (memory service separately licensed), 14,535 stars; the earlier OpenFuse repo (`CopilotKit/openfuse`) says in its README that it is no longer maintained and was merged into OpenBot (read 2026-12-03) | See [AG-UI landscape](../protocols/ag-ui-protocol-landscape.md#openbot-copilotkit-governed-ai-coworker-template) (Agent-User Interaction Protocol) |
 | [Claude Duet][duet] | Anthropic | Hosted; no source release stated; research preview, waitlist for Pro/Max/Ultra in the US, India, Indonesia, Brazil and Japan (not Team or Enterprise) | Own cloud VM with browser; iOS and Android apps and claude.ai; reuses your Claude account memory, skills and connectors; morning brief; approvals before sending or paying (vendor page; [announcement][duet-news], announced 2026-10-21) |
 | [dots][dots] | OpenAI | Hosted in ChatGPT; no source release stated; first dot included in Pro and Business Premium | Announced 2026-09-29, beginning to roll out with more users planned; Enterprise users (including Edu and Healthcare) can try the beta; own cloud computer and browser; learns preferences over time (no routines stated); reached via ChatGPT apps, Slack, Teams (vendor post) |
 | [Cue][cue] | Manus | Not stated; apps for web, macOS, Windows, iOS and Android | Each agent gets its own email, phone number, wallet and computer, plus routines; chat via Apple Messages and WhatsApp; you control which actions need approval (FAQ); memory and pricing not stated (vendor page) |
@@ -119,11 +119,12 @@ Hermes differs by being self-improving (skill creation) and by larger adoption t
 ## Hermes Index (leaderboard)
 
 The Nous Research community portal hosts a [Hermes Index][hermes-index] page, described on the page as an opinionated index of agentic capability
-that runs inside Hermes Agent and reports task completion and cost per task across four suites; the headline view is
-"Hermes Bench" with an average score and average dollars per task per model (read 2026-12-03). Evidence level: vendor-run leaderboard, with
-no method page read; the top row shows Claude Opus 5.5 at 63.31 and $4.99, and that cost carries an asterisk the extracted page
-text does not explain, so treat the cost as provisional. Per-category counts are not cited here because the extracted figures
-did not reconcile. The name "Hermes" in the vLLM Semantic Router release names is unrelated to Nous Hermes.
+that runs inside Hermes Agent and reports task completion and cost per task across four suites; the page names the
+suites as Hermes Bench, TerminalBench 4, TerminalBench Science and SkillsBench, and shows an average Index score and average
+dollars per task per model (read 2026-12-03). Evidence level: vendor-run leaderboard, with
+no method page read; the top row shows Claude Opus 5.5 at a 63.31 Index score (76.73 on Hermes Bench alone) and $4.99 per
+task, a cost the page marks as provisional ("partial run or cost estimate, pending a full rerun"). Per-category counts are not cited here because the extracted figures
+did not reconcile. The vLLM Semantic Router README calls its v0.4 release "Hermes"; that project is unrelated to Nous Research.
 
 ## Adoption Decision
 

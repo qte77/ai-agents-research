@@ -70,7 +70,7 @@ compute. Apache-2.0, 6,609 stars; latest release `v0.5.0` ships container images
 plus bundled "virtual models" defined by versioned recipe files that you bind to your own models in a dashboard (`gh api`, release
 notes, read 2026-12-03). Evidence level: documented in the README and release notes; no routing-quality benchmark was read. It is a
 different project from [`aurelio-labs/semantic-router`](../../cc-community/CC-community-tooling-landscape.md), which that page
-lists separately, and its "Hermes" release name is unrelated to Nous Hermes.
+lists separately, and the "Hermes" name its README gives v0.4 is unrelated to Nous Research's Hermes Agent.
 
 ## When to Use What
 
