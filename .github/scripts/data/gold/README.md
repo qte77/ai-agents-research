@@ -258,7 +258,7 @@ The run tests two `hi` values for Clef (`clef:clef`, the model the weekly paper 
 the production setting, and 0.90, which the fixed rule picked on Set 3. A value is **confirmed** when
 Clef's acted answers at it (probability ≥ `hi` or ≤ 1 − `hi`) are wrong at most 5% of the time on this
 set, with at least 20 acted answers, and it also met that rule on Set 3. 0.75 failed on Set 3 (12
-wrong in 78), so only 0.90 can be confirmed. The result on all 100 items decides; the result without
+wrong in 78 when this rule was written; 11 after the 13-A8 relabel), so only 0.90 can be confirmed. The result on all 100 items decides; the result without
 the 16 `other_field` items is reported beside it for context. The other models run too and are
 reported, but the rule is read on Clef only. A confirmed value lets the owner decide whether the
 weekly paper triage drops its chat-model call; nothing changes on its own. The set is not in the
