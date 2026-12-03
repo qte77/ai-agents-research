@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-12-02
+updated: 2026-12-03
 validated_links_on: 2026-11-27
 ---
 
@@ -184,9 +184,11 @@ Moved here from the cc-community tooling landscape on 2026-11-19 (owner decision
   explicit control over retrieval, routing, memory, and generation" (both phrases quoted
   verbatim). Apache-2.0 (confirmed via `gh api`); 26,681★; latest release `v3.3.0` (2026-10-01).
   Its README still describes Python pipelines/components for RAG, semantic search, and agents, as
-  the original one-line entry did; "context-engineered" is new framing in the repo's own
-  description, not a verified architecture change — no release-notes diff was done to confirm
-  what, if anything, changed under that label.
+  the original one-line entry did. Update read 2026-12-03: the latest release is `v3.5.0` (2026-11-10), and the `v3.0.0` release notes
+  (read in full through their breaking-changes list) are the substantive change: `Pipeline` and `AsyncPipeline` merged into one class,
+  legacy Generators removed in favour of Chat Generators, about 30 components moved to separately released integration packages,
+  and pipeline loading gated by a module allowlist ([`v3.0.0`][haystack-v3]). Versions 3.1 to 3.5 were not diffed.
+- **Pydantic AI realtime** — its [realtime docs][pai-rt] describe live speech-to-speech agents over one persistent connection, reusing the same tools, dependencies and instructions as text agents; the quickstart uses an OpenAI realtime extra. Documented only; no GA or beta status, Pydantic version or latency figure was read (read 2026-12-03).
 - [DSPy (Stanford)](https://github.com/stanfordnlp/dspy) — "programming, not prompting": modules + optimizers auto-tune prompts/weights; v3.1 (Jan 2026), Agenspy adds MCP/A2A.
 - [GEPA (gepa-ai)][gepa-repo] — reflective, Pareto-based optimizer for text parameters (prompts, code, configs) of an LLM system against a metric. An LLM reads full execution traces and feedback text to diagnose failures and propose edits; candidates that win on at least one validation instance form a Pareto frontier from which the next one is mutated. Paper: [arXiv:2507.19457][gepa-paper] (ICLR 2026 Oral per its arXiv page), which reports, on six tasks, +6% on average (up to +20%) over GRPO with up to 35x fewer rollouts and >10% over MIPROv2 (+12% on AIME-2025) — authors' own results (vendor claim, arXiv v2 page read 2026-11-22, not independently reproduced here). Relation to DSPy: [`dspy.GEPA`][gepa-dspy] is a DSPy optimizer that depends on the separate `gepa` package (installed by default on Python below 3.15, per dspy.ai); the paper lists Omar Khattab among its authors (DSPy affiliation not checked here). MIT (LICENSE file); 7,534★, latest release `v0.1.4` (2026-07-15), last push 2026-11-21 (`gh api` 2026-11-22). Passes the pruning filter (artifact, alive, adopted). The README lists 50+ production uses and a 90x-cheaper Databricks case; both are the repo's own claims, not checked at the linked posts.
 - [Restack](https://github.com/restackio) — event-driven, durable agent backend with task queues (Apache-2.0).
@@ -544,6 +546,8 @@ Strands Agents entry (§1) — first-party sources read 2026-11-11:
 | [`strands-agents/harness-sdk` repo][strands-repo] | README (providers, built-ins, Claude Code/Codex/Cursor plugin), `LICENSE.APACHE`, releases, PR #2618 (repository references switched to `harness-sdk`), archived `sdk-typescript`; `gh api` |
 | [Strands harness launch post][strands-harness-blog] | 2026-09-21 launch; self-reported cost/benchmark comparisons with Claude Code and Codex |
 | [`strands-agents/evals` repo][strands-evals] | Separate Apache-2.0 evaluation framework |
+| [Haystack `v3.0.0` release][haystack-v3] | Breaking changes of the 3.0 release, read 2026-12-03 |
+| [Pydantic AI realtime docs][pai-rt] | Realtime speech-to-speech support: one persistent connection, same tools and dependencies as text agents; no GA or beta status read, read 2026-12-03 |
 
 Runtype entry (§1) — first-party pages read 2026-09-24:
 
@@ -790,3 +794,5 @@ RAG and retrieval refresh (§7) — first-party pages read 2026-11-21:
 [fowler-pai]: https://martinfowler.com/articles/build-own-coding-agent.html
 [prismml-bonsai25]: https://prismml.com/news/bonsai-2-5-27b
 [prismml-bonsai25-hf]: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF
+[haystack-v3]: https://github.com/deepset-ai/haystack/releases/tag/v3.0.0
+[pai-rt]: https://pydantic.dev/docs/ai/realtime/
