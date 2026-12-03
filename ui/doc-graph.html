@@ -21,8 +21,14 @@
     .bar h1 { font-size: 1rem; margin-right: auto; }
     input { accent-color: var(--primary); } /* brand: no browser-default blue controls */
     .bar #build-info { color: var(--text-muted); font-size: 0.75rem; }
+    /* Search stays pinned at the top while the sidebar scrolls. */
+    .find {
+      position: sticky; top: calc(var(--unit) * -2); z-index: 2; background: var(--bg);
+      margin: calc(var(--unit) * -2) calc(var(--unit) * -2) var(--unit);
+      padding: calc(var(--unit) * 2) calc(var(--unit) * 2) var(--unit);
+    }
     #search {
-      display: block; width: 100%; box-sizing: border-box; margin-bottom: var(--unit);
+      display: block; width: 100%; box-sizing: border-box;
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
       border-radius: var(--radius-sm); padding: 4px 8px; font: inherit;
     }
@@ -39,11 +45,28 @@
     #info details.panel > summary { cursor: pointer; }
     #tl-window { font: inherit; font-size: 0.75rem; margin-bottom: 4px; }
     #info p { margin: 0 0 var(--unit); }
-    #hubs label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 2px 0; }
+    #hubs label, #filing label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 2px 0; }
     #hubs .all { font-weight: 600; color: var(--text); }
+    #hubs label .sw { flex: none; }
+    #hubs[data-mode]:not([data-mode="topic"]) .sw { visibility: hidden; }
+    .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .statsrow { display: flex; align-items: flex-start; gap: var(--unit); }
+    .statsrow #stats { flex: 1; margin: 0; }
+    details.help { position: relative; flex: none; }
+    details.help > summary {
+      cursor: pointer; list-style: none; width: 18px; height: 18px; line-height: 16px; text-align: center;
+      border: 1px solid var(--border); border-radius: 50%; font-size: 0.75rem; color: var(--text);
+    }
+    details.help > summary::-webkit-details-marker { display: none; }
+    details.help > p {
+      position: absolute; right: 0; top: 24px; z-index: 3; width: 240px; margin: 0; padding: var(--unit);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text);
+    }
+    .view h3 { font-size: 0.875rem; margin: var(--unit) 0 4px; color: var(--text); font-weight: 600; }
+    .grad { height: 8px; border-radius: 4px; margin: 4px 0; background: linear-gradient(to right, var(--border), var(--primary)); }
     .legend span { display: inline-flex; align-items: center; gap: 4px; margin-right: var(--unit); }
     .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
     .facet { margin: 0 0 var(--unit); }
     .facet h3 { font-size: 0.75rem; margin: 0 0 4px; color: var(--text); font-weight: 600; }
     .chips { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -83,24 +106,33 @@
   <div class="stage">
     <div id="graph" role="img" aria-label="Doc graph"></div>
     <aside id="info">
+      <div class="find">
+        <input id="search" type="search" placeholder="Find a doc… (Enter zooms)" aria-label="Find a doc" />
+      </div>
       <section id="detail" aria-live="polite" hidden></section>
-      <input id="search" type="search" placeholder="Find a doc… (Enter zooms)" aria-label="Find a doc" />
-      <p>Dots are docs, diamonds are topic hubs, the star is the hub index, lines are links between them. Click a node for its details
-        and a link to GitHub. Built from the docs on every deploy, without an LLM.</p>
-      <p id="stats"></p>
-      <details class="panel">
-        <summary>Colour by</summary>
-        <select id="colour-by" aria-label="Colour by"><option value="topic">topic hub</option><option value="folder">folder</option><option value="age">age</option></select>
+      <div class="statsrow">
+        <p id="stats"></p>
+        <details class="help">
+          <summary aria-label="About this graph" title="About this graph">?</summary>
+          <p>Dots are docs, diamonds are topic hubs, the star is the hub index, lines are links between them. Click a node for its details
+            and a link to GitHub. Built from the docs on every deploy, without an LLM.</p>
+        </details>
+      </div>
+      <details class="panel view">
+        <summary>View</summary>
+        <h3>Colour by</h3>
+        <div class="chips" id="colour-by" role="group" aria-label="Colour by">
+          <button type="button" class="chip" data-mode="topic" aria-pressed="true">topic hub</button>
+          <button type="button" class="chip" data-mode="folder" aria-pressed="false">folder</button>
+          <button type="button" class="chip" data-mode="age" aria-pressed="false">age</button>
+        </div>
         <p class="legend" id="legend"></p>
-      </details>
-      <details class="panel">
-        <summary>Filters</summary>
+        <h3>Filters</h3>
         <div id="facets"></div>
-      </details>
-      <details class="panel">
-        <summary id="tl-title">Timeline</summary>
+        <div class="facet"><h3 id="filing-title">Not in a topic hub</h3><div id="filing" role="group" aria-labelledby="filing-title"></div></div>
+        <h3 id="tl-title">Timeline</h3>
         <div class="facet">
-          <select id="tl-date" aria-label="Timeline date"><option value="updated">Updated</option><option value="created">Created</option></select>
+          <select id="tl-date" aria-label="Timeline date"><option value="created" selected>Created</option><option value="updated">Updated</option></select>
           <select id="tl-window" aria-label="Timeline span"><option value="90">last 90 days</option><option value="all">full history</option></select>
           <div id="timeline" role="group" aria-labelledby="tl-title"></div>
           <p id="tl-readout"><span id="tl-text">Click a bar, then another bar for a range.</span>
@@ -173,7 +205,7 @@
         hubIds.forEach(function (id, i) { topicColour[id] = ARC[i % ARC.length]; });
         var mode = "folder"; // switched to "topic" once the filters exist (end of render)
         // The date the timeline and the age colour use: "updated" or "created".
-        var dateKey = "updated", newest = "", oldest = "";
+        var dateKey = "created", newest = "", oldest = "";
         function mix(a, b, t) { // two #rrggbb tokens, t in [0, 1]
           var out = "#";
           for (var i = 1; i < 7; i += 2) {
@@ -236,9 +268,9 @@
         var legend = document.getElementById("legend");
         function buildLegend() {
           legend.textContent = "";
-          var items = mode === "topic"
-            ? hubIds.filter(hubShown).map(function (id) { return [hubLabel(data.nodes.filter(function (n) { return n.id === id; })[0]), topicColour[id]]; })
-              .concat([["no hub", token("--text-muted")]])
+          legend.hidden = mode === "topic"; // topic colours are keyed by the swatches on the hub checkboxes
+          if (mode === "age" && newest) { legend.appendChild(el("div")).className = "grad"; }
+          var items = mode === "topic" ? []
             : mode === "age"
               ? (newest ? [["oldest " + oldest, token("--border")], ["newest " + newest, token("--primary")]] : [])
                 .concat([["no date", token("--text-muted")]])
@@ -265,7 +297,8 @@
         var checked = {};
         var boxes = [];
         var panel = document.getElementById("hubs");
-        function box(key, text, cls, why, on) {
+        var filingPanel = document.getElementById("filing");
+        function box(key, text, cls, why, on, into, swatch) {
           var label = el("label"), input = el("input");
           if (why) { label.title = why; }
           input.type = "checkbox";
@@ -273,15 +306,16 @@
           input.dataset.key = key;
           if (cls) { label.className = cls; }
           label.appendChild(input);
+          if (swatch) { var sw = el("i"); sw.className = "sw"; sw.style.background = swatch; label.appendChild(sw); }
           label.appendChild(document.createTextNode(text));
-          panel.appendChild(label);
+          (into || panel).appendChild(label);
           return input;
         }
         var all = box("", "Select all", "all");
-        hubs.forEach(function (h) { checked[h.id] = true; boxes.push(box(h.id, hubLabel(h))); });
+        hubs.forEach(function (h) { checked[h.id] = true; boxes.push(box(h.id, hubLabel(h), "", "", true, panel, topicColour[h.id])); });
         FILING.forEach(function (f) {
           checked[f[0]] = false; // docs in no hub start hidden; tick to show them
-          boxes.push(box(f[0], f[1] + " (" + (count[f[0]] || 0) + ")", "", f[2], false));
+          boxes.push(box(f[0], f[1] + " (" + (count[f[0]] || 0) + ")", "", f[2], false, filingPanel));
         });
 
         // Facet chips (status, doc type, platform): OR within a group, AND across groups and with
@@ -542,7 +576,7 @@
           // Reason: bar spans depend on the date, so a set range is cleared (buildTimeline resets it).
           buildTimeline(document.getElementById("tl-window").value);
         }
-        useDate("updated");
+        useDate("created");
         document.getElementById("tl-date").addEventListener("change", function (ev) {
           useDate(ev.target.value);
           paintRange();
@@ -553,7 +587,7 @@
         });
         clear.addEventListener("click", function () { range = null; paintRange(); });
         paintRange();
-        panel.addEventListener("change", function (ev) {
+        function onBox(ev) {
           var t = ev.target;
           if (t === all) {
             boxes.forEach(function (b) { b.checked = all.checked; checked[b.dataset.key] = all.checked; });
@@ -561,7 +595,9 @@
             checked[t.dataset.key] = t.checked;
           }
           applyFilter();
-        });
+        }
+        panel.addEventListener("change", onBox);
+        filingPanel.addEventListener("change", onBox);
 
         // Seed before the network exists so the invisible pre-layout (stabilization) starts clustered.
         seedLayout();
@@ -597,9 +633,15 @@
           });
           search.dispatchEvent(new Event("input"));
           buildLegend();
+          panel.dataset.mode = mode;
+          Array.prototype.forEach.call(document.querySelectorAll("#colour-by .chip"), function (b) {
+            b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+          });
         };
-        document.getElementById("colour-by").addEventListener("change", function (ev) {
-          mode = ev.target.value;
+        document.getElementById("colour-by").addEventListener("click", function (ev) {
+          var b = ev.target.closest(".chip");
+          if (!b) { return; }
+          mode = b.dataset.mode;
           recolour();
         });
 
