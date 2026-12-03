@@ -3,7 +3,7 @@ title: AIDE² — Weco AI's Recursive Self-Improvement Experiment
 source: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
 purpose: Analysis of Weco AI's AIDE2 experiment, where an outer-loop agent rewrote the inner AIDE research agent's code over 100 iterations, with related recursive self-improvement papers as comparison points.
 created: 2026-09-24
-updated: 2026-11-27
+updated: 2026-12-03
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -502,6 +502,39 @@ lesson distillation in Harness² above; whether the two combine is our speculati
 Not rubric-scored; kept out of the harness search results table, because its numbers are paired
 differences between continuation strategies, not scores comparable with the other rows.
 
+## PrimeScientist — Allocating Effort Across Research Attempts (added 2026-12-03)
+
+[arXiv 2609.17846][primescientist] ("PrimeScientist: Strategic Allocation of Research Effort in Autonomous
+Research," Yu, Bai, Sun, Miao, Anand, Luo, Zhou, Wang; v1 2026-09-15) starts from the point that research
+agents can propose more directions than a budget allows, and each attempt consumes resources. It treats
+"how much effort to put where" as a sequential decision problem in which the remaining budget steers the
+policy. The method keeps an executable plan tree holding competing plans and their outcomes across attempts,
+and an adaptive Monte Carlo tree search (MCTS) policy balances exploration and exploitation using experimental
+feedback plus remaining resources. Author-reported (abstract, read 2026-12-03): across 12 AI research tasks
+it improves average reward by 10.3% with 50.6% fewer attempts than AutoResearch under the same budget;
+evaluation also spans systems and code optimization and machine-learning-engineering tasks.
+
+Where it sits: like [MIRA](#mira-meta-reasoning-for-long-horizon-research-agents-added-2026-10-09), a
+controller above the research loop, but its lever is resource allocation (tree search over attempts under
+a budget) rather than choosing the next investigation. Code and data: [Henri-XYu02/PrimeScientist][primescientist-repo],
+MIT, 4 stars, last push 2026-09-17 (`gh api` 2026-12-03); the abstract page's comment field links the same
+code. Not independently reproduced.
+
+## Self-Organizing Agent Teams — Learned Team Strategies (added 2026-12-03)
+
+[arXiv 2609.22682][sat] ("Self-Organizing Agent Teams Learn to Reason Together," Pappu, Suzgun, Kwon,
+Bianchi, El, Kochenderfer, Cao, Zou; v1 2026-09-19) keeps a team of agents fixed and learns, from prior
+collaborations, reusable strategies for roles, conversation phases, participation and information flow
+(Self-Organizing Agent Teams, SAT). What improves is the team's organization, not the weights or code of any
+member, which is a different rung from the harness and agent-code rows above. Author-reported (abstract,
+read 2026-12-03): strategies learned from 15 mathematics and 25 graduate-level knowledge problems transfer
+unchanged to unseen benchmarks; across five mathematics and physics benchmarks teams average 66.7% accuracy
+against 48.8% for their strongest member, 58.7% for compute-matched inference by that member and 59.0% for a
+perfect router over independent answers. Across eight benchmarks, improvement over the strongest member
+correlates with "demonstrability" (whether a team can tell correct reasoning from incorrect), Spearman
+ρ=0.90, p=0.005. No code link: the abstract page's Comments field reads only "Preprint" and the PDF text has no
+repository link (checked 2026-12-03).
+
 ## Meta-levels: what is being optimized (added 2026-11-27)
 
 The per-method sections here and in [moss-self-evolving-agent-analysis.md][moss] sit at the top of a
@@ -625,6 +658,8 @@ rows are **not comparable with each other**; read each row against its own basel
 | [arXiv 2611.06254 abstract page and HTML version][harnessflow] | Title, authors, submission date (2026-11-04), abstract figures, Table 1 means, executor and refiner models, five-run protocol, code "will be released" — accessed 2026-11-18 |
 | [arXiv 2611.23476 abstract page and HTML version][guard] | GUARD title, authors, submission date (2026-11-17), abstract; no code link in either page — read 2026-11-27 |
 | [arXiv 2611.18856 abstract page and HTML version][sim] | SIM title, authors, submission date (2026-11-13), abstract, CRSI definition, 9-of-10 count and limitations note; no code link — read 2026-11-27 |
+| [arXiv 2609.17846 abstract page][primescientist] · [repo][primescientist-repo] | PrimeScientist method and abstract-reported results; MIT, stars and last push via `gh api` (2026-12-03) |
+| [arXiv 2609.22682 abstract page and PDF][sat] | SAT method and abstract-reported results; no code link (2026-12-03) |
 | [Meta-level landmarks (MAML, learned optimizers, OPRO, Promptbreeder, TextGrad, DSPy, AlphaEvolve, AFlow, ADAS, STOP, Gödel Agent, DGM)][maml] | arXiv abstract pages (links in the Meta-levels table), read 2026-11-27: authors, year, method summary and each paper's own reported result |
 
 [blog]: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
@@ -690,3 +725,6 @@ rows are **not comparable with each other**; read each row against its own basel
 [godel-agent]: https://arxiv.org/abs/2410.04444
 [dgm]: https://arxiv.org/abs/2505.22954
 [skill-evolution]: ../frameworks/agent-skill-evolution-research-landscape.md
+[primescientist]: https://arxiv.org/abs/2609.17846
+[primescientist-repo]: https://github.com/Henri-XYu02/PrimeScientist
+[sat]: https://arxiv.org/abs/2609.22682
