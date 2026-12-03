@@ -239,8 +239,8 @@ corpus's own: shared, distributed context and skills.
 [fw7p]: ../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#agent-native-graph--hybrid-rag-platforms
 [ont]: ../non-cc/infrastructure/semantic-layers-data-catalog-landscape.md#agent-native-ontology-tools-2026-mcp-wave
 [leanrdf-x]: ../non-cc/infrastructure/semantic-layers-data-catalog-landscape.md#formal-ontologies--semantic-web
-[laya]: ../non-cc/reference/system-1-decision-models-landscape.md#laya-nandhakishorm
-[kev]: ../non-cc/reference/system-1-decision-models-landscape.md#kev-jaredpalmer
+[laya]: ../non-cc/reference/open-decision-models-landscape.md#laya-nandhakishorm
+[kev]: ../non-cc/reference/open-decision-models-landscape.md#kev-jaredpalmer
 [ccmem]: ../cc-native/context-memory/CC-memory-system-analysis.md#scored-on-the-agent-substrate-rubric
 [redis-ctx]: ../non-cc/context-memory/redis-iris-analysis.md#context-retriever
 [orgskills]: ../cc-native/agents-skills/CC-skills-adoption-analysis.md#organization-level-skill-provisioning-claude-team-and-enterprise

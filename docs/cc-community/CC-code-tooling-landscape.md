@@ -522,7 +522,7 @@ before native reads"). Aider's repo map and LSP tools were not tested. Code:
 [swe-grep]: https://cognition.com/blog/swe-grep
 [typesafe-jev-code]: https://docs.typesafe.ai/
 [skills-cli]: https://github.com/vercel-labs/skills
-[decision-models-landscape-code]: ../non-cc/reference/system-1-decision-models-landscape.md#tools-built-on-jev
+[decision-models-landscape-code]: ../non-cc/reference/open-decision-models-landscape.md#tools-built-on-jev
 [floorplan]: https://github.com/haydenschmitty/floorplan
 [archify]: https://github.com/tt-a1i/archify
 [understand-anything]: https://github.com/Egonex-AI/Understand-Anything

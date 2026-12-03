@@ -182,7 +182,7 @@ inspectable example of the sPTC pattern against a harness already tracked in thi
 [trb]: https://arxiv.org/abs/2608.23635
 [tool-disc]: https://arxiv.org/abs/2610.19068
 [cc-how]: https://code.claude.com/docs/en/how-claude-code-works
-[s1-tools]: ../reference/system-1-decision-models-landscape.md#tools-built-on-jev
+[s1-tools]: ../reference/open-decision-models-landscape.md#tools-built-on-jev
 [s1-gate]: ../reference/system-1-decision-models-landscape.md#3-tool-call-gating
 [m365]: ../agents/microsoft-agent-stack-analysis.md#computer-using-agents
 [grep-home]: ../../cc-community/CC-code-tooling-landscape.md#grep-vs-semantic-search-for-coding-agents
