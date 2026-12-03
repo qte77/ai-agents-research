@@ -268,8 +268,8 @@ which this section does not repeat.
 - **Use Case**: Separate why a long-horizon agent fails: from context length, from the input's data format, or from local task complexity
 - **Calculation**: Three controlled axes varied independently: context length (4K to 128K), input formatting, and local task complexity; accuracy is compared across each axis
 - **Strengths**: A controlled diagnostic rather than an end-to-end task, so a drop can be attributed to one axis
-- **Limitations**: Synthetic transduction tasks, open-weight models only; the paper's evaluation is not an agent-framework benchmark, and no code or dataset link was found
-- **Reference**: [Staying on Task: Testing the Foundations of Long-Horizon Agent Reliability][longtransduction] (Willette, Puvvada, Ginsburg, NVIDIA; arXiv 2609.38712, submitted 2026-09-30). No code link on the abstract page or in the PDF text (read 2026-12-03)
+- **Limitations**: Synthetic transduction tasks, open-weight models only; the paper's evaluation is not an agent-framework benchmark, and no code or dataset link was found (the paper says the data generator, verifier and evaluation scripts will be released on acceptance)
+- **Reference**: [Staying on Task: Testing the Foundations of Long-Horizon Agent Reliability][longtransduction] (Willette, Puvvada, Ginsburg, NVIDIA; arXiv 2609.38712, submitted 2026-09-30). No code link on the abstract page or in the PDF text; release promised on acceptance (read 2026-12-03)
 - **Headline results** (abstract, author-reported, not re-run here): drops of 62.8% when scaling context from 4K to 128K, 36.5% when varying input format and 39.9% when raising local task complexity. The abstract says seven open-weight models; the PDF body lists eight checkpoints, seven of which span the full grid (read 2026-12-03)
 - **Application**: Use it as a pre-check on the model behind a long-running agent, and report a drop per axis next to end-to-end task success
 
