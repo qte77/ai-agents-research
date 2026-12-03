@@ -2,20 +2,20 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-11-27
+updated: 2026-12-03
 validated_links_on: 2026-11-12
 status: assess
 ---
 
 ## What It Is
 
-Three 2026 research efforts on the *mechanics* of agent skills — how a skill is authored, tested,
+Five 2026 research efforts on the *mechanics* of agent skills — how a skill is authored, tested,
 evolved, or compiled — rather than how it is packaged or distributed (see
 [CC-community-skills-landscape.md](../../cc-community/CC-community-skills-landscape.md) and
 [CC-skills-adoption-analysis.md](../../cc-native/agents-skills/CC-skills-adoption-analysis.md) for the
 distribution side). SkillLift and Skill2Env were scored 2026-09-30 against the [agent substrate
-rubric][rubric]; Adaptive Skill Granularity (added 2026-11-12) is a batch-triage addition, not
-rubric-scored. None ships a Claude Code integration; they are general agent-harness research
+rubric][rubric]; Adaptive Skill Granularity (added 2026-11-12), CASD and EvolveTrade (both added 2026-12-03) are
+batch-triage additions, not rubric-scored. None ships a Claude Code integration; they are general agent-harness research
 (SkillLift's benchmarks, WildClawBench and SkillsBench, run on OpenClaw and OpenHands harnesses, not
 CC). Three paper-only entries were removed 2026-11-22 (see Not included).
 
@@ -90,6 +90,52 @@ self-reported, no independent replication found.
 
 Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
 
+## CASD — Coding-Agent Skill Distillation (added 2026-12-03)
+
+**Paper**: [arXiv:2609.26261][casd] — "Coding Agents are Strong Prompt Optimizers" (Singh, Gautam, Gupta,
+Mehrotra, Bakshi, Gulwani; cs.AI, v1 2026-08-13). No code link found: the abstract page's Comments field
+reads only "Preprint", and the PDF text has no repository link or release statement (checked 2026-12-03).
+
+Argues that the search loop of prompt optimizers (propose an edit, run fresh rollouts, score, keep what
+improves a validation metric) is unnecessary. Given only a static corpus of agent trajectories, an
+off-the-shelf coding agent writes and runs its own analysis code over the whole corpus, finds systematic
+failure modes, reads representative episodes, and distills behavioral rules into an optimized prompt in one
+offline pass; the authors call this CASD and name corpus-wide reflection scope as the key difference from
+batch-wise reflection. The authors' own results on four benchmarks (ALFWorld, τ²-bench retail and telecom,
+SpreadsheetBench-Verified), under matched data access: one pass beats [GEPA][gepa] (the reflective
+optimizer, covered in the infrastructure landscape)
+on three of four, beats the validation-gated search method SkillOpt on all four, and lifts the unoptimized
+baseline by 16.6 points on average versus 10.9 for GEPA and 5.3 for SkillOpt. They put one optimized prompt
+at about $1.60, over 22× cheaper than validation-gated search, and report CASD still ahead on two of four
+benchmarks when rivals get extra validation data and environment access (all read 2026-12-03, abstract
+page; self-reported, not independently replicated).
+
+Contrast with [SkillLift](#skilllift): that method pays oracle rollouts to keep a learned rubric honest,
+while CASD spends none and trusts the analysis pass, so its output has no held-out gate of its own.
+
+`subject: skills`
+
+Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
+
+## EvolveTrade — a policy agent rewrites a tool-use prompt (added 2026-12-03)
+
+**Paper**: [arXiv:2609.17632][evolvetrade] — "EvolveTrade: Experience-Driven Policy Refinement for
+Self-Evolving LLM Trading Agents" (Kim, Choi, Kang, Hwang; v1 2026-09-15). No code link on the abstract
+page (no Comments field), and none in the PDF text (checked 2026-12-03).
+
+Treats the system prompt of a tool-using trading agent as a text-parameterized policy. After each update
+interval a separate Policy Agent revises it from accumulated decision traces and realized portfolio
+feedback, with the backbone model frozen, and the revised prompt drives the next batch of decisions. The
+abstract reports that across several market regimes and two backbones it "often" improves Sharpe ratio and
+cumulative return over fixed-policy baselines, and that evolved policies shift toward more code-mediated
+analysis (read 2026-12-03; self-reported, backtest-style evaluation). The domain is finance, but the
+mechanism is the same as the skill-level loops above: the reusable procedure governing tool use is the
+thing being edited, with realized outcomes as the signal.
+
+`subject: skills`
+
+Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
+
 ## Cross-References
 
 - [docs/_topics/skills.md](../../_topics/skills.md) — topic hub pointer
@@ -116,6 +162,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [NVlabs/Skill2Env][skill2env] | README (fetched via GitHub contents API, 2026-09-30), Apache-2.0 license, repo metadata |
 | [Adaptive Skill Granularity (arXiv:2610.31461)][adaptive-skill] | Abstract and method summary (2026-11-12); the HTML version names the code repo (checked 2026-11-22) |
 | [Jayceon-3/Adaptive-Skill-Agent][adaptive-skill-repo] | Repo metadata (2026-11-22) |
+| [CASD (arXiv:2609.26261)][casd] | Abstract page and PDF text: method, benchmark results, cost, no code link (2026-12-03) |
+| [EvolveTrade (arXiv:2609.17632)][evolvetrade] | Abstract page and PDF text: method, results framing, no code link (2026-12-03) |
 | [Plan 0009][plan] | Lead list and rubric scope for this batch |
 
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
@@ -127,3 +175,6 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [harbor]: https://harborframework.com
 [adaptive-skill]: https://arxiv.org/abs/2610.31461
 [adaptive-skill-repo]: https://github.com/Jayceon-3/Adaptive-Skill-Agent
+[casd]: https://arxiv.org/abs/2609.26261
+[evolvetrade]: https://arxiv.org/abs/2609.17632
+[gepa]: agent-frameworks-infrastructure-landscape.md#2-llm-orchestration--routing
