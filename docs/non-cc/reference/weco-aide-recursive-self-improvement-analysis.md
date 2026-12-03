@@ -550,6 +550,17 @@ deviations overlap. The PDF's code button links [yiranwu0/behavioral-self-reward
 LICENSE; 0 stars, last push 2026-10-15, read 2026-12-03). Like ROFT and Sharpening Tax above, this acts on
 weights through post-training, not on the harness.
 
+## RSI-Anything — World Models Choose Actions and Training Data (added 2026-12-03)
+
+[arXiv 2610.13912][rsi-anything] ("RSI-Anything: Unlocking Recursive Self-Improvement with World Models," v1
+2026-10-09) is a domain-general self-improvement loop built on JEPA-Anything. A predictive world model guides
+which action to take and which data to learn from, and an updated policy and world-model pair is kept only if
+it passes compatibility checks. Author-reported: code-repair success rises from 26.3% to 31.2%, laboratory
+planning scores from 21.80% to 46.01% across five policy versions, and reaction optimisation reaches a 96.15%
+yield against 82.16% for Bayesian optimisation. Code: [Gen-Verse/RSI-Anything][rsi-anything-gh] (Apache-2.0
+per its LICENSE; 1,227 stars, last push 2026-10-13, read 2026-12-03). What improves between rounds is the
+policy and its world model, not the harness.
+
 ## Meta-levels: what is being optimized (added 2026-11-27)
 
 The per-method sections here and in [moss-self-evolving-agent-analysis.md][moss] sit at the top of a
@@ -677,6 +688,7 @@ rows are **not comparable with each other**; read each row against its own basel
 | [arXiv 2609.22682 abstract page and PDF][sat] | SAT method and abstract-reported results; no code link (2026-12-03) |
 | [arXiv 2610.12598 abstract page and PDF][bsr] | BSR method, affiliations (PDF title block) and Table 1 results (2026-12-03) |
 | [yiranwu0/behavioral-self-rewarding][bsr-gh] | Code repository linked from the PDF; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
+| [arXiv 2610.13912 abstract page][rsi-anything] · [repo][rsi-anything-gh] | RSI-Anything method and abstract-reported results; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
 | [Meta-level landmarks (MAML, learned optimizers, OPRO, Promptbreeder, TextGrad, DSPy, AlphaEvolve, AFlow, ADAS, STOP, Gödel Agent, DGM)][maml] | arXiv abstract pages (links in the Meta-levels table), read 2026-11-27: authors, year, method summary and each paper's own reported result |
 
 [blog]: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
@@ -747,3 +759,5 @@ rows are **not comparable with each other**; read each row against its own basel
 [sat]: https://arxiv.org/abs/2609.22682
 [bsr]: https://arxiv.org/abs/2610.12598
 [bsr-gh]: https://github.com/yiranwu0/behavioral-self-rewarding
+[rsi-anything]: https://arxiv.org/abs/2610.13912
+[rsi-anything-gh]: https://github.com/Gen-Verse/RSI-Anything

@@ -4,7 +4,7 @@ purpose: Survey of Vision Language Models, local runtimes, image token math, and
 status: research
 platform_scope: [claude-code]
 created: 2026-04-11
-updated: 2026-11-26
+updated: 2026-12-03
 validated_links_on: 2026-06-26
 ---
 
@@ -31,7 +31,7 @@ The following models are the main candidates for local-VLM workflows on develope
 
 Licenses differ — LFM2-VL-3B in particular uses Liquid AI's own "LFM Open License v1.0", not Apache-2.0. Verify license terms on the model card before production use.
 
-**Long-document OCR / document parsing (edge of scope).** [baidu/Unlimited-OCR][unlimited-ocr] (MIT) targets *one-shot long-horizon parsing* — multi-page documents and PDFs in a single inference pass (32K-token context; `gundam`/`base` modes; HF Transformers + SGLang; OpenAI-compatible streaming), building on DeepSeek-OCR. [opendatalab/MinerU][mineru] (MinerU Open Source License, Apache-2.0-based) is the broader sibling — PDFs/DOCX/PPTX/XLSX/images → LLM-ready Markdown/JSON *for agentic workflows* (dual VLM + OCR engines, 109 languages, formulas→LaTeX, tables→HTML), shipping a Model Context Protocol (MCP) server usable from Claude Desktop/Cursor plus LangChain/LlamaIndex integrations. Both are document-parsing tools rather than screen-context VLMs, so they sit at the edge of this doc's scope — noted here for the visual-OCR-subagent routing pattern below. Deeper scraping / document-extraction tooling lives in this repo's single-source-of-truth catalog, [web-scraping-extraction-landscape.md](../non-cc/infrastructure/web-scraping-extraction-landscape.md).
+**Long-document OCR / document parsing (edge of scope).** [baidu/Unlimited-OCR][unlimited-ocr] (MIT) targets *one-shot long-horizon parsing* — multi-page documents and PDFs in a single inference pass (32K-token context; `gundam`/`base` modes; HF Transformers + SGLang; OpenAI-compatible streaming), building on DeepSeek-OCR. Both model cards list 3B parameters and MIT. The v1 card ([Unlimited-OCR][unlimited-ocr-hf], released 2026-06-22) adds a vLLM recipe and reports about 5.0 million downloads in the last month. [Unlimited-OCR-2][unlimited-ocr-2-hf] (released 2026-10-27; the card names its attention method SR-SWA) recommends SGLang for serving and reports a ParseBench-2 overall score of 64.39, against a ParseBench mean of 46.17 on the v1 card; the two benchmark versions differ, so the numbers are not directly comparable (both cards read 2026-12-03, vendor-reported). [opendatalab/MinerU][mineru] (MinerU Open Source License, Apache-2.0-based) is the broader sibling — PDFs/DOCX/PPTX/XLSX/images → LLM-ready Markdown/JSON *for agentic workflows* (dual VLM + OCR engines, 109 languages, formulas→LaTeX, tables→HTML), shipping a Model Context Protocol (MCP) server usable from Claude Desktop/Cursor plus LangChain/LlamaIndex integrations. Both are document-parsing tools rather than screen-context VLMs, so they sit at the edge of this doc's scope — noted here for the visual-OCR-subagent routing pattern below. Deeper scraping / document-extraction tooling lives in this repo's single-source-of-truth catalog, [web-scraping-extraction-landscape.md](../non-cc/infrastructure/web-scraping-extraction-landscape.md).
 
 ## Local VLM Runtimes
 
@@ -135,7 +135,7 @@ This doc covers feeding screens to a VLM for context, not agents that act on the
 | ------ | ------- |
 | [Anthropic vision documentation][anthropic-vision] | Token formula, resize thresholds, format support, recommended sizes, cost tables |
 | Model cards listed in the Small VLM Landscape table above | Parameter counts, licenses, release dates, benchmark scores |
-| [baidu/Unlimited-OCR][unlimited-ocr] | Long-document OCR VLM — one-shot multi-page/PDF parsing (MIT) |
+| [baidu/Unlimited-OCR][unlimited-ocr] · [v1 model card][unlimited-ocr-hf] · [v2 model card][unlimited-ocr-2-hf] | Long-document OCR VLM — one-shot multi-page/PDF parsing (MIT); v2 release date, serving options, benchmark scores, downloads (read 2026-12-03) |
 | [opendatalab/MinerU][mineru] | Document (PDF/Office/image)→Markdown/JSON extraction for agentic workflows; MCP server (Claude Desktop/Cursor) |
 | [llama.cpp][llamacpp], [llama-cpp-python][llamacpp-py], [Ollama][ollama], [MLX][mlx] | Runtime capability and VLM support |
 | [python-mss][python-mss], [Peekaboo][peekaboo] | Screen capture primitives |
@@ -153,6 +153,8 @@ This doc covers feeding screens to a VLM for context, not agents that act on the
 [paddleocr-vl]: https://huggingface.co/PaddlePaddle/PaddleOCR-VL
 [glm-ocr]: https://huggingface.co/zai-org/GLM-OCR
 [unlimited-ocr]: https://github.com/baidu/Unlimited-OCR
+[unlimited-ocr-hf]: https://huggingface.co/baidu/Unlimited-OCR
+[unlimited-ocr-2-hf]: https://huggingface.co/baidu/Unlimited-OCR-2
 [mineru]: https://github.com/opendatalab/MinerU
 [llamacpp]: https://github.com/ggml-org/llama.cpp
 [llamacpp-py]: https://github.com/abetlen/llama-cpp-python

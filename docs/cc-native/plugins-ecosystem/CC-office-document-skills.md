@@ -2,7 +2,7 @@
 title: Office Document Skills & MCP Servers
 purpose: Ecosystem analysis of document generation/manipulation capabilities — Anthropic official skills, knowledge-work plugins, community skills, and MCP servers for docx, xlsx, pptx, and pdf.
 created: 2026-03-26
-updated: 2026-11-26
+updated: 2026-12-03
 validated_links_on: 2026-09-24
 status: research
 ---
@@ -58,6 +58,17 @@ These are the production skills powering Claude.ai, Cowork, and the Skills API. 
 **Install**: `claude plugin marketplace add anthropics/knowledge-work-plugins`
 
 **Key insight**: These plugins combine document skills with domain expertise — the Finance plugin doesn't just create spreadsheets, it knows accounting conventions (journal entry format, P&L structure, reconciliation workflows). Serves both Cowork and Claude Code.
+
+### claude-for-legal (Anthropic)
+
+[anthropics/claude-for-legal][legal] (Apache-2.0 per its LICENSE; 10,157 stars, last push 2026-11-30, read 2026-12-03) is a separate Anthropic marketplace, "A suite of plugins for legal workflows". Its `marketplace.json` lists 13 plugins: one per practice area (commercial, privacy, product, corporate, employment, regulatory, AI governance, litigation, IP), plus `law-student`, `legal-clinic`, `legal-builder-hub` and `cocounsel-legal`. `commercial-legal` alone has 12 skills, among them NDA review, SaaS MSA review, vendor-agreement review, amendment history, renewal tracking and an escalation flagger. The Legal plugin in the table above covers the same domain in a single plugin.
+
+## Adjacent: Claude Motion and Dashboards (claude.ai, beta)
+
+Not document skills, but office-output features in claude.ai next to them (Anthropic [article][motion-article] and [support page][motion-support], both dated 2026-10-08, read 2026-12-03):
+
+- **Claude Motion** turns content into short animated explainers; the article's examples are an all-hands explainer, an animated board-deck chart and a customer onboarding walkthrough. Beta on Team and Enterprise. Owners turn it on under Organization settings > Artifacts (on by default for Team, off for Enterprise). Each animation is code rather than the output of a video model ("It doesn't use a video generation model."), so a word, number or timing can be changed directly; export is MP4. Users ask for an animation in chat or pick Motion from the Output menu; the article also shows `/motion` in the message box.
+- **Dashboards** builds a live dashboard from a plain-language question over a connected data platform (BigQuery, Databricks, Snowflake and others) or a CRM such as Salesforce, and keeps it current as the data changes; clicking a number shows its query. Beta on paid plans.
 
 ## Layer 3: Community CC Skills
 
@@ -131,6 +142,8 @@ For the Python-library landscape behind office-document generation (python-docx,
 |---|---|
 | [Anthropic skills][skills] | Official built-in document skills |
 | [Knowledge-work plugins][kw] | 18 business domain plugins |
+| [claude-for-legal][legal] | 13 legal plugins (`marketplace.json`), `commercial-legal` skills; licence, stars and push date via the GitHub API (2026-12-03) |
+| [Dashboards and Motion article][motion-article] · [Claude Motion support page][motion-support] | Motion and Dashboards: plans, beta status, admin setting, code-based animation, MP4 export (2026-12-03) |
 | [claude-office-skills][office] | Community OOXML editing skills (maintainer now redirects to anthropics/skills) |
 | [ade-document-processing-skills][ade-skills] | Vendor (LandingAI) agent skills for its ADE document-extraction API |
 | [Office-Word-MCP-Server][word] | Word document MCP server (archived) |
@@ -140,6 +153,9 @@ For the Python-library landscape behind office-document generation (python-docx,
 
 [skills]: https://github.com/anthropics/skills
 [kw]: https://github.com/anthropics/knowledge-work-plugins
+[legal]: https://github.com/anthropics/claude-for-legal
+[motion-article]: https://claude.com/resources/articles/dashboards-and-motion
+[motion-support]: https://support.claude.com/en/articles/17454997-get-started-with-claude-motion
 [office]: https://github.com/tfriedel/claude-office-skills
 [ade-skills]: https://github.com/landing-ai/ade-document-processing-skills
 [word]: https://github.com/GongRzhe/Office-Word-MCP-Server
