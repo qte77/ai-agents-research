@@ -239,5 +239,5 @@ The lead then:
 | N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens `#544` and names the format; the list ships here |
 | N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | data | Site named: `qte77.github.io` (owner 2026-12-02). Built once ajoa ships the aggregates with its minimum-n rule |
 | ~~N133~~ | ~~MCP gateways as a category in the routers and gateways landscape~~ | agent | Shipped 2026-12-02: seven gateways with licence, stars and release read via `gh api`; MetaMCP (archived) and Microsoft MCP Gateway (930 stars) in Not included; hub rows in plugins and security |
-| N134 | Record-and-replay and QA-agent sections in the browser agents landscape | agent | Stagehand, workflow-use, Skyvern and Playwright test agents, plus QA Wolf and Momentic, merged with hub rows |
+| ~~N134~~ | ~~Record-and-replay and QA-agent sections in the browser agents landscape~~ | agent | Shipped 2026-12-03: record-and-replay section (Stagehand, workflow-use, Skyvern, Playwright test agents) and QA-agent section (QA Wolf, Momentic) in the browser agents landscape, with hub and index rows |
 | N135 | Terminal-native agent environments in the coding agents comparison | agent | Warp, Wave and iTerm2 rows plus a Not included table merged, with a harness hub row |
