@@ -14,7 +14,7 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N147 (N138–N141 are the batch-5 screenshot lanes; N142–N146 are batch 6, 2026-12-03).
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N148 (N138–N141 are the batch-5 screenshot lanes; N142–N147 are batch 6, 2026-12-03).
 
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
 N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
@@ -257,3 +257,4 @@ The lead then:
 | ~~N144~~ | ~~Drift-monitor anchors for the Agent 365, Entra Agent ID, E7, Copilot Search and certification pages~~ | owner | Shipped 2026-12-03 on the owner's go with the defaults: six anchors added (Agent 365 overview, Agent 365 EU Data Boundary, Agent 365 Frontier, Entra Agent ID, Copilot Search FAQ, AB-620 with a 2026-12-18 due date). The credential-retirement page was held out: its ms.date is frozen at 2021-03-31 and its quote is boilerplate, so the anchor could never fire |
 | ~~N145~~ | ~~Explain how the Microsoft products depend on each other, and Agent 365 end to end (owner ask 2026-12-03)~~ | agent | Shipped 2026-12-03: dependency table and Agent 365 walkthrough in the M365 Copilot analysis, Microsoft agent stack section |
 | ~~N146~~ | ~~Harness glossary: agent loop, tool calling, context management, checkpointing, permissions, sandboxing, guardrails (inbox_1 explainer lead, owner ask 2026-12-03)~~ | agent | Shipped 2026-12-03: agent loop and tool calling defined in our own words from Anthropic's docs (disciplines landscape § Harness building blocks); a Harness table in the glossary maps all seven terms to their owner sections; harness hub row |
+| ~~N147~~ | ~~Remaining inbox_1 leads from the reassessment (owner ask 2026-12-03)~~ | agent | Shipped 2026-12-03: AKV (agent-controlled KV drop) in the KV-cache serving landscape with a cost hub row; RSI-Anything in the recursive self-improvement analysis; claude-for-legal and the claude.ai Motion and Dashboards betas in the office-document skills doc with a plugins hub row; Unlimited-OCR-2 in the VLM landscape and Unlimited-OCR in the document OCR list. Dropped with reasons: Plandex (dormant), Argon (no product), Monid (young vendor; sibling-repo lead), Apple fm CLI (platform-locked, unconfirmed), pplx-embed-v2-late (niche), Self-Instructed CoT (no home), TreeFlex (no fit, no code); Wikidata search traces already indexed |
