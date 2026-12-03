@@ -1,6 +1,6 @@
 # ai-agents-research
 
-> Field research and feature analysis for AI coding agents — sandboxing, orchestration, plugins, community tooling, SDLC patterns.
+> Field research and feature analysis for AI agents and the platforms around them — coding agents, vendor agent stacks, protocols, memory and context, security and governance, with Claude Code covered in depth.
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Changelog](https://img.shields.io/badge/changelog-Keep_a_Changelog-blue.svg)](CHANGELOG.md)
@@ -12,13 +12,13 @@
 ## What
 
 A continuously-updated research catalog for making **adopt / defer / skip** decisions about AI
-coding agents and their ecosystems before building production systems on them. Every analysis
+agents, the platforms they run on and their ecosystems before building production systems on them. Every analysis
 follows one structure: **What it is → How it works → Adoption decision → Action items**.
 
-- **Claude Code (Anthropic-native)** — agents/skills, CI/sandboxing, context/memory, configuration, plugins, MCP connectors
-- **Non-CC agents & infrastructure** — JetBrains Air, DeerFlow, Goose, Codex, Devin, frameworks, orchestrators
-- **Community ecosystem** — skills, plugins, tooling, domain-specific CLAUDE.md patterns
-- **SDLC / lifecycle management** — agentic SDLC patterns, OSS ALM landscape
+- **Agents and agent platforms** — coding agents (JetBrains Air, DeerFlow, Goose, Codex, Devin), vendor agent stacks (Microsoft, AWS, Google Cloud, IBM, Oracle, Alibaba Cloud, Salesforce), orchestrators and frameworks
+- **Protocols, infrastructure, memory and knowledge** — agent protocols and interfaces, sandboxes and cloud agent platforms, context and memory, knowledge management
+- **Security, governance and lifecycle** — agent identity, vulnerabilities, evaluation, agentic SDLC patterns, OSS ALM landscape
+- **Claude Code in depth** — Anthropic-native features (agents/skills, CI/sandboxing, context/memory, configuration, plugins, MCP connectors) and the community ecosystem (skills, plugins, tooling, domain-specific CLAUDE.md patterns)
 - **Current focus: a shared, versioned, traceable agent substrate** — memory, ontology, graphs/RAG, context, skills, plugins, harness and long-running tasks, scored on one [rubric](docs/sdlc-lcm/agent-substrate-rubric.md) and synthesized into a [reference architecture](docs/sdlc-lcm/agent-substrate-reference-architecture.md)
 - **Cross-repo learnings** and an auto-generated cumulative index of agentic-AI papers
 - **Self-currency** — four cron monitors open triage PRs when upstream sources change
@@ -41,9 +41,10 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) for document standards and [`CHANGELOG.
 
 ## Why
 
-Make informed decisions about coding agents before committing production systems to them. The
-catalog tracks Claude Code, JetBrains Air, DeerFlow, Goose, Codex, Devin and others — plus the
-surrounding plugins, observability, SDLC patterns, and cross-repo learnings distilled from live
+Make informed decisions about AI agents and agent platforms before committing production systems
+to them. The catalog tracks coding agents such as Claude Code, JetBrains Air, DeerFlow, Goose, Codex
+and Devin, the vendor agent stacks enterprises build on, and the surrounding protocols, plugins,
+observability, security and SDLC patterns — plus cross-repo learnings distilled from live
 development across the qte77 ecosystem.
 
 ## Refs

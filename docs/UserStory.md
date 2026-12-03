@@ -1,8 +1,8 @@
 ---
 title: User Story - ai-agents-research
-purpose: User stories for systematic coding agent research, comparison, and feature triage
+purpose: User stories for systematic AI agent research, comparison, and feature triage
 created: 2026-03-22
-updated: 2026-11-09
+updated: 2026-12-03
 validated_links_on: 2026-11-21
 status: reference
 ---
@@ -13,15 +13,15 @@ status: reference
 
 ## Problem Statement
 
-The coding agent landscape evolves rapidly with frequent feature releases, new entrants, and changing capabilities. There is no systematic process to research, compare, and triage new agent features, leading to outdated assumptions and missed opportunities in downstream evaluation repos.
+The AI agent landscape (coding agents, vendor agent platforms and the tooling around them) evolves rapidly with frequent feature releases, new entrants, and changing capabilities. There is no systematic process to research, compare, and triage new agent features, leading to outdated assumptions and missed opportunities in downstream evaluation repos.
 
 ## Target Users
 
-AI researchers tracking coding agent capabilities and informing evaluation harness development.
+AI researchers tracking AI agent and agent-platform capabilities and informing evaluation harness development.
 
 ## Value Proposition
 
-Maintain a living knowledge base of coding agent capabilities, CC internals, and community patterns — enabling data-driven decisions about what to evaluate, adopt, or defer in downstream repos.
+Maintain a living knowledge base of AI agent and agent-platform capabilities, CC internals, and community patterns — enabling data-driven decisions about what to evaluate, adopt, or defer in downstream repos.
 
 ## User Stories
 
