@@ -288,9 +288,10 @@
         data.nodes.forEach(function (n) {
           if (!isHub(n) && !n.hubs.length) { count[n.filing] = (count[n.filing] || 0) + 1; }
         });
-        document.getElementById("stats").textContent = data.nodes.length + " docs (" +
-          FILING.map(function (f) { return (count[f[0]] || 0) + " " + f[1].toLowerCase(); }).join(", ") +
-          "), " + data.edges.length + " linked pairs.";
+        function fmt(k) { return k.toLocaleString("en-US"); }
+        var nDocs = data.nodes.filter(function (n) { return n.bucket !== "_topics"; }).length;
+        document.getElementById("stats").textContent = fmt(nDocs) + " docs · " +
+          fmt(data.nodes.filter(isHub).length) + " hubs · " + fmt(data.edges.length) + " links.";
 
         // Hub filter: one checkbox per hub, one per kind of doc in no hub, and "Select all".
         var hubs = data.nodes.filter(isHub);
