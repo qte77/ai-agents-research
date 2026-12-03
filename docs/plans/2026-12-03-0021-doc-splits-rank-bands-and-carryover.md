@@ -20,6 +20,10 @@ unshipped N154 lineage prototype). The suggestion to shrink the Microsoft 365 Co
 Results table out was not done: Results is 26 lines of a 1,078-line doc, so the premise was wrong.
 Next free row ID: N163.
 
+**Update 2026-12-03 (later):** N159 to N162 shipped: rank bands `#1255`, system-1 split `#1256`, monthly
+paper index `#1257`, release v0.33.0 `#1258`. The agent rows are done; the carried rows below wait on the
+owner or on data.
+
 **Next, in order:**
 
 1. **N159, rank-band age colours** in the doc graph (`ui/doc-graph.html`).
@@ -69,7 +73,7 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | ~~N159~~ | ~~Doc graph age colours by rank: five bands cut at distinct dates, legend entries show each band's date range (owner 2026-12-03)~~ | agent | Shipped: five rank bands cut at distinct dates; legend shows each band's dates and doc count; both themes checked |
 | ~~N160~~ | ~~Split the System 1 decision-models landscape into standalone docs, a pure move (owner 2026-12-03)~~ | agent | Shipped: open models, training, serving, tools and the paper moved to open-decision-models-landscape.md; eval results stay in the same-named file |
 | ~~N161~~ | ~~Paper index in monthly files, built by the generator (owner 2026-12-03)~~ | agent | shipped in this PR: index plus nine month files, same 2026 entries |
-| N162 | Release v0.33.0 (owner 2026-12-03) | agent | Done when the release PR merges after N159 to N161, or without N161 if it is not green |
+| ~~N162~~ | ~~Release v0.33.0 (owner 2026-12-03)~~ | agent | Shipped: v0.33.0 released (#1258) with N159 to N161 (#1255, #1256, #1257) |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02) | Owner has rebuilt the Codespace |
