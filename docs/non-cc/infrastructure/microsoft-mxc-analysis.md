@@ -53,7 +53,7 @@ The blog says agents and frameworks "already support MXC, including GitHub Copil
 
 - [nvidia-openshell-analysis.md](nvidia-openshell-analysis.md): NVIDIA's policy runtime, which the blog says is integrated into MXC.
 - [CC-sandboxing-analysis.md](../../cc-native/sandboxing/CC-sandboxing-analysis.md): Claude Code's own sandbox (Seatbelt, bubblewrap; no native Windows).
-- [microsoft-365-copilot-analysis.md § What each name is](../agents/microsoft-365-copilot-analysis.md#what-each-name-is): where MXC sits next to Microsoft's agent stack (Agent 365, Copilot Studio, Foundry, Project Opal's Windows 365 for Agents Cloud PC), with an [overview diagram](../agents/microsoft-365-copilot-analysis.md#overview-diagram-2026-12-03).
+- [microsoft-agent-stack-analysis.md § What each name is](../agents/microsoft-agent-stack-analysis.md#what-each-name-is): where MXC sits next to Microsoft's agent stack (Agent 365, Copilot Studio, Foundry, Project Opal's Windows 365 for Agents Cloud PC), with an [overview diagram](../agents/microsoft-agent-stack-analysis.md#overview-diagram-2026-12-03).
 
 ## Sources
 

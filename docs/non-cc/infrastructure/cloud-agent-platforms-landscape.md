@@ -68,11 +68,11 @@ subscription or your own model key; see [github-copilot-cli-analysis.md § Copil
 
 | Source | Content |
 |---|---|
-| [aws-agent-stack-analysis.md][aws], [google-cloud-agent-stack-analysis.md][gcp], [microsoft-365-copilot-analysis.md § Roles, identity and licences][azure], [oracle-cloud-agent-stack-analysis.md][oracle], [ibm-agent-stack-analysis.md][ibm], [alibaba-cloud-agent-stack-analysis.md][alibaba] | Per-cloud facts, each first-party checked 2026-11-20 with two falsification passes; every cell here condenses their "At a glance" tables |
+| [aws-agent-stack-analysis.md][aws], [google-cloud-agent-stack-analysis.md][gcp], [microsoft-agent-stack-analysis.md § Roles, identity and licences][azure], [oracle-cloud-agent-stack-analysis.md][oracle], [ibm-agent-stack-analysis.md][ibm], [alibaba-cloud-agent-stack-analysis.md][alibaba] | Per-cloud facts, each first-party checked 2026-11-20 with two falsification passes; every cell here condenses their "At a glance" tables |
 
 [aws]: ../agents/aws-agent-stack-analysis.md
 [gcp]: ../agents/google-cloud-agent-stack-analysis.md
-[azure]: ../agents/microsoft-365-copilot-analysis.md#roles-identity-and-licences
+[azure]: ../agents/microsoft-agent-stack-analysis.md#roles-identity-and-licences
 [oracle]: ../agents/oracle-cloud-agent-stack-analysis.md
 [ibm]: ../agents/ibm-agent-stack-analysis.md
 [alibaba]: ../agents/alibaba-cloud-agent-stack-analysis.md

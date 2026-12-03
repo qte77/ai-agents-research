@@ -148,7 +148,7 @@ read were English; **mainland-only features were not mapped**, and "AI guardrail
 
 - [qwenpaw-analysis.md](qwenpaw-analysis.md) — related Qwen-family agent project in this corpus
 - [ibm-agent-stack-analysis.md](ibm-agent-stack-analysis.md) — sibling cloud agent stack
-- [microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md) — conventions and licence framing
+- [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md) — conventions and licence framing
 - [agentic-enterprise-os-landscape.md][registries] — agent registries compared
 - [data-platforms-lakehouse-landscape.md][data-platforms] — data platforms (linked only)
 

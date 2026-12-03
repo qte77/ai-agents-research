@@ -155,7 +155,7 @@ customer figures quoted on the product page (testimonials, not evidence).
 
 ## Cross-References
 
-- [microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md) — sibling cloud agent stack
+- [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md) — sibling cloud agent stack
   (same conventions, licences table)
 - [salesforce-agentforce-analysis.md](salesforce-agentforce-analysis.md) — Agentforce, an external
   agent type Orchestrate can integrate

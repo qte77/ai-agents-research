@@ -259,7 +259,7 @@ strongly as for screen agents.
 [claude-cowork-cu]: https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork
 [openai-cu]: https://developers.openai.com/api/docs/guides/tools-computer-use
 [gemini-cu]: https://aistudio.google.com/docs/computer-use
-[ms-cua]: microsoft-365-copilot-analysis.md#computer-using-agents
+[ms-cua]: microsoft-agent-stack-analysis.md#computer-using-agents
 [osworld-paper]: https://arxiv.org/abs/2404.07972
 [osworld-html]: https://arxiv.org/html/2404.07972v2
 [osworld-site]: http://osworld-v1.xlang.ai/

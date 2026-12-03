@@ -37,7 +37,7 @@ The agent has its own identity, independent of any human.
   agents built in Azure AI Foundry / Copilot Studio auto-register. [learn.microsoft.com][entra].
   Foundry's current docs describe it as a specialised Entra identity type with a parent
   "blueprint" per agent; roles and tool authentication are in
-  [microsoft-365-copilot-analysis.md § Roles, identity and licences](../non-cc/agents/microsoft-365-copilot-analysis.md#roles-identity-and-licences) (read 2026-11-20).
+  [microsoft-agent-stack-analysis.md § Roles, identity and licences](../non-cc/agents/microsoft-agent-stack-analysis.md#roles-identity-and-licences) (read 2026-11-20).
 - **ERC-8004 "Trustless Agents"** (Draft EIP) — on-chain Identity / Reputation / Validation registries
   (ERC-721 identity handle → off-chain agent registration JSON) for cross-org agent discovery/trust
   without pre-existing trust. Contracts deployed, EIP still Draft. [eips.ethereum.org][erc8004].

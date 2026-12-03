@@ -678,7 +678,7 @@ four as background context, not as verified facts of this analysis.
   "documented silence is not a stated exclusion" caveat to a residency question (EU Operating Zone
   here, the EU Data Boundary there). Copilotforce and Microsoft's own Salesforce connectors are placed in the
   [Salesforce CRM vs. Copilotforce](#salesforce-crm-vs-copilotforce-vs-microsofts-own-salesforce-connections) table; the Microsoft-side
-  agent stack is in its [Microsoft agent stack](microsoft-365-copilot-analysis.md#microsoft-agent-stack-2026-11-18) section.
+  agent stack is in its [Microsoft agent stack](microsoft-agent-stack-analysis.md) section.
 
 ## Sources
 

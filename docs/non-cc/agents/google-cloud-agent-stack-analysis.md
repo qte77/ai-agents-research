@@ -148,7 +148,7 @@ processing follows the model endpoint's location.
 - [agentic-enterprise-os-landscape.md § Agent registries compared][registries] — registry comparison.
 - [CC-model-provider-configuration.md][cc-vertex] — Claude via Vertex.
 - [aws-agent-stack-analysis.md](aws-agent-stack-analysis.md),
-  [microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md) — sibling cloud stacks.
+  [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md) — sibling cloud stacks.
 - [data-platforms-lakehouse-landscape.md][data-platforms] — data platforms, not covered here.
 
 [overview]: https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview

@@ -124,7 +124,7 @@ claims first place on BFCL at that time, a snapshot that has since moved.
   scores see [computer-use-agents-landscape.md](../agents/computer-use-agents-landscape.md); for agents
   that gate steps with decision models see
   [system-1-decision-models-landscape.md § Tools built on Jev][s1-tools] for computer-use agents that
-  gate steps with decision models and [microsoft-365-copilot-analysis.md][m365] for a vendor's
+  gate steps with decision models and [microsoft-agent-stack-analysis.md][m365] for a vendor's
   computer-use feature.
 
 ### Decision models and VLMs as tools
@@ -184,5 +184,5 @@ inspectable example of the sPTC pattern against a harness already tracked in thi
 [cc-how]: https://code.claude.com/docs/en/how-claude-code-works
 [s1-tools]: ../reference/system-1-decision-models-landscape.md#tools-built-on-jev
 [s1-gate]: ../reference/system-1-decision-models-landscape.md#3-tool-call-gating
-[m365]: ../agents/microsoft-365-copilot-analysis.md
+[m365]: ../agents/microsoft-agent-stack-analysis.md#computer-using-agents
 [grep-home]: ../../cc-community/CC-code-tooling-landscape.md#grep-vs-semantic-search-for-coding-agents

@@ -8,13 +8,15 @@ status: assess
 ---
 
 **Details:** Covers four separately versioned products from the original 2026-10-21 pass — Copilot
-in SharePoint, Microsoft Copilot Studio, Work IQ, and Microsoft Agent 365 — plus six more added in a
-2026-11-12 pass: Copilot Cowork, the new Copilot (Home/Copilot Code/Autopilot), Copilot Managed
-Runtime, declarative agents, Researcher/Analyst, and the build-path SDKs — each at its own GA/preview
-stage; no single version string applies to "Microsoft 365 Copilot" as a whole. A separate
-[Training and certification](#training-and-certification) section, added the same day, covers the
-agent-relevant Microsoft credentials. The 2026-11-18 extension adds the three Frontier programs,
-a "What each name is" disambiguation table, and a Licences subsection (under Pricing). See
+in SharePoint, Microsoft Copilot Studio, Work IQ, and Microsoft Agent 365 — each at its own
+GA/preview stage; no single version string applies to "Microsoft 365 Copilot" as a whole. A separate
+[Training and certification](#training-and-certification) section, added 2026-11-12, covers the
+agent-relevant Microsoft credentials. The later passes have their own docs since 2026-12-03: the six
+products from the 2026-11-12 pass (Copilot Cowork, the new Copilot (Home/Copilot Code/Autopilot),
+Copilot Managed Runtime, declarative agents, Researcher/Analyst, and the build-path SDKs) are in
+[microsoft-365-copilot-agents-analysis.md](microsoft-365-copilot-agents-analysis.md), and the
+2026-11-18 Microsoft agent stack (the three Frontier programs, the "What each name is" table and the
+Licences table) is in [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md). See
 [Timeline](#timeline) below.
 
 > **Disambiguation.** "Microsoft 365 Copilot" (this doc) is a third, unrelated "Copilot" brand —
@@ -27,7 +29,7 @@ a "What each name is" disambiguation table, and a Licences subsection (under Pri
 > Copilot Cowork is also not Anthropic's Claude Cowork**: Microsoft's own announcement states it
 > "integrated the technology behind Claude Cowork into Microsoft 365 Copilot" [cowork-announce-blog],
 > but ships Cowork as its own separately branded, separately governed, separately priced product —
-> see [Microsoft Copilot Cowork](#microsoft-copilot-cowork-ga-june-2026) below.
+> see [Microsoft Copilot Cowork](microsoft-365-copilot-agents-analysis.md#microsoft-copilot-cowork-ga-june-2026).
 
 ## TL;DR
 
@@ -64,9 +66,7 @@ a "What each name is" disambiguation table, and a Licences subsection (under Pri
 
 ## Scope
 
-As of **2026-10-21** for the original 85-claim pass below; six further products were checked
-directly against vendor pages in a later pass on **2026-11-12** (see
-[Microsoft Copilot Cowork](#microsoft-copilot-cowork-ga-june-2026) onward). Covers: Copilot in
+As of **2026-10-21** for the original 85-claim pass below. Covers: Copilot in
 SharePoint (Skills, structured document generation), Microsoft Copilot Studio (model selection,
 knowledge sources, tools, MCP, agent flows), Work IQ, Microsoft Agent 365 (registry, governance,
 licensing, APIs), the EU Data Boundary/Flex Routing/Multi-Geo residency story, Microsoft Foundry
@@ -75,13 +75,13 @@ into Copilot), and adjacent SharePoint/Power Automate automation mechanics (Rule
 triggers, approvals, connectors). Also covers Claude's contractual posture and an encryption
 trade-off (Customer Key vs. Double Key Encryption) where they intersect with this family, eight
 recurring operational/automation scenarios assessed against the same vendor documentation, a
-numbers-free pointer to each surface's current pricing page, and — from the 2026-11-12 pass —
-Microsoft Copilot Cowork, the new Copilot (Home/Copilot Code/Autopilot), Copilot Managed Runtime,
-declarative agents' extensibility surface, Researcher and Analyst, and the Microsoft 365/Agent 365
-SDKs and Agent Store. The 2026-11-18 pass adds the
-[Microsoft agent stack](#microsoft-agent-stack-2026-11-18): computer-using agents (incl. Project
-Opal), the Frontier program, Agent Builder, Foundry Agent Service and the Microsoft IQ grounding
-layers.
+numbers-free pointer to each surface's current pricing page. The 2026-11-12 pass (Microsoft Copilot
+Cowork, the new Copilot, Copilot Managed Runtime, declarative agents, Researcher and Analyst, and the
+Microsoft 365/Agent 365 SDKs and Agent Store) is in
+[microsoft-365-copilot-agents-analysis.md](microsoft-365-copilot-agents-analysis.md); the 2026-11-18
+pass (computer-using agents incl. Project Opal, the Frontier program, Agent Builder, Foundry Agent
+Service and the Microsoft IQ grounding layers) is in
+[microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md).
 
 **Explicitly out of scope here:** the open Agent Skills specification itself and coding-agent
 comparisons (Claude Code, Codex CLI) — see [CC-skills-adoption-analysis.md][cc-skills-doc].
@@ -235,11 +235,11 @@ feature that regularly gets cited alongside them but is not a skill at all:
    [sp-doc-gen].
 4. **Cowork custom skills** — a `SKILL.md`-based mechanism inside Microsoft Copilot Cowork, a
    different Microsoft 365 Copilot surface entirely (see
-   [Microsoft Copilot Cowork](#microsoft-copilot-cowork-ga-june-2026) below): up to 50
+   [Microsoft Copilot Cowork](microsoft-365-copilot-agents-analysis.md#microsoft-copilot-cowork-ga-june-2026)): up to 50
    user-authored skills at `Documents/Cowork/skills/{name}/SKILL.md` [cowork-app-card].
 5. **Microsoft Foundry's Copilot harness skills** — versioned Foundry resources attached to a
    prompt agent's definition, unrelated to Microsoft 365 Copilot entirely (see
-   [Microsoft Copilot Managed Runtime](#microsoft-copilot-managed-runtime-preview) below)
+   [Microsoft Copilot Managed Runtime](microsoft-365-copilot-agents-analysis.md#microsoft-copilot-managed-runtime-preview))
    [foundry-copilot-harness].
 
 Five different things now carry the word "skill" across the Microsoft Copilot family as of this
@@ -260,7 +260,7 @@ explicitly flagged "This capability is in preview" [manifest-1-9] — a pattern 
 not itself a stated claim of, general availability. **This resolves what the mechanism is; it does
 not resolve the GA-by-date claim**, which still has no vendor page naming both the specific feature
 and a specific completion date. See
-[Declarative agents](#declarative-agents) below for the full manifest 1.9 capability list.
+[Declarative agents](microsoft-365-copilot-agents-analysis.md#declarative-agents) for the full manifest 1.9 capability list.
 
 ### Governance: Agent 365 covers agents, not SharePoint skills
 
@@ -500,854 +500,6 @@ to publish a Foundry-hosted (or similarly hosted) agent into Microsoft 365 Copil
 treat that step as a residency-boundary decision in its own right, not a routine deployment
 action.
 
-The six subsections below (through [Build paths](#build-paths)) come from a separate, later
-first-party pass on **2026-11-12**, covering products the original 2026-10-21 pass didn't reach.
-**They are not part of the 85-claim Results count above** — most give a sourced finding rather
-than a `checked`/verdict pair, and a verdict is noted only where one is warranted.
-
-### Microsoft Copilot Cowork (GA June 2026)
-
-Microsoft's own application card defines Cowork as "an AI-powered agentic system that carries out
-multi-step tasks on your behalf across Microsoft 365," where "sensitive actions require your
-explicit approval before they're executed" [cowork-app-card]. **Microsoft Copilot Cowork is not
-Anthropic's Claude Cowork** — see the disambiguation above.
-
-- **Timeline:** Research Preview announced 2026-03-09 [cowork-announce-blog]; "available via the
-  Frontier program" 2026-03-30 [cowork-frontier-blog]; general availability 2026-06-16, "to all
-  Microsoft 365 Copilot tenants worldwide in tier-1 languages" [cowork-whats-new].
-- **Models differ by page — cite each, don't merge:**
-
-  | Page | Date | Models named |
-  |---|---|---|
-  | Application card [cowork-app-card] | 2026-11-04 | "Claude Sonnet 4.6 and Claude Opus 4.7" — "provided to Microsoft as a subprocessor" |
-  | GA announcement blog [cowork-ga-blog] | 2026-06-16 | "Opus 4.8 and Sonnet 4.6... In Frontier, customers can use GPT 5.5" |
-  | What's-new log (cumulative) [cowork-whats-new] | updated 2026-11-06 | Opus 4.7 (May) → Opus 4.8 + Sonnet 5 replacing Sonnet 4.6 (June GA) → Fable 5 Preview, "requires data retention" (June) → GPT 6 Astra, Fable 5.1 replacing Fable 5 (Sept) → GPT 6.1 Sol replacing GPT 6 Sol, Grok 4.7 "provided by xAI as an independent processor" (Oct) |
-  | What's-new log, re-read 2026-11-18 [cowork-whats-new] | page dated 2026-11-16 | November: "Fable 5.2 is now available in the model selector for select customers, replacing Fable 5.1"; Claude Opus 5.5 with a Fast option; "GPT 5.5 is no longer available in the model selector," replaced by GPT 6.1 Sol hosted in Azure |
-  | What's-new log, re-read 2026-11-26 [cowork-whats-new] | page dated 2026-11-25 | November adds: an Auto model chooser (Fast option); GPT 6.2 Sol (Fast option) and GPT 6.2 Astra; "GPT 5.5 and 5.6 Terra" retired (not only GPT 5.5), GPT 6.1 Sol hosted in Azure replacing GPT 5.5; Fable 5.2 requires data retention; the Customize page renamed Plugins |
-  | Model picker page [cowork-models] | ms.date 2026-11-06, updated 2026-11-26; read 2026-12-03 | Auto (default, Fast option), GPT 6.2 Sol (Microsoft-hosted), GPT 6.2 Astra (OpenAI as subprocessor), Claude Opus 5.5 (Fast option), Claude Sonnet 5.5, Claude Fable 5.2, Grok 4.7 (xAI as "independent processor"). Claude is "Available in Anthropic-supported regions"; admins can turn models off in the admin centre under Copilot > Settings; "If your organization is within the EU Data Boundary, only GPT models are supported." The application card row above still names "Claude Sonnet 4.6 and Claude Opus 4.7" |
-  | Frontier features page [frontier-features] | read 2026-11-18 | still says "Copilot Cowork now runs on both OpenAI GPT-5.5 and Anthropic" and still lists Edge browser use as a Frontier item — stale against the what's-new log above, which records both changes |
-
-  The rows above the Frontier features page are not wrong — each was captured at a different point
-  in a changing model roster; the model picker page is the current list. The application card and
-  the Frontier features page lag it.
-- **Account types (2026-11-18):** "Cowork for work or school accounts is *generally available*,"
-  while "Cowork for personal accounts is in *preview*" [cowork-overview].
-- **Approvals:** "Before performing sensitive actions (sending, posting, scheduling), Cowork
-  presents an approval dialog with a preview of the content" [cowork-app-card]; an approval granted
-  via "Don't ask again" is scoped to that one conversation, not persisted [cowork-app-card].
-- **Sandboxed cloud execution:** the research-preview announcement states Cowork "runs in a
-  protected, sandboxed cloud environment, so tasks can keep progressing safely as you move across
-  devices" [cowork-announce-blog]; the GA blog adds "Cloud hosting means files are not stored
-  locally, security is strongly enforced, and your tasks keep running even when your laptop is
-  off" [cowork-ga-blog].
-- **Edge local browsing:** shipped in Frontier, then "moved from Frontier to general availability
-  to all Microsoft 365 Copilot tenants" in August 2026: "Cowork can complete web tasks for you in
-  Microsoft Edge on your device, using your existing sign-ins and your organization's policies"
-  [cowork-whats-new].
-- **SKILL.md skills:** "Users can create up to 50 custom skills stored in OneDrive at
-  `Documents/Cowork/skills/{name}/SKILL.md`. Each skill can include up to 20 companion files (5 MB
-  each, 10 MB total per skill)" [cowork-app-card] — a different "skill" mechanism from either
-  SharePoint's or the declarative-agent one; see
-  [Two things called "skill"](#two-things-called-skill-and-one-feature-often-paired-with-them).
-- **App Store plugins:** "A package distributed through the Microsoft 365 App Store that extends
-  Cowork with new skills and connectors. Plugins can be built by Microsoft, partners, or your
-  organization" [cowork-app-card].
-- **MCP UI widgets:** the what's-new log lists "MCP apps support — Author and render interactive UI
-  widgets from your MCP server in Copilot Cowork" as a June 2026 GA-timed addition
-  [cowork-whats-new].
-- **Usage-based billing:** "Cowork now uses usage-based billing. Admins see usage in the Microsoft
-  365 admin center and can set per-user or per-group limits" [cowork-whats-new]. The GA blog gives a
-  rate: "PayGo is priced at $0.01 per Copilot Credit," with a pre-purchase (P3) discount option
-  [cowork-ga-blog] (2026-06-16; re-check before quoting — see [Pricing](#pricing)). The same blog's
-  footnoted comparison states "Copilot Cowork on average was 30-40% cheaper" than "Claude Cowork
-  with their Microsoft 365 connector" — Microsoft's own vendor comparison, not independently
-  re-verified here [cowork-ga-blog].
-
-### The new Copilot (2026-09-25): Home, Copilot Code, Autopilot
-
-Microsoft's own 2026-09-25 blog post introduces three capabilities inside the Copilot app, distinct
-from Cowork: "Home is your new starting point... Code lets everyone build their own solutions...
-And Autopilot is a persistent, proactive and personal agent that keeps working even when you're
-not" [new-copilot-blog]. **Autopilot was previously called Scout** — confirmed on Microsoft's own
-blog, not only in secondary coverage: "Autopilot, previously called Scout, is your digital
-teammate" [new-copilot-blog]. Home and Code were slated to start rolling out to Frontier "in the
-coming weeks"; Autopilot was slated to expand to private preview "at the end of the month"
-(September 2026) [new-copilot-blog] — the cited post announces both, rather than confirming either
-had shipped. **Status (2026-11-18):** the Ignite post of 2026-11-17 says Home is GA and Autopilot
-"is beginning to roll out to Frontier customers today" [ignite-2026-blog]; see
-[The Frontier program](#the-frontier-program).
-**Autopilot has a Learn page (read 2026-11-22):** the short link aka.ms/autopilot-documentation
-redirects to [autopilot-docs], titled "Autopilot (Frontier) overview" (ms.date 2026-11-10), which
-carries a prerelease banner and says "This feature is in preview" (preview). Per that page:
-
-- **Identity and scope:** each person can have one Autopilot, with its own workplace identity,
-  memory, cloud computer, mailbox and calendar; it appears on the Home tab and in a private
-  one-on-one Teams chat, and "doesn't expand the data you can access". It cannot reach local
-  folders or apps.
-- **Oversight:** before it sends, shares, deletes or changes something, an automated review compares
-  the action with the request; matches run, others wait for approval. Only the user's own requests
-  authorise actions, not instructions found in email, files or web pages. The page adds that
-  activity "isn't a guarantee of a complete administrative audit record" and that
-  sensitivity-label recognition does not prove every operation is covered by data loss prevention.
-- **Extension:** skills (task instructions) and plugins (connect services, can include skills);
-  "Neither grants access to data by itself". Users can create or upload their own skills and invoke
-  them with `/`.
-- **Versus siblings:** Cowork handles delegated tasks, Code focuses on building, and Autopilot
-  provides "persistent follow-through"; the Teams **@Copilot** capability is distinct from it.
-- **Licence:** the Learn page names only Frontier enrolment and preview assignment. The Copilot
-  licence, usage-based billing and security-control conditions come from [frontier-features], not
-  from this page.
-
-The same post states Copilot Managed Runtime (below) "is now in preview and will also be accessible
-inside Code" [new-copilot-blog]. The same-day Copilot Studio post calls it "public preview": "Today, we’re introducing Microsoft Copilot Managed Runtime into public preview" [managed-runtime-blog].
-
-This particular announcement never names Claude or Anthropic: it describes Code as "powered by the
-same underlying technology as GitHub Copilot" and says "frontier models like Astra and Fable all
-run on" usage-based billing [new-copilot-blog]. "Fable" here is the Claude Fable family named
-explicitly elsewhere in this doc — Cowork's own what's-new log lists "Claude Fable 5 (Preview)"
-[cowork-whats-new], and the EU Data Boundary section above names "Claude Fable 5" and "Claude
-Mythos 5" [eudb-subprocessor] — so this announcement does reference an Anthropic model, just
-without saying so by vendor name. Copilot Code's own application card (below) does name Claude and
-GPT models specifically, for its own surface.
-
-**Copilot Code** (Frontier preview): "Copilot Code builds working software from your description,"
-"provided under Microsoft Product Terms," requiring the Frontier preview program [code-use]
-(page dated 2026-11-12, re-read 2026-11-18; first read when dated 2026-10-01). It runs "on your own device" (local) or "in a secure, isolated environment in the
-cloud" [code-use]. Its own application card names different models than the Home/Code/Autopilot
-blog above: "You can choose from several models, including Claude Opus and Claude Sonnet variants
-and Claude Haiku from Anthropic... and GPT models hosted and operated by Microsoft... Anthropic
-models are provided to Microsoft as a subprocessor" [code-app-card] (2026-11-12). Usage is "metered
-against your Microsoft Copilot entitlement" [code-app-card]. Code can also "build and publish apps
-to Copilot Managed Runtime" [code-use]. **Status (2026-11-18):** Microsoft's Ignite post of
-2026-11-17 says "Code will become generally available in the coming weeks" [ignite-2026-blog] — an
-announcement; Code's own Learn page still carries the preview and Frontier notices [code-use].
-
-### Microsoft Copilot Managed Runtime (preview)
-
-"Copilot Managed Runtime hosts Microsoft 365 line-of-business **applications** that automatically
-inherit organizational governance, security, and compliance controls from the moment they're
-created" [managed-runtime-overview] (2026-10-05, updated 2026-11-06) — it hosts **apps**. The
-admin overview, re-read 2026-11-18, words this as helping teams "build and run line-of-business
-agentic applications" [managed-runtime-admin]; it is still an app host, not a runtime that runs
-agents for you. Up to the 2026-11-18 read, every page in this cluster carried a preview notice ("This is a
-preview feature" on three of them [managed-runtime-overview], "This feature is in preview" on the
-security page [managed-runtime-security]).
-**GA announced; the Learn notices are gone (read 2026-11-28):** Microsoft's Ignite post of
-2026-11-17 says apps are hosted "with the Copilot Managed Runtime, generally available today"
-[ignite-2026-blog]. On 2026-11-28 none of the thirteen cluster pages read (the overview, admin overview,
-security page and licensing FAQ, plus the nine under [Admin pages](#admin-pages-read-2026-11-28)) showed a
-preview notice in the page body or "During preview" in the rendered text or the raw HTML, which fits the
-announcement, though the security-and-compliance admin page still has "(preview)" in its title
-[managed-runtime-security-compliance]; no page states "generally available" for the host, so GA stays announced, not
-documented. This section's heading keeps "(preview)" because sub-features still carry it:
-Monitor metrics and alerts [managed-runtime-monitoring], [managed-runtime-inventory], the Fabric
-backend integration and Power Platform role-based access control (RBAC) for the admin center [managed-runtime-governance]
-[managed-runtime-roles]. GA of the host does not make every build path GA: app creation in Copilot
-Studio is still "in preview" [studio-overview], and Cowork's App skill is still listed as Frontier
-[cowork-whats-new].
-
-"All four paths produce the same kind of artifact: an app that runs in Copilot Managed Runtime"
-[managed-runtime-overview]:
-
-| Path | Who it's for | Default enablement |
-|---|---|---|
-| Cowork (app builder skill) | Business users describing an app in chat | Requires Frontier; "On by default through Frontier program" once onboarded, otherwise unavailable [managed-runtime-admin] |
-| Microsoft Copilot Studio | Makers wanting more control | On by default [managed-runtime-admin] |
-| Copilot Code | Business users and pro developers | Frontier gate of Copilot Code itself [code-use]; the admin page (2026-11-18) adds "Only users included in a spending policy for Copilot Code can build apps" [managed-runtime-admin] |
-| SDK/CLI (`ms` CLI from `@microsoft/cmr-cli`, SDK `@microsoft/cmr-apps` [managed-runtime-overview]; earlier `@microsoft/managed-apps`) | Pro-code developers | Off by default; admin-enabled per environment [managed-runtime-admin] |
-
-The admin page (2026-11-18) also lists Lovable as a creation path for "Makers who build in Lovable
-and deploy to your tenant" [managed-runtime-admin]; users open apps at
-`managedapps.cloud.microsoft` [managed-runtime-overview]. The overview page still says four paths
-and does not name Lovable [managed-runtime-overview] (read 2026-11-28), so the admin overview's five
-tools (Cowork, Code, Copilot Studio, CLI, Lovable) are the fuller list [managed-runtime-admin].
-
-**Lovable relation (read 2026-11-28).** The Lovable integration is "a third-party feature provided
-by Lovable"; per Lovable it needs a Lovable Business or Enterprise plan and "is being released
-gradually", and a Lovable workspace admin must enable the connector [managed-runtime-lovable].
-Lovable builds the artifact outside Microsoft's build system; Copilot Managed Runtime then hosts
-the app and applies Entra sign-in and the environment's governance. The Lovable project source,
-chat history and workspace/connection metadata stay outside the tenant, while the published app,
-its runtime identity and its connector activity live in it [managed-runtime-lovable]. The admin
-consents to an Entra enterprise app named "Lovable managed apps" with delegated permissions, so it
-acts only with the signed-in maker's rights and holds no tenant admin role. Two settings must be on
-per environment or environment group: CLI app creation, and external artifacts (off by default,
-and a group-level rule locks every environment in the group). Revoking consent stops future
-access but leaves deployed apps in place [managed-runtime-lovable].
-
-- **Sandboxed iframe:** "App code runs inside a sandboxed iframe within the managed host. This
-  setup separates the app code from the surrounding host and keeps host-managed authentication
-  tokens out of the app code's reach" [managed-runtime-security] (2026-11-02).
-- **Entra ID, default governance:** "Each developer works in a personal, Microsoft-managed
-  sandbox"; "Every app uses Microsoft Entra ID—no extra identity configuration needed"; and
-  "Conditional access, data loss prevention (DLP), advanced connector policies, sharing limits, and
-  data source restrictions apply to every app by default" [managed-runtime-admin] (2026-11-09).
-- **Credit pricing (Microsoft-stated, accessed 2026-11-10):** "US$1 buys 100 Copilot Credits, which
-  cover about 1,000 API calls," consumed "at 0.1 Copilot Credits per call (1 credit covers 10 API
-  calls)"; "Users with a Power Apps Premium license don't consume Copilot Credits when they run
-  apps" [managed-runtime-licensing-faq]. Building and running are billed separately: building
-  through the tool used to create the app (Cowork/Code via Copilot Credits; Copilot Studio via
-  Copilot Studio billing, where "Apps are built with the Microsoft Copilot harness (formerly the
-  GitHub Copilot harness)" [managed-runtime-licensing-faq] — a rename also visible in
-  [Three things called "harness"](#three-things-called-harness) below; the CLI needs no license to
-  build); running requires a Power Apps Premium licence or inclusion in a Copilot-Managed-Runtime
-  spending policy [managed-runtime-licensing-faq]. Re-check this page directly before quoting any
-  figure in a budget. The pricing pages no longer carry "During preview" (read 2026-11-28), but the
-  missing notice is not a published price guarantee.
-
-#### Admin pages (read 2026-11-28)
-
-Each row adds only what the admin overview, security page and licensing FAQ above do not state. The
-pages in this table show ms.date 2026-11-17 unless noted.
-
-| Page | What it adds |
-|---|---|
-| Default governance [managed-runtime-governance] | A Microsoft-managed default environment group (scoped to Everyone, undeletable) holds the rules: routing, connectors and MCP servers, sharing, content security policy (CSP) and Fabric backend. Allow list: 19 first-party connectors and 12 first-party MCP servers (read 2026-11-28); open-ended HTTP, Office Script and Dataverse unbound-action calls are blocked. Taking over the connector policy stops Microsoft's automatic updates. Sharing defaults: organisation-wide links on, guests off, and guests cannot open apps even when on (a stated known issue). CSP is enforced by default (`default-src 'self'`, `connect-src 'self'`, `worker-src 'none'`) with a report-only mode for rollout. External artifacts are off by default |
-| Roles [managed-runtime-roles] | Manage roles (Power Platform admin, Global admin, Dynamics 365 admin) can change policy, alerts, block/delete apps; read-only roles (AI admin, AI reader, Global reader) cannot. Billing uses other roles: turning on usage-based billing and creating spending policies needs Global or Billing admin; AI admin and License admin can only edit existing ones |
-| Inventory [managed-runtime-inventory] | Microsoft 365 admin center Apps > All apps lists every app (changes show within 15 minutes). Block keeps the app and its data and shows a blocked state to users; Delete is permanent. The Monitor tab's alert rules are preview (review window 1 h or 24 h) |
-| Monitoring [managed-runtime-monitoring] | Five health metrics, all marked Preview: app open success rate, time to interactive, session count, data request success rate and latency. Aggregated daily by default (hourly when an alert uses a 1-hour window), 28-day lookback, 75th percentile, not real-time. Needs no Azure subscription; Application Insights holds a superset of logs with customer-set retention |
-| Security and compliance [managed-runtime-security-compliance] | Environment must be a Managed Environment; an Entra security group on the environment gates who can run apps, separate from app sharing. Purview Audit logs app events under the `CopilotManagedRuntime` record type (519), but searching needs the Purview Audit Logs or View-Only Audit Logs role, which the app admin roles do not replace. **Path conflict:** this page sends sharing settings to "Settings > App settings", the governance page to "Apps > Settings > Environment groups" [managed-runtime-governance]; both read 2026-11-28, so check the live admin center |
-| Licensing and credits [managed-runtime-licensing-credits] | Running needs Power Apps Premium or a spending policy that includes the Copilot Managed Runtime service; the recommended start is one all-users policy at 100 credits (US$1) per user a month (read 2026-11-28). Cost per call, 0.1 credits, matches the licensing FAQ quote above; each static asset at launch counts as a call. Overlapping policies: highest per-user limit wins, ties go to the larger policy limit, then the newer policy; limits reset on the 1st and a group move does not reset use. Microsoft 365 E3/E5 Power Apps use rights and a Copilot licence alone do not cover runtime |
-| Admin FAQ [managed-runtime-faq] | Apps are built in per-maker personal environments (always Managed Environments) chosen by routing rules; a maker matching no rule cannot build, and the Everyone catch-all cannot be changed once governance is initialised. Cowork's other files (such as HTML saved to OneDrive) are not apps and stay out of the inventory |
-| Architecture [managed-runtime-architecture] | The host handles Entra sign-in, app loading, runtime governance (Conditional Access, DLP, advanced connector policies, sharing limits) and shows messages when an app fails to load. The app's Git repository, platform-provisioned or an external GitHub one, is the source of truth, and an existing TypeScript/JavaScript single-page app is the stated prerequisite |
-
-The admin overview links the architecture page as `.../copilot-managed-runtime/developer/apps/architecture`,
-which did not load when fetched on 2026-11-28; the cited `.../copilot-managed-runtime/architecture`
-URL is self-canonical and loads.
-
-This is a distinct product from the two Foundry "managed runtime" items covered in
-[agentic-enterprise-os-landscape.md](../frameworks/agentic-enterprise-os-landscape.md) — see below
-for how all of these relate.
-
-### Three things called "harness"
-
-Microsoft documents "harness" on three separate product surfaces, each with its own mechanics
-below. **Whether the two "Microsoft Copilot harness" entries (Copilot Studio's and Foundry's)
-share an implementation is not stated on either page** — Microsoft names both the same thing
-without confirming or denying a shared implementation, and Copilot Studio itself has at least two
-other harnesses (a "standard" one and, per the Memory page, a separate "Customer Conversation"
-one) not detailed further here:
-
-| Harness | Product | What it is | Status |
-|---|---|---|---|
-| GitHub Copilot harness → renamed Microsoft Copilot harness | Microsoft Copilot Studio | One of several Studio harnesses (see above); Microsoft's own billing documentation records this one's rename directly: "Apps are built with the Microsoft Copilot harness (formerly the GitHub Copilot harness)" [managed-runtime-licensing-faq] (2026-11-10) — though Studio's own Memory feature page for this harness, last touched 2026-10-21, still titles itself "Memory (GitHub Copilot) (preview)" and hasn't yet picked up the new name [studio-memory] | Mixed GA/preview by sub-feature |
-| Microsoft Copilot harness (Foundry) | Microsoft Foundry prompt agents | "[A]n optional managed runtime for prompt agents. Foundry operates the harness and its execution environment" [foundry-copilot-harness] (2026-11-04); five harness tools (file read/write, shell, web, subagents) plus skills "referenced at the top level of the prompt agent definition" [foundry-copilot-harness] | Public preview |
-| Foundry hosted agents (no "harness" name used) | Microsoft Foundry | "Hosted agents are containerized agentic AI applications that run on Agent Service" [foundry-hosted-agents] (2026-11-09); bring your own framework (Agent Framework, LangGraph, Semantic Kernel) | No preview banner or GA statement on the Learn concept page itself; the separate azure.microsoft.com product page calls hosted agents "a managed runtime for running agent code in Azure" and "a session-isolated managed runtime with autoscaling and zero idle cost" [foundry-agent-service-product] — marketing-page wording only, not repeated on the Learn concept page fetched here |
-
-The harness is also exposed to developers as the [Copilot SDK](github-copilot-cli-analysis.md#copilot-sdk-embed-the-clis-agent-engine), which its README calls the programmable interface for the Microsoft Copilot harness.
-
-The Foundry "Copilot harness" and "Copilot Managed Runtime" (above) are also two different things
-that both get called a "managed runtime" by Microsoft on different pages — the Foundry one runs
-*prompt agents*, Managed Runtime hosts *line-of-business apps*. Separately, the 2026-09-25 blog
-describes Copilot Code as "powered by the same underlying technology as GitHub Copilot"
-[new-copilot-blog]; no page fetched in this pass confirms or denies whether that technology is the
-same thing as either "Microsoft Copilot harness" above.
-
-### Declarative agents
-
-A declarative agent "provide[s] a goal-directed conversational experience that's powered by
-Microsoft 365 Copilot" [da-overview] (2026-09-30), built with low-code **Agent Builder** or pro-code
-**Visual Studio/Visual Studio Code with the Microsoft 365 Agents Toolkit** [da-agents-overview].
-Hosting:
-"Use Copilot's orchestrator and foundation model. No additional hosting is required"
-[da-agents-overview]. Its actions ("1-10 objects that identify plugins that provide actions") are
-API plugins [manifest-1-9]; the overview page separately notes that "[a] plugin can include or
-reference an agent with other supported capabilities, such as skills, Copilot connectors, or
-MCP-based tools" [da-overview].
-
-**Manifest schema 1.9** (2026-09-30, updated 2026-10-22) lists 15 capability object types: Web
-search, OneDrive and SharePoint, Copilot connectors (GraphConnectors), Graphic art, Code
-interpreter, Dataverse, Microsoft Teams messages, Email, Email actions, People, Scenario models,
-Meetings, Meeting actions, **Fabric** (new in 1.9), and Embedded knowledge [manifest-1-9]. 1.9 also
-"Added the new top-level `agent_skills` property, which references skill directories that follow
-the Agent Skills standard" [manifest-1-9] — see
-[Two things called "skill"](#two-things-called-skill-and-one-feature-often-paired-with-them) above
-for what this does and doesn't resolve.
-
-- **Code interpreter capability:** "write and run Python code in a sandboxed environment" using
-  "the reasoning model"; "available to users with a Microsoft 365 Copilot license and Copilot Chat
-  users without metered usage enabled" [da-code-interpreter] (2026-07-06). Generated files are
-  "hosted temporarily and are available for download during the active session only. Files are not
-  persisted after the session ends" [da-code-interpreter].
-- **Three availability categories** govern every capability: "Available to all users," "Available
-  with metered usage or a license," and "Available only with a license" [manifest-1-9]. A separate
-  table on the prerequisites page gives the per-capability breakdown — e.g. Email, People, and Teams
-  content are licensed-only, while Web search and Code interpreter are available to all
-  [da-prerequisites] (2026-11-06). "Usage billing applies to agents grounded in tenant data, while
-  agents grounded in public data or instructions are free to use" [da-prerequisites].
-- **API plugins:** an agent's `actions` property holds "1-10 objects that identify plugins" that
-  provide its actions [manifest-1-9] — the MCP-based-tools quote above is from the same overview
-  page, describing the plugin side of that same relationship.
-- **Licensing/billing pointer:** see [Microsoft 365 Copilot licensing][m365-copilot-pricing] and
-  [da-prerequisites] for the current per-capability licence table; not reproduced here per
-  [Pricing](#pricing).
-
-### Researcher and Analyst
-
-Researcher "is designed for deeper reasoning of your tasks," distinct from standard Copilot chat
-[researcher-agent] (2026-02-19). A companion FAQ page describes it as "designed to tackle complex,
-multi-step questions by acting as a deep research assistant" [faq-researcher] (2025-10-31, updated
-2026-11-04).
-
-- **Usage cap:** "A maximum of 25 queries per user per month" [faq-researcher] (2025-10-31, updated
-  2026-11-04) — stated for Researcher specifically on this page; whether Analyst shares the same cap
-  is not stated on this page and is left unconfirmed here.
-- **Data sources:** "Researcher uses Microsoft Graph, connectors, and Bing index for recent web
-  data" [faq-researcher].
-- **Claude selectable:** "Can I enable Claude in Researcher agent? Yes" [faq-researcher], confirmed
-  separately by a support article: "Researcher supports multiple AI models, including Claude models
-  from Anthropic," and "Your admin must first allow access to Anthropic AI models in the Microsoft
-  365 admin center" [claude-researcher-support].
-- **Admin blocking:** "admins can block Researcher and Analyst agents" [faq-researcher]; users
-  themselves "can't disable Researcher agent" [faq-researcher].
-- **Computer Use:** "Researcher agent can securely interact with public, gated, and interactive web
-  content through virtual computer," with admin controls for which users get access (all / specific
-  groups / none) and which websites the "virtual device" can reach (all / allow-list / block-list)
-  [researcher-computer-use] (2025-11-04, updated 2026-11-04).
-- **Analyst:** confirmed here only that "Analyst agent is better suited for Microsoft Excel related
-  tasks" [faq-researcher] than Researcher; this pass did not independently re-verify Analyst's own
-  model or architecture beyond that one line. Per the Microsoft 365 Copilot service description
-  (ms.date 2026-08-05, read 2026-12-03), Analyst is listed as available in Commercial, GCC, GCCH and
-  DoD, with the footnote "A Microsoft 365 Copilot license is required to access this feature."
-  [m365-copilot-service-desc]. Its current model and any usage cap are not found on any first-party
-  page read (the 25-query cap is stated for Researcher only); both stay unknown.
-
-### Build paths
-
-| Approach | Hosting | Tooling | Models |
-|---|---|---|---|
-| Declarative agent | "Use Copilot's orchestrator and foundation model. No additional hosting is required" [da-agents-overview] | Agent Builder (low-code) or Agents Toolkit/Visual Studio/VS Code (pro-code) [da-agents-overview] | Copilot's own orchestrator/model only |
-| Custom engine agent | "Require additional hosting outside of Microsoft 365, typically with cloud services such as Azure, at an additional cost" [da-agents-overview]; requires manifest 1.21+ [cea-overview] | Copilot Studio (low-code), or the Microsoft 365 Agents SDK / Teams SDK / Microsoft Foundry (pro-code) [cea-overview] | "[c]an be created using Copilot Studio, the Microsoft 365 Agents SDK, Teams SDK or Microsoft Foundry" [cea-overview] — bring your own |
-
-- **Microsoft 365 Agents SDK:** "a development framework for building conversational agents," in
-  C#/.NET 8, JavaScript/Node 18+, and Python 3.9–3.11; "The SDK is AI-agnostic by design"
-  [m365-agents-sdk] (2026-04-28).
-- **Microsoft Agent 365 SDK:** "connects an agent you already own and run to Microsoft Agent
-  365... **Doesn't build agents**" [agent365-sdk] (2026-11-05) — it adds identity, governed Work IQ
-  tooling, and notifications to an agent built elsewhere. It explicitly lists "the Claude Agent SDK"
-  alongside LangChain, Microsoft Agent Framework, Semantic Kernel, and the OpenAI Agents SDK as a
-  "framework or runtime" it can sit beside [agent365-sdk], and ships a dedicated npm package,
-  `@microsoft/agents-a365-tooling-extensions-claude`, that "enables seamless integration of MCP
-  (Model Context Protocol) tool servers with Anthropic's Claude" [agent365-sdk]. Per the same page
-  (read 2026-12-03), packages ship for Python, JavaScript and .NET; observability has moved to the
-  separate Microsoft OpenTelemetry Distro and the old observability packages are deprecated; and
-  an agent's own user account (Entra describes it as having "its own mailbox, access to chat"
-  [entra-ca-agent-id]) and notifications are "available only to tenants participating
-  in the Frontier preview program" [agent365-sdk]. For what Microsoft Agent Framework, Semantic
-  Kernel and AutoGen are, see the
-  [frameworks landscape](../frameworks/agent-frameworks-infrastructure-landscape.md#1-multi-agent-orchestration-frameworks)
-  rather than this doc.
-- **Agent Store:** "Members of your organization can use agents that are available at no additional
-  cost from the Agent Store," which lists agents "built by Microsoft," "built by your
-  organization," and those "popular within your organization" [agent-store-admin] (2026-04-07,
-  updated 2026-10-31).
-
-#### Extensibility framing (Learn, read 2026-11-22)
-
-Microsoft's "Ways to extend Microsoft 365 Copilot" page (ms.date 2026-11-16) now frames the choice as
-two paths [ext-overview]; the page states no GA or preview level (status not stated):
-
-- **Build a plugin:** package skills, tools (MCP servers, connectors) and agents, and publish
-  through the plugin registry for your organisation, or submit through Partner Center for public
-  distribution via Microsoft Marketplace. It points to the Copilot Plugin Catalog to check for an
-  existing plugin first.
-- **Build Copilot into your own app:** APIs, SDKs, Microsoft Graph and Work IQ guidance, where you
-  own the runtime and hosting.
-- **Connector kinds:** Copilot connectors come in a synced form (content ingested into Microsoft
-  Graph) and a federated form (content retrieved in real time through the Model Context Protocol,
-  MCP). A plugin connector references a remote MCP server from an app manifest. Power Platform
-  connectors used in Copilot Studio are "a different integration model".
-- **Tooling:** start with Work IQ Dev Tools and add Agents Toolkit or an SDK only when needed.
-
-#### Microsoft Graph Copilot APIs (Learn, read 2026-11-26)
-
-The Copilot APIs are REST endpoints under `graph.microsoft.com/v1.0/copilot` and
-`graph.microsoft.com/beta/copilot`; the overview says they "use the same authentication and
-authorization process that other Microsoft Graph APIs use" and requires a Microsoft 365 Copilot
-licence "for each user who accesses Microsoft 365 Copilot functionality via these APIs"
-[copilot-apis-overview]. The overview lists no per-API path, version or permission type, so the
-table below is read from each reference page. Each reference page read lists personal Microsoft
-accounts as "Not supported".
-
-| API | Path (version) | Status read | Permission type (reference page) | Licence | Returns |
-|---|---|---|---|---|---|
-| Chat: create conversation | `POST /beta/copilot/conversations` | Beta; Chat API titled "(Preview)" | Delegated (work or school) only, with the same seven permissions as the chat call; application "Not supported" [chat-api] | Add-on licence, no extra charge; no support for users without it [chat-api-overview] | An empty `{}` body in; a conversation out (`201 Created`) [chat-api] |
-| Chat: sync | `POST /beta/copilot/conversations/{id}/chat` | Beta | Delegated (work or school) only: `Sites.Read.All`, `Mail.Read`, `People.Read.All`, `OnlineMeetingTranscript.Read.All`, `Chat.Read`, `ChannelMessage.Read.All` and `ExternalItem.Read.All`, all required; application "Not supported" [chat-api-chat] | As above | The conversation with Copilot's text reply (`200 OK`) |
-| Chat: streamed | `POST /beta/copilot/conversations/{id}/chatOverStream` | Beta | Same table as the sync call [chat-api-stream] | As above | Server-sent events (`text/event-stream`), each carrying the conversation |
-| Retrieval | `POST /v1.0/copilot/retrieval` and `/beta/copilot/retrieval` | Both paths documented; its pay-as-you-go option is preview | Delegated (work or school): `Files.Read.All` and `Sites.Read.All` (both for SharePoint and OneDrive), `ExternalItem.Read.All` for connectors; application "Not supported" [retrieval-api] | Add-on licence at no extra cost; pay-as-you-go (preview) for tenant-level sources, not OneDrive [retrieval-overview] | Grounding hits: `webUrl`, text extracts with a relevance score, resource type and sensitivity label; up to 25 results, 200 requests per user per hour [retrieval-api], [retrieval-overview] |
-| Search | `POST /beta/copilot/search` | Beta, "(Preview)" | Delegated (work or school): `Files.Read.All` and `Sites.Read.All`; application "Not supported" [search-api] | Add-on licence only [search-overview] | OneDrive for work or school file hits (the only supported source) |
-| Interaction export | `GET /v1.0/copilot/users/{id}/interactionHistory/getAllEnterpriseInteractions` (also beta) | v1.0 documented | Application only: `AiEnterpriseInteraction.Read.All`; delegated "Not supported" [interaction-export-api] | Copilot licence with the Graph-grounded chat service plan | Prompts and responses; excludes Copilot Studio agents |
-| Usage reports | `GET /v1.0/copilot/reports/getMicrosoft365CopilotUsageUserDetail(...)` (also beta) | v1.0 documented | Delegated and application: `Reports.Read.All`, plus an admin role when delegated [copilot-usage-reports-api] | Returns data only for licensed users | Per-user usage as CSV (v1.0) or JSON (beta) |
-| Package management (list) | `GET /v1.0/copilot/admin/catalog/packages` (also beta) | v1.0 documented | Delegated and application: `CopilotPackages.Read.All` [copilot-packages-list] | Microsoft Agent 365 licence | The organisation's agent catalog |
-| Meeting insights, change notifications, cost management | `/copilot/users/{id}/onlineMeetings/{id}/aiInsights`; `/v1.0/subscriptions`; `/copilot/costManagement/...` | Not recorded in this table | (unverified): no standard permissions table was found for meeting insights or cost management; change notifications not checked either [copilot-apis-overview] | Not checked | Not checked |
-
-The Chat reference pages carry the standing `/beta` warning: "APIs under the `/beta` version are
-subject to change. Use of these APIs in production applications is not supported."
-[chat-api-chat]. The Chat API reference's request body takes `message`, `additionalContext`,
-`locationHint` and `contextualResources`; files go in `contextualResources` as OneDrive or
-SharePoint links, and web search is a toggle there [chat-api-chat].
-
-**Chat API limits** (read from [chat-api-overview]):
-
-- Text in, text out. "The Chat API only responds with textual responses", and it "doesn't support
-  action or content generation skills like creating files, sending emails, or scheduling meetings".
-- Files come only as OneDrive or SharePoint links (`contextualResources`), not as uploads.
-- The overview says the API "doesn't support tools such as code interpreter and graphic art" and
-  "doesn't support long running tasks"; such messages "are prone to gateway timeouts".
-- Image input, model choice and a system prompt are not mentioned on the overview or on the three
-  reference pages read (not documented, so absent from the request body; this is an absence on
-  four pages, not a vendor statement).
-
-**What is not there.** On the pages read, no public API exists for Copilot Cowork, Researcher,
-Analyst or Managed Runtime, and no job or poll API. Pages checked on 2026-11-26: the
-[Copilot APIs overview][copilot-apis-overview], [Ways to extend Microsoft 365 Copilot][ext-overview],
-the [Graph beta API overview][graph-beta-overview]
-(body text only, no Copilot entries), and the extensibility navigation tree [copilot-apis-toc],
-whose "API reference" titles hold AI Services (Retrieval, Search, Meeting insights, Change
-notifications, Interaction export, Chat), Admin (limited mode, policy settings, usage reports, Agent
-Registration, Package management, Cost Management) and none of those terms, nor "job", "task",
-"poll" or "operation". Not read: the Graph beta reference table of contents (its copilot resource
-page returned 404), so a beta-only resource outside this tree is not excluded.
-
-**Four ways to use the licence from outside**, each at the evidence level read:
-
-1. **GitHub Copilot CLI with Entra sign-in** (public preview, changelog 2026-11-17): sign-in can
-   use the Microsoft 365 Copilot licence, and on that path no GitHub account is needed.
-   Conditions: the organisation is in [Frontier](#the-frontier-program) with usage-based billing for the licence, Windows and
-   macOS only ("Linux support will follow"), CLI 1.0.113 or later [copilot-cli-entra],
-   [copilot-cli-auth]. Without GitHub authentication, `/delegate`, the GitHub MCP server and Code
-   Search are unavailable [copilot-cli-auth].
-2. **Copilot calling out to your tools.** MCP and API plugins are "custom actions that enable
-   declarative agents in Microsoft 365 Copilot to interact with" MCP servers or REST APIs, hosted
-   "outside of Microsoft 365" [plugins-overview]; the page states no preview or GA level. For
-   Copilot Studio agents, the "No charge" inclusion (footnote 1 to the billing table) applies when
-   the agent "operates using the authenticated Microsoft 365 Copilot USL user's identity"; autonomous
-   runs, event-triggered or flow-started, consume Copilot Credits at the standard rate, and the
-   inclusion does not apply to agents on the Microsoft Copilot harness ([naming](#three-things-called-harness)) [studio-billing]. The
-   footnote names neither MCP servers nor API plugins, so whether a plugin call is covered is not
-   stated on the page.
-3. **The Chat API from your own app** with the signed-in user's token and the limits above.
-4. **Work IQ APIs:** A2A, a remote MCP server and REST; the overview says "Work IQ API access is
-   independent of Microsoft 365 Copilot licensing and available through usage-based billing"
-   [work-iq-overview]. This path does not use the Copilot licence; the page states no preview or GA
-   level (the GA date is in [work-iq-ga]).
-
-**Terms** ([copilot-apis-terms], page dated December 2025, sections under 3(b) "M365 Copilot API
-Guidelines", which opens "You may NOT:"). Three items bear on wrapping the licence in your own
-software:
-
-- 3(b)(12): "Make your Application available for use in a manner that circumvents the need for users
-  to obtain a valid license ..." (the clause goes on to name the Microsoft application or service
-  accessed through the APIs).
-- 3(b)(13): "Redistribute or resell, or sublicense access to, the M365 Copilot APIs ...", which the full
-  item extends to data obtained through the APIs and any other Microsoft offering accessed through them.
-- 3(b)(18): "You may not create an Application that is not human directed, such as bots, multiplexing or
-  similar."
-
-Our reading, not legal advice: (12) and (13) point at one licensed user per caller and no resale of the APIs, their data or other offerings reached through them, and (18) at a
-person driving each call, which may rule out an unattended or shared service on one seat. The
-overview calls these terms "Microsoft 365 Copilot APIs Terms of Use (preview)" [copilot-apis-overview].
-
-#### Copilot UX components (SPFx)
-
-Copilot UX components are client-side UI components built with the SharePoint Framework (SPFx) that
-render inside Microsoft 365 Copilot, packaged with a declarative agent that makes them callable
-[spfx-copilot-overview]. **Generally available** with SPFx 1.24, released 2026-10-28
-[spfx-1-24-release] (read 2026-11-22); introduced in July as a public preview under the name
-"SharePoint Copilot Apps". The release page names SPFx 1.24.1 (2026-11-02) as the current maintenance release
-for new projects [spfx-1-24-release].
-
-- **Packaging:** the same toolchain as web parts, shipped as a SharePoint solution package
-  (`.sppkg`) that carries the agent definition and components; one `.sppkg` can also hold web parts
-  and extensions. The component implements the MCP Apps model and is hosted from the tenant's App
-  Catalog, so no separate host is needed [spfx-copilot-overview].
-- **Deploy:** an admin uploads and enables the `.sppkg` in the SharePoint App Catalog, then selects
-  "Add to Teams", which runs Sync to Teams and deploys the baseline declarative agent. Later
-  component and tool changes are picked up through dynamic tool discovery (cached for a few
-  minutes); changes to agent instructions, knowledge or starters need another sync
-  [spfx-copilot-deploy].
-- **Local testing:** Copilot Workbench; it does not validate intent matching, tool discovery or
-  tenant permissions, so test those with a deployed agent in a development tenant
-  [spfx-copilot-deploy].
-- **Licence:** each user needs the Microsoft 365 Copilot add-on on top of E3, E5 or E7, including for
-  development and testing; no consumption-based charges for the capability itself
-  [spfx-1-24-release].
-- **Limits at GA:** Copilot and Teams browser and desktop clients only (no iOS or Android); a
-  solution combining Copilot UX components with SPFx Teams functionality needs a manually created
-  Teams package; standard-chat plug-in packaging and Cowork are not GA surfaces; fixes are "fast
-  follows" with no committed dates [spfx-1-24-release], [spfx-copilot-deploy]. The same `.sppkg` can
-  be deployed to another tenant but grants no access to its data and copies no consent or policy
-  [spfx-copilot-deploy].
-
-### Microsoft agent stack (2026-11-18)
-
-Where Microsoft's agent products sit relative to each other, checked at Microsoft's own pages on
-2026-11-18. Statuses move fast here: the Ignite post of 2026-11-17 announced several GAs that the
-Learn pages did not yet show, so each status below names its page.
-
-#### What each name is
-
-The names below are often used as if they were one stack. They are different kinds of thing; the
-sections after this table hold the detail.
-
-| Name | What kind of thing | Who uses it | Where it runs / how it is bought | Relation to the others | Source |
-|---|---|---|---|---|---|
-| Frontier | An early-access program for pre-GA features, not a product or platform. It has three separate enrolment paths (see [The Frontier program](#the-frontier-program)) | Admins enrol a tenant; individual subscribers opt in themselves | A switch in the Microsoft 365 admin center or the Office web apps; no price of its own | Other products ship features through it (Cowork, Copilot Code, Agent 365) | [frontier-admin], [frontier-individuals] |
-| Microsoft Foundry (Foundry Agent Service) | An Azure developer platform for models, agents and tools; Agent Service hosts prompt and hosted agents | Developers | An Azure resource, billed by Azure ([price basis](#foundry-as-an-agent-platform)) | Agents can publish into Copilot and Teams; Work IQ and Fabric IQ are listed platform tools for hosted agents, and Foundry IQ knowledge bases connect to its agents | [foundry-overview], [foundry-agents] |
-| Copilot Studio | A low-code studio for building and managing agents and workflows | Makers and business developers | A standalone web app; billing depends on the harness you pick (the Microsoft Copilot harness and the standard harness have separate billing pages) | Makes agents that Agent 365 can list; Agent Builder is its lighter sibling ([comparison](#agent-builder-copilot-studio-and-declarative-agents)) | [studio-overview] |
-| Agent 365 | An admin-side registry and governance layer (Microsoft's overview page calls it "the observability platform for AI"), not an agent builder | IT, security and compliance admins | Microsoft 365 admin center; licensed per user, "works best when using Microsoft E5" per the overview; bought inside Microsoft 365 E7 or standalone at USD15 per user per month [agent365-ga-blog] | Lists agents built in Studio, Foundry, Agent Builder and elsewhere ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) | [agent365-overview] |
-| Work IQ | A grounding layer over Microsoft 365 work data, reached over Agent-to-Agent Protocol (A2A), MCP or REST | Agent builders (any of the platforms above) | Billed in Copilot Credits | One of the four Microsoft IQ layers | [work-iq-overview], [microsoft-iq] |
-| Fabric IQ / Foundry IQ | Grounding layers: business entities over OneLake data (Fabric IQ, preview); permission-aware knowledge bases (Foundry IQ, mixed GA/preview) | Data teams / agent builders | Inside Fabric and Foundry respectively | Siblings of Work IQ under Microsoft IQ ([table](#grounding-layers)) | [fabric-iq], [foundry-iq] |
-| Dataverse | A data store for business applications (Power Platform and Dynamics 365 data) | App makers | Part of the Power Platform; its own licensing not checked. As agent knowledge it works for Copilot Chat users only with usage-based billing or a Copilot licence ([Licences](#licences-2026-11-18)) | Data an agent can be given access to, not an agent layer by its own page | [dataverse-intro] |
-| Microsoft Fabric | An analytics platform around OneLake | Data engineers and analysts | A SaaS platform; the data agent needs a paid F2-or-higher capacity [fabric-data-agent] | Fabric IQ is a workload inside it; the Fabric data agent sits on it | [fabric-overview], [fabric-data-agent] |
-| Microsoft Graph | An API: one endpoint, `graph.microsoft.com`, to Microsoft 365 and Entra data | Developers | Called with authorised access; licensing not checked | Not an agent product; the overview page does not say how Work IQ or Agent 365 use it | [graph-overview] |
-| MXC (Microsoft Execution Containers) | A sandbox SDK and executor for running agent-generated code, tools and plugins on Windows, Linux and macOS; not an agent | Developers of agent hosts | Open source (MIT) on GitHub; Intune management of its Windows process containers is announced, not shipped | Adjacent containment layer: no Microsoft page this corpus read ties it to Agent 365. Its v1.1.0 (2026-11-15) adds a Windows 365 for Agents backend (listed with the experimental backends in the MXC analysis, whose launch-blog note calls Windows 365 support GA), the Cloud PC type that [Project Opal](#computer-using-agents) runs in | [microsoft-mxc-analysis.md](../infrastructure/microsoft-mxc-analysis.md) |
-
-Copilotforce (Salesforce's plugin inside Microsoft 365 Copilot and Teams, announced 2026-11-17) is
-covered in [salesforce-agentforce-analysis.md](salesforce-agentforce-analysis.md#copilotforce-salesforce-inside-microsoft-copilot-announced-2026-11-17).
-
-#### How the products depend on each other (2026-12-03)
-
-A summary of facts stated elsewhere in this doc, with the section that holds the detail and the
-source. Rows marked with a read date add a fact from that page.
-
-| Product | Requires | Gives / affects |
-|---|---|---|
-| Microsoft 365 Copilot | An add-on licence on an eligible base (E3, E5, F1, F3, Business plans); included in E7 ([Licences](#licences-2026-11-18)) | Full Copilot Chat and agent experiences, grounding on SharePoint and Graph data; SharePoint skills, Copilot Search and Analyst come with it ([Timeline](#timeline), [Researcher and Analyst](#researcher-and-analyst)) |
-| Copilot Chat | Nothing extra: "available to all Microsoft 365 users" | Agents grounded on instructions or the web; organisational data needs Copilot Credits or the Copilot licence ([Licences](#licences-2026-11-18)); Copilot Search is not included ([Timeline](#timeline)) |
-| Agent 365 | Microsoft 365 E7, or standalone at USD15 per user per month; the overview says it "works best when using Microsoft E5" ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) | Registry, lifecycle actions and observability for agents; gates the BYO MCP registry, the Package Management API and Conditional Access for agents |
-| Microsoft 365 E7 | A suite licence; no prerequisite stated | E5 plus Microsoft Copilot, the Entra Suite and Agent 365; the gate for Agent 365 Frontier ([Licences](#licences-2026-11-18)) |
-| Entra Agent ID | Entra ID as the identity provider; Conditional Access for agents needs E7, or Agent 365 plus at least Entra ID P1 or Microsoft 365 E3 ([Roles, identity and licences](#roles-identity-and-licences)) | An agent identity per Foundry agent (from a parent blueprint); Copilot Studio agents get one too, with the creator as sponsor (per [entra-agent-identities], read 2026-12-03); Conditional Access can only block agent identities, while agent users (preview) can also be allowed from a compliant device |
-| Copilot Studio | Available to all Microsoft 365 users; grounding on organisational data needs billing or a licence; whether authoring needs the Copilot licence is unsettled ([Licences](#licences-2026-11-18)) | Agents that Agent 365 lists and that get Entra agent identities; a supported client of the BYO MCP registry |
-| Foundry | An Azure subscription, no seat; Foundry User to build ([Roles, identity and licences](#roles-identity-and-licences)) | Prompt, voice and hosted agents with Entra agent identities; publishes to Teams, Microsoft Copilot and the Entra Agent Registry; agents listed by Agent 365 ([Foundry](#foundry-as-an-agent-platform)) |
-| Frontier | Per program: admin enrolment (Business), the subscription (individuals), or at least one E7 licence and a global admin (Agent 365) ([Frontier](#the-frontier-program)) | Pre-GA features; for Agent 365, 25 "Microsoft 365 Frontier for AI Teammates" licences, the SDK's agent user accounts and notifications, and third-party agent observability |
-| Work IQ | Copilot Credits; independent of Microsoft 365 Copilot licensing ([Licences](#licences-2026-11-18)) | Grounding on Microsoft 365 work data over A2A, MCP or REST for agents on any of the platforms above ([Grounding layers](#grounding-layers)) |
-| Copilot Credits | An Azure subscription and a billing policy; not supported in GCC or GCCH ([Licences](#licences-2026-11-18)) | Pays for Work IQ, agents used without a Copilot licence, and Cowork and Managed Runtime usage; newly released services are auto-enrolled into the default policy ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) |
-
-**Agent 365 end to end.**
-
-- **What it is:** an admin-side registry and governance layer, "the observability platform for
-  AI", not an agent builder; GA for the commercial segment on 2026-05-01
-  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
-- **How a tenant gets it:** inside Microsoft 365 E7, or standalone at USD15 per user per month
-  [agent365-ga-blog]; or, before buying, through Agent 365 Frontier: a tenant with at least one E7
-  licence, where a global admin accepts the terms and gets 25 Frontier licences
-  ([Frontier](#the-frontier-program)). At GA, agents need no licence of their own: "All agents managed or
-  owned by a licensed user, regardless of type, are covered", per [frontier-agent365] (read
-  2026-12-03).
-- **How admins reach it:** Microsoft 365 admin center > Agents > All agents > Registry. The
-  registry shows risk signals from Defender, Entra and Purview, and its prerequisite is "Your
-  tenant must have an E7 or A365 license", per [a365-registry] (read 2026-12-03).
-- **How developers reach it:** the Agent 365 SDK "connects an agent you already own and run" and
-  "Doesn't build agents"; it lists the Claude Agent SDK among the frameworks it sits beside
-  ([Build paths](#build-paths)). Remote tool servers go through the BYO MCP registry (preview),
-  where Claude Code is a supported client ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
-- **How third-party platforms reach it:** connected platforms sync agents from Bedrock, Vertex AI,
-  Agentforce, Databricks Genie, Claude Managed Agents (preview), Oracle and Snowflake, read-only
-  and by manual sync only. Discovery of local agents such as Claude Code through Defender and
-  Intune was announced at GA as coming, not shipped on 2026-05-01
-  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
-- **What it does:** one registry and one set of lifecycle actions (approve, block, delete, pin,
-  reassign owner) across agent types; observability, with observability data kept 30 days; a
-  cost view in Copilot Credits by user, group, agent and service, per [agent365-overview] (read
-  2026-12-03).
-- **What it affects:** every agent owned or managed by a licensed user. Copilot Studio agents get
-  an Entra agent identity with the creator as sponsor (per [entra-agent-identities], read
-  2026-12-03); Conditional Access for agents needs E7, or Agent 365 plus at least Entra ID P1 or
-  Microsoft 365 E3, and can only block agent identities; agent users (preview) can also be allowed
-  from a compliant device ([Roles, identity and licences](#roles-identity-and-licences)). Its observability
-  honours EU Data Boundary commitments, without Advanced Data Residency ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
-  It does not cover SharePoint skills, which have no registry entry or Entra identity
-  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
-
-#### Microsoft agent estate (2026-12-03)
-
-Agent offerings across Microsoft's product lines and the control plane they share, drawn from
-[What each name is](#what-each-name-is), [Foundry](#foundry-as-an-agent-platform),
-[Studio and Agent Builder](#agent-builder-copilot-studio-and-declarative-agents),
-[Grounding layers](#grounding-layers), [Computer-using agents](#computer-using-agents),
-[Roles, identity and licences](#roles-identity-and-licences) and
-[Governance](#governance-agent-365-covers-agents-not-sharepoint-skills). GitHub Copilot is covered in
-[github-copilot-cloud-agent-analysis.md](github-copilot-cloud-agent-analysis.md) and
-[github-copilot-cli-analysis.md](github-copilot-cli-analysis.md), MXC in
-[microsoft-mxc-analysis.md](../infrastructure/microsoft-mxc-analysis.md). Agent 365 is a
-registry across these lines, not a builder; a line is marked "listed" only where this doc says
-Agent 365 lists it, and no page this corpus read ties GitHub Copilot, the Fabric data agent or MXC
-to Agent 365.
-
-```text
- BUILD AND RUN, by product line
-  Microsoft 365   Copilot Chat · Researcher/Analyst · Cowork
-                  Agent Builder (declarative agents)                 [listed]
-  Power Platform  Copilot Studio (low-code)                          [listed]
-  Azure           Foundry Agent Service (pro-code, Azure sub)        [listed]
-  Any host        Agent 365 SDK (connects agents you already run)
-  Fabric          Fabric data agent (F2+ capacity)         [no listing stated]
-  GitHub          Copilot cloud agent · Copilot CLI        [no listing stated]
-  Windows 365     Project Opal (Frontier; Cloud PC)
-  3rd party       Bedrock, Vertex AI, Agentforce, ... (read-only sync) [listed]
-         │ grounding ◄── Microsoft IQ: Work IQ · Fabric IQ (preview) ·
-         │               Foundry IQ (mixed GA/preview)
- CONTROL PLANE, shared ────────────────────────────────────────────────────────
-  ┌─ Agent 365: registry · lifecycle · observability · cost (E7 or USD15) ─┐
-  └───▲──────────────────▲──────────────────▲───────────────────────────────┘
-      │ identity         │ threat signals   │ data/compliance signals
-  Entra Agent ID      Defender           Purview
-  (Foundry and Studio agents get one; Conditional Access: Block only for them)
- CONTAIN (adjacent): MXC sandbox SDK for agent-generated code
-```
-
-#### Overview diagram (2026-12-03)
-
-This zooms into the Microsoft 365 slice of the estate above: a picture of the tables above, scoped
-to licences, use, build and govern inside Microsoft 365 (Agent 365 is its govern box); each box points to facts held in the sections it names
-([Licences](#licences-2026-11-18), [Governance](#governance-agent-365-covers-agents-not-sharepoint-skills),
-[Build paths](#build-paths), [The Frontier program](#the-frontier-program)). MXC sits outside the
-stack: no Microsoft page this corpus read ties it to Agent 365.
-
-```text
- LICENCES ─────────────────────────────────────────────────────────────────────
-  M365 E3/E5 ──(+ Copilot add-on)──► Microsoft 365 Copilot licence
-  M365 E7 = E5 + Microsoft Copilot + Entra Suite + Agent 365   (Frontier gate)
-  Agent 365 standalone      Copilot Credits (Azure subscription, pay as you go)
-         │                           │ pay for: Work IQ, unlicensed agent use,
-         │                           │ Cowork, Managed Runtime
- USE ────┼───────────────────────────┼─────────────────────────────────────────
-  Copilot Chat (all M365 users, web-grounded)
-  With the Copilot licence: Researcher/Analyst · Copilot Search ·
-  SharePoint skills
-  Copilot Cowork (own model picker; EU Data Boundary = GPT models only)
-         │ agents
- BUILD ──┼─────────────────────────────────────────────────────────────────────
-  Copilot Studio (low-code) │ Foundry (Azure, pro-code) │ Agent 365 SDK (BYO)
-  Third-party, read-only sync: Bedrock, Vertex AI, Agentforce, Databricks
-  Genie, Claude Managed Agents (preview connector), Oracle, Snowflake
-         │ grounding ◄── Work IQ (M365 work data over A2A / MCP / REST)
-         │ framework: Microsoft Agent Framework 1.0 (unifies SK + AutoGen)
- GOVERN ─▼─────────────────────────────────────────────────────────────────────
-  ┌─────────── Agent 365 (admin center > Agents > All agents > Registry) ─────┐
-  │ registry · lifecycle · observability · cost view · BYO MCP registry       │
-  └───▲────────────────▲──────────────────▲───────────────────────────────────┘
-      │ identity       │ threat signals   │ data/compliance signals
-  Entra Agent ID       Defender           Purview
-  (agent identities; Conditional Access: Block only for agent identities)
- CONTAIN (adjacent; no Microsoft page read ties it to Agent 365) ─────────────
-  MXC: sandbox SDK for agent-generated code (MIT; stable contract GA
-  2026-10-07, some backends experimental); backends include Windows 365
-  for Agents (v1.1.0, maturity unclear); Intune management announced
- EARLY ACCESS: Frontier (pre-GA features, e.g. Agent 365 Frontier, Opal)
-```
-
-#### Computer-using agents
-
-Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Edge browsing
-(above):
-
-| Product | What it drives | Where it runs | Status | Controls |
-|---|---|---|---|---|
-| Copilot Studio computer use [studio-computer-use] | "websites and desktop apps," by selecting buttons and menus and entering text | A Windows machine you set up, or a hosted browser [studio-computer-use-standalone] | Tool documented without a preview notice; the standalone tool is preview and "rolling out across supported regions" [studio-computer-use-standalone] | Allow-list (which "only prevents the model from taking actions" on unlisted sites, it doesn't stop it opening them), enforced HTTPS, human supervision by email, stored credentials [studio-computer-use] |
-| Foundry computer use tool [foundry-computer-use] | "desktop and browser applications," from screenshots | Your own sandbox: the model proposes an action and your code executes it | The `computer-use-preview` model; access needs registration and is granted "based on eligibility criteria" | Pending safety checks need user approval; Microsoft warns of "significant security and privacy risks, including prompt injection attacks" |
-| Project Opal [opal-support] | A browser only: "The agent operates within a Microsoft Edge browser" [opal-admin] | "a secure, Entra-joined, and Intune-enrolled Windows 365 for Agents Cloud PC" [opal-admin] | Frontier: "only available to users in the Frontier early access program with a Microsoft Copilot subscription" [opal-support] | Admin enablement and setup portal; up to three jobs at once; the user can take over the Cloud PC [opal-support] |
-| Researcher's Computer Use | Public, gated and interactive web content through a "virtual computer" | Microsoft-hosted | Admin setting (see [Researcher and Analyst](#researcher-and-analyst)) | User and website scoping [researcher-computer-use] |
-
-- **Copilot Studio models and price:** the model list names OpenAI's Computer-Using Agent, GPT-6
-  Sol and Claude Sonnet 4.5 as GA, with Claude Sonnet 4.6 and Claude Opus 4.6 experimental; "Each
-  step consumes 5 Copilot Credits, or 15 Copilot Credits when using a premium model"
-  [studio-computer-use]. It needs agents with generative orchestration on. A shared agent that uses
-  the maker's credentials lets "anyone using it" act "with the original author's access on the
-  configured machine" [studio-computer-use].
-- **Opal open questions:** neither Opal page names the model. Microsoft's pages disagree on the
-  default website policy: the admin page says "Opal now allows access to all websites by default"
-  [opal-admin], while the support page describes an admin blocklist [opal-support]. (Editorial
-  note: Microsoft's Project Opal is unrelated to Google Labs' Opal mini-app builder. It is also unrelated to
-  Microsoft Research's [OPAL][msr-opal], a project established in 2016 on a programming language and
-  environment for natural-language intelligent assistants; the two share only the name.)
-
-#### The Frontier program
-
-Frontier is a way to get features before general availability, not a product. Microsoft says
-such features are preview, "subject to change", and may be modified, suspended or discontinued
-[frontier-admin]. There are three separate programs with separate gates (as of 2026-11-18):
-
-| Program | Eligibility | Who switches it on, and where | Licence prerequisite | Source |
-|---|---|---|---|---|
-| Business (Microsoft 365) | A tenant; the admin picks "All users" or "Specific users and groups" | AI Administrator, Security Administrator or Office Apps Administrator: Copilot > Settings > Copilot Frontier, or, rolling out gradually from mid-November 2026, Settings > Org settings > Release preferences > "Turn on Frontier". Tenant-level; features can take about three hours to appear | The prerequisites bullet says a Copilot licence "isn't required to enroll users", though Copilot-related Frontier features need a Copilot licence and other products need their own (Teams example). A Note says that once unified release preferences arrive, admins "will no longer be required" to hold a Copilot-including licence to opt in, which implies they still need one today; the page also says the admin's own account needs a "corresponding license" or some settings may not appear. Ambiguous: confirm in your tenant | [frontier-admin] |
-| Individuals | Microsoft 365 Personal, Family, Pro or Premium subscribers; no extra fee | The user: Word, Excel or PowerPoint on the web > File > Options > Copilot settings > "Preview Frontier Features", per app. The Microsoft 365 Copilot desktop app needs no opt-in | The subscription | [frontier-individuals] |
-| Agent 365 | A tenant with at least one Microsoft E7 licence that accepts the Agent 365 terms | A global admin only: admin center > Agents > Overview > Try now. Then Billing > Licenses should show 25 "Microsoft 365 Frontier for AI Teammates" licences | E7; licensed per agent instance in Frontier, per user at GA. Re-confirmed against the page (dated 2026-11-30, read 2026-12-03) | [frontier-agent365] |
-
-- **Region limits:** the admin, individuals and Agent 365 pages list no supported regions. Three
-  stated limits: the support overview says early Frontier features are "initially in English for
-  U.S.-based subscribers" [frontier-what-is]; App Builder is English and US only
-  [frontier-app-builder]; EEA customers can get Agent 365 Frontier without Teams licences
-  [frontier-agent365].
-- **Agents and models:** new Frontier agents published since 2026-03-29 reach only enrolled
-  users. They show in the Agent store as "(Frontier)". The admin setting "Allow agents and plugins
-  built by Microsoft" must be on, and an agent an admin turned off stays off regardless of
-  enrolment. Frontier never turns on an AI provider (for example Anthropic) for you
-  [frontier-admin].
-- **Terms:** no HIPAA Business Associate Agreement coverage; the page says Frontier features do not
-  comply with ISO 27001, 27002 or 27018; some features are paid only [frontier-admin]. Agent 365
-  Frontier has no SLA and Microsoft advises trials, not Frontier, for product evaluation
-  [frontier-agent365].
-- **Disagreement:** the Agent 365 FAQ says Frontier is for customers "with a Copilot or E7 license"
-  [frontier-agent365] and the support overview says business users with "a Microsoft Copilot
-  license" are eligible [frontier-what-is]; the admin page (updated 2026-11-17) says a Copilot
-  licence "isn't required to enroll users" but is ambiguous about the admin's own licence today
-  (see the table) [frontier-admin]. Treat enrolment rules as unsettled; the licence is the gate for
-  seeing Copilot features.
-- **Related changes:** Targeted release retires in January 2027; users already in Frontier stay
-  enrolled [frontier-admin].
-
-Items the three pages and the program pages name as Frontier:
-
-| Item | Program | Status on the page |
-|---|---|---|
-| Copilot Cowork incl. model choice and Edge browsing | Business | Features page lists both; Edge browsing moved to GA per [cowork-whats-new], so the features page lags |
-| Cowork plugins and mobile (iOS, Android) | Business | Named on [frontier-features]; plugin status not stated |
-| Researcher refresh; new Microsoft 365 Copilot app design | Business | Named on [frontier-program] with no detail |
-| Autopilot | Business | Preview, with a Learn page ([autopilot-docs], read 2026-11-22; see [The new Copilot](#the-new-copilot-2026-09-25-home-copilot-code-autopilot)). Rolling out progressively from 2026-11-17 to Frontier customers with a Copilot licence, usage-based billing and the required security controls, per [frontier-features] (a page that lags elsewhere) and [ignite-2026-blog] |
-| Sharing a link to an agent | Business | Named on [frontier-features] (read 2026-11-22) as a way to help someone find a specific agent; no status or detail beyond that |
-| Copilot Code; Workspaces; Cowork App skill | Business | Frontier [code-use], [ignite-2026-blog], [cowork-whats-new] |
-| Project Opal | Business, Copilot subscription | Frontier [opal-support] |
-| AI-enabled Cloud PCs | Business | "Frontier Preview"; needs Intune settings [frontier-admin] |
-| Workflows in Microsoft 365 Copilot ("Workflows Agent (Frontier)") | Business and individuals | Rolling out to Frontier early access; individuals in select markets starting with the US in English; Copilot-licensed users add it from the Agent Store [workflows-agent-start] |
-| App Builder (agent that makes lightweight apps; GPT-5 required, no external APIs, code not viewable) | Business, via Agent Store | Requires Frontier program membership; page dated October 2026 steers app building to Cowork and Copilot Studio; admins manage it in the Microsoft 365 and Power Platform admin centers [frontier-app-builder] |
-| Frontier features in Copilot Chat; Word and Excel on the web | Business and individuals | Support overview: enterprise users need a Copilot licence and admin settings allow it; its eligibility text names Word and Excel while its web-apps text names Word and PowerPoint, and it says capabilities are "coming soon to all apps" [frontier-what-is] |
-| Office Agent (Word and PowerPoint creation, "Powered by Anthropic models") | Individuals | Named on [frontier-individuals]; no other detail |
-| Agents with their own identity; Shadow AI | Agent 365 | Preview via Frontier [frontier-agent365]; "Shadow AI" was not seen on the pages read 2026-12-03 |
-| Agent user account (own mailbox and chat) and notifications for agents built with the Agent 365 SDK | Agent 365 | "available only to tenants participating in the Frontier preview program", per [agent365-sdk] (read 2026-12-03) |
-| Third-party agent observability (Bedrock, Vertex AI, Claude Managed Agents, Agentforce, Databricks Genie) | Agent 365 | "This feature is part of Frontier preview program", per [a365-third-party-obs]; the connected-platforms page repeats it for Genie in a note [a365-connected-platforms] (read 2026-12-03) |
-| Home | Business | Was Frontier; "now generally available" per [ignite-2026-blog] |
-
-No page gives a complete list: the features page's "All Frontier features" section named no
-features when fetched with a browser, so treat these tables as an index, not a status source, and check each item's own page.
-
-#### Agent Builder, Copilot Studio and declarative agents
-
-- **Declarative agents are the artifact.** A declarative agent is defined "by configuration" —
-  identity, knowledge, capabilities, distribution [da-overview]; see
-  [Declarative agents](#declarative-agents).
-- **Agent Builder makes declarative agents:** it "provides an easy way to build declarative agents
-  for Microsoft 365," inside Microsoft 365 Copilot chat and Teams [agent-builder]. It "doesn't
-  support authoring actions that integrate external services," and admins "can't disable agent
-  creation in Agent Builder separately while keeping agents enabled" [agent-builder].
-- **Copilot Studio is the full studio** [studio-overview]. Microsoft's guidance: "Use Agent Builder for
-  guided configuration of declarative agents in Microsoft 365 Copilot. Use Copilot Studio when you
-  need its workflow, integration, publishing, or application lifecycle capabilities"; copying an
-  agent from Agent Builder to Copilot Studio "creates a separate snapshot, not a synchronized
-  upgrade" [agent-builder-vs-studio].
-- **Docs moved:** Microsoft's extensibility docs now live under `learn.microsoft.com/en-us/plugins/`
-  [agent-builder]; this doc's older `microsoft-365/copilot/extensibility/` links were not re-checked
-  in this pass.
-
-#### Foundry as an agent platform
-
-Foundry Agent Service is "a managed platform for building, deploying, and scaling AI agents," with
-three agent types — prompt agents, voice-based prompt agents and hosted agents [foundry-agents].
-Workflow agents are not among the listed types (the preview workflow designer is retiring, see
-[foundry-workflow]).
-
-- **Hosted agents** bring their own code: "Agent Framework, LangGraph, the OpenAI Agents SDK, the
-  Anthropic Agent SDK, or your own code," each with its own Entra identity [foundry-agents] (identity layer:
-  [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md)); see
-  also [Three things called "harness"](#three-things-called-harness).
-- **Tools:** web search, file search, code interpreter, memory, MCP servers, OpenAPI and functions,
-  with platform tools "like SharePoint, WorkIQ, and Fabric IQ" for hosted agents; publishing goes
-  to Teams, Microsoft Copilot and the Entra Agent Registry [foundry-agents].
-- **Claude on Foundry:** Claude models are offered hosted on Azure or hosted on Anthropic, and
-  the Fable models are listed as Anthropic-hosted only; billing is in Claude Consumption Units through Azure Marketplace, per Anthropic's own
-  Foundry page [claude-foundry]. For
-  Claude Code against Foundry see
-  [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md#microsoft-azure-foundry).
-- **Price basis:** "There is no additional charge for creating or running Foundry-native agents
-  using prompts and workflows"; "Hosted agents are billed based on the underlying container compute
-  consumed per hour"; model tokens and tools are billed separately [foundry-agent-pricing].
-- **Decision models:** Foundry also hosts Microsoft-Decision-1, covered in
-  [system-1-decision-models-landscape.md](../reference/system-1-decision-models-landscape.md#microsoft-decision-1-microsoft-foundry).
-
-#### Roles, identity and licences
-
-What it takes to build, deploy and invoke an agent with least privilege, from Microsoft's RBAC and
-agent-identity pages read on 2026-11-20 [foundry-rbac], [foundry-agent-identity]. Prices are
-deliberately left out.
-
-**Foundry roles.** Microsoft renamed the Foundry built-in roles; its RBAC page says "You might still
-see the previous names in some places" and that role IDs and core permissions are unchanged
-[foundry-rbac]. Both names, so a portal or older doc still matches:
-
-| Job | Current role | Previous name | What the page says it grants |
-|---|---|---|---|
-| Invoke agents only | Foundry Agent Consumer | (none listed) | Interact with agent endpoints in a project; "least-privilege" for principals that only call agents (for example through the Responses API) |
-| Build and test agents | Foundry User | Azure AI User | Reader access plus project data actions; the least-privilege developer role. Also the role to give a project's managed identity |
-| Run a project; hand out access | Foundry Project Manager | Azure AI Project Manager | Project management and build; may assign only the Foundry User role |
-| Create accounts and projects | Foundry Account Owner | Azure AI Account Owner | Manage projects and resources; may assign Foundry User, ACR and monitoring roles; no build data actions |
-| Everything | Foundry Owner | Azure AI Owner | Full management plus build |
-
-- **Deploying Claude** needs a Foundry resource role "such as Foundry User or Cognitive Services
-  User" and an Azure subscription [claude-foundry]. The two first-party pages conflict here: the RBAC
-  page says not to assign built-in roles that start with "Cognitive Services" (Usages Reader
-  excepted) because they are meant for direct AI Services access and do not apply to Foundry
-  scenarios [foundry-rbac]; prefer Foundry User. Whether the first Azure Marketplace
-  subscription needs a further subscription-level permission is not stated (unchecked). For
-  setup see [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md#microsoft-azure-foundry).
-- **Quota views** need Cognitive Services Usages Reader at subscription scope [foundry-rbac].
-- **Agent identity.** Foundry provisions a Microsoft Entra agent identity (a specialised identity
-  type with a parent "blueprint") per agent, so tool calls authenticate without secrets in prompts or
-  code; some tool connections use the project managed identity instead, and the page's advice is to
-  grant each downstream resource a narrow role at resource or resource-group scope rather than
-  subscription-wide [foundry-agent-identity]. Incoming access to the blueprint endpoint is a
-  separate, preview scheme. Identity concepts across vendors:
-  [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal).
-- **Conditional Access for agents** needs Microsoft 365 E7, or a Microsoft Agent 365 licence
-  "paired with at least Microsoft Entra P1 or Microsoft 365 E3" [entra-ca-agent-id], per Entra's
-  pages (dated 2026-07-31, read 2026-12-03). For agent identities the only grant control is Block
-  ("Block access: The only available option for agent identities, because there's no interactive
-  remediation possible"), and the only condition is Agent risk (preview). Agent users are preview
-  targets and can also be granted access with "Require device to be marked as compliant"
-  [entra-ca-agents].
-- **IdP:** Entra ID is the identity provider for all of this; no other IdP is documented on the pages
-  read.
-- **Licences, who needs one:** Foundry needs no seat (Azure consumption, see the
-  [price basis](#foundry-as-an-agent-platform); Claude is billed via Azure Marketplace
-  [claude-foundry]); for Copilot Studio, Microsoft 365 Copilot and Agent 365 see the
-  [Licences](#licences-2026-11-18) table rather than a second list here.
-
-##### At a glance: Microsoft
-
-| Dimension | Foundry Agent Service | Copilot Studio / Microsoft 365 Copilot |
-|---|---|---|
-| Runtime | Prompt, voice and hosted (container) agents [foundry-agents] | Studio-hosted agents; Managed Runtime for apps ([above](#microsoft-copilot-managed-runtime-preview)) |
-| Claude availability | Yes, Azure-hosted or Anthropic-hosted; Anthropic-hosted is Global Standard only, and US Data Zone Standard applies only to Azure-hosted [claude-foundry] | Claude models are offered in Copilot; EU Data Boundary excludes Anthropic ([Residency](#residency-anthropic-excluded-from-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either)) |
-| MCP / A2A | MCP servers as tools; A2A v1.0 generally available, v0.3 in preview [foundry-agents] | Work IQ over A2A, MCP, REST ([work-iq-overview]); BYO MCP servers are preview ([byo-mcp]) |
-| Memory | Memory is a listed Foundry tool [foundry-agents] | Not checked in this pass (see [Three things called "harness"](#three-things-called-harness)) |
-| Agent identity and IdP | Entra agent identity per agent; Entra ID | Entra; [Agent 365 registry](../frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared) |
-| Least-privilege roles | Foundry Agent Consumer (invoke), Foundry User (build) | Maker and invoke roles not checked; the tenant-admin roles are in [Licences](#licences-2026-11-18) |
-| Licences | Azure consumption; no seat | Per-user Copilot or usage-based billing; Agent 365 per user |
-| Regions | Claude: no EU Data Zone (see Residency) | EU Data Boundary excludes Anthropic |
-| Release status | Foundry Learn pages read 2026-11-20 (no status label recorded); Entra agent identity status in [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal) | See [Timeline](#timeline) |
-
-#### Grounding layers
-
-"Microsoft IQ is a unified intelligence layer for enterprise AI" with four parts [microsoft-iq]:
-
-| Layer | Grounds on | Status (2026-11-18) |
-|---|---|---|
-| Work IQ | Microsoft 365 work data plus "business and workflow data from Dynamics 365 and Power Platform"; reached over A2A, a remote MCP server or REST, billed in Copilot Credits [work-iq-overview] | API GA since 2026-06-16 [work-iq-ga] |
-| Fabric IQ | Business entities over OneLake data, through an ontology and Power BI semantic models: "Fabric IQ provides context on business entities and data" [fabric-iq] | Preview ("IQ (preview) workload," "ontology (preview)") |
-| Foundry IQ | Permission-aware knowledge bases over Blob Storage, SharePoint, OneLake and the web; "Azure AI Search is now Foundry IQ" [foundry-iq] | Mixed: "Some Foundry IQ features are now generally available, while others remain in preview" |
-| Web IQ | Web data, per the hub page only [microsoft-iq] | Not checked further |
-
-- **Dataverse:** its own intro page does not call it a data layer for agents [dataverse-intro];
-  agents reach it as a declarative-agent knowledge source (see
-  [Declarative agents](#declarative-agents)) and Managed Runtime apps use it as a data source
-  [managed-runtime-licensing-faq].
-- **Microsoft Fabric** is the analytics platform around OneLake, "the centralized, logical data lake
-  for Fabric" [fabric-overview]. Its **data agent** "is a generally available feature" — read-only,
-  up to five data sources, a paid F2-or-higher capacity, answers capped at 25 rows by 25 columns
-  [fabric-data-agent] — though Fabric's overview files it under the preview Fabric IQ workload.
-- **Azure Service Fabric is unrelated:** "a distributed systems platform" for "microservices and
-  containers" [service-fabric], not part of the agent or data stack.
-
 ### Timeline
 
 Dated items worth watching, with the vendor's own per-item roadmap feed where one exists (pattern:
@@ -1436,7 +588,7 @@ against a specific vendor sentence.
 | 3. Recursive / multi-agent patterns | Partly documented | Copilot Studio documents Child Agents (embedded, no separate authentication) and Connected Agents (independently published, referenced by a main agent), plus A2A connections including to Work IQ [add-other-agents] [agent-to-agent] [work-iq-overview] | A reuse rule is documented (an agent already acting as a main agent with its own Connected Agents cannot also serve as a Connected Agent elsewhere); no numeric depth or hop limit is documented, only a qualitative latency warning |
 | 4. Shared memory across agents/sessions | Not documented as a finished feature; partly documented as a building block | Work IQ Workspaces (SharePoint-Embedded-backed storage within the tenant boundary) is the closest documented building block for shared state across a long-running workflow [work-iq-overview] | Personal Copilot memory and Copilot Studio's own agent memory are both preview and explicitly siloed per user (and per agent, for Studio) — neither is a shared or global memory; Copilot Studio memory auto-deletes after 28 days of inactivity [copilot-memory] [studio-memory] |
 | 5. Tracing and tracking across the tenant | Documented, as a mix of GA and preview pieces | Microsoft Purview Audit logs every Copilot/agent interaction automatically under dedicated record types (GA for Microsoft's own apps) [audit-copilot]; the Office 365 Management Activity API can export that audit data, including Copilot interaction records, to an external HTTPS endpoint (GA) [mgmt-activity-api] | Copilot Studio's own OpenTelemetry-format agent telemetry to Application Insights is preview, excludes declarative agents, and has no documented export beyond Azure [agent-telemetry]; Defender XDR's AI-agent detection on Agent 365 telemetry is a separate, public-preview capability [defender-agent-detection] |
-| 6. CLI/API steering instead of each user's own Copilot session | Partly documented | Copilot Studio's "Execute Agent" / "Execute Agent and wait" connector actions are callable from any Power Automate flow (GA) [copilot-studio-connector] | The Chat API is delegated (a signed-in user is required), preview, and cannot take actions (no file creation, no email, no calendar entries) [chat-api] (endpoint detail in [Microsoft Graph Copilot APIs](#microsoft-graph-copilot-apis-learn-read-2026-11-26)); the Interaction Export API is app-only but is a read-only compliance export, and explicitly excludes Copilot Studio agent interactions [interaction-export-api] |
+| 6. CLI/API steering instead of each user's own Copilot session | Partly documented | Copilot Studio's "Execute Agent" / "Execute Agent and wait" connector actions are callable from any Power Automate flow (GA) [copilot-studio-connector] | The Chat API is delegated (a signed-in user is required), preview, and cannot take actions (no file creation, no email, no calendar entries) [chat-api] (endpoint detail in [Microsoft Graph Copilot APIs](microsoft-365-copilot-agents-analysis.md#microsoft-graph-copilot-apis-learn-read-2026-11-26)); the Interaction Export API is app-only but is a read-only compliance export, and explicitly excludes Copilot Studio agent interactions [interaction-export-api] |
 | 7. A quick-action shortcut or rule triggers an agent | Partly documented, only indirectly | The only documented path is two-step: a quick-action shortcut starts a Power Automate flow, and that flow calls "Execute Agent" / "Execute Agent and wait" as its own action [copilot-studio-connector]; alternatively, a Copilot Studio event trigger placed directly on the agent itself | Whether a SharePoint rule (beyond its notification function) can also start a flow or agent was not checked in this pass; a direct, one-step call from a shortcut straight into an agent is not documented |
 | 8. Scheduled Copilot runs | Documented, via two separate mechanisms | Scheduled prompts for Copilot Chat/Teams/Outlook — no preview marker on the support page, capped at 10 scheduled prompts [scheduled-prompts]; a Copilot Studio Recurrence trigger for agents with generative orchestration switched on, authenticated currently using only the agent author's own credentials, not each end user's [studio-triggers] | A third, more capable "Workflows" agent exists for natural-language automation with its own recurrence/event triggers, but it is Frontier early access, not generally available [workflows-agent-start] |
 
@@ -1444,17 +596,17 @@ against a specific vendor sentence.
 
 This doc deliberately does not quote Microsoft 365 Copilot, Copilot Studio, Microsoft Agent 365,
 Work IQ, Power Automate, Azure OpenAI/Foundry, or Claude list prices, with the dated exceptions
-below. See [Licences](#licences-2026-11-18) for what each licence includes. Prices change faster than a
+below. See [Licences](microsoft-agent-stack-analysis.md#licences-2026-11-18) for what each licence includes. Prices change faster than a
 research doc's own review cycle, and a stale number quoted here would be worse than a pointer to
 the vendor's own current page — with one dated exception: the Copilot Cowork and Copilot Managed
 Runtime credit rates quoted in
-[Microsoft Copilot Cowork](#microsoft-copilot-cowork-ga-june-2026) and
-[Microsoft Copilot Managed Runtime](#microsoft-copilot-managed-runtime-preview) above are each tied
+[Microsoft Copilot Cowork](microsoft-365-copilot-agents-analysis.md#microsoft-copilot-cowork-ga-june-2026) and
+[Microsoft Copilot Managed Runtime](microsoft-365-copilot-agents-analysis.md#microsoft-copilot-managed-runtime-preview) are each tied
 to one vendor page and one access date (2026-06-16 and 2026-11-10 respectively); re-check those
 pages directly before relying on either figure, exactly as for every other price on this list.
-The [Microsoft agent stack](#microsoft-agent-stack-2026-11-18) section adds two more figures on the
+The [Microsoft agent stack](microsoft-agent-stack-analysis.md) doc adds two more figures on the
 same terms, both accessed 2026-11-18: Copilot Studio computer use's credits per step and Foundry
-Agent Service's price basis. The Licences subsection quotes three more, all read 2026-12-03: Microsoft 365 E7 at a "retail
+Agent Service's price basis. Its [Licences](microsoft-agent-stack-analysis.md#licences-2026-11-18) table quotes three more, all read 2026-12-03: Microsoft 365 E7 at a "retail
 price of $99 per user per month" from the Microsoft 365 blog of 2026-03-09 [e7-m365-blog];
 Agent 365 "standalone at USD15 per user per month" from the Agent 365 GA blog of 2026-05-01
 [agent365-ga-blog]; and E7 (No Teams) at $90.45 from the Agent 365 product page [agent365-pricing].
@@ -1483,40 +635,6 @@ surface:
 
 Re-check all of the above directly before using any number for a budget or a contract — apart from
 the dated exceptions named in the preface, none of them are reproduced here.
-
-### Licences (2026-11-18)
-
-What a tenant needs, from Microsoft's pages as of 2026-11-18. Microsoft's licence pages call the
-product "Microsoft Copilot"; this doc keeps "Microsoft 365 Copilot". Both Learn pages warn that
-licensing availability and terms can change, so confirm in the Product Terms before buying.
-
-| Licence | What it gives for agents | Source |
-|---|---|---|
-| Microsoft 365 E3, E5 | The base. Copilot is an add-on for both. Agent 365 is not included in either; Agent 365 works best with E5 as the base, and at least one user needs a qualifying Agent 365 licence | [m365-licence-compare], [agent365-overview] |
-| Microsoft 365 E7 "Frontier Suite" | E5 plus Microsoft Copilot, the Microsoft Entra Suite and Agent 365 in one licence, per Learn's comparison page (ms.date 2026-10-28, read 2026-12-03), which gives no dates. The Microsoft 365 blog of 2026-03-09 announced it: "Microsoft 365 E7 will be available for purchase on May 1 at a retail price of $99 per user per month" (no region stated) [e7-m365-blog]. The Agent 365 product page lists an E7 (No Teams) price of $90.45, region not stated (per that page, read 2026-12-03) [agent365-pricing]. Agent 365 alone is "standalone at USD15 per user per month" [agent365-ga-blog]. E7 is also the gate for Agent 365 Frontier ([Frontier table](#the-frontier-program)) | [m365-licence-compare], [e7-m365-blog], [agent365-pricing] |
-| Business Premium, Standard, Basic, Apps for Business, Teams Essentials | Eligible bases for "Microsoft Copilot Business", an add-on for tenants of up to 300 users, annual commitment. Business Premium is also an eligible base for the Microsoft 365 Copilot add-on | [copilot-licence-options] |
-| Microsoft 365 Copilot add-on | Full Copilot Chat and agent experiences; grounding on SharePoint and Graph data. The same page's licensing table calls the licence required for authoring in Copilot Studio, while its Copilot Studio section says Copilot Studio is available to all Microsoft 365 users, so treat the authoring rule as unsettled [da-prerequisites]. Eligible bases include E3, E5, F1, F3 and the Business plans | [copilot-licence-options], [da-prerequisites] |
-| Usage-based billing (Copilot Credits) | Agents without a Copilot licence, with limits: SharePoint, Copilot connectors, embedded file and Dataverse knowledge work; email, People and Teams knowledge need the licence. Needs an Azure subscription and a billing policy; not supported in GCC or GCCH | [da-prerequisites] |
-| No Copilot licence, no billing | Copilot Chat is "available to all Microsoft 365 users" with agents grounded on instructions or the web; Copilot Studio is available to all Microsoft 365 users, with grounding on organisational data needing billing or a licence | [da-prerequisites] |
-| Developer tenants | A Microsoft 365 Developer Program instant sandbox (E5, add-ons purchasable); a configurable sandbox cannot buy Copilot, so agents are limited to web grounding | [da-prerequisites] |
-
-- **Copilot UX components (SPFx):** need the Copilot add-on on top of E3, E5 or E7, also for development and testing; see [Copilot UX components](#copilot-ux-components-spfx).
-- **Work IQ:** the Work IQ API is independent of Microsoft 365 Copilot licensing, billed by usage in Copilot Credits shared with other eligible services [work-iq-overview].
-- **Frontier:** licence rules differ by program; see [The Frontier program](#the-frontier-program)
-  rather than a second list here.
-- **Admin roles seen on Microsoft's pages:** AI Administrator, Security Administrator or Office
-  Apps Administrator to switch on business Frontier [frontier-admin]; a global admin for Agent 365
-  Frontier [frontier-agent365]; a Power Platform or Dynamics 365 admin to enable generative AI
-  features for Copilot Studio; a Teams admin to allow custom-app upload for Agents Toolkit
-  sideloading [da-prerequisites]. The agent settings page lists the tenant controls (agent
-  management rules, agent and plugin access, user access, sharing) but names no role
-  [a365-agent-settings].
-- **Navigation aids, not sources:** [M365 Maps][m365maps] is a licensing-diagram and
-  feature-matrix site by Aaron Dinnage (page dated August 2026, read 2026-11-18; it does not say
-  whether it is Microsoft-affiliated). [MSPortals.io][msportals] is a community-run index of
-  Microsoft admin and other portals (974 listed on 2026-11-18; no operator named, corrections via
-  its GitHub repository). Neither was used for any fact above; every licence statement rests on a
-  Microsoft page.
 
 ## Training and certification
 
@@ -1650,7 +768,7 @@ coverage):
 | Skills extensibility | Copilot-in-SharePoint Skills: GA, but no admin on/off switch and no governance-registry entry; cannot call external systems or run custom code |
 | Agent governance | Agent 365: GA control plane for agents and BYO tool servers; SharePoint Skills are not represented in it at all (documented silence, not a stated exclusion), and the BYO MCP registry explicitly excludes Foundry/declarative-agent tool consumption during preview |
 | Model choice, residency & contract | Copilot Studio supports external models from Anthropic, xAI, and Mistral; Anthropic models are excluded from the EU Data Boundary outright and off by default for in-scope customers; Claude's own Foundry hosting has no EU Data Zone deployment type; Claude's contractual posture differs by path (Foundry vs. standard M365 subprocessor vs. opt-in Data Retention models) |
-| Licensing model | Mixed by design across surfaces — a seat-based Copilot licence, usage-based credits, and a free gated tier each apply to different parts of the family, not one rule; see [Licences](#licences-2026-11-18) for E3, E5, the E7 Frontier Suite, Business plans and billing, and [The Frontier program](#the-frontier-program) for the three Frontier gates (admin enrolment, individual opt-in, and Agent 365 Frontier, which needs one E7 licence); current prices are on the vendor pages ([Pricing](#pricing)), with dated E7 and Agent 365 exceptions |
+| Licensing model | Mixed by design across surfaces — a seat-based Copilot licence, usage-based credits, and a free gated tier each apply to different parts of the family, not one rule; see [Licences](microsoft-agent-stack-analysis.md#licences-2026-11-18) for E3, E5, the E7 Frontier Suite, Business plans and billing, and [The Frontier program](microsoft-agent-stack-analysis.md#the-frontier-program) for the three Frontier gates (admin enrolment, individual opt-in, and Agent 365 Frontier, which needs one E7 licence); current prices are on the vendor pages ([Pricing](#pricing)), with dated E7 and Agent 365 exceptions |
 | Maturity | Mixed: core Skills, Agent 365, and Work IQ are GA; several adjacent automation hooks (document-generation connectors, Package Management API mutations, the BYO MCP registry) remain preview |
 
 **Strengths:** The core SharePoint Skills and Agent 365 mechanics documented here are confirmed,
@@ -1694,13 +812,19 @@ re-checked even when Microsoft leaves the page unchanged.
 
 ## Cross-References
 
+- [microsoft-365-copilot-agents-analysis.md](microsoft-365-copilot-agents-analysis.md) — the
+  2026-11-12 pass on Cowork, the new Copilot, Managed Runtime, declarative agents, Researcher and
+  Analyst and the build paths, split out of this doc on 2026-12-03
+- [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md) — the 2026-11-18 Microsoft
+  agent stack with roles, identity and licences, split out of this doc on 2026-12-03
+- [glossary.md](../../glossary.md) — abbreviations used here (A2A and others)
 - [github-copilot-cli-analysis.md](github-copilot-cli-analysis.md) — the disambiguation pattern
   this doc follows for its own "Copilot" name collision
 - [agentic-enterprise-os-landscape.md](../frameworks/agentic-enterprise-os-landscape.md) — the
   Tier-1 Copilot Studio landscape row this doc extends with model-choice, BYO-MCP, residency, and
   governance detail; also covers the two Microsoft Foundry "managed runtime" items disambiguated
   from Microsoft 365's own Copilot Managed Runtime in
-  [Three things called "harness"](#three-things-called-harness) above
+  [Three things called "harness"](microsoft-365-copilot-agents-analysis.md#three-things-called-harness)
 - [CC-skills-adoption-analysis.md][cc-skills-doc] — the open Agent Skills specification that
   SharePoint's SKILL.md-style skills resemble, and that declarative-agent manifest 1.9's
   `agent_skills` property explicitly adopts
@@ -1712,7 +836,7 @@ re-checked even when Microsoft leaves the page unchanged.
   ID, the identity layer under Agent 365 and Copilot Studio agents
 - [microsoft-mxc-analysis.md](../infrastructure/microsoft-mxc-analysis.md) — Microsoft's sandbox
   SDK for agent-generated code (MXC), adjacent to this stack; shown in the
-  [overview diagram](#overview-diagram-2026-12-03)
+  [overview diagram](microsoft-agent-stack-analysis.md#overview-diagram-2026-12-03)
 - [CC-memory-system-analysis.md](../../cc-native/context-memory/CC-memory-system-analysis.md) —
   compares Copilot Studio memory (28-day auto-delete) with Claude Code's memory model
 - [salesforce-agentforce-analysis.md § Copilotforce](salesforce-agentforce-analysis.md#copilotforce-salesforce-inside-microsoft-copilot-announced-2026-11-17) —
@@ -1735,13 +859,8 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Agent 365 GA blog (2026-05-01)][agent365-ga-blog] | GA statement, E7 or standalone USD15 price, local-agent discovery plan naming Claude Code (read 2026-12-03) |
 | [Agent 365 observability: data handling, residency, compliance][a365-data-residency] | EUDB commitment, default-geography storage, no Advanced Data Residency, 30-day retention (read 2026-12-03) |
 | [Agent 365 connected platforms][a365-connected-platforms], [Anthropic Claude connector][a365-connected-claude], [Third-party agent observability][a365-third-party-obs] | Seven synced platforms, read-only, manual sync, key-based credentials; Claude connector preview; third-party observability a Frontier preview (read 2026-12-03) |
-| [Agent 365 registry overview][a365-registry] | Admin path, Defender/Entra/Purview risk signals, E7-or-A365 prerequisite (read 2026-12-03) |
-| [What are agent identities (Entra)][entra-agent-identities] | Copilot Studio agents get an agent identity with the creator as sponsor (read 2026-12-03) |
-| [Conditional Access for agent identities][entra-ca-agents], [Conditional Access for agents][entra-ca-agent-id] | Licence prerequisites; Block as the only grant control for agent identities, compliant device also for agent users; the agent user account's mailbox and chat (read 2026-12-03) |
-| [Copilot Cowork models][cowork-models] | Current model picker, regions, EU Data Boundary restriction to GPT models (read 2026-12-03) |
 | [Copilot Search FAQ][copilot-search-faq] | "limited to the Microsoft Copilot app", licence inclusion, not in Copilot Chat (read 2026-12-03) |
 | [SharePoint and OneDrive at Ignite 2026][sp-ignite-2026], [Get started with Copilot in OneDrive][onedrive-copilot-support] | Copilot in OneDrive and SharePoint GA statements; support page still says rolling out (read 2026-12-03) |
-| [Microsoft 365 Copilot service description][m365-copilot-service-desc] | Analyst availability by cloud and licence footnote (read 2026-12-03) |
 | [Microsoft 365 admin — Manage BYO MCP servers][byo-mcp] | Preview status, supported/excluded client surfaces |
 | [Microsoft 365 Copilot — Package Management API overview][package-api] | GA-shaped reads vs. preview writes, licence requirement |
 | [Microsoft Graph — agentRegistry (beta) resource][agent-registry-beta] | Legacy API replacement notice |
@@ -1759,7 +878,6 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Microsoft 365 Copilot — Usage-based billing overview][credits-overview] | Auto-enrollment of new services; distinct pay-as-you-go product |
 | [Microsoft Copilot Studio — Bring your own model for prompts][byom-prompts] | GPT-5 family excluded |
 | [Microsoft Copilot Studio — Select agent model][copilot-model-select] | Anthropic/xAI/Mistral support, cross-geo tagging |
-| [Microsoft 365 Copilot — Copilot APIs overview][copilot-apis-overview] | Licensing distinct from the general-purpose Graph API |
 | [Microsoft Purview — Customer Key overview][customer-key] | Customer Key coverage including Copilot interactions |
 | [Microsoft Purview — Double Key Encryption][dke] | DKE blocks Copilot access, at rest and in use |
 | [Work IQ overview][work-iq-overview] | REST/MCP/A2A surfaces, licensing model, Workspaces |
@@ -1777,22 +895,6 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Defender XDR — AI agent detection and protection][defender-agent-detection] | Public-preview Agent 365 telemetry detection |
 | [Microsoft Copilot Studio connector (Power Platform)][copilot-studio-connector] | "Execute Agent" / "Execute Agent and wait" actions |
 | [Copilot APIs — Chat API][chat-api] | Delegated (work or school) only with seven required permissions, application and personal accounts "Not supported", beta; text-only, no actions |
-| [Copilot APIs — Chat API overview][chat-api-overview] | Add-on licence, text-only, no tools or long-running tasks |
-| [Copilot APIs — Chat: chat and chatOverStream][chat-api-chat] | Beta paths, permissions table, request body, `/beta` warning |
-| [Copilot APIs — Chat over stream][chat-api-stream] | Same permissions table as the sync call; server-sent events |
-| [Copilot APIs — Retrieval API overview][retrieval-overview] | Licence text, pay-as-you-go preview, 25-result and 200-per-hour limits |
-| [Copilot APIs — Search API overview][search-overview] | Licence text, OneDrive-only scope |
-| [Microsoft Graph — API overview (beta)][graph-beta-overview] | Absence check: no Copilot entries in the body text |
-| [Copilot APIs — Retrieval API][retrieval-api] | v1.0 and beta paths, delegated-only permissions, response shape |
-| [Copilot APIs — Search API][search-api] | Beta path, OneDrive only, delegated-only |
-| [Copilot APIs — Usage reports API][copilot-usage-reports-api] | `Reports.Read.All`, delegated and application |
-| [Copilot APIs — List packages][copilot-packages-list] | `CopilotPackages.Read.All`, Agent 365 licence |
-| [Copilot APIs — navigation tree (toc.json)][copilot-apis-toc] | Titles of the API reference groups; absence check |
-| [Microsoft 365 Copilot APIs terms of use][copilot-apis-terms] | 3(b)(12), (13), (18) |
-| [Copilot Studio — Copilot Credits and messages][studio-billing] | Footnote 1: "No charge" only under the licensed user's identity |
-| [MCP and API plugins for declarative agents][plugins-overview] | How Copilot calls your MCP server or API |
-| [GitHub changelog — Copilot CLI Microsoft Entra sign-in (2026-11-17)][copilot-cli-entra] | Public preview, Microsoft 365 licence path, Windows and macOS |
-| [GitHub Docs — Authenticate Copilot CLI][copilot-cli-auth] | Entra prerequisites; features lost without GitHub sign-in |
 | [Microsoft Graph — aiInteractionHistory: getAllEnterpriseInteractions][interaction-export-api] | App-only, read-only compliance export |
 | [Schedule your most used Copilot prompts][scheduled-prompts] | Scheduled prompts, capped at 10, no preview marker |
 | [Copilot Studio — Authoring triggers][studio-triggers] | Recurrence/event triggers, author-credential auth |
@@ -1824,40 +926,14 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Copilot Cowork — what's new][cowork-whats-new] | GA date, model timeline, Edge local browsing, usage-based billing, MCP apps |
 | [Copilot Cowork — Research Preview announcement][cowork-announce-blog] | Claude Cowork technology integration, sandboxed cloud execution |
 | [Copilot Cowork — now available in Frontier][cowork-frontier-blog] | Frontier availability date |
-| [Copilot Cowork — GA announcement][cowork-ga-blog] | GA model list, PayGo credit rate, vendor cost comparison |
 | [The new Copilot: Home, Code and Autopilot][new-copilot-blog] | Autopilot/Scout rename, Managed Runtime preview, UBB models |
 | [Copilot Studio blog — Copilot Managed Runtime][managed-runtime-blog] | David Blyth, 2026-09-25: Managed Runtime host and SDK "introduced in public preview" |
 | [Use Copilot Code (Frontier)][code-use] | Local/cloud execution, Managed Runtime publishing |
 | [Copilot Code — application card][code-app-card] | Model list (Claude + GPT), subprocessor posture, entitlement metering |
 | [What is Copilot Managed Runtime][managed-runtime-overview] | Four build paths, apps-not-agents framing |
-| [Copilot Managed Runtime overview for admins][managed-runtime-admin] | Entra ID, default governance, enablement defaults by path |
-| [Security and governance in the Managed Runtime][managed-runtime-security] | Sandboxed iframe |
 | [Copilot Managed Runtime licensing FAQ][managed-runtime-licensing-faq] | Credit rate, harness rename, build/run billing split |
-| [Set up Copilot Managed Runtime for Lovable][managed-runtime-lovable] | Lovable relation, consent, two environment settings |
-| [Copilot Managed Runtime default governance settings][managed-runtime-governance] | Default environment group, allow lists, sharing, CSP |
-| [Roles and responsibilities][managed-runtime-roles] | Manage vs read-only roles, billing roles |
-| [View and oversee apps across your tenant][managed-runtime-inventory] | All apps inventory, Block vs Delete |
-| [Monitor the health of apps][managed-runtime-monitoring] | Preview metrics, aggregation, Application Insights |
-| [Manage security and compliance][managed-runtime-security-compliance] | Managed Environment, security group, Purview audit |
-| [Manage licensing and Copilot Credits][managed-runtime-licensing-credits] | Run licence rules, baseline policy, overlap rules |
-| [Copilot Managed Runtime admin FAQ][managed-runtime-faq] | Personal environments, routing, Cowork files |
-| [Copilot Managed Runtime architecture][managed-runtime-architecture] | Host responsibilities, Git source of truth |
 | [Use the Microsoft Copilot harness with prompt agents][foundry-copilot-harness] | Foundry harness definition, tools, skills |
-| [Hosted agents in Foundry Agent Service][foundry-hosted-agents] | Hosted-agent definition, no "managed runtime" phrase, no stated GA |
-| [Microsoft Foundry Agent Service (product page)][foundry-agent-service-product] | Marketing-page "managed runtime" wording for hosted agents |
-| [Declarative agents for Microsoft 365 Copilot][da-overview] | Definition, build tools, MCP-based tools |
-| [Compare declarative and custom engine agents][da-agents-overview] | Hosting model for both agent types |
 | [Declarative agent manifest schema 1.9][manifest-1-9] | 15 capabilities, Fabric, `agent_skills`, availability categories |
-| [Code interpreter capability for declarative agents][da-code-interpreter] | Sandboxed Python execution, session-only downloads |
-| [Set up your development environment for a Microsoft 365 Copilot plugin][da-prerequisites] | Per-capability licensing table, usage billing scope |
-| [Custom engine agents for Microsoft 365][cea-overview] | Custom engine agent definition, manifest 1.21+ |
-| [What is Researcher Agent in Microsoft Copilot?][researcher-agent] | Researcher definition |
-| [Microsoft Copilot Researcher agent frequently asked questions][faq-researcher] | 25-query cap, data sources, Claude selectability, admin blocking, Analyst |
-| [Researcher with Computer Use admin configuration][researcher-computer-use] | Virtual computer, admin scoping, URL allow/block lists |
-| [Use Claude with Researcher in Microsoft 365 Copilot][claude-researcher-support] | Claude model support, admin enablement |
-| [What is the Microsoft 365 Agents SDK][m365-agents-sdk] | AI-agnostic framework, supported languages |
-| [Microsoft Agent 365 SDK overview][agent365-sdk] | "Doesn't build agents", Claude Agent SDK peer listing, Claude tooling package; OpenTelemetry Distro move, Frontier-only mailbox and notifications (read 2026-12-03) |
-| [Agents admin guide for Microsoft 365][agent-store-admin] | Agent Store definition |
 | [AB-900 — Copilot and Agent Administration Fundamentals][ab-900] | GA, level, last-updated date, overview |
 | [AB-620 — AI Agent Builder Associate][ab-620] | GA, level, Microsoft Copilot harness update note and December 18, 2026 credential update (verbatim, read 2026-12-03) |
 | [AB-100 — Agentic AI Business Solutions Architect Expert][ab-100] | Expert level, prerequisite list, November 16 2026 update done (verbatim, read 2026-12-03) |
@@ -1877,23 +953,9 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Azure Security Engineer Associate (retired)][az-500-cert] | AZ-500 retirement date, no successor named |
 | [Certification poster (PDF)][cert-poster-pdf] | Discovery aid only — not cited for any status in the table above; still shows retired codes (PL-200, AZ-500) and labels AI-500 "(Beta)", contradicted by Learn |
 | [Microsoft Copilot blog — Ignite 2026 (2026-11-17)][ignite-2026-blog] | Announced GA of Copilot Managed Runtime and Home, Copilot Code GA "in the coming weeks," Autopilot rolling out to Frontier |
-| [Copilot Studio — Computer use][studio-computer-use], [standalone tool][studio-computer-use-standalone] | Computer-use scope, models, credits per step, controls; standalone tool preview |
-| [Foundry — Computer use tool][foundry-computer-use] | `computer-use-preview`, gated access, client-side execution |
-| [Project Opal — support][opal-support], [admin settings][opal-admin] | Frontier gate, Edge-only Cloud PC agent, default website access |
-| [Microsoft Research OPAL][msr-opal] | Unrelated 2016 NL-assistant programming project; name collision only (checked 2026-11-18) |
-| [Frontier program][frontier-program], [Frontier features][frontier-features] | Enrolment paths; partial and stale feature index |
-| [Autopilot (Frontier) overview][autopilot-docs] (short link aka.ms/autopilot-documentation) | Preview status, identity, oversight, skills and plugins, difference from Cowork and Code |
-| [Ways to extend Microsoft 365 Copilot][ext-overview] | Plugin versus build-into-your-app paths, connector kinds, plugin catalog |
-| [Copilot UX components overview][spfx-copilot-overview], [develop and deploy][spfx-copilot-deploy], [SPFx 1.24.0 release notes][spfx-1-24-release] | GA date, `.sppkg` packaging, App Catalog deployment, licence, GA limits |
 | [Frontier admin guide][frontier-admin], [Frontier for individuals][frontier-individuals], [Agent 365 Frontier][frontier-agent365], [What is Frontier][frontier-what-is], [App Builder (Frontier)][frontier-app-builder] | Three programs: roles, toggles, licences, terms, regions, named items (2026-11-18) |
 | [Compare E3, E5, E7][m365-licence-compare], [Copilot licence options][copilot-licence-options], [E7 announcement (Microsoft 365 blog)][e7-m365-blog], [Agent 365 agent settings][a365-agent-settings], [M365 Maps][m365maps], [MSPortals.io][msportals] | Licences subsection; the last two are third-party navigation aids |
 | [Microsoft Foundry overview][foundry-overview], [Agent 365 overview][agent365-overview], [Microsoft Graph overview][graph-overview] | Kind-of-thing characterisations in the disambiguation table |
-| [Agent Builder][agent-builder], [Agent Builder vs Copilot Studio][agent-builder-vs-studio], [Copilot Studio overview][studio-overview] | Who builds what; snapshot copy; app creation in preview |
-| [Foundry Agent Service overview][foundry-agents], [pricing][foundry-agent-pricing] | Agent types, tools, publishing; price basis |
-| [Microsoft IQ][microsoft-iq], [Fabric IQ][fabric-iq], [Foundry IQ][foundry-iq] | Grounding layers and their status |
-| [Dataverse][dataverse-intro], [Fabric overview][fabric-overview], [Fabric data agent][fabric-data-agent], [Service Fabric][service-fabric] | Data layer facts; data-agent limits; Service Fabric disambiguation |
-| [Foundry RBAC][foundry-rbac] | Role names (current and previous), build/invoke/admin split, quota role (2026-11-20) |
-| [Foundry agent identity][foundry-agent-identity] | Entra agent identity, blueprint, tool-call authentication, least-privilege guidance (2026-11-20) |
 
 [sp-skills]: https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-skills
 [sp-get-started]: https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started
@@ -1917,7 +979,6 @@ re-checked even when Microsoft leaves the page unchanged.
 [credits-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/usage-based-billing-overview-copilot-credits
 [byom-prompts]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/bring-your-own-model-prompts
 [copilot-model-select]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model
-[copilot-apis-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copilot-apis-overview
 [customer-key]: https://learn.microsoft.com/en-us/purview/customer-key-overview
 [dke]: https://learn.microsoft.com/en-us/purview/double-key-encryption
 [work-iq-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/
@@ -1934,22 +995,6 @@ re-checked even when Microsoft leaves the page unchanged.
 [defender-agent-detection]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection
 [copilot-studio-connector]: https://learn.microsoft.com/en-gb/connectors/microsoftcopilotstudio
 [chat-api]: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/chat/copilotroot-post-conversations
-[graph-beta-overview]: https://learn.microsoft.com/en-us/graph/api/overview?view=graph-rest-beta
-[chat-api-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/chat/overview
-[chat-api-chat]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/chat/copilotconversation-chat
-[chat-api-stream]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/chat/copilotconversation-chatoverstream
-[retrieval-api]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/copilotroot-retrieval
-[retrieval-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview
-[search-api]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/search/copilotroot-search
-[search-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/search/overview
-[copilot-usage-reports-api]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail
-[copilot-packages-list]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list
-[copilot-apis-toc]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/toc.json
-[copilot-apis-terms]: https://learn.microsoft.com/en-us/legal/m365-copilot-apis/terms-of-use
-[studio-billing]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
-[plugins-overview]: https://learn.microsoft.com/en-us/plugins/overview-plugins
-[copilot-cli-entra]: https://github.blog/changelog/2026-11-17-github-copilot-cli-adds-microsoft-entra-sign-in-as-a-preview
-[copilot-cli-auth]: https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli
 [interaction-export-api]: https://learn.microsoft.com/en-us/graph/api/aiinteractionhistory-getallenterpriseinteractions
 [scheduled-prompts]: https://support.microsoft.com/en-us/topic/schedule-your-most-used-copilot-prompts-29dfd5fb-211a-4515-88a6-730b8074e489
 [studio-triggers]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-triggers-about
@@ -1983,40 +1028,14 @@ re-checked even when Microsoft leaves the page unchanged.
 [cowork-whats-new]: https://learn.microsoft.com/en-us/copilot/cowork/whats-new
 [cowork-announce-blog]: https://www.microsoft.com/en-us/copilot/blog/2026/03/09/copilot-cowork-a-new-way-of-getting-work-done/
 [cowork-frontier-blog]: https://www.microsoft.com/en-us/copilot/blog/2026/03/30/copilot-cowork-now-available-in-frontier/
-[cowork-ga-blog]: https://www.microsoft.com/en-us/copilot/blog/2026/06/16/copilot-cowork-is-now-generally-available/
 [new-copilot-blog]: https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/
 [managed-runtime-blog]: https://www.microsoft.com/en-us/copilot/blog/copilot-studio/build-where-you-want-run-with-confidence-now-microsoft-hosts-and-manages-the-code-created-by-copilot/
 [code-use]: https://learn.microsoft.com/en-us/copilot/code/use-code
 [code-app-card]: https://learn.microsoft.com/en-us/copilot/code/responsible-ai/copilot-code-application-card
 [managed-runtime-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview?view=o365-worldwide
-[managed-runtime-admin]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/?view=o365-worldwide
-[managed-runtime-security]: https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/managed-runtime-security-governance?view=o365-worldwide
 [managed-runtime-licensing-faq]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/licensing-faq?view=o365-worldwide
-[managed-runtime-lovable]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/configure-lovable?view=o365-worldwide
-[managed-runtime-governance]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance?view=o365-worldwide
-[managed-runtime-roles]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/roles-responsibilities?view=o365-worldwide
-[managed-runtime-inventory]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/inventory?view=o365-worldwide
-[managed-runtime-monitoring]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/visibility-monitoring?view=o365-worldwide
-[managed-runtime-security-compliance]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/security-compliance?view=o365-worldwide
-[managed-runtime-licensing-credits]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/licensing-credits?view=o365-worldwide
-[managed-runtime-faq]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/faq-about-apps?view=o365-worldwide
-[managed-runtime-architecture]: https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/architecture?view=o365-worldwide
 [foundry-copilot-harness]: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness
-[foundry-hosted-agents]: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents
-[foundry-agent-service-product]: https://azure.microsoft.com/en-us/products/ai-foundry/agent-service
-[da-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-declarative-agent
-[da-agents-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview
 [manifest-1-9]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9
-[da-code-interpreter]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/code-interpreter
-[da-prerequisites]: https://learn.microsoft.com/en-us/plugins/prerequisites
-[cea-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent
-[researcher-agent]: https://learn.microsoft.com/en-us/copilot/manage/researcher-agent
-[faq-researcher]: https://learn.microsoft.com/en-us/copilot/manage/faq-researcher
-[researcher-computer-use]: https://learn.microsoft.com/en-us/copilot/manage/researcher-agent-computer-use
-[claude-researcher-support]: https://support.microsoft.com/en-us/microsoft-365-copilot/use-claude-with-researcher-in-microsoft-365-copilot
-[m365-agents-sdk]: https://learn.microsoft.com/en-us/microsoft-365/agents-sdk/agents-sdk-overview
-[agent365-sdk]: https://learn.microsoft.com/en-us/microsoft-agent-365/developer/agent-365-sdk
-[agent-store-admin]: https://learn.microsoft.com/en-us/microsoft-365/copilot/agent-essentials/m365-agents-admin-guide
 [ab-900]: https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals/
 [ab-620]: https://learn.microsoft.com/en-us/credentials/certifications/ai-agent-builder-associate/
 [ab-100]: https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect/
@@ -2030,16 +1049,10 @@ re-checked even when Microsoft leaves the page unchanged.
 [a365-data-residency]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/data-residency-protection-compliance
 [a365-connected-platforms]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms
 [a365-connected-claude]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms-anthropic-claude
-[entra-ca-agents]: https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-target-agent-identities
-[entra-ca-agent-id]: https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id
 [a365-third-party-obs]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/third-party-agent-observability
-[a365-registry]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
-[entra-agent-identities]: https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities
-[cowork-models]: https://learn.microsoft.com/en-us/copilot/cowork/cowork-models
 [copilot-search-faq]: https://learn.microsoft.com/en-us/copilot/manage/copilot-search-faq
 [sp-ignite-2026]: https://techcommunity.microsoft.com/blog/spblog/sharepoint-and-onedrive-at-microsoft-ignite-2026-putting-ai-powered-content-to-w/4535416
 [onedrive-copilot-support]: https://support.microsoft.com/en-us/onedrive/get-started-with-copilot-in-onedrive
-[m365-copilot-service-desc]: https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 [ab-100-exam]: https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-100/
 [az-401-exam]: https://learn.microsoft.com/en-us/credentials/certifications/exams/az-401/
 [apl-copilot-studio-agent]: https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/
@@ -2050,14 +1063,6 @@ re-checked even when Microsoft leaves the page unchanged.
 [az-500-cert]: https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/
 [cert-poster-pdf]: https://arch-center.azureedge.net/Credentials/Certification-Poster_en-us.pdf
 [ignite-2026-blog]: https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/
-[cowork-overview]: https://learn.microsoft.com/en-us/copilot/cowork/
-[frontier-features]: https://www.microsoft.com/en-us/copilot/resources/frontier-features
-[frontier-program]: https://www.microsoft.com/en-us/copilot/resources/frontier-program
-[autopilot-docs]: https://learn.microsoft.com/en-us/copilot/autopilot/overview
-[ext-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview
-[spfx-copilot-overview]: https://learn.microsoft.com/en-us/sharepoint/dev/spfx/copilot/overview-copilot-apps
-[spfx-copilot-deploy]: https://learn.microsoft.com/en-us/sharepoint/dev/spfx/copilot/development-and-deployment
-[spfx-1-24-release]: https://learn.microsoft.com/en-us/sharepoint/dev/spfx/release-1.24.0
 [frontier-admin]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/get-started-frontier?view=o365-worldwide
 [frontier-individuals]: https://www.microsoft.com/en-us/copilot/resources/frontier-individuals
 [frontier-agent365]: https://learn.microsoft.com/en-us/microsoft-agent-365/frontier
@@ -2071,23 +1076,3 @@ re-checked even when Microsoft leaves the page unchanged.
 [frontier-app-builder]: https://support.microsoft.com/en-us/microsoft-365-copilot/build-apps-with-microsoft-365-copilot-frontier
 [foundry-overview]: https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry
 [graph-overview]: https://learn.microsoft.com/en-us/graph/overview
-[studio-computer-use]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
-[studio-computer-use-standalone]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use-standalone
-[foundry-computer-use]: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/computer-use
-[opal-support]: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier
-[opal-admin]: https://learn.microsoft.com/en-us/copilot/manage/opal-settings-manage
-[msr-opal]: https://www.microsoft.com/en-us/research/project/opal/
-[agent-builder]: https://learn.microsoft.com/en-us/plugins/agent-builder
-[agent-builder-vs-studio]: https://learn.microsoft.com/en-us/plugins/copilot-studio-experience
-[studio-overview]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
-[foundry-agents]: https://learn.microsoft.com/en-us/azure/foundry/agents/overview
-[foundry-agent-pricing]: https://azure.microsoft.com/en-us/pricing/details/foundry-agent-service/
-[foundry-rbac]: https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry
-[foundry-agent-identity]: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-identity
-[microsoft-iq]: https://learn.microsoft.com/en-us/microsoft-iq/
-[fabric-iq]: https://learn.microsoft.com/en-us/fabric/iq/overview
-[foundry-iq]: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq
-[dataverse-intro]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro
-[fabric-overview]: https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview
-[fabric-data-agent]: https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent
-[service-fabric]: https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview
