@@ -13,8 +13,8 @@ from pathlib import Path
 
 # Reason: the version suffix (v2) and .pdf extension sit after the ID and must not join it.
 ID_RE = re.compile(r"arxiv\.org/(?:abs|html|pdf)/(\d{4})\.(\d{4,5})(?!\d)", re.IGNORECASE)
-# Excluded: the generated rxiv index (its IDs are the feed) and archived docs.
-EXCLUDED = ("research/rxiv-agentic-papers.md", "archive")
+# Excluded: the generated rxiv index and its month files (their IDs are the feed) and archived docs.
+EXCLUDED = ("research/rxiv-agentic-papers.md", "research/rxiv-agentic-papers", "archive")
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV = "{http://arxiv.org/schemas/atom}"

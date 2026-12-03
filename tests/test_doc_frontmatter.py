@@ -22,7 +22,7 @@ class InScopeTests(unittest.TestCase):
     def test_indexes_hubs_plans_examples_archive_and_generated_files_are_not(self):
         for path in ("docs/non-cc/README.md", "docs/_topics/memory.md", "docs/plans/2026-11-20-0015-x.md",
                      "docs/cc-native/examples/rules/r.md", "docs/archive/old.md",
-                     "docs/research/rxiv-agentic-papers.md"):
+                     "docs/research/rxiv-agentic-papers.md", "docs/research/rxiv-agentic-papers/2026-11.md"):
             self.assertFalse(df.in_scope(path), path)
 
 

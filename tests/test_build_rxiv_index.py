@@ -1,9 +1,10 @@
-"""Regression tests for build-rxiv-index render() — MD012 (no consecutive blank lines).
+"""Tests for build-rxiv-index: MD012-clean rendering, fenced-extract recovery, monthly files.
 
 The script filename is hyphenated (not a valid module name), so it is loaded via
 importlib rather than imported. Run: python3 -m unittest discover -s tests
 """
 import importlib.util
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -15,14 +16,14 @@ build_rxiv_index = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_rxiv_index)
 
 
-def _record(extracted, title="Some Paper", doi="2601.00001"):
+def _record(extracted, title="Some Paper", doi="2601.00001", year=2026, week=22):
     return {
         "title": title,
         "doi": doi,
         "extracted": extracted,
         "server": "arxiv",
-        "year": 2026,
-        "week": 22,
+        "year": year,
+        "week": week,
     }
 
 
@@ -34,12 +35,12 @@ class RenderBlankLineTests(unittest.TestCase):
             _record({}, title="Empty", doi="2601.00001"),
             _record({"summary": "x"}, title="Full", doi="2601.00002"),
         ]
-        out = build_rxiv_index.render(recs, 1)
+        out = build_rxiv_index.render_month("2026-05", recs)
         self.assertNotIn("\n\n\n", out)
 
     def test_content_preserved(self):
         # The fix must not drop real content or headings.
-        out = build_rxiv_index.render([_record({"summary": "abc"})], 1)
+        out = build_rxiv_index.render_month("2026-05", [_record({"summary": "abc"})])
         self.assertIn("- summary: abc", out)
         self.assertIn("### [Some Paper](https://arxiv.org/abs/2601.00001)", out)
 
@@ -70,6 +71,61 @@ class RecoverFencedExtractTests(unittest.TestCase):
     def test_non_dict_json_ignored(self):
         ex = {"summary": "", "_raw": "```json\n[1, 2]\n```"}
         self.assertEqual(build_rxiv_index.recover_extracted(ex)["summary"], "")
+
+
+class MonthlyFilesTests(unittest.TestCase):
+    """Plan 0021 N161: one file per month plus a short index, so no single file grows weekly."""
+
+    def test_month_follows_the_iso_weeks_thursday(self):
+        # Reason: a week belongs to the month holding its Thursday, as ISO weeks do with years.
+        self.assertEqual(build_rxiv_index.month_key(_record({}, year=2026, week=48)), "2026-11")
+        self.assertEqual(build_rxiv_index.month_key(_record({}, year=2026, week=44)), "2026-10")  # Mon 10-26, Thu 10-29
+        self.assertEqual(build_rxiv_index.month_key(_record({}, year=2026, week=40)), "2026-10")  # Mon 09-28, Thu 10-01
+        self.assertEqual(build_rxiv_index.month_key(_record({}, year=0, week=0)), "unsorted")
+
+    def _write(self, records, week_count=3):
+        d = Path(tempfile.mkdtemp())
+        out = d / "research" / "rxiv-agentic-papers.md"
+        build_rxiv_index.write_outputs(records, week_count, out)
+        return out, out.parent / "rxiv-agentic-papers"
+
+    def test_each_month_gets_its_own_file_and_the_index_links_them_newest_first(self):
+        recs = [_record({"summary": "a"}, title="Nov", doi="2611.00001", week=48),
+                _record({"summary": "b"}, title="Oct", doi="2610.00001", week=41),
+                _record({"summary": "c"}, title="Oct2", doi="2610.00002", week=42)]
+        out, months = self._write(recs)
+        self.assertEqual(sorted(p.name for p in months.iterdir()), ["2026-10.md", "2026-11.md"])
+        index = out.read_text(encoding="utf-8")
+        self.assertIn("3 unique papers across 3 evaluated week(s)", index)
+        self.assertIn("2026-11.md): 1 paper, week W48", index)
+        self.assertIn("2026-10.md): 2 papers, weeks W41–W42", index)
+        self.assertLess(index.index("rxiv-agentic-papers/2026-11.md"), index.index("rxiv-agentic-papers/2026-10.md"))
+        self.assertNotIn("### ", index)  # entries live in the month files only
+        oct_ = (months / "2026-10.md").read_text(encoding="utf-8")
+        self.assertIn("## 2026 W42 (arxiv)", oct_)
+        self.assertLess(oct_.index("W42"), oct_.index("W41"))
+        self.assertNotIn("2611.00001", oct_)
+        self.assertIn("../rxiv-agentic-papers.md", oct_)  # back link to the index
+
+    def test_entries_are_the_same_as_one_file_would_hold(self):
+        recs = [_record({"summary": f"s{i}", "methods": ["m"]}, title=f"P{i}", doi=f"26{i:02d}.0000{i}",
+                        week=w) for i, w in enumerate((48, 47, 45, 40, 36, 31, 27, 22), start=1)]
+        _, months = self._write(recs, 8)
+        text = "".join(p.read_text(encoding="utf-8") for p in sorted(months.iterdir()))
+        for r in recs:
+            self.assertEqual(text.count(f"](https://arxiv.org/abs/{r['doi']})"), 1, r["doi"])
+            self.assertIn(f"- summary: {r['extracted']['summary']}", text)
+
+    def test_stale_month_files_are_removed(self):
+        out, months = self._write([_record({}, week=48)])
+        (months / "2026-01.md").write_text("old", encoding="utf-8")
+        build_rxiv_index.write_outputs([_record({}, week=48)], 1, out)
+        self.assertEqual([p.name for p in months.iterdir()], ["2026-11.md"])
+
+    def test_outputs_have_no_double_blank_lines(self):
+        out, months = self._write([_record({}, title="E", doi="2601.00001"), _record({"summary": "x"})])
+        for p in [out, *months.iterdir()]:
+            self.assertNotIn("\n\n\n", p.read_text(encoding="utf-8"), p.name)
 
 
 if __name__ == "__main__":

@@ -62,6 +62,11 @@ class CheckCoverageTests(unittest.TestCase):
     def test_readmes_and_examples_are_not_content(self):
         self.assertFalse(any("README.md:" in p or "/examples/" in p for p in self.problems))
 
+    def test_generated_rxiv_month_files_are_not_content(self):
+        # Plan 0021 N161: the generator links each month from its own index, not from the hand-written README.
+        self.assertFalse(dc.is_content("docs/research/rxiv-agentic-papers/2026-11.md"))
+        self.assertTrue(dc.is_content("docs/research/rxiv-agentic-papers.md"))
+
     def test_covered_docs_pass_and_output_is_sorted(self):
         self.assertFalse(any(p.startswith(("docs/non-cc/agents/a.md", "docs/cc-native/sessions/x.md"))
                              for p in self.problems))
