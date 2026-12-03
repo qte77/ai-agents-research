@@ -1026,7 +1026,7 @@ source. Rows marked with a read date add a fact from that page.
 - **How a tenant gets it:** inside Microsoft 365 E7, or standalone at USD15 per user per month
   [agent365-ga-blog]; or, before buying, through Agent 365 Frontier: a tenant with at least one E7
   licence, where a global admin accepts the terms and gets 25 Frontier licences
-  ([Frontier](#the-frontier-program)). Agents need no licence of their own: "All agents managed or
+  ([Frontier](#the-frontier-program)). At GA, agents need no licence of their own: "All agents managed or
   owned by a licensed user, regardless of type, are covered", per [frontier-agent365] (read
   2026-12-03).
 - **How admins reach it:** Microsoft 365 admin center > Agents > All agents > Registry. The
@@ -1460,7 +1460,7 @@ the retirement warnings on the Learn pages link to Microsoft Community Hub posts
 you ready to showcase your skills?" (posted 2026-03-03, updated 2026-05-28), linked from the
 [AI-102][ai-102-cert] and [AZ-500][az-500-cert] pages. PL-200 → AB-410 is named in "The AI job
 boom continues: Build the skills that move business forward" (2026-03-31), linked from the PL-200
-page [ai-business-creds-blog]. The per-certification notes below record what the Learn pages
+page [ai-business-creds-blog] (in the post's retirement table, per a research read on 2026-12-03; not re-quoted). The per-certification notes below record what the Learn pages
 themselves say:
 
 - **AI-102** (Microsoft Certified: Azure AI Engineer Associate) retired **June 30, 2026**
@@ -1490,11 +1490,10 @@ dates from Learn, not launch dates; when each credential was announced is not st
   govern Microsoft 365 tenants, workloads and AI services, including Microsoft 365 Copilot and
   agents. Intermediate; page updated 2026-11-13; "The Practice Assessment for this exam is not
   currently available" [ab-650].
-- **AZ-401** — Agentic DevOps Engineer Expert, in beta (page updated 2026-10-15). Found in the Learn
-  catalog; the credential page URL was not recorded, so it is not linked here.
+- **AZ-401** — Agentic DevOps Engineer Expert, in beta: the [exam page][az-401-exam] title carries
+  "(beta)" (exam page updated 2026-10-20, read 2026-12-03).
 - **Applied Skill "Build an agent in Microsoft Copilot Studio"** — its learning content and
-  assessment were "significantly updated as of November 13, 2026" (Learn catalog, read 2026-12-03;
-  page URL not recorded, so not linked). It is a different page from the retired "Create agents in
+  assessment were "significantly updated as of November 13, 2026" ([Applied Skill page][apl-copilot-studio-agent], read 2026-12-03). It is a different page from the retired "Create agents in
   Microsoft Copilot Studio".
 - **No Agent 365 credential** was found in the Learn catalog's certification and Applied Skills
   titles and summaries; the last part of the certifications catalog was not read, so this is an
@@ -1772,6 +1771,8 @@ re-checked even when Microsoft leaves the page unchanged.
 | [AB-620 — AI Agent Builder Associate][ab-620] | GA, level, Microsoft Copilot harness update note and December 18, 2026 credential update (verbatim, read 2026-12-03) |
 | [AB-100 — Agentic AI Business Solutions Architect Expert][ab-100] | Expert level, prerequisite list, November 16 2026 update done (verbatim, read 2026-12-03) |
 | [AB-100 exam page][ab-100-exam] | Prerequisite options still listing retired PL-200 and MB-280 (read 2026-12-03) |
+| [AZ-401 exam page][az-401-exam] | Agentic DevOps Engineer Expert exam, beta (updated 2026-10-20, read 2026-12-03) |
+| [Applied Skill: Build an agent in Microsoft Copilot Studio][apl-copilot-studio-agent] | Content "significantly updated as of November 13, 2026" (read 2026-12-03) |
 | [AB-730 — AI Business Professional][ab-730] | Beginner level, last-updated date, overview |
 | [AB-731 — AI Transformation Leader][ab-731] | Beginner level, last-updated date, overview |
 | [AI-103 — Azure AI Apps and Agents Developer Associate][ai-103] | Associate level, last-updated date, overview |
@@ -1947,6 +1948,8 @@ re-checked even when Microsoft leaves the page unchanged.
 [onedrive-copilot-support]: https://support.microsoft.com/en-us/onedrive/get-started-with-copilot-in-onedrive
 [m365-copilot-service-desc]: https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 [ab-100-exam]: https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-100/
+[az-401-exam]: https://learn.microsoft.com/en-us/credentials/certifications/exams/az-401/
+[apl-copilot-studio-agent]: https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/
 [ab-650]: https://learn.microsoft.com/en-us/credentials/certifications/ai-services-administrator-associate/
 [ai-business-creds-blog]: https://aka.ms/AIBusinessCredentialsBlog
 [ai-102-cert]: https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/
