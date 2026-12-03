@@ -42,7 +42,7 @@ Three terms get used for the same job, giving an agent governed meaning, but the
 
 | Term | First-party definition | What it answers for an agent (inference) | Where covered |
 |---|---|---|---|
-| Semantic model | dbt: the "foundation for data definition in MetricFlow"; one per dbt model, a node connected to others by entities, built from entities, measures and dimensions ([dbt docs source][dbt-sm], documented, read 2026-12-03) | "What does this metric mean, and how do tables join?" Governed numbers over one warehouse; no inference | [Semantic / Metrics Layers](#semantic--metrics-layers) |
+| Semantic model | dbt: the "foundation for data definition in MetricFlow"; each corresponds to a dbt model (one dbt model can back several), a node connected to others by entities, built from entities, measures and dimensions ([dbt docs source][dbt-sm], documented, read 2026-12-03) | "What does this metric mean, and how do tables join?" Governed numbers over one warehouse; no inference | [Semantic / Metrics Layers](#semantic--metrics-layers) |
 | Ontology | Classes, properties and individuals with "formally defined meaning" ([OWL 2][owl]); see the [table above](#choosing-a-structure) | "What kinds of things exist, and what must be true of them?" Shared vocabulary and rules a reasoner or validator can check | [Formal Ontologies & Semantic Web](#formal-ontologies--semantic-web) |
 | Knowledge graph | "a graph of data intended to accumulate and convey knowledge of the real world" ([Hogan et al. 2021][kg-survey]) | "Which specific entities exist and how are they related?" The instance data, which an ontology can describe | [Choosing a Structure](#choosing-a-structure) |
 

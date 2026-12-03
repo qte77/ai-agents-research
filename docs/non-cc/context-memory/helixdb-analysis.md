@@ -13,7 +13,7 @@ status: assess
 
 [HelixDB][repo] is, per its README (checked 2026-11-26), "an open-source (Apache 2.0) graph database with native vector search and BM25 full-text search, built in Rust on object storage". The README FAQ frames use as memory and retrieval for AI applications (agent memory, GraphRAG/hybrid Retrieval-Augmented Generation (RAG), knowledge graphs) and answers that a separate vector database is not needed next to it (vectors are properties on nodes and edges). Key-value, document and relational support, and replacing a whole stack of separate databases, are not stated in the README (unverified), so evaluate the consolidation claim against a real workload rather than taking it at face value.
 
-Stars: 6,341 (read 2026-12-03; 6,315 on 2026-11-26) · License: Apache-2.0 · Language: Rust · Latest release: **v3.9.0** (2026-12-02, read 2026-12-03; v3.7.0 was latest on 2026-11-26) · 37 non-anonymous contributors · homepage [helix-db.com][site] (all checked 2026-11-26, via GitHub API + latest-release lookup).
+Stars: 6,341 (read 2026-12-03; 6,315 on 2026-11-26) · License: Apache-2.0 · Language: Rust · Latest release: **v3.9.0** (2026-12-02, read 2026-12-03; v3.7.0 was latest on 2026-11-26) · 38 non-anonymous contributors (read 2026-12-03; 37 on 2026-11-26) · homepage [helix-db.com][site] (checked via GitHub API + latest-release lookup).
 
 ## How It Works
 
@@ -26,7 +26,7 @@ Stars: 6,341 (read 2026-12-03; 6,315 on 2026-11-26) · License: Apache-2.0 · La
 
 [Helix Foundry][foundry] is a separate Apache-2.0 repo from the same org (created 2026-10-07, 2,331 stars, pushed 2026-12-02; `gh api` read 2026-12-03) built on HelixDB. Per its README (documented): connect databases, SaaS tools and documents, an ontology agent drafts an ontology, you review and make a version current, and the load goes into HelixDB as one graph that keeps where each value came from (a table row or a document quote). An Explorer shows the graph, and an Analyst answers questions with cited sources. It runs hosted or locally with Docker Compose; the local install is single-user with no sign-in. The hosted service and the local stack both use HelixDB as the store, so this is a first consumer of the graph-vector layer above, not a separate engine.
 
-Not confirmed: the README and `local/README.md` do not mention DuckDB, so a "HelixDB plus DuckDB" description is unverified. Foundry is profiled alongside other ontology tools in [semantic-layers-data-catalog-landscape.md](../infrastructure/semantic-layers-data-catalog-landscape.md#agent-native-ontology-tools-2026-mcp-wave).
+The local Docker Compose stack runs the public HelixDB image as the shared store, alongside MySQL (`local/README.md`, read 2026-12-03). Not confirmed: the README and `local/README.md` do not mention DuckDB, so a "HelixDB plus DuckDB" description is unverified. Foundry is profiled alongside other ontology tools in [semantic-layers-data-catalog-landscape.md](../infrastructure/semantic-layers-data-catalog-landscape.md#agent-native-ontology-tools-2026-mcp-wave).
 
 ## Adoption Decision
 
