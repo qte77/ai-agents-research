@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-11-30
+updated: 2026-12-03
 validated_links_on: 2026-11-25
 status: assess
 ---
@@ -56,6 +56,23 @@ NEW vs current repo coverage: the Anthropic context-engineering and OpenAI harne
 **Harness search, November 2026:** [HarnessFlow][harnessflow] and its baseline [Meta-Harness][meta-harness]
 search over whole harnesses; results and caveats live in
 [weco-aide-recursive-self-improvement-analysis.md § Harness search results](../non-cc/reference/weco-aide-recursive-self-improvement-analysis.md#harness-search-results).
+
+### Harness building blocks
+
+Two terms that harness explainers use but this corpus had not defined; the other common ones
+(context management, checkpointing, permissions, sandboxing, guardrails) have owners listed in the
+[glossary](../glossary.md#harness).
+
+- **Agent loop.** The model reads the task and its context, either answers or asks for one or more
+  tool calls, receives the results, and goes round again. One pass is a *turn*; the loop stops when
+  the model replies without asking for a tool. Anthropic's [agent loop page][cc-agent-loop] describes
+  the Agent SDK this way (read 2026-12-03). Loop engineering, in the table above, is the cycle one
+  level up: it schedules and resumes many such runs.
+- **Tool calling** (also *tool use* or *function calling*). Instead of prose, the model returns a
+  structured call to a tool it was given a definition for. With a client tool, the application runs
+  the call and sends the result back; with a server tool, the provider runs it
+  ([Claude tool use overview][claude-tool-use], read 2026-12-03). Benchmarks are in
+  [programmatic-tool-calling-analysis.md § Tool use across model kinds](../non-cc/protocols/programmatic-tool-calling-analysis.md#tool-use-across-model-kinds).
 
 ### Four rings: a simplified view
 
@@ -318,6 +335,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | Source | Content |
 |---|---|
 | [Design Council — The Double Diamond][double-diamond] · [Sutton & Barto][sutton-barto] | Four-phase, two-diamond process; RL textbook page (chapter text not read) |
+| [How the agent loop works][cc-agent-loop] · [Tool use with Claude][claude-tool-use] | Anthropic docs defining a turn, the end of the loop, and client vs server tools (no page date shown; read 2026-12-03) |
 | [HarnessFlow (arXiv 2611.06254)][harnessflow] · [Meta-Harness repo][meta-harness] | Tree search over whole agent harnesses; its baseline |
 | [Shittu Olumide, four-ring diagram][rings-img] · [KDnuggets roundup][kdn-roundup] | Prompt, context, harness and loop engineering as nested rings with dates; article page not readable (HTTP 403), read 2026-11-25 |
 | [Avi Chawla, Daily Dose of Data Science][chawla-rings] · [Simpliaxis][simpliaxis-rings] | Practitioner posts that disagree on the outermost layer (loop vs harness), read 2026-11-25 |
@@ -495,3 +513,5 @@ What AI and agent credentials examine across certification bodies and platform v
 [ct-cloudnetx]: https://www.comptia.org/en-us/certifications/cloudnetx/
 [ct-series]: https://www.comptia.org/en-us/blog/comptias-product-series-explained-the-roadmap-from-foundational-skills-to-expert-credentials/
 [ct-roadmap]: https://www.comptia.org/en-us/blog/plot-your-next-move-with-the-new-comptia-career-roadmap/
+[cc-agent-loop]: https://code.claude.com/docs/en/agent-sdk/agent-loop
+[claude-tool-use]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
