@@ -3,7 +3,7 @@ title: LLM Routers & Gateways Landscape
 source: https://openrouter.ai/
 purpose: Provider-agnostic model routers, hosted aggregators, self-hostable gateways, and model-fusion/ensemble routing tools — a reference catalog verified 2026-06-16.
 created: 2026-06-16
-updated: 2026-11-26
+updated: 2026-12-02
 validated_links_on: 2026-11-18
 status: reference
 ---
@@ -65,9 +65,25 @@ A survey of provider-agnostic LLM routers, API gateways, and model aggregators �
 
 ## When to Use What
 
-**Need maximum model breadth with a single API key?** OpenRouter (hundreds of models, CC-native via `ANTHROPIC_BASE_URL`) or LiteLLM (100+ providers, self-hosted, MIT). **Need Claude Code integration out of the box?** Requesty, Martian, Portkey, Vercel AI Gateway, and Zuplo all document explicit CC `ANTHROPIC_BASE_URL` patterns. **Prioritizing performance and low overhead?** Bifrost (Go, Apache 2.0, claims 50× faster P99 than LiteLLM), AISIX (Rust, sub-ms overhead), or Arch Gateway (Rust/Envoy, intent-based routing). **Need observability and cost attribution?** Helicone (Apache 2.0, OSS, strong tracing), Kong AI Gateway (44.4 k stars, MCP + A2A governance), or Requesty for per-developer spend dashboards. **Running fully local / air-gapped?** LiteLLM, Apache APISIX, or RouteLLM. **Want ensemble/fusion quality beyond any single model?** OpenRouter Fusion dispatches to a judge-synthesized panel at the cost of all constituent completions. **Which coding harness accepts a custom base URL?** See [Model access and billing](../coding-agents/coding-agents-comparison-landscape.md#model-access-and-billing), which compares 15 harnesses from their own docs.
+**Need maximum model breadth with a single API key?** OpenRouter (hundreds of models, CC-native via `ANTHROPIC_BASE_URL`) or LiteLLM (100+ providers, self-hosted, MIT). **Need Claude Code integration out of the box?** Requesty, Martian, Portkey, Vercel AI Gateway, and Zuplo all document explicit CC `ANTHROPIC_BASE_URL` patterns. **Prioritizing performance and low overhead?** Bifrost (Go, Apache 2.0, claims 50× faster P99 than LiteLLM), AISIX (Rust, sub-ms overhead), or Arch Gateway (Rust/Envoy, intent-based routing). **Need observability and cost attribution?** Helicone (Apache 2.0, OSS, strong tracing), Kong AI Gateway (44.4 k stars, MCP + A2A governance), or Requesty for per-developer spend dashboards. **Running fully local / air-gapped?** LiteLLM, Apache APISIX, or RouteLLM. **Want ensemble/fusion quality beyond any single model?** OpenRouter Fusion dispatches to a judge-synthesized panel at the cost of all constituent completions. **Which coding harness accepts a custom base URL?** See [Model access and billing](../coding-agents/coding-agents-comparison-landscape.md#model-access-and-billing), which compares 15 harnesses from their own docs. **Fronting many MCP servers?** See [MCP gateways](#mcp-gateways).
 
 ---
+
+## MCP gateways
+
+An MCP gateway fronts many Model Context Protocol (MCP) servers behind one endpoint, so a client connects once and the gateway handles the rest. Documented functions across the entries below: aggregating several servers' tools into one namespace, authenticating clients and brokering upstream credentials, allow/deny filtering of which tools a client sees, and logging or tracing of tool calls. The LLM gateways above sit between a client and model providers and route prompts; an MCP gateway sits between an agent and its tools and governs tool calls. Several LLM gateways above (LiteLLM, Kong, Bifrost) add MCP features, and the purpose-built ones below can sit alongside them. Design critique: see the fan-out caveat in [agent identity and auth](../../sdlc-lcm/agent-identity-auth-landscape.md#2-authorize-the-agent-on-behalf-of-a-human-delegated-scoped-auditable); agentgateway also appears in the [Goose analysis](../agents/goose-analysis.md).
+
+**When to use:** reach for one when several agents or users share many MCP servers and you need central credentials, tool-level access control or call logs; for one client with one or two servers, skip it.
+
+| Gateway | Licence | Maturity (read 2026-12-02) | What it does |
+|---|---|---|---|
+| [agentgateway][agw] | Apache-2.0 | 6.6 k stars; v1.8.1 (2026-12-01); Linux Foundation project (repo README) | Agent proxy for MCP, A2A and LLM traffic; documents multiplexing several MCP servers on one endpoint, OAuth/JWT authentication, CEL-based tool authorization, and metrics, logs and traces of tool calls ([docs][agw-docs]) |
+| [IBM ContextForge][cf] | Apache-2.0 | 4.9 k stars; v1.1.2 (2026-11-25) | Registry and proxy federating MCP, A2A and REST/gRPC services; bundles tools into virtual servers; built-in auth, rate limiting and an observability stack (README) |
+| [Agent Router (formerly Envoy AI Gateway)][ar] | Apache-2.0 | 2.5 k stars; v1.3.0 (2026-11-18); Agentic AI Foundation project (README) | Envoy-based; the MCP gateway page documents aggregating servers with backend-prefixed tool names, OAuth and JWT-scope policies, upstream key injection and `toolSelector` include filters ([docs][ar-docs]) |
+| [Stacklok ToolHive][th] | Apache-2.0 | 2.4 k stars; v0.72.0 (2026-12-01) | Platform to run and manage MCP servers; its gateway component federates servers into a virtual MCP, applies authn/authz policy, filters tools and descriptions, and offers audit logging (README) |
+| [Obot][obot] | MIT | 1.2 k stars; v0.28.2 (2026-11-19) | Governance platform whose MCP gateway exposes virtual MCP servers, restricts server and tool access by user or group, manages credentials and can inspect or reject requests via filters (README) |
+| [Docker MCP Gateway][dmg] | MIT | 1.7 k stars; v0.44.3 (2026-10-26), every GitHub release so far marked pre-release; last commit 2026-11-19 | Docker CLI plugin that runs catalogued MCP servers in isolated containers behind one gateway, with secrets handling, OAuth flows, profiles and call tracing (README); aimed at local developer use |
+| [Kong AI Gateway MCP features][kong-mcp] | Apache-2.0 (Kong core, 44.4 k stars); MCP plugins: licence not checked | Version-gated (audit log "v3.12+"); MCP Registry labelled tech preview (docs) | AI MCP Proxy plugin aggregates APIs into MCP endpoints; an AI MCP OAuth2 plugin; MCP traffic audit log (docs) |
 
 ## Not included
 
@@ -79,6 +95,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | RelayPlane | Criterion 3: 211 stars (`RelayPlane/proxy`); names no customers; its savings figures are notional list-price examples, not measured results (product page, 2026-11-22) | 2026-11-22 | <https://relayplane.com/> |
 | ClawRouters | Criterion 3: no repo, no named customers; "5,000+ integrations", 70-90% savings and SOC 2 claims are unsourced on its own page (2026-11-22) | 2026-11-22 | <https://www.clawrouters.com/> |
 | ShareAI | Criterion 3: no repo; its only adoption evidence is an unattributed "Companies using ShareAI" logo list of small startups, with no case studies, usage figures or measured benefit (product page, 2026-11-22) | 2026-11-22 | <https://shareai.now/> |
+| MetaMCP | Criterion 2: the repo is archived (`gh api` 2026-12-02; last commit 2026-11-12) | 2026-12-02 | <https://github.com/metatool-ai/metamcp> |
+| Microsoft MCP Gateway | Criterion 3: 930 stars (`microsoft/mcp-gateway`, `gh api` 2026-12-02); no named independent users found in its README | 2026-12-02 | <https://github.com/microsoft/mcp-gateway> |
 | Pandora's AI Model Routing Box | Criterion 1: paper only, no code link on the arXiv abstract page (v2, 2026-08-21) | 2026-11-22 | <https://arxiv.org/abs/2608.20316> |
 
 ## Sources
@@ -115,6 +133,11 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | [inworld.ai/router](https://inworld.ai/router) | Inworld Router CEL routing |
 | [zuplo.com/ai-gateway](https://zuplo.com/ai-gateway) | Zuplo pricing, CC integration docs |
 | [github.com/lm-sys/RouteLLM](https://github.com/lm-sys/RouteLLM) | RouteLLM paper/OSS router |
+| [agentgateway repo][agw] · [MCP docs][agw-docs] | Licence, stars, release, Linux Foundation line; MCP feature headings (2026-12-02) |
+| [IBM/mcp-context-forge][cf] · [ToolHive][th] · [Obot][obot] · [Docker MCP Gateway][dmg] | Licence (LICENSE file), stars, releases, README feature lists (2026-12-02) |
+| [Agent Router repo][ar] · [MCP Gateway docs][ar-docs] | Rename from Envoy AI Gateway, foundation line, MCP feature list (2026-12-02) |
+| [Kong MCP docs][kong-mcp] | AI MCP Proxy, OAuth2 plugin, audit log, registry stage label (2026-12-02) |
+| [metatool-ai/metamcp](https://github.com/metatool-ai/metamcp) · [microsoft/mcp-gateway](https://github.com/microsoft/mcp-gateway) | Pruned entries: archived flag, stars (2026-12-02) |
 
 Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md) — OpenRouter and LiteLLM appear there as Claude Code integration targets, and the hosted CC-integrated gateways here (Portkey, Martian, Vercel AI Gateway, Zuplo) are back-ported there with their Claude Code `ANTHROPIC_BASE_URL` config. This landscape stays the authoritative catalog (license/pricing/breadth); the CC doc holds only the CC-specific setup.
 
@@ -124,3 +147,12 @@ Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC
 [litellm-lens-cli]: https://docs.litellm.ai/docs/proxy/lens/cli
 [litellm-lens-blog]: https://docs.litellm.ai/blog/lens-cli
 [lens-repo]: https://github.com/BerriAI/lens
+[agw]: https://github.com/agentgateway/agentgateway
+[agw-docs]: https://agentgateway.dev/docs/standalone/latest/mcp/
+[cf]: https://github.com/IBM/mcp-context-forge
+[ar]: https://github.com/theagentrouter/agent-router
+[ar-docs]: https://theagentrouter.ai/docs/capabilities/mcp/
+[th]: https://github.com/stacklok/toolhive
+[obot]: https://github.com/obot-platform/obot
+[dmg]: https://github.com/docker/mcp-gateway
+[kong-mcp]: https://developer.konghq.com/mcp/
