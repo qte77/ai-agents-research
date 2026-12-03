@@ -26,7 +26,7 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
-| [evaluation-data-resources-landscape.md § 2. Benchmarks](../sdlc-lcm/evaluation-data-resources-landscape.md#2-benchmarks) | Benchmarks by domain; dated status table, validity audits, contamination detection, cyber benchmarks; Singularity-Bench (arXiv 2611.16591: agents building agents, Harbor reward hacking, the Breakwater extension; author-run) | sdlc-lcm |
+| [evaluation-data-resources-landscape.md § 2. Benchmarks](../sdlc-lcm/evaluation-data-resources-landscape.md#2-benchmarks) | Benchmarks by domain; dated status table, validity audits, contamination detection, cyber benchmarks; Singularity-Bench (arXiv 2611.16591: agents building agents, Harbor reward hacking, the Breakwater extension; author-run); SWE-sweep (autonomous bug discovery, review-only licence) and FDE-Gym (forward-deployed engineering, arXiv 2610.22350) | sdlc-lcm |
 | [mas-benchmarking-best-practices.md § 3.2 Trust & Validation](../sdlc-lcm/mas-benchmarking-best-practices.md#32-trust--validation) | Why benchmark scores can mislead: dataset bias and trust issues | sdlc-lcm |
 
 ## Building and maintaining a benchmark
