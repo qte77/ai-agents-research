@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-03
 validated_links_on: 2026-11-19
 status: reference
 ---
@@ -106,6 +106,16 @@ status, so this table makes no claim about them.
 
 We read none of the weights or code; scores are as reported (the Nod figures are n8n's own, from its README). "First above human" and "SOTA" are
 the vendors' words and are not independently verified.
+
+## CUA-S1: small decision models from Cua
+
+[Cua][cua] (`trycua/cua`, MIT, 33,797 stars, `gh api` read 2026-12-03) is an open computer-use infrastructure repository (driver, local VMs,
+shared "Spaces"). Its README also presents **CUA-S1**, a family of small, specialised "System 1" models for fast, bounded GUI
+decisions such as which value belongs in a form field. Its benchmark, `libs/cua-bench-s1`, is narrow: a model scores a closed,
+pre-enumerated set of (element, action) options for one screen state, not open-ended task completion, so it is not comparable to
+the OSWorld numbers below. The README's results table (author-run, read 2026-12-03) shows `cua-s1-4b-0.2` leading on the hard
+cross-dataset text split but dropping sharply on the multimodal same-distribution split that the 0.1 models score 1.000 on; no
+single headline score is cited here, and third-party figures for CUA-S1 were not verified.
 
 ## The OSWorld family
 
@@ -241,6 +251,7 @@ strongly as for screen agents.
 | [Qwen-UI-Agent][qwenui] | OSWorld-Verified claim |
 | [n8n Nod][nod] | README, LICENSE and release (GitHub API, read 2026-11-27) |
 | [OSWorld-Science][osworld-science], [cua-speedrun][cua-speedrun], [Safe Autonomy][sacua], [VeriCUA][vericua] | 2026 paper leads |
+| [trycua/cua][cua] and `libs/cua-bench-s1` README | Repo facts, CUA-S1 description, closed-set benchmark design, author-run results table, read 2026-12-03 |
 
 [claude-cu]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 [claude-release-notes]: https://support.claude.com/en/articles/12138966-release-notes
@@ -282,3 +293,4 @@ strongly as for screen agents.
 [apple-job]: https://jobs.apple.com/en-us/details/200695488-0836/senior-engineering-manager-agentic-ai-proactive?team=SFTWR
 [apple-xcode]: https://www.apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding/
 [apple-xcode-notes]: https://developer.apple.com/documentation/xcode-release-notes/xcode-26_3-release-notes
+[cua]: https://github.com/trycua/cua

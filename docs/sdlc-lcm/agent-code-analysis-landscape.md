@@ -3,7 +3,7 @@ title: Agent Code Analysis Landscape — SCA & DCA for AI Coding Agents
 purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in both directions (of agent code, and by agents), the tooling, the CI matrix and sandboxing as an analysis boundary.
 status: assess
 created: 2026-07-23
-updated: 2026-11-29
+updated: 2026-12-03
 validated_links_on: 2026-11-12
 ---
 
@@ -146,6 +146,13 @@ Three categories recur; each is owned by a source already here or cited below.
 - **ARMO / Metoro** — commercial eBPF-based agent runtime monitoring/enforcement,
   Kubernetes-native, with behavioral-baseline enforcement.
 
+### e2e (agentic end-to-end testing)
+
+[e2e][e2e] (`e2e-inc/e2e`, formerly reached as `tester-army/e2e`) is an agentic testing framework: the README describes agents that
+write and run end-to-end tests, a CI release-gate mode and an MCP server (Apache-2.0, 14,620 stars, latest release
+`@e2e-dev/core@0.26.1` published 2026-12-02; `gh api` read 2026-12-03). Evidence level: README-documented, no independent benchmark read.
+Overlaps the record-and-replay and QA-agent material in the browser-agents doc; the lead may prefer to move it there.
+
 ## 3. Agents _Performing_ SCA/DCA (agent-as-scanner)
 
 - **Google Cloud — [A Blueprint for AI-Assisted Vulnerability Management][gcloud-blueprint]**
@@ -195,6 +202,18 @@ Three categories recur; each is owned by a source already here or cited below.
   which the project's own README describes as not open source — a mixed-license
   surface to check before bundling (unverified: neither the README nor NOTICE read on 2026-11-26 mentions Bearer; NOTICE flags brakeman as the non-open-source scanner).
 
+### Structural code navigation and reverse-engineering servers
+
+- **Sonar Vortex** — Sonar's June 2026 [post][sonar-vortex] describes a graph navigation engine, reached through the SonarQube CLI
+  and MCP server, that lets an agent ask structural questions (callers, implementations, references) in Java, Python, JavaScript/TypeScript,
+  C# and Rust instead of text search. Vendor claim, with a method: the post's per-experiment table lists runs on public repositories
+  at Opus 4.8 prices, with mean cost deltas from -36% (Apache Commons Collections refactor) down to -4% (AssertJ), so "up to 36%"
+  is the best case on navigation-heavy refactors, and the post itself says tasks where navigation is not the constraint gain nothing
+  (read 2026-12-03). The product is commercial; licensing was not checked.
+- **Hex-Rays IDA MCP** — the vendor's official [MCP server][ida-mcp] for IDA (MIT, 1,720 stars, requires IDA 9.4 or higher with idalib)
+  (read 2026-12-03). Its [announcement post][ida-post] says it uses a code-mode design in which the agent writes IDAPython, and reports about
+  20% lower token use than popular alternatives on the vendor's internal malware-analysis benchmark (vendor claim, benchmark not published).
+
 ## 4. CI-Forge Integration (verified first-party)
 
 | Capability | GitHub | GitLab | Codeberg / Forgejo |
@@ -235,6 +254,14 @@ the boundary. The field's answer to that gap:
 No first-party CC doc currently describes deliberately running SCA/DCA tooling _inside_ the
 bwrap/Seatbelt sandbox as a pattern (e.g. Guardian's hook in a sandboxed agent loop) — a
 synthesis opportunity, not an existing CC feature.
+
+### Dormice (self-hosted, E2B-compatible sandboxes)
+
+[Dormice][dormice] (BitMiracle-AI, Apache-2.0, 1,978 stars, no GitHub releases, last push 2026-11-12; `gh api` read 2026-12-03) is a self-hosted
+sandbox platform whose sandboxes are permanent and cool down from active to frozen, stopped and archived when idle. Its README
+speaks the E2B protocol so the unmodified `e2b` SDK works after changing two URLs, runs Docker with gVisor, and states **early
+development** status. The README's freeze figure (about 1 GiB idle to about 5 MiB resident, wake in about 50 ms) is the author's own measurement.
+Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sandbox-platforms-landscape.md).
 
 ## 6. Frameworks & Standards (cross-ref, not duplicated)
 
@@ -299,6 +326,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [ZAP MCP add-on][zap-mcp] · [Burp AI features][burp-ai] | AI in DAST, first-party (read 2026-11-29) |
 | [OWASP solution taxonomy][owasp-tax] · [solutions initiative][owasp-init] | Vendor-description directory; no stated vetting |
 | [arXiv 2601.18844][fp-llm] · [arXiv 2406.10279][pkg-halluc] | LLM false-positive reduction; package hallucination rates |
+| [Sonar Vortex post][sonar-vortex] | Navigation engine, per-experiment cost table, caveat on non-navigation tasks, read 2026-12-03 |
+| [HexRaysSA/ida-mcp][ida-mcp] and [announcement][ida-post] | Official IDA MCP server, license, stars, code-mode design and 20% vendor claim, read 2026-12-03 |
+| [BitMiracle-AI/Dormice][dormice] | Self-hosted sandbox platform, E2B compatibility, early-development status, read 2026-12-03 |
+| [e2e-inc/e2e][e2e] | Agentic testing framework, license, stars, latest release, read 2026-12-03 |
 
 [iclr-formalize]: https://iclr.cc/virtual/2026/10016279
 [codeql]: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
@@ -335,3 +366,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [owasp-init]: https://genai.owasp.org/initiatives/ai-security-solutions/
 [fp-llm]: https://arxiv.org/abs/2601.18844
 [pkg-halluc]: https://arxiv.org/abs/2406.10279
+[sonar-vortex]: https://www.sonarsource.com/blog/cut-your-coding-agents-cost-with-sonar-semantic-code-navigation/
+[ida-mcp]: https://github.com/HexRaysSA/ida-mcp
+[ida-post]: https://hex-rays.com/blog/hex-rays-ida-mcp-server
+[dormice]: https://github.com/BitMiracle-AI/Dormice
+[e2e]: https://github.com/e2e-inc/e2e
