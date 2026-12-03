@@ -2,7 +2,7 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-11-27
+updated: 2026-12-03
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -261,6 +261,17 @@ which this section does not repeat.
 - **Reference**: [How Much Do Coding Agents Over-Edit, and Why?][overedit] (Goel, Steenhoek, Hu; arXiv 2611.34875, submitted 2026-11-25; cs.SE). No code link found in the abstract page or HTML version (read 2026-11-27)
 - **Headline results** (paper, author-reported, not re-run here): 7,660 resolved trajectories from 18 models on SWE-bench Verified (6,728) and DeepSWE (932). Agent patches change more lines than developers', but mean NP_code is 0.887 for agents vs 0.864 for developers on SWE-bench Verified and 0.797 vs 0.785 on DeepSWE; 11 of 18 models leave less unneeded code than developers on SWE-bench Verified (read 2026-11-27). On SWE-bench Verified the extra edits are mostly tests (61%) and documentation (13%); on DeepSWE they are mostly code (58%). Code necessity is unrelated to resolve rate on SWE-bench Verified and negatively correlated on DeepSWE (Spearman -0.59, p = 0.01). Pruning with only the agent-visible tests reached 67% recall and 46% precision, with 89% of pruned patches still resolving the task; asking the agent to audit its own diff gave 36% recall and 66% precision
 - **Application**: Report code necessity next to resolve rate when comparing coding agents, as the authors recommend; pairs with the erosion and verbosity metrics above, which measure code quality across turns rather than within one patch
+
+#### Long-Horizon Task Persistence (Long-Transduction)
+
+- **Definition**: Whether a model keeps applying the same state-dependent operation correctly while it generates a long output, with the input context growing. Long-Transduction has the model repeatedly read its input, mutate records and emit the results (arithmetic, sorting, variable lookups, table transformations), so losing its place or dropping the operation shows up as an error.
+- **Use Case**: Separate why a long-horizon agent fails: from context length, from the input's data format, or from local task complexity
+- **Calculation**: Three controlled axes varied independently: context length (4K to 128K), input formatting, and local task complexity; accuracy is compared across each axis
+- **Strengths**: A controlled diagnostic rather than an end-to-end task, so a drop can be attributed to one axis
+- **Limitations**: Synthetic transduction tasks, open-weight models only; the paper's evaluation is not an agent-framework benchmark, and no code or dataset link was found
+- **Reference**: [Staying on Task: Testing the Foundations of Long-Horizon Agent Reliability][longtransduction] (Willette, Puvvada, Ginsburg, NVIDIA; arXiv 2609.38712, submitted 2026-09-30). No code link on the abstract page or in the PDF text (read 2026-12-03)
+- **Headline results** (abstract, author-reported, not re-run here): drops of 62.8% when scaling context from 4K to 128K, 36.5% when varying input format and 39.9% when raising local task complexity. The abstract says seven open-weight models; the PDF body lists eight checkpoints, seven of which span the full grid (read 2026-12-03)
+- **Application**: Use it as a pre-check on the model behind a long-running agent, and report a drop per axis next to end-to-end task success
 
 ### Multi-Agent Coordination Metrics
 
@@ -596,6 +607,7 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 | [Infrastructure noise][infra-noise] / [HAL][hal] | Container-resource effect on agentic coding scores; standardized evaluation harness and log review (read 2026-11-18) |
 | [Tulu 3][tulu3] / [RLVR-World][rlvr-world] / [RLVR exploration][rlvr-explore] / [Modal (vendor)][modal-rlvr] | RLVR named and defined; two training papers that apply it; a vendor's list of open models for code-execution rewards |
 | [SlopCodeBench][slopcodebench] / [repo][slopcodebench-repo] | Checkpoint-based benchmark of code erosion and verbosity under iterative spec changes; paper v2 and repo metadata read 2026-11-22 |
+| [Long-Transduction][longtransduction] | Axis-wise long-horizon reliability diagnostic; abstract page and PDF text read 2026-12-03 |
 | [Over-edit study][overedit] | Delta Residue Attribution method, necessity precision, results on 7,660 trajectories; abstract page and HTML version read 2026-11-27 |
 | [Safe Personal RSI][safe-rsi] | Update-regression gate for a self-editing personal agent; self-reported rejection and repair results |
 | [ai-that-works 2025-07-22, "PDFs, Multimodality, Vision Models"][aiw-multimodality] | Practitioner talk: validate extracted parts against the stated total in code (README read 2026-11-22; conversation, not shipped code) |
@@ -641,3 +653,4 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [aiw-novibes]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-03-31-no-vibes-march
 [aiw-obsolete]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-07-28-your-model-is-already-obsolete
 [aiw-slop]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-11-17-emergent-slop-behaviors
+[longtransduction]: https://arxiv.org/abs/2609.38712
