@@ -4,7 +4,7 @@ purpose: Survey of community developer tools that integrate with Claude Code (co
 status: research
 platform_scope: [claude-code, cursor, codex, gemini-cli, opencode, windsurf, zed, antigravity]
 created: 2026-03-13
-updated: 2026-11-26
+updated: 2026-12-03
 validated_links_on: 2026-11-12
 ---
 
@@ -148,7 +148,7 @@ Available for Windows (MSI/portable), macOS (DMG/Homebrew), and Linux (deb/rpm/A
 
 ### Key Differentiator
 
-Only tool that manages provider configuration **across multiple AI CLIs** from a single GUI. Where RTK optimizes output and GSD orchestrates workflows, CC Switch operates at the **infrastructure layer** — which provider, which model, which API key, across which tools.
+Manages provider configuration **across multiple AI CLIs** from a single GUI (see also [magpie](#magpie-plan-pooling-gateway), which pools plans behind a local gateway). Where RTK optimizes output and GSD orchestrates workflows, CC Switch operates at the **infrastructure layer** — which provider, which model, which API key, across which tools.
 
 Cross-ref: [CC-model-provider-configuration.md](../cc-native/configuration/CC-model-provider-configuration.md) — CC's native provider config
 
@@ -425,6 +425,15 @@ Three Claude Code plugins that are days old. Stars, licence, dates and latest re
 
 ---
 
+## magpie (plan pooling gateway)
+
+[magpie][magpie] (`yetone/magpie`, MIT, 44,897 stars, repo pushed 2026-12-03; releases are published from `yetone/magpie-releases`,
+latest `v0.1.5450`; `gh api` read 2026-12-03) is a desktop app and local gateway that pools the subscriptions, coding-plan keys, pay-as-you-go
+keys and local models you hold, so several agents (Claude Code, Codex and others) can draw on any of them and fall back when one
+runs out. The gateway listens locally and, per its README, speaks the OpenAI Chat, OpenAI Responses, Anthropic Messages and Gemini
+protocols and translates between them; it can import providers from CC Switch. Evidence level: README-documented. Whether pooling
+a consumer plan across other agents fits each vendor's terms was not checked; verify before relying on it.
+
 ## Detailed Tool Landscapes
 
 Per-tool entries for three categories have moved to focused topic docs; the cross-tool comparison below still covers all of them:
@@ -483,6 +492,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | ultraship | 124 stars (`gh api` 2026-11-21); README reports no measured benefit and no named independent users | 2026-11-21 | <https://github.com/Houseofmvps/ultraship> |
 | fable-baton | 30 stars (`gh api` 2026-11-21); its own benchmark (n=2 per cell, one small project) shows the top model's output tokens falling 38–44% but total cost about the same, so no measured net benefit | 2026-11-21 | <https://github.com/realgarit/fable-baton> |
 | Selective Context | Not alive: last push 2024-02-12, last release 0.1.4 on PyPI (2023-10-28); an EMNLP 2023 paper (arXiv:2310.06201), but at 426 stars below the ~1,000 that would keep a dated line | 2026-11-21 | <https://github.com/liyucheng09/Selective_Context> |
+| Tiger | Criterion 3: 109 stars (`jtaoufik/tiger`, `gh api` 2026-12-03); the README (read 2026-12-03) names no independent users and reports no measured benefit | 2026-12-03 | <https://github.com/jtaoufik/tiger> |
 
 ## Sources
 
@@ -525,6 +535,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [LLMLingua][llmlingua] | Microsoft prompt-compression library (LLMLingua / LongLLMLingua / LLMLingua-2); README compression claims (6.3K stars, MIT) |
 | Registry catch-up repos: [infrastructure showcase][infra-showcase] · [QualityLayer][codepro] · [skill-codex][skill-codex] · [claude-codex-settings][codex-settings] · [claude-code-docs][docs-mirror] | Stars, licences and descriptions from each repo's `gh api` record and `LICENSE`/README, 2026-11-20 |
 | [semantic-router][semantic-router] | Aurelio Labs semantic routing/decision layer — skips LLM calls for recognized intents (3.6K stars, MIT) |
+| [yetone/magpie][magpie] | Plan-pooling gateway description, protocols, import from CC Switch, license, stars, release, read 2026-12-03 |
 
 [graphify]: https://github.com/safishamsi/graphify
 [mempalace]: https://github.com/MemPalace/mempalace
@@ -573,3 +584,4 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [mat]: https://github.com/pierridotite/mobile-agent-testers
 [fast-anything]: https://github.com/EL4CTEO/fast-anything
 [shrink-anything]: https://github.com/EL4CTEO/shrink-anything
+[magpie]: https://github.com/yetone/magpie
