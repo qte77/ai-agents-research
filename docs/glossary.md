@@ -2,7 +2,7 @@
 title: Glossary and concept owners
 purpose: Where each recurring term and abbreviation is defined in this corpus, so a doc links its owner instead of defining it again.
 created: 2026-11-21
-updated: 2026-11-25
+updated: 2026-12-03
 validated_links_on: 2026-11-25
 status: reference
 ---
@@ -22,6 +22,18 @@ definition first; if one exists, link it, and if not, add the term here with its
 | MCP | Model Context Protocol | [ag-ui-protocol-landscape.md § MCP as a Protocol Spec][mcp] |
 | Prompt, context, harness, loop, graph, flow and spec engineering | — | [agentic-engineering-disciplines-landscape.md § 1][disciplines-1] |
 | Agent identity, delegated authorization | — | [agent-identity-auth-landscape.md § 1][identity-1] and [§ 2][identity-2] |
+
+## Harness
+
+| Term | Expansion | Owner |
+|---|---|---|
+| Agent loop, turn | — | [agentic-engineering-disciplines-landscape.md § Harness building blocks][harness-blocks] |
+| Tool calling, tool use, function calling | — | [same section][harness-blocks] |
+| Context management, compaction | — | [CC-agentic-harness-patterns-analysis.md § Category 1: Memory and Context][harness-context] |
+| Checkpointing, resume | — | [workflow-frameworks-landscape.md § Checkpoint and resume matrix][checkpoint] |
+| Permission modes | — | [CC-permissions-bypass-analysis.md § The Six Permission Modes][perm-modes] (Claude Code) |
+| Sandbox | — | [CC-sandboxing-analysis.md § How It Works][sandbox] (Claude Code) |
+| Guardrails | — | [agentic-ai-vulnerability-landscape.md § Guardrail layers: a comparison][guardrails] |
 
 ## Memory and retrieval
 
@@ -105,3 +117,9 @@ This page cites only corpus docs; each owner section carries its own sources.
 [judge]: sdlc-lcm/agent-evaluation-metrics-landscape.md#llm-as-a-judge-quality-assessment
 [rlvr]: sdlc-lcm/agent-evaluation-metrics-landscape.md#verifiable-rewards-rlvr
 [rsi]: non-cc/reference/weco-aide-recursive-self-improvement-analysis.md
+[harness-blocks]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#harness-building-blocks
+[harness-context]: cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#category-1-memory-and-context-5-patterns
+[checkpoint]: non-cc/frameworks/workflow-frameworks-landscape.md#checkpoint-and-resume-matrix
+[perm-modes]: cc-native/sandboxing/CC-permissions-bypass-analysis.md#the-six-permission-modes
+[sandbox]: cc-native/sandboxing/CC-sandboxing-analysis.md#how-it-works
+[guardrails]: sdlc-lcm/agentic-ai-vulnerability-landscape.md#guardrail-layers-a-comparison
