@@ -13,6 +13,53 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.33.0] - 2026-12-03
+
+### Added
+
+- Benchmarks: SWE-sweep (autonomous bug discovery, review-only licence) and FDE-Gym (forward-deployed engineering) in the evaluation resources landscape; Behavioral Self-Rewarding (arXiv 2610.12598) in the self-improvement analysis (N142).
+
+- Microsoft 365 Copilot analysis: how the Microsoft products depend on each other, and Agent 365 end to end
+
+- Harness glossary: agent loop and tool calling defined (disciplines landscape § Harness building blocks), and a Harness table in the glossary that maps context management, checkpointing, permission modes, sandbox and guardrails to their owner sections.
+
+- Leftover inbox_1 leads (plan 0020 row N147): agent-controlled KV-cache drop (AKV) in the KV-cache serving landscape with a cost hub row; RSI-Anything in the recursive self-improvement analysis; Anthropic's claude-for-legal plugin marketplace and the claude.ai Motion and Dashboards betas in the office-document skills doc, with a plugins hub row; Unlimited-OCR-2 in the VLM landscape and an Unlimited-OCR entry in the document OCR pipelines list.
+
+- Claude Managed Agents analysis in `cc-native/agents-skills` (plan 0020 row N149): agents, environments, sessions and events; per-session Linux sandbox and its `unrestricted` network default; the built-in toolset; multi-agent limits and advisor placement; platforms, ZDR/HIPAA and rate limits; links to the memory, pricing, fast-mode and Agent 365 owner sections. Harness and long-running hub rows; back-links from the Microsoft 365 Copilot, managed-settings fleet and Google Cloud agent stack docs (the last told apart from Google's own Managed Agents API).
+
+### Changed
+
+- Gold set `papers-w48` (plan 0020 row 13-A8): after the owner's spot-check, `2611.34656` is relabelled YES (51 YES / 49 NO); the W48 entries in `baseline.json` and the held-out figures in `system-1-decision-models-landscape.md` are recomputed from the same run's records.
+
+- Microsoft 365 Copilot analysis: falsify-and-enrich pass on Agent 365, E7, Frontier, Entra, Cowork, Copilot Search, OneDrive, Analyst and the agent certifications; two absence claims corrected (Agent 365 EU Data Boundary page, SC-500 practice assessment)
+- Agent frameworks landscape: Microsoft Agent Framework 1.0 (2026-04-02) and the archived microsoft/autogen repo; skills adoption and agent identity docs: current skills provider names and Entra Agent ID GA
+
+- M365 drift monitor: six new watched pages (Agent 365 overview, EU Data Boundary and Frontier pages, Entra Agent ID overview, Copilot Search FAQ, and the AB-620 credential page with a 2026-12-18 due date).
+
+- Microsoft 365 Copilot analysis: MXC added to § What each name is as an adjacent containment layer, plus an overview diagram of the Microsoft agent stack (licences, use, build, govern, contain); MXC analysis links back (N148).
+
+- Doc graph topic colours come from the brand arc tokens (the four `--data-*` colours the folder mode uses, repeated across the 19 hubs) instead of golden-angle hues, so all three colour modes share one brand scheme in light and dark (plan 0020 row N150).
+
+- Doc graph sidebar: the search box is pinned at the top, the explainer moved behind a "?" button, colour mode is three buttons with hub swatches in topic mode, filing filters and the timeline sit in one View panel, and the timeline and age colours default to the created date (plan 0020 row N152).
+
+- Microsoft 365 analysis: new Microsoft agent-estate diagram above the Microsoft 365 overview diagram (plan 0020 row N153), and the Agent 365 claims re-checked at Microsoft's pages: Conditional Access is Block-only for agent identities but agent users can also be allowed from a compliant device, the SDK's agent user account has its own mailbox and chat, and all third-party agent observability is a Frontier preview (row N155).
+
+- Doc graph stats line reads "N docs · N hubs · N links", each count computed from the graph data at page load (plan 0020 row N156).
+
+- README, site description and user story describe the current scope: AI agents and the platforms around them (coding agents, vendor agent stacks, protocols, memory, security and governance), with Claude Code covered in depth rather than as the main subject (plan 0020 row N157).
+
+- `docs/non-cc/agents/microsoft-365-copilot-analysis.md` split into three docs without content changes: the 2026-11-12 agent surfaces (Cowork, the new Copilot, Managed Runtime, declarative agents, Researcher and Analyst, build paths) move to `microsoft-365-copilot-agents-analysis.md`, and the 2026-11-18 Microsoft agent stack with its Licences table to `microsoft-agent-stack-analysis.md`, beside the other vendor stack docs. Each doc carries its own sources; inbound links and anchors across the KB point at the new homes; index and hub rows follow (N158).
+
+- Doc graph age colours come in five bands of about a fifth of the dated docs each, cut only between distinct dates, and the legend shows each band's date range and doc count; the colour used to be linear in time, which painted most docs the newest colour because most were updated in the last weeks (plan 0021 row N159).
+
+- Split `system-1-decision-models-landscape.md` (1,945 lines) in two, as a pure move: it keeps the use cases, the October 2026 vendor models with this repo's own Cloudflare Clef eval, and the Artificial Analysis Decision Index; the new `open-decision-models-landscape.md` holds the open-weight and research models, training and serving your own, the tools built on Jev, the JevSpawn paper and the pruned entries. Each doc carries its own sources, and inbound links in eight docs follow their sections (plan 0021 row N160).
+
+- `docs/research/rxiv-agentic-papers.md` is now a short index with one file per month under `docs/research/rxiv-agentic-papers/` (a week counts in the month of its Thursday); the generator removes stale month files, and the `rxiv-paper-eval` workflow lints and commits the month folder (plan 0021 N161).
+
+### Fixed
+
+- Pages deploy retries once, after a short wait, when `deploy-pages` finds no `github-pages` artifact right after the upload; 47 of the last 200 deploys had failed on that lookup (plan 0020 row N151).
+
 ## [0.32.0] - 2026-12-03
 
 ### Added
