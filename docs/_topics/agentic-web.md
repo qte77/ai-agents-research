@@ -25,6 +25,7 @@ sites identify, admit and charge agents. Pointers only; see [the hub index](READ
 | [computer-use-agents-landscape.md § Open models and frameworks](../non-cc/agents/computer-use-agents-landscape.md#open-models-and-frameworks) | Agent S, OpenCUA, UI-TARS (archived); Nod (n8n), an Apache-2.0 personal agent with its own sandboxed computer | non-cc |
 | [computer-use-agents-landscape.md § Pixels versus accessibility tree](../non-cc/agents/computer-use-agents-landscape.md#pixels-versus-accessibility-tree) | Screenshot vs accessibility-tree input | non-cc |
 | [computer-use-agents-landscape.md § App bridges instead of screens](../non-cc/agents/computer-use-agents-landscape.md#app-bridges-instead-of-screens-blender-and-bonsai-checked-2026-11-24) | MCP for Blender and the Bonsai (IFC/BIM) MCP bridges: driving a desktop app through its scripting API; IFC-MCQ benchmark | non-cc |
+| [computer-use-agents-landscape.md § CUA-S1](../non-cc/agents/computer-use-agents-landscape.md#cua-s1-small-decision-models-from-cua) | Cua's small "System 1" models for fast, bounded GUI decisions, and their narrow benchmark | non-cc |
 
 ## Fetching and scraping
 

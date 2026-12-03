@@ -151,7 +151,7 @@ Three categories recur; each is owned by a source already here or cited below.
 [e2e][e2e] (`e2e-inc/e2e`, formerly reached as `tester-army/e2e`) is an agentic testing framework: the README describes agents that
 write and run end-to-end tests, a CI release-gate mode and an MCP server (Apache-2.0, 14,620 stars, latest release
 `@e2e-dev/core@0.26.1` published 2026-12-02; `gh api` read 2026-12-03). Evidence level: README-documented, no independent benchmark read.
-Overlaps the record-and-replay and QA-agent material in the browser-agents doc; the lead may prefer to move it there.
+See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents-landscape.md#qa-and-exploratory-testing-agents) section of the browser-agents doc.
 
 ## 3. Agents _Performing_ SCA/DCA (agent-as-scanner)
 

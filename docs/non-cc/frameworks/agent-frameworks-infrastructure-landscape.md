@@ -182,7 +182,7 @@ Moved here from the cc-community tooling landscape on 2026-11-19 (owner decision
   description as an "open-source AI orchestration framework for building context-engineered,
   production-ready LLM applications," designing "modular pipelines and agent workflows with
   explicit control over retrieval, routing, memory, and generation" (both phrases quoted
-  verbatim). Apache-2.0 (confirmed via `gh api`); 26,681★; latest release `v3.3.0` (2026-10-01).
+  verbatim). Apache-2.0 (confirmed via `gh api`); 27,155★ (`gh api` 2026-12-03).
   Its README still describes Python pipelines/components for RAG, semantic search, and agents, as
   the original one-line entry did. Update read 2026-12-03: the latest release is `v3.5.0` (2026-11-10), and the `v3.0.0` release notes
   (read in full through their breaking-changes list) are the substantive change: `Pipeline` and `AsyncPipeline` merged into one class,
@@ -637,7 +637,7 @@ Haystack refresh (§2) — first-party checked 2026-10-06 (plan 0011, row E1):
 
 | Source | Content |
 |---|---|
-| [deepset-ai/haystack][haystack] | Repo description (self-description quote), license (Apache-2.0), star count (26,681), `gh api` 2026-10-06 |
+| [deepset-ai/haystack][haystack] | Repo description (self-description quote), license (Apache-2.0), star count (27,155), `gh api` 2026-12-03 |
 | [Haystack `v3.3.0` release][haystack-release] | Version gate: latest release `v3.3.0`, published 2026-10-01 |
 
 [haystack]: https://github.com/deepset-ai/haystack

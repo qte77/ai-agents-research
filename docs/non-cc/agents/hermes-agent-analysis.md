@@ -123,8 +123,8 @@ that runs inside Hermes Agent and reports task completion and cost per task acro
 suites as Hermes Bench, TerminalBench 4, TerminalBench Science and SkillsBench, and shows an average Index score and average
 dollars per task per model (read 2026-12-03). Evidence level: vendor-run leaderboard, with
 no method page read; the top row shows Claude Opus 5.5 at a 63.31 Index score (76.73 on Hermes Bench alone) and $4.99 per
-task, a cost the page marks as provisional ("partial run or cost estimate, pending a full rerun"). Per-category counts are not cited here because the extracted figures
-did not reconcile. The vLLM Semantic Router README calls its v0.4 release "Hermes"; that project is unrelated to Nous Research.
+task, a cost the page marks as provisional ("partial run or cost estimate, pending a full rerun").
+The vLLM Semantic Router README calls its v0.4 release "Hermes"; that project is unrelated to Nous Research.
 
 ## Adoption Decision
 
@@ -164,7 +164,7 @@ on multi-channel deployment but different architecture.
 | [Rakazo][rakazo] · [OpenMausBot][openmaus] · [Tucano][tucano] · [OpenBot][openbot] | Open-source teammate-agent projects (READMEs, `gh api` 2026-11-26) |
 | [Hermes integrations index][hermes-int] | Full channel roster (27+ platforms incl. SimpleX) |
 | [SimpleX Chat repo][simplex] | Privacy-preserving messaging transport (no user identifiers; AGPLv3) — a Hermes channel |
-| [Hermes Index][hermes-index] | Leaderboard description, four suites, top-row score and cost with asterisk, read 2026-12-03 |
+| [Hermes Index][hermes-index] | Leaderboard description, four suites, top-row score and cost (marked provisional), read 2026-12-03 |
 
 [hermes]: https://github.com/nousresearch/hermes-agent
 [hermes-docs]: https://hermes-agent.nousresearch.com/docs/
