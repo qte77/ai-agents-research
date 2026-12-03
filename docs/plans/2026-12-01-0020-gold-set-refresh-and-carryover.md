@@ -14,7 +14,7 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N142 (N138–N141 are the batch-5 screenshot lanes).
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N146 (N138–N141 are the batch-5 screenshot lanes; N142–N145 are batch 6, 2026-12-03).
 
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
 N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
@@ -253,3 +253,6 @@ The lead then:
 | ~~N141~~ | ~~Verify-only pass over claims already in the corpus (screenshot inbox batch 5)~~ | agent | Shipped 2026-12-03: five of six claims confirmed unchanged; magnitude.dev now described as the inference engine it has become; Vercel's agent share of deployments added to the software factory evidence |
 | ~~N140~~ | ~~Tools and harnesses from the screenshot inbox (batch 5)~~ | agent | Shipped 2026-12-03: magpie, CUA-S1, Hermes Index, Pi Durable, vLLM Semantic Router, Orchestrator.inc, e2e, Sonar Vortex and IDA MCP, Dormice; Haystack 3 and Pydantic AI realtime deltas; Tiger moved to Not included; hub rows added; dropped leads recorded in the triage notes |
 | ~~N142~~ | ~~Research papers from the screenshot inbox_2 (four Y leads from batch 4 that no lane picked up)~~ | agent | Shipped 2026-12-03: SWE-sweep and FDE-Gym in the evaluation resources benchmarks section, Behavioral Self-Rewarding in the self-improvement analysis; TreeFlex not added (no fitting section, as with AKV and Agent S4 in batch 4); the other 40 inbox_2 screenshots were already dispositioned under plan 0012 row N13; hub rows added |
+| ~~N143~~ | ~~Enrich and falsify the Microsoft coverage: Copilot apps (Analyst, Copilot Search, OneDrive), Teams SDK, Semantic Kernel/AutoGen, Dynamics 365, plus Cowork, Agent 365, Frontier, Entra and certifications~~ | agent | Shipped 2026-12-03: two absence claims corrected (Agent 365 EUDB page exists; SC-500 practice assessment exists); E7 date and price sourced to Microsoft's own blog; Agent 365 standalone price, connected platforms and Conditional Access for agents added; certification table refreshed; Copilot Search and OneDrive status recorded as dated source conflicts; Agent Framework 1.0, archived microsoft/autogen, renamed skills providers and Entra Agent ID GA fixed in the frameworks, skills and identity docs |
+| N144 | Drift-monitor anchors for the Agent 365, Entra Agent ID, E7, Copilot Search and certification pages | owner | Owner picks which proposed anchors to add, and whether certifications get a separate quarterly check |
+| ~~N145~~ | ~~Explain how the Microsoft products depend on each other, and Agent 365 end to end (owner ask 2026-12-03)~~ | agent | Shipped 2026-12-03: dependency table and Agent 365 walkthrough in the M365 Copilot analysis, Microsoft agent stack section |
