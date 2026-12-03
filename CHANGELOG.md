@@ -13,6 +13,30 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.32.0] - 2026-12-03
+
+### Added
+
+- LLM routers and gateways landscape: new MCP gateways section (agentgateway, ContextForge, Agent Router, ToolHive, Obot, Docker MCP Gateway, Kong MCP features), with MetaMCP and Microsoft MCP Gateway pruned (N133).
+
+- Browser agents landscape: record-and-replay and self-healing automation section (Stagehand, workflow-use, Skyvern, Playwright test agents) and a QA and exploratory-testing agents section (QA Wolf, Momentic) (N134).
+
+- Coding agents comparison: a Terminal-native agent environments section (Warp, Wave Terminal, iTerm2 AI features) with a Not included table for small candidates, linking to the JetBrains Air doc, with a pointer from the Warp entry in the frameworks landscape (N135).
+
+- Semantic layers landscape: semantic model vs ontology vs knowledge graph comparison, Helix Foundry entry, Ontolith and SLayer in Not included, refreshed open-ontologies and AWS context-ontology-accelerator counts; HelixDB analysis: Helix Foundry section and refreshed stats (N138).
+
+- Research-paper entries from the 2026-12-03 inbox: CASD and EvolveTrade (skill-evolution landscape), PrimeScientist and Self-Organizing Agent Teams (AIDE² reference), Loopjacking (vulnerability landscape), Long-Transduction (evaluation metrics landscape) (N139).
+
+- Tools and harnesses inbox (N140): Pi Durable, Hermes Index, Orchestrator.inc, vLLM Semantic Router, Sonar Vortex, IDA MCP, Dormice, e2e, CUA-S1, magpie, Haystack 3.0 delta and Pydantic AI realtime added to their landscape docs; Tiger pruned; CC Switch "only tool" claim softened.
+
+- Practitioner taxonomy of five software-factory types and a Not included section (N9); Google Threat Intelligence agentic-threat report with LLMJacking (N9); generator-verifier framing in the migration validation analysis (N9).
+
+### Changed
+
+- Weekly paper triage: the decision-model gate `decide_hi` moves from 0.75 to 0.90 (plan 0020 row N137), the value that held on the W47 and W48 held-out gold sets.
+
+- Screenshot inbox verify pass (N141): magnitude.dev is now described as the inference engine it has become; Vercel's agent share of deployments added to the software factory evidence.
+
 ## [0.31.0] - 2026-12-02
 
 - Frontmatter `created` now has a definition in the schema: the date the doc first existed as a file, upstream included; moves, renames, imports and archiving keep it, and a doc that absorbs others or is split out of one keeps its own date. Three docs imported from Agents-eval had later dates and now carry their upstream first-commit dates: `agent-evaluation-metrics-landscape` 2025-08-24, `research_integration_analysis` 2025-08-24, `further_reading` 2025-08-10. The doc graph labels dates filled from git as "first commit in this repo" or "last commit" (plan 0019 N116).
