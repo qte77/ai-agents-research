@@ -108,5 +108,5 @@ host against a self-run `llama.cpp` comparison (author's benchmark). No claim is
 [gist]: https://gist.github.com/cedrickchee/462e8661d9c231deb90513849778e8fc
 [baremetal]: https://github.com/mitkox/qwen38-27b-baremetal-os
 [trigma]: https://trigma.com/artificial-intelligence/micro-models-in-nlp/
-[train-own]: system-1-decision-models-landscape.md#train-your-own-unsloth-decision-model-training
-[serve-local]: system-1-decision-models-landscape.md#serving-without-training-hugging-face-transformers-serve-and-ollama
+[train-own]: open-decision-models-landscape.md#train-your-own-unsloth-decision-model-training
+[serve-local]: open-decision-models-landscape.md#serving-without-training-hugging-face-transformers-serve-and-ollama

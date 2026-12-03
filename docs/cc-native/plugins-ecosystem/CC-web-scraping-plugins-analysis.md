@@ -526,7 +526,7 @@ For the Python-library landscape behind web crawling and source connectors (poly
 [browser-use-gh]: https://github.com/browser-use/browser-use
 [jev-ultrafast-gh]: https://github.com/browser-use/jev-ultrafast
 [typesafe-jev-web]: https://docs.typesafe.ai/
-[decision-models-landscape]: ../../non-cc/reference/system-1-decision-models-landscape.md#tools-built-on-jev
+[decision-models-landscape]: ../../non-cc/reference/open-decision-models-landscape.md#tools-built-on-jev
 [cc-plugins-docs]: https://code.claude.com/docs/en/plugins
 [cc-webfetch-docs]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool
 [simonwillison-til]: https://til.simonwillison.net/claude-code/playwright-mcp-claude-code

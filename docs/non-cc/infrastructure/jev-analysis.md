@@ -169,5 +169,5 @@ leaderboard claiming both outscore Jev 1.13 (the default has been 1.14.0 since 2
 [frameworks-8]: ../frameworks/agent-frameworks-infrastructure-landscape.md#8-output-validation-guardrails--verification
 [s1-openai]: ../reference/system-1-decision-models-landscape.md#openai-decisions-api-gpt-6-luna
 [s1-pplx]: ../reference/system-1-decision-models-landscape.md#perplexity-pplx-decider
-[s1-jevspawn]: ../reference/system-1-decision-models-landscape.md#paper-jevspawn-fudan-sjtu-shanghai-innovation-institute
+[s1-jevspawn]: ../reference/open-decision-models-landscape.md#paper-jevspawn-fudan-sjtu-shanghai-innovation-institute
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
