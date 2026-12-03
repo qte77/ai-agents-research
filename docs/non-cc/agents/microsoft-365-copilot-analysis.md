@@ -1077,10 +1077,11 @@ to Agent 365.
 
 ```text
  BUILD AND RUN, by product line
-  Microsoft 365   Copilot Chat · Researcher/Analyst · Cowork · Agent Builder
+  Microsoft 365   Copilot Chat · Researcher/Analyst · Cowork
+                  Agent Builder (declarative agents)                 [listed]
   Power Platform  Copilot Studio (low-code)                          [listed]
   Azure           Foundry Agent Service (pro-code, Azure sub)        [listed]
-  Any host        Agent 365 SDK (connects agents you already run)    [listed]
+  Any host        Agent 365 SDK (connects agents you already run)
   Fabric          Fabric data agent (F2+ capacity)         [no listing stated]
   GitHub          Copilot cloud agent · Copilot CLI        [no listing stated]
   Windows 365     Project Opal (Frontier; Cloud PC)
