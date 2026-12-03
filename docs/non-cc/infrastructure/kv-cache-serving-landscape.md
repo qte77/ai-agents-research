@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-11-29
+updated: 2026-12-03
 validated_links_on: 2026-09-24
 status: reference
 ---
@@ -86,6 +86,13 @@ Anthropic's per-model minimums verified against the [prompt-caching docs][anthro
   No major stack ships eviction-based compression as a default path as of mid-2026. H2O is cited as
   a research concept, not an option to deploy: its [reference repo][h2o-repo] was last pushed
   2024-08-01 (`gh api`, 2026-11-22).
+- **Agent-controlled KV drop (AKV)** ([2610.28577][akv], "Cache Engineering for Agents", v1 2026-10-20;
+  code [thu-nics/AKV][akv-repo], Apache-2.0 per its LICENSE, last push 2026-10-21, read 2026-12-03).
+  Summarising or trimming a long agent history changes the prefix and forces a re-prefill. In AKV the
+  agent instead drops entries from its active KV cache, for example old tool responses, and the
+  retained keys are re-positioned, so the trajectory is not rewritten. Author-reported, against
+  threshold-triggered summarisation: +1.7 points average benchmark score and 27.7% lower average cost,
+  with up to 1.2x output throughput and 1.5x P95 latency speedup on the authors' AKV serving engine.
 
 ### Architectural (small-by-construction)
 
@@ -234,7 +241,7 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 | [kvcached][kvcached-repo] · [site][kvcached-site] | OS-style virtual-memory KV manager for elastic multi-LLM GPU sharing |
 | [SGLang / RadixAttention][sglang] · [docs][radix] | Radix-tree prefix reuse + HiCache |
 | [FP8 KV (vLLM)][vllm-fp8] · [TensorRT-LLM][trtllm-quant] · [KIVI][kivi] · [KVQuant][kvquant] ([repo][kvquant-repo], last push 2024-08) · [UltraQuant][ultraquant] | Quantization |
-| [H2O][h2o] ([repo][h2o-repo], last push 2024-08) · [StreamingLLM][streamingllm] · [SnapKV][snapkv] · [Scissorhands][scissorhands] | Eviction/sparsity |
+| [H2O][h2o] ([repo][h2o-repo], last push 2024-08) · [StreamingLLM][streamingllm] · [SnapKV][snapkv] · [Scissorhands][scissorhands] · [AKV][akv] ([repo][akv-repo]) | Eviction/sparsity; agent-controlled KV drop |
 | [MQA][mqa] · [GQA][gqa] · [MLA][mla] · [CLA][cla] | Architectural KV reduction |
 | [DistServe][distserve] · [Mooncake][mooncake] · [LMCache][lmcache] | Offload / disaggregation |
 | [Execution-State Capsules][capsules] · [FlashRT][flashrt] | Checkpoint/restore, physical-AI/robotics serving |
@@ -261,6 +268,8 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 [kvquant-repo]: https://github.com/SqueezeAILab/KVQuant
 [h2o]: https://arxiv.org/abs/2306.14048
 [h2o-repo]: https://github.com/FMInference/H2O
+[akv]: https://arxiv.org/abs/2610.28577
+[akv-repo]: https://github.com/thu-nics/AKV
 [streamingllm]: https://arxiv.org/abs/2309.17453
 [snapkv]: https://arxiv.org/abs/2404.14469
 [scissorhands]: https://arxiv.org/abs/2305.17118
