@@ -996,7 +996,7 @@ sections after this table hold the detail.
 | Dataverse | A data store for business applications (Power Platform and Dynamics 365 data) | App makers | Part of the Power Platform; its own licensing not checked. As agent knowledge it works for Copilot Chat users only with usage-based billing or a Copilot licence ([Licences](#licences-2026-11-18)) | Data an agent can be given access to, not an agent layer by its own page | [dataverse-intro] |
 | Microsoft Fabric | An analytics platform around OneLake | Data engineers and analysts | A SaaS platform; the data agent needs a paid F2-or-higher capacity [fabric-data-agent] | Fabric IQ is a workload inside it; the Fabric data agent sits on it | [fabric-overview], [fabric-data-agent] |
 | Microsoft Graph | An API: one endpoint, `graph.microsoft.com`, to Microsoft 365 and Entra data | Developers | Called with authorised access; licensing not checked | Not an agent product; the overview page does not say how Work IQ or Agent 365 use it | [graph-overview] |
-| MXC (Microsoft Execution Containers) | A sandbox SDK and executor for running agent-generated code, tools and plugins on Windows, Linux and macOS; not an agent | Developers of agent hosts | Open source (MIT) on GitHub; Intune management of its Windows process containers is announced, not shipped | Adjacent containment layer: this corpus found no Microsoft page tying it to Agent 365 or Copilot. Its v1.1.0 (2026-11-15) adds a Windows 365 for Agents backend (listed with the experimental backends in the MXC analysis, whose launch-blog note calls Windows 365 support GA), the Cloud PC type that [Project Opal](#computer-using-agents) runs in | [microsoft-mxc-analysis.md](../infrastructure/microsoft-mxc-analysis.md) |
+| MXC (Microsoft Execution Containers) | A sandbox SDK and executor for running agent-generated code, tools and plugins on Windows, Linux and macOS; not an agent | Developers of agent hosts | Open source (MIT) on GitHub; Intune management of its Windows process containers is announced, not shipped | Adjacent containment layer: no Microsoft page this corpus read ties it to Agent 365. Its v1.1.0 (2026-11-15) adds a Windows 365 for Agents backend (listed with the experimental backends in the MXC analysis, whose launch-blog note calls Windows 365 support GA), the Cloud PC type that [Project Opal](#computer-using-agents) runs in | [microsoft-mxc-analysis.md](../infrastructure/microsoft-mxc-analysis.md) |
 
 Copilotforce (Salesforce's plugin inside Microsoft 365 Copilot and Teams, announced 2026-11-17) is
 covered in [salesforce-agentforce-analysis.md](salesforce-agentforce-analysis.md#copilotforce-salesforce-inside-microsoft-copilot-announced-2026-11-17).
@@ -1059,18 +1059,19 @@ source. Rows marked with a read date add a fact from that page.
 A picture of the tables above; each box points to facts held in the sections it names
 ([Licences](#licences-2026-11-18), [Governance](#governance-agent-365-covers-agents-not-sharepoint-skills),
 [Build paths](#build-paths), [The Frontier program](#the-frontier-program)). MXC sits outside the
-stack: none of the Microsoft pages this corpus read ties it to Agent 365.
+stack: no Microsoft page this corpus read ties it to Agent 365.
 
 ```text
  LICENCES ─────────────────────────────────────────────────────────────────────
   M365 E3/E5 ──(+ Copilot add-on)──► Microsoft 365 Copilot licence
   M365 E7 = E5 + Microsoft Copilot + Entra Suite + Agent 365   (Frontier gate)
-  Agent 365 standalone          Copilot Credits (Azure subscription, pay as you go)
-         │                              │ pay for: Work IQ, unlicensed agent use,
-         │                              │ Cowork, Managed Runtime
- USE ────┼──────────────────────────────┼──────────────────────────────────────
+  Agent 365 standalone      Copilot Credits (Azure subscription, pay as you go)
+         │                           │ pay for: Work IQ, unlicensed agent use,
+         │                           │ Cowork, Managed Runtime
+ USE ────┼───────────────────────────┼─────────────────────────────────────────
   Copilot Chat (all M365 users, web-grounded)
-  With the Copilot licence: Researcher/Analyst · Copilot Search · SharePoint skills
+  With the Copilot licence: Researcher/Analyst · Copilot Search ·
+  SharePoint skills
   Copilot Cowork (own model picker; EU Data Boundary = GPT models only)
          │ agents
  BUILD ──┼─────────────────────────────────────────────────────────────────────
@@ -1081,16 +1082,16 @@ stack: none of the Microsoft pages this corpus read ties it to Agent 365.
          │ framework: Microsoft Agent Framework 1.0 (unifies SK + AutoGen)
  GOVERN ─▼─────────────────────────────────────────────────────────────────────
   ┌─────────── Agent 365 (admin center > Agents > All agents > Registry) ─────┐
-  │ registry · lifecycle · observability (30 days) · cost view · MCP registry │
+  │ registry · lifecycle · observability · cost view · BYO MCP registry       │
   └───▲────────────────▲──────────────────▲───────────────────────────────────┘
       │ identity       │ threat signals   │ data/compliance signals
   Entra Agent ID       Defender           Purview
   (agent identities; Conditional Access for agents can only block)
- CONTAIN (adjacent; not linked to Agent 365 by any page read) ─────────────────
-  MXC: sandbox SDK for agent-generated code (MIT, GA 2026-10-07); backends
-  include Windows 365 for Agents (v1.1.0, maturity unclear); Intune
-  management announced
- EARLY ACCESS: Frontier (pre-GA features, e.g. Agent 365 Frontier, Project Opal)
+ CONTAIN (adjacent; no Microsoft page read ties it to Agent 365) ─────────────
+  MXC: sandbox SDK for agent-generated code (MIT; stable contract GA
+  2026-10-07, some backends experimental); backends include Windows 365
+  for Agents (v1.1.0, maturity unclear); Intune management announced
+ EARLY ACCESS: Frontier (pre-GA features, e.g. Agent 365 Frontier, Opal)
 ```
 
 #### Computer-using agents
