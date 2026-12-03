@@ -66,7 +66,7 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 
 | Row | Item | Gate | Done when |
 |---|---|---|---|
-| N159 | Doc graph age colours by rank: five bands cut at distinct dates, legend entries show each band's date range (owner 2026-12-03) | agent | Done when the age mode colours five near-equal bands, recomputed when Created/Updated changes, shown in both themes |
+| ~~N159~~ | ~~Doc graph age colours by rank: five bands cut at distinct dates, legend entries show each band's date range (owner 2026-12-03)~~ | agent | Shipped: five rank bands cut at distinct dates; legend shows each band's dates and doc count; both themes checked |
 | N160 | Split the System 1 decision-models landscape into standalone docs, a pure move (owner 2026-12-03) | agent | Done when the open and community models are their own doc, every inbound link and anchor resolves, each doc carries its own sources, and the eval results stay in the same-named file |
 | N161 | Paper index in monthly files, built by the generator (owner 2026-12-03) | agent | Done when the generator writes one file per month plus a short index, the KB scan, link check and frontmatter test skip them, the weekly workflow lints and commits them, and the regenerated entries equal today's |
 | N162 | Release v0.33.0 (owner 2026-12-03) | agent | Done when the release PR merges after N159 to N161, or without N161 if it is not green |

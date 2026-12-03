@@ -63,7 +63,6 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text);
     }
     .view h3 { font-size: 0.875rem; margin: var(--unit) 0 4px; color: var(--text); font-weight: 600; }
-    .grad { height: 8px; border-radius: 4px; margin: 4px 0; background: linear-gradient(to right, var(--border), var(--primary)); }
     .legend span { display: inline-flex; align-items: center; gap: 4px; margin-right: var(--unit); }
     .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
     button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
@@ -206,6 +205,7 @@
         var mode = "folder"; // switched to "topic" once the filters exist (end of render)
         // The date the timeline and the age colour use: "updated" or "created".
         var dateKey = "created", newest = "", oldest = "";
+        var BANDS = 5, bands = []; // age bands, oldest first: {from, to, n}; built by makeBands in useDate
         function mix(a, b, t) { // two #rrggbb tokens, t in [0, 1]
           var out = "#";
           for (var i = 1; i < 7; i += 2) {
@@ -214,11 +214,15 @@
           }
           return out;
         }
+        function bandColour(b) {
+          return mix(token("--border"), token("--primary"), bands.length > 1 ? b / (bands.length - 1) : 1);
+        }
         function docColour(n) {
-          if (mode === "age") { // oldest --border to newest --primary, linear in time (dimming: see paint)
-            if (!n[dateKey]) { return token("--text-muted"); }
-            var lo = Date.parse(oldest), hi = Date.parse(newest);
-            return mix(token("--border"), token("--primary"), hi > lo ? (Date.parse(n[dateKey]) - lo) / (hi - lo) : 1);
+          if (mode === "age") { // band colour, oldest band --border to newest --primary (dimming: see paint)
+            if (!n[dateKey] || !bands.length) { return token("--text-muted"); }
+            var b = 0;
+            while (b < bands.length - 1 && n[dateKey] > bands[b].to) { b++; }
+            return bandColour(b);
           }
           if (mode === "topic") {
             var first = n.hubs.filter(function (h) { return checked[h]; })[0]; // first CHECKED hub
@@ -269,11 +273,11 @@
         function buildLegend() {
           legend.textContent = "";
           legend.hidden = mode === "topic"; // topic colours are keyed by the swatches on the hub checkboxes
-          if (mode === "age" && newest) { legend.appendChild(el("div")).className = "grad"; }
           var items = mode === "topic" ? []
             : mode === "age"
-              ? (newest ? [["oldest " + oldest, token("--border")], ["newest " + newest, token("--primary")]] : [])
-                .concat([["no date", token("--text-muted")]])
+              ? bands.map(function (b, i) {
+                return [(b.from === b.to ? b.from : b.from + " – " + b.to) + " (" + b.n + ")", bandColour(i)];
+              }).concat([["no date", token("--text-muted")]])
               : FOLDERS.map(function (f) { return [f[0], colour[f[0]]]; });
           items.forEach(function (it) {
             var s = el("span"), dot = el("i");
@@ -566,9 +570,24 @@
             })({ from: iso(end - (i * step + step - 1) * DAY), to: iso(end - i * step * DAY) });
           }
         }
+        // Age bands: about a fifth of the dated docs each, cut only between distinct dates.
+        // Reason: dates are skewed (most docs were updated in the last weeks), so bands of equal
+        // length in time would paint nearly every doc the newest colour; a date never spans two bands.
+        function makeBands(key) {
+          var count = {}, total = 0, out = [], run = 0, cur = null;
+          docs.forEach(function (n) { if (n[key]) { count[n[key]] = (count[n[key]] || 0) + 1; total++; } });
+          Object.keys(count).sort().forEach(function (d) {
+            cur = cur || { from: d, to: d, n: 0 };
+            cur.to = d; cur.n += count[d]; run += count[d];
+            if (out.length < BANDS - 1 && run >= total * (out.length + 1) / BANDS) { out.push(cur); cur = null; }
+          });
+          if (cur) { out.push(cur); }
+          return out;
+        }
         // Switch the date (Updated or Created): new span, new bars, and the age colours follow.
         function useDate(key) {
           dateKey = key;
+          bands = makeBands(key);
           newest = docs.reduce(function (m, n) { return n[key] && n[key] > m ? n[key] : m; }, "");
           oldest = docs.reduce(function (m, n) { return n[key] && (!m || n[key] < m) ? n[key] : m; }, "");
           // No dates: say so and drop the span picker (the title is the panel's summary).
