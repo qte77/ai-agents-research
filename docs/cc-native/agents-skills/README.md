@@ -14,3 +14,4 @@ CC agent teams, recursive spawning, skills system, and autonomous loop patterns.
 | [CC-agentic-harness-patterns-analysis.md](CC-agentic-harness-patterns-analysis.md) | 12 agentic harness patterns (Bilgin Ibryam): memory, orchestration, tools, automation |
 | [CC-dynamic-workflows-analysis.md](CC-dynamic-workflows-analysis.md) | Dynamic workflow orchestration tool + script API, ultracode effort, bundled /deep-research |
 | [CC-output-verification-analysis.md](CC-output-verification-analysis.md) | Verifying CC's own outputs: per-mechanism matrix, hooks backbone (Stop/SubagentStop/TaskCompleted), `--json-schema` validation, DIY headless asserts |
+| [CC-managed-agents-analysis.md](CC-managed-agents-analysis.md) | Claude Managed Agents (Claude API, beta): agents, environments, sessions, events; sandbox and toolset, multi-agent limits, platforms and data handling; links to memory, pricing and advisor owners |
