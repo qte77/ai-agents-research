@@ -1,0 +1,78 @@
+---
+title: Doc splits, rank-band age colours and owner-gated carry-over
+status: approved
+issue: "#1071"
+created: 2026-12-03
+updated: 2026-12-03
+---
+
+Tracking issue: #1071 (kept from plan 0020). Successor to
+[plan 0020](2026-12-01-0020-gold-set-refresh-and-carryover.md): its six open rows moved here with their IDs,
+so there is one live plan, and `make reconcile`, which reads only the newest plan, checks all of it.
+Shipped rows and their history stay in plan 0020 and its predecessors.
+
+## Handoff (read first)
+
+**State on 2026-12-03:** plan 0020 closed with every agent row shipped (batch 8: `#1247` and `#1250` to `#1253`).
+The owner then approved all of the closing suggestions ("enh and del"): this plan, the three agent rows
+below, a release once they merge, and two deletions done outside the repo (a superseded local stash, and the
+unshipped N154 lineage prototype). The suggestion to shrink the Microsoft 365 Copilot doc by moving its
+Results table out was not done: Results is 26 lines of a 1,078-line doc, so the premise was wrong.
+Next free row ID: N163.
+
+**Next, in order:**
+
+1. **N159, rank-band age colours** in the doc graph (`ui/doc-graph.html`).
+2. **N160, split `system-1-decision-models-landscape.md`**, a pure move like N158. The eval results in
+   the Cloudflare Clef section stay in the same-named file, since the gold README, `baseline.json` and
+   plan 0020 point there.
+3. **N161, monthly files for the paper index.** The split lives in the generator
+   (`.github/scripts/build-rxiv-index.py`), since the weekly run regenerates the index; strict TDD.
+4. **N162, release v0.33.0** after N159 to N161 merge. If N161 is not green, release without it.
+
+**How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
+it; PRs open in parallel, merges one at a time (bring the branch up to date, diff link-check failures
+against `main`, merge pinned to the head commit, confirm MERGED, delete the worktree and both branches).
+
+**Stop when:** N159 to N162 are done, or the owner pauses the arc. The carried rows wait on the owner
+or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020-gold-set-refresh-and-carryover.md#owner-decisions).
+
+**Watch-outs:**
+
+- **Generated files:** `docs/research/rxiv-agentic-papers.md` is rebuilt by `rxiv-paper-eval.yaml`
+  each week; a hand edit is overwritten. `lib/kb_papers.py` excludes it from the KB scan, so any new
+  index file needs the same exclusion, or every indexed paper would count as already in the KB.
+- **CI link check:** a failure counts only if it is in the PR's diff or still fails a local recheck.
+  No excludes without the owner.
+- **Never write operator commands into repo files:** merge-bypass flags, token-unsetting wrappers and
+  local absolute paths.
+
+## Source map
+
+| Row | Files and functions | External references | First step once unblocked |
+|---|---|---|---|
+| N159 | `ui/doc-graph.html`: `docColour()` (age mode is linear in time), `buildLegend()`, the `.grad` style, the timeline date select `#tl-date` | None | Cut five bands at distinct dates over all dated docs; label each legend entry with its date range |
+| N160 | `docs/non-cc/reference/system-1-decision-models-landscape.md` (1,945 lines); inbound links in 22 docs and `.github/scripts/data/gold/README.md` | None | Move the open and community models, training, serving, tools and the paper (from § Laya to § JevSpawn) to a new doc; rebuild Sources per doc |
+| N161 | `.github/scripts/build-rxiv-index.py`, `tests/test_build_rxiv_index.py`, `.github/scripts/lib/kb_papers.py` (`EXCLUDED`), `tests/test_kb_papers.py`, `.github/workflows/rxiv-paper-eval.yaml`:287-302, `lychee.toml` `exclude_path`, `tests/test_doc_frontmatter.py`, `docs/research/README.md` | None | RED: a test that months land in their own files and that the KB scan skips them |
+| N162 | `CHANGELOG.md`, `changelog.d/` | None | Collect the fragments into v0.33.0 |
+| N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187. Observed 2026-12-01: the four weekly `sync-real-feed.yml` runs from 11-04 to 11-25 succeeded; paperverse's `main` rules require signatures and the CodeFactor and CodeQL checks | Run it in a paperverse session from that plan's handoff |
+| 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
+| 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
+| 13-O10 | None (fixes shipped in `qte77/ldnmxx-hack` and `qte77/qte77.github.io`) | The owner's private checklist | Owner closes the checklist |
+| N126 | `docs/sdlc-lcm/ai-certifications-landscape.md` | `qte77/agentic-job-offer-to-application-kit#544` (open, deferred) | Read the format #544 asks for |
+| N127 | None yet | `qte77/agentic-job-offer-to-application-kit#544`, `#545` (open, deferred) | Owner names the site |
+
+## Remaining work
+
+| Row | Item | Gate | Done when |
+|---|---|---|---|
+| N159 | Doc graph age colours by rank: five bands cut at distinct dates, legend entries show each band's date range (owner 2026-12-03) | agent | Done when the age mode colours five near-equal bands, recomputed when Created/Updated changes, shown in both themes |
+| N160 | Split the System 1 decision-models landscape into standalone docs, a pure move (owner 2026-12-03) | agent | Done when the open and community models are their own doc, every inbound link and anchor resolves, each doc carries its own sources, and the eval results stay in the same-named file |
+| N161 | Paper index in monthly files, built by the generator (owner 2026-12-03) | agent | Done when the generator writes one file per month plus a short index, the KB scan, link check and frontmatter test skip them, the weekly workflow lints and commits them, and the regenerated entries equal today's |
+| N162 | Release v0.33.0 (owner 2026-12-03) | agent | Done when the release PR merges after N159 to N161, or without N161 if it is not green |
+| N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
+| 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
+| 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02) | Owner has rebuilt the Codespace |
+| 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes | owner (deferred 2026-11-22, again 2026-12-02) | Owner has closed the private checklist |
+| N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens `#544` and names the format; the list ships here |
+| N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | data | Site named: `qte77.github.io` (owner 2026-12-02). Built once ajoa ships the aggregates with its minimum-n rule |

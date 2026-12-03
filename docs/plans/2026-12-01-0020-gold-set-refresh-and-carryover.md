@@ -1,6 +1,6 @@
 ---
 title: Out-of-sample gold set and owner-gated carry-over
-status: approved
+status: superseded
 issue: "#1071"
 created: 2026-12-01
 updated: 2026-12-03
@@ -12,6 +12,8 @@ there is one live plan, and `make reconcile`, which reads only the newest plan, 
 Shipped rows and their history stay in plan 0019 and its predecessors.
 
 ## Handoff (read first)
+
+**Superseded 2026-12-03 by [plan 0021](2026-12-03-0021-doc-splits-rank-bands-and-carryover.md).** Its open rows moved there with their IDs; N154 was dropped.
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
 (`#1213`) are merged. Only owner and data rows remain. Next free row ID: N159 (N138–N141 are the batch-5 screenshot lanes; N142–N150 are batch 6, N151–N155 batch 7 and N156–N158 batch 8, 2026-12-03).
@@ -264,7 +266,7 @@ The lead then:
 | ~~N151~~ | ~~Pages deploy: retry once when deploy-pages finds no artifact (47 of the last 200 runs failed on that race; owner ask 2026-12-03)~~ | agent | Shipped 2026-12-03 on the owner's OK: deploy retries once after 20 s when deploy-pages finds no artifact |
 | ~~N152~~ | ~~doc graph sidebar: explainer as tooltip, sticky search, colour chips with swatches on hubs and filters, one View panel, timeline and age default to created (owner 2026-12-03)~~ | agent | Shipped 2026-12-03: pinned search, explainer behind "?", colour-mode chips with hub swatches in topic mode, filing filters and timeline in one View panel, created-date default; light and dark checked |
 | ~~N153~~ | ~~Microsoft agent-estate diagram beside the M365 overview diagram, from corpus facts only (owner 2026-12-03)~~ | agent | Shipped 2026-12-03: estate diagram above the M365 overview diagram; every box backed by the doc; two fact-check passes |
-| N154 | KB lineage from git history: rename chains, bucket moves, bulk-commit events, separate lineage page (owner 2026-12-03) | owner | Done when the owner has seen the prototype and decided whether it ships and is wired into the Pages deploy |
+| ~~N154~~ | ~~KB lineage from git history: rename chains, bucket moves, bulk-commit events, separate lineage page (owner 2026-12-03)~~ | owner | Dropped 2026-12-03: the owner saw the screenshots and chose not to ship it; the prototype is kept outside the repo |
 | ~~N155~~ | ~~Falsify the Agent 365 claims: Conditional Access Block-only, its licence prerequisites, Frontier-only agent mailbox and notifications, Databricks Genie observability (owner 2026-12-03)~~ | agent | Shipped 2026-12-03: all four claims hold at Microsoft's pages; wording tightened (CA Block-only for agent identities, compliant device for agent users; agent user account has mailbox and chat; all third-party observability is Frontier preview) |
 | ~~N156~~ | ~~doc graph stats line: "N docs · N hubs · N links", counts computed at load (owner 2026-12-03)~~ | agent | Shipped 2026-12-03: stats line reads "N docs · N hubs · N links", counts computed from the graph data at load; checked in light and dark |
 | ~~N157~~ | ~~README reframe: the KB covers AI agents and their platforms, not mainly Claude Code (owner 2026-12-03)~~ | agent | Shipped 2026-12-03: README tagline and What section describe AI agents and their platforms, with Claude Code as one area covered in depth; ui/index.html description and UserStory scope follow |
