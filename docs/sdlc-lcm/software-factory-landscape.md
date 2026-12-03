@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-11-23
+updated: 2026-12-03
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -185,6 +185,7 @@ Two evidence classes, kept apart. **Company claims** are self-reported, unaudite
 
 - **Throughput.** Stripe's weekly merged-PR figure is in the Stripe bullet above. Its pipeline allows one iteration against the full CI suite; after a second push and CI run, the branch goes back to its human operator (the post sets no failure condition at that point) ([Stripe Part 2][minions2]).
 - **Cost.** Uber (post dated 2026-08-27): "cost per session is down 52% from its June peak", with the model held constant over February to July and cost data starting at end of May; total AI spend "relatively stabilized since April" while weekly active users across agentic offerings (engineers and non-engineers, deduplicated across tools) grew 7x and weekly agentic requests 9.4x over February to August 2026. More than 70% of PRs are "attributed to local or cloud agents" (attribution method not stated), and uReview "handles AI code review for all pull requests" ([Uber][uber-sf]). Cost per session is not cost per merged PR: neither Uber nor Stripe publishes a throughput-per-dollar figure, so that question is open in this corpus.
+- **Agent share of deployments.** Vercel's [agentic infrastructure post][vercel-agentic] (dated 2026-04-09): "over 30% of deployments were initiated by coding agents" at the time of writing, and "As of September 2026, that share has risen to more than 50%" (read 2026-12-03). The later sentence postdates the publication date, so the page was updated after release; platform-wide counts, no breakdown by agent.
 
 **Measured studies.**
 
@@ -268,6 +269,7 @@ a verifiable shipped artefact; Flue has one (see above) but has not yet been rub
 | [wsff.md, HumanLayer][wsff] | "Why Software Factories Fail" — dissent on lights-off automation |
 | [Stripe: Minions][minions] · [Part 2][minions2] | Unattended one-shot coding agents; weekly merged PRs (Part 1 "over a thousand", Part 2 "over 1,300"), human-reviewed; vendor claim |
 | [Uber: efficient software factory][uber-sf] | Vendor claims, 2026-08-27: cost per session -52% from June peak, spend stable since April, uReview on all PRs |
+| [Vercel: agentic infrastructure][vercel-agentic] | Vendor claim: share of Vercel deployments initiated by coding agents, over 30% at writing (2026-04-09), more than 50% as of September 2026 (read 2026-12-03) |
 | [AIDev, arXiv 2602.09185][aidev] · [code review agents, 2604.03196][cra-study] | Agent-PR dataset (932,791 PRs); review-agent merge rates (45.20% vs 68.37%) |
 | [Post-merge fate, 2607.09902][postmerge] · [Microsoft CLI rollout, 2607.01418][ms-cli] | Corrective-maintenance gap; ~24% more merged PRs (proxy) |
 | [FlowAgent, 2610.07289][flowagent] · [SWE-CC, 2610.06193][swecc] · [FeatureArc, 2610.37434][featurearc] | Abstention-gated repair funnel; 43.1% policy violations by correct patches; 62.7% to 28.5% staged success |
@@ -327,6 +329,7 @@ HumanLayer's separate approval-gate SDK),
 [eve]: https://github.com/vercel-labs/eve-software-factory-template
 [minions2]: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
 [uber-sf]: https://www.uber.com/us/en/blog/efficient-software-factory/
+[vercel-agentic]: https://vercel.com/blog/agentic-infrastructure
 [aidev]: https://arxiv.org/abs/2602.09185
 [cra-study]: https://arxiv.org/abs/2604.03196
 [postmerge]: https://arxiv.org/abs/2607.09902
