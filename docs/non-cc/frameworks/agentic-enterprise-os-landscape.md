@@ -53,7 +53,7 @@ Microsoft's own Learn pages:
 
 Full three-way harness disambiguation (Copilot Studio's renamed harness, Foundry's Copilot harness,
 and Foundry hosted agents) is in
-[microsoft-365-copilot-analysis.md § Three things called "harness"][m365-copilot-harness].
+[microsoft-365-copilot-agents-analysis.md § Three things called "harness"][m365-copilot-harness].
 
 **Read carefully.** SAP Joule's "NL goal → PRD + code + tests" is *design-time code generation*, not runtime goal attribution. ServiceNow's "AI Control Tower" is a human-facing governance/observability dashboard, not a machine-readable attribution store. These are governance and authoring surfaces layered over human-set objectives — strong on identity, audit, and control; silent on autonomous goal origination.
 
@@ -273,14 +273,14 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | Box [auth][eda-box-auth], [as-user][eda-box-asuser], [pricing][eda-box-pricing], [ToS][eda-box-tos], [AI AUP][eda-box-aup], [MCP][eda-box-mcp]; Notion [authorization][eda-notion-auth], [tokens][eda-notion-pat], [MCP][eda-notion-mcp], [repo][eda-notion-gh]; SAP [LeanIX plugins][eda-sap-leanix], [MCP Gateway sample][eda-sap-imcp], [MDK][eda-sap-mdk], [AAS][eda-sap-aas]; Workday [agent tools][eda-wd-tools], [system of record][eda-wd-asor], [blog][eda-wd-blog]; OpenCloud [auth-app][eda-oc-app], [plans][eda-oc-subs], [repo][eda-oc-gh], [MCP][eda-oc-mcp]; Nextcloud [Login Flow][eda-nc-lf], [WebDAV][eda-nc-dav], [OAuth2][eda-nc-oauth], [Context Agent][eda-nc-ca], [repo][eda-nc-gh] | Read 2026-11-27 (OpenCloud auth-app 2026-11-26); SAP, Workday and Notion terms pages not readable. The Box legal and pricing pages and the Snowflake AI Terms return 403 to the link checker and are excluded there; they were verified live with polyfetch on 2026-11-27 |
 
 [ms-analysis]: ../agents/microsoft-365-copilot-analysis.md
-[ms-stack]: ../agents/microsoft-365-copilot-analysis.md#microsoft-agent-stack-2026-11-18
-[ms-cowork]: ../agents/microsoft-365-copilot-analysis.md#microsoft-copilot-cowork-ga-june-2026
-[ms-da]: ../agents/microsoft-365-copilot-analysis.md#declarative-agents
+[ms-stack]: ../agents/microsoft-agent-stack-analysis.md
+[ms-cowork]: ../agents/microsoft-365-copilot-agents-analysis.md#microsoft-copilot-cowork-ga-june-2026
+[ms-da]: ../agents/microsoft-365-copilot-agents-analysis.md#declarative-agents
 [ms-residency]: ../agents/microsoft-365-copilot-analysis.md#residency-anthropic-excluded-from-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either
-[ms-grounding]: ../agents/microsoft-365-copilot-analysis.md#grounding-layers
-[ms-licences]: ../agents/microsoft-365-copilot-analysis.md#licences-2026-11-18
+[ms-grounding]: ../agents/microsoft-agent-stack-analysis.md#grounding-layers
+[ms-licences]: ../agents/microsoft-agent-stack-analysis.md#licences-2026-11-18
 [ms-timeline]: ../agents/microsoft-365-copilot-analysis.md#timeline
-[ms-managed-runtime]: ../agents/microsoft-365-copilot-analysis.md#microsoft-copilot-managed-runtime-preview
+[ms-managed-runtime]: ../agents/microsoft-365-copilot-agents-analysis.md#microsoft-copilot-managed-runtime-preview
 [sf-surfaces]: ../agents/salesforce-agentforce-analysis.md#naming-lineage-agentexchange-role-products-and-agent-surfaces
 [sf-products]: ../agents/salesforce-agentforce-analysis.md#products-and-timeline-what-agentforce-360-comprises
 [sf-script]: ../agents/salesforce-agentforce-analysis.md#agent-script-and-agentforce-dx
@@ -322,7 +322,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [foundry-copilot-harness]: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness
 [foundry-hosted-agents]: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents
 [foundry-agent-service]: https://azure.microsoft.com/en-us/products/ai-foundry/agent-service
-[m365-copilot-harness]: ../agents/microsoft-365-copilot-analysis.md#three-things-called-harness
+[m365-copilot-harness]: ../agents/microsoft-365-copilot-agents-analysis.md#three-things-called-harness
 [a2a-spec]: https://a2a-protocol.org/latest/specification/
 [mcp-registry]: https://modelcontextprotocol.io/registry/about
 [mcp-registry-versioning]: https://modelcontextprotocol.io/registry/versioning
@@ -341,7 +341,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [aws-stack]: ../agents/aws-agent-stack-analysis.md
 [gcp-stack]: ../agents/google-cloud-agent-stack-analysis.md
 [cc-fleet]: ../../cc-native/configuration/CC-managed-settings-fleet-analysis.md
-[ms-graph-copilot]: ../agents/microsoft-365-copilot-analysis.md#microsoft-graph-copilot-apis-learn-read-2026-11-26
+[ms-graph-copilot]: ../agents/microsoft-365-copilot-agents-analysis.md#microsoft-graph-copilot-apis-learn-read-2026-11-26
 [eda-ms-auth]: https://learn.microsoft.com/en-us/graph/auth/auth-concepts
 [eda-ms-chat]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/chat/overview
 [eda-ms-retrieval]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/ai-services/retrieval/overview

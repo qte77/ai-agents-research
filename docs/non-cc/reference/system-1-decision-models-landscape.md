@@ -462,7 +462,7 @@ model catalog][msft-decision1-catalog] · [Microsoft Command Line blog][msft-dec
 [Microsoft Learn how-to][msft-decision1-learn]
 
 For Foundry as an agent platform around this model, see
-[microsoft-365-copilot-analysis.md § Foundry as an agent platform](../agents/microsoft-365-copilot-analysis.md#foundry-as-an-agent-platform).
+[microsoft-agent-stack-analysis.md § Foundry as an agent platform](../agents/microsoft-agent-stack-analysis.md#foundry-as-an-agent-platform).
 
 Released 2026-10-09 — one day after Panahi's leaderboard post above, so it is not among the 24
 models that post scored, and gets no leaderboard-placement paragraph here. Per the

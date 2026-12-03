@@ -157,7 +157,7 @@ five-region count at GA has grown). Check the table for the exact region before 
 - [CC-model-provider-configuration.md][cc-bedrock] — Claude via Bedrock.
 - [kiro-analysis.md][kiro], [amazon-q-developer-analysis.md][qdev] — AWS developer agents.
 - [ag-ui-protocol-landscape.md § A2A][a2a] — A2A governance and version caveats.
-- [microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md) and
+- [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md) and
   [salesforce-agentforce-analysis.md](salesforce-agentforce-analysis.md) — sibling enterprise stacks.
 - [data-platforms-lakehouse-landscape.md][data-platforms] — data platforms, not covered here.
 

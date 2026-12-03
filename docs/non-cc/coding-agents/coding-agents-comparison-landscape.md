@@ -338,7 +338,7 @@ vendor definition: the harnesses above run in your terminal or editor against a 
 have, while these start from an empty prompt and own the runtime and hosting. Rows were read from each
 vendor's own docs and pricing pages on 2026-11-27; nothing was run. "Not documented on the pages read"
 means those pages were silent. Existing mentions: Lovable as a Managed Runtime creation path in
-[Microsoft 365 Copilot](../agents/microsoft-365-copilot-analysis.md); Replit in the
+[Microsoft 365 Copilot](../agents/microsoft-365-copilot-agents-analysis.md#microsoft-copilot-managed-runtime-preview); Replit in the
 [SaaStr database incident](../infrastructure/agentic-database-access-landscape.md); Bolt and Lovable only
 searched, not read, in [goal loops](goal-loops-landscape.md).
 

@@ -151,7 +151,7 @@ Oracle before assigning roles (see the caution above).
 
 ## Cross-References
 
-- [microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md#roles-identity-and-licences) — the Azure and Entra counterpart
+- [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md#roles-identity-and-licences) — the Azure and Entra counterpart
 - [salesforce-agentforce-analysis.md](salesforce-agentforce-analysis.md#licences-and-roles-for-agentforce-agents) — the SaaS-vendor counterpart
 - [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal) — agent identity across vendors
 - [data-platforms-lakehouse-landscape.md](../infrastructure/data-platforms-lakehouse-landscape.md) — data platforms (general; no Oracle coverage)

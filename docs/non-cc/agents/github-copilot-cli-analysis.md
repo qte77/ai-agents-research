@@ -93,7 +93,7 @@ README and `gh api`).
 - **Rename in progress.** The README banner says the GitHub Copilot SDK "is becoming Microsoft
   Copilot SDK", the interface to the Microsoft Copilot harness, with package names that may still
   say GitHub during the transition; the harness naming is tracked in
-  [microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md#three-things-called-harness).
+  [microsoft-365-copilot-agents-analysis.md](microsoft-365-copilot-agents-analysis.md#three-things-called-harness).
 - **Languages:** Python, TypeScript, Go, .NET, Java and Rust. The runtime is a native component
   driven over JSON-RPC, loaded in-process by default, with spawned-process and standalone-server
   modes for isolation; the README says in-process hosting gives no crash isolation or sandbox.

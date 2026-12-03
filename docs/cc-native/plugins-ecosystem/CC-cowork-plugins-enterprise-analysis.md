@@ -14,7 +14,7 @@ status: hold
 > different, Microsoft-branded product that Microsoft says it "integrated the technology behind
 > Claude Cowork into Microsoft 365 Copilot" — a separate product with its own model list,
 > billing, and GA date (June 2026), not Anthropic's Cowork. See
-> [microsoft-365-copilot-analysis.md § Microsoft Copilot Cowork][ms-cowork] for the first-party
+> [microsoft-365-copilot-agents-analysis.md § Microsoft Copilot Cowork][ms-cowork] for the first-party
 > fact-check.
 
 ## What Cowork & Plugins Are
@@ -244,7 +244,7 @@ Cowork ([source][np-blog]).
 
 - [CC-channels-analysis.md](CC-channels-analysis.md) — push events from Telegram/Discord/iMessage into CC sessions
 - [CC-chrome-extension-analysis.md](CC-chrome-extension-analysis.md) — browser automation in Cowork workflows
-- [microsoft-365-copilot-analysis.md § Microsoft Copilot Cowork][ms-cowork] — the disambiguated,
+- [microsoft-365-copilot-agents-analysis.md § Microsoft Copilot Cowork][ms-cowork] — the disambiguated,
   Microsoft-branded "Cowork" that is not this product
 
 ## References
@@ -277,4 +277,4 @@ Cowork ([source][np-blog]).
 [cc-skills]: https://code.claude.com/docs/en/skills
 [sdk-plugins]: https://code.claude.com/docs/en/agent-sdk/plugins
 [sdk-skills]: https://code.claude.com/docs/en/agent-sdk/skills
-[ms-cowork]: ../../non-cc/agents/microsoft-365-copilot-analysis.md#microsoft-copilot-cowork-ga-june-2026
+[ms-cowork]: ../../non-cc/agents/microsoft-365-copilot-agents-analysis.md#microsoft-copilot-cowork-ga-june-2026
