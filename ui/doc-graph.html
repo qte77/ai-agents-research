@@ -164,11 +164,11 @@
       function render(data) {
         var colour = {};
         FOLDERS.forEach(function (f) { colour[f[0]] = token(f[1]); });
-        // Topic colours: the brand arc tokens only (no blue, as the brand), one per hub in turn, so
-        // 19 hubs share 5 colours (interpolated shades blurred into each other). Like the folder and
-        // age colours they are read at render, and a theme change reloads the page.
+        // Topic colours: the 4 brand data-arc tokens the folder colours use (no blue, as the brand),
+        // one per hub in turn; 19 hubs share them (interpolated shades blurred into each other, and
+        // --primary stays the highlight colour). Read at render; a theme change reloads the page.
         var hubIds = data.nodes.filter(isHub).map(function (h) { return h.id; });
-        var ARC = ["--data-positive", "--data-caution", "--data-negative", "--data-alt", "--primary"].map(token);
+        var ARC = ["--data-positive", "--data-caution", "--data-negative", "--data-alt"].map(token);
         var topicColour = {};
         hubIds.forEach(function (id, i) { topicColour[id] = ARC[i % ARC.length]; });
         var mode = "folder"; // switched to "topic" once the filters exist (end of render)
