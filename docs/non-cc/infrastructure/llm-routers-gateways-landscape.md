@@ -3,7 +3,7 @@ title: LLM Routers & Gateways Landscape
 source: https://openrouter.ai/
 purpose: Provider-agnostic model routers, hosted aggregators, self-hostable gateways, and model-fusion/ensemble routing tools — a reference catalog verified 2026-06-16.
 created: 2026-06-16
-updated: 2026-12-02
+updated: 2026-12-03
 validated_links_on: 2026-11-18
 status: reference
 ---
@@ -62,6 +62,15 @@ A survey of provider-agnostic LLM routers, API gateways, and model aggregators �
 | [OpenRouter Fusion](https://openrouter.ai/blog/announcements/fusion-beats-frontier/) | Proprietary (OpenRouter hosted feature) | Billing not stated on the cited blog (billing as the sum of panel completions is unverified); presets not defined there; custom panels supported | Any models on OpenRouter; benchmark panels include Claude Opus 4.8, Fable 5, GPT-5.5, Gemini 3 Flash, Gemini 3.1 Pro, Kimi K2.6, DeepSeek V4 Pro | Dispatches prompt to parallel panel of models + judge synthesizer; single synthesized response; benchmark on DRACO deep-research tasks shows fused panels outperform single frontier models; accessed via `openrouter/fusion` slug or `{"plugins":[{"id":"fusion"}]}` |
 
 ---
+
+## vLLM Semantic Router
+
+[vLLM Semantic Router][vllm-sr] (`vllm-project/semantic-router`) calls itself an open, programmable decision layer for models and
+compute. Apache-2.0, 6,609 stars; latest release `v0.5.0` ships container images, a Helm chart and the `vllm-sr` Python package,
+plus bundled "virtual models" defined by versioned recipe files that you bind to your own models in a dashboard (`gh api`, release
+notes, read 2026-12-03). Evidence level: documented in the README and release notes; no routing-quality benchmark was read. It is a
+different project from [`aurelio-labs/semantic-router`](../../cc-community/CC-community-tooling-landscape.md), which that page
+lists separately, and the "Hermes" name its README gives v0.4 is unrelated to Nous Research's Hermes Agent.
 
 ## When to Use What
 
@@ -138,6 +147,7 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | [Agent Router repo][ar] · [MCP Gateway docs][ar-docs] | Rename from Envoy AI Gateway, foundation line, MCP feature list (2026-12-02) |
 | [Kong MCP docs][kong-mcp] | AI MCP Proxy, OAuth2 plugin, audit log, registry stage label (2026-12-02) |
 | [metatool-ai/metamcp](https://github.com/metatool-ai/metamcp) · [microsoft/mcp-gateway](https://github.com/microsoft/mcp-gateway) | Pruned entries: archived flag, stars (2026-12-02) |
+| [vllm-project/semantic-router][vllm-sr] | Description, license, stars, v0.5.0 release contents, read 2026-12-03 |
 
 Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md) — OpenRouter and LiteLLM appear there as Claude Code integration targets, and the hosted CC-integrated gateways here (Portkey, Martian, Vercel AI Gateway, Zuplo) are back-ported there with their Claude Code `ANTHROPIC_BASE_URL` config. This landscape stays the authoritative catalog (license/pricing/breadth); the CC doc holds only the CC-specific setup.
 
@@ -156,3 +166,4 @@ Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC
 [obot]: https://github.com/obot-platform/obot
 [dmg]: https://github.com/docker/mcp-gateway
 [kong-mcp]: https://developer.konghq.com/mcp/
+[vllm-sr]: https://github.com/vllm-project/semantic-router

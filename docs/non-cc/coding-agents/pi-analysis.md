@@ -3,7 +3,7 @@ title: Pi — Minimal Extensible AI Coding Agent CLI
 source: https://pi.dev/
 purpose: Evaluate Pi as an open-source terminal coding agent harness with multi-provider LLM support and extension-first architecture
 created: 2026-06-16
-updated: 2026-11-29
+updated: 2026-12-03
 validated_links_on: 2026-09-24
 status: trial
 ---
@@ -63,6 +63,17 @@ curl -fsSL https://pi.dev/install.sh | sh
 # or
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
+
+## Pi Durable (experimental)
+
+`packages/durable` in the Pi monorepo ships as [`@earendil-works/pi-durable`][pi-durable], a durable agent harness. Its README
+labels it **experimental** (the API changes without notice between releases) (read 2026-12-03). It commits conversations, model turns, tool
+calls and user state to storage before showing them, so after a crash, reopening the storage resumes the work; a model request
+that was in flight at the crash is handled by the README's stated rules. It builds on `pi-ai` for model access and on `chord`
+for document state, offers SQLite and JSONL storage, and documents a task graph, child tasks, hooks, compaction and an
+OpenTelemetry-style telemetry hook. Evidence level: documented in the README only; no independent use or benchmark was found,
+so treat it as a design to watch, not a proven component. Compare durable-execution frameworks in
+[Agent frameworks](../frameworks/agent-frameworks-infrastructure-landscape.md).
 
 ## Fork: omp (oh-my-pi)
 
@@ -139,6 +150,7 @@ the first-party site (not stated, as of 2026-06-16).
 | [omp.sh][omp-site] | Homepage "omp²" framing (Rust core, no-WSL Windows support) |
 | `gh api repos/can1357/oh-my-pi` | Stars (39,946), forks (4,640), license (MIT), checked 2026-11-26 |
 | `gh api repos/can1357/oh-my-pi/releases/latest` | Latest tag `v19.2.1`, published 2026-11-25 |
+| [pi-durable README][pi-durable] | Experimental status, persistence and task model of the durable harness package, read 2026-12-03 |
 
 [pi-home]: https://pi.dev/
 [pi-gh]: https://github.com/earendil-works/pi
@@ -148,3 +160,4 @@ the first-party site (not stated, as of 2026-06-16).
 [pi-devto]: https://dev.to/arshtechpro/pi-the-open-source-ai-coding-agent-you-probably-havent-tried-yet-2h0h
 [omp-gh]: https://github.com/can1357/oh-my-pi
 [omp-site]: https://omp.sh
+[pi-durable]: https://github.com/earendil-works/pi/tree/main/packages/durable

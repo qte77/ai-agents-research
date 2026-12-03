@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-11-30
+updated: 2026-12-03
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -66,6 +66,15 @@ verified.
   aimed at agents, so treat it as data and read the setup steps yourself before running anything.
 - For a different self-improvement design (an agent rewriting its own source, benchmark-gated) see [MOSS][moss];
   for the management-layer-over-harnesses shape see [Omnigent][omnigent], the closest of the five.
+
+## Orchestrator.inc (agent-orchestrator)
+
+[Orchestrator.inc][oinc] is a local desktop workspace for running a fleet of coding agents: each task gets its own agent and
+branch, with a Kanban board of live worker sessions and follow-through of CI, review and merge (README description) (read 2026-12-03).
+Apache-2.0, 15,404 stars, latest release `v0.15.9` published 2026-12-02 (`gh api`, read 2026-12-03). The older `ComposioHQ/agent-orchestrator`
+name resolves to this repository (`gh api` returned the new full name). The existing community-orchestrator row for it is in
+[CC cowork, skills and API workflows](../../cc-native/plugins-ecosystem/CC-cowork-skills-api-workflows.md#community-orchestration-tools);
+this entry adds only the harness-agnostic fleet-management framing. Evidence level: README-documented, no independent benchmark read.
 
 ## Claude Code Primitives vs Non-CC Equivalents
 
@@ -215,6 +224,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Scaling Inference-Time Compute with Teams of Coding Agents][teams-2610] | Team compute allocation on ProgramBench |
 | [Recursive Collective Intelligence][rci-2611] | Equal-budget ladder (single agent, majority vote, pass@n), fact forwarding, hubs, label-free generations (read 2026-11-29) |
 | [Scaling Swarms to Thousands of Agents][hf-swarms] | Hugging Face PyBot field report: 1,000-agent run, scaling and Git lessons (read 2026-11-27) |
+| [OrchestratorInc/agent-orchestrator][oinc] | README description, license, stars and latest release, read 2026-12-03 |
 
 [air]: air-analysis.md
 [deerflow]: deerflow-analysis.md
@@ -242,3 +252,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [teams-2610]: https://arxiv.org/abs/2610.17471
 [rci-2611]: https://arxiv.org/abs/2611.32606
 [hf-swarms]: https://huggingfaceswarms-scaling-swarms.hf.space/
+[oinc]: https://github.com/OrchestratorInc/agent-orchestrator

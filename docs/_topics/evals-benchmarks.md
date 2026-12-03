@@ -41,6 +41,7 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [computer-use-agents-landscape.md § The OSWorld family](../non-cc/agents/computer-use-agents-landscape.md#the-osworld-family) | OSWorld-Verified and OSWorld 2.0 results, vendor scores labelled | non-cc |
+| [hermes-agent-analysis.md § Hermes Index](../non-cc/agents/hermes-agent-analysis.md#hermes-index-leaderboard) | Nous Research's vendor-run leaderboard across four suites, run inside Hermes Agent, with cost per task | non-cc |
 | [browser-agents-landscape.md § Browser benchmarks with dates](../non-cc/agents/browser-agents-landscape.md#browser-benchmarks-with-dates) | Web-agent benchmarks with dates; HAL vs a vendor-run aggregator | non-cc |
 | [agentic-database-access-landscape.md § Text-to-SQL benchmarks](../non-cc/infrastructure/agentic-database-access-landscape.md#text-to-sql-benchmarks) | BIRD and Spider 2.0 with dates, BIRD-RL | non-cc |
 | [programmatic-tool-calling-analysis.md § LLM function-calling benchmarks](../non-cc/protocols/programmatic-tool-calling-analysis.md#llm-function-calling-benchmarks) | Function-calling benchmarks | non-cc |
