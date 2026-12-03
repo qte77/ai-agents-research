@@ -14,7 +14,7 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N151 (N138–N141 are the batch-5 screenshot lanes; N142–N150 are batch 6, 2026-12-03).
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N156 (N138–N141 are the batch-5 screenshot lanes; N142–N150 are batch 6 and N151–N155 batch 7, 2026-12-03).
 
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
 N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
@@ -261,3 +261,8 @@ The lead then:
 | ~~N148~~ | ~~Link MXC from the M365 Copilot analysis and put the Microsoft overview diagram in the KB (owner ask 2026-12-03)~~ | agent | Shipped 2026-12-03: MXC row in § What each name is (adjacent containment layer, no Microsoft page ties it to Agent 365), overview diagram as a text block before § Computer-using agents, cross-links both ways; the watch-tool proposals are tracked in their own repos |
 | ~~N149~~ | ~~Dedicated Claude Managed Agents doc in cc-native (owner ask 2026-12-03)~~ | agent | Shipped 2026-12-03: `cc-native/agents-skills/CC-managed-agents-analysis.md` (Claude API product, beta; concepts, sandbox and toolset, multi-agent limits, platforms and data handling; memory, pricing, advisor and fast mode linked to their owner sections), index row and count, harness and long-running hub rows, back-links from the M365 Copilot, fleet and Google Cloud agent stack docs |
 | ~~N150~~ | ~~doc graph: topic colours from brand tokens, one scheme across colour modes (owner 2026-12-03)~~ | agent | Shipped 2026-12-03: `ui/doc-graph.html` topic mode uses the four brand data-arc tokens the folder mode uses (`--data-positive`, `--data-caution`, `--data-negative`, `--data-alt`) in turn instead of generated hues; `--primary` stays the highlight colour; supersedes plan 0016 N59 "hues stay generated" |
+| N151 | Pages deploy: retry once when deploy-pages finds no artifact (47 of the last 200 runs failed on that race; owner ask 2026-12-03) | owner | Done when the retry PR is merged on the owner's OK and later deploys stop failing on the artifact lookup |
+| N152 | doc graph sidebar: explainer as tooltip, sticky search, colour chips with swatches on hubs and filters, one View panel, timeline and age default to created (owner 2026-12-03) | agent | Done when `ui/doc-graph.html` ships the five changes, checked in light and dark |
+| N153 | Microsoft agent-estate diagram beside the M365 overview diagram, from corpus facts only (owner 2026-12-03) | agent | Done when the M365 analysis carries the estate diagram, each box linked to its section |
+| N154 | KB lineage from git history: rename chains, bucket moves, bulk-commit events, separate lineage page (owner 2026-12-03) | owner | Done when the owner has seen the prototype and decided whether it ships and is wired into the Pages deploy |
+| N155 | Falsify the Agent 365 claims: Conditional Access Block-only, its licence prerequisites, Frontier-only agent mailbox and notifications, Databricks Genie observability (owner 2026-12-03) | agent | Done when each claim is re-checked at the Microsoft source and the doc's wording matches |
