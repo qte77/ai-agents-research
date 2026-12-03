@@ -14,7 +14,7 @@ Shipped rows and their history stay in plan 0019 and its predecessors.
 ## Handoff (read first)
 
 **State on 2026-12-01 (end):** the stop condition is met: N62 (`#1214`), N129 (`#1215`), N130 and N131
-(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N156 (N138–N141 are the batch-5 screenshot lanes; N142–N150 are batch 6 and N151–N155 batch 7, 2026-12-03).
+(`#1213`) are merged. Only owner and data rows remain. Next free row ID: N159 (N138–N141 are the batch-5 screenshot lanes; N142–N150 are batch 6, N151–N155 batch 7 and N156–N158 batch 8, 2026-12-03).
 
 **Owner sitting 2026-12-02:** go on N132, the 13-A8 spot-check, N56, N9 (titles and descriptions),
 N136 and the v0.31.0 release; N127's site is named; 13-O5 and 13-O10 stay deferred. The calls are in
@@ -266,3 +266,6 @@ The lead then:
 | ~~N153~~ | ~~Microsoft agent-estate diagram beside the M365 overview diagram, from corpus facts only (owner 2026-12-03)~~ | agent | Shipped 2026-12-03: estate diagram above the M365 overview diagram; every box backed by the doc; two fact-check passes |
 | N154 | KB lineage from git history: rename chains, bucket moves, bulk-commit events, separate lineage page (owner 2026-12-03) | owner | Done when the owner has seen the prototype and decided whether it ships and is wired into the Pages deploy |
 | ~~N155~~ | ~~Falsify the Agent 365 claims: Conditional Access Block-only, its licence prerequisites, Frontier-only agent mailbox and notifications, Databricks Genie observability (owner 2026-12-03)~~ | agent | Shipped 2026-12-03: all four claims hold at Microsoft's pages; wording tightened (CA Block-only for agent identities, compliant device for agent users; agent user account has mailbox and chat; all third-party observability is Frontier preview) |
+| N156 | doc graph stats line: "N docs · N hubs · N links", counts computed at load (owner 2026-12-03) | agent | Done when the stats line shows the three computed counts in light and dark |
+| N157 | README reframe: the KB covers AI agents and their platforms, not mainly Claude Code (owner 2026-12-03) | agent | Done when the README tagline and What section describe the current scope, with no doc counts and no restated content |
+| N158 | Split the Microsoft 365 Copilot analysis into standalone docs, a pure move (owner 2026-12-03) | agent | Done when the stack section is its own doc beside the other vendor stack docs, every inbound link and anchor resolves, and each doc carries its own sources |
