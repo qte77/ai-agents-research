@@ -9,7 +9,8 @@ topic hub, and no hub has two rows for the same doc and section. Built on ``doc_
 the entry point (``check-doc-coverage.py``) only reads files and sets the exit code.
 
 Not content docs: README indexes themselves, ``docs/`` root files that have no
-folder index, and ``docs/cc-native/examples/`` (example rule files, not analyses).
+folder index, ``docs/cc-native/examples/`` (example rule files, not analyses) and the
+generated rxiv month files under ``docs/research/rxiv-agentic-papers/``.
 """
 from __future__ import annotations
 
@@ -19,7 +20,8 @@ import re
 from .doc_frontmatter import in_scope
 from .doc_graph import build_graph, extract_links, resolve
 
-_EXEMPT_PREFIXES = ("docs/cc-native/examples/",)
+# Generated month files of the rxiv index link back to it, not to the hand-written README (plan 0021 N161).
+_EXEMPT_PREFIXES = ("docs/cc-native/examples/", "docs/research/rxiv-agentic-papers/")
 _HUB_DIR = "docs/_topics/"
 _HUB_INDEX = "docs/_topics/README.md"
 # D6: not expected in a hub (their folder README is the index).

@@ -124,6 +124,16 @@ class CollectTests(unittest.TestCase):
             (root / "docs" / "research" / "other.md").write_text("arxiv.org/abs/2601.00004")
             self.assertEqual(kb.collect_cited_ids(root / "docs"), {"2601.00003", "2601.00004"})
 
+    def test_excludes_the_monthly_rxiv_files(self):
+        # Plan 0021 N161: the generated index is split into docs/research/rxiv-agentic-papers/<month>.md;
+        # scanning them would count every indexed paper as cited by hand.
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "docs" / "research" / "rxiv-agentic-papers").mkdir(parents=True)
+            (root / "docs" / "research" / "rxiv-agentic-papers" / "2026-11.md").write_text("arxiv.org/abs/2611.00001")
+            (root / "docs" / "research" / "rxiv-agentic-papers-notes.md").write_text("arxiv.org/abs/2611.00002")
+            self.assertEqual(kb.collect_cited_ids(root / "docs"), {"2611.00002"})
+
 
 class FeedIdsTests(unittest.TestCase):
     def test_reads_doi_and_drops_version(self):
