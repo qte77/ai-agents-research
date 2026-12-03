@@ -2,7 +2,7 @@
 title: Microsoft 365 Copilot Analysis — SharePoint Skills, Copilot Studio, Work IQ, Agent 365
 purpose: First-party fact-check and practitioner how-to for the Microsoft 365 Copilot ecosystem, from SharePoint Skills and Copilot Studio to Agent 365, Cowork and Researcher.
 created: 2026-10-21
-updated: 2026-11-30
+updated: 2026-12-03
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -177,7 +177,17 @@ for why that one is also a case study in "not found" versus "refuted").
   separate fetches: a fourth "enterprise" category sometimes claimed is not documented.
 - Built-in lifecycle skills help with "creating, checking, and improving skills," and the vendor
   names exactly one of them explicitly ("Create skill"); no fixed public roster confirms literal
-  identifiers like `init` beyond that [sp-skills].
+  identifiers like `init` beyond that [sp-skills]. Re-checked 2026-12-03: the page still names only
+  "Create skill" and points to the chat command instead: "To view the built-in skills currently
+  available, enter `/skills` in the Copilot in SharePoint chat" [sp-skills].
+- **Owner-tenant observation, not documentation (2026-10-20).** In one owner tenant, the Agent
+  Assets library UI showed a `Plans/` folder, a `Skills/` folder and a `SHAREPOINT.md` file. In the
+  same session Copilot's chat answer listed built-in skills named `check-skills`, `init`,
+  `sharepoint-automation` and `improve-skill`; that list is model output, not a Microsoft
+  statement. None of these names, the `Plans/` folder or `SHAREPOINT.md` was found on the Learn
+  pages read 2026-12-03. The UI observation is one tenant on one day; it does not upgrade the
+  `secondary-only` planning-artifact or context-file items under
+  [What We Did Not Check](#what-we-did-not-check).
 - Governance is standard SharePoint file governance only: permissions, retention, sensitivity
   labels, and auditing apply to skill files the same way they apply to any other library content.
   Site owners get a settings panel, and there is no tenant-level admin switch for skills (the page says there are "no separate admin controls to turn skills on or off"), but site owners can enable or disable individual site skills under Settings > Site skills (checked 2026-11-26)
@@ -255,10 +265,25 @@ and a specific completion date. See
 ### Governance: Agent 365 covers agents, not SharePoint skills
 
 - Microsoft Agent 365 reached general availability for the commercial segment on a per-user basis
-  on 2026-05-01 ([agent365-overview]; roadmap feed [RM558448][rm-agent365]) and now provides one
-  registry and one set of lifecycle actions (approve, block, delete, pin, reassign owner) across
-  Copilot Studio agents, Foundry agents, Agent Builder agents, SharePoint-type declarative agents,
-  Agents Toolkit agents, and synced third-party agents.
+  on 2026-05-01 ([agent365-overview]; the GA blog of that day: "General availability starts today
+  for Agent 365." [agent365-ga-blog]; roadmap feed [RM558448][rm-agent365] gives only "May
+  CY2026") and now provides one registry and one set of lifecycle actions (approve, block, delete,
+  pin, reassign owner) across Copilot Studio agents, Foundry agents, Agent Builder agents,
+  SharePoint-type declarative agents, Agents Toolkit agents, and synced third-party agents. The
+  same blog prices it: "available in Microsoft 365 E7 or standalone at USD15 per user per month"
+  (read 2026-12-03) [agent365-ga-blog].
+- **Claude Code discovery was announced, not shipped, at GA.** The GA blog says local agents are
+  discovered through Defender and Intune "starting with OpenClaw and expanding soon to other widely
+  used agents like GitHub Copilot CLI and Claude Code" [agent365-ga-blog]: on 2026-05-01 Claude
+  Code was not covered. Current status not re-checked.
+- **Connected platforms (registry sync):** per the connected-platforms page (ms.date 2026-11-05,
+  read 2026-12-03), the registry can sync agents from Amazon Bedrock, Google Vertex AI, Salesforce
+  Agentforce, Databricks Genie, Anthropic Claude Managed Agents, Oracle GenAI Agents and Snowflake
+  Cortex. Connections are read-only, sync is manual only, and credentials are key-based only
+  [a365-connected-platforms]. The Claude Managed Agents connector "is a preview feature", per its
+  own page (ms.date 2026-09-28, read 2026-12-03) [a365-connected-claude]. Observability is listed
+  as "Coming soon" for Oracle and Snowflake; for Databricks Genie it comes through Frontier
+  [a365-connected-platforms].
 - **SharePoint's own Skills documentation never mentions Agent 365, Entra Agent ID, or any
   centralized registry.** It states plainly: "There are no separate admin controls to turn skills
   on or off" [sp-skills] — no Agent 365 registry entry, no Entra identity, no block/approve
@@ -292,10 +317,14 @@ and a specific completion date. See
   [credits-setup]. Separately, newly released consumptive services are auto-enrolled into that
   default policy unless an administrator changes it [credits-overview] — a silent-by-default
   exposure worth tracking alongside the registry gaps above.
-- No first-party Microsoft Agent 365 page states the product's own EU Data Boundary or
-  data-residency status, unlike at least two adjacent products in the same family that do carry
-  their own documented regional-boundary statements. This is an absence, not a confirmed
-  exclusion.
+- **Residency for Agent 365 observability is documented (read 2026-12-03).** An earlier pass of
+  this doc said no Agent 365 page stated it; that was wrong. The Learn page "Data handling, data
+  residency, and compliance in Agent 365 observability" (ms.date 2026-10-20) says "Agent 365
+  honors EU Data Boundary (EUDB) commitments." Observability content is stored in the tenant's
+  default geography; some service-generated data may be replicated to the EU (for EU tenants) or
+  the US; Advanced Data Residency is not supported; observability data is kept for 30 days
+  [a365-data-residency]. The page covers observability data; it is not a residency statement for
+  every Agent 365 feature.
 
 ### Lockdown limits: what an admin cannot switch off
 
@@ -491,10 +520,12 @@ Anthropic's Claude Cowork** — see the disambiguation above.
   | What's-new log (cumulative) [cowork-whats-new] | updated 2026-11-06 | Opus 4.7 (May) → Opus 4.8 + Sonnet 5 replacing Sonnet 4.6 (June GA) → Fable 5 Preview, "requires data retention" (June) → GPT 6 Astra, Fable 5.1 replacing Fable 5 (Sept) → GPT 6.1 Sol replacing GPT 6 Sol, Grok 4.7 "provided by xAI as an independent processor" (Oct) |
   | What's-new log, re-read 2026-11-18 [cowork-whats-new] | page dated 2026-11-16 | November: "Fable 5.2 is now available in the model selector for select customers, replacing Fable 5.1"; Claude Opus 5.5 with a Fast option; "GPT 5.5 is no longer available in the model selector," replaced by GPT 6.1 Sol hosted in Azure |
   | What's-new log, re-read 2026-11-26 [cowork-whats-new] | page dated 2026-11-25 | November adds: an Auto model chooser (Fast option); GPT 6.2 Sol (Fast option) and GPT 6.2 Astra; "GPT 5.5 and 5.6 Terra" retired (not only GPT 5.5), GPT 6.1 Sol hosted in Azure replacing GPT 5.5; Fable 5.2 requires data retention; the Customize page renamed Plugins |
+  | Model picker page [cowork-models] | ms.date 2026-11-06, updated 2026-11-26; read 2026-12-03 | Auto (default, Fast option), GPT 6.2 Sol (Microsoft-hosted), GPT 6.2 Astra (OpenAI as subprocessor), Claude Opus 5.5 (Fast option), Claude Sonnet 5.5, Claude Fable 5.2, Grok 4.7 (xAI as "independent processor"). Claude is "Available in Anthropic-supported regions"; admins can turn models off in the admin centre under Copilot > Settings; "If your organization is within the EU Data Boundary, only GPT models are supported." The application card row above still names "Claude Sonnet 4.6 and Claude Opus 4.7" |
   | Frontier features page [frontier-features] | read 2026-11-18 | still says "Copilot Cowork now runs on both OpenAI GPT-5.5 and Anthropic" and still lists Edge browser use as a Frontier item — stale against the what's-new log above, which records both changes |
 
-  The first four rows are not wrong — each was captured at a different point in a changing
-  model roster; the Frontier features page is the one Microsoft page that lags its own log.
+  The rows above the Frontier features page are not wrong — each was captured at a different point
+  in a changing model roster; the model picker page is the current list. The application card and
+  the Frontier features page lag it.
 - **Account types (2026-11-18):** "Cowork for work or school accounts is *generally available*,"
   while "Cowork for personal accounts is in *preview*" [cowork-overview].
 - **Approvals:** "Before performing sensitive actions (sending, posting, scheduling), Cowork
@@ -771,7 +802,11 @@ multi-step questions by acting as a deep research assistant" [faq-researcher] (2
   [researcher-computer-use] (2025-11-04, updated 2026-11-04).
 - **Analyst:** confirmed here only that "Analyst agent is better suited for Microsoft Excel related
   tasks" [faq-researcher] than Researcher; this pass did not independently re-verify Analyst's own
-  model or architecture beyond that one line.
+  model or architecture beyond that one line. Per the Microsoft 365 Copilot service description
+  (ms.date 2026-08-05, read 2026-12-03), Analyst is listed as available in Commercial, GCC, GCCH and
+  DoD, with the footnote "A Microsoft 365 Copilot license is required to access this feature."
+  [m365-copilot-service-desc]. Its current model and any usage cap are not found on any first-party
+  page read (the 25-query cap is stated for Researcher only); both stay unknown.
 
 ### Build paths
 
@@ -789,7 +824,14 @@ multi-step questions by acting as a deep research assistant" [faq-researcher] (2
   alongside LangChain, Microsoft Agent Framework, Semantic Kernel, and the OpenAI Agents SDK as a
   "framework or runtime" it can sit beside [agent365-sdk], and ships a dedicated npm package,
   `@microsoft/agents-a365-tooling-extensions-claude`, that "enables seamless integration of MCP
-  (Model Context Protocol) tool servers with Anthropic's Claude" [agent365-sdk].
+  (Model Context Protocol) tool servers with Anthropic's Claude" [agent365-sdk]. Per the same page
+  (read 2026-12-03), packages ship for Python, JavaScript and .NET; observability has moved to the
+  separate Microsoft OpenTelemetry Distro and the old observability packages are deprecated; and
+  the agent user account (mailbox) and notifications are "available only to tenants participating
+  in the Frontier preview program" [agent365-sdk]. For what Microsoft Agent Framework, Semantic
+  Kernel and AutoGen are, see the
+  [frameworks landscape](../frameworks/agent-frameworks-infrastructure-landscape.md#1-multi-agent-orchestration-frameworks)
+  rather than this doc.
 - **Agent Store:** "Members of your organization can use agents that are available at no additional
   cost from the Agent Store," which lists agents "built by Microsoft," "built by your
   organization," and those "popular within your organization" [agent-store-admin] (2026-04-07,
@@ -948,7 +990,7 @@ sections after this table hold the detail.
 | Frontier | An early-access program for pre-GA features, not a product or platform. It has three separate enrolment paths (see [The Frontier program](#the-frontier-program)) | Admins enrol a tenant; individual subscribers opt in themselves | A switch in the Microsoft 365 admin center or the Office web apps; no price of its own | Other products ship features through it (Cowork, Copilot Code, Agent 365) | [frontier-admin], [frontier-individuals] |
 | Microsoft Foundry (Foundry Agent Service) | An Azure developer platform for models, agents and tools; Agent Service hosts prompt and hosted agents | Developers | An Azure resource, billed by Azure ([price basis](#foundry-as-an-agent-platform)) | Agents can publish into Copilot and Teams; Work IQ and Fabric IQ are listed platform tools for hosted agents, and Foundry IQ knowledge bases connect to its agents | [foundry-overview], [foundry-agents] |
 | Copilot Studio | A low-code studio for building and managing agents and workflows | Makers and business developers | A standalone web app; billing depends on the harness you pick (the Microsoft Copilot harness and the standard harness have separate billing pages) | Makes agents that Agent 365 can list; Agent Builder is its lighter sibling ([comparison](#agent-builder-copilot-studio-and-declarative-agents)) | [studio-overview] |
-| Agent 365 | An admin-side registry and governance layer (Microsoft's overview page calls it "the observability platform for AI"), not an agent builder | IT, security and compliance admins | Microsoft 365 admin center; licensed per user, with E5 as the recommended base | Lists agents built in Studio, Foundry, Agent Builder and elsewhere ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) | [agent365-overview] |
+| Agent 365 | An admin-side registry and governance layer (Microsoft's overview page calls it "the observability platform for AI"), not an agent builder | IT, security and compliance admins | Microsoft 365 admin center; licensed per user, "works best when using Microsoft E5" per the overview; bought inside Microsoft 365 E7 or standalone at USD15 per user per month [agent365-ga-blog] | Lists agents built in Studio, Foundry, Agent Builder and elsewhere ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) | [agent365-overview] |
 | Work IQ | A grounding layer over Microsoft 365 work data, reached over Agent-to-Agent Protocol (A2A), MCP or REST | Agent builders (any of the platforms above) | Billed in Copilot Credits | One of the four Microsoft IQ layers | [work-iq-overview], [microsoft-iq] |
 | Fabric IQ / Foundry IQ | Grounding layers: business entities over OneLake data (Fabric IQ, preview); permission-aware knowledge bases (Foundry IQ, mixed GA/preview) | Data teams / agent builders | Inside Fabric and Foundry respectively | Siblings of Work IQ under Microsoft IQ ([table](#grounding-layers)) | [fabric-iq], [foundry-iq] |
 | Dataverse | A data store for business applications (Power Platform and Dynamics 365 data) | App makers | Part of the Power Platform; its own licensing not checked. As agent knowledge it works for Copilot Chat users only with usage-based billing or a Copilot licence ([Licences](#licences-2026-11-18)) | Data an agent can be given access to, not an agent layer by its own page | [dataverse-intro] |
@@ -957,6 +999,59 @@ sections after this table hold the detail.
 
 Copilotforce (Salesforce's plugin inside Microsoft 365 Copilot and Teams, announced 2026-11-17) is
 covered in [salesforce-agentforce-analysis.md](salesforce-agentforce-analysis.md#copilotforce-salesforce-inside-microsoft-copilot-announced-2026-11-17).
+
+#### How the products depend on each other (2026-12-03)
+
+A summary of facts stated elsewhere in this doc, with the section that holds the detail and the
+source. Rows marked with a read date add a fact from that page.
+
+| Product | Requires | Gives / affects |
+|---|---|---|
+| Microsoft 365 Copilot | An add-on licence on an eligible base (E3, E5, F1, F3, Business plans); included in E7 ([Licences](#licences-2026-11-18)) | Full Copilot Chat and agent experiences, grounding on SharePoint and Graph data; SharePoint skills, Copilot Search and Analyst come with it ([Timeline](#timeline), [Researcher and Analyst](#researcher-and-analyst)) |
+| Copilot Chat | Nothing extra: "available to all Microsoft 365 users" | Agents grounded on instructions or the web; organisational data needs Copilot Credits or the Copilot licence ([Licences](#licences-2026-11-18)); Copilot Search is not included ([Timeline](#timeline)) |
+| Agent 365 | Microsoft 365 E7, or standalone at USD15 per user per month; the overview says it "works best when using Microsoft E5" ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) | Registry, lifecycle actions and observability for agents; gates the BYO MCP registry, the Package Management API and Conditional Access for agents |
+| Microsoft 365 E7 | A suite licence; no prerequisite stated | E5 plus Microsoft Copilot, the Entra Suite and Agent 365; the gate for Agent 365 Frontier ([Licences](#licences-2026-11-18)) |
+| Entra Agent ID | Entra ID as the identity provider; Conditional Access for agents needs E7, or Agent 365 plus Entra ID P1 or Microsoft 365 E3 ([Roles, identity and licences](#roles-identity-and-licences)) | An agent identity per Foundry agent (from a parent blueprint); Copilot Studio agents get one too, with the creator as sponsor (per [entra-agent-identities], read 2026-12-03); Conditional Access can only block agent identities |
+| Copilot Studio | Available to all Microsoft 365 users; grounding on organisational data needs billing or a licence; whether authoring needs the Copilot licence is unsettled ([Licences](#licences-2026-11-18)) | Agents that Agent 365 lists and that get Entra agent identities; a supported client of the BYO MCP registry |
+| Foundry | An Azure subscription, no seat; Foundry User to build ([Roles, identity and licences](#roles-identity-and-licences)) | Prompt, voice and hosted agents with Entra agent identities; publishes to Teams, Microsoft Copilot and the Entra Agent Registry; agents listed by Agent 365 ([Foundry](#foundry-as-an-agent-platform)) |
+| Frontier | Per program: admin enrolment (Business), the subscription (individuals), or at least one E7 licence and a global admin (Agent 365) ([Frontier](#the-frontier-program)) | Pre-GA features; for Agent 365, 25 "Microsoft 365 Frontier for AI Teammates" licences, the SDK's agent mailbox and notifications, and Databricks Genie observability |
+| Work IQ | Copilot Credits; independent of Microsoft 365 Copilot licensing ([Licences](#licences-2026-11-18)) | Grounding on Microsoft 365 work data over A2A, MCP or REST for agents on any of the platforms above ([Grounding layers](#grounding-layers)) |
+| Copilot Credits | An Azure subscription and a billing policy; not supported in GCC or GCCH ([Licences](#licences-2026-11-18)) | Pays for Work IQ, agents used without a Copilot licence, and Cowork and Managed Runtime usage; newly released services are auto-enrolled into the default policy ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)) |
+
+**Agent 365 end to end.**
+
+- **What it is:** an admin-side registry and governance layer, "the observability platform for
+  AI", not an agent builder; GA for the commercial segment on 2026-05-01
+  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+- **How a tenant gets it:** inside Microsoft 365 E7, or standalone at USD15 per user per month
+  [agent365-ga-blog]; or, before buying, through Agent 365 Frontier: a tenant with at least one E7
+  licence, where a global admin accepts the terms and gets 25 Frontier licences
+  ([Frontier](#the-frontier-program)). At GA, agents need no licence of their own: "All agents managed or
+  owned by a licensed user, regardless of type, are covered", per [frontier-agent365] (read
+  2026-12-03).
+- **How admins reach it:** Microsoft 365 admin center > Agents > All agents > Registry. The
+  registry shows risk signals from Defender, Entra and Purview, and its prerequisite is "Your
+  tenant must have an E7 or A365 license", per [a365-registry] (read 2026-12-03).
+- **How developers reach it:** the Agent 365 SDK "connects an agent you already own and run" and
+  "Doesn't build agents"; it lists the Claude Agent SDK among the frameworks it sits beside
+  ([Build paths](#build-paths)). Remote tool servers go through the BYO MCP registry (preview),
+  where Claude Code is a supported client ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+- **How third-party platforms reach it:** connected platforms sync agents from Bedrock, Vertex AI,
+  Agentforce, Databricks Genie, Claude Managed Agents (preview), Oracle and Snowflake, read-only
+  and by manual sync only. Discovery of local agents such as Claude Code through Defender and
+  Intune was announced at GA as coming, not shipped on 2026-05-01
+  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+- **What it does:** one registry and one set of lifecycle actions (approve, block, delete, pin,
+  reassign owner) across agent types; observability, with observability data kept 30 days; a
+  cost view in Copilot Credits by user, group, agent and service, per [agent365-overview] (read
+  2026-12-03).
+- **What it affects:** every agent owned or managed by a licensed user. Copilot Studio agents get
+  an Entra agent identity with the creator as sponsor (per [entra-agent-identities], read
+  2026-12-03); Conditional Access for agents needs E7, or Agent 365 plus Entra ID P1 or Microsoft 365 E3, and
+  can only block agent identities ([Roles, identity and licences](#roles-identity-and-licences)). Its observability
+  honours EU Data Boundary commitments, without Advanced Data Residency ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
+  It does not cover SharePoint skills, which have no registry entry or Entra identity
+  ([Governance](#governance-agent-365-covers-agents-not-sharepoint-skills)).
 
 #### Computer-using agents
 
@@ -993,7 +1088,7 @@ such features are preview, "subject to change", and may be modified, suspended o
 |---|---|---|---|---|
 | Business (Microsoft 365) | A tenant; the admin picks "All users" or "Specific users and groups" | AI Administrator, Security Administrator or Office Apps Administrator: Copilot > Settings > Copilot Frontier, or, rolling out gradually from mid-November 2026, Settings > Org settings > Release preferences > "Turn on Frontier". Tenant-level; features can take about three hours to appear | The prerequisites bullet says a Copilot licence "isn't required to enroll users", though Copilot-related Frontier features need a Copilot licence and other products need their own (Teams example). A Note says that once unified release preferences arrive, admins "will no longer be required" to hold a Copilot-including licence to opt in, which implies they still need one today; the page also says the admin's own account needs a "corresponding license" or some settings may not appear. Ambiguous: confirm in your tenant | [frontier-admin] |
 | Individuals | Microsoft 365 Personal, Family, Pro or Premium subscribers; no extra fee | The user: Word, Excel or PowerPoint on the web > File > Options > Copilot settings > "Preview Frontier Features", per app. The Microsoft 365 Copilot desktop app needs no opt-in | The subscription | [frontier-individuals] |
-| Agent 365 | A tenant with at least one Microsoft E7 licence that accepts the Agent 365 terms | A global admin only: admin center > Agents > Overview > Try now. Then Billing > Licenses should show 25 "Microsoft 365 Frontier for AI Teammates" licences | E7; licensed per agent instance in Frontier, per user at GA | [frontier-agent365] |
+| Agent 365 | A tenant with at least one Microsoft E7 licence that accepts the Agent 365 terms | A global admin only: admin center > Agents > Overview > Try now. Then Billing > Licenses should show 25 "Microsoft 365 Frontier for AI Teammates" licences | E7; licensed per agent instance in Frontier, per user at GA. Re-confirmed against the page (dated 2026-11-30, read 2026-12-03) | [frontier-agent365] |
 
 - **Region limits:** the admin, individuals and Agent 365 pages list no supported regions. Three
   stated limits: the support overview says early Frontier features are "initially in English for
@@ -1034,7 +1129,9 @@ Items the three pages and the program pages name as Frontier:
 | App Builder (agent that makes lightweight apps; GPT-5 required, no external APIs, code not viewable) | Business, via Agent Store | Requires Frontier program membership; page dated October 2026 steers app building to Cowork and Copilot Studio; admins manage it in the Microsoft 365 and Power Platform admin centers [frontier-app-builder] |
 | Frontier features in Copilot Chat; Word and Excel on the web | Business and individuals | Support overview: enterprise users need a Copilot licence and admin settings allow it; its eligibility text names Word and Excel while its web-apps text names Word and PowerPoint, and it says capabilities are "coming soon to all apps" [frontier-what-is] |
 | Office Agent (Word and PowerPoint creation, "Powered by Anthropic models") | Individuals | Named on [frontier-individuals]; no other detail |
-| Agents with their own identity; Shadow AI | Agent 365 | Preview via Frontier [frontier-agent365] |
+| Agents with their own identity; Shadow AI | Agent 365 | Preview via Frontier [frontier-agent365]; "Shadow AI" was not seen on the pages read 2026-12-03 |
+| Agent user account (mailbox) and notifications for agents built with the Agent 365 SDK | Agent 365 | "available only to tenants participating in the Frontier preview program", per [agent365-sdk] (read 2026-12-03) |
+| Databricks Genie observability in the Agent 365 registry | Agent 365 | Via Frontier, per [a365-connected-platforms] (read 2026-12-03) |
 | Home | Business | Was Frontier; "now generally available" per [ignite-2026-blog] |
 
 No page gives a complete list: the features page's "All Frontier features" section named no
@@ -1116,6 +1213,10 @@ see the previous names in some places" and that role IDs and core permissions ar
   subscription-wide [foundry-agent-identity]. Incoming access to the blueprint endpoint is a
   separate, preview scheme. Identity concepts across vendors:
   [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal).
+- **Conditional Access for agents** needs Microsoft 365 E7, or Agent 365 plus Entra ID P1 or
+  Microsoft 365 E3, per Entra's how-to page (dated 2026-07-31, read 2026-12-03). For agent
+  identities the only grant control is Block ("Block access: The only available option for agent
+  identities"); the options for agent users are preview [entra-ca-agents].
 - **IdP:** Entra ID is the identity provider for all of this; no other IdP is documented on the pages
   read.
 - **Licences, who needs one:** Foundry needs no seat (Azure consumption, see the
@@ -1169,12 +1270,12 @@ in declarative agents GA" claim, which stays out of this table for exactly that 
 
 | When | Item | Status | Source |
 |---|---|---|---|
-| 2026-05-01 (passed) | Microsoft Agent 365 reaches GA | GA | [RM558448][rm-agent365] |
+| 2026-05-01 (passed) | Microsoft Agent 365 reaches GA: "General availability starts today for Agent 365." (GA blog); the roadmap feed gives only "May CY2026" | GA | [agent365-ga-blog], [RM558448][rm-agent365] |
 | 2026-06-16 (passed) | Work IQ API reaches general availability; billed exclusively through Copilot Credits, with no separate Work IQ API subscription, SKU, or per-user licence | GA | [work-iq-ga] |
 | 2026-09-02 (passed) | Product blog: personal skills reusable across all SharePoint sites; evaluate a change before sharing a skill | blog announcement | [sp-whats-new-2026-09] |
-| 2026-09-25 (passed) | GA announcement: skills included with the Microsoft 365 Copilot licence; Copilot Search in SharePoint and OneDrive "Rolling out to Frontier Public." | announcement | [sp-ga-2026-09-25] |
+| 2026-09-25 (passed) | GA announcement: skills included with the Microsoft 365 Copilot licence; "Copilot Search is coming to SharePoint and OneDrive." with status "Rolling out to Frontier Public." **Dated conflict:** the Learn Copilot Search FAQ (ms.date 2025-12-15, updated 2026-11-04, read 2026-12-03) still says "Microsoft Copilot Search is limited to the Microsoft Copilot app." Both stand as written; neither later blog read names a GA for Search in SharePoint or OneDrive. The FAQ also says Search is "available to users with an eligible Microsoft Copilot license at no extra cost" and "Microsoft Copilot Search is not included with Microsoft Copilot Chat." | announcement vs Learn FAQ | [sp-ga-2026-09-25], [copilot-search-faq] |
 | 2026-09-30 (passed) | Copilot in SharePoint GA rollout begins | GA, rolling out | [sp-get-started] |
-| 2026-09-30 (passed) | "Copilot in OneDrive becomes generally available September 30." | GA | [sp-ga-2026-09-25] |
+| 2026-09-30 (passed) | "Copilot in OneDrive becomes generally available September 30." (blog of 2026-09-25). **Dated conflict, not resolved:** the Ignite recap of 2026-11-17 says "Copilot in OneDrive is now generally available" (no day given) and "Copilot in SharePoint became generally available in October." [sp-ignite-2026]; the OneDrive support page still says the feature is rolling out (no date shown, read 2026-12-03) [onedrive-copilot-support]. Separately, the Learn SharePoint get-started page (updated 2026-11-20) still says "Copilot in SharePoint is currently in public preview." about SharePoint, not OneDrive [sp-get-started] | GA per blogs; support page says rolling out | [sp-ga-2026-09-25], [sp-ignite-2026], [onedrive-copilot-support] |
 | 2026-10-01 (passed) | Product blog: quick access to skills; example of "a custom skill that defines company-specific terms such as 'PII.'" | blog announcement | [sp-whats-new-2026-10] |
 | March → April CY2026 (passed, per roadmap feed) | Package Management API preview → GA | mixed — list/get read GA-shaped, 4 mutation operations (update/block/unblock/reassign) still preview | [RM502875][rm-package-api] |
 | April → May CY2026 (per roadmap feed) | Roadmap feed for Copilot in SharePoint's custom-skills capability — the same Skills mechanism as the 2026-09-30 GA row above — states preview beginning April CY2026 and GA May CY2026, tagged "Launched"/"General Availability"; the same feed entry still also carries a "Preview" category tag. This is the feed's own tracked milestone for the Skills capability specifically — a separate data point from the product-wide 2026-09-30 rollout above, sourced from a different page; neither date supersedes the other here | GA per roadmap feed (feed also tags Preview) | [RM559800][rm-sp-custom-skills] |
@@ -1199,8 +1300,8 @@ in declarative agents GA" claim, which stays out of this table for exactly that 
 | 2026-10-01 (passed) | Copilot Code documented as Frontier preview (page's own `ms.date`, not a stated entry date); application card names Claude Opus/Sonnet/Haiku plus Microsoft-hosted GPT models | Frontier preview | [code-use], [code-app-card] |
 | 2026-10-05 (passed) | Microsoft Copilot Managed Runtime documented in preview (Learn: "This is a preview feature") | preview | [managed-runtime-overview] |
 | 2026-11-17 (passed) | Ignite blog: Copilot Managed Runtime "generally available today," Home GA, Copilot Code GA "in the coming weeks," Autopilot rolling out to Frontier, Workspaces in Frontier; Learn pages still showed preview notices on 2026-11-18 (gone from the page bodies by 2026-11-28) | announcement | [ignite-2026-blog] |
-| 2026-03-09 (passed) | Microsoft 365 E7 "Frontier Suite" announced (vendor marketing: partner blog; the Learn comparison page documents what it includes) | announced | [e7-partner-blog], [m365-licence-compare] |
-| 2026-05-01 (passed) | Microsoft 365 E7 general availability, per the partner blog (vendor marketing, not a Learn page; Learn separately documents Agent 365 GA on this date) | GA per vendor blog | [e7-partner-blog], [agent365-overview] |
+| 2026-03-09 (passed) | Microsoft 365 E7 "Frontier Suite" announced on the Microsoft 365 blog: "Microsoft 365 E7 will be available for purchase on May 1 at a retail price of $99 per user per month"; the Learn comparison page documents what it includes | announced | [e7-m365-blog], [m365-licence-compare] |
+| 2026-05-01 (passed) | Microsoft 365 E7 purchase date announced in March ("available for purchase on May 1"); no Microsoft post confirming E7 availability on the day was read. Agent 365 GA on this date is the first row of this table | announced purchase date | [e7-m365-blog], [agent365-overview] |
 | 2026-11-17 (passed) | Business Frontier admin page updated; the unified release preferences experience (Settings > Org settings > Release preferences) rolls out gradually from mid-November 2026 | documented, rolling out | [frontier-admin] |
 | January 2027 (upcoming) | Targeted release retires; users already enrolled in Frontier stay enrolled | scheduled | [frontier-admin] |
 | — | Copilot Studio's bring-your-own-model feature for prompt-tool nodes explicitly excludes the GPT-5 family and later models | current, no preview label found | [byom-prompts] |
@@ -1265,9 +1366,11 @@ to one vendor page and one access date (2026-06-16 and 2026-11-10 respectively);
 pages directly before relying on either figure, exactly as for every other price on this list.
 The [Microsoft agent stack](#microsoft-agent-stack-2026-11-18) section adds two more figures on the
 same terms, both accessed 2026-11-18: Copilot Studio computer use's credits per step and Foundry
-Agent Service's price basis. The Licences subsection quotes one more: Microsoft 365 E7 at "$99 per
-user per month", from a partner blog (vendor marketing) with no currency or region stated, so
-treat it as unconfirmed until a Microsoft pricing page shows it. As of **2026-10-21** for the original pass, consult the vendor's own pricing page directly for each
+Agent Service's price basis. The Licences subsection quotes three more, all read 2026-12-03: Microsoft 365 E7 at a "retail
+price of $99 per user per month" from the Microsoft 365 blog of 2026-03-09 [e7-m365-blog];
+Agent 365 "standalone at USD15 per user per month" from the Agent 365 GA blog of 2026-05-01
+[agent365-ga-blog]; and E7 (No Teams) at $90.45 from the Agent 365 product page [agent365-pricing].
+None states a region; the first two are announcement prices, so check the pricing page. As of **2026-10-21** for the original pass, consult the vendor's own pricing page directly for each
 surface:
 
 - [Microsoft 365 Copilot pricing (Enterprise)][m365-copilot-pricing]
@@ -1302,7 +1405,7 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | Licence | What it gives for agents | Source |
 |---|---|---|
 | Microsoft 365 E3, E5 | The base. Copilot is an add-on for both. Agent 365 is not included in either; Agent 365 works best with E5 as the base, and at least one user needs a qualifying Agent 365 licence | [m365-licence-compare], [agent365-overview] |
-| Microsoft 365 E7 "Frontier Suite" | E5 plus Microsoft Copilot, the Microsoft Entra Suite and Agent 365 in one licence. Both dates come from the partner blog (vendor marketing, not Learn): announced 2026-03-09, general availability 2026-05-01. Learn's comparison page documents the contents but gives no dates. The blog also gives "$99 per user per month" with no currency or region stated, so confirm the price on a Microsoft pricing page. E7 is also the gate for Agent 365 Frontier ([Frontier table](#the-frontier-program)) | [m365-licence-compare], [e7-partner-blog] |
+| Microsoft 365 E7 "Frontier Suite" | E5 plus Microsoft Copilot, the Microsoft Entra Suite and Agent 365 in one licence, per Learn's comparison page (ms.date 2026-10-28, read 2026-12-03), which gives no dates. The Microsoft 365 blog of 2026-03-09 announced it: "Microsoft 365 E7 will be available for purchase on May 1 at a retail price of $99 per user per month" (no region stated) [e7-m365-blog]. The Agent 365 product page lists an E7 (No Teams) price of $90.45, region not stated (per that page, read 2026-12-03) [agent365-pricing]. Agent 365 alone is "standalone at USD15 per user per month" [agent365-ga-blog]. E7 is also the gate for Agent 365 Frontier ([Frontier table](#the-frontier-program)) | [m365-licence-compare], [e7-m365-blog], [agent365-pricing] |
 | Business Premium, Standard, Basic, Apps for Business, Teams Essentials | Eligible bases for "Microsoft Copilot Business", an add-on for tenants of up to 300 users, annual commitment. Business Premium is also an eligible base for the Microsoft 365 Copilot add-on | [copilot-licence-options] |
 | Microsoft 365 Copilot add-on | Full Copilot Chat and agent experiences; grounding on SharePoint and Graph data. The same page's licensing table calls the licence required for authoring in Copilot Studio, while its Copilot Studio section says Copilot Studio is available to all Microsoft 365 users, so treat the authoring rule as unsettled [da-prerequisites]. Eligible bases include E3, E5, F1, F3 and the Business plans | [copilot-licence-options], [da-prerequisites] |
 | Usage-based billing (Copilot Credits) | Agents without a Copilot licence, with limits: SharePoint, Copilot connectors, embedded file and Dataverse knowledge work; email, People and Teams knowledge need the licence. Needs an Azure subscription and a billing policy; not supported in GCC or GCCH | [da-prerequisites] |
@@ -1340,38 +1443,61 @@ aid, never as a status source.
 | Exam / credential | What it covers | Level / role | Status (as of 2026-11-12) | Microsoft Learn |
 |---|---|---|---|---|
 | **AB-900** — Copilot and Agent Administration Fundamentals | Support, secure, and protect an AI-enabled Microsoft 365 environment; basic admin tasks for Copilot and agents | Beginner / Administrator | GA; page last updated 2026-10-14 | [Credential page][ab-900] |
-| **AB-620** — AI Agent Builder Associate | Build, extend, and integrate custom agents in Copilot Studio — multi-agent solutions, MCP, Agent2Agent (A2A), computer-using agents, enterprise knowledge sources | Intermediate (Associate) / App Maker, Developer | GA; the exam content itself "is in the process of being updated to the GHCP harness. It should be updated by December 18" [ab-620] | [Credential page][ab-620] |
-| **AB-100** — Agentic AI Business Solutions Architect Expert | Architect agentic-first, multi-agent business solutions across Dynamics 365, Power Platform, Copilot Studio, and Microsoft Foundry; requires the AB-100 exam plus one prerequisite Associate certification (the listed options include AB-620, AB-410, AI-103, and AI-300) | Expert / Solution Architect | GA; Learn states "Updates to the AB-100 exam are coming on November 16, 2026" [ab-100] | [Credential page][ab-100] |
+| **AB-620** — AI Agent Builder Associate | Build, extend, and integrate custom agents in Copilot Studio — multi-agent solutions, MCP, Agent2Agent (A2A), computer-using agents, enterprise knowledge sources | Intermediate (Associate) / App Maker, Developer | GA; re-read 2026-12-03, the exam note now says "This exam is in the process of being updated to the Microsoft Copilot harness (formerly known as the GitHub Copilot harness). It should be updated by December 18." and the credential page says "The English language version of this certification will be updated on December 18, 2026." [ab-620] | [Credential page][ab-620] |
+| **AB-100** — Agentic AI Business Solutions Architect Expert | Architect agentic-first, multi-agent business solutions across Dynamics 365, Power Platform, Copilot Studio, and Microsoft Foundry; requires the AB-100 exam plus one prerequisite Associate certification (the listed options include AB-620, AB-410, AI-103, and AI-300) | Expert / Solution Architect | GA; the 2026-11-16 update has happened: "The English language version of this certification was updated on November 16, 2026." (read 2026-12-03). **Page disagreement:** the exam page [ab-100-exam] still lists retired PL-200 and MB-280 among the prerequisite options; the credential page [ab-100] omits both | [Credential page][ab-100] |
 | **AB-730** — AI Business Professional | Use generative-AI productivity tools (Microsoft 365 Copilot, Copilot Cowork, pre-built agents, Work IQ) to drive business outcomes without coding | Beginner / Administrator, Business User | GA; page last updated 2026-10-20 | [Credential page][ab-730] |
 | **AB-731** — AI Transformation Leader | Recognize AI-transformation opportunities and lead AI adoption using Microsoft 365 Copilot and Foundry Tools, without coding | Beginner / Business Leader | GA; page last updated 2026-07-22 | [Credential page][ab-731] |
 | **AI-103** — Azure AI Apps and Agents Developer Associate | Design, develop, and deploy Azure AI and agentic solutions in Python using Microsoft Foundry — generative AI/agentic solutions, computer vision, text analysis, information extraction | Intermediate (Associate) / AI Engineer, Developer | GA | [Credential page][ai-103] |
-| **AI-500** — Multi-Agent AI Solutions Expert | Design, build, and optimize scalable, production-ready multi-agent AI systems; orchestration via Microsoft Agent Framework, Model Context Protocol, RAG, and LangGraph; requires the AI-103 (Azure AI Apps and Agents Developer Associate) credential as a prerequisite (RAG = Retrieval-Augmented Generation) | Expert / AI Engineer, Solution Architect, Developer | GA per Learn's own credential page, which carries no "(beta)" marker. The certification poster PDF labels the same credential "(Beta)" instead — a poster/Learn disagreement resolved here in Learn's favor, per the note above | [Credential page][ai-500] |
-| **SC-500** — Cloud and AI Security Engineer Associate | Design, implement, and manage end-to-end security controls across Azure, hybrid, and AI-enabled environments, including securing AI solutions | Intermediate (Associate) / Security Engineer | GA; the page itself notes "The Practice Assessment for this exam is not currently available" | [Credential page][sc-500] |
+| **AI-500** — Multi-Agent AI Solutions Expert | Design, build, and optimize scalable, production-ready multi-agent AI systems; orchestration via Microsoft Agent Framework, Model Context Protocol, RAG, and LangGraph; requires the AI-103 (Azure AI Apps and Agents Developer Associate) credential as a prerequisite (RAG = Retrieval-Augmented Generation) | Expert / AI Engineer, Solution Architect, Developer | GA per Learn's own credential page, which carries no "(beta)" marker. The certification poster PDF labels the same credential "(Beta)" instead — a poster/Learn disagreement resolved here in Learn's favor, per the note above. Re-read 2026-12-03: still no beta marker on the credential or exam page (both updated 2026-09-29), and the only prerequisite is AI-103; the poster was not re-checked | [Credential page][ai-500] |
+| **SC-500** — Cloud and AI Security Engineer Associate | Design, implement, and manage end-to-end security controls across Azure, hybrid, and AI-enabled environments, including securing AI solutions | Intermediate (Associate) / Security Engineer | GA; re-read 2026-12-03 (page updated 2026-11-24), the earlier "not currently available" note is gone: "A new Practice Assessment experience is available on AI Skills Navigator that more closely aligns with the exam experience." | [Credential page][sc-500] |
 
 **2026 retirements, checked against Learn directly.** Learn's own
-[credential-retirement page][cred-retirement] confirms three exact retirement dates. The pairings
-AI-102 → AI-103, PL-200 → AB-410 and AZ-500 → SC-500 circulate as replacements (attributed to
-Microsoft Partner Center announcements, which this pass did not check), but **no Learn page for any of the six certifications below names the other as a
-replacement or successor**:
+[credential-retirement page][cred-retirement] (updated 2026-11-30, read 2026-12-03) confirms three
+exact retirement dates. **No Learn credential page for any of the six certifications below names
+the other as a replacement or successor.** The pairings are named first-party elsewhere, though:
+the retirement warnings on the Learn pages link to Microsoft Community Hub posts that do name them
+(read 2026-12-03). AI-102 → AI-103 and AZ-500 → SC-500 are named in "The AI job boom is here. Are
+you ready to showcase your skills?" (posted 2026-03-03, updated 2026-05-28), linked from the
+[AI-102][ai-102-cert] and [AZ-500][az-500-cert] pages. PL-200 → AB-410 is named in "The AI job
+boom continues: Build the skills that move business forward" (2026-03-31), linked from the PL-200
+page [ai-business-creds-blog] (in the post's retirement table, per a research read on 2026-12-03; not re-quoted). The per-certification notes below record what the Learn pages
+themselves say:
 
 - **AI-102** (Microsoft Certified: Azure AI Engineer Associate) retired **June 30, 2026**
   [cred-retirement]; its own page adds only "This certification and the renewal assessment are
   retired" [ai-102-cert], naming no successor. AI-103's own page likewise names no predecessor.
-  Treat "AI-102 → AI-103" as unconfirmed on Learn.
+  The successor is named only in the linked Community Hub post (above).
 - **PL-200** (Microsoft Certified: Power Platform Functional Consultant Associate) retired
   **August 31, 2026** [cred-retirement] [pl-200-cert]. AB-410 (Microsoft Certified: Intelligent
   Applications Builder Associate) is listed only as one of several Associate-level prerequisite
   options on AB-100's page [ab-100] — neither its own page nor PL-200's names the other as a
-  replacement. Treat "PL-200 → AB-410" the same way: unconfirmed on Learn.
+  replacement; the successor is named only in the linked Community Hub post (above).
 - **AZ-500** (Microsoft Certified: Azure Security Engineer Associate) retired **August 31, 2026**
-  [cred-retirement] [az-500-cert]; SC-500's own page names no predecessor either. Treat
-  "AZ-500 → SC-500" the same way: unconfirmed on Learn.
+  [cred-retirement] [az-500-cert]; SC-500's own page names no predecessor either; the successor is
+  named only in the linked Community Hub post (above).
 
-Separately, two Microsoft Applied Skills scenarios in this same agent-building space retired on
+Separately, three Microsoft Applied Skills scenarios in this same agent-building space retired on
 dates Learn's own page confirms: "Create agents in Microsoft Copilot Studio" on **July 8, 2026**,
-and "Extend Microsoft 365 Copilot with declarative agents by using Visual Studio Code" on
-**April 15, 2026** [cred-retirement] — both narrower, scenario-based credentials rather than the
-certification exams in the table above.
+"Extend Microsoft 365 Copilot with declarative agents by using Visual Studio Code" on
+**April 15, 2026**, and "Create agentic workflows by using Microsoft Foundry" on **July 17, 2026**
+(the last one read 2026-12-03, listed on the credential-retirement page only) [cred-retirement] —
+all narrower, scenario-based credentials rather than the certification exams in the table above.
+
+**Further agent-related credentials on Learn (read 2026-12-03).** The dates below are page-update
+dates from Learn, not launch dates; when each credential was announced is not stated.
+
+- **AB-650** — Microsoft 365 and AI Services Administrator Associate: configure, manage, secure and
+  govern Microsoft 365 tenants, workloads and AI services, including Microsoft 365 Copilot and
+  agents. Intermediate; page updated 2026-11-13; "The Practice Assessment for this exam is not
+  currently available" [ab-650].
+- **AZ-401** — Agentic DevOps Engineer Expert, in beta: the [exam page][az-401-exam] title carries
+  "(beta)" (exam page updated 2026-10-20, read 2026-12-03).
+- **Applied Skill "Build an agent in Microsoft Copilot Studio"** — its learning content and
+  assessment were "significantly updated as of November 13, 2026" ([Applied Skill page][apl-copilot-studio-agent], read 2026-12-03). It is a different page from the retired "Create agents in
+  Microsoft Copilot Studio".
+- **No Agent 365 credential** was found in the Learn catalog's certification and Applied Skills
+  titles and summaries; the last part of the certifications catalog was not read, so this is an
+  absence in what was read, not a confirmed gap.
 
 ## What We Did Not Check
 
@@ -1397,7 +1523,8 @@ absence, not refutation):
 coverage):
 
 - A persisted planning artifact saved at a specific document-library path, and a specifically
-  named feature for scheduling such plans.
+  named feature for scheduling such plans. A `Plans/` folder seen in one owner tenant (2026-10-20)
+  is a UI observation, not vendor documentation, and does not change this.
 - Custom skills in declarative agents reaching GA by a specific date (see
   [Two things called "skill"](#two-things-called-skill-and-one-feature-often-paired-with-them)).
   This is a different feature from the Copilot-in-SharePoint custom-skills roadmap entry in the
@@ -1407,7 +1534,9 @@ coverage):
   [Two things called "skill"](#two-things-called-skill-and-one-feature-often-paired-with-them) —
   only the GA-by-date claim itself stays in this bucket.
 - A custom, user-authored context file automatically loaded as agent context by a built-in
-  initialization skill — described only in non-vendor blogs.
+  initialization skill — described only in non-vendor blogs. A `SHAREPOINT.md` file seen in one
+  owner tenant (2026-10-20, see [Skills boundary](#skills-boundary-what-copilot-in-sharepoint-skills-can-and-cannot-do)) does not change this: it
+  is a UI observation, not vendor documentation.
 
 **`not-checked`** (no attempt made, usually low-novelty or in-session-only):
 
@@ -1417,9 +1546,10 @@ coverage):
   Dataverse page calling it a data layer for agents (its intro page doesn't). The ISO
   27001/27002/27018 statement is now read on the en-us admin page [frontier-admin] (earlier only in
   a Dutch-locale copy of the program page).
-- Licences (2026-11-18): Dataverse and Microsoft Graph licensing; the currency and region of the E7
-  "$99 per user per month" price (partner blog only); and which admin role manages the Agent 365
-  agent settings (the agent-settings page names none).
+- Licences (2026-11-18): Dataverse and Microsoft Graph licensing; the region of the E7 "$99 per
+  user per month" retail price and the Agent 365 USD15 standalone price (both from Microsoft
+  announcement blogs, re-checked 2026-12-03; no pricing page with a region was read); and which
+  admin role manages the Agent 365 agent settings (the agent-settings page names none).
 - Whether deploying a skill automatically creates an associated automation flow, connector, or
   application (directionally consistent with the confirmed "skills can't connect to external
   systems" boundary above, but not independently targeted against a vendor page).
@@ -1432,7 +1562,7 @@ coverage):
 | Skills extensibility | Copilot-in-SharePoint Skills: GA, but no admin on/off switch and no governance-registry entry; cannot call external systems or run custom code |
 | Agent governance | Agent 365: GA control plane for agents and BYO tool servers; SharePoint Skills are not represented in it at all (documented silence, not a stated exclusion), and the BYO MCP registry explicitly excludes Foundry/declarative-agent tool consumption during preview |
 | Model choice, residency & contract | Copilot Studio supports external models from Anthropic, xAI, and Mistral; Anthropic models are excluded from the EU Data Boundary outright and off by default for in-scope customers; Claude's own Foundry hosting has no EU Data Zone deployment type; Claude's contractual posture differs by path (Foundry vs. standard M365 subprocessor vs. opt-in Data Retention models) |
-| Licensing model | Mixed by design across surfaces — a seat-based Copilot licence, usage-based credits, and a free gated tier each apply to different parts of the family, not one rule; see [Licences](#licences-2026-11-18) for E3, E5, the E7 Frontier Suite, Business plans and billing, and [The Frontier program](#the-frontier-program) for the three Frontier gates (admin enrolment, individual opt-in, and Agent 365 Frontier, which needs one E7 licence); current prices are on the vendor pages ([Pricing](#pricing)), with one dated E7 exception |
+| Licensing model | Mixed by design across surfaces — a seat-based Copilot licence, usage-based credits, and a free gated tier each apply to different parts of the family, not one rule; see [Licences](#licences-2026-11-18) for E3, E5, the E7 Frontier Suite, Business plans and billing, and [The Frontier program](#the-frontier-program) for the three Frontier gates (admin enrolment, individual opt-in, and Agent 365 Frontier, which needs one E7 licence); current prices are on the vendor pages ([Pricing](#pricing)), with dated E7 and Agent 365 exceptions |
 | Maturity | Mixed: core Skills, Agent 365, and Work IQ are GA; several adjacent automation hooks (document-generation connectors, Package Management API mutations, the BYO MCP registry) remain preview |
 
 **Strengths:** The core SharePoint Skills and Agent 365 mechanics documented here are confirmed,
@@ -1511,6 +1641,16 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Copilot in SharePoint — Get started][sp-get-started] | GA date, PowerShell retirement date, settings panel, "Workflow" terminology |
 | [Copilot in SharePoint — Structured document generation][sp-doc-gen] | Template format, preview-labelled automation actions |
 | [Microsoft Agent 365 — Overview][agent365-overview] | GA date, registry scope, per-user licensing model |
+| [Agent 365 GA blog (2026-05-01)][agent365-ga-blog] | GA statement, E7 or standalone USD15 price, local-agent discovery plan naming Claude Code (read 2026-12-03) |
+| [Agent 365 observability: data handling, residency, compliance][a365-data-residency] | EUDB commitment, default-geography storage, no Advanced Data Residency, 30-day retention (read 2026-12-03) |
+| [Agent 365 connected platforms][a365-connected-platforms], [Anthropic Claude connector][a365-connected-claude] | Seven synced platforms, read-only, manual sync, key-based credentials; Claude connector preview (read 2026-12-03) |
+| [Agent 365 registry overview][a365-registry] | Admin path, Defender/Entra/Purview risk signals, E7-or-A365 prerequisite (read 2026-12-03) |
+| [What are agent identities (Entra)][entra-agent-identities] | Copilot Studio agents get an agent identity with the creator as sponsor (read 2026-12-03) |
+| [Conditional Access for agent identities][entra-ca-agents] | Licence prerequisites, Block as the only grant control for agent identities (read 2026-12-03) |
+| [Copilot Cowork models][cowork-models] | Current model picker, regions, EU Data Boundary restriction to GPT models (read 2026-12-03) |
+| [Copilot Search FAQ][copilot-search-faq] | "limited to the Microsoft Copilot app", licence inclusion, not in Copilot Chat (read 2026-12-03) |
+| [SharePoint and OneDrive at Ignite 2026][sp-ignite-2026], [Get started with Copilot in OneDrive][onedrive-copilot-support] | Copilot in OneDrive and SharePoint GA statements; support page still says rolling out (read 2026-12-03) |
+| [Microsoft 365 Copilot service description][m365-copilot-service-desc] | Analyst availability by cloud and licence footnote (read 2026-12-03) |
 | [Microsoft 365 admin — Manage BYO MCP servers][byo-mcp] | Preview status, supported/excluded client surfaces |
 | [Microsoft 365 Copilot — Package Management API overview][package-api] | GA-shaped reads vs. preview writes, licence requirement |
 | [Microsoft Graph — agentRegistry (beta) resource][agent-registry-beta] | Legacy API replacement notice |
@@ -1573,7 +1713,7 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Roadmap feed 559800][rm-sp-custom-skills] | Copilot in SharePoint custom-skills preview/GA timing |
 | [Microsoft 365 Copilot pricing — Enterprise][m365-copilot-pricing] | Pricing pointer only, no figures reproduced |
 | [Microsoft 365 Copilot pricing — Copilot Studio][copilot-studio-pricing] | Pricing pointer only, no figures reproduced |
-| [Microsoft Agent 365][agent365-pricing] | Pricing pointer only, no figures reproduced |
+| [Microsoft Agent 365][agent365-pricing] | Pricing pointer; E7 (No Teams) $90.45 figure only (read 2026-12-03) |
 | [Work IQ general availability][work-iq-ga] | GA date, licensing model, "illustrative"-labelled pricing examples |
 | [Power Automate pricing][power-automate-pricing] | Pricing pointer only, no figures reproduced |
 | [Claude pricing][claude-pricing] | Pricing pointer only, no figures reproduced |
@@ -1625,17 +1765,22 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Researcher with Computer Use admin configuration][researcher-computer-use] | Virtual computer, admin scoping, URL allow/block lists |
 | [Use Claude with Researcher in Microsoft 365 Copilot][claude-researcher-support] | Claude model support, admin enablement |
 | [What is the Microsoft 365 Agents SDK][m365-agents-sdk] | AI-agnostic framework, supported languages |
-| [Microsoft Agent 365 SDK overview][agent365-sdk] | "Doesn't build agents", Claude Agent SDK peer listing, Claude tooling package |
+| [Microsoft Agent 365 SDK overview][agent365-sdk] | "Doesn't build agents", Claude Agent SDK peer listing, Claude tooling package; OpenTelemetry Distro move, Frontier-only mailbox and notifications (read 2026-12-03) |
 | [Agents admin guide for Microsoft 365][agent-store-admin] | Agent Store definition |
 | [AB-900 — Copilot and Agent Administration Fundamentals][ab-900] | GA, level, last-updated date, overview |
-| [AB-620 — AI Agent Builder Associate][ab-620] | GA, level, GHCP-harness update note (verbatim, by December 18) |
-| [AB-100 — Agentic AI Business Solutions Architect Expert][ab-100] | Expert level, prerequisite list, November 16 2026 update note (verbatim) |
+| [AB-620 — AI Agent Builder Associate][ab-620] | GA, level, Microsoft Copilot harness update note and December 18, 2026 credential update (verbatim, read 2026-12-03) |
+| [AB-100 — Agentic AI Business Solutions Architect Expert][ab-100] | Expert level, prerequisite list, November 16 2026 update done (verbatim, read 2026-12-03) |
+| [AB-100 exam page][ab-100-exam] | Prerequisite options still listing retired PL-200 and MB-280 (read 2026-12-03) |
+| [AZ-401 exam page][az-401-exam] | Agentic DevOps Engineer Expert exam, beta (updated 2026-10-20, read 2026-12-03) |
+| [Applied Skill: Build an agent in Microsoft Copilot Studio][apl-copilot-studio-agent] | Content "significantly updated as of November 13, 2026" (read 2026-12-03) |
 | [AB-730 — AI Business Professional][ab-730] | Beginner level, last-updated date, overview |
 | [AB-731 — AI Transformation Leader][ab-731] | Beginner level, last-updated date, overview |
 | [AI-103 — Azure AI Apps and Agents Developer Associate][ai-103] | Associate level, last-updated date, overview |
-| [AI-500 — Multi-Agent AI Solutions Expert][ai-500] | Expert level, AI-103 prerequisite, no "(beta)" marker (contra poster) |
-| [SC-500 — Cloud and AI Security Engineer Associate][sc-500] | Associate level, last-updated date, no practice assessment yet |
-| [Credential retirement — Microsoft Learn][cred-retirement] | Authoritative retirement dates for AI-102, PL-200, AZ-500, and two Applied Skills scenarios; no successor named for any |
+| [AI-500 — Multi-Agent AI Solutions Expert][ai-500] | Expert level, AI-103 prerequisite, no "(beta)" marker (contra poster), page updated 2026-09-29 |
+| [SC-500 — Cloud and AI Security Engineer Associate][sc-500] | Associate level, last-updated date, practice assessment now available (read 2026-12-03) |
+| [AB-650 — Microsoft 365 and AI Services Administrator Associate][ab-650] | Scope, level, page-update date, no practice assessment (read 2026-12-03) |
+| [Credential retirement — Microsoft Learn][cred-retirement] | Authoritative retirement dates for AI-102, PL-200, AZ-500, and three Applied Skills scenarios; no successor named for any |
+| [Community Hub — "The AI job boom continues"][ai-business-creds-blog] | PL-200 → AB-410 successor named; linked from the PL-200 Learn page (read 2026-12-03) |
 | [Azure AI Engineer Associate (retired)][ai-102-cert] | AI-102 retirement notice, no successor named |
 | [Power Platform Functional Consultant Associate (retired)][pl-200-cert] | PL-200 retirement date, no successor named |
 | [Azure Security Engineer Associate (retired)][az-500-cert] | AZ-500 retirement date, no successor named |
@@ -1650,7 +1795,7 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Ways to extend Microsoft 365 Copilot][ext-overview] | Plugin versus build-into-your-app paths, connector kinds, plugin catalog |
 | [Copilot UX components overview][spfx-copilot-overview], [develop and deploy][spfx-copilot-deploy], [SPFx 1.24.0 release notes][spfx-1-24-release] | GA date, `.sppkg` packaging, App Catalog deployment, licence, GA limits |
 | [Frontier admin guide][frontier-admin], [Frontier for individuals][frontier-individuals], [Agent 365 Frontier][frontier-agent365], [What is Frontier][frontier-what-is], [App Builder (Frontier)][frontier-app-builder] | Three programs: roles, toggles, licences, terms, regions, named items (2026-11-18) |
-| [Compare E3, E5, E7][m365-licence-compare], [Copilot licence options][copilot-licence-options], [E7 partner blog][e7-partner-blog], [Agent 365 agent settings][a365-agent-settings], [M365 Maps][m365maps], [MSPortals.io][msportals] | Licences subsection; the last two are third-party navigation aids |
+| [Compare E3, E5, E7][m365-licence-compare], [Copilot licence options][copilot-licence-options], [E7 announcement (Microsoft 365 blog)][e7-m365-blog], [Agent 365 agent settings][a365-agent-settings], [M365 Maps][m365maps], [MSPortals.io][msportals] | Licences subsection; the last two are third-party navigation aids |
 | [Microsoft Foundry overview][foundry-overview], [Agent 365 overview][agent365-overview], [Microsoft Graph overview][graph-overview] | Kind-of-thing characterisations in the disambiguation table |
 | [Agent Builder][agent-builder], [Agent Builder vs Copilot Studio][agent-builder-vs-studio], [Copilot Studio overview][studio-overview] | Who builds what; snapshot copy; app creation in preview |
 | [Foundry Agent Service overview][foundry-agents], [pricing][foundry-agent-pricing] | Agent types, tools, publishing; price basis |
@@ -1790,6 +1935,23 @@ re-checked even when Microsoft leaves the page unchanged.
 [ai-500]: https://learn.microsoft.com/en-us/credentials/certifications/multi-agent-ai-solutions-expert/
 [sc-500]: https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/
 [cred-retirement]: https://learn.microsoft.com/en-us/credentials/support/credential-retirement
+[agent365-ga-blog]: https://www.microsoft.com/en-us/security/blog/2026/05/01/microsoft-agent-365-now-generally-available-expands-capabilities-and-integrations/
+[a365-data-residency]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/data-residency-protection-compliance
+[a365-connected-platforms]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms
+[a365-connected-claude]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms-anthropic-claude
+[entra-ca-agents]: https://learn.microsoft.com/en-us/entra/identity/conditional-access/howto-target-agent-identities
+[a365-registry]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
+[entra-agent-identities]: https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities
+[cowork-models]: https://learn.microsoft.com/en-us/copilot/cowork/cowork-models
+[copilot-search-faq]: https://learn.microsoft.com/en-us/copilot/manage/copilot-search-faq
+[sp-ignite-2026]: https://techcommunity.microsoft.com/blog/spblog/sharepoint-and-onedrive-at-microsoft-ignite-2026-putting-ai-powered-content-to-w/4535416
+[onedrive-copilot-support]: https://support.microsoft.com/en-us/onedrive/get-started-with-copilot-in-onedrive
+[m365-copilot-service-desc]: https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+[ab-100-exam]: https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-100/
+[az-401-exam]: https://learn.microsoft.com/en-us/credentials/certifications/exams/az-401/
+[apl-copilot-studio-agent]: https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/
+[ab-650]: https://learn.microsoft.com/en-us/credentials/certifications/ai-services-administrator-associate/
+[ai-business-creds-blog]: https://aka.ms/AIBusinessCredentialsBlog
 [ai-102-cert]: https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/
 [pl-200-cert]: https://learn.microsoft.com/en-us/credentials/certifications/power-platform-functional-consultant-associate/
 [az-500-cert]: https://learn.microsoft.com/en-us/credentials/certifications/azure-security-engineer/
@@ -1809,7 +1971,7 @@ re-checked even when Microsoft leaves the page unchanged.
 [frontier-what-is]: https://support.microsoft.com/en-us/microsoft-365-copilot/what-is-frontier
 [m365-licence-compare]: https://learn.microsoft.com/en-us/copilot/plan/compare-copilot-e3-e5-e7
 [copilot-licence-options]: https://learn.microsoft.com/en-us/copilot/plan/copilot-license-options
-[e7-partner-blog]: https://microsoftpartners.microsoft.com/abs/Blog/?title=Introducing%20Microsoft%20365%20E7%3A%20The%20Frontier%20Suite
+[e7-m365-blog]: https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/09/powering-frontier-transformation-with-copilot-and-agents/
 [a365-agent-settings]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
 [m365maps]: https://m365maps.com/
 [msportals]: https://msportals.io/

@@ -3,7 +3,7 @@ title: Claude Code Skills Adoption - Implementation Summary
 purpose: Implementation summary of adopting Claude Code Skills for modular agent capabilities, including format analysis and ecosystem context.
 status: adopt
 created: 2026-01-11
-updated: 2026-12-02
+updated: 2026-12-03
 validated_links_on: 2026-10-23
 ---
 
@@ -316,7 +316,7 @@ The Agent Skills standard has achieved broad cross-industry adoption:
 | [agentskills.io][agentskills-spec] | Open specification | Base standard; originated by Anthropic |
 | [code.claude.com/docs/en/skills][cc-skills] | CC documentation | Extends standard with CC-specific fields |
 | [skills.sh][skills-sh] | Marketplace/registry | Distribution layer; `npx skills add owner/repo` |
-| [Microsoft Agent Framework][ms-skills] | SDK integration | Implements spec via `FileAgentSkillsProvider`; adds code-defined skills |
+| [Microsoft Agent Framework][ms-skills] | SDK integration | Implements spec via `AgentSkillsProvider` (C#) / `SkillsProvider` (Python) (Learn, ms.date 2026-11-13, read 2026-12-03); adds code-defined skills |
 | [HashiCorp Agent Skills][hashi-skills] | Domain skill library | Terraform/Packer skills in SKILL.md format |
 | [anthropics/skills][gh-skills] | Reference skills | Official Anthropic skills: 19 skill folders, also a Claude Code plugin marketplace (190.3k★/22.4k forks, 2026-11-09) |
 | [SylphAI-Inc/atskills][atskills] (`@skills`) | Alternative protocol | Path-based, no-install skill addressing; a hub at `atskills.one` is planned |

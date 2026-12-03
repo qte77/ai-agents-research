@@ -2,7 +2,7 @@
 title: Agent Identity, Authentication & Personhood Landscape
 purpose: Survey of how agents get identity and authorization, and how human-vs-agent is proven — the "who may act, and how is it proven" layer, distinct from CC-local runtime permissions.
 created: 2026-07-08
-updated: 2026-11-26
+updated: 2026-12-03
 validated_links_on: 2026-10-24
 status: assess
 ---
@@ -32,7 +32,7 @@ The agent has its own identity, independent of any human.
 - **SPIFFE / SPIRE** — workload identity: SPIRE issues short-lived, auto-rotating **SVIDs** (X.509 or
   JWT) asserting "this workload, this context, this identity," independent of any OAuth session.
   Increasingly proposed as the substrate under agentic systems. [spiffe.io][spiffe].
-- **Microsoft Entra Agent ID** (GA April 2026, unverified: the cited page says only that it is available to all Entra customers) — an agent identity is a dedicated **service principal** (unverified: the page speaks of blueprint-based "specialized identity constructs")
+- **Microsoft Entra Agent ID** (GA April 2026: Entra's what's-new page, April 2026 entry: "The Microsoft Entra Agent ID platform is now generally available." [whats-new][entra-whats-new], read 2026-12-03) — an agent identity is a "specialized identity construct built specifically for the unique requirements of AI agents", created from an agent identity blueprint; the page keeps it distinct from application identities, which it says are "typically represented as service principals" [agent identities][entra-agent-identities]
   in Entra ID (a genuine non-human identity that may also be "authorized to impersonate" a user);
   agents built in Azure AI Foundry / Copilot Studio auto-register. [learn.microsoft.com][entra].
   Foundry's current docs describe it as a specialised Entra identity type with a parent
@@ -143,7 +143,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 |---|---|
 | [Johnny Watson, "Your agents can fan out. Can their authority?" (LinkedIn, 2026-11-10)][watson-fanout] | Opinion: governance for parallel agent branches; costs of central gateways |
 | [SPIFFE/SPIRE][spiffe] | Workload identity (SVIDs) |
-| [Microsoft Entra Agent ID][entra] | Agent service-principal identity (GA 2026-04) |
+| [Microsoft Entra Agent ID][entra] | Agent identity platform overview |
+| [Entra what's new][entra-whats-new] | Agent ID platform GA, April 2026 entry (read 2026-12-03) |
+| [What are agent identities][entra-agent-identities] | Agent identity as a specialised construct from blueprints, distinct from service principals (ms.date 2026-11-05, read 2026-12-03) |
 | [ERC-8004][erc8004] | On-chain trustless-agent identity/reputation (Draft) |
 | [Agent Mesh][sam] (`google/agentmesh`) | P2P agent-network identity/discovery; 1,469★, Apache-2.0, `gh api` 2026-11-26 |
 | [MCP Authorization][mcp-authz] | OAuth 2.1 resource-server model |
@@ -157,6 +159,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 [spiffe]: https://spiffe.io/docs/latest/spire-about/spire-concepts/
 [entra]: https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id
+[entra-whats-new]: https://learn.microsoft.com/en-us/entra/fundamentals/whats-new
+[entra-agent-identities]: https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities
 [erc8004]: https://eips.ethereum.org/EIPS/eip-8004
 [sam]: https://github.com/google/agentmesh
 [mcp-authz]: https://modelcontextprotocol.io/specification/latest/basic/authorization
