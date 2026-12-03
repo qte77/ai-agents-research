@@ -38,13 +38,13 @@ The rungs stack: a thesaurus is a taxonomy plus synonyms, an ontology adds logic
 
 ### Semantic model, ontology and knowledge graph as a context layer
 
-Three terms get used for the same job, giving an agent governed meaning, but they sit at different levels. Definitions are first-party; the contrast column is this corpus's own reading (inference).
+Three terms come up when giving an agent governed meaning, and they sit at different levels. The semantic-model definition is first-party; ontology and knowledge graph are defined once, in the [Choosing a Structure](#choosing-a-structure) table; the contrast column is this corpus's own reading (inference).
 
 | Term | First-party definition | What it answers for an agent (inference) | Where covered |
 |---|---|---|---|
 | Semantic model | dbt: the "foundation for data definition in MetricFlow"; each corresponds to a dbt model (one dbt model can back several), a node connected to others by entities, built from entities, measures and dimensions ([dbt docs source][dbt-sm], documented, read 2026-12-03) | "What does this metric mean, and how do tables join?" Governed numbers over one warehouse; no inference | [Semantic / Metrics Layers](#semantic--metrics-layers) |
-| Ontology | Classes, properties and individuals with "formally defined meaning" ([OWL 2][owl]); see the [table above](#choosing-a-structure) | "What kinds of things exist, and what must be true of them?" Shared vocabulary and rules a reasoner or validator can check | [Formal Ontologies & Semantic Web](#formal-ontologies--semantic-web) |
-| Knowledge graph | "a graph of data intended to accumulate and convey knowledge of the real world" ([Hogan et al. 2021][kg-survey]) | "Which specific entities exist and how are they related?" The instance data, which an ontology can describe | [Choosing a Structure](#choosing-a-structure) |
+| Ontology | See [Choosing a Structure](#choosing-a-structure) (OWL 2) | "What kinds of things exist, and what must be true of them?" Shared vocabulary and rules a reasoner or validator can check | [Formal Ontologies & Semantic Web](#formal-ontologies--semantic-web) |
+| Knowledge graph | See [Choosing a Structure](#choosing-a-structure) (Hogan et al. 2021) | "Which specific entities exist and how are they related?" The instance data, which an ontology can describe | [Choosing a Structure](#choosing-a-structure) |
 
 A semantic model describes tables and metrics, an ontology describes types and rules, and a knowledge graph holds the entities (inference). The enterprise-context products below combine two or three of them, for example [Helix Foundry](#agent-native-ontology-tools-2026-mcp-wave), whose agent drafts an ontology and loads it as a graph. Abbreviations and the cheapest-rung advice: [docs/glossary.md](../../glossary.md) and [Choosing a Structure](#choosing-a-structure).
 
@@ -205,7 +205,7 @@ A complementary research direction formalizes *why* this grounding improves reli
 
 ## Not included
 
-Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked with `gh api` on 2026-11-21 and 2026-11-22).
+Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked with `gh api` on 2026-11-21 and 2026-11-22 (Ontolith and SLayer on 2026-12-03)).
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
@@ -214,7 +214,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | OaK (arXiv:2608.22974, "Toward Effective and Reliable LLM Agents via Dynamic Ontology") | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link, and a GitHub search on 2026-10-06 found none (oaklib, the Ontology Access Kit, is an unrelated library that shares the name) | 2026-11-22 | [paper][oak-paper] |
 | SciToolAgent-Evo (arXiv:2607.28692) | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link. A same-named repo, HICAI-ZJU/SciToolAgent (434 stars, MIT, last push 2025-08-26), is not stated to be this paper's code | 2026-11-22 | [paper][scitoolagent-paper] |
 | Evo-DKD (arXiv:2507.21438) | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link, and the authors say the dual decoder was only simulated with prompts | 2026-11-22 | [paper][evodkd-paper] |
-| Ontolith (ontolith/ontolith; Python SDK for governed, bitemporal knowledge bases where agents propose and humans review, with an MCP interface in `src/ontolith/interfaces/mcp.py`) | Criterion 3: 14 stars, Apache-2.0, v1.2.1 released 2026-11-09, created 2026-06-24 (`gh api` 2026-12-03); no named users or measured result found in the repo metadata | 2026-12-03 | [repo][ontolith] |
+| Ontolith (ontolith/ontolith; Python SDK for governed, bitemporal knowledge bases where agents propose and humans review, with an MCP interface in `src/ontolith/interfaces/mcp.py`) | Criterion 3: 14 stars, far below the 1,000-star bar, Apache-2.0, v1.2.1 released 2026-11-09, created 2026-06-24 (`gh api` 2026-12-03); no named users or measured result found in the repo metadata | 2026-12-03 | [repo][ontolith] |
 | SLayer (MotleyAI; embeddable semantic layer with expression queries and MCP/API use) | Criterion 3: 360 stars, MIT, v2.2.0 released 2026-12-02 (`gh api` 2026-12-03); below the 1,000-star bar, no standards body or measured benefit read | 2026-12-03 | [repo][slayer] |
 | Auto Ontology MCP (gogoymh) | Third-party port of NVIDIA Auto Ontology (the NVIDIA original stays above); 518 stars, below the adoption bar | 2026-11-21 | [repo][auto-ontology-mcp] |
 
