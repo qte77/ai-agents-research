@@ -67,5 +67,30 @@
   "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/configure-lovable": {
     "quote": "requires a Lovable Business or Enterprise plan",
     "ms_date": "2026-11-17T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-agent-365/overview": {
+    "quote": "generally available for the Commercial segment on a per user basis",
+    "ms_date": "2026-11-11T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/data-residency-protection-compliance": {
+    "quote": "Agent 365 honors EU Data Boundary (EUDB) commitments.",
+    "ms_date": "2026-10-20T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-agent-365/frontier": {
+    "quote": "your tenant must have at least one license of Microsoft E7",
+    "ms_date": "2026-11-30T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id": {
+    "quote": "Agent ID is available for all Microsoft Entra customers.",
+    "ms_date": "2026-04-14T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/copilot/manage/copilot-search-faq": {
+    "quote": "Microsoft Copilot Search is limited to the Microsoft Copilot app.",
+    "ms_date": "2025-12-15T00:00:00Z"
+  },
+  "https://learn.microsoft.com/en-us/credentials/certifications/ai-agent-builder-associate/": {
+    "quote": "The English language version of this certification will be updated on December 18, 2026.",
+    "ms_date": null,
+    "due": "2026-12-18"
   }
 }
