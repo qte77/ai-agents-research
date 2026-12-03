@@ -208,6 +208,18 @@ Reading across them, without claiming more than the caveats allow:
 
 Review products that sell the gate side are in [code-review-products-landscape.md](../non-cc/infrastructure/code-review-products-landscape.md); the lifecycle patterns it feeds are in [agentic-sdlc-patterns.md](agentic-sdlc-patterns.md).
 
+### A practitioner taxonomy: five factory types
+
+A single-source practitioner talk, ["5 Types of AI Software Factories"][yt-5types] (YouTube, 2026-11-16; sponsored by a tooling vendor, per its description), sorts factories by how much autonomy versus control they keep: **dark**, **fleet**, **PR**, **release** and **self-improving**. Only the video description and chapter titles were read (read 2026-12-03); no transcript, so the per-type definitions and pros and cons are not summarised here. The only type with a first-party artefact is the release factory: the talk's chapter "Inside My Release Factory" points to the presenter's open-source [ai-software-factory][asf-repo] repository, whose README describes a flow where a human writes the release PRD, agents split it into issues and build them, two reviewers that did not write the code decide each merge, and the human tests the release in staging (README read 2026-12-03). That README also says "This is not a dark factory".
+
+| Type (talk's name) | Relation to this page |
+|---|---|
+| Dark | The opposite pole of the gates-at-spec-and-merge design in [the convergence](#the-convergence--and-why-it-matters); the README above distances itself from it |
+| Release | Fits the convergence: human at the PRD and at staging, independent reviewers at merge (README) |
+| Fleet, PR, self-improving | Names and chapter titles only ("How Much Human in the Loop?", "Changing the Human in the Loop"); not mapped without the definitions |
+
+The taxonomy is a labelling convenience from one practitioner, not a standard; the repository's adoption is in [Not included](#not-included).
+
 ### The convergence — and why it matters
 
 Four independent sources (CircleCI, Augment Code, freeCodeCamp, and HumanLayer's own dissent) land on the
@@ -250,6 +262,16 @@ a verifiable shipped artefact; Flue has one (see above) but has not yet been rub
 |---|---|---|---|---|---|---|
 | triagebot-action (Cloudflare's Astro triage GitHub Action) | no data — no multi-agent/multi-user concurrency documented [[cf-astro]][cf-astro] | yes — runs on GitHub Actions runners, forked and run by other teams' own infra [[cf-astro]][cf-astro] | partial — deterministic label-driven state machine, but no pinned model/version stated [[cf-astro]][cf-astro] | yes — label-driven config, already adopted and forked outside Cloudflare [[cf-astro]][cf-astro] | partial — git-backed Action; release/tag versioning not independently confirmed [[triagebot-repo]][triagebot-repo] | yes — findings posted to the source issue before any PR opens, forming an audit trail [[cf-astro]][cf-astro] |
 
+## Not included
+
+Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-12-03).
+
+| Name | Reason | Date | Link |
+|---|---|---|---|
+| coleam00/ai-software-factory | Criterion 3: 573 stars, MIT, last push 2026-11-13 (`gh api` 2026-12-03); no named independent users found and no measured benefit | 2026-12-03 | <https://github.com/coleam00/ai-software-factory> |
+| coleam00/factory-mission-control | Criterion 3: 48 stars, no licence file in the repo root, last push 2026-11-15 (`gh api` 2026-12-03); no named independent users found | 2026-12-03 | <https://github.com/coleam00/factory-mission-control> |
+| dynamous-community/archon-software-factory | Criterion 3: 20 stars, MIT, last push 2026-12-03 (`gh api` 2026-12-03); no named independent users found | 2026-12-03 | <https://github.com/dynamous-community/archon-software-factory> |
+
 ## Sources
 
 | Source | Content |
@@ -287,6 +309,7 @@ a verifiable shipped artefact; Flue has one (see above) but has not yet been rub
 | [flueframework.com][flue] | Vendor claim; site links a public GitHub repo |
 | [github.com/withastro/flue][flue-repo] | Apache-2.0, ~8,400 stars (`gh api`, 2026-09-30); not yet rubric-scored here |
 | [agent-substrate-rubric.md](agent-substrate-rubric.md) | Rubric method used above |
+| [YouTube: "5 Types of AI Software Factories"][yt-5types] | Practitioner taxonomy (dark, fleet, PR, release, self-improving); description and chapters only; read 2026-12-03 |
 
 Cross-refs: [agentic-sdlc-patterns.md](agentic-sdlc-patterns.md) (the "no review agent" gap this
 convergence bears on), [mas-design-principles.md](mas-design-principles.md) (12-Factor Agents /
@@ -337,3 +360,5 @@ HumanLayer's separate approval-gate SDK),
 [flowagent]: https://arxiv.org/abs/2610.07289
 [swecc]: https://arxiv.org/abs/2610.06193
 [featurearc]: https://arxiv.org/abs/2610.37434
+[yt-5types]: https://www.youtube.com/watch?v=r5iPi8RL7A8
+[asf-repo]: https://github.com/coleam00/ai-software-factory
