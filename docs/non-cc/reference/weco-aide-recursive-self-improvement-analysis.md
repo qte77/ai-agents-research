@@ -535,6 +535,21 @@ correlates with "demonstrability" (whether a team can tell correct reasoning fro
 ρ=0.90, p=0.005. No code link: the abstract page's Comments field reads only "Preprint" and the PDF text has no
 repository link (checked 2026-12-03).
 
+## Behavioral Self-Rewarding — The Policy Grades Its Own Debugging (added 2026-12-03)
+
+[arXiv 2610.12598][bsr] ("Beyond Binary Verifiable Rewards: Behavioral Self-Rewarding for SWE Agents," v1
+2026-10-08; Pennsylvania State University, AG2AI and Microsoft Research per the PDF title block) starts from
+the point that a pass/fail test reward cannot tell a well-debugged trajectory from a lucky one. In Behavioral
+Self-Rewarding (BSR) the policy itself compares the observable debugging behavior of trajectories for the
+same task that share the same test outcome; the pairwise preferences become bounded auxiliary rewards that
+add contrast without changing the pass/fail ordering, with no separate reward model and no extra environment
+interactions. Author-reported (PDF Table 1, read 2026-12-03): Qwen3-14B on SWE-bench Verified rises from
+32.1% to 34.7% average accuracy at a 400-step budget (31.0% to 33.2% at 270 steps), Qwen3-32B from 34.4% to
+35.5% (270 steps), and SWE-bench-Live Lite from 6.33% to 8.11% (14B, 400 steps). The gains are small and some standard
+deviations overlap. The PDF's code button links [yiranwu0/behavioral-self-rewarding][bsr-gh] (Apache-2.0 per its
+LICENSE; 0 stars, last push 2026-10-15, read 2026-12-03). Like ROFT and Sharpening Tax above, this acts on
+weights through post-training, not on the harness.
+
 ## Meta-levels: what is being optimized (added 2026-11-27)
 
 The per-method sections here and in [moss-self-evolving-agent-analysis.md][moss] sit at the top of a
@@ -660,6 +675,8 @@ rows are **not comparable with each other**; read each row against its own basel
 | [arXiv 2611.18856 abstract page and HTML version][sim] | SIM title, authors, submission date (2026-11-13), abstract, CRSI definition, 9-of-10 count and limitations note; no code link — read 2026-11-27 |
 | [arXiv 2609.17846 abstract page][primescientist] · [repo][primescientist-repo] | PrimeScientist method and abstract-reported results; MIT, stars and last push via `gh api` (2026-12-03) |
 | [arXiv 2609.22682 abstract page and PDF][sat] | SAT method and abstract-reported results; no code link (2026-12-03) |
+| [arXiv 2610.12598 abstract page and PDF][bsr] | BSR method, affiliations (PDF title block) and Table 1 results (2026-12-03) |
+| [yiranwu0/behavioral-self-rewarding][bsr-gh] | Code repository linked from the PDF; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
 | [Meta-level landmarks (MAML, learned optimizers, OPRO, Promptbreeder, TextGrad, DSPy, AlphaEvolve, AFlow, ADAS, STOP, Gödel Agent, DGM)][maml] | arXiv abstract pages (links in the Meta-levels table), read 2026-11-27: authors, year, method summary and each paper's own reported result |
 
 [blog]: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
@@ -728,3 +745,5 @@ rows are **not comparable with each other**; read each row against its own basel
 [primescientist]: https://arxiv.org/abs/2609.17846
 [primescientist-repo]: https://github.com/Henri-XYu02/PrimeScientist
 [sat]: https://arxiv.org/abs/2609.22682
+[bsr]: https://arxiv.org/abs/2610.12598
+[bsr-gh]: https://github.com/yiranwu0/behavioral-self-rewarding
