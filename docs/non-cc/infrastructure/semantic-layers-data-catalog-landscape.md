@@ -3,7 +3,7 @@ title: Semantic Layers & Data Catalogs — Agentic Data Access Landscape
 source: https://docs.cube.dev/docs/integrations/mcp-server
 purpose: "The semantic-layer and data-catalog substrate that grounds agentic data access: what each tool exposes to an agent and how it relates to agent-native context layers. Verified 2026-06-22."
 created: 2026-06-22
-updated: 2026-11-30
+updated: 2026-12-03
 validated_links_on: 2026-11-27
 status: assess
 ---
@@ -35,6 +35,18 @@ The agent-relevant question for each tool is: **what does it expose to an agent*
 The rungs stack: a thesaurus is a taxonomy plus synonyms, an ontology adds logic on top, and a knowledge graph can be built from any of them (inference). Skipping rungs is the usual failure (inference): an OWL ontology over terms that are not yet consistent has nothing to stand on. For most agent-facing Markdown corpora the sensible stopping point is a controlled vocabulary or a SKOS-style hierarchy plus typed links (inference; see "Exclude" under [Formal Ontologies & Semantic Web](#formal-ontologies--semantic-web)).
 
 **Typed links vs plain hyperlinks.** A plain hyperlink says only "these two pages are connected." A typed link also says how. HTML already has this: the `rel` attribute carries "link types" describing the kind of relationship, for example `author`, `license` or `canonical` ([WHATWG HTML, link types][html-rel], read 2026-11-21). In a graph the same idea is the edge label (RDF predicate, property-graph relationship type; see [Property Graph vs RDF](graph-databases-query-languages-landscape.md#property-graph-vs-rdf)). SKOS `broader`, `narrower` and `related` are a minimal typed-link set. For a Markdown KB the consequence (inference): a link that carries a type (a frontmatter field or a prefix such as "supersedes:") lets an agent follow only the relations it needs instead of every outbound link.
+
+### Semantic model, ontology and knowledge graph as a context layer
+
+Three terms get used for the same job, giving an agent governed meaning, but they sit at different levels. Definitions are first-party; the contrast column is this corpus's own reading (inference).
+
+| Term | First-party definition | What it answers for an agent (inference) | Where covered |
+|---|---|---|---|
+| Semantic model | dbt: the "foundation for data definition in MetricFlow"; one per dbt model, a node connected to others by entities, built from entities, measures and dimensions ([dbt docs source][dbt-sm], documented, read 2026-12-03) | "What does this metric mean, and how do tables join?" Governed numbers over one warehouse; no inference | [Semantic / Metrics Layers](#semantic--metrics-layers) |
+| Ontology | Classes, properties and individuals with "formally defined meaning" ([OWL 2][owl]); see the [table above](#choosing-a-structure) | "What kinds of things exist, and what must be true of them?" Shared vocabulary and rules a reasoner or validator can check | [Formal Ontologies & Semantic Web](#formal-ontologies--semantic-web) |
+| Knowledge graph | "a graph of data intended to accumulate and convey knowledge of the real world" ([Hogan et al. 2021][kg-survey]) | "Which specific entities exist and how are they related?" The instance data, which an ontology can describe | [Choosing a Structure](#choosing-a-structure) |
+
+A semantic model describes tables and metrics, an ontology describes types and rules, and a knowledge graph holds the entities (inference). The enterprise-context products below combine two or three of them, for example [Helix Foundry](#agent-native-ontology-tools-2026-mcp-wave), whose agent drafts an ontology and loads it as a graph. Abbreviations and the cheapest-rung advice: [docs/glossary.md](../../glossary.md) and [Choosing a Structure](#choosing-a-structure).
 
 ## Semantic / Metrics Layers
 
@@ -101,7 +113,7 @@ These 2026 tools expose an ontology as an MCP surface for coding agents — the 
 
 `scored 2026-09-30`
 
-**[open-ontologies][open-ontologies]** (MIT, 544★, pushed 2026-09-29) is a Rust MCP server (Oxigraph 0.5 for RDF/SPARQL 1.1) built around one loop — `plan` a change to a production OWL/SHACL ontology, `apply` it, watch for `drift`, `certify` what the engine derived, `rollback` if wrong — and it backs every claim with a Lean-4-checked certificate: "two tab-separated files… An auditor, months later… [runs] the same command, on the archived files. That auditor does not need an instance of this software." The free engine is explicitly single-user: "The engine does not give you a place for the evidence" — a shared, multi-reviewer store is upsold to the proprietary hosted `tesseractsemantics.com`, not shipped in the OSS binary. `rmcp` serves MCP over streamable HTTP, so one running server can, in principle, take connections from more than one client over a network.
+**[open-ontologies][open-ontologies]** (MIT, 3,188★, pushed 2026-12-01, `gh api` read 2026-12-03; 544★ at the 2026-09-30 scoring) is a Rust MCP server (Oxigraph 0.5 for RDF/SPARQL 1.1) built around one loop — `plan` a change to a production OWL/SHACL ontology, `apply` it, watch for `drift`, `certify` what the engine derived, `rollback` if wrong — and it backs every claim with a Lean-4-checked certificate: "two tab-separated files… An auditor, months later… [runs] the same command, on the archived files. That auditor does not need an instance of this software." The free engine is explicitly single-user: "The engine does not give you a place for the evidence" — a shared, multi-reviewer store is upsold to the proprietary hosted `tesseractsemantics.com`, not shipped in the OSS binary. `rmcp` serves MCP over streamable HTTP, so one running server can, in principle, take connections from more than one client over a network.
 
 `subject: ontology`
 
@@ -128,7 +140,7 @@ These 2026 tools expose an ontology as an MCP surface for coding agents — the 
 
 `scored 2026-09-30`
 
-**[AWS context-ontology-accelerator][coa]** (Apache-2.0, 885★, pushed 2026-09-29) is a full semantic-context platform following a **Scan → Model → Serve** pipeline: ingest sources, induce an OWL 2 ontology (Bedrock Claude for concept extraction, Bedrock Cohere Embed v4 for grounding-ontology similarity, HermiT/ELK + OntoQA + OoPS! for three-tier validation), then serve it to agents via a Virtual Knowledge Graph (Ontop) over SPARQL and an MCP server. Access is namespace-isolated with RBAC: per-namespace roles (owner, maintainer, data-steward, data-analyst) plus cross-namespace `platform-admin`/`platform-viewer` roles — the clearest **Shared** evidence in this ontology set. It deploys as AWS CDK-provisioned microservices (control-plane, data-layer, ontology-engine, metric-service, vkg, mcp-server, context-manager), not a single local process. The repo is published as a **read-only mirror**: "We are not accepting pull requests at this time."
+**[AWS context-ontology-accelerator][coa]** (Apache-2.0, 1,416★, pushed 2026-11-19, `gh api` read 2026-12-03; 885★ at the 2026-09-30 scoring) is a full semantic-context platform following a **Scan → Model → Serve** pipeline: ingest sources, induce an OWL 2 ontology (Bedrock Claude for concept extraction, Bedrock Cohere Embed v4 for grounding-ontology similarity, HermiT/ELK + OntoQA + OoPS! for three-tier validation), then serve it to agents via a Virtual Knowledge Graph (Ontop) over SPARQL and an MCP server. Access is namespace-isolated with RBAC: per-namespace roles (owner, maintainer, data-steward, data-analyst) plus cross-namespace `platform-admin`/`platform-viewer` roles — the clearest **Shared** evidence in this ontology set. It deploys as AWS CDK-provisioned microservices (control-plane, data-layer, ontology-engine, metric-service, vkg, mcp-server, context-manager), not a single local process. The repo is published as a **read-only mirror**: "We are not accepting pull requests at this time."
 
 `subject: ontology`
 
@@ -149,6 +161,8 @@ Design lens — Lindenberg's *The Change of Mind Is Information* treats Utopia's
 | partial [README][utopia] (an MCP server "for every knowledge base" lets multiple agent clients — Claude Desktop, Cursor, Workbuddy — connect with fine-grained permissions, but writes funnel through one human review queue; no multi-writer concurrency documented) | no [README][utopia] ("One Rust binary and one Postgres... nothing else to run" — single-node deployment, no cluster/replica documented) | partial [README][utopia] · [decisions/README.md][utopia-decisions] (a term must recur in ≥2 documents before promotion to a relation — a deterministic gate — but the underlying LLM extraction itself is not pinned/seeded) | yes [README][utopia] (five swappable vocabulary packs at knowledge-base creation; ontology axioms are user-editable) | yes [decisions/README.md][utopia-decisions] ("a correction inserts a new row that supersedes the old one, because the change of mind is information"; every fact carries `valid_from`/`valid_to` + `recorded_at`/`invalidated_at`) | yes [README][utopia] · [decision 0012][utopia-0012] (Turtle/JSON-LD export with intervals; `docs/decisions/` records real extraction failures with verdicts, e.g. "102 of 130 checkable facts were written backwards") |
 
 `scored 2026-09-30`
+
+**[Helix Foundry][helix-foundry]** (Apache-2.0, 2,331★, created 2026-10-07, pushed 2026-12-02; `gh api` read 2026-12-03) is, per its README, an open-source builder that connects databases, SaaS tools and documents, has an "ontology agent" draft an ontology (types, links, rules and the source tables or documents behind each), and loads it into [HelixDB](../context-memory/helixdb-analysis.md#helix-foundry) as one graph with Explorer and "Analyst" question-answering that cites sources (documented, README read 2026-12-03). It runs hosted at foundry.helix-db.com or locally with Docker Compose, with Claude, OpenAI, Azure OpenAI, Amazon Bedrock, Cohere, Ollama, LM Studio or an OpenAI-compatible provider. Values that documents disagree on wait for human review before loading (README, vendor claim; not tested). The README and `local/README.md` do not mention DuckDB, so the "HelixDB plus DuckDB" description a lead used is unverified here and left out. The local install is single-user with no sign-in, and its own security model says never to expose it. No scoring against the [agent substrate rubric][rubric] was done.
 
 These five give the [agent substrate rubric][rubric] its first ontology-doc evidence for **Shared** and **Distributed**, both previously unscored here: `open-ontologies` and `Ontology Atlas` are `partial` on both, `AWS context-ontology-accelerator` is `yes` on both, `EvoOntology` stays `no data`/`no` — a single-session plugin with no shared-store or multi-machine claim — and `Utopia` is `partial`/`no` (one shared knowledge base behind an MCP server, gated through a single human review queue; single-binary deployment, no cluster documented).
 
@@ -200,6 +214,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | OaK (arXiv:2608.22974, "Toward Effective and Reliable LLM Agents via Dynamic Ontology") | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link, and a GitHub search on 2026-10-06 found none (oaklib, the Ontology Access Kit, is an unrelated library that shares the name) | 2026-11-22 | [paper][oak-paper] |
 | SciToolAgent-Evo (arXiv:2607.28692) | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link. A same-named repo, HICAI-ZJU/SciToolAgent (434 stars, MIT, last push 2025-08-26), is not stated to be this paper's code | 2026-11-22 | [paper][scitoolagent-paper] |
 | Evo-DKD (arXiv:2507.21438) | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link, and the authors say the dual decoder was only simulated with prompts | 2026-11-22 | [paper][evodkd-paper] |
+| Ontolith (ontolith/ontolith; Python SDK for governed, bitemporal knowledge bases where agents propose and humans review, with an MCP interface in `src/ontolith/interfaces/mcp.py`) | Criterion 3: 14 stars, Apache-2.0, v1.2.1 released 2026-11-09, created 2026-06-24 (`gh api` 2026-12-03); no named users or measured result found in the repo metadata | 2026-12-03 | [repo][ontolith] |
+| SLayer (MotleyAI; embeddable semantic layer with expression queries and MCP/API use) | Criterion 3: 360 stars, MIT, v2.2.0 released 2026-12-02 (`gh api` 2026-12-03); below the 1,000-star bar, no standards body or measured benefit read | 2026-12-03 | [repo][slayer] |
 | Auto Ontology MCP (gogoymh) | Third-party port of NVIDIA Auto Ontology (the NVIDIA original stays above); 518 stars, below the adoption bar | 2026-11-21 | [repo][auto-ontology-mcp] |
 
 ## Sources
@@ -222,6 +238,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [schema.org getting started][schema-org-gs] · [Google structured data intro][google-sd] | schema.org syntaxes (Microdata, RDFa, JSON-LD); Google's JSON-LD recommendation and `<script>` embedding (read 2026-11-09) |
 | [Ontology Generation using LLMs (arXiv:2503.05388)][ontogenia-paper] · [Feng et al. (arXiv:2412.20942)][wikidata-kgc] · [Text2KGBench (arXiv:2308.02357)][text2kgbench] | LLM ontology drafting, ontology-grounded KG construction, ontology-conformance benchmark (abstract pages read 2026-11-19) |
 | [Symbolic Separation (arXiv:2609.17107)][symbolic-separation] | Ontology-constrained Virtual Knowledge Graph + deterministic pre-execution validation for deep agents over operational telemetry |
+| [Helix Foundry README][helix-foundry] · [dbt semantic models docs source][dbt-sm] | Foundry's ontology agent, connectors, licence and local security model; dbt's semantic-model definition (read 2026-12-03) |
 | [Ontology Atlas README][ontology-atlas] | MCP-native, git-versioned Markdown ontology; MIT license and star count verified 2026-09-30 |
 | [open-ontologies README][open-ontologies] | Rust MCP server, Lean-4-certified ontology plan/apply/rollback; MIT license and star count verified 2026-09-30 |
 | [LeanRDF README][leanrdf] · [Check.lean][leanrdf-check] · [book: trust][leanrdf-trust] · [book: Elpi][leanrdf-elpi] · [v0.5.0 release][leanrdf-rel] | Lean 4 RDF/RDFS semantics, certificate checker and its soundness theorems, trusted base, "not derived" caveat, REFUTED/INCONSISTENT verdicts; licence files, stars and dates via the GitHub API, 2026-11-22 |
@@ -289,6 +306,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [evoontology]: https://github.com/ruc-datalab/EvoOntology
 [evoontology-paper]: https://arxiv.org/abs/2609.15779
 [coa]: https://github.com/aws/context-ontology-accelerator
+[helix-foundry]: https://github.com/HelixDB/helix-foundry
+[dbt-sm]: https://github.com/dbt-labs/docs.getdbt.com/blob/current/website/docs/docs/build/semantic-models.md
+[ontolith]: https://github.com/ontolith/ontolith
+[slayer]: https://github.com/MotleyAI/slayer
 [coa-engine]: https://github.com/aws/context-ontology-accelerator/tree/main/packages/ontology-engine
 [utopia]: https://github.com/deeplethe/utopia
 [utopia-decisions]: https://github.com/deeplethe/utopia/blob/dev/docs/decisions/README.md
