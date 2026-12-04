@@ -51,6 +51,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [microsoft-mxc-analysis.md](../non-cc/infrastructure/microsoft-mxc-analysis.md) | Microsoft MXC: policy-driven sandbox SDK for agent-generated code | non-cc |
 | [CC-sandbox-bwrap-host-quirks.md](../cc-native/sandboxing/CC-sandbox-bwrap-host-quirks.md) | bwrap friction on Linux: dotfile leakage, AppArmor user-namespace prerequisites | cc-native |
 | [CC-sandbox-codespaces-friction.md](../cc-native/sandboxing/CC-sandbox-codespaces-friction.md) | Sandbox friction in Codespaces and devcontainers, with mitigations | cc-native |
+| [CC-sandbox-platforms-landscape.md § Pydantic Monty](../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#pydantic-monty) | Monty: an interpreter-level sandbox for short model-written Python that only calls host functions; start-up figures and isolation claims are the vendor's | cc-native |
 
 ## Vulnerability discovery and offensive agents
 

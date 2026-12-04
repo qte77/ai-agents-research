@@ -25,5 +25,6 @@ corpus. Pointers only; see [the hub index](README.md).
 | [agentic-ai-vulnerability-landscape.md § LatentTriad](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#latenttriad--malicious-skill-detection-from-hidden-states) | Malicious-skill detection from hidden states; white-box only (arXiv 2611.05088) | sdlc-lcm |
 | [CC-book-to-skill-analysis.md](../cc-community/CC-book-to-skill-analysis.md) | Converting technical books and documents into on-demand Skills | cc-community |
 | [ai-trader-analysis.md](../non-cc/infrastructure/ai-trader-analysis.md) | ai4trade.ai's SKILL.md onboarding for agents trading on live signals | non-cc |
+| [CC-skills-adoption-analysis.md § Ecosystem Context](../cc-native/agents-skills/CC-skills-adoption-analysis.md#ecosystem-context) | Includes Uber's internal skill marketplace: growth, invocation volume and token figures, all Uber-reported | cc-native |
 
 Related hubs: [plugins.md](plugins.md), [harness.md](harness.md).
