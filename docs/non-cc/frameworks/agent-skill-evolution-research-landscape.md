@@ -140,7 +140,7 @@ Not rubric-scored: a batch-triage addition; score if promoted to a dedicated ana
 
 ## Tool-Selection Training — a small model picks tools from a large corpus (added 2026-12-04)
 
-**Paper**: [arXiv:2610.31483][toolsel] — "Training Small Language Models for Transferable Tool Selection" (Zhou, Magesh, Kwon, Kuriksha, Jiang, Zanette, Jain; v1 2026-10-22, cs.LG). No code link on the abstract page; the HTML version was not searched for one.
+**Paper**: [arXiv:2610.31483][toolsel] — "Training Small Language Models for Transferable Tool Selection" (Zhou, Magesh, Kwon, Kuriksha, Jiang, Zanette, Jain; v1 2026-10-22, cs.LG). No code link on the abstract page, and Appendix C of the HTML version says the artifacts are not released.
 
 For agents facing more than 10,000 tools, descriptions cannot all fit in context and retrievers only rank. The authors train a small open model with reinforcement learning to decompose the instruction and select from retrieved candidates, the role earlier work gave a commercial LLM. Reported in the abstract (read 2026-12-04; self-reported): a Qwen3-8B trained this way beats Llama-4-Maverick (402B) on ToolBench, transfers across retrievers and generalises to new tool corpora. Selection of tools, not construction or evolution of skills, so it sits at the edge of this doc's scope (our reading).
 
@@ -176,7 +176,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Jayceon-3/Adaptive-Skill-Agent][adaptive-skill-repo] | Repo metadata (2026-11-22) |
 | [CASD (arXiv:2609.26261)][casd] | Abstract page and PDF text: method, benchmark results, cost, no code link (2026-12-03) |
 | [EvolveTrade (arXiv:2609.17632)][evolvetrade] | Abstract page and PDF text: method, results framing, no code link (2026-12-03) |
-| [Tool selection (arXiv:2610.31483)][toolsel] | Abstract page: method and ToolBench claim; no code link there (2026-12-04) |
+| [Tool selection (arXiv:2610.31483)][toolsel] | Abstract page: method and ToolBench claim; HTML Appendix C: artifacts not released (2026-12-04) |
 | [Plan 0009][plan] | Lead list and rubric scope for this batch |
 
 [toolsel]: https://arxiv.org/abs/2610.31483
