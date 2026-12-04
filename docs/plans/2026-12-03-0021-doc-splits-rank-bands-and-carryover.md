@@ -30,6 +30,16 @@ action taken there. Rows N163 to N167 cover the leads this repo has no coverage 
 (shipped, already covered, dropped with a reason, or routed) is in a local triage note. One worktree per row,
 lanes write only their own files, and the lead adds hub, index and plan edits. Next free row ID: N168.
 
+**Update 2026-12-04 (later):** N163 shipped (`#1261`). The owner added two Anthropic pages (Working with AI,
+the customer-stories index) and the inbox grew to 298 screenshots; intake is frozen at that count. Rows N168
+to N171 cover the new leads, worked in parallel lanes and merged after N164 to N167; N172 covers a Notion page the
+owner added after that. Next free row ID: N173.
+
+**Update 2026-12-04 (inbox re-check):** N164 shipped (`#1262`). Every one of the 298 screenshots now has an
+outcome in the triage note. Eight leads had no first-party source in this pass and move to N173. The inbox then grew
+by 88 screenshots (2026-11-26 to 12-02); N174 covers their leads, worked after N168 to N171 merge. Next free row
+ID: N175.
+
 **Next, in order:**
 
 1. **N159, rank-band age colours** in the doc graph (`ui/doc-graph.html`).
@@ -70,6 +80,13 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | N165 | `docs/non-cc/orchestrators/orchestrators-landscape.md`, `docs/sdlc-lcm/software-factory-landscape.md`, `docs/sdlc-lcm/test-eval-driven-development-landscape.md`, `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | Repos and vendor posts: stablyai/orca, rivet-dev/rivet, Entire, awslabs/aidlc-workflows, CrewAI evals, langroid/langroid | Check each against the pruning rule |
 | N166 | `docs/non-cc/knowledge-management/research-agents-landscape.md`, `docs/sdlc-lcm/agent-silent-failure-taxonomy-analysis.md`, `docs/non-cc/reference/weco-aide-recursive-self-improvement-analysis.md`, `docs/non-cc/frameworks/agent-skill-evolution-research-landscape.md`, `docs/sdlc-lcm/evaluation-data-resources-landscape.md` | Leads 2610.28763, 2610.34748, 2611.00463, 2611.09218, 2610.42141, 2610.31483; a harness leaderboard Space | Re-read each arXiv abstract page |
 | N167 | Destinations follow the research note | Leads: a sandbox-blocked model incident report, a RAG UI, inference engines, ontology and graph-diff tools | Keep or drop each lead under the pruning rule |
+| N168 | `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md`, after § Rollout and governance (vendor guidance) | anthropic.com/research/working-with-ai and its PDF; claude.com/customers | Read the page and the PDF verbatim before writing |
+| N169 | `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md`, `docs/non-cc/frameworks/agent-skill-evolution-research-landscape.md`, `docs/non-cc/knowledge-management/research-agents-landscape.md`, `docs/non-cc/infrastructure/llm-routers-gateways-landscape.md`, `docs/sdlc-lcm/mas-benchmarking-best-practices.md` | arXiv abstract pages of the paper leads; vendor benchmark post | Re-read each abstract page, then `make kb-papers` |
+| N170 | `docs/non-cc/protocols/ag-ui-protocol-landscape.md`, graph-database, sandbox-platform, search-API, framework and observability landscapes | Repos and first-party pages of the tool leads | Re-read licences and versions with `gh api` |
+| N171 | Plugins, skills, Copilot, GitHub Actions, research-agents and community-tooling docs | Vendor plugin README, release notes, vendor incident post, repo READMEs | Mark vendor-reported figures as such |
+| N172 | Destination follows the research note | notion.com/a-new-shape-for-work and linked Notion release notes | Read the page first-party; extend an existing doc or drop with a reason |
+| N173 | Destinations follow the research note | First-party pages for eight deferred leads: a vendor merged-changes figure, a skill-taxonomy dataset, a creative harness, a Claude Code issue post, a personal knowledge graph, a benchmark-run post, a coding-agent incident, a time-series model | Find each lead's first-party source; cite or drop |
+| N174 | Destinations follow the research note | Repos, papers and vendor posts from the 88-screenshot inbox batch (2026-11-26 to 12-02) | Coverage-check each lead with `git grep`, then research the new ones first-party |
 | N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187. Observed 2026-12-01: the four weekly `sync-real-feed.yml` runs from 11-04 to 11-25 succeeded; paperverse's `main` rules require signatures and the CodeFactor and CodeQL checks | Run it in a paperverse session from that plan's handoff |
 | 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
 | 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
@@ -86,10 +103,17 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | ~~N161~~ | ~~Paper index in monthly files, built by the generator (owner 2026-12-03)~~ | agent | shipped in this PR: index plus nine month files, same 2026 entries |
 | ~~N162~~ | ~~Release v0.33.0 (owner 2026-12-03)~~ | agent | Shipped: v0.33.0 released (#1258) with N159 to N161 (#1255, #1256, #1257) |
 | ~~N163~~ | ~~Fold in Wiz and Wiz Code (owner 2026-12-04)~~ | agent | Shipped in this PR: Wiz paragraph in the code-analysis landscape from first-party pages; hub and index rows updated |
-| N164 | UI-design and engineering-discipline skills from the screenshot inbox (owner 2026-12-04) | agent | Skills landscape section shipped; each lead cited or dropped with a reason |
-| N165 | Agent fleets, agent forge, SDLC workflows and eval CLI leads (owner 2026-12-04) | agent | Leads cited in their landscapes or dropped with a reason |
-| N166 | Paper leads from the screenshot inbox (owner 2026-12-04) | agent | Each paper cited from its arXiv page or dropped with a class reason; `make kb-papers` re-run |
+| ~~N164~~ | ~~UI-design and engineering-discipline skills from the screenshot inbox (owner 2026-12-04)~~ | agent | Shipped in this PR: UI/design skills table and engineering-discipline skills in the skills landscape |
+| ~~N165~~ | ~~Agent fleets, agent forge, SDLC workflows and eval CLI leads (owner 2026-12-04)~~ | agent | Shipped in this PR: Orca, Rivet, Langroid, AWS AI-DLC, Entire and CrewAI evals cited in their landscapes; hub rows added |
+| ~~N166~~ | ~~Paper leads from the screenshot inbox (owner 2026-12-04)~~ | agent | Shipped in this PR: Agent4Sci, MANDATE, Exo, BoxBox, RoboArchitect and the tool-selection paper cited from their arXiv pages, plus the Harness Leaderboard; `make kb-papers` re-run |
 | N167 | Remaining tool and incident leads from the screenshot inbox (owner 2026-12-04) | agent | Kept leads cited, the rest dropped with a reason in the triage note |
+| N168 | Anthropic's Working with AI study and the customer-stories index (owner 2026-12-04) | agent | Subsection shipped, framed as a vendor-authored interview study of its own customers; the index cited as a dated pointer |
+| N169 | Paper and benchmark leads from inbox batches 3 and 4 (owner 2026-12-04) | agent | Kept papers cited from their abstract pages, the rest dropped with a reason; `make kb-papers` re-run |
+| N170 | Tool and infrastructure leads from inbox batch 3 (owner 2026-12-04) | agent | Kept tools cited with licence and version from the repo, the rest dropped with a reason |
+| N171 | Product and incident leads from inbox batches 3 and 4 (owner 2026-12-04) | agent | Kept leads cited, vendor figures marked vendor-reported, the rest dropped with a reason |
+| N172 | Notion's "A new shape for work" page (owner 2026-12-04) | agent | Agent-relevant facts cited from Notion's own pages in an existing doc, or dropped with a reason |
+| N173 | Eight inbox leads deferred for lack of a first-party source (owner 2026-12-04) | agent | Each lead cited from its first-party source or dropped with a reason in the triage note |
+| N174 | Leads from the 88 screenshots added to the inbox after the 298-file freeze (owner 2026-12-04) | agent | Kept leads cited first-party, the rest covered, routed or dropped with a reason in the triage note |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02) | Owner has rebuilt the Codespace |
