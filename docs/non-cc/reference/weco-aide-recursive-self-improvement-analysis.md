@@ -570,7 +570,7 @@ form": a run cannot be repeated to close an end-to-end loop, so they split it in
 repairing a step the full run breaks (read 2026-12-04, abstract page). The artifact is 801-30B-A3B-Base, a
 30B-total, 3B-active mixture-of-experts model trained from scratch on 11.8T tokens over three months, with a
 light 6B-token SFT and no RL used only to probe post-training headroom. Author-reported: it beats Qwen3-30B-A3B
-and Nemotron-3.5-Lightning-30B-A3B as a base model, and with SFT alone posts the highest average on four
+and Nemotron-3.5-Lightning-30B-A3B as a base model, trailing only the larger Qwen3.5-35B-A3B, and with SFT alone posts the highest average on four
 agentic benchmarks against fully post-trained models including Qwen3.6-35B-A3B. Code and data:
 [GAIR-NLP/801-30B][801-gh] (Apache-2.0 per `gh api`, 100 stars, last push 2026-11-04, read 2026-12-04); the
 model weights were not checked. The loop here repairs a training run, not an agent harness, and the

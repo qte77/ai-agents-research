@@ -304,7 +304,7 @@ wet-lab data rather than protocols (below). Sources read on 2026-11-15:
   such as gel images, plate photos, microscopy and sequencing files. Answers are graded against
   expert-written rubrics with partial credit, and the post reports mean reward with 95% confidence intervals
   from five attempts per task. Only OpenAI's own models were evaluated: at the highest reasoning effort,
-  GPT-6 Astra 66.7% (60.3 to 73.1) and GPT-6.1 Sol 62.0% (55.6 to 68.4), with older GPT models between 31.2%
+  GPT-6 Astra 66.7% (60.3 to 73.1) and GPT-6.1 Sol 62.0% (55.6 to 68.4), with the other GPT models evaluated between 31.2%
   and 43.8%. The intervals of the top two overlap. The page links no dataset or paper, so the benchmark cannot
   be run or checked independently, and the post itself says higher scores do not yet mean reliable judgment
   in the lab. Useful here as an example of rubric-with-partial-credit grading on messy artifacts, not as a

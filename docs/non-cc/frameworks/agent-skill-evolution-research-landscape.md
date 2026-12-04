@@ -154,8 +154,8 @@ reproduces every paper figure.
 ACES runs paired live trials with and without a target skill and reports "Skill Lift" for a fixed task,
 harness, workspace and scorer, graded on six runtime metrics. Self-reported over 947 paired cases from 58
 production skills and four harnesses: mean composite lift 0.2134, positive in 72.8% of cases; static scans
-of skill artifacts and LLM-judge scores measure different things than lift; the largest gains are in
-process metrics such as skill discovery, routing and tool use (read 2026-12-04, abstract page). The repo
+of skill artifacts and LLM-judge scores measure different things than lift; the largest process-metric
+gains are in skill execution, behaviour check and skill efficiency (read 2026-12-04, abstract page). The repo
 README describes a four-check ladder: validation, a harness-loading check needing no API key,
 deduplication, and tier-3 live agent evaluation; it installs with `pip install skillevaluator` on Python
 3.12 to 3.14 (read 2026-12-04). Relevance here: it supplies the held-out, with/without measurement that

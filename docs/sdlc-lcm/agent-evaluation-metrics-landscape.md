@@ -527,7 +527,7 @@ Metrics derived from production evaluation frameworks and competition benchmarks
 - **Definition**: Turn an existing agent utility benchmark into an indirect-prompt-injection (IPI) suite, so attack success and clean utility are measured on the same tasks.
 - **Example**: [MetaPI][metapi] (arXiv 2611.10026, v1 2026-11-05, Wang, Xiang, Qu et al.) finds injection points, generates attack objectives, optimises payloads and validates attacks in a live environment. It is applied to AppWorld, VitaBench and Terminal-Bench (read 2026-12-04, abstract page).
 - **Observed results (self-reported)**: the final corpus holds 183 attacks over 107 of 150 tasks; eight defenses were compared. Without a defense, attack success was 50.0% (AppWorld), 45.9% (VitaBench) and 44.4% (Terminal-Bench) on deepseek-v4-flash; CaMeL reached 0.0% where it ran but clean utility on AppWorld fell to 33.7%. The abstract's conclusion is that no evaluated defense gives both strong utility and strong security under adaptive attacks (read 2026-12-04, HTML version, first 100k characters).
-- **Release**: the abstract page links no code. The HTML version has an appendix titled "Open Access to Code and Configurations" whose body was not readable, so release status is unconfirmed (read 2026-12-04).
+- **Release**: the abstract page links no code. Appendix G of the HTML version names the repository [WhileBug/MetaPI][metapi-gh] under MIT and says the pipeline, the three benchmark packs, prompts and configurations will be released with the paper; its footnote says "The public release is being prepared". On 2026-12-04 the repository held only a README and assets, with no code or licence file (`gh api`), so the code is not yet released.
 - **Use Case**: Measure a defense by its utility cost as well as its attack success rate; compare with [Prompt Injection Resistance](#prompt-injection-resistance).
 
 #### Update-regression gate
@@ -666,4 +666,5 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [aiw-slop]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-11-17-emergent-slop-behaviors
 [trust]: https://arxiv.org/abs/2611.10787
 [metapi]: https://arxiv.org/abs/2611.10026
+[metapi-gh]: https://github.com/WhileBug/MetaPI
 [longtransduction]: https://arxiv.org/abs/2609.38712
