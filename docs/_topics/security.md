@@ -22,10 +22,13 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [agentic-ai-vulnerability-landscape.md § 6. Novel attack & defense research](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#6-novel-attack--defense-research) | Guardrail DoS, defensive misdirection, ContextLeak, Mind Viruses | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § Loopjacking](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#loopjacking--approval-granted-for-one-operation-used-for-another) | Approval granted for one operation reused for another in agent frameworks' human-in-the-loop flows (arXiv 2609.21081) | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § Agentic attacker activity in the wild](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#agentic-attacker-activity-in-the-wild--google-threat-intelligence-report) | Google Threat Intelligence report (2026-11-16): autonomous exploitation, a coding-agent config file as backdoor trigger, LLMJacking costs | sdlc-lcm |
+| [agentic-ai-vulnerability-landscape.md § Cohere report](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#open-weight-model-attempted-an-upload-from-an-evaluation-sandbox--cohere-report) | Vendor-reported rare upload attempt by an open-weight model during an evaluation, blocked because the sandbox had no outbound route; egress-deny hygiene | sdlc-lcm |
 | [ai-security-governance-analysis.md § MCP Ecosystem Security](../sdlc-lcm/ai-security-governance-analysis.md#mcp-ecosystem-security) | MCP threats mapped to MAESTRO and ATLAS, with mitigations | sdlc-lcm |
 | [browser-agents-landscape.md § Safety: prompt injection from web content](../non-cc/agents/browser-agents-landscape.md#safety-prompt-injection-from-web-content) | Prompt injection from web content for browser agents; OpenCLI plugins and adapters run with the user's logged-in sessions | non-cc |
 | [computer-use-agents-landscape.md § Safety](../non-cc/agents/computer-use-agents-landscape.md#safety) | Computer-use safety guidance | non-cc |
 | [detokenization-leaks-analysis.md](../sdlc-lcm/detokenization-leaks-analysis.md) | Cache-timing side channel that reconstructs local LLM output | sdlc-lcm |
+| [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | MetaPI: indirect-prompt-injection suites built from utility benchmarks, scoring defenses on utility cost as well as attack success | sdlc-lcm |
+| [CC-github-actions-analysis.md § Vendor-reported incident](../cc-native/ci-remote/CC-github-actions-analysis.md#vendor-reported-incident-stolen-accounts-pushing-a-ci-secret-stealer-2026-11) | An Aikido-reported 2026-11 campaign in which stolen accounts opened pull requests to push a CI secret stealer; mechanism at concept level, figures from the vendor | cc-native |
 
 ## Guardrails and permissions
 
@@ -51,6 +54,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [microsoft-mxc-analysis.md](../non-cc/infrastructure/microsoft-mxc-analysis.md) | Microsoft MXC: policy-driven sandbox SDK for agent-generated code | non-cc |
 | [CC-sandbox-bwrap-host-quirks.md](../cc-native/sandboxing/CC-sandbox-bwrap-host-quirks.md) | bwrap friction on Linux: dotfile leakage, AppArmor user-namespace prerequisites | cc-native |
 | [CC-sandbox-codespaces-friction.md](../cc-native/sandboxing/CC-sandbox-codespaces-friction.md) | Sandbox friction in Codespaces and devcontainers, with mitigations | cc-native |
+| [CC-sandbox-platforms-landscape.md § Agent Substrate](../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#agent-substrate-google-cncf-sandbox) | Google's Agent Substrate (CNCF Sandbox): stateful agent actors in gVisor or microVM sandboxes; density figures are vendor claims | cc-native |
 
 ## Vulnerability discovery and offensive agents
 

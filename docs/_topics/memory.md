@@ -24,7 +24,7 @@ Agent memory across the corpus. Pointers only; see [the hub index](README.md).
 | [CC-memory-tooling-landscape.md § CortexDB](../cc-community/CC-memory-tooling-landscape.md#cortexdb-liliang-cn) | CortexDB: Go agent memory + RDF knowledge graph in one SQLite file, Claude Code plugin + mod | cc-community |
 | [CC-memory-tooling-landscape.md § Leviathan](../cc-community/CC-memory-tooling-landscape.md#leviathan-elstongun) | Leviathan: deep memory + full-text index for agents over large datasets | cc-community |
 | [CC-memory-tooling-landscape.md § Second-brain vaults](../cc-community/CC-memory-tooling-landscape.md#second-brain-vaults-llm-maintained-markdown) | gbrain and COG: agent-maintained markdown vaults compared (store, harnesses, retrieval, write path) | cc-community |
-| [research-agents-landscape.md § 1](../non-cc/knowledge-management/research-agents-landscape.md#1-autonomous-research-agents) | Épi (arXiv 2610.24944) — persistent research agent with hierarchical memory, paper only | non-cc |
+| [research-agents-landscape.md § 1](../non-cc/knowledge-management/research-agents-landscape.md#1-autonomous-research-agents) | Épi (arXiv 2610.24944) — persistent research agent with hierarchical memory, paper only; also Pro² Agent (explicit problem state), PaperOrchestra, OpenScientist and alphaXiv's agent preprint track | non-cc |
 | [agent-frameworks-infrastructure-landscape.md § Temporal knowledge-graph memory](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#temporal-knowledge-graph-memory-evidence-and-caveats) | Bi-temporal KG memory (Graphiti/Zep): what the evidence shows, invalidation instead of deletion, caveats on vendor benchmarks | non-cc |
 
 Related hubs: [knowledge-graphs.md](knowledge-graphs.md), [rag.md](rag.md).
