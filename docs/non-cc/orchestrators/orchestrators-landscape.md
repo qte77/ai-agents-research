@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -75,6 +75,10 @@ Apache-2.0, 15,404 stars, latest release `v0.15.9` published 2026-12-02 (`gh api
 name resolves to this repository (`gh api` returned the new full name). The existing community-orchestrator row for it is in
 [CC cowork, skills and API workflows](../../cc-native/plugins-ecosystem/CC-cowork-skills-api-workflows.md#community-orchestration-tools);
 this entry adds only the harness-agnostic fleet-management framing. Evidence level: README-documented, no independent benchmark read.
+
+## Orca (stablyai/orca)
+
+[Orca][orca-gh] (not the unrelated [OrcaReplay](../reference/orcareplay-analysis.md)) is an open-source desktop, mobile and remote-runtime workspace for running a fleet of coding agents on your own Claude Code, Codex or other CLI subscriptions. README-documented features: one parallel git worktree per agent workspace, a GitHub and Linear task view from which a workspace is started per task, hosted "bots" that take a request from Slack, Linear or GitHub and return a pull request, and a coordinator agent that drives worker agents through a CLI (README, read 2026-12-04). It sits in the same management-layer shape as [Orchestrator.inc](#orchestratorinc-agent-orchestrator). MIT (LICENSE file, copyright Lovecast Inc.), latest release `v1.4.290` published 2026-12-04, created 2026-03-17 (`gh api`, read 2026-12-04). `gh api` reports 155,413 stars against 186 watchers and 9,979 forks (read 2026-12-04); that star count is unusually high for a repo under nine months old and was not cross-checked, so treat it as an unverified adoption signal. Evidence level: README-documented, no independent benchmark read.
 
 ## Claude Code Primitives vs Non-CC Equivalents
 
@@ -224,6 +228,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Scaling Inference-Time Compute with Teams of Coding Agents][teams-2610] | Team compute allocation on ProgramBench |
 | [Recursive Collective Intelligence][rci-2611] | Equal-budget ladder (single agent, majority vote, pass@n), fact forwarding, hubs, label-free generations (read 2026-11-29) |
 | [Scaling Swarms to Thousands of Agents][hf-swarms] | Hugging Face PyBot field report: 1,000-agent run, scaling and Git lessons (read 2026-11-27) |
+| [stablyai/orca][orca-gh] | README features, LICENSE, `gh api` stars, forks, release, read 2026-12-04 |
 | [OrchestratorInc/agent-orchestrator][oinc] | README description, license, stars and latest release, read 2026-12-03 |
 
 [air]: air-analysis.md
@@ -253,3 +258,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [rci-2611]: https://arxiv.org/abs/2611.32606
 [hf-swarms]: https://huggingfaceswarms-scaling-swarms.hf.space/
 [oinc]: https://github.com/OrchestratorInc/agent-orchestrator
+[orca-gh]: https://github.com/stablyai/orca

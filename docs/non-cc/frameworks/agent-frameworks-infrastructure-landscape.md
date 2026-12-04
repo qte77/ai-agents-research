@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-27
 ---
 
@@ -220,6 +220,8 @@ Moved here from the cc-community tooling landscape on 2026-11-19 (owner decision
 - [Warp](https://www.warp.dev/) — "agentic development environment" (ADE): a terminal-rooted agent platform spanning inline completions → prompt-driven agentic workflows → system-triggered autonomous agents, plus **Oz**, an orchestration platform for cloud coding agents. Industry framing: [GV — From Terminal to Agent](https://www.gv.com/news/ai-agent-warp) (Zach Lloyd, 2025). Approval controls, key and licence comparison with other terminal-native agents: [Terminal-native agent environments](../coding-agents/coding-agents-comparison-landscape.md#terminal-native-agent-environments).
 - [rust-anything (erkamyaman)][rust-anything] — a code-porting/migration tool (not a framework): CLI plus MCP server and skill for agent-assisted porting of an app to Rust piece by piece: it records the original's behaviour on generated and user-supplied inputs, generates a Rust crate and a compatibility wrapper, then replays every recorded case against the port before a unit counts as done (the coding agent or the user writes the Rust). Source languages: Node/TypeScript, Python, C, Go, Ruby and Java, with PHP and C# in preview; `setup` registers it with Claude Code, Codex, Cursor and Gemini CLI, so it is not Claude-Code-specific. MIT (LICENSE file). **Caveats (2026-11-18):** about 3,000 stars within two days of creation (created 2026-11-16; 3,037 stars, 244 forks at `gh api` time) on a new personal repo, a velocity the corpus treats as unexplained, as with Harness² above; the headline figures ("up to 20x faster", 38,251 recorded cases replayed, 0 mismatches) are the author's own benchmarks, not independently reproduced. The README itself says the check only covers what the recording covers, and warns that recording executes the original code, so run it on a copy with no production credentials. Not run here.
 - [Docker Agent][docker-agent-docs] — open-source framework for teams of role-specific agents defined in YAML (or HCL) and run from the terminal with any LLM provider, with built-in tools (filesystem, shell, MCP, memory, RAG) and sharing of agent teams; included in Docker Desktop 4.63 and later, where earlier 4.49-4.62 builds called it `cagent` (docs, read 2026-11-27). Repo [`docker/docker-agent`][docker-agent-gh] (the old `docker/cagent` path resolves to it): Apache-2.0 per its LICENSE, 4,723★, v1.167.0 released 2026-11-27 (`gh api`, read 2026-11-27). The docs page carries no beta or experimental label (read 2026-11-27). Placed here as a lightweight, config-first framework; it is not Docker's built-in assistant, which the page distinguishes as Gordon.
+- [Langroid][langroid-gh] — Python multi-agent framework from CMU and UW-Madison researchers: agents (LLM, optional vector store and tools) are assigned tasks and cooperate by exchanging messages; README lists an MCP tool adapter. MIT, 4,157 stars, release `0.70.7` on 2026-11-28, repo created 2023-04-16 (`gh api`, read 2026-12-04). Passes the pruning rule on stars and recency; the README names Nullify as an internal production adopter (self-reported).
+- [Rivet][rivet-gh] — actor runtime where each agent, user or session can be a long-lived "Actor" with in-memory state, its own SQLite database, WebSockets and scheduling, hibernating when idle and waking on request (README, read 2026-12-04). Apache-2.0, 7,029 stars, `v3.1.2` released 2026-12-02 (`gh api`, read 2026-12-04). The README's figures (72 KB per Actor, 4.99 ms p99 cold start, SQLite on S3 latencies) are vendor claims not reproduced here; the README says the core is a general actor platform with an optional agent library, positioned as an open-source alternative to Cloudflare Durable Objects.
 
 ## 4. Agent Memory Infrastructure
 
@@ -536,6 +538,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 ## Sources
 
+Langroid and Rivet entries (§3), read 2026-12-04: [langroid/langroid][langroid-gh] and [rivet-dev/rivet][rivet-gh] README, LICENSE and `gh api` metadata.
+
 Each framework / tool entry cites its repo or docs inline (reference-style and inline links above); framework stars were `gh api`-verified at the snapshot dates noted in the relevant sections.
 
 Strands Agents entry (§1) — first-party sources read 2026-11-11:
@@ -796,3 +800,5 @@ RAG and retrieval refresh (§7) — first-party pages read 2026-11-21:
 [prismml-bonsai25-hf]: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF
 [haystack-v3]: https://github.com/deepset-ai/haystack/releases/tag/v3.0.0
 [pai-rt]: https://pydantic.dev/docs/ai/realtime/
+[langroid-gh]: https://github.com/langroid/langroid
+[rivet-gh]: https://github.com/rivet-dev/rivet
