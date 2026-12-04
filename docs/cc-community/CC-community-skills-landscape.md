@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-11-29
+updated: 2026-12-04
 validated_links_on: 2026-10-11
 ---
 
@@ -548,8 +548,8 @@ See also the offensive-security skill bundles [Claude-BugHunter][cbh], [pentest-
 
 ## GoogleChrome/modern-web-guidance
 
-**Repo**: [GoogleChrome/modern-web-guidance][mwg-repo] | **Stars**: 26.6K (checked 2026-11-26) | **License**: Apache-2.0 |
-created 2026-03-23, pushed 2026-11-10 (`gh api`, 2026-11-14) | **Docs**: [developer.chrome.com][mwg-docs]
+**Repo**: [GoogleChrome/modern-web-guidance][mwg-repo] | **Stars**: 29.0K (29,019; read 2026-12-04) | **License**: Apache-2.0 |
+created 2026-03-23, last push 2026-12-02 (`gh api`, read 2026-12-04) | **Docs**: [developer.chrome.com][mwg-docs]
 
 A vendor-maintained skill, unlike the community libraries above: the README says it is "Stewarded by the
 Google Chrome, Microsoft Edge, Mozilla Firefox, and MDN teams". It targets one failure: coding agents
@@ -566,20 +566,22 @@ Google Chrome, Microsoft Edge, Mozilla Firefox, and MDN teams". It targets one f
   enters the context. A third command, `legacy-scan`, scans a codebase for legacy patterns. Guides cover
   250 web features and 203 use cases (README counts), including WebMCP guides for exposing page
   functions as agent tools.
-- **npm package.** `modern-web-guidance` on npm (v1.0.2 as of 2026-11-26; the "121 published versions" count dates from the earlier read and is unverified,
+- **npm package.** `modern-web-guidance` on npm (v1.0.3 as of 2026-12-04, published by GitHub Actions via an OIDC trusted publisher; the "121 published versions" count dates from the earlier read and is unverified,
   Apache-2.0; the package's `bin` is the skill's own `modern-web.mjs`).
 - **Plugin packaging for many hosts.** The same repo ships a Claude Code plugin and marketplace
   (`.claude-plugin/marketplace.json`, marketplace `googlechrome`: `/plugin marketplace add
   GoogleChrome/modern-web-guidance`, then `/plugin install modern-web-guidance@googlechrome`), a GitHub
   Copilot plugin, a Gemini CLI extension, a VS Code `chatSkills` contribution, and documented installs for
-  Codex, Antigravity, Grok Build, Kimi Code, `npx skills` and `gh skill`.
+  Codex, Antigravity, Grok Build, Kimi Code, Pi, `npx skills` and `gh skill`. The README now leads with an
+  interactive `npx modern-web-guidance@latest install` wizard (Node.js 22 or later), with per-host commands
+  as alternatives (read 2026-12-04).
 
 **Eval loop.** The README describes how guides are kept: expert-written guides, tasks on real web apps
 with Playwright graders, graders calibrated to pass 100% of golden solutions and fail 100% of the
 unmodified app, then coding agents run with and without the skill. Guides that agents no longer need are
-pruned ("uplift" = guided minus unguided pass rate). The README's latest snapshot (vendor-run, 2026-11-08)
-reports Claude Code (Opus 5.5) at 57% → 88% on 215 tasks, with Codex CLI and Antigravity in the same
-range; the [eval dashboard][mwg-evals] has per-guide breakdowns.
+pruned ("uplift" = guided minus unguided pass rate). The README's latest snapshot (vendor-run, 2026-11-20; read 2026-12-04)
+reports Claude Code (Opus 5.5) at 54% → 94% on 229 tasks, with Codex CLI (49% → 85%) and Antigravity
+(56% → 97%) in the same range; the [eval dashboard][mwg-evals] has per-guide breakdowns.
 
 **Why it matters here.** It is the clearest example so far of a browser vendor shipping guidance *to
 agents* as a skill with retrieval on demand rather than a long prompt, and of a skill maintained by
