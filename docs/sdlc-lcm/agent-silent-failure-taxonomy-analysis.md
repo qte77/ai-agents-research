@@ -3,7 +3,7 @@ title: Silent Failures in a Production LLM Agent Runtime — Taxonomy Analysis
 purpose: Analysis of arXiv:2606.14589, an 8-week case study deriving a 5-class taxonomy of silent failures in a production LLM agent runtime, plus its 5-pillar defense framework.
 source: https://arxiv.org/abs/2606.14589
 created: 2026-07-23
-updated: 2026-11-26
+updated: 2026-12-04
 validated_links_on: 2026-07-23
 status: assess
 ---
@@ -81,6 +81,10 @@ framing. The "audit ≠ prediction" and "seams over complexity" finding (as the 
 directly relevant to designing observability and postmortem practice for
 production agent SDLCs.
 
+## MANDATE: the User's View of Delegation Failures (added 2026-12-04)
+
+[Babysitting AI Agents][mandate] (Mittal, Kim, Counts, Neville, Das, Laban; arXiv 2610.34748, cs.HC, v1 2026-10-26) comes at agent failure from the user's side rather than the runtime's. From 163,487 Reddit posts about agent use the authors build MANDATE, a taxonomy of 23 failure categories in seven clusters (Misrepresentation, Autonomy Boundary Failure, Social Norm Violation, Deceptive Optimization, Adherence Failure, Termination and Resource Failure, Exposure of Information; cluster names from the HTML version, read 2026-12-04). A study with 73 agent users found that failures rated more severe were harder to notice, and that earlier experience of a failure made users likelier to notice it. The authors also report that some common failures, such as agents running without making progress, have had little research. Evidence level: author-reported (abstract page); neither the abstract page nor the HTML version links a code or data release. It is complementary to the five classes above: that taxonomy comes from one operator's postmortems of a production runtime, this one from what users report seeing. (The "mandates" in the Agent Payments Protocol docs are an unrelated payment-authorisation concept.)
+
 ## Unverified / Out of Scope
 
 - No peer-review or venue-acceptance status is stated beyond the arXiv
@@ -109,6 +113,8 @@ attack surfaces, this covers non-adversarial operational/forensic failure.
 |---|---|
 | [arXiv:2606.14589 abstract page][paper] | Title, author, categories, page/figure/table counts, Comments field (artifact repo + PyPI package names) |
 | [arXiv license field][license] | CC BY 4.0 |
+| [arXiv:2610.34748 abstract page and HTML version][mandate] | MANDATE title, authors, submission date, 163,487-post / 23-category / 73-user figures, cluster names; no code link (2026-12-04) |
 
 [paper]: https://arxiv.org/abs/2606.14589
 [license]: http://creativecommons.org/licenses/by/4.0/
+[mandate]: https://arxiv.org/abs/2610.34748
