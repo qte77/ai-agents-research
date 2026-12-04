@@ -138,6 +138,48 @@ as the signal.
 
 Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
 
+## ACES / SkillEvaluator and EfficientSkill — measuring and trimming skills (added 2026-12-04)
+
+Two items on either side of skill evolution: one measures whether a skill helps, one prunes what a skill optimizer produced.
+
+### ACES and NVIDIA SkillEvaluator
+
+**Paper**: [arXiv:2608.20614][aces] — "Evaluating Skills, Not Just Agents: Agentic Continuous Evaluation of
+Skills" (Kevin, Raghavan, Puget et al., 12 authors; v1 2026-08-20). **Code**: [NVIDIA/SkillEvaluator][skilleval],
+Apache-2.0 per the LICENSE file, 4,804 stars, release v1.4.0 published 2026-12-02, last push 2026-12-04
+(`gh api`, read 2026-12-04). The abstract page links the repo; the README does not use the name ACES and
+cites the paper by id (read 2026-12-04), so treat the repo as the paper's tool, not as proof the repo
+reproduces every paper figure.
+
+ACES runs paired live trials with and without a target skill and reports "Skill Lift" for a fixed task,
+harness, workspace and scorer, graded on six runtime metrics. Self-reported over 947 paired cases from 58
+production skills and four harnesses: mean composite lift 0.2134, positive in 72.8% of cases; static scans
+of skill artifacts and LLM-judge scores measure different things than lift; the largest process-metric
+gains are in skill execution, behaviour check and skill efficiency (read 2026-12-04, abstract page). The repo
+README describes a four-check ladder: validation, a harness-loading check needing no API key,
+deduplication, and tier-3 live agent evaluation; it installs with `pip install skillevaluator` on Python
+3.12 to 3.14 (read 2026-12-04). Relevance here: it supplies the held-out, with/without measurement that
+[CASD](#casd--coding-agent-skill-distillation-added-2026-12-03) lacks.
+
+### EfficientSkill
+
+**Paper**: [arXiv:2611.19823][efficientskill] — "EfficientSkill: Learning Skills for Token-Efficient
+Multi-Turn Agents" (Shah, Badhe, Kathrotia, Tiwari; v1 2026-11-15). No code link on the abstract page or in
+the HTML text read (checked 2026-12-04; the last part of the HTML was truncated in reading).
+
+Reflective skill optimizers pile up edge-case rules, which inflates prompts and turns. EfficientSkill
+learns a skill with no token penalty first, then prunes under an accuracy guard: compress instructions,
+cap turns, and move reusable code into workspace utilities. Self-reported with four models (Claude Opus 5.5,
+Gemini 3.8 Flash, Grok 4.1 Fast, Gemma 4 26B) on MATH-500, ALFWorld and SpreadsheetBench against the
+unconstrained EvoSkill baseline: fewer output tokens in 11 of 12 pairs, by up to 80%; mean accuracy up on
+all three benchmarks (SpreadsheetBench 62.9% to 70.4%); billed input tokens down 8 to 66% (read 2026-12-04,
+abstract page and HTML). Two of the 12 pairs show little or no saving (ALFWorld on Grok 4.1 Fast -3.2%
+tokens, on Gemma 4 26B +4.4%), so the average hides spread.
+
+`subject: skills`
+
+Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
+
 ## Tool-Selection Training — a small model picks tools from a large corpus (added 2026-12-04)
 
 **Paper**: [arXiv:2610.31483][toolsel] — "Training Small Language Models for Transferable Tool Selection" (Zhou, Magesh, Kwon, Kuriksha, Jiang, Zanette, Jain; v1 2026-10-22, cs.LG). No code link on the abstract page, and Appendix C of the HTML version says the artifacts are not released.
@@ -176,6 +218,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Jayceon-3/Adaptive-Skill-Agent][adaptive-skill-repo] | Repo metadata (2026-11-22) |
 | [CASD (arXiv:2609.26261)][casd] | Abstract page and PDF text: method, benchmark results, cost, no code link (2026-12-03) |
 | [EvolveTrade (arXiv:2609.17632)][evolvetrade] | Abstract page and PDF text: method, results framing, no code link (2026-12-03) |
+| [ACES (arXiv:2608.20614)][aces] | Abstract page: method, paired-trial results, repo link (2026-12-04) |
+| [NVIDIA/SkillEvaluator][skilleval] | README, LICENSE (Apache-2.0), release and stars via `gh api` (2026-12-04) |
+| [EfficientSkill (arXiv:2611.19823)][efficientskill] | Abstract page and HTML: method, token and accuracy results, no code link (2026-12-04) |
 | [Tool selection (arXiv:2610.31483)][toolsel] | Abstract page: method and ToolBench claim; HTML Appendix C: artifacts not released (2026-12-04) |
 | [Plan 0009][plan] | Lead list and rubric scope for this batch |
 
@@ -191,4 +236,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [adaptive-skill-repo]: https://github.com/Jayceon-3/Adaptive-Skill-Agent
 [casd]: https://arxiv.org/abs/2609.26261
 [evolvetrade]: https://arxiv.org/abs/2609.17632
+[aces]: https://arxiv.org/abs/2608.20614
+[skilleval]: https://github.com/NVIDIA/SkillEvaluator
+[efficientskill]: https://arxiv.org/abs/2611.19823
 [gepa]: agent-frameworks-infrastructure-landscape.md#2-llm-orchestration--routing

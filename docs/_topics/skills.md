@@ -26,5 +26,6 @@ corpus. Pointers only; see [the hub index](README.md).
 | [agentic-ai-vulnerability-landscape.md § LatentTriad](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#latenttriad--malicious-skill-detection-from-hidden-states) | Malicious-skill detection from hidden states; white-box only (arXiv 2611.05088) | sdlc-lcm |
 | [CC-book-to-skill-analysis.md](../cc-community/CC-book-to-skill-analysis.md) | Converting technical books and documents into on-demand Skills | cc-community |
 | [ai-trader-analysis.md](../non-cc/infrastructure/ai-trader-analysis.md) | ai4trade.ai's SKILL.md onboarding for agents trading on live signals | non-cc |
+| [agent-skill-evolution-research-landscape.md § ACES / SkillEvaluator and EfficientSkill](../non-cc/frameworks/agent-skill-evolution-research-landscape.md#aces--skillevaluator-and-efficientskill--measuring-and-trimming-skills-added-2026-12-04) | Measuring a skill's effect with paired trials (ACES, NVIDIA SkillEvaluator) and trimming skills to save tokens (EfficientSkill); results are the authors' own | non-cc |
 
 Related hubs: [plugins.md](plugins.md), [harness.md](harness.md).

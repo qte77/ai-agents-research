@@ -78,5 +78,6 @@ Pointers only; see [the hub index](README.md).
 | [agentic-engineering-disciplines-landscape.md § Rollout and governance](../sdlc-lcm/agentic-engineering-disciplines-landscape.md#rollout-and-governance-vendor-guidance) | Shadow period, test before scaling, regression tests before a model swap, a named owner (Databricks vendor guidance) | sdlc-lcm |
 | [spec-driven-frameworks-landscape.md](../non-cc/frameworks/spec-driven-frameworks-landscape.md) | Spec-driven development frameworks compared (Spec-Kit, OpenSpec, BMAD-METHOD, Kiro, Tessl and others) | non-cc |
 | [CC-subagent-session-artifacts.md](../cc-native/sessions/CC-subagent-session-artifacts.md) | Subagent worktrees, transcripts, tombstones and cleanup | cc-native |
+| [weco-aide-recursive-self-improvement-analysis.md § 801-30B](../non-cc/reference/weco-aide-recursive-self-improvement-analysis.md#801-30b--no-second-run-rsi-at-pre-training-scale-added-2026-12-04) | 801-30B: a recursive-self-improvement claim at pre-training scale, figures from the authors | non-cc |
 
 Related hubs: [skills.md](skills.md), [plugins.md](plugins.md), [long-running.md](long-running.md).
