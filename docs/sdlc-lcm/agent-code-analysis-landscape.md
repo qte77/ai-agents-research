@@ -3,7 +3,7 @@ title: Agent Code Analysis Landscape — SCA & DCA for AI Coding Agents
 purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in both directions (of agent code, and by agents), the tooling, the CI matrix and sandboxing as an analysis boundary.
 status: assess
 created: 2026-07-23
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-12
 ---
 
@@ -108,6 +108,32 @@ vendors tell the reader to review the output). GitHub's Copilot Autofix is in th
   [announcement][zap-mcp] (Bennetts, 2026-04-02) labels it alpha, so the interface may change.
 - **Burp Suite** — [AI features][burp-ai] cover agentic testing in Professional (Burp AT) and AI assistance for scanning and
   authentication workflows in Burp Suite DAST; the page shows no beta label (read 2026-11-29), though a separate DAST page seen in search says limited-access beta.
+
+**Code-to-cloud platform: Wiz.** Wiz has been part of Google Cloud since 2026-03-11, when
+[Google's blog][wiz-google] announced it had completed the acquisition; the post says the Wiz brand stays
+and Wiz products keep running on AWS, Azure and Oracle Cloud. Its first-party pages, read 2026-12-04:
+
+- **Wiz Code** ([product page][wiz-code]) lists SAST and AI-SAST, SCA and SBOM, infrastructure-as-code
+  scanning, secrets scanning, DSPM in code, malware scanning, code and CI/CD security posture, and AppSec
+  posture management (ASPM) under one policy "from commit to runtime". It ties code findings to the
+  running cloud resources ("code to cloud") and says developers get "AI generated fixes". "MCP Server"
+  appears only as a label in a product screenshot, with no further detail. The page carries no GA or
+  beta label.
+- **Wiz MCP server**: the [launch post][wiz-mcp] (2025-04-21) announced it in preview for customers, with
+  issue analysis and fixes opened in Cursor or another IDE; its current status is not stated first-party.
+  A [later post][wiz-win-mcp] (2026-09-22) says the WIN partners endpoint of the Wiz MCP is GA and that
+  Claude Code, Cursor, GitHub Copilot or any agent with remote-MCP support can connect to it. That is the
+  partner endpoint, so it doesn't settle the customer server's status.
+- **Wiz Agents** ([launch post][wiz-agents], 2026-03-23): a Red Agent for AI-driven attack testing of
+  applications and APIs, a Blue Agent for threat investigation and a Green Agent that finds the root cause
+  of high-risk issues and proposes remediation, plus Workflows with human approval steps. Only the
+  Red Agent has a first-party GA post ([2026-07-29][wiz-red-ga]); the Blue and Green status is not stated.
+- **AI-SPM and AI-BOM** ([solution page][wiz-ai-spm]): AI security posture management (AI-SPM) for AI
+  pipelines, and an AI bill of materials (AI-BOM) that inventories the models, frameworks, dependencies
+  and libraries behind AI systems. No doc in this corpus covers AI-SPM yet; this is a pointer only.
+
+Pricing is by quote ([pricing page][wiz-pricing], read 2026-12-04). Wiz is a commercial platform, so
+like the vendors above it is listed, not benchmarked.
 
 ### Threat categories of AI-generated code
 
@@ -317,6 +343,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Specula paper (arXiv:2607.25333)][specular-arxiv] (the tool is now Specular) | Method and results of the TLA+ trace and invariant checker |
 | [VulnLLM-R][vulnllm] (2512.07533) · [ICLR formalization][iclr-formalize] (#10016279) | Agent-based detection papers (arXiv/ICLR-first-party; results paper-claimed) |
 | [OWASP Top 10 for Agentic Applications 2026][owasp-agentic-top10] | Ranked agentic-risk list, 2025-12-09 (distinct from MAESTRO / LLM Top 10; categories not enumerated here) |
+| [Wiz Code][wiz-code] · [AI-SPM][wiz-ai-spm] · [pricing][wiz-pricing] | Wiz product pages: Wiz Code categories, AI-SPM and AI-BOM, quote-only pricing (read 2026-12-04) |
+| [Google completes the Wiz acquisition][wiz-google] | Google Cloud blog, 2026-03-11 (first-party) |
+| [Wiz Agents][wiz-agents] · [Red Agent GA][wiz-red-ga] · [Wiz MCP server][wiz-mcp] · [WIN MCP endpoint GA][wiz-win-mcp] | Wiz blog: agents launch 2026-03-23, Red Agent GA 2026-07-29, MCP preview 2025-04-21, partner endpoint GA 2026-09-22 |
 | [GitLab application security][gitlab-appsec] · [GitHub code scanning][gh-codescan] · [Forgejo Actions][forgejo-actions] | CI-forge SCA/DCA capability, verified per forge |
 | [NVIDIA/SkillSpector][skillspector] | Repo, LICENSE (Apache-2.0), star count (`gh api`, 2026-10-06) — moved from "unverified secondary source" to first-party |
 | [Forrester SAST Wave blog][forrester-sast] | Analyst view of AI in SAST; ten evaluated vendors (read 2026-11-29) |
@@ -371,3 +400,11 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [ida-post]: https://hex-rays.com/blog/hex-rays-ida-mcp-server
 [dormice]: https://github.com/BitMiracle-AI/Dormice
 [e2e]: https://github.com/e2e-inc/e2e
+[wiz-code]: https://www.wiz.io/platform/wiz-code
+[wiz-ai-spm]: https://www.wiz.io/solutions/ai-spm
+[wiz-pricing]: https://www.wiz.io/pricing
+[wiz-google]: https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz
+[wiz-agents]: https://www.wiz.io/blog/introducing-wiz-agents
+[wiz-red-ga]: https://www.wiz.io/blog/wiz-red-agent-is-ga
+[wiz-mcp]: https://www.wiz.io/blog/introducing-mcp-server-for-wiz
+[wiz-win-mcp]: https://www.wiz.io/blog/wiz-mcp-agent-integrations

@@ -3,7 +3,7 @@ title: Doc splits, rank-band age colours and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 Tracking issue: #1071 (kept from plan 0020). Successor to
@@ -23,6 +23,17 @@ Next free row ID: N163.
 **Update 2026-12-03 (later):** N159 to N162 shipped: rank bands `#1255`, system-1 split `#1256`, monthly
 paper index `#1257`, release v0.33.0 `#1258`. The agent rows are done; the carried rows below wait on the
 owner or on data.
+
+**Update 2026-12-04:** the owner asked to fold in Wiz and Wiz Code and the owner's latest screenshot inbox
+(157 screenshots). Leads that don't fit this repo go to the owner as suggestions for sibling repos, with no
+action taken there. Rows N163 to N167 cover the leads this repo has no coverage for; each lead's outcome
+(shipped, already covered, dropped with a reason, or routed) is in a local triage note. One worktree per row,
+lanes write only their own files, and the lead adds hub, index and plan edits. Next free row ID: N168.
+
+**Update 2026-12-04 (later):** N163 shipped (`#1261`). The owner added two Anthropic pages (Working with AI,
+the customer-stories index) and the inbox grew to 298 screenshots; intake is frozen at that count. Rows N168
+to N171 cover the new leads, worked in parallel lanes and merged after N164 to N167; N172 covers a Notion page the
+owner added after that. Next free row ID: N173.
 
 **Next, in order:**
 
@@ -59,6 +70,16 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | N160 | `docs/non-cc/reference/system-1-decision-models-landscape.md` (1,945 lines); inbound links in 22 docs and `.github/scripts/data/gold/README.md` | None | Move the open and community models, training, serving, tools and the paper (from § Laya to § JevSpawn) to a new doc; rebuild Sources per doc |
 | N161 | `.github/scripts/build-rxiv-index.py`, `tests/test_build_rxiv_index.py`, `.github/scripts/lib/kb_papers.py` (`EXCLUDED`), `tests/test_kb_papers.py`, `.github/workflows/rxiv-paper-eval.yaml`:287-302, `lychee.toml` `exclude_path`, `tests/test_doc_frontmatter.py`, `docs/research/README.md` | None | RED: a test that months land in their own files and that the KB scan skips them |
 | N162 | `CHANGELOG.md`, `changelog.d/` | None | Collect the fragments into v0.33.0 |
+| N163 | `docs/sdlc-lcm/agent-code-analysis-landscape.md` § AI-assisted commercial SAST/DAST | wiz.io product pages and blog; Google Cloud blog 2026-03-11 | Write the Wiz paragraph from first-party pages |
+| N164 | `docs/cc-community/CC-community-skills-landscape.md` | Repo READMEs and LICENSE files of the design and engineering-discipline skills | Re-read star counts and licences with `gh api` |
+| N165 | `docs/non-cc/orchestrators/orchestrators-landscape.md`, `docs/sdlc-lcm/software-factory-landscape.md`, `docs/sdlc-lcm/test-eval-driven-development-landscape.md`, `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | Repos and vendor posts: stablyai/orca, rivet-dev/rivet, Entire, awslabs/aidlc-workflows, CrewAI evals, langroid/langroid | Check each against the pruning rule |
+| N166 | `docs/non-cc/knowledge-management/research-agents-landscape.md`, `docs/sdlc-lcm/agent-silent-failure-taxonomy-analysis.md`, `docs/non-cc/reference/weco-aide-recursive-self-improvement-analysis.md`, `docs/non-cc/frameworks/agent-skill-evolution-research-landscape.md`, `docs/sdlc-lcm/evaluation-data-resources-landscape.md` | Leads 2610.28763, 2610.34748, 2611.00463, 2611.09218, 2610.42141, 2610.31483; a harness leaderboard Space | Re-read each arXiv abstract page |
+| N167 | Destinations follow the research note | Leads: a sandbox-blocked model incident report, a RAG UI, inference engines, ontology and graph-diff tools | Keep or drop each lead under the pruning rule |
+| N168 | `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md`, after § Rollout and governance (vendor guidance) | anthropic.com/research/working-with-ai and its PDF; claude.com/customers | Read the page and the PDF verbatim before writing |
+| N169 | `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md`, `docs/non-cc/frameworks/agent-skill-evolution-research-landscape.md`, `docs/non-cc/knowledge-management/research-agents-landscape.md`, `docs/non-cc/infrastructure/llm-routers-gateways-landscape.md`, `docs/sdlc-lcm/mas-benchmarking-best-practices.md` | arXiv abstract pages of the paper leads; vendor benchmark post | Re-read each abstract page, then `make kb-papers` |
+| N170 | `docs/non-cc/protocols/ag-ui-protocol-landscape.md`, graph-database, sandbox-platform, search-API, framework and observability landscapes | Repos and first-party pages of the tool leads | Re-read licences and versions with `gh api` |
+| N171 | Plugins, skills, Copilot, GitHub Actions, research-agents and community-tooling docs | Vendor plugin README, release notes, vendor incident post, repo READMEs | Mark vendor-reported figures as such |
+| N172 | Destination follows the research note | notion.com/a-new-shape-for-work and linked Notion release notes | Read the page first-party; extend an existing doc or drop with a reason |
 | N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187. Observed 2026-12-01: the four weekly `sync-real-feed.yml` runs from 11-04 to 11-25 succeeded; paperverse's `main` rules require signatures and the CodeFactor and CodeQL checks | Run it in a paperverse session from that plan's handoff |
 | 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
 | 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
@@ -74,6 +95,16 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | ~~N160~~ | ~~Split the System 1 decision-models landscape into standalone docs, a pure move (owner 2026-12-03)~~ | agent | Shipped: open models, training, serving, tools and the paper moved to open-decision-models-landscape.md; eval results stay in the same-named file |
 | ~~N161~~ | ~~Paper index in monthly files, built by the generator (owner 2026-12-03)~~ | agent | shipped in this PR: index plus nine month files, same 2026 entries |
 | ~~N162~~ | ~~Release v0.33.0 (owner 2026-12-03)~~ | agent | Shipped: v0.33.0 released (#1258) with N159 to N161 (#1255, #1256, #1257) |
+| ~~N163~~ | ~~Fold in Wiz and Wiz Code (owner 2026-12-04)~~ | agent | Shipped in this PR: Wiz paragraph in the code-analysis landscape from first-party pages; hub and index rows updated |
+| ~~N164~~ | ~~UI-design and engineering-discipline skills from the screenshot inbox (owner 2026-12-04)~~ | agent | Shipped in this PR: UI/design skills table and engineering-discipline skills in the skills landscape |
+| N165 | Agent fleets, agent forge, SDLC workflows and eval CLI leads (owner 2026-12-04) | agent | Leads cited in their landscapes or dropped with a reason |
+| N166 | Paper leads from the screenshot inbox (owner 2026-12-04) | agent | Each paper cited from its arXiv page or dropped with a class reason; `make kb-papers` re-run |
+| N167 | Remaining tool and incident leads from the screenshot inbox (owner 2026-12-04) | agent | Kept leads cited, the rest dropped with a reason in the triage note |
+| N168 | Anthropic's Working with AI study and the customer-stories index (owner 2026-12-04) | agent | Subsection shipped, framed as a vendor-authored interview study of its own customers; the index cited as a dated pointer |
+| N169 | Paper and benchmark leads from inbox batches 3 and 4 (owner 2026-12-04) | agent | Kept papers cited from their abstract pages, the rest dropped with a reason; `make kb-papers` re-run |
+| N170 | Tool and infrastructure leads from inbox batch 3 (owner 2026-12-04) | agent | Kept tools cited with licence and version from the repo, the rest dropped with a reason |
+| N171 | Product and incident leads from inbox batches 3 and 4 (owner 2026-12-04) | agent | Kept leads cited, vendor figures marked vendor-reported, the rest dropped with a reason |
+| N172 | Notion's "A new shape for work" page (owner 2026-12-04) | agent | Agent-relevant facts cited from Notion's own pages in an existing doc, or dropped with a reason |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02) | Owner has rebuilt the Codespace |
