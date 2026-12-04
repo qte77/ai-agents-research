@@ -329,13 +329,13 @@ Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sand
 
 ## Not included
 
-Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-22).
+Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-22, everystate 2026-12-04).
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
 | Grim Prompter (threat-modeling prompt library, Manicode Security) | Criterion 3: 658 stars, last push 2026-11-08 (`gh api` 2026-11-22); its README names no independent users, standards-body adoption or measured benefit, and no independent review of finding quality was found | 2026-11-22 | <https://github.com/jmanico/grim-prompter> |
 | VulnAgent-R2 (arXiv:2603.13384, multi-agent repository-level auditing) | Criterion 1: the paper's HTML says prompts, agent schemas, predictions and plotting code are released "in the artifact package" but gives no link, and `gh search repos` found none (2026-11-22); its 38.3% token reduction is paper-reported | 2026-11-22 | <https://arxiv.org/abs/2603.13384> |
-| everystate (TLA+ model checker, ships a formal-verification agent skill) | Age: created 2026-11-12 (22 days before 2026-12-04), under the one-month floor despite 1,196 stars and MIT (`gh api` 2026-12-04); README claims a TLC-compatible checker without Java and an agent skill; the "bugs found" counts seen in social posts are user reports and were not verified | 2026-12-04 | <https://github.com/mattzcarey/everystate> |
+| everystate (TLA+ model checker, ships a formal-verification agent skill) | Criterion 3: 1,196 stars, but the repo was created 2026-11-12 (`gh api` 2026-12-04), so adoption rests on 22 days of star growth with no named independent users or measured benefit; re-check from 2026-12-12 | 2026-12-04 | <https://github.com/mattzcarey/everystate> |
 
 ## Sources
 
