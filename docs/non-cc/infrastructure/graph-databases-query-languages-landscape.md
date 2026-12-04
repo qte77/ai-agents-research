@@ -3,7 +3,7 @@ title: Graph Databases & Query Languages — Agent Landscape
 source: https://opencypher.org/
 purpose: A thin dated table of graph query languages, graph databases relevant to agents, text-to-query evidence and graph MCP servers, linking the per-tool analyses. Facts as of 2026-11-19.
 created: 2026-11-19
-updated: 2026-11-27
+updated: 2026-12-04
 validated_links_on: 2026-11-27
 status: assess
 ---
@@ -108,6 +108,10 @@ licence metadata (Minigraf: `Cargo.toml` plus its licence files, per its analysi
 TigerGraph was not verified first-party in this pass (no public source repository found by search) and is
 left out rather than described from memory.
 
+### Ontology change control
+
+[Open Ontologies][open-ontologies] (MIT per its `LICENSE`; 3,192 stars, pushed 2026-12-04, `gh api`, read 2026-12-04; latest GitHub release v2.1.0, 2026-10-23) is a Rust single-binary ontology engine on Oxigraph (RDF and SPARQL) and SQLite. Its README describes a plan, apply, monitor and roll-back workflow in which a plan reports a blast radius, a risk score and a conservativity verdict before a change lands, and an MCP server over stdio. The README's own example is a one-triple change with zero blast radius that still implies 901 new consequences, which a text diff would miss. Reasoning can emit a derivation certificate that a Lean 4 checker verifies. Stated limits (README): storage is in-memory unless persistent mode is set; the Rust and Python engines share an algorithm, so only the Lean checker is independent; unsatisfiability answers carry no guarantee; a certificate digest binds bytes, not the state of the world. Project-reported, one maintainer's repo; not run by us.
+
 ## Text-to-Query for Agents
 
 Evidence is thin and mostly the authors' own claims.
@@ -157,6 +161,7 @@ branch and injection controls see [Write safety][adb-ws] in Agentic Database Acc
 | [latticedb][latticedb-gh] · [minigraf][minigraf-gh] | Repo metadata via `gh api`, 2026-11-19 |
 | [N-ary relations note][nary] · [Multilayer networks][kivela] · [TypeDB docs][typedb-docs] · [hypergraphdb.org][hgdb-site] | W3C note (2006), arXiv abstract page, TypeDB entities-relations-attributes page, site title |
 | [typedb][typedb] · [HyperNetX][hnx] · [xgi][xgi] · [pymnet][pymnet] · [hypergraphdb][hgdb] · [rete][rete] | Repo metadata, LICENSE and README via `gh api`, 2026-11-27 |
+| [open-ontologies][open-ontologies] | Repo metadata, LICENSE, README and releases, read 2026-12-04 |
 | [Text2Cypher][t2c] · [SPARQL-LLM][sparqlllm] · [SPARQL-LLM 2026][sparqlllm26] | arXiv abstract pages |
 | [neo4j/mcp][neo4j-mcp] · [mcp-neo4j][neo4j-labs] · [FalkorDB-MCPServer][falkordb-mcp] · [ai-toolkit][memgraph-ai] · [Neptune MCP][neptune-mcp] | MCP tools, read-only controls, licences |
 
@@ -207,3 +212,4 @@ branch and injection controls see [Write safety][adb-ws] in Agentic Database Acc
 [hgdb]: https://github.com/hypergraphdb/hypergraphdb
 [hgdb-site]: https://hypergraphdb.org/
 [rete]: https://github.com/caviri/rete
+[open-ontologies]: https://github.com/fabio-rovai/open-ontologies
