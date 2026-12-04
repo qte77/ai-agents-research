@@ -3,7 +3,7 @@ title: Claude Code Skills Adoption - Implementation Summary
 purpose: Implementation summary of adopting Claude Code Skills for modular agent capabilities, including format analysis and ecosystem context.
 status: adopt
 created: 2026-01-11
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-10-23
 ---
 
@@ -391,6 +391,22 @@ generatively rather than observationally: paired with GPT-5.5, the skill-equippe
 agent scored 134.3% higher on MLE-bench and 34.4% higher on PaperBench than an
 unequipped baseline (paper claims; methodology not independently verified).
 
+**Enterprise skill marketplace at scale: Uber (2026-11-23).** Uber's engineering
+[post][uber-skills] describes an internal skill marketplace that, by Uber's own
+account, grew from 1 skill in October 2025 to more than 5,000 (its chart shows 5,300+ by
+November 2026), with agents invoking skills more than 1 million times in one month and
+about 100 skills enabled for everyone (read 2026-12-04). Always-loaded skill metadata is
+about 100 tokens per skill, against 50,000 to 70,000 tokens of tool definitions once more
+than 100 MCP tools are connected. The post's code-mode chart compares 1.4M tokens for an
+installed tool server with 900 for a 50-row query; the post labels those token counts as
+its own estimates. On evaluation, Uber reports blind-judge comparisons in which its
+warehouse-query skill won 87% of comparisons and a change to a tracing skill cut its cost
+per invocation by 46%. All figures are Uber-reported, from one company's workload, and
+not independently reproduced; they show what a large internal marketplace looked like, not
+what to expect elsewhere. See also
+[Organization-Level Skill Provisioning](#organization-level-skill-provisioning-claude-team-and-enterprise)
+for the Claude-side admin controls.
+
 ## Organization-Level Skill Provisioning (Claude Team and Enterprise)
 
 Anthropic's Help Center article ["Provision and manage skills for your organization"][org-skills] (accessed 2026-10-02; the page carries no absolute date) describes how "organization owners can provision skills for everyone in their organization, and how to scope skills to specific groups using plugins". It is available on Team and Enterprise plans:
@@ -516,6 +532,7 @@ Update `.claude/settings.json` to adopt Skills:
 ## References
 
 [agentskills-spec]: https://agentskills.io/specification
+[uber-skills]: https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/
 [cc-skills]: https://code.claude.com/docs/en/skills
 [cc-settings]: https://code.claude.com/docs/en/settings
 [cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
