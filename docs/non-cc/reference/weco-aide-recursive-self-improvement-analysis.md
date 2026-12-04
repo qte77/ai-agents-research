@@ -569,7 +569,7 @@ Three more papers on where the harness gets rewritten; all figures author-report
 - [BoxBox and PerfRace][boxbox] (Tan et al.; arXiv 2611.09218, v1 2026-11-06, v3 2026-11-14) lets an agent trigger harness revisions mid-task through kernel-managed hot reloading that keeps execution context, and adds PerfRace, a benchmark of long-running performance optimisation on software projects. Reported: Speedup@4h of 1.70x against 1.54x for the strongest baseline under matched budgets. A project page exists ([aka.ms/boxbox](http://aka.ms/boxbox), listed as the project page in the HTML version; not fetched); no repository link for BoxBox or the benchmark was found in the part of the HTML read.
 - [RoboArchitect][roboarchitect] (Wu, Huang, Ho, Doshi, Zhu, Yeung-Levy; arXiv 2610.42141, cs.RO, 2026-10-30) has a coding model read a robot's rollouts and revise the harness around a frozen policy, with no weight updates. Reported: average success 9.7% to 43.3% on unseen scenes and 12.7% to 40.2% on unseen tasks, and an evolved harness often beating a fine-tuned version of the policy. Robotics domain, so listed for the harness-search pattern only; no code link on the abstract page (project site: [roboarchitect-ai.github.io](https://roboarchitect-ai.github.io/)).
 
-Not rubric-scored: Exo and BoxBox sit at the in-run end of the harness-evolution ladder above, where RRSI and Harness² optimise between runs.
+Not rubric-scored: Exo and BoxBox edit the harness during a run, whereas RRSI and Harness² above optimise it between runs.
 
 ## Meta-levels: what is being optimized (added 2026-11-27)
 
