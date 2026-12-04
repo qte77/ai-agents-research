@@ -3,7 +3,7 @@ title: Graph Databases & Query Languages — Agent Landscape
 source: https://opencypher.org/
 purpose: A thin dated table of graph query languages, graph databases relevant to agents, text-to-query evidence and graph MCP servers, linking the per-tool analyses. Facts as of 2026-11-19.
 created: 2026-11-19
-updated: 2026-12-04
+updated: 2026-11-27
 validated_links_on: 2026-11-27
 status: assess
 ---
@@ -104,7 +104,6 @@ licence metadata (Minigraf: `Cargo.toml` plus its licence files, per its analysi
 | [HelixDB][helixdb] | Graph + vector; DSL query builders; source builds also document an openCypher profile (reads and CRUD, `POST /v2/cypher`) per its README | Apache-2.0 | 6,303 · 2026-11-19 · v3.7.0 (2026-11-11) | Corpus analysis: [HelixDB][helixdb-doc] (see it for the query model) |
 | [LatticeDB][latticedb-gh] | Embedded graph + vector, single writer | MIT | 757 · 2026-11-18 | Corpus analysis: [LatticeDB][latticedb] |
 | [Minigraf][minigraf-gh] | Embedded bi-temporal graph; Datalog | `MIT OR Apache-2.0` (`Cargo.toml`; see [Minigraf][minigraf]) | 229 · 2026-11-19 | Corpus analysis: [Minigraf][minigraf] |
-| [Relate][relate-gh] | Embedded in-memory property graph in Rust; Cypher (openCypher TCK as the stated dialect floor); Bolt, HTTP and MCP from one `relate serve` process | Apache-2.0 (LICENSE file) | 733 · 2026-12-04 · v1.5.0 (2026-12-01), first release v0.1.0 2026-11-09 (`gh api`, read 2026-12-04) | **Young (about five weeks of releases) with no independent adoption evidence read**; fails the 1,000-star bar of the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter), kept pending lead decision. Its own [limitations][relate-lim] page says: one process, working set held in memory, fixed namespaces, one graph per statement, not a multi-tenant server. `relate skill install` adds an agent skill for several coding agents (README, read 2026-12-04). Conformance to "Cypher 25" is not claimed here |
 
 TigerGraph was not verified first-party in this pass (no public source repository found by search) and is
 left out rather than described from memory.
@@ -160,7 +159,6 @@ branch and injection controls see [Write safety][adb-ws] in Agentic Database Acc
 | [typedb][typedb] · [HyperNetX][hnx] · [xgi][xgi] · [pymnet][pymnet] · [hypergraphdb][hgdb] · [rete][rete] | Repo metadata, LICENSE and README via `gh api`, 2026-11-27 |
 | [Text2Cypher][t2c] · [SPARQL-LLM][sparqlllm] · [SPARQL-LLM 2026][sparqlllm26] | arXiv abstract pages |
 | [neo4j/mcp][neo4j-mcp] · [mcp-neo4j][neo4j-labs] · [FalkorDB-MCPServer][falkordb-mcp] · [ai-toolkit][memgraph-ai] · [Neptune MCP][neptune-mcp] | MCP tools, read-only controls, licences |
-| [relatedb/relate][relate-gh] · [limitations][relate-lim] | README, LICENSE, releases and stated limits via `gh api`, 2026-12-04 |
 
 [adb]: agentic-database-access-landscape.md
 [adb-ws]: agentic-database-access-landscape.md#write-safety
@@ -209,5 +207,3 @@ branch and injection controls see [Write safety][adb-ws] in Agentic Database Acc
 [hgdb]: https://github.com/hypergraphdb/hypergraphdb
 [hgdb-site]: https://hypergraphdb.org/
 [rete]: https://github.com/caviri/rete
-[relate-gh]: https://github.com/relatedb/relate
-[relate-lim]: https://github.com/relatedb/relate/blob/main/docs/limitations.md
