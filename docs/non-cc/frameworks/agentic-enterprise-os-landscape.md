@@ -3,7 +3,7 @@ title: Agentic Enterprise OS Landscape
 purpose: Survey of the "agentic enterprise OS" pattern (the operating-environment layer for AI agents) across enterprise platforms, open-source workspaces and the qte77 estate, with registry and pricing views.
 platform_scope: [salesforce-agentforce, microsoft-copilot-studio, servicenow, sap-joule, databricks-genie, glean, lyzr, claude-code]
 created: 2026-06-28
-updated: 2026-11-27
+updated: 2026-12-04
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -154,6 +154,8 @@ Postgres+pgvector with an MCP server, ~alpha) and a concept note in
 **adjacent framing** of the same goal-attribution gap the enterprise platforms leave — not a separate
 category. A standalone doc is deferred until the term accrues non-vendor traction.
 
+Notion's [field guide "A new shape for work"][notion-shape] (vendor-authored, v1.0, no date on the page, read 2026-12-04) is a vendor framing of the same layer. It pairs a **context system**, which the page describes as what lets a team's agents learn together over time, with **factories**, which it describes as shared AI systems designed for specific organisational tasks. It names Notion Custom Agents and the Notion MCP as ways to run and connect them, and advises syncing data into the context system instead of granting agents direct access to dozens of sources, which it calls "harder to govern". Its autonomy advice is shadow runs (drafts, not actions), a small sample or manual triggers first, incremental grants of consequential actions, evals, and autonomous merge only when adversarial review agents judge a change safe enough. Its permissions model is groups, with row- and column-level access. The page's numbers (for example a 10 to 100 times work multiplier) are illustrative vendor claims without evidence; see the [Notion API row](#enterprise-data-apis-for-agents) for its auth and MCP terms.
+
 ## Agent registries compared
 
 A registry answers "which agents and tools exist, who owns them, which version is live, and how is one
@@ -248,6 +250,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | Source | Content |
 |---|---|
 | [M365 Copilot pricing][m365-pricing-ent], [Copilot Studio pricing][m365-pricing-cs], [billing rates][cs-billing-rates], [Agentforce pricing][agentforce-pricing], [Flex Credits rate card][sf-rate-card] | Rates for the worked example; Learn billing rates, the rate card and the Salesforce pricing page confirmed from raw text 2026-11-20; Microsoft pricing pages from the rendered en-us pages (headless browser) 2026-11-20 |
+| [Notion, "A new shape for work"][notion-shape] | Vendor field guide: context system plus factories, synced context over direct tool access, autonomy and permissions advice; undated, numbers not evidenced (read 2026-12-04) |
 | [Salesforce Agentforce (news)][agentforce] | Agentforce 360 "digital labor" platform; per-action/Flex-Credit billing |
 | [salesforce/einstein-platform][einstein] | LLM Open Connector spec (Apache-2.0) — the OSS-adjacent connector piece |
 | [Microsoft Copilot Studio overview][copilot-studio] | "Platform for building and managing agents"; declarative + autonomous agents |
@@ -403,3 +406,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [eda-nc-oauth]: https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/oauth2.html
 [eda-nc-ca]: https://docs.nextcloud.com/server/latest/admin_manual/ai/app_context_agent.html
 [eda-nc-gh]: https://github.com/nextcloud/server
+[notion-shape]: https://www.notion.com/a-new-shape-for-work

@@ -30,6 +30,7 @@ Extension packaging: plugins, MCP servers, marketplaces across the corpus. Point
 | [ag-ui-protocol-landscape.md](../non-cc/protocols/ag-ui-protocol-landscape.md) | Protocol triangle: AG-UI and A2UI (frontend), A2A (agent to agent), MCP (model to tools) | non-cc |
 | [rea-analysis.md](../non-cc/infrastructure/rea-analysis.md) | REA: MCP server and CLI giving coding agents reverse-engineering tools | non-cc |
 | [llm-routers-gateways-landscape.md § MCP gateways](../non-cc/infrastructure/llm-routers-gateways-landscape.md#mcp-gateways) | MCP gateways: one endpoint in front of many MCP servers with auth, tool filtering and call logs (agentgateway, ContextForge, Agent Router, ToolHive, Obot, Docker MCP Gateway, Kong) | non-cc |
+| [ag-ui-protocol-landscape.md § A2UI v1.0](../non-cc/protocols/ag-ui-protocol-landscape.md#a2ui-v10-first-party-read-2026-12-04) | A2UI v1.0: agents and renderers can call functions on each other; web, Flutter and SwiftUI renderers; the agent sends declarative data, not code | non-cc |
 | [CC-official-plugins-landscape.md § claude-for-manufacturing](../cc-native/plugins-ecosystem/CC-official-plugins-landscape.md#claude-for-manufacturing) | Anthropic's manufacturing reference plugin: skills, connectors and plan availability; Apache-2.0, not actively maintained | cc-native |
 
 Related hubs: [skills.md](skills.md), [harness.md](harness.md).

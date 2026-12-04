@@ -16,5 +16,6 @@ platform, its alternatives, and how coding agents plug into them. Pointers only;
 | [github-copilot-cloud-agent-analysis.md](../non-cc/agents/github-copilot-cloud-agent-analysis.md) | Copilot on github.com: cloud agent, automations, MCP configuration, automatic code review | non-cc |
 | [github-copilot-cli-analysis.md](../non-cc/agents/github-copilot-cli-analysis.md) | Copilot CLI, the terminal agent sharing the cloud agent's harness, and the Copilot SDK | non-cc |
 | [code-review-products-landscape.md](../non-cc/infrastructure/code-review-products-landscape.md) | Standalone PR-review products that work across GitHub and GitLab | non-cc |
+| [aws-agent-stack-analysis.md § Local test harness: AWS Emulator](../non-cc/agents/aws-agent-stack-analysis.md#local-test-harness-aws-emulator) | AWS Emulator: a local emulator of AWS services for tests, maintained by agents and closed to pull requests; not for production or security testing | non-cc |
 
 Related hubs: [management.md](management.md), [long-running.md](long-running.md), [security.md](security.md).
