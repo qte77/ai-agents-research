@@ -239,6 +239,14 @@ See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents
 - **Hex-Rays IDA MCP** — the vendor's official [MCP server][ida-mcp] for IDA (MIT, 1,720 stars, requires IDA 9.4 or higher with idalib)
   (read 2026-12-03). Its [announcement post][ida-post] says it uses a code-mode design in which the agent writes IDAPython, and reports about
   20% lower token use than popular alternatives on the vendor's internal malware-analysis benchmark (vendor claim, benchmark not published).
+- **LikeC4** — architecture-as-code: a DSL (`.c4` files) rendered into live C4-style diagrams
+  (MIT, 6,412 stars, v1.61.1 (2026-11-23), `gh api` read 2026-12-04). Its [MCP server][likec4-mcp]
+  (`likec4 mcp`, or `npx -y @likec4/mcp`) lets an agent query the architecture model by
+  natural language: browse and search elements, find direct and indirect relationships and
+  upstream or downstream paths, and assess removal impact. A separate Agent Skills package
+  teaches assistants the DSL syntax (both documented on the vendor's MCP page; read
+  2026-12-04). The tools query the elements and relationships declared in the LikeC4 model, so
+  answers reflect what the model declares, which may differ from the code.
 
 ## 4. CI-Forge Integration (verified first-party)
 
@@ -321,12 +329,13 @@ Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sand
 
 ## Not included
 
-Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-22).
+Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-22, everystate 2026-12-04).
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
 | Grim Prompter (threat-modeling prompt library, Manicode Security) | Criterion 3: 658 stars, last push 2026-11-08 (`gh api` 2026-11-22); its README names no independent users, standards-body adoption or measured benefit, and no independent review of finding quality was found | 2026-11-22 | <https://github.com/jmanico/grim-prompter> |
 | VulnAgent-R2 (arXiv:2603.13384, multi-agent repository-level auditing) | Criterion 1: the paper's HTML says prompts, agent schemas, predictions and plotting code are released "in the artifact package" but gives no link, and `gh search repos` found none (2026-11-22); its 38.3% token reduction is paper-reported | 2026-11-22 | <https://arxiv.org/abs/2603.13384> |
+| everystate (TLA+ model checker, ships a formal-verification agent skill) | Criterion 3: 1,196 stars, but the repo was created 2026-11-12 (`gh api` 2026-12-04), so adoption rests on 22 days of star growth with no named independent users or measured benefit; re-check from 2026-12-12 | 2026-12-04 | <https://github.com/mattzcarey/everystate> |
 
 ## Sources
 
@@ -345,6 +354,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [OWASP Top 10 for Agentic Applications 2026][owasp-agentic-top10] | Ranked agentic-risk list, 2025-12-09 (distinct from MAESTRO / LLM Top 10; categories not enumerated here) |
 | [Wiz Code][wiz-code] · [AI-SPM][wiz-ai-spm] · [pricing][wiz-pricing] | Wiz product pages: Wiz Code categories, AI-SPM and AI-BOM, quote-only pricing (read 2026-12-04) |
 | [Google completes the Wiz acquisition][wiz-google] | Google Cloud blog, 2026-03-11 (first-party) |
+| [LikeC4 MCP server][likec4-mcp] | Vendor docs: model-query tools, run commands, Agent Skills package (read 2026-12-04) |
 | [Wiz Agents][wiz-agents] · [Red Agent GA][wiz-red-ga] · [Wiz MCP server][wiz-mcp] · [WIN MCP endpoint GA][wiz-win-mcp] | Wiz blog: agents launch 2026-03-23, Red Agent GA 2026-07-29, MCP preview 2025-04-21, partner endpoint GA 2026-09-22 |
 | [GitLab application security][gitlab-appsec] · [GitHub code scanning][gh-codescan] · [Forgejo Actions][forgejo-actions] | CI-forge SCA/DCA capability, verified per forge |
 | [NVIDIA/SkillSpector][skillspector] | Repo, LICENSE (Apache-2.0), star count (`gh api`, 2026-10-06) — moved from "unverified secondary source" to first-party |
@@ -408,3 +418,4 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [wiz-red-ga]: https://www.wiz.io/blog/wiz-red-agent-is-ga
 [wiz-mcp]: https://www.wiz.io/blog/introducing-mcp-server-for-wiz
 [wiz-win-mcp]: https://www.wiz.io/blog/wiz-mcp-agent-integrations
+[likec4-mcp]: https://likec4.dev/tooling/mcp/
