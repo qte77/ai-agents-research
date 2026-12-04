@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -175,6 +175,11 @@ framing.
 - **Delinea (StrongDM) Software Factory**: agents "generate code, validate it against real-world behavior, and iterate until it converges, without hand-tuning or human review" — "validation replaces code review" ([Delinea][delinea]). Delinea announced its acquisition of StrongDM on 2026-03-05 ([press release][delinea-news]). Its agent spec is open: [`strongdm/attractor`][attractor] (Apache-2.0), "a non-interactive Coding Agent sufficient for use in a Software Factory".
 - **Templates**: Vercel Labs’ [`eve-software-factory-template`][eve] (MIT) describes itself only as "Meet Foreman, an eve Software Factory"; its README was not reviewed here.
 
+Two further entries, read 2026-12-04, are not in-house pipelines:
+
+- **AWS AI-DLC** ([`awslabs/aidlc-workflows`][aidlc], MIT-0 per `gh api` and the README badge): a harness-neutral ruleset and installer (`aidlc` command) that steers a coding agent through a staged workflow from requirements to code, with approval gates before it moves on. The README lists Claude Code, Kiro, Codex CLI, Cursor, opencode and GitHub Copilot as supported harnesses. Version 2.11.5 released 2026-11-25, 6,413 stars (`gh api`, read 2026-12-04). Documented, not independently evaluated; no outcome data read.
+- **Entire** ([blog by its CEO Thomas Dohmke][entire], 2026-10-26): a Git forge pitched for agent and human collaboration, with "Trails" (a pull-request replacement where review agents score each push on configurable evals and merge gates), Git hosting (native or GitHub mirror) and open-source memory plugins for agent sessions. The post says these are available now; it states no pricing, no licence for the core platform and publishes only its own push-speed benchmark. Vendor claim, single first-party source, nothing hands-on verified here.
+
 Vocabulary differs: only Delinea and Vercel’s template use "software factory"; WorkOS says "code factory", and Stripe, Ramp and OpenAI use neither. Only Delinea claims validation replaces human review; Stripe, Ramp and WorkOS keep a human reviewer. The productivity figures are each company’s own, unaudited.
 
 ### Economics, failure and verification evidence
@@ -276,6 +281,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Source | Content |
 |---|---|
+| [AI-DLC workflows repo][aidlc] | README, licence, stars, release (read 2026-12-04) |
+| [Entire: the git forge for agent-human collaboration][entire] | Vendor blog, 2026-10-26: components and what it says is live (read 2026-12-04) |
 | [Wikipedia: Software factory][wp-sf] | Historical lineages (a): Japanese industrial movement + Microsoft's 2004 methodology |
 | DOI `10.1007/978-1-4302-0181-6_4` (Crossref metadata) | "Software Factory Schema: Architecture", *Practical Software Factories in .NET* (Apress, 2006) — chapter itself paywalled |
 | [Lockheed Martin Software Factory][lockheed] | DevSecOps vendor framing (b), self-reported |
@@ -362,3 +369,5 @@ HumanLayer's separate approval-gate SDK),
 [featurearc]: https://arxiv.org/abs/2610.37434
 [yt-5types]: https://www.youtube.com/watch?v=r5iPi8RL7A8
 [asf-repo]: https://github.com/coleam00/ai-software-factory
+[aidlc]: https://github.com/awslabs/aidlc-workflows
+[entire]: https://entire.com/blog/the-git-forge-for-agent-human-collaboration
