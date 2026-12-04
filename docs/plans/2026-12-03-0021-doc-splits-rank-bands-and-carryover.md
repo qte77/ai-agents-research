@@ -98,7 +98,7 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | ~~N163~~ | ~~Fold in Wiz and Wiz Code (owner 2026-12-04)~~ | agent | Shipped in this PR: Wiz paragraph in the code-analysis landscape from first-party pages; hub and index rows updated |
 | ~~N164~~ | ~~UI-design and engineering-discipline skills from the screenshot inbox (owner 2026-12-04)~~ | agent | Shipped in this PR: UI/design skills table and engineering-discipline skills in the skills landscape |
 | N165 | Agent fleets, agent forge, SDLC workflows and eval CLI leads (owner 2026-12-04) | agent | Leads cited in their landscapes or dropped with a reason |
-| N166 | Paper leads from the screenshot inbox (owner 2026-12-04) | agent | Each paper cited from its arXiv page or dropped with a class reason; `make kb-papers` re-run |
+| ~~N166~~ | ~~Paper leads from the screenshot inbox (owner 2026-12-04)~~ | agent | Shipped in this PR: Agent4Sci, MANDATE, Exo, BoxBox, RoboArchitect and the tool-selection paper cited from their arXiv pages, plus the Harness Leaderboard; `make kb-papers` re-run |
 | N167 | Remaining tool and incident leads from the screenshot inbox (owner 2026-12-04) | agent | Kept leads cited, the rest dropped with a reason in the triage note |
 | N168 | Anthropic's Working with AI study and the customer-stories index (owner 2026-12-04) | agent | Subsection shipped, framed as a vendor-authored interview study of its own customers; the index cited as a dated pointer |
 | N169 | Paper and benchmark leads from inbox batches 3 and 4 (owner 2026-12-04) | agent | Kept papers cited from their abstract pages, the rest dropped with a reason; `make kb-papers` re-run |
