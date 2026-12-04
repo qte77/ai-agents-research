@@ -27,5 +27,6 @@ corpus. Pointers only; see [the hub index](README.md).
 | [CC-book-to-skill-analysis.md](../cc-community/CC-book-to-skill-analysis.md) | Converting technical books and documents into on-demand Skills | cc-community |
 | [ai-trader-analysis.md](../non-cc/infrastructure/ai-trader-analysis.md) | ai4trade.ai's SKILL.md onboarding for agents trading on live signals | non-cc |
 | [agent-skill-evolution-research-landscape.md § ACES / SkillEvaluator and EfficientSkill](../non-cc/frameworks/agent-skill-evolution-research-landscape.md#aces--skillevaluator-and-efficientskill--measuring-and-trimming-skills-added-2026-12-04) | Measuring a skill's effect with paired trials (ACES, NVIDIA SkillEvaluator) and trimming skills to save tokens (EfficientSkill); results are the authors' own | non-cc |
+| [CC-community-skills-landscape.md § GoogleChrome/modern-web-guidance](../cc-community/CC-community-skills-landscape.md#googlechromemodern-web-guidance) | Modern Web Guidance (stewarded by the Chrome, Edge, Firefox and MDN teams): skills that steer coding agents from legacy web patterns to current ones; also an npm package | cc-community |
 
 Related hubs: [plugins.md](plugins.md), [harness.md](harness.md).
