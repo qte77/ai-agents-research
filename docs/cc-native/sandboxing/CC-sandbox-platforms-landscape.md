@@ -34,6 +34,17 @@ environments — from self-hosted open-source to managed cloud services.
 | **Pricing** | Free (with CC) | Free | Free (self-hosted) | Per-second (BYOC available, unverified) | $0.0385/CPU-hr, $0.021875/GB-hr; warm and cold Sprites not billed for compute (checked 2026-11-26) | Usage-based |
 | **GPU support** | N/A | N/A | Via K8s | No | No (CPU-only; use Fly Machines for GPU) | Yes |
 
+### Agent Substrate (Google, CNCF Sandbox)
+
+Not to be confused with this corpus's [Agent Substrate Rubric](../../sdlc-lcm/agent-substrate-rubric.md), which scores memory, context and harness artifacts.
+
+Not a column above because its model differs (stateful "actors" on Kubernetes, not per-session sandboxes). [agent-substrate/substrate][substrate-gh]: Apache-2.0 (repo licence field), 8,768★, v1.0.1 on 2026-11-20 (`gh api`, read 2026-12-04). The [Google Open Source blog][substrate-blog] (2026-11-05) says Google Cloud is donating Agent Substrate and gVisor to the CNCF in Sandbox status.
+
+- **Isolation (README, documented).** Every actor runs in a gVisor (`runsc`) or Cloud Hypervisor microVM sandbox; plain Linux containers are not supported. Default-deny networking, a per-actor SPIFFE X.509 identity, and an egress gateway that injects credentials so the sandbox holds none; the gateway is replaceable with your own policy engine (read 2026-12-04).
+- **Statefulness.** Many stateful actors are multiplexed onto a pool of warm workers, and idle actors are snapshotted (README, read 2026-12-04).
+- **Hosts** Claude Code, Codex, ADK, LangChain and sandboxed MCP servers per the README; [kagent](../../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md) runs on it.
+- **Vendor performance claims, not independently reproduced:** "10x higher density than standard containers" and 10x-30x oversubscription (README, read 2026-12-04).
+
 ## Platform Details
 
 ### CC Built-in Sandboxing
@@ -280,6 +291,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 ## References
 
+- [Agent Substrate (GitHub)][substrate-gh]
+- [Google Open Source blog: sandboxing untrusted AI agents][substrate-blog]
 - [Blaxel][blaxel]
 - [Blaxel pricing][blaxel-pricing]
 - [sandstorm, formerly forkd (GitHub)][forkd]
@@ -320,3 +333,5 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [monty-docs]: https://pydantic.dev/docs/monty/limitations/
 [northflank]: https://northflank.com/blog/best-sandboxes-for-coding-agents
 [koyeb]: https://www.koyeb.com/blog/top-sandbox-code-execution-platforms-for-ai-code-execution-2026
+[substrate-gh]: https://github.com/agent-substrate/substrate
+[substrate-blog]: https://opensource.googleblog.com/2026/11/sandboxing-untrusted-ai-agents-at-scale.html

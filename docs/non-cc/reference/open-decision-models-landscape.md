@@ -2,7 +2,7 @@
 title: Open Decision Models Landscape — Community Jev Alternatives, Training, Serving and Tools
 purpose: "Open-weight and research Jev alternatives, training and serving your own decision model, and tools built on Jev, scored against the agent substrate rubric."
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-11
 status: assess
 ---
@@ -613,10 +613,19 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [micro-language-models-landscape.md](micro-language-models-landscape.md) — small models a
   harness runs next to a large one
 
+## Serving engine: Flide
+
+**Flide** ([repo][flide] · [arXiv 2610.42148][flide-paper]; Apache-2.0 per its `LICENSE`, 593 stars, pushed 2026-12-02, `gh api`, read 2026-12-04; v0.2.2, 2026-12-01) is a self-hosted inference engine for decision models that serves the `/v1/systemone` API on NVIDIA, AMD Instinct and Apple silicon (MLX). Its idea, "exact state forking": several yes/no or multiple-choice questions about one input share a single processed state, and each is answered in one forward pass. The README and paper abstract claim each answer equals what the model gives when asked alone in exact arithmetic (paper: submitted 2026-10-30; the abstract page lists no code link, only the project page flide.org). The paper also reports resuming growing agent histories from earlier checkpoints.
+
+**Numbers are vendor-reported and not one comparison.** The abstract and README headline "up to 9.5 times faster than vLLM and SGLang" names no model or hardware. The README's per-model table is median per-request latency on one NVIDIA H200, with the baseline being the engine each model ships with (the faster of vLLM and SGLang for chat models, SGLang for Qwen2.5, a model-specific engine for OneJev), and several rows near 1x (for example Turion at 1.0x to 1.1x); some models ran with `--quantize fp8` (read 2026-12-04). The one worked example: OneJev1.6-0.8B on one H200 took 10.0 ms for a single email and 28 s for 10,000 emails (README). We have not reproduced any of it.
+
+No rubric row: a serving engine over existing decision models, not a new architecture, the same reasoning applied to the servers above.
+
 ## Sources
 
 | Source | Content |
 |---|---|
+| [Flide][flide] · [paper][flide-paper] | README, LICENSE, releases via `gh api`; arXiv abstract page; read 2026-12-04 |
 | [Unsloth decision-model example notebook][unsloth-decision-notebook] | `FastDecisionModel`/`DecisionTrainer` usage, 4-bit+LoRA setup, `calibrate()`/`predict()` shapes, reported accuracy/ECE numbers, LGPL-3.0 notebook license, dead guide link; fetched 2026-10-11 |
 | [Unsloth guide — train your own decision model][unsloth-decision-guide] | "Same design as Cloudflare's Clef" framing, supported base models, 3,000-row accuracy table, training hardware/time, `UNSLOTH_SYSTEMONE_MODEL` serving; fetched 2026-10-11 |
 | [Unsloth docs — Laya/Jev-API local serving][unsloth-decision-laya-serving] | `/v1/systemone` local endpoint, model-name aliases, `typesafe-sdk` config via `TYPESAFE_BASE_URL`; fetched 2026-10-11 |
@@ -694,3 +703,5 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [vegaml]: https://github.com/NandhaKishorM/vegaml
 [ontosmith]: https://github.com/Dongbumlee/ontosmith
 [edgextract]: https://github.com/raphaelmansuy/edgextract
+[flide]: https://github.com/OmniJev/Flide
+[flide-paper]: https://arxiv.org/abs/2610.42148

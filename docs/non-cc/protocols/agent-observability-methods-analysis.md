@@ -2,7 +2,7 @@
 title: "Agent Observability Methods Analysis"
 purpose: Technical analysis of 18 observability platforms and five primary tracing patterns for AI agent behavior.
 created: 2025-08-24
-updated: 2026-11-26
+updated: 2026-12-04
 validated_links_on: 2026-09-24
 status: assess
 ---
@@ -405,6 +405,10 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 
 **License**: Proprietary SaaS (cloud), Enterprise license (self-hosted)
 
+**Remote MCP server (read 2026-12-04).** The standalone [logfire-mcp repo][lf-mcp-repo] (stdio server, MIT, last release v0.9.0 on 2026-07-13) is retired in its README, which says the repository is archived and the stdio server is no longer updated in favour of a remote one (GitHub's archived flag was not set, read 2026-12-04). The [remote server docs][lf-mcp-docs] give regional endpoints (`logfire-us` and `logfire-eu` `.pydantic.dev/mcp`, or `<self-hosted instance>/mcp`), browser OAuth by default, or an API key with at least `project:read` as a Bearer token. Tool families listed: SQL query and schema, projects and auth context, dashboards (with version history), alerts and notification channels, exception issue tracking, managed variables (feature flags), a local-dev telemetry bootstrap, and agent feedback to Pydantic (Enterprise and self-hosted, where the organisation allows). Org admins can restrict every external MCP client to read-only tools.
+
+**Coding-harness tracing.** A [Pydantic article][lf-harness] by Duncan McKinnon (2026-11-13) describes tracing coding harnesses (its cost chart covers Claude Code, Codex, Cursor and Copilot) into Logfire, then having an agent query those traces through the MCP server to build dashboards, mine repeated errors for skills and run harness or model experiments. It reports roughly $132 for one example pipeline (review-fix $43.30, review $36.80); these are the vendor's own figures from one example run, not a benchmark. The article's reviewer comparison was not used here.
+
 **Primary Sources**:
 
 - [Pydantic Logfire Documentation](https://logfire.pydantic.dev/)
@@ -642,7 +646,12 @@ Each of the 18 platforms cites its official docs/repo inline across the five tra
 
 Design-stance sources: [ai-that-works ep. #64, "agent observability" (2026-07-07)][aiw-obs] (practitioner talk, a conversation rather than shipped code); [OpenTelemetry: handling sensitive data][otel-sensitive]; [OpenTelemetry common specification (attributes)][otel-common].
 
+Logfire MCP sources (read 2026-12-04): [remote MCP server guide][lf-mcp-docs] (endpoints, auth, tool families, read-only admin option), [pydantic/logfire-mcp][lf-mcp-repo] (archived stdio server, MIT, v0.9.0 2026-07-13, `gh api`) and the [coding-harness tracing article][lf-harness] (2026-11-13).
+
 [aiw-obs]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-07-07-agent-observability
 [otel-sensitive]: https://opentelemetry.io/docs/security/handling-sensitive-data/
 [otel-common]: https://opentelemetry.io/docs/specs/otel/common/
 [otel-invoke-agent]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-invoke-agent.md
+[lf-mcp-docs]: https://pydantic.dev/docs/logfire/guides/mcp-server/
+[lf-mcp-repo]: https://github.com/pydantic/logfire-mcp
+[lf-harness]: https://pydantic.dev/articles/coding-harness-tracing

@@ -9,7 +9,7 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 |---|---|---|
 | [agent-evaluation-metrics-landscape.md § Judge Calibration, Trace Evals and Eval Statistics](../sdlc-lcm/agent-evaluation-metrics-landscape.md#judge-calibration-trace-evals-and-eval-statistics) | Judge bias and drift, trace and process grading, error bars, pass@k vs pass^k, Inspect AI | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Verifiable rewards (RLVR)](../sdlc-lcm/agent-evaluation-metrics-landscape.md#verifiable-rewards-rlvr) | Where RLVR comes from (Tulu 3), the training papers built on it, and the eval-side lesson that needs no training: grade with a deterministic check where one exists | sdlc-lcm |
-| [agent-evaluation-metrics-landscape.md § Update-regression gate](../sdlc-lcm/agent-evaluation-metrics-landscape.md#update-regression-gate) | Adopt a self-edit to an agent's instructions only if replayed cases show no safety regression (Safe Personal RSI) | sdlc-lcm |
+| [agent-evaluation-metrics-landscape.md § Update-regression gate](../sdlc-lcm/agent-evaluation-metrics-landscape.md#update-regression-gate) | Adopt a self-edit to an agent's instructions only if replayed cases show no safety regression (Safe Personal RSI); TRUST, a statistical variant for self-edited harnesses | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Long-Horizon Task Persistence](../sdlc-lcm/agent-evaluation-metrics-landscape.md#long-horizon-task-persistence-long-transduction) | Long-Transduction diagnostic: accuracy across context length (4K to 128K), input format and task complexity on synthetic tasks (arXiv 2609.38712) | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Code Erosion and Verbosity (SlopCodeBench)](../sdlc-lcm/agent-evaluation-metrics-landscape.md#code-erosion-and-verbosity-slopcodebench) | Multi-checkpoint coding benchmark: strict pass rate plus code-erosion and verbosity metrics | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Code Necessity](../sdlc-lcm/agent-evaluation-metrics-landscape.md#code-necessity-unneeded-edits-in-agent-patches) | How much of a coding agent's patch is needed: unneeded edits measured by reverting each unit against the task's tests (arXiv 2611.34875) | sdlc-lcm |
@@ -17,16 +17,20 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 | [evaluation-data-resources-landscape.md § Why This Catalog Exists: EDD as Methodology](../sdlc-lcm/evaluation-data-resources-landscape.md#why-this-catalog-exists-edd-as-methodology) | Eval-driven development; `/claude-api build-eval` and `/claude-api hillclimb` | sdlc-lcm |
 | [evaluation-data-resources-landscape.md § 1. Evaluation & Testing Frameworks](../sdlc-lcm/evaluation-data-resources-landscape.md#1-evaluation--testing-frameworks) | Eval and testing frameworks, LiteLLM `agent_eval` (preview) among them | sdlc-lcm |
 | [test-eval-driven-development-landscape.md](../sdlc-lcm/test-eval-driven-development-landscape.md) | TDD, BDD (Gherkin, Cucumber), property-based testing (Hypothesis) and eval-driven development compared; EDDOps; tripwire tests and evals, mutation testing | sdlc-lcm |
+| [test-eval-driven-development-landscape.md § How Agents Use Them](../sdlc-lcm/test-eval-driven-development-landscape.md#how-agents-use-them) | CrewAI's `crewai eval` beta: scores the last traced run and writes a brief a coding agent can act on (vendor blog) | sdlc-lcm |
 | [CC-output-verification-analysis.md § No first-party eval runner → DIY](../cc-native/agents-skills/CC-output-verification-analysis.md#no-first-party-eval-runner--diy) | Claude Code ships no eval runner; what to build instead | cc-native |
 | [agentic-legacy-migration-validation-analysis.md](../sdlc-lcm/agentic-legacy-migration-validation-analysis.md) | American Express's agentic test synthesis for validating COBOL-to-Java migrations; shadow comparison of old and new code as the oracle (Anthropic's Messages API move to Rust, GitHub Scientist) | sdlc-lcm |
 | [agent-silent-failure-taxonomy-analysis.md](../sdlc-lcm/agent-silent-failure-taxonomy-analysis.md) | A five-class taxonomy of silent failures from an 8-week production case study | sdlc-lcm |
+| [agent-silent-failure-taxonomy-analysis.md § MANDATE](../sdlc-lcm/agent-silent-failure-taxonomy-analysis.md#mandate-the-users-view-of-delegation-failures-added-2026-12-04) | MANDATE (arXiv 2610.34748): delegation failures as users report them, clustered from public posts | sdlc-lcm |
 | [automata-agent-traces-analysis.md](../sdlc-lcm/automata-agent-traces-analysis.md) | Finite-state machines rebuilt from agent traces to predict failures and audit behaviour | sdlc-lcm |
+| [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | Turning a utility benchmark into an indirect-prompt-injection suite so a defense is scored on attack success and utility cost (MetaPI, self-reported) | sdlc-lcm |
 
 ## Benchmark catalogue and validity
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [evaluation-data-resources-landscape.md § 2. Benchmarks](../sdlc-lcm/evaluation-data-resources-landscape.md#2-benchmarks) | Benchmarks by domain; dated status table, validity audits, contamination detection, cyber benchmarks; Singularity-Bench (arXiv 2611.16591: agents building agents, Harbor reward hacking, the Breakwater extension; author-run); SWE-sweep (autonomous bug discovery, review-only licence) and FDE-Gym (forward-deployed engineering, arXiv 2610.22350) | sdlc-lcm |
+| [research-agents-landscape.md § Mapping to the CC `/deep-research` Harness](../non-cc/knowledge-management/research-agents-landscape.md#mapping-to-the-cc-deep-research-harness) | Agent4Sci (arXiv 2610.28763): a testbed measuring how far agents get on 20 scientific ML benchmarks | non-cc |
 | [mas-benchmarking-best-practices.md § 3.2 Trust & Validation](../sdlc-lcm/mas-benchmarking-best-practices.md#32-trust--validation) | Why benchmark scores can mislead: dataset bias and trust issues | sdlc-lcm |
 
 ## Building and maintaining a benchmark
@@ -49,6 +53,7 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 | [CC-memory-tooling-landscape.md § Benchmarks](../cc-community/CC-memory-tooling-landscape.md#benchmarks) | Memory benchmarks (LongMemEval) | cc-community |
 | [CC-skills-adoption-analysis.md § Does Skill Injection Help? (WebDev-Skills-Bench)](../cc-native/agents-skills/CC-skills-adoption-analysis.md#does-skill-injection-help-webdev-skills-bench) | Whether injecting skills helps, per WebDev-Skills-Bench | cc-native |
 | [fm-bench-analysis.md](../sdlc-lcm/fm-bench-analysis.md) | FM-Bench: long-horizon management with competing agents | sdlc-lcm |
+| [mas-benchmarking-best-practices.md § Wet-lab protocol references](../sdlc-lcm/mas-benchmarking-best-practices.md#wet-lab-protocol-references) | Wet-lab benchmarks, including OpenAI's vendor-reported BioBasicsBench (100 data-interpretation tasks, no dataset link) | sdlc-lcm |
 
 ## Harness and agent comparisons
 
