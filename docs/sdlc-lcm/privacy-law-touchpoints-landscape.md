@@ -2,8 +2,8 @@
 title: Privacy Law Touchpoints for Agent Systems (GDPR, UK GDPR, CCPA, PIPEDA, Quebec)
 purpose: Map of what five privacy regimes require, and where those duties touch memory, logs, model-provider data use, transfers, automated decisions and scraping in this knowledge base.
 created: 2026-11-27
-updated: 2026-11-27
-validated_links_on: 2026-11-27
+updated: 2026-12-04
+validated_links_on: 2026-12-04
 status: assess
 ---
 
@@ -97,6 +97,36 @@ All items are **our synthesis**; each points at the obligations cited above.
 - **UK divergence.** DUAA created UK-only text (Arts. 22A-22C, 44A, 45B, a recognised-legitimate-interest basis),
   so a design checked against the EU GDPR is not automatically checked against the UK one.
 
+## Worked example: the personal knowledge graph an OS builds
+
+[iKnow][iknow] (8rank; Apache-2.0; 700 stars, last push 2026-11-08, `gh api` 2026-12-04) is a local web app
+that opens the knowledge graph macOS keeps about its user: people, how the system decided they relate to the
+user, who the user writes to, faces that recur in photos, and likely places. It shows which entries the store
+recorded and which it inferred ([README][iknow], read 2026-12-04). What the store holds comes from the authors'
+own reverse engineering, set out in their [write-up][iknow-writeup]; Apple has not documented it. The README
+says iKnow is fully LLM-generated and may not be fully accurate, and that it was tested on macOS 26.6.2, 26.7.1
+and 27.0.1 only.
+
+Four ideas carry over to agent systems. The applications are **our synthesis**:
+
+- **Recorded versus inferred.** A store that mixes what it observed with what a model guessed (here, scored
+  guesses about who is family) is profiling, and the people scored never agreed to it. An access request
+  (GDPR Art. 15) only helps if the two kinds are told apart. Agent memory that writes inferences
+  ([memory hub](../_topics/memory.md)) has the same need: label each fact with where it came from.
+- **Provider consent before reading.** The repo ships a [manual for coding agents][iknow-manual] that have a
+  shell on the Mac. Before reading any row, the agent must name its model and provider, tell the owner that
+  what it reads goes to that provider, and wait for an explicit yes; it asks again when the model or provider
+  changes, and the README adds that it reads only what each question needs. This is the "model-provider data
+  use" and "cross-border transfer" rows above, applied at the moment local personal data enters a hosted
+  model's context.
+- **Exposure of a local viewer.** The server binds 127.0.0.1 only, refuses requests without a random token
+  issued at each start, blocks off-machine fetches with a Content-Security-Policy, opens every database
+  read-only and writes nothing. The README says this is not a sandbox: a program running as the same user can
+  still reach it. Local agent dashboards and MCP servers face the same choices.
+- **OS grants belong to the host app.** macOS grants Full Disk Access to the terminal or editor, so the grant
+  covers every program started from it, an agent included; the README tells users to switch it off after use.
+  CC's iMessage channel needs the same grant ([CC channels](../cc-native/plugins-ecosystem/CC-channels-analysis.md)).
+
 ## Not verified
 
 - **Quebec Law 25 (all cells).** The Act respecting the protection of personal information in the private
@@ -128,6 +158,8 @@ All items are **our synthesis**; each points at the obligations cited above.
 | [California Attorney General, CCPA][oag] | Pointer page, lags the statute on rulemaking (read 2026-11-27) |
 | [PIPEDA, Justice Laws Website][pipeda] | ss. 4, 10.1, 10.3, 28; Schedule 1 clauses 4.1.3, 4.5.3, 4.9 (read 2026-11-27) |
 | [OPC annual report 2024-2025][opc-ar] | C-27 status (read 2026-11-27) |
+| [iKnow repo][iknow], [agent manual][iknow-manual] | Viewer design, permissions, agent consent step (read 2026-12-04) |
+| [iKnow write-up][iknow-writeup] | The authors' account of the macOS knowledge graph; not read in full |
 | LégisQuébec P-39.1, CAI, parl.ca LEGISinfo C-27, cppa.ca.gov | Unreadable on 2026-11-27 (502, 429, 403, 403); plain text, not linked |
 
 [gdpr]: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679
@@ -136,3 +168,6 @@ All items are **our synthesis**; each points at the obligations cited above.
 [oag]: https://www.oag.ca.gov/privacy/ccpa
 [pipeda]: https://laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html
 [opc-ar]: https://www.priv.gc.ca/en/opc-actions-and-decisions/ar_index/202425/ar_202425/
+[iknow]: https://github.com/8rank/iKnow
+[iknow-manual]: https://github.com/8rank/iKnow/blob/main/MANUAL_FOR_YOUR_AGENT.md
+[iknow-writeup]: https://8rank.ai/game/apple-intelligence-personal-knowledge-graph
