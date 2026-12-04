@@ -220,7 +220,7 @@ as a paid server behind a gRPC stream ("Commercial Support").
 **When to use**: Short model-written scripts that only call host-provided functions, where
 container or microVM start-up dominates. It is not a substitute for the platforms above when
 the agent needs a full OS, arbitrary packages or a shell; its isolation claim comes from the
-vendor's README and security-model page, not an independent audit.
+vendor's README, not an independent audit.
 
 ## Ephemeral vs Stateful: The Core Tradeoff
 

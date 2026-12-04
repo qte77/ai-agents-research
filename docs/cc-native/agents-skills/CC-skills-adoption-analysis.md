@@ -397,9 +397,9 @@ account, grew from 1 skill in October 2025 to more than 5,000 (its chart shows 5
 November 2026), with agents invoking skills more than 1 million times in one month and
 about 100 skills enabled for everyone (read 2026-12-04). Always-loaded skill metadata is
 about 100 tokens per skill, against 50,000 to 70,000 tokens of tool definitions once more
-than 100 MCP tools are connected. The post's code-mode chart compares 1.4M tokens for an
+than 100 tools are connected. The post's code-mode chart compares 1.4M tokens for an
 installed tool server with 900 for a 50-row query; the post labels those token counts as
-its own estimates. On evaluation, Uber reports blind-judge comparisons in which its
+its own estimates. On evaluation, Uber reports comparisons in which its
 warehouse-query skill won 87% of comparisons and a change to a tracing skill cut its cost
 per invocation by 46%. All figures are Uber-reported, from one company's workload, and
 not independently reproduced; they show what a large internal marketplace looked like, not

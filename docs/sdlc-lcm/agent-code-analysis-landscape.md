@@ -244,9 +244,9 @@ See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents
   (`likec4 mcp`, or `npx -y @likec4/mcp`) lets an agent query the architecture model by
   natural language: browse and search elements, find direct and indirect relationships and
   upstream or downstream paths, and assess removal impact. A separate Agent Skills package
-  teaches assistants the DSL syntax. It reads the hand-written model, not the code, so it
-  answers "what does the model say", not "what does the code do" (documented in the vendor's
-  MCP page; read 2026-12-04).
+  teaches assistants the DSL syntax (both documented on the vendor's MCP page; read
+  2026-12-04). The tools query the elements and relationships declared in the LikeC4 model, so
+  answers reflect what the model declares, which may differ from the code.
 
 ## 4. CI-Forge Integration (verified first-party)
 
