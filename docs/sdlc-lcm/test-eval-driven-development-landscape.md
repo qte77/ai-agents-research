@@ -3,7 +3,7 @@ title: Test- and Eval-Driven Development Landscape (TDD, BDD, PBT, EDD, Tripwire
 purpose: Compares the write-the-check-first practices (TDD, BDD, property-based testing, EDD) and the tripwire tests and evals that guard them, with first-party sources and how coding agents use each.
 status: assess
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-04
 validated_links_on: 2026-11-27
 ---
 
@@ -208,6 +208,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
   `/claude-api build-eval` and `hillclimb` are documented there as EDD loops inside Claude Code. For checks that must
   hold when the verifier is itself probabilistic, see
   [agent-probabilistic-verification-analysis.md](agent-probabilistic-verification-analysis.md).
+- **Eval output written for coding agents.** CrewAI's [`crewai eval` beta][crewai-evals] is described by its vendor as an experimental open-source CLI that scores the most recent traced crew or Flow run, names the failing role or step, and writes a structured markdown brief plus a non-zero exit code so Claude Code, Codex or CI can decide to iterate or revert (vendor blog, read 2026-12-04; the blog states no date and no licence, and humans still review the resulting changes). The code is in the MIT-licensed `crewAIInc/crewAI` repository (`lib/cli`, an `experimental` eval module; `gh api` read 2026-12-04); no result showing the loop improves agents was read.
 
 ## Not Included
 
@@ -237,6 +238,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 | [Hypothesis docs][hyp-docs], [site][hyp-site], [articles][hyp-articles] | PBT definition, agent-written tests |
 | [Stryker][stryker], [PIT][pit], [mutmut][mutmut] | Mutation testing |
 | [OpenAI Agents SDK guardrails][oai-guardrails] | Guardrail tripwires |
+| [CrewAI Evals beta][crewai-evals] | Vendor blog: experimental `crewai eval` CLI, agent-readable brief, exit code (read 2026-12-04) |
 
 [sdd]: ../non-cc/frameworks/spec-driven-frameworks-landscape.md
 [oai-guard]: ../non-cc/frameworks/openai-agents-sdk-analysis.md#guardrails
@@ -257,3 +259,4 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 [pit]: https://pitest.org/
 [mutmut]: https://mutmut.readthedocs.io/en/latest/
 [oai-guardrails]: https://openai.github.io/openai-agents-python/guardrails/
+[crewai-evals]: https://www.crewai.com/blog/crewai-evals-beta-built-for-claude-code-codex-and-antigravity-first
