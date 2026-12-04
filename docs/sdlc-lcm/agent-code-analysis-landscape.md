@@ -116,9 +116,9 @@ and Wiz products keep running on AWS, Azure and Oracle Cloud. Its first-party pa
 - **Wiz Code** ([product page][wiz-code]) lists SAST and AI-SAST, SCA and SBOM, infrastructure-as-code
   scanning, secrets scanning, DSPM in code, malware scanning, code and CI/CD security posture, and AppSec
   posture management (ASPM) under one policy "from commit to runtime". It ties code findings to the
-  running cloud resources ("code to cloud") and says developers get "AI generated fixes". An "MCP Server"
-  tile appears among its developer integrations, with no further detail. The page carries no GA or beta
-  label.
+  running cloud resources ("code to cloud") and says developers get "AI generated fixes". "MCP Server"
+  appears only as a label in a product screenshot, with no further detail. The page carries no GA or
+  beta label.
 - **Wiz MCP server**: the [launch post][wiz-mcp] (2025-04-21) announced it in preview for customers, with
   issue analysis and fixes opened in Cursor or another IDE; its current status is not stated first-party.
   A [later post][wiz-win-mcp] (2026-09-22) says the WIN partners endpoint of the Wiz MCP is GA and that
