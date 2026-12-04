@@ -51,6 +51,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [microsoft-mxc-analysis.md](../non-cc/infrastructure/microsoft-mxc-analysis.md) | Microsoft MXC: policy-driven sandbox SDK for agent-generated code | non-cc |
 | [CC-sandbox-bwrap-host-quirks.md](../cc-native/sandboxing/CC-sandbox-bwrap-host-quirks.md) | bwrap friction on Linux: dotfile leakage, AppArmor user-namespace prerequisites | cc-native |
 | [CC-sandbox-codespaces-friction.md](../cc-native/sandboxing/CC-sandbox-codespaces-friction.md) | Sandbox friction in Codespaces and devcontainers, with mitigations | cc-native |
+| [CC-sandbox-platforms-landscape.md § Agent Substrate](../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#agent-substrate-google-cncf-sandbox) | Google's Agent Substrate (CNCF Sandbox): stateful agent actors in gVisor or microVM sandboxes; density figures are vendor claims | cc-native |
 
 ## Vulnerability discovery and offensive agents
 
