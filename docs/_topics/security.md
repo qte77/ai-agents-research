@@ -26,6 +26,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [browser-agents-landscape.md § Safety: prompt injection from web content](../non-cc/agents/browser-agents-landscape.md#safety-prompt-injection-from-web-content) | Prompt injection from web content for browser agents; OpenCLI plugins and adapters run with the user's logged-in sessions | non-cc |
 | [computer-use-agents-landscape.md § Safety](../non-cc/agents/computer-use-agents-landscape.md#safety) | Computer-use safety guidance | non-cc |
 | [detokenization-leaks-analysis.md](../sdlc-lcm/detokenization-leaks-analysis.md) | Cache-timing side channel that reconstructs local LLM output | sdlc-lcm |
+| [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | MetaPI: indirect-prompt-injection suites built from utility benchmarks, scoring defenses on utility cost as well as attack success | sdlc-lcm |
 
 ## Guardrails and permissions
 
