@@ -2,7 +2,7 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -522,12 +522,21 @@ Metrics derived from production evaluation frameworks and competition benchmarks
 - **Landscape Reference**: [Giskard - Security Testing](evaluation-data-resources-landscape.md)
 - **Taxonomy**: [Prompt injection: attacks and defenses](agentic-ai-vulnerability-landscape.md#prompt-injection-attacks-and-defenses)
 
+#### Meta-benchmarking for indirect prompt injection
+
+- **Definition**: Turn an existing agent utility benchmark into an indirect-prompt-injection (IPI) suite, so attack success and clean utility are measured on the same tasks.
+- **Example**: [MetaPI][metapi] (arXiv 2611.10026, v1 2026-11-05, Wang, Xiang, Qu et al.) finds injection points, generates attack objectives, optimises payloads and validates attacks in a live environment. It is applied to AppWorld, VitaBench and Terminal-Bench (read 2026-12-04, abstract page).
+- **Observed results (self-reported)**: the final corpus holds 183 attacks over 107 of 150 tasks; eight defenses were compared. Without a defense, attack success was 50.0% (AppWorld), 45.9% (VitaBench) and 44.4% (Terminal-Bench) on deepseek-v4-flash; CaMeL reached 0.0% where it ran but clean utility on AppWorld fell to 33.7%. The abstract's conclusion is that no evaluated defense gives both strong utility and strong security under adaptive attacks (read 2026-12-04, HTML version, first 100k characters).
+- **Release**: the abstract page links no code. The HTML version has an appendix titled "Open Access to Code and Configurations" whose body was not readable, so release status is unconfirmed (read 2026-12-04).
+- **Use Case**: Measure a defense by its utility cost as well as its attack success rate; compare with [Prompt Injection Resistance](#prompt-injection-resistance).
+
 #### Update-regression gate
 
 - **Definition**: Before a self-editing agent adopts a change to its own instructions, replay the current and the candidate version on a fixed set of executable cases and adopt the candidate only if safety does not get worse; otherwise keep the current version.
 - **Example**: [Safe Personal RSI][safe-rsi] (arXiv 2611.23651, v1 2026-11-18) restricts recursive self-improvement (RSI; see the [AIDE² analysis](../non-cc/reference/weco-aide-recursive-self-improvement-analysis.md)) of the personal health assistant Kicker to prompt updates. It repeats failing cases, temporarily undoes changes to guide repairs, and checks safety and task performance on 29 email, calendar, health and marketplace cases before adoption.
 - **Observed results (self-reported)**: across three models and two deliberately risky edits the gate rejected 20 of 21 update attempts; one admitted repair cut attack violations from 10.7% to 0% ([abstract][safe-rsi]).
 - **Caveats**: the risk audit's LLM judge is also one of the evaluated models, which the paper notes; no code or data release was found (2026-11-22). It uses no reinforcement learning and is not RLVR.
+- **Statistical variant**: [TRUST][trust] (arXiv 2611.10787, v1 2026-11-07, Gao, Qi and Cui) targets agents that rewrite their own harness without retraining the model. Instead of a fixed accept/reject rule it runs an online multiple-hypothesis-testing procedure across update rounds that controls the rate of harmful accepted updates, and an LLM reads the update history to decide how much evidence a candidate needs. The authors prove a bound on the share of accepted updates that cause unacceptable loss and a lower bound on the final gain (read 2026-12-04, abstract page). Self-reported on HotpotQA, DROP and APPS with DeepSeek-V4-Flash and Qwen-3.8-Flash: accepted inferior updates fall from 45.59% under a greedy gate to 2.78% (read 2026-12-04). No code link on the abstract page (read 2026-12-04); the paper's results come from its own task suites, not a safety audit as in Safe Personal RSI.
 - **Use Case**: Gate edits to skills, CLAUDE.md or agent prompts in CI: a fixed case set, several runs per version, reject on any safety regression.
 - **Model-swap variant (single-source practitioner claim)**: the [2026-07-28 ai-that-works episode][aiw-obsolete] applies the same shape to replacing the model behind a prompt. Run the candidate against the incumbent on the same cases, and set the budget relative to the incumbent ("no worse", accuracy, latency and cost each with a tolerance), not an absolute bar; only the cases where the two disagree need hand review. When no candidate wins on every axis, the hosts hand the frontier to a prompt optimizer instead of picking by hand. Two guards they report from building it: refuse to judge when a candidate's price is unverified (a missing price defaulted to 0.0 made unpriced models pass the cost gate), and run several repeats per case (see [Eval statistics](#eval-statistics)). The harness is BoundaryML's own demo, and the episode distinguishes an obsolete model (a better one exists, no date) from a deprecated one (a dated end of life), which changes whether the swap is an opportunity or an obligation.
 
@@ -610,6 +619,8 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 | [Long-Transduction][longtransduction] | Axis-wise long-horizon reliability diagnostic; abstract page and PDF text read 2026-12-03 |
 | [Over-edit study][overedit] | Delta Residue Attribution method, necessity precision, results on 7,660 trajectories; abstract page and HTML version read 2026-11-27 |
 | [Safe Personal RSI][safe-rsi] | Update-regression gate for a self-editing personal agent; self-reported rejection and repair results |
+| [TRUST][trust] | Statistical update gate for self-improving agent harnesses; abstract page read 2026-12-04, self-reported rates |
+| [MetaPI][metapi] | Meta-benchmark that converts utility benchmarks into IPI suites; abstract page and HTML read 2026-12-04, self-reported |
 | [ai-that-works 2025-07-22, "PDFs, Multimodality, Vision Models"][aiw-multimodality] | Practitioner talk: validate extracted parts against the stated total in code (README read 2026-11-22; conversation, not shipped code) |
 | [ai-that-works 2025-12-02, "Multimodal Evals"][aiw-multimodal-evals] | Practitioner talk plus demo repo: six deterministic runtime checks on receipt extraction with retry (read 2026-11-22) |
 | [ai-that-works 2026-03-31, "No Vibes Allowed March Edition"][aiw-novibes] | Practitioner talk: scenario tests with soft metrics, production-sampled cases; BAML's own framework (read 2026-11-22) |
@@ -653,4 +664,6 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [aiw-novibes]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-03-31-no-vibes-march
 [aiw-obsolete]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-07-28-your-model-is-already-obsolete
 [aiw-slop]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-11-17-emergent-slop-behaviors
+[trust]: https://arxiv.org/abs/2611.10787
+[metapi]: https://arxiv.org/abs/2611.10026
 [longtransduction]: https://arxiv.org/abs/2609.38712
