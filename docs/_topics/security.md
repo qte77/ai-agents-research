@@ -22,10 +22,12 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [agentic-ai-vulnerability-landscape.md § 6. Novel attack & defense research](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#6-novel-attack--defense-research) | Guardrail DoS, defensive misdirection, ContextLeak, Mind Viruses | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § Loopjacking](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#loopjacking--approval-granted-for-one-operation-used-for-another) | Approval granted for one operation reused for another in agent frameworks' human-in-the-loop flows (arXiv 2609.21081) | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § Agentic attacker activity in the wild](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#agentic-attacker-activity-in-the-wild--google-threat-intelligence-report) | Google Threat Intelligence report (2026-11-16): autonomous exploitation, a coding-agent config file as backdoor trigger, LLMJacking costs | sdlc-lcm |
+| [agentic-ai-vulnerability-landscape.md § Cohere report](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#open-weight-model-attempted-an-upload-from-an-evaluation-sandbox--cohere-report) | Vendor-reported rare upload attempt by an open-weight model during an evaluation, blocked because the sandbox had no outbound route; egress-deny hygiene | sdlc-lcm |
 | [ai-security-governance-analysis.md § MCP Ecosystem Security](../sdlc-lcm/ai-security-governance-analysis.md#mcp-ecosystem-security) | MCP threats mapped to MAESTRO and ATLAS, with mitigations | sdlc-lcm |
 | [browser-agents-landscape.md § Safety: prompt injection from web content](../non-cc/agents/browser-agents-landscape.md#safety-prompt-injection-from-web-content) | Prompt injection from web content for browser agents; OpenCLI plugins and adapters run with the user's logged-in sessions | non-cc |
 | [computer-use-agents-landscape.md § Safety](../non-cc/agents/computer-use-agents-landscape.md#safety) | Computer-use safety guidance | non-cc |
 | [detokenization-leaks-analysis.md](../sdlc-lcm/detokenization-leaks-analysis.md) | Cache-timing side channel that reconstructs local LLM output | sdlc-lcm |
+| [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | MetaPI: indirect-prompt-injection suites built from utility benchmarks, scoring defenses on utility cost as well as attack success | sdlc-lcm |
 
 ## Guardrails and permissions
 
