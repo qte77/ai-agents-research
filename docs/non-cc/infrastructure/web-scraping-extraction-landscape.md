@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-09
 status: reference
 ---
@@ -150,6 +150,7 @@ Prices read from each vendor's pricing page on **2026-11-18**; they change often
 | [SerpAPI](https://serpapi.com/pricing) | 250 searches/mo | $25 (Starter, $25 for 1K), $7.25 at 100K, about $3.75 (Cloud 1M, $3,750 for 1M) | Multi-engine (Google, Bing, Baidu, Yandex) |
 | [Brave Search](https://brave.com/search/api/) | $5 credit/mo (page headline also says "up to $20") | $5 (Search plan); Answers plan $4 plus token fees | Own search index (page count not stated on the cited page; Brave's own pages give differing figures); privacy-focused |
 | [SearXNG](https://github.com/searxng/searxng) | Self-hosted | Free (AGPL-3.0) | Self-hostable metasearch; docs say "261 search engines of which 80 are enabled by default" ([SearXNG docs](https://docs.searxng.org/user/configured_engines.html), checked 2026-11-26); no API keys |
+| [Keenable][keenable-site] | 100K requests/mo free key, no card (vendor page, read 2026-12-04) | $4 per 1K after the free allowance (vendor blog, read 2026-12-04) | Closed service with its own crawler, index and ranking (vendor description). **Vendor claims, not independently checked**: its 1.0 post says dynamic snippets cut token use on research tasks by 50% (no method given) and ranks #1 on the Artificial Analysis Search Index and on NEEDLE, which is Keenable's own benchmark ([blog, 2026-11-12][keenable-blog], read 2026-12-04). No independent adoption evidence read; kept pending lead decision under the pruning rule |
 
 Notes: Serper's table lists credits per plan; we read one credit as one query (the excerpt we read did not say). Per-1K figures for SerpAPI and Serper are our division of plan price by plan quota, not figures the vendors publish.
 
@@ -326,6 +327,7 @@ Each tool links to its first-party page inline in the tables above. This catalog
 | [Firecrawl Alexandria in Claude][fc-alex-claude] · [in ChatGPT and Codex][fc-alex-chatgpt] · [data connectors][fc-data-connectors] · [Claude integration][fc-claude-integration] · [catalog][fc-alex-site] | Provider-count figures, hosted connector route |
 | [Proxyway 2025 report][proxyway] · [AICC arXiv 2511.16397][aicc] | Scrape-quality evidence |
 | [hiQ stipulation][hiq-stip] · [Nebius newsroom][nebius-tavily] · [TechCrunch 2024-02-26][tc-meta-bd] · [Proskauer][proskauer-hiq] · [ZwillGen][zwillgen-hiq] · [Farella Braun][fbm-meta] · [TheNextWeb][tnw-serpapi] | Legal note (secondary summaries) |
+| [Keenable 1.0 post][keenable-blog] · [site][keenable-site] | Pricing, token-saving and ranking claims (vendor, read 2026-12-04); table prices above were read 2026-11-18 |
 
 [polyfetch]: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 [polyfetch-repo]: https://github.com/qte77/polyfetch-scrape
@@ -358,3 +360,5 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [fc-data-connectors]: https://www.firecrawl.dev/blog/data-connectors
 [fc-alex-site]: https://alexandria.firecrawl.dev/
 [fc-claude-integration]: https://www.firecrawl.dev/integrations/claude
+[keenable-site]: https://keenable.ai
+[keenable-blog]: https://www.keenable.ai/blog/keenable-1.0
