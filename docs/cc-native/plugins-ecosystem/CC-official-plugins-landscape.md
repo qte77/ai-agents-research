@@ -3,7 +3,7 @@ title: CC Official Plugins Landscape
 source: https://www.firecrawl.dev/blog/best-claude-code-plugins
 purpose: Catalog the official CC plugin ecosystem, assess coverage gaps in this research repo, and provide adoption guidance per plugin.
 created: 2026-03-12
-updated: 2026-11-30
+updated: 2026-12-04
 validated_links_on: 2026-10-18
 status: reference
 ---
@@ -222,7 +222,7 @@ The README names the classes covered as common web vulnerabilities: injection, X
 
 **Source**: [anthropics/claude-plugins-official][cpp-gh] | **Docs**: [plugin-marketplaces][cpp-docs]
 
-The repository has a two-tier structure: `plugins/` (43 directories as of 2026-11-26, of which 8 are not catalogued here: `champion-kit`, `claude-for-manufacturing`, `claude-security`, `example-plugin`, `math-proof`, `project-artifact`, `receipts`, `theme-examples`) and `external_plugins/` (14 partner/community plugins as of 2026-11-26).
+The repository has a two-tier structure: `plugins/` (43 directories as of 2026-11-26, of which 7 are not catalogued here: `champion-kit`, `claude-security`, `example-plugin`, `math-proof`, `project-artifact`, `receipts`, `theme-examples`) and `external_plugins/` (14 partner/community plugins as of 2026-11-26).
 
 ### Additional Internal Plugins Not Covered Above
 
@@ -235,6 +235,28 @@ The repository has a two-tier structure: `plugins/` (43 directories as of 2026-1
 **Output style** (3): `cwc-makers`, `explanatory-output-style`, `learning-output-style` — response style profiles for different audiences.
 
 **Other**: `math-olympiad` — competitive math problem solving.
+
+**Industry**: [`claude-for-manufacturing`](#claude-for-manufacturing) — see below.
+
+### claude-for-manufacturing
+
+Anthropic-authored plant-operations skills (RFQ-to-quote, nonconformance and 8D/CAPA write-ups, breakdown
+diagnosis, morning production report, data consolidation). Facts below were read from the
+[plugin directory][cfm-dir] on 2026-12-04.
+
+- **Size and version:** 17 skill directories under `skills/` (the README says "twelve skills" in one
+  line, so its own count differs from the directory listing), `plugin.json` version 1.0.0; the plugin
+  was added in commit "Add claude-for-manufacturing plugin (#7084)" on 2026-11-12.
+- **Licence:** the plugin's own `LICENSE` file is Apache-2.0 text.
+- **Maintenance status** (README, verbatim): "Reference implementation. Not actively maintained or
+  monitored, and not accepting contributions."
+- **Connectors, two readings:** [Anthropic's announcement][cfm-article] (2026-11-12) names four,
+  "Autodesk Fusion, Infor, Microsoft 365, and Oracle NetSuite". Only Autodesk Fusion is declared in the
+  plugin's `.mcp.json` (a local server address, enabled in the Fusion desktop app); the README says the
+  other three are enabled in Claude's connector settings and are not declared by the plugin. The README
+  says most skills also run on scheduled file exports without any connector.
+- **Plans:** the announcement says that on Team or Enterprise plans you install the plugin and tell
+  Claude "Set us up."
 
 ### External Partners (14)
 
@@ -251,6 +273,8 @@ Repos shipping `SKILL.md` files without a `plugin.json` can use `"strict": false
 
 [cpp-gh]: https://github.com/anthropics/claude-plugins-official
 [cpp-docs]: https://code.claude.com/docs/en/plugin-marketplaces
+[cfm-dir]: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-for-manufacturing
+[cfm-article]: https://www.claude.com/resources/articles/claude-for-manufacturing
 [cpp-submit]: https://clau.de/plugin-directory-submission
 
 ## Already Covered Plugins
@@ -295,6 +319,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [CC Bash Mode Analysis](../configuration/CC-bash-mode-analysis.md)
 - [CC Web Scraping Plugins Analysis](CC-web-scraping-plugins-analysis.md)
 - [CC Plugin Packaging Research](CC-plugin-packaging-research.md)
+- [claude-for-manufacturing plugin directory][cfm-dir] — skills, `.mcp.json`, LICENSE, README maintenance status (read 2026-12-04)
+- [Claude for Manufacturing announcement][cfm-article] — connectors and plan availability (2026-11-12, read 2026-12-04)
 - [code-modernization plugin README][cm-readme]
 - [code-modernization plugin.json][cm-plugin-json]
 - [code-modernization LICENSE][cm-license]
