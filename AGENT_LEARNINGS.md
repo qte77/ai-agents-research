@@ -60,6 +60,10 @@ description: Non-obvious patterns that prevent repeated mistakes across sprints
 - **Problem**: Fact-check pass 1 reversed lane moves in at least six cases: three because the code was named only in the paper's HTML or appendix, not on the abstract page (Adaptive Skill Granularity, VIPER-MCP's artifact package, UltraQuant's kernel upstreamed into vLLM); one because the lane judged a republished 848-star copy instead of the live 1,122-star original (Tracely); one because a reproducible first-party benchmark was read as "self-run" (agent-audit); one because a reason inferred an unread page's content (Cuttlesoft).
 - **Solution**: The lane and falsifier briefs (`.claude/skills/adding-research-source/references/`) now require searching the HTML or PDF for code, checking every copy of a repo, and stating only what was read. Keep both fact-check passes; the second pass must also cover text the lead adds after pass 1.
 - **References**: plan 0015 row P2 (batches 13–17), #1013, #1016, #1020, #1022.
+- **Recurrence 2026-12-04 (#1272)**: the lead, not a lane, wrote "the abs page lists no code link and no
+  affiliations" for HyperHarness; the paper's HTML header links the code and the project page and prints the
+  affiliations. The rule now lives in CONTRIBUTING § Source Citation Rules so it binds every writer; plan 0021
+  row N178 re-checks the older abstract-page-only claims.
 
 ### Continued sessions: reconcile git HEAD vs the conversation summary before executing tracked work
 
