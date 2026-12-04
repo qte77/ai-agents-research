@@ -2,7 +2,7 @@
 title: Claude Connectors — MCP-Based Integrations
 purpose: Analysis of Claude's connector ecosystem, capabilities, limitations, and platform availability.
 created: 2026-03-19
-updated: 2026-11-27
+updated: 2026-12-04
 validated_links_on: 2026-11-25
 status: assess
 ---
@@ -44,6 +44,10 @@ CC version requirements: >=2.1.46 (MCP bridge), >=2.1.63 (opt-out env var), 2.1.
 | Claude Mobile | Yes | No | No | No | Yes |
 | Claude Code | Yes | Yes (plugins) | No | Yes | Yes (since v2.1.46) |
 | Claude Cowork | Yes | Yes | Yes | Yes | Yes |
+
+### Artifacts installed as desktop apps (beta)
+
+Anthropic's [changelog entry][artifact-app-log] (dated 2026-11-24) and [help article][artifact-app-help] (both read 2026-12-04) say an artifact can be installed from Claude Desktop as an app with its own icon and window, through "Install as app". It is a beta, rolling out on Mac and Windows only, not Linux, web or mobile (help article); it needs Claude for Mac or Windows 6.28899.0 or later, and an app opens only while online and signed in. Installed apps can ask for permissions (notifications, shortcuts, floating windows, menu bar or tray items, full computer access), each approved per app version. Artifacts made from templates, legacy artifacts and Claude Cowork live artifacts cannot be installed. The help article lists Free through Enterprise plans; Team has it on by default, Enterprise keeps it off until an Owner enables it under Organization settings > Artifacts, and HIPAA-ready organizations cannot use it. Installed apps are not covered by zero data retention. This is a claude.ai and Desktop feature, not a connector or Claude Code feature, and we did not test it.
 
 ### Claude Code MCP Bridge (v2.1.46+)
 
@@ -154,6 +158,7 @@ Each entry's detail page shows its categories, maker, whether sign-in is require
 - [CC MCP docs][cc-mcp-docs]
 - [MCP specification][mcp]
 - [Connectors directory][dir], [connector verification][verif], [submission guide][submit]
+- Artifacts as apps: [changelog][artifact-app-log], [help article][artifact-app-help]
 - PandaDoc: [directory page][c-pandadoc], [help article][pandadoc-help], [developer guide][pandadoc-dev]
 - [Cowork plugins & enterprise analysis](CC-cowork-plugins-enterprise-analysis.md)
 
@@ -182,5 +187,7 @@ Each entry's detail page shows its categories, maker, whether sign-in is require
 [pandadoc-help]: https://support.pandadoc.com/en/articles/15206200-pandadoc-claude-connector
 [pandadoc-dev]: https://developers.pandadoc.com/docs/getting-started-with-mcp
 [pandadoc-post]: https://community.pandadoc.com/inspiration-33/turn-claude-into-your-pandadoc-workspace-3173
+[artifact-app-log]: https://claude.com/changelog/install-claude-artifacts-as-apps
+[artifact-app-help]: https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app
 [cc-changelog]: https://code.claude.com/docs/en/changelog
 [cc-mcp-docs]: https://code.claude.com/docs/en/mcp

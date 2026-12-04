@@ -79,5 +79,6 @@ Pointers only; see [the hub index](README.md).
 | [spec-driven-frameworks-landscape.md](../non-cc/frameworks/spec-driven-frameworks-landscape.md) | Spec-driven development frameworks compared (Spec-Kit, OpenSpec, BMAD-METHOD, Kiro, Tessl and others) | non-cc |
 | [CC-subagent-session-artifacts.md](../cc-native/sessions/CC-subagent-session-artifacts.md) | Subagent worktrees, transcripts, tombstones and cleanup | cc-native |
 | [weco-aide-recursive-self-improvement-analysis.md § 801-30B](../non-cc/reference/weco-aide-recursive-self-improvement-analysis.md#801-30b--no-second-run-rsi-at-pre-training-scale-added-2026-12-04) | 801-30B: a recursive-self-improvement claim at pre-training scale, figures from the authors | non-cc |
+| [CC-agentic-harness-patterns-analysis.md § Minimal Harness and Generated Harness Papers](../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#minimal-harness-and-generated-harness-papers-arxiv-261202442-261129062) | Freehand (take decisions out of the harness) and HyperHarness (generate a harness per user); results are the authors' own | cc-native |
 
 Related hubs: [skills.md](skills.md), [plugins.md](plugins.md), [long-running.md](long-running.md).

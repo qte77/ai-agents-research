@@ -4,7 +4,7 @@ source: https://generativeprogrammer.com/p/12-agentic-harness-patterns-from
 purpose: Taxonomy of reusable harness-level patterns extracted from the Claude Code source leak.
 status: research
 created: 2026-04-06
-updated: 2026-11-29
+updated: 2026-12-04
 validated_links_on: 2026-11-18
 ---
 
@@ -228,6 +228,7 @@ Pattern taxonomist by trade: Kubernetes patterns -> Camel patterns -> Prompt pat
 - ["Applying Anthropic Primitives at Large Enterprises: Harness Paradigm for Knowledge Work" (arXiv 2608.20622)](https://arxiv.org/abs/2608.20622) — Salapa, 2026-08-20; harness-as-enterprise-infrastructure position paper
 - ["An Empirical Study of Harness Design for Coding Agents" (arXiv 2609.20804)](https://arxiv.org/abs/2609.20804) — Fan et al. (UMass Amherst / Zoom / Emory / UNC Charlotte), 2026-09-17; 176-setting component ablation study
 - [Harness Engineering: A Source-Code Study of Eleven Systems (arXiv 2609.00006)][barbaste-harness] — Barbaste et al.; abs page and HTML read 2026-11-29; second edition of an April 2026 study
+- [Freehand (arXiv 2612.02442)][freehand-paper] · [code][freehand-repo], [HyperHarness (arXiv 2611.29062)][hyperharness-paper] — minimal and per-user-generated harnesses; abs pages read 2026-12-04
 
 ## Security-Domain Application: Defending Code Reference Harness
 
@@ -316,6 +317,17 @@ It compares CC against a second system ("OpenClaw") to show how deployment conte
 How it relates to this doc: the 29 patterns are the authors' own catalog and were not compared here against Ibryam's 12 above. For feature-by-feature vendor-doc comparison of the same tools, see the [Cross-Harness Matrix](#cross-harness-matrix-checked-2026-11-15), which rests on documentation, not source reading.
 
 [barbaste-harness]: https://arxiv.org/abs/2609.00006
+
+## Minimal Harness and Generated Harness Papers (arXiv 2612.02442, 2611.29062)
+
+Two late-2026 papers push the harness question in opposite directions from the pattern catalogs above.
+
+- **Freehand** ([arXiv 2612.02442][freehand-paper]; Zeng et al., cs.AI, submitted 2026-12-01; abs page read 2026-12-04) argues for taking decisions out of the harness: give the model a shell, its own memory and a meter, and let it decide the rest. The authors report that it beats the first-party Codex, Claude Code and Gemini CLI harnesses in all 11 settings across five domains and three frontier model families, at about 49% lower cost, and is fastest on average; with lower-tier models the first-party harnesses win again (authors' results, not independently reproduced). Code: [microsoft/FreeHand][freehand-repo], MIT licence (LICENSE read via `gh api`, 2026-12-04), linked from the abs page. Read it against the [Empirical Study](#empirical-study-of-harness-design-components-arxiv-260920804) above, which also finds weaker models do better with predefined tools.
+- **HyperHarness** ([arXiv 2611.29062][hyperharness-paper]; Tan et al., cs.CL, submitted 2026-11-21; abs page read 2026-12-04) generates the harness per user instead: a trained generator reads a user's permitted history and writes executable retrieval and answer-guidance code, with no per-user search and no update to the answering model. The authors report the best aggregate score in seven of nine settings across three personal-memory benchmarks and three answering models, gains of up to 5.95 points and 90.32% fewer answer-time tokens than long-context prompting (authors' numbers). The abs page lists no code link and no affiliations.
+
+[freehand-paper]: https://arxiv.org/abs/2612.02442
+[freehand-repo]: https://github.com/microsoft/FreeHand
+[hyperharness-paper]: https://arxiv.org/abs/2611.29062
 
 ## Cross-Harness Matrix (checked 2026-11-15)
 
