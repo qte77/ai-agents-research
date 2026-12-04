@@ -713,8 +713,8 @@ evaluation (searched the READMEs only; no wider search).
 collections, already covered in
 [agent-design-formats-landscape.md](../non-cc/infrastructure/agent-design-formats-landscape.md).
 [magicui](https://github.com/magicuidesign/magicui), [canvas-ui](https://github.com/DavidHDev/canvas-ui) and
-[react-bits](https://github.com/DavidHDev/react-bits) are component libraries for humans, not agent skills,
-so they do not belong in a skills landscape; react-bits' LICENSE is the MIT licence plus a Commons Clause
+[react-bits](https://github.com/DavidHDev/react-bits) are UI component libraries rather than skill collections
+(react-bits also sells an agent kit, and canvas-ui calls itself MCP-ready), so they are left out here; react-bits' LICENSE is the MIT licence plus a Commons Clause
 condition (the API reports NOASSERTION), so it is source-available rather than OSI open source. All three
 pass the star, liveness and artifact tests, so the omission is scope, not the pruning rule.
 
@@ -740,7 +740,8 @@ user-invoked and 2 model-invoked productivity skills (README reference section, 
   vertical slices), `diagnosing-bugs`, `code-review` and `handoff`.
 
 **Hosts.** The README names Claude Code (`claude plugin install mattpocock-skills@claude-plugins-official`)
-and Codex (`codex plugin marketplace add mattpocock/skills`) and says the skills target failure modes seen
+Codex (`codex plugin marketplace add mattpocock/skills`), GitHub Copilot and Gemini CLI, plus more agents
+through `npx skills`, and says the skills target failure modes seen
 with "Claude Code, Codex, and other coding agents". A first-run `/setup-matt-pocock-skills` configures the
 issue tracker, triage labels and docs location. The repo also carries a changeset-based release flow, a
 `SCOPE.md` and an `.out-of-scope` folder. Not compared against
@@ -752,8 +753,8 @@ issue tracker, triage labels and docs location. The repo also carries a changese
 **Created**: 2026-10-25 (`gh api`)
 
 A single `SKILL.md` (about 2 KB README plus the skill) invoked as `/ub-mode`. It says it is loosely based on
-parts of poteto's rules (`poteto-mode` / `pstack`) and orders work as "First Make it Work, Then Make it
-Right, then Practice". Test-first discipline sits in step one: write the failing test, see it fail for the
+parts of poteto's rules (`poteto-mode` / `pstack`) and orders work in three steps: "First Make it Work",
+"Then Make it Right" and "Practice". Test-first discipline sits in step one: write the failing test, see it fail for the
 expected reason, make the smallest change that passes. Step two ties the skill to deterministic
 quality-gate tools from the same author, all Python and 0BSD-licensed (`gh api`, 2026-12-04):
 
