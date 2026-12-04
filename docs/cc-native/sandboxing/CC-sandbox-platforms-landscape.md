@@ -210,6 +210,29 @@ isolated children from one warmed parent snapshot via copy-on-write memory shari
 this repo's Fork-Join Parallelism pattern; see
 [CC-agentic-harness-patterns-analysis.md](../agents-skills/CC-agentic-harness-patterns-analysis.md#8-fork-join-parallelism).
 
+### Pydantic Monty
+
+A different category from the platforms above: a sandboxed Python interpreter written in Rust
+for code a model writes, not a container or microVM ([README][monty-gh]). Open-source Monty
+is MIT-licensed (LICENSE file; 9,241 stars; v1.7.0, 2026-11-24; `gh api`, read 2026-12-04) and
+installs as a Python, JavaScript/TypeScript or Rust package. The same sandbox is also offered
+as a paid server behind a gRPC stream ("Commercial Support").
+
+**Key characteristics** (README, read 2026-12-04):
+
+- Runs a subset of Python 3.14 ([limitations][monty-docs]); the sandbox has no filesystem,
+  environment variables or network, and reaches the host only through functions and mounts the
+  caller passes in.
+- Start-up: the README says a new sandbox takes under 1 ms from a running pool (about 2 ms
+  for Commercial Support), against about 1,500 ms for a sandbox service. Vendor-reported
+  figures; not independently reproduced.
+- Pydantic AI uses it to run Code Mode (model writes code that calls tools).
+
+**When to use**: Short model-written scripts that only call host-provided functions, where
+container or microVM start-up dominates. It is not a substitute for the platforms above when
+the agent needs a full OS, arbitrary packages or a shell; its isolation claim comes from the
+vendor's README, not an independent audit.
+
 ## Ephemeral vs Stateful: The Core Tradeoff
 
 | Model | Platforms | Pros | Cons |
@@ -285,6 +308,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [Daytona: going closed source][daytona-closed]
 - [CC Sandboxing docs][cc-sandbox]
 - [Sandbox runtime (open source)][sandbox-runtime]
+- [Pydantic Monty (GitHub)][monty-gh]
+- [Pydantic Monty docs: Python subset][monty-docs]
 - [AI sandbox landscape (Northflank)][northflank]
 - [AI sandbox landscape (Koyeb)][koyeb]
 
@@ -304,6 +329,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [daytona-closed]: https://www.daytona.io/dotfiles/updates/daytona-is-going-closed-source
 [cc-sandbox]: https://code.claude.com/docs/en/sandboxing
 [sandbox-runtime]: https://github.com/anthropics/sandbox-runtime
+[monty-gh]: https://github.com/pydantic/monty
+[monty-docs]: https://pydantic.dev/docs/monty/limitations/
 [northflank]: https://northflank.com/blog/best-sandboxes-for-coding-agents
 [koyeb]: https://www.koyeb.com/blog/top-sandbox-code-execution-platforms-for-ai-code-execution-2026
 [substrate-gh]: https://github.com/agent-substrate/substrate

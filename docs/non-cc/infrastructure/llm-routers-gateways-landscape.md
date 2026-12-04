@@ -94,7 +94,7 @@ An MCP gateway fronts many Model Context Protocol (MCP) servers behind one endpo
 
 | Gateway | Licence | Maturity (read 2026-12-02) | What it does |
 |---|---|---|---|
-| [agentgateway][agw] | Apache-2.0 | 6.6 k stars; v1.8.1 (2026-12-01); Linux Foundation project (repo README) | Agent proxy for MCP, A2A and LLM traffic; documents multiplexing several MCP servers on one endpoint, OAuth/JWT authentication, CEL-based tool authorization, and metrics, logs and traces of tool calls ([docs][agw-docs]) |
+| [agentgateway][agw] | Apache-2.0 | 6.6 k stars; v1.8.1 (2026-12-01); Linux Foundation project (repo README) | Agent proxy for MCP, A2A and LLM traffic; documents multiplexing several MCP servers on one endpoint, OAuth/JWT authentication, CEL-based tool authorization, and metrics, logs and traces of tool calls ([docs][agw-docs]). **Keyless LLM access (practitioner write-up):** a [personal-blog post][agw-keyless] by howardjohn (2026-12-02; the author's own blog, not agentgateway documentation) walks from client-key passthrough through gateway-issued virtual keys and JWT identity to dropping provider keys via cloud workload identity (Vertex, Azure, Bedrock, and token exchange for Anthropic and OpenAI), and notes that the last step relies on an Enterprise Agentgateway feature. Upstream docs [document][agw-llm-providers] per-model `auth.aws` (SigV4), `auth.gcp` (Application Default Credentials), `auth.azure` (Entra ID) and `auth.passthrough`; virtual keys, client JWT validation and the Anthropic/OpenAI federation path were not found on that page (read 2026-12-04, other pages not read), so treat those parts as the author's description |
 | [IBM ContextForge][cf] | Apache-2.0 | 4.9 k stars; v1.1.2 (2026-11-25) | Registry and proxy federating MCP, A2A and REST/gRPC services; bundles tools into virtual servers; built-in auth, rate limiting and an observability stack (README) |
 | [Agent Router (formerly Envoy AI Gateway)][ar] | Apache-2.0 | 2.5 k stars; v1.3.0 (2026-11-18); Agentic AI Foundation project (README) | Envoy-based; the MCP gateway page documents aggregating servers with backend-prefixed tool names, OAuth and JWT-scope policies, upstream key injection and `toolSelector` include filters ([docs][ar-docs]) |
 | [Stacklok ToolHive][th] | Apache-2.0 | 2.4 k stars; v0.72.0 (2026-12-01) | Platform to run and manage MCP servers; its gateway component federates servers into a virtual MCP, applies authn/authz policy, filters tools and descriptions, and offers audit logging (README) |
@@ -151,6 +151,7 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | [inworld.ai/router](https://inworld.ai/router) | Inworld Router CEL routing |
 | [zuplo.com/ai-gateway](https://zuplo.com/ai-gateway) | Zuplo pricing, CC integration docs |
 | [github.com/lm-sys/RouteLLM](https://github.com/lm-sys/RouteLLM) | RouteLLM paper/OSS router |
+| [agentgateway keyless post][agw-keyless] · [agentgateway LLM providers docs][agw-llm-providers] | Practitioner write-up on keyless access; documented provider auth blocks (read 2026-12-04) |
 | [agentgateway repo][agw] · [MCP docs][agw-docs] | Licence, stars, release, Linux Foundation line; MCP feature headings (2026-12-02) |
 | [IBM/mcp-context-forge][cf] · [ToolHive][th] · [Obot][obot] · [Docker MCP Gateway][dmg] | Licence (LICENSE file), stars, releases, README feature lists (2026-12-02) |
 | [Agent Router repo][ar] · [MCP Gateway docs][ar-docs] | Rename from Envoy AI Gateway, foundation line, MCP feature list (2026-12-02) |
@@ -168,6 +169,8 @@ Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC
 [lens-repo]: https://github.com/BerriAI/lens
 [agw]: https://github.com/agentgateway/agentgateway
 [agw-docs]: https://agentgateway.dev/docs/standalone/latest/mcp/
+[agw-keyless]: https://blog.howardjohn.info/posts/keyless-llm-gateway/
+[agw-llm-providers]: https://agentgateway.dev/docs/standalone/latest/llm/providers/
 [cf]: https://github.com/IBM/mcp-context-forge
 [ar]: https://github.com/theagentrouter/agent-router
 [ar-docs]: https://theagentrouter.ai/docs/capabilities/mcp/
