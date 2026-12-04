@@ -44,10 +44,11 @@ ID: N175.
 `#1269` (N172 inside `#1266`); N174 shipped in three PRs, `#1270`, `#1271` and the one that struck it; N173 was
 dropped there, with reasons in that PR's description. Intake stopped at 407 screenshots, and each one has an
 outcome in the local triage note. Leads that fit a sibling repo better went to the owner as suggestions only.
-The "Next, in order" list below is historical (N159 to N162, all shipped). Two rows were added: N175, the
-everystate re-check its Not-included entry promises, and N176, the next release, which waits on the owner.
+The "Next, in order" list below is historical (N159 to N162, all shipped). Three rows were added: N175, the
+everystate re-check its Not-included entry promises; N176, the next release, which waits on the owner; and N177,
+a `make kb-papers` catch-up, since the arXiv API returned HTTP 429 on three tries on 2026-12-04.
 The carried rows still wait on the owner or on data. The next batch of agent work opens plan 0022.
-Next free row ID: N177.
+Next free row ID: N178.
 
 **Next, in order:**
 
@@ -104,6 +105,7 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | N127 | None yet | `qte77/agentic-job-offer-to-application-kit#544`, `#545` (open, deferred) | Owner names the site |
 | N175 | `docs/sdlc-lcm/agent-code-analysis-landscape.md` § Not included (everystate row) | The everystate repo (`gh api`: stars, push date, releases) and any named users | Re-check pruning criterion 3; add an entry or keep it under Not included with the new date |
 | N176 | `CHANGELOG.md`, `changelog.d/` | None | Collect the fragments into v0.34.0 once the owner says go |
+| N177 | `triage/kb-papers/arxiv-kb.jsonl` (built by `.github/scripts/build-kb-papers-feed.py`) | arXiv API | Run `make kb-papers`; six cited papers were still to fetch on 2026-12-04 |
 
 ## Remaining work
 
@@ -133,3 +135,4 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | data | Site named: `qte77.github.io` (owner 2026-12-02). Built once ajoa ships the aggregates with its minimum-n rule |
 | N175 | Re-check everystate under the pruning rule, as its Not-included entry promises | data (from 2026-12-12) | Re-checked on or after 2026-12-12: added as an entry, or kept under Not included with the new date and reason |
 | N176 | Release v0.34.0 with N163 to N174 | owner | Owner says go; release published with the collected fragments |
+| N177 | `make kb-papers` catch-up for papers cited in N174 | agent | The feed lists every arXiv paper cited in docs/; run before N176 so the release includes it |
