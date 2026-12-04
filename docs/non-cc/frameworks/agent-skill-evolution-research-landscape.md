@@ -180,6 +180,16 @@ tokens, on Gemma 4 26B +4.4%), so the average hides spread.
 
 Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
 
+## Tool-Selection Training — a small model picks tools from a large corpus (added 2026-12-04)
+
+**Paper**: [arXiv:2610.31483][toolsel] — "Training Small Language Models for Transferable Tool Selection" (Zhou, Magesh, Kwon, Kuriksha, Jiang, Zanette, Jain; v1 2026-10-22, cs.LG). No code link on the abstract page, and Appendix C of the HTML version says the artifacts are not released.
+
+For agents facing more than 10,000 tools, descriptions cannot all fit in context and retrievers only rank. The authors train a small open model with reinforcement learning to decompose the instruction and select from retrieved candidates, the role earlier work gave a commercial LLM. Reported in the abstract (read 2026-12-04; self-reported): a Qwen3-8B trained this way beats Llama-4-Maverick (402B) on ToolBench, transfers across retrievers and generalises to new tool corpora. Selection of tools, not construction or evolution of skills, so it sits at the edge of this doc's scope (our reading).
+
+`subject: skills`
+
+Not rubric-scored: a batch-triage addition.
+
 ## Cross-References
 
 - [docs/_topics/skills.md](../../_topics/skills.md) — topic hub pointer
@@ -211,8 +221,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [ACES (arXiv:2608.20614)][aces] | Abstract page: method, paired-trial results, repo link (2026-12-04) |
 | [NVIDIA/SkillEvaluator][skilleval] | README, LICENSE (Apache-2.0), release and stars via `gh api` (2026-12-04) |
 | [EfficientSkill (arXiv:2611.19823)][efficientskill] | Abstract page and HTML: method, token and accuracy results, no code link (2026-12-04) |
+| [Tool selection (arXiv:2610.31483)][toolsel] | Abstract page: method and ToolBench claim; HTML Appendix C: artifacts not released (2026-12-04) |
 | [Plan 0009][plan] | Lead list and rubric scope for this batch |
 
+[toolsel]: https://arxiv.org/abs/2610.31483
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
 [plan]: ../../plans/2026-09-27-0009-focus-shared-memory-context.md
 [skilllift-paper]: https://arxiv.org/abs/2609.15396

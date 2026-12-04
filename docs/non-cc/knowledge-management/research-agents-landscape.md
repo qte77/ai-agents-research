@@ -103,6 +103,8 @@ Claude Code ships one bundled workflow, [`/deep-research`](../../cc-native/agent
 
 **Field evidence on agent search behaviour.** [Agentic Search in the Wild][agentic-search-wild] (Ning, Coelho et al., CMU and Lisbon; arXiv 2601.17617, accepted at SIGIR 2026) analyses 14.44M search requests in 3.97M sessions that external agent clients sent to the DeepResearchGym search API (June–December 2025). Nearly half (47.77%) of sessions are a single query. In fact-seeking ("Declarative") sessions, repeated queries rise to 42.68% by step 9, a candidate stall signal. A new metric, CTAR, finds that 54.35% of newly introduced query terms already appear in earlier retrieved evidence. The authors flag that the logs carry no success labels and no client-side prompts or memory, so these are behaviour patterns, not quality results. For a `/deep-research`-style loop they point at repetition-aware stopping and carrying evidence across steps. The anonymized logs are on [Hugging Face][agentic-search-logs] (CC-BY-4.0).
 
+**Measured, not built: how far agents get on scientific ML.** [Agent4Sci][agent4sci] (Zhong, Li, Carlini, Jagielski; arXiv 2610.28763, v1 2026-10-20; the abstract page lists no affiliations) is a testbed of 20 scientific ML benchmarks across 11 domains that asks how far frontier coding agents can push the published best model. Author-reported (abstract, read 2026-12-04): agents beat the published best on every benchmark, Claude Opus by 10.4% relative on average, and the gains come mostly from ML-engineering tricks rather than research-level insight; trajectory analysis names three limits (novelty miscalibration, resource under-utilisation, collapse into local engineering sweeps). Lightweight plug-in skills for ideation, experiment management and scheduled checklists raised Claude Opus to 20.1% and Codex from 4.4% to 8.1%. Code: [maszhongming/agent4sci][agent4sci-gh] (Apache-2.0; 122 stars, last push 2026-10-22, `gh api` read 2026-12-04); data on [Hugging Face][agent4sci-data].
+
 ## Cross-References
 
 - [agent-frameworks-infrastructure-landscape.md](../frameworks/agent-frameworks-infrastructure-landscape.md) — agent frameworks, orchestration, memory infrastructure
@@ -145,6 +147,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [CMBAgent][cmbagent] | AG2 planning-and-control multi-agent system |
 | [OpenAI Deep Research][openai-deep-research] | Agentic ChatGPT / `o3-deep-research` API |
 | [Gemini Deep Research][gemini-deep-research] | Gemini 3 Pro long-horizon agent (Interactions API) |
+| [Agent4Sci (arXiv 2610.28763)][agent4sci] · [repo][agent4sci-gh] | Abstract page: testbed, 10.4% / 20.1% / 4.4%→8.1% figures; repo licence and metadata via `gh api` (2026-12-04) |
 | [AutoScientists (mims-harvard)][autoscientists] | Computational-science experiments via CC subagents |
 | [local-deep-research (LearningCircuit)][local-deep-research] | LLM-agnostic deep-research assistant |
 | [local-deep-researcher (langchain-ai)][local-deep-researcher] | Minimal LangGraph reference impl |
@@ -251,3 +254,6 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [aidda]: https://algorithmdiscovery.org/
 [agentic-search-wild]: https://arxiv.org/abs/2601.17617
 [agentic-search-logs]: https://huggingface.co/datasets/cx-cmu/deepresearchgym-agentic-search-logs
+[agent4sci]: https://arxiv.org/abs/2610.28763
+[agent4sci-gh]: https://github.com/maszhongming/agent4sci
+[agent4sci-data]: https://huggingface.co/datasets/MingZhong/agent4sci

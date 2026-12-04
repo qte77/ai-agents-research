@@ -17,9 +17,11 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 | [evaluation-data-resources-landscape.md § Why This Catalog Exists: EDD as Methodology](../sdlc-lcm/evaluation-data-resources-landscape.md#why-this-catalog-exists-edd-as-methodology) | Eval-driven development; `/claude-api build-eval` and `/claude-api hillclimb` | sdlc-lcm |
 | [evaluation-data-resources-landscape.md § 1. Evaluation & Testing Frameworks](../sdlc-lcm/evaluation-data-resources-landscape.md#1-evaluation--testing-frameworks) | Eval and testing frameworks, LiteLLM `agent_eval` (preview) among them | sdlc-lcm |
 | [test-eval-driven-development-landscape.md](../sdlc-lcm/test-eval-driven-development-landscape.md) | TDD, BDD (Gherkin, Cucumber), property-based testing (Hypothesis) and eval-driven development compared; EDDOps; tripwire tests and evals, mutation testing | sdlc-lcm |
+| [test-eval-driven-development-landscape.md § How Agents Use Them](../sdlc-lcm/test-eval-driven-development-landscape.md#how-agents-use-them) | CrewAI's `crewai eval` beta: scores the last traced run and writes a brief a coding agent can act on (vendor blog) | sdlc-lcm |
 | [CC-output-verification-analysis.md § No first-party eval runner → DIY](../cc-native/agents-skills/CC-output-verification-analysis.md#no-first-party-eval-runner--diy) | Claude Code ships no eval runner; what to build instead | cc-native |
 | [agentic-legacy-migration-validation-analysis.md](../sdlc-lcm/agentic-legacy-migration-validation-analysis.md) | American Express's agentic test synthesis for validating COBOL-to-Java migrations; shadow comparison of old and new code as the oracle (Anthropic's Messages API move to Rust, GitHub Scientist) | sdlc-lcm |
 | [agent-silent-failure-taxonomy-analysis.md](../sdlc-lcm/agent-silent-failure-taxonomy-analysis.md) | A five-class taxonomy of silent failures from an 8-week production case study | sdlc-lcm |
+| [agent-silent-failure-taxonomy-analysis.md § MANDATE](../sdlc-lcm/agent-silent-failure-taxonomy-analysis.md#mandate-the-users-view-of-delegation-failures-added-2026-12-04) | MANDATE (arXiv 2610.34748): delegation failures as users report them, clustered from public posts | sdlc-lcm |
 | [automata-agent-traces-analysis.md](../sdlc-lcm/automata-agent-traces-analysis.md) | Finite-state machines rebuilt from agent traces to predict failures and audit behaviour | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | Turning a utility benchmark into an indirect-prompt-injection suite so a defense is scored on attack success and utility cost (MetaPI, self-reported) | sdlc-lcm |
 
@@ -28,6 +30,7 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [evaluation-data-resources-landscape.md § 2. Benchmarks](../sdlc-lcm/evaluation-data-resources-landscape.md#2-benchmarks) | Benchmarks by domain; dated status table, validity audits, contamination detection, cyber benchmarks; Singularity-Bench (arXiv 2611.16591: agents building agents, Harbor reward hacking, the Breakwater extension; author-run); SWE-sweep (autonomous bug discovery, review-only licence) and FDE-Gym (forward-deployed engineering, arXiv 2610.22350) | sdlc-lcm |
+| [research-agents-landscape.md § Mapping to the CC `/deep-research` Harness](../non-cc/knowledge-management/research-agents-landscape.md#mapping-to-the-cc-deep-research-harness) | Agent4Sci (arXiv 2610.28763): a testbed measuring how far agents get on 20 scientific ML benchmarks | non-cc |
 | [mas-benchmarking-best-practices.md § 3.2 Trust & Validation](../sdlc-lcm/mas-benchmarking-best-practices.md#32-trust--validation) | Why benchmark scores can mislead: dataset bias and trust issues | sdlc-lcm |
 
 ## Building and maintaining a benchmark
