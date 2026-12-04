@@ -739,7 +739,7 @@ user-invoked and 2 model-invoked productivity skills (README reference section, 
   `implement` and `implement-spec` (build from tickets, driving `/tdd`), `tdd` (red-green-refactor in
   vertical slices), `diagnosing-bugs`, `code-review` and `handoff`.
 
-**Hosts.** The README names Claude Code (`claude plugin install mattpocock-skills@claude-plugins-official`)
+**Hosts.** The README names Claude Code (`claude plugin install mattpocock-skills@claude-plugins-official`),
 Codex (`codex plugin marketplace add mattpocock/skills`), GitHub Copilot and Gemini CLI, plus more agents
 through `npx skills`, and says the skills target failure modes seen
 with "Claude Code, Codex, and other coding agents". A first-run `/setup-matt-pocock-skills` configures the
