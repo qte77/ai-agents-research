@@ -40,6 +40,15 @@ outcome in the triage note. Eight leads had no first-party source in this pass a
 by 88 screenshots (2026-11-26 to 12-02); N174 covers their leads, worked after N168 to N171 merge. Next free row
 ID: N175.
 
+**Update 2026-12-04 (arc done):** every agent row is shipped or dropped. N165 to N171 shipped in `#1263` to
+`#1269` (N172 inside `#1266`); N174 shipped in three PRs, `#1270`, `#1271` and the one that struck it; N173 was
+dropped there, with reasons in that PR's description. Intake stopped at 407 screenshots, and each one has an
+outcome in the local triage note. Leads that fit a sibling repo better went to the owner as suggestions only.
+The "Next, in order" list below is historical (N159 to N162, all shipped). Two rows were added: N175, the
+everystate re-check its Not-included entry promises, and N176, the next release, which waits on the owner.
+The carried rows still wait on the owner or on data. The next batch of agent work opens plan 0022.
+Next free row ID: N177.
+
 **Next, in order:**
 
 1. **N159, rank-band age colours** in the doc graph (`ui/doc-graph.html`).
@@ -93,6 +102,8 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | 13-O10 | None (fixes shipped in `qte77/ldnmxx-hack` and `qte77/qte77.github.io`) | The owner's private checklist | Owner closes the checklist |
 | N126 | `docs/sdlc-lcm/ai-certifications-landscape.md` | `qte77/agentic-job-offer-to-application-kit#544` (open, deferred) | Read the format #544 asks for |
 | N127 | None yet | `qte77/agentic-job-offer-to-application-kit#544`, `#545` (open, deferred) | Owner names the site |
+| N175 | `docs/sdlc-lcm/agent-code-analysis-landscape.md` § Not included (everystate row) | The everystate repo (`gh api`: stars, push date, releases) and any named users | Re-check pruning criterion 3; add an entry or keep it under Not included with the new date |
+| N176 | `CHANGELOG.md`, `changelog.d/` | None | Collect the fragments into v0.34.0 once the owner says go |
 
 ## Remaining work
 
@@ -120,3 +131,5 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes | owner (deferred 2026-11-22, again 2026-12-02) | Owner has closed the private checklist |
 | N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens `#544` and names the format; the list ships here |
 | N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | data | Site named: `qte77.github.io` (owner 2026-12-02). Built once ajoa ships the aggregates with its minimum-n rule |
+| N175 | Re-check everystate under the pruning rule, as its Not-included entry promises | data (from 2026-12-12) | Re-checked on or after 2026-12-12: added as an entry, or kept under Not included with the new date and reason |
+| N176 | Release v0.34.0 with N163 to N174 | owner | Owner says go; release published with the collected fragments |
