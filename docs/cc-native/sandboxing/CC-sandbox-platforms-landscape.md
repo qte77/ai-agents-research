@@ -36,6 +36,8 @@ environments — from self-hosted open-source to managed cloud services.
 
 ### Agent Substrate (Google, CNCF Sandbox)
 
+Not to be confused with this corpus's [Agent Substrate Rubric](../../sdlc-lcm/agent-substrate-rubric.md), which scores memory, context and harness artifacts.
+
 Not a column above because its model differs (stateful "actors" on Kubernetes, not per-session sandboxes). [agent-substrate/substrate][substrate-gh]: Apache-2.0 (repo licence field), 8,768★, v1.0.1 on 2026-11-20 (`gh api`, read 2026-12-04). The [Google Open Source blog][substrate-blog] (2026-11-05) says Google Cloud is donating Agent Substrate and gVisor to the CNCF in Sandbox status.
 
 - **Isolation (README, documented).** Every actor runs in a gVisor (`runsc`) or Cloud Hypervisor microVM sandbox; plain Linux containers are not supported. Default-deny networking, a per-actor SPIFFE X.509 identity, and an egress gateway that injects credentials so the sandbox holds none; the gateway is replaceable with your own policy engine (read 2026-12-04).
