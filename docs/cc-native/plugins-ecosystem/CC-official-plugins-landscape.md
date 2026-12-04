@@ -240,7 +240,7 @@ The repository has a two-tier structure: `plugins/` (43 directories as of 2026-1
 
 ### claude-for-manufacturing
 
-Anthropic-authored plant-operations skills (RFQ-to-quote, nonconformance and 8D/CAPA write-ups, breakdown
+Anthropic-authored (its `plugin.json` names Anthropic as author) plant-operations skills (RFQ-to-quote, nonconformance and 8D/CAPA write-ups, breakdown
 diagnosis, morning production report, data consolidation). Facts below were read from the
 [plugin directory][cfm-dir] on 2026-12-04.
 
