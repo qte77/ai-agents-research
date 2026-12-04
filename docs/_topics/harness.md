@@ -74,5 +74,6 @@ Pointers only; see [the hub index](README.md).
 | [agentic-engineering-disciplines-landscape.md § Rollout and governance](../sdlc-lcm/agentic-engineering-disciplines-landscape.md#rollout-and-governance-vendor-guidance) | Shadow period, test before scaling, regression tests before a model swap, a named owner (Databricks vendor guidance) | sdlc-lcm |
 | [spec-driven-frameworks-landscape.md](../non-cc/frameworks/spec-driven-frameworks-landscape.md) | Spec-driven development frameworks compared (Spec-Kit, OpenSpec, BMAD-METHOD, Kiro, Tessl and others) | non-cc |
 | [CC-subagent-session-artifacts.md](../cc-native/sessions/CC-subagent-session-artifacts.md) | Subagent worktrees, transcripts, tombstones and cleanup | cc-native |
+| [CC-agentic-harness-patterns-analysis.md § Minimal Harness and Generated Harness Papers](../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#minimal-harness-and-generated-harness-papers-arxiv-261202442-261129062) | Freehand (take decisions out of the harness) and HyperHarness (generate a harness per user); results are the authors' own | cc-native |
 
 Related hubs: [skills.md](skills.md), [plugins.md](plugins.md), [long-running.md](long-running.md).

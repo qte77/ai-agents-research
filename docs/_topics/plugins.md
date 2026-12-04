@@ -30,5 +30,6 @@ Extension packaging: plugins, MCP servers, marketplaces across the corpus. Point
 | [ag-ui-protocol-landscape.md](../non-cc/protocols/ag-ui-protocol-landscape.md) | Protocol triangle: AG-UI and A2UI (frontend), A2A (agent to agent), MCP (model to tools) | non-cc |
 | [rea-analysis.md](../non-cc/infrastructure/rea-analysis.md) | REA: MCP server and CLI giving coding agents reverse-engineering tools | non-cc |
 | [llm-routers-gateways-landscape.md § MCP gateways](../non-cc/infrastructure/llm-routers-gateways-landscape.md#mcp-gateways) | MCP gateways: one endpoint in front of many MCP servers with auth, tool filtering and call logs (agentgateway, ContextForge, Agent Router, ToolHive, Obot, Docker MCP Gateway, Kong) | non-cc |
+| [CC-connectors-overview.md § Artifacts installed as desktop apps](../cc-native/plugins-ecosystem/CC-connectors-overview.md#artifacts-installed-as-desktop-apps-beta) | Installing a Claude artifact from Claude Desktop as an app (beta), per Anthropic's changelog and help article | cc-native |
 
 Related hubs: [skills.md](skills.md), [harness.md](harness.md).
