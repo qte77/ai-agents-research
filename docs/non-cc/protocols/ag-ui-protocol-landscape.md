@@ -2,7 +2,7 @@
 title: AG-UI / A2UI / OpenGenerativeUI Landscape
 purpose: Disambiguates the agent-interoperability Protocol Triangle (AG-UI/A2UI frontend, A2A agent-to-agent, MCP model-to-tools) plus the AGNTCY stack, and tracks 2026 ecosystem adoption.
 created: 2026-04-24
-updated: 2026-11-26
+updated: 2026-12-04
 validated_links_on: 2026-10-24
 status: research
 ---
@@ -146,6 +146,13 @@ A2UI is **not a transport** — it is a declarative spec describing UI widgets t
 
 Source: [CopilotKit — Build with Google's new A2UI Spec][a2ui-blog]
 
+### A2UI v1.0 (first-party, read 2026-12-04)
+
+- **Status.** The spec lives in [a2ui-project/a2ui][a2ui-repo] (Apache-2.0 per the repo licence field, 19,306★, `gh api` read 2026-12-04). Its `specification/versions.json` marks v1.0 "current", v0.9.1 and v0.9 "previous" and v0.8 "deprecated" ([versions file][a2ui-versions], read 2026-12-04). The [v1.0 evolution guide][a2ui-v1] gives no release date. The commit "mark v1.0 as the current protocol version" (#3999) is dated 2026-11-06, so v1.0 became current on or about that day; **this date is inferred from the commit history, not announced** (`gh api` commits on the versions file, read 2026-12-04).
+- **What changed in v1.0** (guide's executive summary, paraphrased, read 2026-12-04): agents and renderers can call functions on each other through role-specific messages, with catalogs defining who may call what; one surface can mix several catalogs, and components name their source catalog (or inherit a surface default); the `theme` property is removed, so layout and branding are separate; components and initial data can be sent inside the `createSurface` message; catalogs can constrain parent-child relationships; validation can return structured results; accessibility attributes are expanded; "client" and "server" are renamed "renderer" and "agent".
+- **Renderers and SDKs.** The repo README lists Lit, Angular and React web renderers, a Flutter renderer (`a2ui_flutter`) and a SwiftUI renderer, plus agent-side packages; releases are per package (no repo-wide release; latest tag `python/a2ui-adk/v0.4.0`, 2026-12-01, `gh api` read 2026-12-04) ([README][a2ui-repo]). Community renderers are listed on the [site][a2ui-renderers], which was not read here.
+- **Trust model (README).** The agent sends declarative data, not code; the renderer maps it onto native components the app has approved, so the schema acts as the boundary for remote or third-party agents (README, read 2026-12-04).
+
 ## OpenGenerativeUI (CopilotKit Reference Framework)
 
 **Repo**: [CopilotKit/OpenIntelligentUI][ogui-repo] (renamed from OpenGenerativeUI; `gh api` 2026-11-22) | **Demo**: [opengenerativeui.copilotkit.ai][ogui-site]
@@ -253,6 +260,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [A2A protocol][a2a] · [spec][a2a-spec] | Agent-to-agent interop (Google → Linux Foundation), v1.0.1 |
 | [AGNTCY][agntcy] | "Internet of Agents" infra stack (Cisco → Linux Foundation): OASF, Directory, SLIM, Identity |
 | [MCP spec][mcp] · [versioning][mcp-versioning] · [2025-11-25 changelog][mcp-changelog] | Model↔tools protocol; current revision 2026-07-28, 2025-11-25 revision cited for its feature list |
+| [a2ui-project/a2ui][a2ui-repo] · [versions.json][a2ui-versions] | Licence, stars, per-package releases, version statuses (read 2026-12-04) |
+| [A2UI v1.0 evolution guide][a2ui-v1] · [renderers page][a2ui-renderers] | v1.0 change summary; no release date given; renderer list not read (2026-12-04) |
 
 [ag-ui-repo]: https://github.com/ag-ui-protocol/ag-ui
 [ag-ui-docs]: https://docs.ag-ui.com/
@@ -289,3 +298,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [openbot-repo]: https://github.com/CopilotKit/openbot
 [openbot-site]: https://copilotkit.ai/openbot
 [openui-repo]: https://github.com/thesysdev/openui
+[a2ui-repo]: https://github.com/a2ui-project/a2ui
+[a2ui-versions]: https://github.com/a2ui-project/a2ui/blob/main/specification/versions.json
+[a2ui-v1]: https://a2ui.org/specification/v1.0-evolution-guide/
+[a2ui-renderers]: https://a2ui.org/ecosystem/renderers/
