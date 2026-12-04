@@ -2,7 +2,7 @@
 title: "Multi-Agent Systems & Benchmarking Best Practices"
 purpose: Production best practices for multi-agent system development and benchmarking, covering infrastructure, training, and evaluation.
 created: 2026-01-13
-updated: 2026-11-26
+updated: 2026-12-04
 validated_links_on: 2026-11-15
 status: assess
 ---
@@ -280,8 +280,9 @@ points below were read from its files at commit [`a50139a`][t2w]. They add to th
 
 #### Wet-lab protocol references
 
-No canonical benchmark for wet-lab protocols was found; the search was not exhaustive. Sources read on
-2026-11-15:
+No canonical benchmark for wet-lab protocols was found; the search was not exhaustive. The one later
+lead, [BioBasicsBench][biobasics] (OpenAI post dated 2026-11-06, read 2026-12-04), tests interpretation of raw
+wet-lab data rather than protocols (below). Sources read on 2026-11-15:
 
 - [LAB-Bench][lab-bench] (paper): over 2,400 multiple-choice questions on biology research, one category of
   which is protocol troubleshooting (ProtocolQA). Its [repo][lab-bench-repo] publishes about 80% of the
@@ -297,6 +298,17 @@ No canonical benchmark for wet-lab protocols was found; the search was not exhau
   [LabOP][labop] is a representation for exchanging protocols between labs, with a converter to
   human-readable Markdown and an Autoprotocol integration. [PyLabRobot][pylabrobot] is a hardware-agnostic Python library for
   liquid-handling robots and accessories (Wierenga et al., *Device*, 2023).
+- [BioBasicsBench][biobasics] (vendor-reported; OpenAI post dated 2026-11-06, built with the biotech company
+  Ligo, read 2026-12-04): 100 routine wet-lab tasks in five areas (protein methods, imaging and cytometry,
+  quantification and assays, nucleic acid methods, molecular cloning), where a model interprets raw data
+  such as gel images, plate photos, microscopy and sequencing files. Answers are graded against
+  expert-written rubrics with partial credit, and the post reports mean reward with 95% confidence intervals
+  from five attempts per task. Only OpenAI's own models were evaluated: at the highest reasoning effort,
+  GPT-6 Astra 66.7% (60.3 to 73.1) and GPT-6.1 Sol 62.0% (55.6 to 68.4), with the other GPT models evaluated between 31.2%
+  and 43.8%. The intervals of the top two overlap. The page links no dataset or paper, so the benchmark cannot
+  be run or checked independently, and the post itself says higher scores do not yet mean reliable judgment
+  in the lab. Useful here as an example of rubric-with-partial-credit grading on messy artifacts, not as a
+  protocol benchmark.
 
 For CAD benchmarks, see § 2 of the agentic-cax-gauge [reference][gauge-ref].
 
@@ -354,6 +366,7 @@ For CAD benchmarks, see § 2 of the agentic-cax-gauge [reference][gauge-ref].
 | Source | Content |
 |---|---|
 | [2507.02825] ABC | Agentic Benchmark Checklist; task and outcome validity; τ-bench empty-response agent at 38%; ten benchmarks assessed |
+| [BioBasicsBench][biobasics] | OpenAI post: 100 wet-lab data-interpretation tasks, vendor-only model scores, no dataset link (2026-12-04) |
 | [2511.04703] Measuring what Matters | Construct-validity review of 445 LLM benchmarks; about 22% leave the phenomenon undefined (78.2% define it), 16.0% use statistical tests |
 | [1803.09010] Datasheets for Datasets | Documentation standard: motivation, composition, collection, recommended uses |
 | AgentBeats tutorial / AgentX competition page | Berkeley RDI run-hygiene guidance; held-out task testing |
@@ -389,6 +402,7 @@ For CAD benchmarks, see § 2 of the agentic-cax-gauge [reference][gauge-ref].
 [tb-sw]: https://arxiv.org/abs/2611.08417
 [2407.10362]: https://arxiv.org/abs/2407.10362
 [2310.10632]: https://arxiv.org/abs/2310.10632
+[biobasics]: https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/
 [lab-bench]: https://arxiv.org/abs/2407.10362
 [lab-bench-repo]: https://github.com/Future-House/LAB-Bench
 [bioplanner]: https://aclanthology.org/2023.emnlp-main.162

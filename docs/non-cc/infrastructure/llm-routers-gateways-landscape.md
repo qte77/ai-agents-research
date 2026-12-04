@@ -61,6 +61,14 @@ A survey of provider-agnostic LLM routers, API gateways, and model aggregators �
 |---|---|---|---|---|
 | [OpenRouter Fusion](https://openrouter.ai/blog/announcements/fusion-beats-frontier/) | Proprietary (OpenRouter hosted feature) | Billing not stated on the cited blog (billing as the sum of panel completions is unverified); presets not defined there; custom panels supported | Any models on OpenRouter; benchmark panels include Claude Opus 4.8, Fable 5, GPT-5.5, Gemini 3 Flash, Gemini 3.1 Pro, Kimi K2.6, DeepSeek V4 Pro | Dispatches prompt to parallel panel of models + judge synthesizer; single synthesized response; benchmark on DRACO deep-research tasks shows fused panels outperform single frontier models; accessed via `openrouter/fusion` slug or `{"plugins":[{"id":"fusion"}]}` |
 
+### Delegent — frontier model delegates to a small model (added 2026-12-04)
+
+[Delegent][delegent] (arXiv 2611.33098, Gu and Lin, v1 2026-11-24; [castorini/delegent][delegent-repo], Apache-2.0, 11 stars, last push 2026-11-25, `gh api` read 2026-12-04) is not a router in the cascade sense. A frontier model keeps the task and hands bounded subtasks (code investigation, test runs, corpus search) to small-model subagents; no model is trained and either side can be swapped. Coding reuses Claude Code's agent loop and subagents unchanged and adds role-based routing, cache-aware serving and a steering instruction.
+
+- **Self-reported results** (HTML version, read 2026-12-04): with GPT-6.1-Sol as the frontier model and Qwen3.8-27B-FP8 as the small model, frontier cost per task falls to 44% on SWE-bench Verified (50 tasks, 46 solved either way), 37% on SWE-bench Pro (75 tasks, 63 either way) and 33% on DeepSWE (50 tasks, 29 either way). Across 694 search questions it falls to 41% with 663 correct either way. A 2B model (MiniCPM5-2B) gave 34% on DeepSWE. The paper claims no loss in task performance, not a gain.
+- **Limitations stated by the authors** (read 2026-12-04): coding depends on Claude Code, which a frontier model may be tuned for; the small model is not free (3 to 10 cents per coding task at one API's price, 38% to 57% of the frontier-only cost in total; no API serves the 2B model); only coding and search were studied, the main runs use one frontier model, and Claude Opus 5.5 was tried on DeepSWE only; delegation is about twice as slow at the median on short coding tasks, measured on shared GPUs; run-to-run non-determinism means improved performance is not guaranteed.
+- **Reading**: the headline is frontier spend only (the metered resource); the total including the small model is higher. Sample sizes are small and results come from the authors' own harness.
+
 ---
 
 ## vLLM Semantic Router
@@ -115,6 +123,7 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | Source | Content |
 |---|---|
 | [openrouter.ai](https://openrouter.ai/) | OpenRouter platform, model/provider counts |
+| [Delegent (arXiv 2611.33098)][delegent] · [repo][delegent-repo] | Abstract page, HTML results and Limitations, repo license and stars via `gh api` (2026-12-04) |
 | [openrouter.ai/blog/announcements/fusion-beats-frontier/](https://openrouter.ai/blog/announcements/fusion-beats-frontier/) | OpenRouter Fusion benchmark and panel models |
 | [github.com/BerriAI/litellm](https://github.com/BerriAI/litellm) | LiteLLM release, license, star count |
 | [LiteLLM Agent evaluations blog][litellm-agent-eval] | `litellm.agent_eval` API shape and its preview status (2026-11-16) |
@@ -170,3 +179,5 @@ Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC
 [dmg]: https://github.com/docker/mcp-gateway
 [kong-mcp]: https://developer.konghq.com/mcp/
 [vllm-sr]: https://github.com/vllm-project/semantic-router
+[delegent]: https://arxiv.org/abs/2611.33098
+[delegent-repo]: https://github.com/castorini/delegent
