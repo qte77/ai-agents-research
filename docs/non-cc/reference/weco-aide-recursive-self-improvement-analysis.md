@@ -3,7 +3,7 @@ title: AIDE² — Weco AI's Recursive Self-Improvement Experiment
 source: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
 purpose: Analysis of Weco AI's AIDE2 experiment, where an outer-loop agent rewrote the inner AIDE research agent's code over 100 iterations, with related recursive self-improvement papers as comparison points.
 created: 2026-09-24
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -561,6 +561,16 @@ yield against 82.16% for Bayesian optimisation. Code: [Gen-Verse/RSI-Anything][r
 per its LICENSE; 1,227 stars, last push 2026-10-13, read 2026-12-03). What improves between rounds is the
 policy and its world model, not the harness.
 
+## Exo, BoxBox, RoboArchitect — Editing the Harness During or Around the Run (added 2026-12-04)
+
+Three more papers on where the harness gets rewritten; all figures author-reported from the abstract pages (read 2026-12-04).
+
+- [Exo][exo] (Krentsel, Ratnasamy, Stoica, Casado, Goyal; arXiv 2611.00463, 2026-10-30) folds the optimisation loop into task execution: agents revise their own harness and strategies at runtime, behind a minimal protected layer (append-only history, versioned artifact store, credential store, sandbox API and an independent guardian that decides when a replacement executor goes live, per the HTML version). Reported: model cost down 12-53% against Codex and Pi on an open-world game with similar completion, and 35-61% on held-out AppWorld and SREGym against the same starting policy without editing. The HTML says Exo was released as open source but gives no repository URL, so no code is cited here.
+- [BoxBox and PerfRace][boxbox] (Tan et al., Microsoft authors; arXiv 2611.09218, v1 2026-11-06, v3 2026-11-14) lets an agent trigger harness revisions mid-task through kernel-managed hot reloading that keeps execution context, and adds PerfRace, a benchmark of long-running performance optimisation on software projects. Reported: Speedup@4h of 1.70x against 1.54x for the strongest baseline under matched budgets. A project page exists ([aka.ms/boxbox](http://aka.ms/boxbox), listed in the Comments field; not fetched); the HTML names no repository for BoxBox or the benchmark.
+- [RoboArchitect][roboarchitect] (Wu, Huang, Ho, Doshi, Zhu, Yeung-Levy; arXiv 2610.42141, cs.RO, 2026-10-30) has a coding model read a robot's rollouts and revise the harness around a frozen policy, with no weight updates. Reported: average success 9.7% to 43.3% on unseen scenes and 12.7% to 40.2% on unseen tasks, and an evolved harness often beating a fine-tuned version of the policy. Robotics domain, so listed for the harness-search pattern only; no code link on the abstract page (project site: [roboarchitect-ai.github.io](https://roboarchitect-ai.github.io/)).
+
+Not rubric-scored: Exo and BoxBox sit at the in-run end of the harness-evolution ladder above, where RRSI and Harness² optimise between runs.
+
 ## Meta-levels: what is being optimized (added 2026-11-27)
 
 The per-method sections here and in [moss-self-evolving-agent-analysis.md][moss] sit at the top of a
@@ -689,6 +699,7 @@ rows are **not comparable with each other**; read each row against its own basel
 | [arXiv 2610.12598 abstract page and PDF][bsr] | BSR method, affiliations (PDF title block) and Table 1 results (2026-12-03) |
 | [yiranwu0/behavioral-self-rewarding][bsr-gh] | Code repository linked from the PDF; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
 | [arXiv 2610.13912 abstract page][rsi-anything] · [repo][rsi-anything-gh] | RSI-Anything method and abstract-reported results; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
+| [arXiv 2611.00463][exo] · [2611.09218][boxbox] · [2610.42141][roboarchitect] abstract pages (+ HTML versions for code links) | Exo, BoxBox/PerfRace and RoboArchitect methods and abstract-reported results; no repository links found (2026-12-04) |
 | [Meta-level landmarks (MAML, learned optimizers, OPRO, Promptbreeder, TextGrad, DSPy, AlphaEvolve, AFlow, ADAS, STOP, Gödel Agent, DGM)][maml] | arXiv abstract pages (links in the Meta-levels table), read 2026-11-27: authors, year, method summary and each paper's own reported result |
 
 [blog]: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
@@ -761,3 +772,6 @@ rows are **not comparable with each other**; read each row against its own basel
 [bsr-gh]: https://github.com/yiranwu0/behavioral-self-rewarding
 [rsi-anything]: https://arxiv.org/abs/2610.13912
 [rsi-anything-gh]: https://github.com/Gen-Verse/RSI-Anything
+[exo]: https://arxiv.org/abs/2611.00463
+[boxbox]: https://arxiv.org/abs/2611.09218
+[roboarchitect]: https://arxiv.org/abs/2610.42141
