@@ -109,6 +109,11 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
 - **First-party sources** (official docs, changelogs) take priority over third-party
 - **Observations** include CC version, environment, and date: `CC 2.1.83, Codespaces, 2026-03-27`
 - **Pricing and version-specific data** must note the access date — these change across model generations
+- **Paper absence claims** ("no code link", "paper only", "no affiliations") need every place a paper names its
+  artifacts: the arXiv abstract page, the HTML version or PDF (title block, footnotes, the end of the abstract and
+  introduction, appendix), the Hugging Face papers page, the project page if one exists, and a GitHub search for the
+  title or method name. Name the sources checked in the claim ("abs page, HTML and GitHub search, read 2026-12-04").
+  Checked against the abstract page alone, write "the abstract page lists no code link", never "no code".
 
 ## Research Workflow
 
