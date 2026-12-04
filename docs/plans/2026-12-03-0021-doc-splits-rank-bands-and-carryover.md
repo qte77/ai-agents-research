@@ -110,7 +110,7 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | N168 | Anthropic's Working with AI study and the customer-stories index (owner 2026-12-04) | agent | Subsection shipped, framed as a vendor-authored interview study of its own customers; the index cited as a dated pointer |
 | N169 | Paper and benchmark leads from inbox batches 3 and 4 (owner 2026-12-04) | agent | Kept papers cited from their abstract pages, the rest dropped with a reason; `make kb-papers` re-run |
 | N170 | Tool and infrastructure leads from inbox batch 3 (owner 2026-12-04) | agent | Kept tools cited with licence and version from the repo, the rest dropped with a reason |
-| N171 | Product and incident leads from inbox batches 3 and 4 (owner 2026-12-04) | agent | Kept leads cited, vendor figures marked vendor-reported, the rest dropped with a reason |
+| ~~N171~~ | ~~Product and incident leads from inbox batches 3 and 4 (owner 2026-12-04)~~ | agent | Shipped in this PR: claude-for-manufacturing, Modern Web Guidance, safe-anything, Copilot CLI and SDK 2.0 and the Aikido-reported CI secret-stealer campaign cited, vendor figures marked; hub rows added |
 | N172 | Notion's "A new shape for work" page (owner 2026-12-04) | agent | Agent-relevant facts cited from Notion's own pages in an existing doc, or dropped with a reason |
 | N173 | Eight inbox leads deferred for lack of a first-party source (owner 2026-12-04) | agent | Each lead cited from its first-party source or dropped with a reason in the triage note |
 | N174 | Leads from the 88 screenshots added to the inbox after the 298-file freeze (owner 2026-12-04) | agent | Kept leads cited first-party, the rest covered, routed or dropped with a reason in the triage note |
