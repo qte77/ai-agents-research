@@ -244,8 +244,8 @@ Anthropic-authored plant-operations skills (RFQ-to-quote, nonconformance and 8D/
 diagnosis, morning production report, data consolidation). Facts below were read from the
 [plugin directory][cfm-dir] on 2026-12-04.
 
-- **Size and version:** 17 skill directories under `skills/` (the README says "twelve skills" in one
-  line, so its own count differs from the directory listing), `plugin.json` version 1.0.0; the plugin
+- **Size and version:** 17 skill directories under `skills/`, which the README counts as twelve atomic
+  skills and five chains, `plugin.json` version 1.0.0; the plugin
   was added in commit "Add claude-for-manufacturing plugin (#7084)" on 2026-11-12.
 - **Licence:** the plugin's own `LICENSE` file is Apache-2.0 text.
 - **Maintenance status** (README, verbatim): "Reference implementation. Not actively maintained or
