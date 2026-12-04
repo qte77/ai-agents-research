@@ -28,6 +28,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [computer-use-agents-landscape.md § Safety](../non-cc/agents/computer-use-agents-landscape.md#safety) | Computer-use safety guidance | non-cc |
 | [detokenization-leaks-analysis.md](../sdlc-lcm/detokenization-leaks-analysis.md) | Cache-timing side channel that reconstructs local LLM output | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | MetaPI: indirect-prompt-injection suites built from utility benchmarks, scoring defenses on utility cost as well as attack success | sdlc-lcm |
+| [CC-github-actions-analysis.md § Vendor-reported incident](../cc-native/ci-remote/CC-github-actions-analysis.md#vendor-reported-incident-stolen-accounts-pushing-a-ci-secret-stealer-2026-11) | An Aikido-reported 2026-11 campaign in which stolen accounts opened pull requests to push a CI secret stealer; mechanism at concept level, figures from the vendor | cc-native |
 
 ## Guardrails and permissions
 
