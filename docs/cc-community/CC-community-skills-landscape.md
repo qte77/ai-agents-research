@@ -3,13 +3,13 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-11-29
+updated: 2026-12-04
 validated_links_on: 2026-10-11
 ---
 
 ## Summary
 
-Nine community skill libraries demonstrate distinct models for packaging CC capabilities: gstack enforces cognitive mode-switching through role-locked skills, pm-skills delivers professional frameworks as installable plugins, claude-code-best-practice curates a knowledge index of CC patterns and open questions, claude-howto delivers example-driven learning with production-ready templates, superpowers enforces a complete TDD-driven development methodology with subagent orchestration, agent-skills encodes Google engineering practices across the full SDLC, caveman compresses agent output via telegraphic-speech intensity levels, and last30days fans out real-time social research across 14+ platforms with engagement-scored synthesis, and agent-native packages composable cross-agent meta-skills installed à la carte via the `@agent-native/skills` CLI. Two later additions (2026-09-30, scored against the [agent substrate rubric][rubric]): coleam00/excalidraw-diagram-skill (a single diagram-generation skill with no license file) and cloudflare/security-audit-skill (a six-phase audit skill with adversarial validation and a JSON-schema-verified findings trail — the strongest `Traceable` score in this set). A third addition (2026-10-06, not rubric-scored — every skills·* cell is already filled in the census, so a new row would not move one): cathrynlavery/diagram-design, an editorial diagram-generation skill (44 diagram types by live file count; the README tagline says 42) spanning five hosts (Claude Code, Codex, GitHub Copilot, Factory Droid, Pi). A fourth addition (2026-10-11, also not rubric-scored — a new diagram/illustration row does not move a filled skills census cell): wheresryan22/anatomy, a Claude Code Agent Skill that turns a technical idea into an audited, interactive isometric SVG/WebGL/3D figure of a real machine. A fifth (2026-11-14, not rubric-scored): GoogleChrome/modern-web-guidance, a browser-vendor skill that retrieves current web-platform guides on demand through a bundled CLI, packaged as plugins for Claude Code and other hosts. A sixth (2026-11-25, not rubric-scored): scottduncanai/pid-to-knowledge-graph, a single-domain skill that turns piping and instrumentation diagram (P&ID) PDFs into a process knowledge graph. A seventh (2026-11-29, not rubric-scored): erkamyaman/unslop-anything, a rule-based detector for AI-looking UI and UX in app code.
+Nine community skill libraries demonstrate distinct models for packaging CC capabilities: gstack enforces cognitive mode-switching through role-locked skills, pm-skills delivers professional frameworks as installable plugins, claude-code-best-practice curates a knowledge index of CC patterns and open questions, claude-howto delivers example-driven learning with production-ready templates, superpowers enforces a complete TDD-driven development methodology with subagent orchestration, agent-skills encodes Google engineering practices across the full SDLC, caveman compresses agent output via telegraphic-speech intensity levels, and last30days fans out real-time social research across 14+ platforms with engagement-scored synthesis, and agent-native packages composable cross-agent meta-skills installed à la carte via the `@agent-native/skills` CLI. Two later additions (2026-09-30, scored against the [agent substrate rubric][rubric]): coleam00/excalidraw-diagram-skill (a single diagram-generation skill with no license file) and cloudflare/security-audit-skill (a six-phase audit skill with adversarial validation and a JSON-schema-verified findings trail — the strongest `Traceable` score in this set). A third addition (2026-10-06, not rubric-scored — every skills·* cell is already filled in the census, so a new row would not move one): cathrynlavery/diagram-design, an editorial diagram-generation skill (44 diagram types by live file count; the README tagline says 42) spanning five hosts (Claude Code, Codex, GitHub Copilot, Factory Droid, Pi). A fourth addition (2026-10-11, also not rubric-scored — a new diagram/illustration row does not move a filled skills census cell): wheresryan22/anatomy, a Claude Code Agent Skill that turns a technical idea into an audited, interactive isometric SVG/WebGL/3D figure of a real machine. A fifth (2026-11-14, not rubric-scored): GoogleChrome/modern-web-guidance, a browser-vendor skill that retrieves current web-platform guides on demand through a bundled CLI, packaged as plugins for Claude Code and other hosts. A sixth (2026-11-25, not rubric-scored): scottduncanai/pid-to-knowledge-graph, a single-domain skill that turns piping and instrumentation diagram (P&ID) PDFs into a process knowledge graph. A seventh (2026-11-29, not rubric-scored): erkamyaman/unslop-anything, a rule-based detector for AI-looking UI and UX in app code. An eighth (2026-12-04, not rubric-scored): a UI and design skills cluster (ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, hallmark, gsap-skills, reanimate and others) and two engineering-discipline skill sets, mattpocock/skills and unclebob/ub-mode.
 
 ## gstack (Garry Tan)
 
@@ -680,6 +680,95 @@ it is below the 1,000-star bar in the
 at the owner's request (2026-11-29) as a watch entry. Its deterministic-detector-plus-skill split is the
 useful pattern: the CI gate does not depend on a model.
 
+## UI and design skills
+
+Community skills that steer a coding agent's UI output away from generic, "AI-looking" pages. All rows were
+read from the repo README, LICENSE file and `gh api` on 2026-12-04; stars are `(read 2026-12-04)`. Agent
+targets are what each README states, not tested here. The established
+[Impeccable profile](CC-community-plugins-landscape.md#notable-plugin-profile-impeccable-pbakaus--design-cross-agent)
+(Apache-2.0, 19 hosts) sits in the plugins landscape and is not repeated; the
+[unslop-anything](#erkamyamanunslop-anything) detector is the code-checking
+counterpart.
+
+| Repo | Licence | Stars | What it does (README) | Agents it names |
+|------|---------|-------|-----------------------|-----------------|
+| [ui-ux-pro-max-skill][uupm] | MIT | 158,500 | Design-intelligence skill whose generator proposes a design system (page pattern, style, palette, type) from the project brief; README badges cite 194 reasoning rules and 80 searchable styles | Claude Code plugin, plus an `uipro` CLI that installs for Cursor, Windsurf, Copilot, Codex CLI, Gemini CLI, OpenCode and about 20 more |
+| [taste-skill][taste] | MIT | 125,391 | One skill (v2.5.1 per README) that drives art direction, reference imagery and a browser check so builds avoid a generic landing page; needs Node 22+ and a Chromium-family browser | Claude Code plugin, Codex plugin, `npx skills add` |
+| [open-design][od] | Apache-2.0 | 110,972 | Not a single skill: a local-first collaborative design workspace (prototypes, slides, images, motion video) that exposes skills, templates, design systems and plugins to an agent | Claude Code, Codex CLI, Cursor, Copilot, OpenCode, Cline and others via `od mcp install <agent>` |
+| [emilkowalski/skills][emil] | MIT | 62,611 | Animation and interaction craft from a named practitioner: skills to build, review, audit, remove and choreograph UI motion, plus gestures, Expo and library-choice skills | Claude Code plugin (`/emil:*`), `npx skills add` |
+| [hallmark][hallmark] | MIT | 66,560 | Anti-AI-slop page builder: deals three themes from a catalogue of fifty, builds around the page's job, then lints in a real browser against tiered gates; has `redesign` and `audit` modes | Claude Code, Codex, Cursor, OpenCode (README table) |
+| [gsap-skills][gsap] | MIT | 19,522 | Official GSAP skills teaching correct timeline, ScrollTrigger and plugin usage; vendor-authored, so its "recommend GSAP" line is a vendor preference | Claude Code, Cursor, Codex, Copilot, Windsurf, Antigravity via `npx skills add` |
+| [reanimate][reanimate] | MIT | 3,194 | Rebuilds an animation from a live URL, screen recording, mp4, GIF or Lottie file, then films the copy the same way and compares timing and pixels over repeated rounds (README: usually 2 to 5) | Claude Code (the only agent the README says it was tested with); other `SKILL.md` readers may work |
+| [scroll-world][scroll] | MIT | 11,497 | Builds a scroll-scrubbed "fly through the world" landing page for a brand | Claude Code plugin, Codex, any `SKILL.md` agent |
+| [dimensional-drawing][dimdraw] | MIT | 2,326 | Turns a UI component into a one-page measured spec drawing (paddings, gaps, radii, layers) | Claude Code (copy into `~/.claude/skills/`), claude.ai Skills upload, headless Playwright path |
+
+Evidence level: every "what it does" cell is the repo's own description (documented or vendor claim); the
+reanimate README's per-clone "frames identical" table and the star counts are unverified by us. Stars on
+these repos run far higher than on most skills in this doc and none has independent measured-benefit
+evidence, so treat adoption as popularity, not proof of effect. No repo here has a named independent
+evaluation (searched the READMEs only; no wider search).
+
+**Left out.** [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) and
+[google-labs-code/design.md](https://github.com/google-labs-code/design.md) are `DESIGN.md` format and sample
+collections, already covered in
+[agent-design-formats-landscape.md](../non-cc/infrastructure/agent-design-formats-landscape.md).
+[magicui](https://github.com/magicuidesign/magicui), [canvas-ui](https://github.com/DavidHDev/canvas-ui) and
+[react-bits](https://github.com/DavidHDev/react-bits) are UI component libraries rather than skill collections
+(react-bits also sells an agent kit, and canvas-ui calls itself MCP-ready), so they are left out here; react-bits' LICENSE is the MIT licence plus a Commons Clause
+condition (the API reports NOASSERTION), so it is source-available rather than OSI open source. All three
+pass the star, liveness and artifact tests, so the omission is scope, not the pruning rule.
+
+## Engineering-discipline skills
+
+Two skill sets that encode how an agent should work rather than what it should build. Read 2026-12-04.
+
+### mattpocock/skills (Matt Pocock)
+
+**Repo**: [mattpocock/skills][mpskills] | **Stars**: 338,885 (read 2026-12-04) | **License**: MIT (LICENSE file)
+
+"Skills for Real Engineers", described by its author as his own `.agents` directory. The README splits
+skills by who invokes them: user-invoked skills you type (for example `/grill-me`), and model-invoked
+skills the agent loads itself. It lists 11 user-invoked and 9 model-invoked engineering skills, plus 5
+user-invoked and 2 model-invoked productivity skills (README reference section, counted 2026-12-04).
+
+- **`/retro`** (engineering, user-invoked): suggests improvements to the agent's environment after a
+  session, such as navigation, automated checks, coding standards, steering files and tooling.
+- **`/to-questionnaire`** (productivity, user-invoked): turns a decision you cannot make alone into a
+  Markdown questionnaire for the one person who can answer it, filled in asynchronously or together.
+- Others worth knowing as a set: `to-spec` and `to-tickets` (conversation to issue-tracker items),
+  `implement` and `implement-spec` (build from tickets, driving `/tdd`), `tdd` (red-green-refactor in
+  vertical slices), `diagnosing-bugs`, `code-review` and `handoff`.
+
+**Hosts.** The README names Claude Code (`claude plugin install mattpocock-skills@claude-plugins-official`),
+Codex (`codex plugin marketplace add mattpocock/skills`), GitHub Copilot and Gemini CLI, plus more agents
+through `npx skills`, and says the skills target failure modes seen
+with "Claude Code, Codex, and other coding agents". A first-run `/setup-matt-pocock-skills` configures the
+issue tracker, triage labels and docs location. The repo also carries a changeset-based release flow, a
+`SCOPE.md` and an `.out-of-scope` folder. Not compared against
+[superpowers](#superpowers-obra--jesse-vincent) or [agent-skills](#agent-skills-addy-osmani) here.
+
+### ub-mode (Robert C. Martin)
+
+**Repo**: [unclebob/ub-mode][ubmode] | **Stars**: 9,227 (read 2026-12-04) | **License**: MIT (LICENSE file) |
+**Created**: 2026-10-25 (`gh api`)
+
+A single `SKILL.md` (about 2 KB README plus the skill) invoked as `/ub-mode`. It says it is loosely based on
+parts of poteto's rules (`poteto-mode` / `pstack`) and orders work in three steps: "First Make it Work",
+"Then Make it Right" and "Practice". Test-first discipline sits in step one: write the failing test, see it fail for the
+expected reason, make the smallest change that passes. Step two ties the skill to deterministic
+quality-gate tools from the same author, all Python and 0BSD-licensed (`gh api`, 2026-12-04):
+
+| Gate | Tool (stars) | Threshold stated in the README |
+|------|--------------|--------------------------------|
+| Complexity plus coverage per function | [crapper][crapper] (264) | CRAP score below 10 |
+| Structural duplication | [dryer][dryer] (108) | duplication similarity below 0.8 |
+| Mutation testing | [mutator][mutator] (141) | cover the uncovered, kill surviving mutants, delete dead code |
+
+**Hosts.** Installation is copying `SKILL.md` into an agent's skills directory; the README's examples are
+Grok, Claude Code and Cursor paths. **Caveat**: the skill text instructs the gates, but nothing in the repo
+runs them; an agent only follows them if it is told and the companion tools are installed. The companion
+repos' own adoption is small (108 to 264 stars), so the 1,000-star bar is met by the skill, not the tools.
+
 ## Cross-References
 
 - [CC-skills-adoption-analysis.md](../cc-native/agents-skills/CC-skills-adoption-analysis.md) — native skills format and adoption
@@ -727,6 +816,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [cursor/plugins pstack][pstack-repo] | Playbook-router skill pack (22 playbooks) for Cursor, installable in Claude Code (MIT; `gh api` 2026-11-20) |
 | [wheresryan22/anatomy][anatomy] | Isometric interactive figure-generation Agent Skill, audited geometry + screenshot verification loop (29.3K stars, MIT; `gh api` checked 2026-11-26) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
+| [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
+| [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
 | [scottduncanai/pid-to-knowledge-graph][pidkg-repo] | P&ID-to-knowledge-graph Claude skill (431 stars, MIT, created and last pushed 2026-11-08; `gh api` checked 2026-11-26) |
 
 [agent-skills]: https://github.com/addyosmani/agent-skills
@@ -767,3 +858,17 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [mwg-evals]: https://googlechrome.github.io/modern-web-guidance-src/
 [pidkg-repo]: https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph
 [unslop-repo]: https://github.com/erkamyaman/unslop-anything
+[uupm]: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+[taste]: https://github.com/Leonxlnx/taste-skill
+[od]: https://github.com/nexu-io/open-design
+[emil]: https://github.com/emilkowalski/skills
+[hallmark]: https://github.com/Nutlope/hallmark
+[gsap]: https://github.com/greensock/gsap-skills
+[reanimate]: https://github.com/NiazMorshed2007/reanimate
+[scroll]: https://github.com/oso95/scroll-world
+[dimdraw]: https://github.com/enesozturk/dimensional-drawing
+[mpskills]: https://github.com/mattpocock/skills
+[ubmode]: https://github.com/unclebob/ub-mode
+[crapper]: https://github.com/unclebob/crapper
+[dryer]: https://github.com/unclebob/dryer
+[mutator]: https://github.com/unclebob/mutator
