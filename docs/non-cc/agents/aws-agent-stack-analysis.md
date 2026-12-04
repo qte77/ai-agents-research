@@ -2,7 +2,7 @@
 title: AWS Agent Stack Analysis — Bedrock AgentCore, Agents Classic, Quick
 purpose: First-party read of what AWS ships for business and developer agents (services, least-privilege IAM, identity, licences, regions, release status), with Claude availability; no prices.
 created: 2026-11-20
-updated: 2026-11-26
+updated: 2026-12-04
 validated_links_on: 2026-11-20
 status: assess
 ---
@@ -114,6 +114,14 @@ Runtime microVMs, Gateway, Identity, Observability and Built-in Tools show "Yes"
 Runtime Instances and Agent Registry are subsets (Registry 10 of the 24 columns, so the
 five-region count at GA has grown). Check the table for the exact region before planning.
 
+## Local test harness: AWS Emulator
+
+[aws/aws-emulator][awsemu-gh] is a first-party local emulator of AWS APIs for building and testing (CC0-1.0 per its LICENSE file; 10,432★; latest release v1.0.1046 on 2026-12-04, `gh api` read 2026-12-04). It is not part of AgentCore; it matters here as a place to run agent code that calls AWS without an account. It runs as a local process, in Docker, or embedded in-process per test, and the README installs an agent skill through the AWS CLI (README, read 2026-12-04).
+
+- **Agent-maintained, closed to pull requests.** The README and `.github/CONTRIBUTING.md` both say: "We don't accept pull requests: AI agents keep the emulator up to date with AWS, with regular updates." Issues are the only input channel (read 2026-12-04). The README says nothing further about how the agents work.
+- **Fidelity.** Per-service fidelity scores are published with each release on the [releases page][awsemu-rel]; gaps are tracked under `issues/things-that-do-not-work/` (README, read 2026-12-04). Scores were not copied here because they change with each release.
+- **Scope limit.** The README says not to use it for production workloads or to test security (read 2026-12-04).
+
 ## At a glance
 
 | Dimension | AWS |
@@ -150,6 +158,7 @@ five-region count at GA has grown). Check the table for the exact region before 
 | [quick-setup] | [Setting up Quick][quick-setup] | Plan names, IAM Identity Center |
 | [quick-plans] | [Quick pricing page][quick-plans] | Six plan names, allowance concept (figures not copied) |
 | [qbiz] | [Q Business][qbiz] | Closed to new customers |
+| [awsemu-gh] | [aws/aws-emulator][awsemu-gh] · [releases][awsemu-rel] | README, `.github/CONTRIBUTING.md`, LICENSE, release cadence (`gh api`, read 2026-12-04) |
 
 ## Cross-References
 
@@ -188,3 +197,5 @@ five-region count at GA has grown). Check the table for the exact region before 
 [cc-cpoaws]: https://code.claude.com/docs/en/claude-platform-on-aws
 [cc-advisor]: ../../cc-native/configuration/CC-advisor-tool-analysis.md
 [data-platforms]: ../infrastructure/data-platforms-lakehouse-landscape.md
+[awsemu-gh]: https://github.com/aws/aws-emulator
+[awsemu-rel]: https://github.com/aws/aws-emulator/releases
