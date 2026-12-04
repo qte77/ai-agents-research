@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-11-25
 status: assess
 ---
@@ -272,6 +272,17 @@ The ladders above cover how to build; one vendor guide adds how to hand an agent
 
 These map onto the Layer 4 evals (regression suite) and the human-approval gates above; the shadow period and the named owner are the parts this landscape did not state. The guide also quotes an analyst forecast about future autonomous decisions, which is omitted here as unnamed and unverified.
 
+### Vendor interview study: Anthropic, "Working with AI"
+
+This is a vendor-authored interview study of Anthropic's own enterprise customers, drawn from a non-random sample, so read it as illustrative stories, not as measured evidence of the economy. Anthropic's Economics team ([Wilmers, Massenkoff and McCrory, 2026-11-23][anthropic-wwai]) held 66 face-to-face video interviews (25 to 40 minutes each, one per person) with people at 58 US companies that were adopting AI, from executives to individual contributors (read 2026-12-04). The authors picked companies for range across industry, size and AI use, and only some of those asked agreed; they code about 300 discussed "applications" with an automated coder (read 2026-12-04). Figures below are the study's own, drawn from interviewees' descriptions:
+
+- **Value:** most uses were said to add output rather than cut cost; of 100 software pieces described in detail, 80% automated manual work and 20% replaced existing software (read 2026-12-04).
+- **Staffing:** people at about two-thirds of companies reported reduced hiring due to AI, ten companies reported hiring more, two saw a position fully eliminated, and nine cut contractors (read 2026-12-04).
+- **Bottlenecks:** reviewing AI output, uneven adoption, tasks AI does not speed up and missing context or infrastructure; customer skepticism and regulation were rarely cited (read 2026-12-04). This fits the review and context layers above.
+- **Limits it states:** not representative of the US economy or of Anthropic's customers; value is mostly interviewee description, not A/B tests; automated coding; a census-survey (BTOS) comparison shows more software and finance firms than AI adopters overall (read 2026-12-04).
+
+Separately, Anthropic's [customer-story index][claude-customers] is vendor marketing: it lists 299 stories, filterable by industry, product (including Claude Code), size, partner and geography (read 2026-12-04). One example, [Zendesk][claude-zendesk-story], states that customers' custom agents ran 1 million times in the first seven weeks of early access, a vendor-reported figure; the passages read do not define a run (read 2026-12-04).
+
 ## Diverge and converge
 
 Many agentic workflows widen first (several angles, candidates or attempts) and then narrow (merge, verify,
@@ -340,6 +351,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | [Shittu Olumide, four-ring diagram][rings-img] · [KDnuggets roundup][kdn-roundup] | Prompt, context, harness and loop engineering as nested rings with dates; article page not readable (HTTP 403), read 2026-11-25 |
 | [Avi Chawla, Daily Dose of Data Science][chawla-rings] · [Simpliaxis][simpliaxis-rings] | Practitioner posts that disagree on the outermost layer (loop vs harness), read 2026-11-25 |
 | [Lulla et al. (arXiv 2608.21884)][loop-study] · [Guo et al. (arXiv 2606.20683)][harness-survey] | Loop-engineering study (grey literature, 217 repositories) and agent-harness survey; abstracts read 2026-11-25 |
+| [Anthropic, "Working with AI"][anthropic-wwai] · [Claude customer stories][claude-customers] · [Zendesk story][claude-zendesk-story] | Vendor-authored interview study (66 interviews, 58 customers, non-random; PDF appendix read) and the vendor customer-story index (299 stories); Zendesk figure is vendor-reported (read 2026-12-04) |
 | [Anthropic — Effective Context Engineering][anthropic-ce] | Context-engineering article (context elements; compaction, note-taking, sub-agents) |
 | [Anthropic — Building Effective Agents][anthropic-bea] | Workflows-vs-agents; 5 patterns |
 | [OpenAI — Harness Engineering][openai-harness] | Convergent harness definition; Codex throughput evidence |
@@ -515,3 +527,6 @@ What AI and agent credentials examine across certification bodies and platform v
 [ct-roadmap]: https://www.comptia.org/en-us/blog/plot-your-next-move-with-the-new-comptia-career-roadmap/
 [cc-agent-loop]: https://code.claude.com/docs/en/agent-sdk/agent-loop
 [claude-tool-use]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+[anthropic-wwai]: https://www.anthropic.com/research/working-with-ai
+[claude-customers]: https://claude.com/customers
+[claude-zendesk-story]: https://claude.com/customers/zendesk
