@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-12-03
+updated: 2026-12-04
 validated_links_on: 2026-09-24
 status: reference
 ---
@@ -219,6 +219,10 @@ inferred architecture details; none of the studies cited here reports recovering
 per-organization cache. Local caching and persistence need open weights and an
 engine such as vLLM, SGLang, LMCache or llama.cpp.
 
+### Edge MoE serving with state reuse
+
+- **FreeToken** ([repo][freetoken] · [arXiv 2608.16157][freetoken-paper], Apache-2.0 per its `LICENSE`, 17,895 stars, pushed 2026-12-04, `gh api`, read 2026-12-04) — a Mixture-of-Experts (MoE) serving engine for personal machines. Per the paper abstract it coordinates weight layout and loading, expert placement, CPU-GPU execution, agent state reuse and memory management, adapting to each machine's resources; the README adds an expert cache and checkpoints that let KV or recurrent state be reused when an agent edits its context, and Anthropic- and OpenAI-compatible APIs. The abstract reports model-size reach (a 35B model on a laptop, a 284B model on a gaming desktop, GLM-5.2 at 753B on one workstation GPU) and gives no throughput or latency figures; the README gives none either. The abstract's author list and the README name no institution, so none is stated here. **Project-reported, early**: no GitHub release published (read 2026-12-04); not benchmarked by us.
+
 ## Current state of the art (2026)
 
 - **Production table stakes:** PagedAttention block memory + exact-prefix caching (vLLM APC / SGLang
@@ -245,6 +249,7 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 | [MQA][mqa] · [GQA][gqa] · [MLA][mla] · [CLA][cla] | Architectural KV reduction |
 | [DistServe][distserve] · [Mooncake][mooncake] · [LMCache][lmcache] | Offload / disaggregation |
 | [Execution-State Capsules][capsules] · [FlashRT][flashrt] | Checkpoint/restore, physical-AI/robotics serving |
+| [FreeToken][freetoken] · [paper][freetoken-paper] | Edge MoE serving with agent-state reuse; repo metadata via `gh api` and abstract page, read 2026-12-04 |
 | [Gu et al. audit][gu-audit] · [PromptPeek][promptpeek] · [InputSnatch][inputsnatch] · [Early Bird][earlybird] | Cache-timing attacks and audits |
 | [KV-Cloak][kvcloak] · [SafeKV][safekv] | KV-cache reconstruction defences |
 | [Deshpande and Africa][lw-sidechannel] · [code][lw-sidechannel-repo] | Covert channels between sandboxed models via a shared server (forum post, not peer-reviewed) |
@@ -298,3 +303,5 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 [scbench]: https://arxiv.org/abs/2412.10319
 [lw-sidechannel]: https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being-sandboxed
 [lw-sidechannel-repo]: https://github.com/niranjan-deshpande/side-channel-communication
+[freetoken]: https://github.com/FlashML-org/FreeToken
+[freetoken-paper]: https://arxiv.org/abs/2608.16157
