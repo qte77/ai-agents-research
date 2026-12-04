@@ -3,7 +3,7 @@ title: GitHub Copilot CLI Analysis
 source: https://github.com/github/copilot-cli
 purpose: Analysis of GitHub Copilot CLI as a terminal coding agent sharing the agentic harness of the Copilot coding agent, distinct from its cloud surface, plus the Copilot SDK that embeds the same engine.
 created: 2026-06-11
-updated: 2026-11-28
+updated: 2026-12-04
 validated_links_on: 2026-10-24
 status: assess
 ---
@@ -105,9 +105,20 @@ README and `gh api`).
   `COPILOT_GITHUB_TOKEN` / `GH_TOKEN` / `GITHUB_TOKEN`.
 - **Tools by default:** the CLI's first-party tools are exposed, similar to `--allow-all`; the
   application's permission handler decides each call, so an embedding app owns the approval policy.
-- **Status (2026-11-26):** latest stable release v2.0.3 (2026-11-25); v2.0.4 preview
-  pre-releases followed; repository pushed 2026-11-26. The README states "The Microsoft Copilot SDK is
+- **Status (2026-12-04):** latest stable release v2.0.7 (2026-12-03); v2.0.8 preview
+  pre-releases followed; repository pushed 2026-12-04 (`gh api`, read 2026-12-04). The README states "The Microsoft Copilot SDK is
   generally available and follows semantic versioning" ([README][copilot-sdk]).
+- **2.0 (v2.0.0, 2026-11-17; read 2026-12-04).** Announced at Ignite in Microsoft's
+  [Copilot SDK 2.0 post][copilot-sdk-2]. Per that post: the runtime core was rewritten in Rust and runs
+  in-process by default (not a sandbox, no crash isolation; a child process is opt-in); one runtime can
+  host many sessions, each with its own state, credentials, tools, files and history; each session runs
+  as the requesting user, so model and tool calls are attributed to that user; `mode: "empty"` starts a
+  session with no shell, file system or default tools, and the host adds back only chosen tools; a
+  session journal plus `sessionFs` make sessions durable and resumable from any instance. Breaking
+  changes: renamed packages, grouped options and a now-required explicit client mode.
+  **Vendor benchmark (not independently reproduced; the post does not say who ran it or on what
+  hardware):** one client, session and turn from 5.25 s on the TypeScript CLI to 55.3 ms with the
+  in-process Rust core; 10 clients in 126 MB instead of 1,383 MB; 7.55 to 120 sessions per second.
 - **Licence scope:** the repository is MIT, but the README does not say whether the MIT licence
   also covers the native runtime the SDK loads (it describes a separate runtime component), so
   whether the CLI engine itself is open for reuse is unclear. Check the runtime package's own
@@ -177,10 +188,12 @@ the hook and ends the turn anyway" ([hooks][goal-copilot-hooks]).
 | [GA changelog 2026-02-25][copilot-cli-ga] | GA date, eligible plans, headline features |
 | [Copilot CLI custom instructions][copilot-cli-instructions] | Instruction files incl. AGENTS.md / CLAUDE.md / GEMINI.md (checked 2026-10-24) |
 | [Using Copilot CLI][copilot-cli-use] | AI Credits in `/usage` (checked 2026-10-24) |
-| [microsoft/copilot-sdk][copilot-sdk] | README, MIT licence, languages, auth and BYOK, rename notice, releases (2026-11-20) |
+| [microsoft/copilot-sdk][copilot-sdk] | README, MIT licence, languages, auth and BYOK, rename notice, releases (2026-11-20; releases re-read 2026-12-04) |
+| [Copilot SDK 2.0 post][copilot-sdk-2] | v2.0 architecture changes, breaking changes, vendor benchmark (2026-11-17, read 2026-12-04) |
 
 [copilot-cli-repo]: https://github.com/github/copilot-cli
 [copilot-sdk]: https://github.com/microsoft/copilot-sdk
+[copilot-sdk-2]: https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/
 [copilot-cli-license]: https://github.com/github/copilot-cli/blob/main/LICENSE.md
 [copilot-cli-docs]: https://docs.github.com/en/copilot/how-tos/copilot-cli
 [copilot-cli-overview]: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/overview

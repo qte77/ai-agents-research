@@ -3,7 +3,7 @@ title: CC GitHub Actions — claude-code-action & Claude GitHub App
 source: https://code.claude.com/docs/en/github-actions
 purpose: Evaluate Claude Code GitHub Actions for PR automation, code review, issue triage, and scheduled workflows — setup, capabilities, limitations, and cost.
 created: 2026-03-12
-updated: 2026-11-29
+updated: 2026-12-04
 validated_links_on: 2026-06-22
 status: research
 ---
@@ -258,6 +258,30 @@ Bedrock, Google Cloud's Agent Platform and Foundry use OIDC authentication (no s
 - Create service account with `Vertex AI User` role
 - Project ID auto-retrieved from auth step
 
+### Vendor-reported incident: stolen accounts pushing a CI secret stealer (2026-11)
+
+**Vendor-reported by a security vendor, one source, not independently confirmed.** Aikido's
+[wfx-loot post][aikido-wfx] (published 2026-11-12, updated 2026-11-24; read 2026-12-04) describes a campaign that began 2026-11-10 using
+stolen GitHub credentials. Why it matters here: the workflow runner holds the secrets and cloud
+identity a Claude workflow uses (API keys, OIDC-minted cloud access), so a write token on a repo is
+enough to reach them.
+
+- **Mechanism (concept level, per Aikido).** For each repository a stolen token could write to, the
+  actor opened a probe pull request to test write access, then added a payload either to an existing
+  workflow file, as an npm install hook, or as a short-lived throwaway workflow; the change was
+  reverted within about a minute and the run logs deleted. The payload collects CI secrets and
+  credential files, tries to escalate into cloud accounts, forges passing status checks and adds
+  persistent cloud trust, then exfiltrates over HTTP. The post does not say how the credentials were
+  first obtained.
+- **Scale (verbatim from the post):** "4,837 compromised accounts opened probe pull requests in
+  61,764 repositories"; "at least 1,835 repositories ran the payload and have had credentials
+  exfiltrated". The post later says "at least 1,806 repositories", so the post is internally
+  inconsistent (1,806 vs 1,835), and it says the figure "may understate impact".
+- **Attribution:** Aikido names it "wfx-loot" and assesses it as distinct from the October GhostActions
+  wave despite shared compromised accounts.
+- **GitHub response:** the post does not mention one. None found as of 2026-12-04 in two searches
+  restricted to github.blog (blog and changelog). Absence of a hit is not proof of no statement.
+
 ## Known Limitations
 
 ### PR Creation Not Fully Automatic
@@ -401,8 +425,10 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 ## References
 
 - [claude-code-action `action.yml`](https://github.com/anthropics/claude-code-action/blob/main/action.yml)
+- [Aikido wfx-loot post][aikido-wfx] — vendor-reported credential-theft campaign (2026-11-12, updated 2026-11-24)
 
 [cc-gha-docs]: https://code.claude.com/docs/en/github-actions
+[aikido-wfx]: https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories
 [hc-code-review]: https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code
 [official-code-review]: ../plugins-ecosystem/CC-official-plugins-landscape.md#code-review
 [claude-app]: https://github.com/apps/claude
