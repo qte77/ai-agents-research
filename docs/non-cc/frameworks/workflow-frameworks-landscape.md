@@ -2,7 +2,7 @@
 title: Agentic Workflow Frameworks — Landscape
 purpose: The workflows-vs-agents distinction (Anthropic's 5 patterns), agentic-workflow frameworks, durable-execution engines and production anti-patterns, beyond Claude Code's own workflow tool.
 created: 2026-06-27
-updated: 2026-11-27
+updated: 2026-12-04
 validated_links_on: 2026-11-27
 status: research
 ---
@@ -83,6 +83,7 @@ Added 2026-11-18, each row from the vendor's docs fetched that day; the rows fro
 | Amp | A thread (prompts, replies, every tool call, files changed) with a URL, usable from any device (so stored by Amp, implied by the page rather than stated): `amp threads continue T-…`; a long thread can be handed off by asking the agent to start a fresh thread with the context that matters ([threads][amp-th]; harness: [amp-analysis.md](../coding-agents/amp-analysis.md)) | Threads running in an orb continue there; a thread started in the CLI stays open on the web. Threads archived in the last 72 hours sit behind the sidebar's archive button; every archived thread stays in Activity under the Archived status and its URL keeps working. A file rewind is not documented on the page read, and a retention period is not stated in the text read |
 | Windsurf (Devin Desktop) | The Cascade agent kept conversations with named checkpoints and reverts ([Cascade legacy][ws-cas]; harness: [windsurf-analysis.md](../coding-agents/windsurf-analysis.md)) | The page calls Cascade the legacy agent: Devin Desktop starts no new Cascade conversations and no longer opens old ones. Reverts are stated to be irreversible. Devin Local, the replacement, was not read, so its resume behaviour is not documented here |
 | Temporal | Event history ([workflow execution][temporal-we]); worker replays it, so workflow code must be deterministic | An activity heartbeat can carry a progress payload that the next attempt reads ([activity failures][temporal-af]) |
+| Pydantic AI (`TemporalDurability`) | Delegates to Temporal: inside a Temporal workflow, model requests, tool calls and MCP communication run as activities, the agent loop runs in workflow code, and a restarted program resumes by replay ([docs][pai-temporal]) | Durable only inside a workflow: a plain `agent.run()` is not, and attaching the capability alone does not make it so. A failed activity restarts from its beginning; several error types (e.g. `UsageLimitExceeded`) are non-retryable; payloads are limited to 2MB by default; changing the activity sequence can break replay of in-flight workflows. The older `TemporalAgent` wrapper is documented as deprecated, to be removed in v3 (documented; docs read 2026-12-04, 100,000 of ~139,000 characters) |
 | DBOS | Workflow inputs and step outputs in Postgres, as a library ([architecture][dbos-arch]) | Steps must be idempotent; non-determinism belongs inside steps |
 | Restate | Journal held by a Restate server in front of stateless services ([durable execution][restate-de]) | Idempotency keys dedupe requests; retries use backoff |
 | Inngest | Memoized step results keyed by step ID ([execution][inngest-ex]) | Code outside `step.run()` can run again on replay; a step that had not saved before a crash likely reruns |
@@ -140,7 +141,7 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 |---|---|
 | [Anthropic — Building Effective Agents][anthropic-bea] | Workflows-vs-agents; the 5 composable patterns |
 | [Temporal][temporal] · [Inngest][inngest] · [Restate][restate] | Durable-execution engines |
-| [Temporal workflow execution][temporal-we] · [activity failures][temporal-af] · [DBOS architecture][dbos-arch] · [Restate durable execution][restate-de] · [Inngest execution][inngest-ex] | Engine recovery and heartbeat semantics (2026-11-18) |
+| [Pydantic AI Temporal integration][pai-temporal] · [Temporal workflow execution][temporal-we] · [activity failures][temporal-af] · [DBOS architecture][dbos-arch] · [Restate durable execution][restate-de] · [Inngest execution][inngest-ex] | Engine recovery and heartbeat semantics (2026-11-18) |
 | [CC sessions][cc-sessions] · [CC CLI][cc-cli] · [Codex commands][codex-cmds] · [Gemini sessions][gem-sessions] · [OpenCode CLI][oc-cli] | Harness resume and caps (2026-11-18) |
 | [Codex recorder][cx-rec] · [Codex lib][cx-lib] · [OpenCode TUI][oc-tui] · [OpenCode cli.mdx][oc-src] · [Copilot CLI session data][cop-chron] · [Copilot CLI reference][cop-ref] · [VS Code sessions][vsc-sess] · [VS Code review edits][vsc-ckpt] · [Cursor CLI][cur-cli] · [Cursor agent][cur-agent] · [Cline tasks][cline-task] · [Cline checkpoints][cline-ck] · [Aider options][aider-opt] · [Aider commands][aider-cmd] · [Amp threads][amp-th] · [Windsurf Cascade (legacy)][ws-cas] | Session and resume rows added or re-checked (2026-11-27) |
 | [AgentTime][arx-agenttime] · [Loud/Quiet Failures][arx-quiet] · [Sentry][arx-sentry] · [Transect][arx-transect] | Long-run failure preprints (abstract pages, 2026-11-18) |
@@ -157,6 +158,7 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 [mastra]: https://github.com/mastra-ai/mastra
 [burr]: https://github.com/apache/burr
 [conductor]: https://github.com/conductor-oss/conductor
+[pai-temporal]: https://pydantic.dev/docs/ai/integrations/durable_execution/temporal/
 [temporal-we]: https://docs.temporal.io/workflow-execution
 [temporal-af]: https://docs.temporal.io/encyclopedia/detecting-activity-failures
 [dbos-arch]: https://docs.dbos.dev/architecture
