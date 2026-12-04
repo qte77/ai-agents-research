@@ -250,7 +250,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | Source | Content |
 |---|---|
 | [M365 Copilot pricing][m365-pricing-ent], [Copilot Studio pricing][m365-pricing-cs], [billing rates][cs-billing-rates], [Agentforce pricing][agentforce-pricing], [Flex Credits rate card][sf-rate-card] | Rates for the worked example; Learn billing rates, the rate card and the Salesforce pricing page confirmed from raw text 2026-11-20; Microsoft pricing pages from the rendered en-us pages (headless browser) 2026-11-20 |
-| [Notion, "A new shape for work"][notion-shape] | Vendor field guide: context system plus factories, synced context over direct tool access, autonomy and permissions advice; undated, claims not evidenced (read 2026-12-04) |
+| [Notion, "A new shape for work"][notion-shape] | Vendor field guide: context system plus factories, synced context over direct tool access, autonomy and permissions advice; undated, numbers not evidenced (read 2026-12-04) |
 | [Salesforce Agentforce (news)][agentforce] | Agentforce 360 "digital labor" platform; per-action/Flex-Credit billing |
 | [salesforce/einstein-platform][einstein] | LLM Open Connector spec (Apache-2.0) — the OSS-adjacent connector piece |
 | [Microsoft Copilot Studio overview][copilot-studio] | "Platform for building and managing agents"; declarative + autonomous agents |
