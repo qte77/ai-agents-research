@@ -122,7 +122,7 @@ Four ideas carry over to agent systems. The applications are **our synthesis**:
 - **Exposure of a local viewer.** The server binds 127.0.0.1 only, refuses requests without a random token
   issued at each start, blocks off-machine fetches with a Content-Security-Policy, opens every database
   read-only and writes nothing. The README says this is not a sandbox: a program running as the same user can
-  still reach it. Local agent dashboards and MCP servers face the same choices.
+  still reach it. Local agent dashboards and Model Context Protocol (MCP) servers face the same choices.
 - **OS grants belong to the host app.** macOS grants Full Disk Access to the terminal or editor, so the grant
   covers every program started from it, an agent included; the README tells users to switch it off after use.
   CC's iMessage channel needs the same grant ([CC channels](../cc-native/plugins-ecosystem/CC-channels-analysis.md)).
