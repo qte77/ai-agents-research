@@ -50,4 +50,5 @@ status: reference
 | [2026-11-27-0018-hypergraphs-github-platforms-sources.md](2026-11-27-0018-hypergraphs-github-platforms-sources.md) | superseded | #1071 |
 | [2026-11-28-0019-owner-gated-carryover.md](2026-11-28-0019-owner-gated-carryover.md) | superseded | #1071 |
 | [2026-12-01-0020-gold-set-refresh-and-carryover.md](2026-12-01-0020-gold-set-refresh-and-carryover.md) | superseded | #1071 |
-| [2026-12-03-0021-doc-splits-rank-bands-and-carryover.md](2026-12-03-0021-doc-splits-rank-bands-and-carryover.md) | approved | #1071 |
+| [2026-12-03-0021-doc-splits-rank-bands-and-carryover.md](2026-12-03-0021-doc-splits-rank-bands-and-carryover.md) | superseded | #1071 |
+| [2026-12-05-0022-otel-falsify-enrich-and-carryover.md](2026-12-05-0022-otel-falsify-enrich-and-carryover.md) | approved | #1071 |

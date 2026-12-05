@@ -3,7 +3,7 @@ title: Evaluation & Data Resources Landscape
 purpose: Catalog of agent/LLM evaluation frameworks, agentic benchmarks, and evaluation datasets — the tools, benchmarks, and data behind the metrics defined in the evaluation-metrics landscape.
 status: research
 created: 2026-06-14
-updated: 2026-12-04
+updated: 2026-12-05
 validated_links_on: 2026-11-18
 ---
 
@@ -218,7 +218,7 @@ ask for is short:
 | Dataset | Link | Content | Size |
 |---|---|---|---|
 | PeerRead | [github](https://github.com/allenai/PeerRead), [arxiv][peerread-paper] | Paper drafts + expert peer reviews + decisions (JSONL) | 14K drafts, 10K+ reviews |
-| BigSurvey | [pdf](https://www.ijcai.org/proceedings/2022/0591.pdf) | Survey papers + referenced abstracts | 7K surveys, 430K abstracts |
+| BigSurvey | [IJCAI-22][bigsurvey-paper], [github][bigsurvey-repo] | Survey papers as target summaries, the abstracts of the papers they cite as input, truncated to 200 words (multi-document summarisation); dataset on Google Drive, ODC-BY per the README (no LICENSE file; read 2026-12-05) | 7K+ surveys, 430K–434K abstracts (the paper gives both figures) |
 | scientific_papers | [hf](https://huggingface.co/datasets/armanc/scientific_papers) | Long structured arXiv/PubMed papers | 300K+ |
 | FEVER | [site](https://fever.ai/dataset/fever.html) | Fact extraction & verification | 185.4K |
 | LIAR | [zip](https://www.cs.ucsb.edu/~william/data/liar_dataset.zip) | Fake-news detection | 12.8K |
@@ -342,6 +342,8 @@ EDD-methodology sources:
 [constat]: https://arxiv.org/abs/2405.16281
 [livebench-paper]: https://arxiv.org/abs/2406.19314
 [peerread-paper]: https://arxiv.org/abs/1804.09635
+[bigsurvey-paper]: https://www.ijcai.org/proceedings/2022/591
+[bigsurvey-repo]: https://github.com/StevenLau6/BigSurvey
 [agentnet-gnn]: https://arxiv.org/abs/2206.11010
 [magec]: https://arxiv.org/abs/2403.13093
 [agents-eval]: https://github.com/qte77/Agents-eval

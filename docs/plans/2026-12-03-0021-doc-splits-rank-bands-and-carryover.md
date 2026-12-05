@@ -1,9 +1,9 @@
 ---
 title: Doc splits, rank-band age colours and owner-gated carry-over
-status: approved
+status: superseded
 issue: "#1071"
 created: 2026-12-03
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 Tracking issue: #1071 (kept from plan 0020). Successor to
@@ -50,6 +50,7 @@ a `make kb-papers` catch-up, since the arXiv API returned HTTP 429 on three trie
 The carried rows still wait on the owner or on data. The next batch of agent work opens plan 0022.
 **Update 2026-12-05:** N179 shipped in `#1274`; N178 shipped in the PR that struck it.
 Next free row ID: N180.
+**Update 2026-12-05 (later):** superseded by [plan 0022](2026-12-05-0022-otel-falsify-enrich-and-carryover.md), which carries the nine open rows with their IDs.
 
 **Next, in order:**
 
