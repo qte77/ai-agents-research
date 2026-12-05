@@ -11,7 +11,7 @@ status: research
 
 ## Summary
 
-20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations) and several manufacturing software vendors also document official servers; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
+20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations) and several manufacturing software vendors also document MCP servers on their own pages; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
 
 ## Payments
 
@@ -98,7 +98,7 @@ No public MCP server found (2026-03-26). Accountable is a German freelancer acco
 
 - The "Dynamics 365 ERP MCP" server reads and writes: data tools "create, read, update, and delete data", form tools fill in and save forms, and action tools call custom API classes.
 - Other agent platforms can connect once an admin adds them on the Allowed MCP Clients page; licensing has a separate column for other agent clients.
-- Needs app version 10.0.47 (or 10.0.46 PQU-2, 10.0.45 PQU-7); not supported on cloud-hosted environments. The page doesn't say preview or GA. The older static server with 13 tools retired on 2026-10-01.
+- Needs app version 10.0.47 (or 10.0.46 PQU-2, 10.0.45 PQU-7); not supported on cloud-hosted environments. The page doesn't say preview or GA. The page says the older static server with 13 tools "will be retired on October 1, 2026".
 
 **SAP**: SAP's own GitHub orgs publish MCP servers for developer tooling, for example [cap-js/mcp-server](https://github.com/cap-js/mcp-server) and [SAP/mdk-mcp-server](https://github.com/SAP/mdk-mcp-server) (checked 2026-11-26); a first-party MCP server for SAP business data was not found as of 2026-03-26 (unverified).
 
