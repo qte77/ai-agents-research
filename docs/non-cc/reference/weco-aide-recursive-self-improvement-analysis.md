@@ -132,7 +132,7 @@ instruction signal. The authors report solve rates of "49.2% and 26.8% ... after
 software-engineering benchmarks (self-reported, not independently reproduced) and that the method can
 bootstrap learning even from a set of entirely-failed initial attempts. **No code repository URL is
 given anywhere on the abstract page** (checked 2026-09-30); the HTML version (partly read) says selected training and evaluation code will be released
-upon acceptance, and the Hugging Face papers page and a GitHub search showed none (2026-12-05). This matches the "results published, code not
+upon acceptance; no Hugging Face papers page exists and a GitHub search found none (2026-12-05). This matches the "results published, code not
 yet released" pattern this corpus already tracks for [HarnessX][harnessx] and AIDE² above.
 
 ROFT and RRSI both sit in the "evolve the loop around a frozen model" family this doc catalogs, but at
