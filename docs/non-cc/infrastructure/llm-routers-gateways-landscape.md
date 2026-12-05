@@ -80,6 +80,19 @@ notes, read 2026-12-03). Evidence level: documented in the README and release no
 different project from [`aurelio-labs/semantic-router`](../../cc-community/CC-community-tooling-landscape.md), which that page
 lists separately, and the "Hermes" name its README gives v0.4 is unrelated to Nous Research's Hermes Agent.
 
+## Self-hosted inference: published cost cases
+
+Four companies have published what running models on their own GPUs, or routing them more carefully,
+did to their bill. All four are self-reports with different baselines, so the figures can't be
+compared with each other or turned into a price for any other deployment (read 2026-12-05).
+
+| Company | Setup | What they report | Baseline and caveats |
+|---|---|---|---|
+| Revolut ([talk][cost-revolut], AI Engineer NYC, 2026-10-13) | GLM 5.3 served on 56 B200 GPUs to about 2,000 engineers as their coding model | A blended cost near $0.30 per million tokens; about a tenth of the earlier Anthropic and OpenAI invoice | The talk page itself says the cost figures describe Revolut's own deployment and utilisation, "not a portable price for any self-hosted model" |
+| Parity ([blog][cost-parity], 2026-09-23) | Trial of DeepSeek V4 Flash on rented GPUs, vLLM serving the model and LiteLLM in front of the developer tools | More than 144,000 requests and almost 12.9 billion tokens from 25 engineers between 16 August and 12 September; about $0.10 per million tokens over the first three days | GPU compute only, with no comparison to hosted-API prices; the GPUs sat idle about 55% of the time |
+| Atlassian ([blog][cost-atlassian], 2025-07-22) | Its own self-hosted inference service, the Atlassian Inference Engine | More than 60% lower cost for LLM workloads, more than 80% for non-LLM workloads | Compared with hosting the same workloads at a third party; published 2025, measurement period not stated |
+| Prosus ([article][cost-prosus], 2026-08-26) | Model routing, smaller requests, distilled specialist models and GPU load balancing | Token use grew 52x in a year, to 8.2 trillion tokens a month, while AI costs fell 90% | Prosus attributes about half the saving to routing and about a tenth to GPU utilisation, so it is mostly a routing case rather than a self-hosting one |
+
 ## When to Use What
 
 **Need maximum model breadth with a single API key?** OpenRouter (hundreds of models, CC-native via `ANTHROPIC_BASE_URL`) or LiteLLM (100+ providers, self-hosted, MIT). **Need Claude Code integration out of the box?** Requesty, Martian, Portkey, Vercel AI Gateway, and Zuplo all document explicit CC `ANTHROPIC_BASE_URL` patterns. **Prioritizing performance and low overhead?** Bifrost (Go, Apache 2.0, claims 50× faster P99 than LiteLLM), AISIX (Rust, sub-ms overhead), or Arch Gateway (Rust/Envoy, intent-based routing). **Need observability and cost attribution?** Helicone (Apache 2.0, OSS, strong tracing), Kong AI Gateway (44.4 k stars, MCP + A2A governance), or Requesty for per-developer spend dashboards. **Running fully local / air-gapped?** LiteLLM, Apache APISIX, or RouteLLM. **Want ensemble/fusion quality beyond any single model?** OpenRouter Fusion dispatches to a judge-synthesized panel at the cost of all constituent completions. **Which coding harness accepts a custom base URL?** See [Model access and billing](../coding-agents/coding-agents-comparison-landscape.md#model-access-and-billing), which compares 15 harnesses from their own docs. **Fronting many MCP servers?** See [MCP gateways](#mcp-gateways).
@@ -158,6 +171,7 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | [Kong MCP docs][kong-mcp] | AI MCP Proxy, OAuth2 plugin, audit log, registry stage label (2026-12-02) |
 | [metatool-ai/metamcp](https://github.com/metatool-ai/metamcp) · [microsoft/mcp-gateway](https://github.com/microsoft/mcp-gateway) | Pruned entries: archived flag, stars (2026-12-02) |
 | [vllm-project/semantic-router][vllm-sr] | Description, license, stars, v0.5.0 release contents, read 2026-12-03 |
+| [Revolut talk][cost-revolut] · [Parity][cost-parity] · [Atlassian][cost-atlassian] · [Prosus][cost-prosus] | Self-hosted inference and routing cost cases: setup, reported figures, baselines, read 2026-12-05 |
 
 Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md) — OpenRouter and LiteLLM appear there as Claude Code integration targets, and the hosted CC-integrated gateways here (Portkey, Martian, Vercel AI Gateway, Zuplo) are back-ported there with their Claude Code `ANTHROPIC_BASE_URL` config. This landscape stays the authoritative catalog (license/pricing/breadth); the CC doc holds only the CC-specific setup.
 
@@ -181,3 +195,7 @@ Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC
 [vllm-sr]: https://github.com/vllm-project/semantic-router
 [delegent]: https://arxiv.org/abs/2611.33098
 [delegent-repo]: https://github.com/castorini/delegent
+[cost-revolut]: https://ai.engineer/nyc/2026/talks/revolut
+[cost-parity]: https://www.parity.io/blog/self-hosted-ai-software-engineering
+[cost-atlassian]: https://www.atlassian.com/blog/atlassian-engineering/inference-engine
+[cost-prosus]: https://www.prosus.com/news-insights/2026/how-we-cut-our-ai-costs-by-90-while-growing-exponentially
