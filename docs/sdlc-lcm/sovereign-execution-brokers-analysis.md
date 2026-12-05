@@ -3,7 +3,7 @@ title: Sovereign Execution Broker (SEB)
 purpose: Runtime enforcement boundary requiring certificate-bound authority — not agent/LLM reasoning alone — before an autonomous agent can mutate production infrastructure.
 source: https://arxiv.org/abs/2606.20520
 created: 2026-07-23
-updated: 2026-11-26
+updated: 2026-12-05
 validated_links_on: 2026-07-23
 status: assess
 ---
@@ -43,9 +43,7 @@ implicit in the agent having reached a conclusion.
 The paper describes a prototype implementation evaluated for latency overhead and for
 behavior under fault injection. Exact numeric results were not reliably extractable from
 the available fetch tooling (compressed PDF streams) and are not reported here — a direct
-or rendered read of the PDF would be needed before citing specific figures. No linked
-GitHub repository or code artifact for SEB was found; this appears to be a paper-only
-submission as of v2.
+or rendered read of the PDF would be needed before citing specific figures. The paper (HTML, Sec. 7.9) says the prototype will be released as open source in the OpenKedge artifact repository; it was not found in openkedge/openkedge (README checked 2026-12-05). No Hugging Face papers page exists.
 
 A related paper by the same authors, arXiv:2606.11632 ("Sovereign Assurance Boundary:
 Certificate-Bound Admission for Agentic Infrastructure"), is the source of the certificates SEB

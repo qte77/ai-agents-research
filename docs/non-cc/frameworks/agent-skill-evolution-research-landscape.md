@@ -2,7 +2,7 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-12-04
+updated: 2026-12-05
 validated_links_on: 2026-11-12
 status: assess
 ---
@@ -94,7 +94,7 @@ Not rubric-scored: a batch-triage addition; score if promoted to a dedicated ana
 
 **Paper**: [arXiv:2609.26261][casd] — "Coding Agents are Strong Prompt Optimizers" (Singh, Gautam, Gupta,
 Mehrotra, Bakshi, Gulwani; cs.AI, v1 2026-08-13). No code link found: the abstract page's Comments field
-reads only "Preprint", and the PDF text has no repository link or release statement (checked 2026-12-03).
+reads only "Preprint", and the PDF text has no repository link or release statement (checked 2026-12-03); no Hugging Face papers page exists and a GitHub search found none (2026-12-05).
 
 Argues that the search loop of prompt optimizers (propose an edit, run fresh rollouts, score, keep what
 improves a validation metric) is unnecessary. Given only a static corpus of agent trajectories, an
@@ -122,7 +122,7 @@ Not rubric-scored: a batch-triage addition; score if promoted to a dedicated ana
 
 **Paper**: [arXiv:2609.17632][evolvetrade] — "EvolveTrade: Experience-Driven Policy Refinement for
 Self-Evolving LLM Trading Agents" (Kim, Choi, Kang, Hwang; v1 2026-09-15). No code link on the abstract
-page (no Comments field), and none in the PDF text (checked 2026-12-03).
+page (no Comments field), and none in the PDF text (checked 2026-12-03); the Hugging Face papers page lists no repository and a GitHub search found only an unrelated project (2026-12-05).
 
 Treats the system prompt of a tool-using trading agent as a text-parameterized policy. After each update
 interval a separate Policy Agent revises it from accumulated decision traces and realized portfolio
@@ -165,7 +165,7 @@ deduplication, and tier-3 live agent evaluation; it installs with `pip install s
 
 **Paper**: [arXiv:2611.19823][efficientskill] — "EfficientSkill: Learning Skills for Token-Efficient
 Multi-Turn Agents" (Shah, Badhe, Kathrotia, Tiwari; v1 2026-11-15). No code link on the abstract page or in
-the HTML text read (checked 2026-12-04; the last part of the HTML was truncated in reading).
+the HTML text read (checked 2026-12-04; the last part of the HTML was truncated in reading); no Hugging Face papers page exists and a GitHub search found only unrelated projects (2026-12-05).
 
 Reflective skill optimizers pile up edge-case rules, which inflates prompts and turns. EfficientSkill
 learns a skill with no token penalty first, then prunes under an accuracy guard: compress instructions,
@@ -203,9 +203,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| WikiSkill ("Compiling Agent Experience into Persistent Knowledge for Skill Evolution") | Criterion 1: paper only, no code link on the abstract page (arXiv:2608.27454); results self-reported | 2026-11-22 | <https://arxiv.org/abs/2608.27454> |
-| AutoTailor ("Automatic, User-Aligned Capability Selection and Adaptation for Web Agents") | Criterion 1: paper only, no code link on the abstract page (arXiv:2609.13548); single-benchmark self-reported results | 2026-11-22 | <https://arxiv.org/abs/2609.13548> |
-| Skill++ ("Towards Lifelong Agents via Routing-Aware Skill Refinement") | Criterion 1: paper only, no code link on the abstract page (arXiv:2611.00544); self-reported results | 2026-11-22 | <https://arxiv.org/abs/2611.00544> |
+| WikiSkill ("Compiling Agent Experience into Persistent Knowledge for Skill Evolution") | Criterion 1: paper only, no official code link on the abstract page, the HTML version (partly read) or the Hugging Face papers page (arXiv:2608.27454; read 2026-12-05); results self-reported; a GitHub search finds repositories named wikiskill that cite the paper, but nothing ties them to the authors (unconfirmed) | 2026-11-22 | <https://arxiv.org/abs/2608.27454> |
+| AutoTailor ("Automatic, User-Aligned Capability Selection and Adaptation for Web Agents") | Criterion 1: paper only, no code link on the abstract page, the HTML version or in a GitHub search; no Hugging Face papers page exists (arXiv:2609.13548; read 2026-12-05); single-benchmark self-reported results | 2026-11-22 | <https://arxiv.org/abs/2609.13548> |
+| Skill++ ("Towards Lifelong Agents via Routing-Aware Skill Refinement") | Criterion 1: paper only, no code link on the abstract page or the HTML version (partly read) or in a GitHub search; no Hugging Face papers page exists (arXiv:2611.00544; read 2026-12-05); self-reported results | 2026-11-22 | <https://arxiv.org/abs/2611.00544> |
 
 ## Sources
 

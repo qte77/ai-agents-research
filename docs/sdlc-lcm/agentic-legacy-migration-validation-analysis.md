@@ -3,7 +3,7 @@ title: Legacy Migration Validation — Locksmith Loop and Shadow Comparison
 purpose: Validating a legacy-code migration without a human-written oracle: Amex Locksmith Loop (COBOL to Java), and shadow-comparing old and new code (Anthropic Rust migration, GitHub Scientist).
 source: https://arxiv.org/abs/2607.28271
 created: 2026-09-24
-updated: 2026-12-03
+updated: 2026-12-05
 validated_links_on: 2026-09-24
 status: assess
 ---
@@ -46,7 +46,7 @@ CBACT01C (430 lines) and 74.0% on CBSTM03A (924 lines) in the paper body, where 
 "nearly complete" for both open-source programs, and **91.90% branch coverage on an internal
 production-like COBOL program** (paper-reported). Java output matched COBOL behavior
 under the deterministic parity checks in all accepted test cases (abstract). No linked code
-repository was found in the abstract or comments field — this appears to be a
+repository was found in the abstract or comments field, the HTML version, a GitHub search or a Hugging Face papers page (none exists), read 2026-12-05 — this appears to be a
 paper-only submission as of v1.
 
 ## Corpus Relevance
