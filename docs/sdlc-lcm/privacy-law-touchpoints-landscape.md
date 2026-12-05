@@ -103,7 +103,8 @@ All items are **our synthesis**; each points at the obligations cited above.
 that opens the knowledge graph macOS keeps about its user: people, how the system decided they relate to the
 user, who the user writes to, faces that recur in photos, and likely places. It shows which entries the store
 recorded and which it inferred ([README][iknow], read 2026-12-04). What the store holds comes from the authors'
-own reverse engineering, set out in their [write-up][iknow-writeup]; Apple has not documented it. The README
+own inspection of the local stores, set out in their [write-up][iknow-writeup], which flags some of its mechanism
+labels as inference; the README says Apple documents very little of it. The README
 says iKnow is fully LLM-generated and may not be fully accurate, and that it was tested on macOS 26.6.2, 26.7.1
 and 27.0.1 only.
 
