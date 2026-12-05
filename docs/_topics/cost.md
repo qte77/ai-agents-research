@@ -64,6 +64,7 @@ that lower them, and the tools that measure them. Pointers only; see [the hub in
 | [agent-frameworks-infrastructure-landscape.md § 5. Foundation Models for Agents](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#5-foundation-models-for-agents) | Open-weight models for agents, including PrismML's ternary-weight Bonsai 2.5 27B (5.93 GB, vendor-quoted 204 tokens/s on an RTX 4090; vendor-reported coding scores) | non-cc |
 | [browser-agents-landscape.md § Record-and-replay and self-healing automation](../non-cc/agents/browser-agents-landscape.md#record-and-replay-and-self-healing-automation) | Replaying a recorded browser task skips the model call; the model runs again only to repair a step | non-cc |
 | [llm-routers-gateways-landscape.md § Delegent](../non-cc/infrastructure/llm-routers-gateways-landscape.md#delegent--frontier-model-delegates-to-a-small-model-added-2026-12-04) | A frontier model keeps control and hands easy subtasks to a local small model; the authors report lower frontier spend at equal solved counts on small samples | non-cc |
+| [llm-routers-gateways-landscape.md § Self-hosted inference: published cost cases](../non-cc/infrastructure/llm-routers-gateways-landscape.md#self-hosted-inference-published-cost-cases) | What Revolut, Parity, Atlassian and Prosus report about serving models on their own GPUs or routing them; self-reports, baselines differ | non-cc |
 
 ## Measuring
 
