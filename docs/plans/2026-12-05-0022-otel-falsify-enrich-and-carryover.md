@@ -85,5 +85,5 @@ their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020-gold-set-re
 | N175 | Re-check everystate under the pruning rule, as its Not-included entry promises | data (from 2026-12-12) | Re-checked on or after 2026-12-12: added as an entry, or kept under Not included with the new date and reason |
 | N176 | Release v0.34.0 with N163 to N174 | owner | Owner says go; release published with the collected fragments |
 | ~~N177~~ | ~~`make kb-papers` catch-up for papers cited in N174~~ | agent | Shipped in `#1279`: the arXiv API answered on 2026-12-05; six papers fetched, 362 in the feed |
-| ~~N182~~ | ~~Self-hosted inference cost cases from the owner's screenshot inbox (owner 2026-12-05)~~ | agent | Shipped in this PR: four cases read at source with their baselines; hub row in `cost.md` |
-| N183 | Industrial and manufacturing software with an official MCP server, from the same inbox (owner 2026-12-05) | agent | Section in the business integrations doc lists only servers documented on the vendor's own pages, with read or write as documented |
+| ~~N182~~ | ~~Self-hosted inference cost cases from the owner's screenshot inbox (owner 2026-12-05)~~ | agent | Shipped in `#1280`: four cases read at source with their baselines; hub row in `cost.md` |
+| ~~N183~~ | ~~Industrial and manufacturing software with an official MCP server, from the same inbox (owner 2026-12-05)~~ | agent | Shipped in this PR: Dynamics 365 ERP MCP under ERP; Windchill, Tulip, Limble, CODESYS and B&R in a manufacturing section, read or write as each vendor documents it |
