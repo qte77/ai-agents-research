@@ -30,7 +30,7 @@ claude_code.interaction                        # root span: one per user prompt
 
 ## GenAI Attributes and Export Defaults
 
-Documented, read 2026-12-05 ([monitoring][cc-monitoring]). CC keeps its own `claude_code.*` span names; it borrows only a few `gen_ai.*` attribute names and does not follow the OpenTelemetry `invoke_agent` / `execute_tool` span naming (that convention is still in Development status per the [observability doc](../../non-cc/protocols/agent-observability-methods-analysis.md)).
+Documented, read 2026-12-05 ([monitoring][cc-monitoring]). CC keeps its own `claude_code.*` span names; it borrows only a few `gen_ai.*` attribute names and does not follow the OpenTelemetry `invoke_agent` / `execute_tool` span naming (those conventions are at Development status in [open-telemetry/semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai), read 2026-12-05; context in the [observability doc](../../non-cc/protocols/agent-observability-methods-analysis.md)).
 
 - `gen_ai.system` (always `anthropic`, on `llm_request`), `gen_ai.request.model` (same as `model`), `gen_ai.response.id` (same as `request_id`), `gen_ai.response.finish_reasons` (same as `stop_reason`, a string array), `gen_ai.tool.call.id` (same as `tool_use_id`, on `tool` and `tool.execution`).
 - Enabling: `CLAUDE_CODE_ENABLE_TELEMETRY=1`, `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1` (alias `ENABLE_ENHANCED_TELEMETRY_BETA`) and `OTEL_TRACES_EXPORTER` (`console`, `otlp`, `none`). Tracing is off by default.

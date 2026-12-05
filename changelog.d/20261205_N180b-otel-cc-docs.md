@@ -1,3 +1,3 @@
 ### Changed
 
-- Claude Code OTel docs reconciled with the first-party monitoring page (read 2026-12-05): traces are beta, not absent (agent teams doc); the monitoring doc now owns the `gen_ai.*` attributes, export defaults and trace propagation; dynamic-workflows, binary-architecture and env-vars docs point to it.
+- Claude Code OTel docs reconciled with the first-party monitoring page (read 2026-12-05): traces are an opt-in beta, not absent (agent teams doc, plus superseded notes on two dated learnings entries); the monitoring doc is the main home for the `gen_ai.*` attributes, export defaults and trace propagation, and the dynamic-workflows doc points to it; the env-vars reference gains the documented trace variables; the binary doc's 300 s interval is labelled unverified; the Langfuse Claude Code integration is described as its own docs give it (a `Stop` hook, not CC's OTel export); an unsourced Phoenix remark is removed.
