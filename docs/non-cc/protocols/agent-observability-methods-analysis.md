@@ -11,7 +11,7 @@ status: assess
 
 This analysis examines the technical mechanisms 21 observability tools use to trace and observe AI agent behavior. They fall into seven categories: five tracing patterns (decorator-based instrumentation, proxy-based interception, OpenTelemetry standard implementation, native framework integration, specialized statistical approaches), emerging multi-agent observability, and lightweight development tools.
 
-**Adoption statistic**: in [LangChain's State of Agent Engineering][lc-survey] survey (public and self-selected, 18 Nov to 2 Dec 2025, 1,340 responses; a vendor survey of its own audience, not an industry-wide rate), about 89% of respondents said they had implemented observability for their agents and about a third (32%) named quality as a top barrier (read 2026-12-05). The survey says nothing about which tracing standard respondents use.
+**Adoption statistic**: in [LangChain's State of Agent Engineering][lc-survey] survey (a public survey LangChain ran from 18 Nov to 2 Dec 2025, 1,340 responses, 63% of them in technology; a vendor's survey, not an industry-wide rate), about 89% of respondents said they had implemented observability for their agents and about a third (32%) named quality as a top barrier (read 2026-12-05). The survey says nothing about which tracing standard respondents use.
 
 **OpenTelemetry**: the GenAI semantic conventions for agents have Development status and moved to their own repository; see [Status and hosting](#status-and-hosting).
 
@@ -76,7 +76,7 @@ What each agent product or framework documents emitting, as read in its own docs
 | Product | Emits | Conventions | Status | Source |
 |---|---|---|---|---|
 | Claude Code | spans, metrics, logs | own `claude_code.*` spans, a few `gen_ai.*` attributes | traces beta, off by default | [docs][cc-monitor]; [our analysis](../../cc-native/configuration/CC-monitoring-telemetry-analysis.md#span-hierarchy-beta-traces) |
-| Codex CLI | logs, metrics (traces not documented on the page read) | not stated on the page | log export opt-in via `[otel]` | [docs][codex-otel] |
+| Codex CLI | logs, metrics (the page configures log and metric exporters; it names traces only where its auth-header helper lists OTLP/HTTP logs, traces and metrics) | not stated on the page | export opt-in via `[otel]` | [docs][codex-otel] |
 | Gemini CLI | logs, metrics, traces | own `gemini_cli.*`; two `gen_ai.client.*` metrics follow the GenAI conventions | documented | [docs][gemini-otel] |
 | Pydantic AI | spans per run, model request and tool call; histogram metrics | GenAI conventions 1.37.0 (docs call them experimental) | documented | [docs][pai-logfire] |
 | LangChain, LangGraph | spans, via LangSmith's OTel switch | LangSmith attribute mapping incl. GenAI attributes | documented | [docs][ls-otel] |
@@ -676,7 +676,7 @@ Logfire MCP sources (read 2026-12-04): [remote MCP server guide][lf-mcp-docs] (e
 OpenTelemetry and usage sources (all read 2026-12-05):
 
 - GenAI conventions: [semantic-conventions-genai repo and v0.1.0 release][semconv-genai], [core semantic-conventions releases][semconv-core], [OpenTelemetry blog on agent observability (2025)][otel-blog], [Kaggle agents white paper][kaggle-agents], [issue #2664][otel-2664], [OpenTelemetry document status levels][otel-status].
-- Survey: [LangChain, State of Agent Engineering][lc-survey] (vendor survey of its own audience; self-selected, 1,340 responses, 18 Nov to 2 Dec 2025).
+- Survey: [LangChain, State of Agent Engineering][lc-survey] (a vendor's public survey, 1,340 responses, 18 Nov to 2 Dec 2025).
 - Vendor docs: [Datadog blog (2025-12-01)][dd-blog], [Pydantic AI Logfire integration][pai-logfire], [Gemini CLI telemetry][gemini-otel], [Codex advanced configuration][codex-otel], [Strands traces][strands-traces], [Microsoft Agent Framework observability][maf-obs], [Google ADK observability][adk-obs], [LiteLLM OpenTelemetry callback][litellm-otel], [LangSmith OpenTelemetry tracing][ls-otel], [Opik OpenTelemetry][opik-otel], [OpenAI Agents SDK tracing][oai-tracing], [Helicone gateway][helicone-gw], [Claude Code monitoring][cc-monitor].
 - History and propagation: [What is OpenTelemetry][otel-what], [W3C Trace Context][w3c-tc].
 - Repos (licence from each LICENSE file, stars and push dates from `gh api`): [OpenInference][oi-repo], [OpenLLMetry][ollm-repo], [OpenLIT][olit-repo], [opentelemetry-python-contrib][otel-contrib], [Langtrace][langtrace-repo].
