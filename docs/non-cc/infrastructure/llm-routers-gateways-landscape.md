@@ -3,7 +3,7 @@ title: LLM Routers & Gateways Landscape
 source: https://openrouter.ai/
 purpose: Provider-agnostic model routers, hosted aggregators, self-hostable gateways, and model-fusion/ensemble routing tools — a reference catalog verified 2026-06-16.
 created: 2026-06-16
-updated: 2026-12-04
+updated: 2026-12-05
 validated_links_on: 2026-11-18
 status: reference
 ---
@@ -114,7 +114,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | ShareAI | Criterion 3: no repo; its only adoption evidence is an unattributed "Companies using ShareAI" logo list of small startups, with no case studies, usage figures or measured benefit (product page, 2026-11-22) | 2026-11-22 | <https://shareai.now/> |
 | MetaMCP | Criterion 2: the repo is archived (`gh api` 2026-12-02; last commit 2026-11-12) | 2026-12-02 | <https://github.com/metatool-ai/metamcp> |
 | Microsoft MCP Gateway | Criterion 3: 930 stars (`microsoft/mcp-gateway`, `gh api` 2026-12-02); no named independent users found in its README | 2026-12-02 | <https://github.com/microsoft/mcp-gateway> |
-| Pandora's AI Model Routing Box | Criterion 1: paper only, no code link on the arXiv abstract page (v2, 2026-08-21) | 2026-11-22 | <https://arxiv.org/abs/2608.20316> |
+| Pandora's AI Model Routing Box | Criterion 1: paper only: no code link on the arXiv abstract page (v2, 2026-08-21), the HTML version (partly read), a GitHub search or a Hugging Face papers page (none exists), read 2026-12-05 | 2026-11-22 | <https://arxiv.org/abs/2608.20316> |
 
 ## Sources
 

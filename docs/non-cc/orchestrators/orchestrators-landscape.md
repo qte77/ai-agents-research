@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-04
+updated: 2026-12-05
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -185,7 +185,7 @@ What follows is evidence from papers and the corpus, with each source's own scop
   partial facts and votes swayed by decoys. It warns that reused evaluation sets add noise, that extra compute
   alone explains many reported gains and that learning per generation shrinks. In its tests debate, DeLM and
   AOrchestra never beat the compute-matched vote, and on GPQA-Diamond blackboard and debate stayed at level 0. No code link on the abstract page
-  (read 2026-11-29). Our reading: the ladder is a usable test for any multi-agent claim in this corpus; ask which rung it beat.
+  (read 2026-11-29), the HTML version (partly read), the Hugging Face papers page or a GitHub search (2026-12-05). Our reading: the ladder is a usable test for any multi-agent claim in this corpus; ask which rung it beat.
 - **Silent failure compounds in multi-step runs.** The corpus's [silent-failure taxonomy][silent] (a single
   production runtime, 22 incidents) names error swallowing and chained fabrication as classes; it is a case study
   of one system, so treat it as a failure catalogue, not a rate.

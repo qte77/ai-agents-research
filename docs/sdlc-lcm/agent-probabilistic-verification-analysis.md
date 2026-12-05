@@ -3,7 +3,7 @@ title: Probabilistic Verification for AI Agent Security Policies
 purpose: Analysis of a Datalog-based, distributionally-robust runtime-verification framework that replaces brittle binary policy thresholds with sound probabilistic bounds on agent policy violation.
 source: https://arxiv.org/abs/2606.20510
 created: 2026-07-23
-updated: 2026-07-23
+updated: 2026-12-05
 validated_links_on: 2026-07-23
 status: assess
 ---
@@ -62,7 +62,7 @@ purpose-built solver (Table 3).
 The arXiv abs page lists **CC BY 4.0** as the submission license; the PDF's own page-1 footer
 separately states "© 2026 Google. All rights reserved." Both are first-party but not reconciled
 in the paper itself — stated here as-is rather than resolved. No code or artifact repository link
-was found anywhere in the paper; this is a paper-only publication (no GitHub repo).
+was found in the abstract page, the HTML version (partly read), a GitHub search or a Hugging Face papers page (none exists), read 2026-12-05; this is a paper-only publication as far as those sources show.
 
 ## Corpus Relevance
 

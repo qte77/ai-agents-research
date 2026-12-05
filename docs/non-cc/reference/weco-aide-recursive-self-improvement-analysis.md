@@ -3,8 +3,8 @@ title: AIDE² — Weco AI's Recursive Self-Improvement Experiment
 source: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
 purpose: Analysis of Weco AI's AIDE2 experiment, where an outer-loop agent rewrote the inner AIDE research agent's code over 100 iterations, with related recursive self-improvement papers as comparison points.
 created: 2026-09-24
-updated: 2026-12-04
-validated_links_on: 2026-11-18
+updated: 2026-12-05
+validated_links_on: 2026-12-05
 status: assess
 ---
 
@@ -24,8 +24,9 @@ production agent) that proposed rewrites of the inner-loop AIDE0's own code
 across 100 iterations over an eight-day autonomous run, keeping only
 verified improvements.
 
-**No public code repository for AIDE² was found** — neither the blog post
-nor the arXiv abstract page links one, matching the "results published,
+**No public code repository for AIDE² was found** — neither the blog post,
+the arXiv abstract page, the HTML version (partly read), the Hugging Face papers page nor a
+GitHub search turned one up (read 2026-12-05), matching the "results published,
 code not yet released" pattern already tracked for HarnessX in this corpus
 (see [Cross-References](#cross-references)). The **original** AIDE (the
 system AIDE² evolved from) is open-source at [WecoAI/aideml][aideml] (MIT).
@@ -130,7 +131,8 @@ then fine-tuned by ordinary next-token prediction on those retrospectives only �
 instruction signal. The authors report solve rates of "49.2% and 26.8% ... after 20 updates" on held-out
 software-engineering benchmarks (self-reported, not independently reproduced) and that the method can
 bootstrap learning even from a set of entirely-failed initial attempts. **No code repository URL is
-given anywhere on the abstract page** (checked 2026-09-30), matching the "results published, code not
+given anywhere on the abstract page** (checked 2026-09-30); the HTML version (partly read) says selected training and evaluation code will be released
+upon acceptance; no Hugging Face papers page exists and a GitHub search found none (2026-12-05). This matches the "results published, code not
 yet released" pattern this corpus already tracks for [HarnessX][harnessx] and AIDE² above.
 
 ROFT and RRSI both sit in the "evolve the loop around a frozen model" family this doc catalogs, but at
@@ -256,10 +258,12 @@ and none bears on the open Context·Reproducible cell in
 
 [arXiv 2609.38147][meta-reasoning], "Thinking Before Thinking: Scaling Agentic Inference Through
 Meta-Reasoning" (Dahal, Bakhtin, Cohen, Chen, Wu, Fergus, Yih, Synnaeve, Salakhutdinov, Arora, Weston,
-Goyal; submitted 2026-09-29), is a **paper-only** entry: the abstract page lists no code repository, no
-project page, and no author affiliation (checked 2026-10-02 — the page's only metadata field beyond
-authors and abstract is `Subjects: Artificial Intelligence (cs.AI)`; no `Comments:` field is present).
-No affiliation is stated anywhere on the page, so none is given here.
+Goyal; submitted 2026-09-29), is a **paper-only** entry: no code repository or project page turned up on the abstract page, the
+HTML version (partly read: the first 100,000 of about 180,000 characters; no link in title block, footnotes or
+abstract), the Hugging Face papers page or a GitHub search (read 2026-12-05). The abstract page lists no
+affiliation (checked 2026-10-02; its only metadata field beyond authors and abstract is
+`Subjects: Artificial Intelligence (cs.AI)`, no `Comments:` field), but the HTML version prints "Meta
+Superintelligence Labs" for all authors (read 2026-12-05).
 
 Per the abstract (verbatim): it introduces "agentic meta-reasoning, an inference-time harness that makes
 [control] choices an explicit and structured reasoning process. Workers carry out the task-level
@@ -282,7 +286,7 @@ design — a compaction/resumption strategy for long-running agent work. It does
 "evolve the loop" family: the controller is a runtime component the paper describes running *within* an
 agent session, not a search process that edits or retrains the harness itself.
 
-**Rubric** (subject: harness, scored 2026-10-02, [arXiv abstract][meta-reasoning]; paper only, no code found. Shared and
+**Rubric** (subject: harness, scored 2026-10-02, [arXiv abstract][meta-reasoning]; paper only, no code found on the abstract page, HTML (partly read), Hugging Face papers page or GitHub search, 2026-12-05. Shared and
 Distributed are `n/a` because a single-session controller makes them meaningless (rubric rule 5);
 properties that would need a shipped artifact are `no data`): Shared: n/a (a single-run controller directing workers within one session, not a
 multi-agent shared store); Distributed: n/a (an inference-time technique over one model session; no
@@ -304,10 +308,12 @@ separately describes training a generative critic to forecast remaining return a
 which initializes **MIRA-AC**, an actor-critic that learns meta-reasoning decisions "across four
 autoresearch environments" (the four are not named in the abstract). The abstract gives no numeric
 results — no percentages, scores, or named benchmarks — for either domain, and states no author
-affiliation anywhere on the page (checked 2026-10-09).
+affiliation on the abstract page (checked 2026-10-09); the HTML version (partly read) prints Meta AI,
+Columbia University and Tel Aviv University (read 2026-12-05).
 
 **No code repository or project page was found.** The abstract page carries no `Comments:` field and no
-code link (checked 2026-10-09); a GitHub repository search for "MIRA meta-reasoning research agents"
+code link (checked 2026-10-09), and neither the HTML version (partly read) nor GitHub nor Hugging Face
+(no papers page) showed one (2026-12-05); a GitHub repository search for "MIRA meta-reasoning research agents"
 returned zero matches, and the only GitHub hits for "MIRA-AC meta-reasoning" are third-party
 paper-tracking and digest repos (e.g. a skill summary, a literature-vault entry, a daily AI-news digest),
 not an author-published implementation. This matches the "results published, code not yet released"
@@ -429,8 +435,11 @@ itself. The authors built RSI-Craft, a pipeline that mines research papers into 
 post-training environments, then fine-tune Qwen3.5-9B and Qwen3.6-35B-A3B on frontier-model trajectories
 filtered by rubric and outcome. The resulting models gain 8.74 and 16.87 points respectively on the
 authors' own PostTrainBench, with the 35B-A3B variant (29.95 PostTrainBench, 53.29 PostTrainBench-Lite)
-reported as comparable to the frontier models GLM-5.2 and GPT-5.5. No code repository or project page was
-found on the abstract page (checked 2026-11-12). Not rubric-scored: a training-time RSI method, not a
+reported as comparable to the frontier models GLM-5.2 and GPT-5.5. The abstract page lists no code
+repository or project page (checked 2026-11-12), but the paper's HTML version links the [RSI-Dojo
+repository][rsi-dojo-repo], a [dataset][rsi-dojo-data] and a project page. The repository has no LICENSE file, so no
+reuse rights are stated. Authors' affiliations per the paper: CUHK, ByteDance, Tsinghua University and
+Shanghai Jiao Tong University (read 2026-12-05). Not rubric-scored: a training-time RSI method, not a
 shipped harness.
 
 ## InfraRSI — Recursive Self-Improvement for Training Infrastructure (added 2026-11-12)
@@ -479,7 +488,8 @@ streams and domain reasoning, without forgetting or memory pollution, while cutt
 reproduced). Our reading, not the paper's: like [Harness²](#harness²--recursive-agent-harnessing-without-verifiers-added-2026-11-12),
 GUARD drops the ground-truth verifier, so how it keeps a wrong self-check from being locked in is the
 part to read in the full text; this note did not check it. No code link was found on the abstract
-page or in the HTML version (searched for "github", "code", "release" and "artifact", 2026-11-27). Not
+page or in the HTML version (partly read; searched for "github", "code", "release" and "artifact", 2026-11-27); a
+Hugging Face papers page does not exist and a GitHub search found none (2026-12-05). Not
 rubric-scored; not in the [harness search results](#harness-search-results) table, since the abstract reports no comparable numbers.
 
 ## Self-Improvement Memory — Continuing Harness Optimization Across Models and Benchmarks (added 2026-11-27)
@@ -498,7 +508,7 @@ continuations improve final scores by 2.36 points on average over harness-only c
 10 runs improve per the HTML introduction). The paper's own limitations note says repeated runs cover coding only, the other domains
 having one run per condition, and that the settings need compatible harness interfaces. So read the four-domain claim as
 weaker than the coding one. The memory idea complements, rather than replaces, the cross-task
-lesson distillation in Harness² above; whether the two combine is our speculation, not tested in either paper. No code link found (same search as for GUARD, 2026-11-27).
+lesson distillation in Harness² above; whether the two combine is our speculation, not tested in either paper. No code link found (same search as for GUARD, 2026-11-27; Hugging Face papers page and GitHub search added 2026-12-05).
 Not rubric-scored; kept out of the harness search results table, because its numbers are paired
 differences between continuation strategies, not scores comparable with the other rows.
 
@@ -533,7 +543,8 @@ against 48.8% for their strongest member, 58.7% for compute-matched inference by
 perfect router over independent answers. Across eight benchmarks, improvement over the strongest member
 correlates with "demonstrability" (whether a team can tell correct reasoning from incorrect), Spearman
 ρ=0.90, p=0.005. No code link: the abstract page's Comments field reads only "Preprint" and the PDF text has no
-repository link (checked 2026-12-03).
+repository link (checked 2026-12-03); the HTML version (partly read), Hugging Face papers page and a GitHub
+search showed none either (2026-12-05).
 
 ## Behavioral Self-Rewarding — The Policy Grades Its Own Debugging (added 2026-12-03)
 
@@ -583,7 +594,7 @@ Three more papers on where the harness gets rewritten; all figures author-report
 
 - [Exo][exo] (Krentsel, Ratnasamy, Stoica, Casado, Goyal; arXiv 2611.00463, 2026-10-30) folds the optimisation loop into task execution: agents revise their own harness and strategies at runtime, behind a minimal protected layer (append-only history, versioned artifact store, credential store, sandbox API and an independent guardian that decides when a replacement executor goes live, per the HTML version). Reported: model cost down 12-53% against Codex and Pi on an open-world game with similar completion, and a 35-61% held-out cost reduction on AppWorld and SREGym (abstract). The HTML says Exo was released as open source but gives no repository URL, so no code is cited here.
 - [BoxBox and PerfRace][boxbox] (Tan et al.; arXiv 2611.09218, v1 2026-11-06, v3 2026-11-14) lets an agent trigger harness revisions mid-task through kernel-managed hot reloading that keeps execution context, and adds PerfRace, a benchmark of long-running performance optimisation on software projects. Reported: Speedup@4h of 1.70x against 1.54x for the strongest baseline under matched budgets. A project page exists ([aka.ms/boxbox](http://aka.ms/boxbox), listed as the project page in the HTML version; not fetched); no repository link for BoxBox or the benchmark was found in the part of the HTML read.
-- [RoboArchitect][roboarchitect] (Wu, Huang, Ho, Doshi, Zhu, Yeung-Levy; arXiv 2610.42141, cs.RO, 2026-10-30) has a coding model read a robot's rollouts and revise the harness around a frozen policy, with no weight updates. Reported: average success 9.7% to 43.3% on unseen scenes and 12.7% to 40.2% on unseen tasks, and an evolved harness often beating a fine-tuned version of the policy. Robotics domain, so listed for the harness-search pattern only; no code link on the abstract page (project site: [roboarchitect-ai.github.io](https://roboarchitect-ai.github.io/)).
+- [RoboArchitect][roboarchitect] (Wu, Huang, Ho, Doshi, Zhu, Yeung-Levy; arXiv 2610.42141, cs.RO, 2026-10-30) has a coding model read a robot's rollouts and revise the harness around a frozen policy, with no weight updates. Reported: average success 9.7% to 43.3% on unseen scenes and 12.7% to 40.2% on unseen tasks, and an evolved harness often beating a fine-tuned version of the policy. Robotics domain, so listed for the harness-search pattern only; the abstract page lists no code link, but the Hugging Face papers page links the [RoboArchitect repository][roboarchitect-repo] (no LICENSE file, so no reuse rights are stated; its README links the paper) and the project site [roboarchitect-ai.github.io](https://roboarchitect-ai.github.io/) (read 2026-12-05).
 
 Not rubric-scored: Exo and BoxBox edit the harness during a run, whereas RRSI and Harness² above optimise it between runs.
 
@@ -685,24 +696,24 @@ rows are **not comparable with each other**; read each row against its own basel
 | [google-research/rrsi README][rrsi-repo] | RRSI method, architecture, git-worktree/audit-log mechanisms, pinned-model config — accessed 2026-09-30 |
 | `gh api repos/google-research/rrsi`, 2026-09-30 | License (Apache-2.0), stars (977), forks (80), created/pushed dates |
 | [arXiv 2609.24972 — RRSI paper][rrsi-paper] | Title, submission date (2026-09-21 per the repo's own update note) — accessed 2026-09-30 |
-| [arXiv 2609.35741 — ROFT abstract page][roft-paper] | Title, authors, submission date (2026-09-28), license (CC BY 4.0), method summary, reported solve-rate figures, confirmation that no code URL is given — accessed 2026-09-30 |
+| [arXiv 2609.35741 — ROFT abstract page][roft-paper] | Title, authors, submission date (2026-09-28), license (CC BY 4.0), method summary, reported solve-rate figures, confirmation that the abstract page gives no code URL — accessed 2026-09-30 |
 | [FineEnvs multi-harness-rl Space][fineenvs-space] | Space metadata (`sdk: docker`, tags), README (companion-repo pointer, review-mode mechanism), `LICENSE` file (CC BY 4.0, copyright Thibaud Frere) — accessed 2026-10-02 |
 | `app/src/content/chapters/why-multi-harness.mdx`, `training.mdx`, `conclusions.mdx` (fetched raw from the Space) | Verbatim method description (OpenEnv capture proxy, Harbor integration, GRPO/TRL recipe), experiment setup, reported results and authors' own hedges — accessed 2026-10-02 |
 | [adithya-s-k/FineEnvs repo][fineenvs-repo] | Companion training code; `gh api` confirms license (Apache-2.0), 278 stars, 37 forks, created 2026-05-01, pushed 2026-10-02 — accessed 2026-10-02 |
-| [arXiv 2609.38147 abstract page][meta-reasoning] | Title, full author list (12), submission date (2026-09-29), full abstract verbatim, subject (cs.AI), confirmation of no code link/project page/affiliation field — accessed 2026-10-02 |
+| [arXiv 2609.38147 abstract page][meta-reasoning] | Title, full author list (12), submission date (2026-09-29), full abstract verbatim, subject (cs.AI), confirmation that the abstract page has no code link, project page or affiliation field; HTML (partly read) prints "Meta Superintelligence Labs"; no code found on HF or GitHub — accessed 2026-10-02, rechecked 2026-12-05 |
 | `app/src/content/bibliography.bib` (fetched raw from the FineEnvs Space) | Full 28-entry BibTeX bibliography resolving the article's `@key` citations to titles/authors/arXiv IDs — accessed 2026-10-06 |
 | `app/src/content/chapters/basics.mdx`, `introduction.mdx`, `openenv.mdx` (fetched raw from the Space) | In-text `@key` citation usage confirming which bibliography entries the article actually cites — accessed 2026-10-06 |
 | [arXiv 2610.00906 abstract page][activesaddler] | Title, full author list (11), submission date (2026-10-01), full abstract verbatim, Comments field (project website + code URL), confirmation of GAIA2/Terminal-Bench 2.0 Pass@1 deltas — accessed 2026-10-06 |
 | [ActiveSaddler project page][activesaddler-page] | Confirms a linked GitHub repo (microsoft/AutoSaddler, branch `feat/activesaddler`) — accessed 2026-10-06 |
 | `gh api repos/microsoft/AutoSaddler`, 2026-10-06 | License (MIT), stars (237), forks (18), created/pushed dates |
 | [arXiv 2610.01509 abstract page][sharpening-tax] | Title, full author list (10), submission date (2026-10-01), full abstract verbatim, Sharpening Tax and PTGS definitions verbatim, confirmation of no code/project link — accessed 2026-10-06 |
-| [arXiv 2610.02525 abstract page][mira] | Title, full author list (5), submission date (2026-10-01), MIRA/MIRA-AC method description, confirmation of no numeric results, no affiliation, and no Comments/code field on the page — accessed 2026-10-09 |
+| [arXiv 2610.02525 abstract page][mira] | Title, full author list (5), submission date (2026-10-01), MIRA/MIRA-AC method description, confirmation of no numeric results, no affiliation and no Comments/code field on the abstract page — accessed 2026-10-09 |
 | `gh api search/repositories` + `search/code`, 2026-10-09 | GitHub-wide absence check for a MIRA code repository — zero repository matches; code-search hits are third-party paper-tracking/digest repos, not an author implementation |
 | `gh api repos/changdaeoh/sharpening-tax` + `contents/LICENSE`, 2026-11-12 | Confirms a code repo now exists (created 2026-09-30, 35★/3 forks, CC BY-NC 4.0 per `LICENSE`), correcting the 2026-10-06 "no code" note above |
 | [arXiv 2610.14224 abstract page][harness2] | Title, full author list (9), submission date (2026-10-09), full abstract, reported per-benchmark point gains — accessed 2026-11-12 |
 | [google-research/harness2 README][harness2-repo] | Confirms the repo matches the paper (wordmark, arXiv/website/license badges) |
 | `gh api repos/google-research/harness2`, 2026-11-12 | License (Apache-2.0), stars (23,469), forks (2,355), not a fork, created 2026-10-06, pushed 2026-11-02 |
-| [arXiv 2611.03698 abstract page][rsi-dojo] | Title, full author list (7), submission date (2026-10-29), full abstract, RSI-Craft/PostTrainBench figures, confirmation of no code/project link — accessed 2026-11-12 |
+| [arXiv 2611.03698 abstract page][rsi-dojo] | Title, full author list (7), submission date (2026-10-29), full abstract, RSI-Craft/PostTrainBench figures, abstract page lists no code/project link — accessed 2026-11-12; the HTML version links the repo, dataset and project page — read 2026-12-05 |
 | [arXiv 2611.11558 abstract page][infrarsi] | Title, full author list (11), submission date (2026-11-08), full abstract, Comments field (project page + code URL) — accessed 2026-11-12 |
 | `gh api repos/TokenRhythm/InfraRSI`, 2026-11-12 | No license file detected, stars (40), forks (1), created/pushed dates |
 | [arXiv 2610.22791 abstract page][self-hpo] | Title, full author list (8), submission date (2026-10-16), full abstract, reported resolve-rate figures — accessed 2026-11-12 |
@@ -716,7 +727,7 @@ rows are **not comparable with each other**; read each row against its own basel
 | [arXiv 2610.12598 abstract page and PDF][bsr] | BSR method, affiliations (PDF title block) and Table 1 results (2026-12-03) |
 | [yiranwu0/behavioral-self-rewarding][bsr-gh] | Code repository linked from the PDF; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
 | [arXiv 2610.13912 abstract page][rsi-anything] · [repo][rsi-anything-gh] | RSI-Anything method and abstract-reported results; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
-| [arXiv 2611.00463][exo] · [2611.09218][boxbox] · [2610.42141][roboarchitect] abstract pages (+ HTML versions for code links) | Exo, BoxBox/PerfRace and RoboArchitect methods and abstract-reported results; no repository links found (2026-12-04) |
+| [arXiv 2611.00463][exo] · [2611.09218][boxbox] · [2610.42141][roboarchitect] abstract pages (+ HTML versions for code links) | Exo, BoxBox/PerfRace and RoboArchitect methods and abstract-reported results; no repository links found for Exo and BoxBox (2026-12-04); for RoboArchitect the Hugging Face papers page links a repository and the HTML title block links the project site (2026-12-05) |
 | [Meta-level landmarks (MAML, learned optimizers, OPRO, Promptbreeder, TextGrad, DSPy, AlphaEvolve, AFlow, ADAS, STOP, Gödel Agent, DGM)][maml] | arXiv abstract pages (links in the Meta-levels table), read 2026-11-27: authors, year, method summary and each paper's own reported result |
 
 [blog]: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
@@ -745,6 +756,8 @@ rows are **not comparable with each other**; read each row against its own basel
 [harness2]: https://arxiv.org/abs/2610.14224
 [harness2-repo]: https://github.com/google-research/harness2
 [rsi-dojo]: https://arxiv.org/abs/2611.03698
+[rsi-dojo-repo]: https://github.com/shuzhenggao/rsi-dojo
+[rsi-dojo-data]: https://huggingface.co/datasets/szgao/RSI-Dojo
 [infrarsi]: https://arxiv.org/abs/2611.11558
 [infrarsi-repo]: https://github.com/TokenRhythm/InfraRSI
 [self-hpo]: https://arxiv.org/abs/2610.22791
@@ -794,3 +807,4 @@ rows are **not comparable with each other**; read each row against its own basel
 [exo]: https://arxiv.org/abs/2611.00463
 [boxbox]: https://arxiv.org/abs/2611.09218
 [roboarchitect]: https://arxiv.org/abs/2610.42141
+[roboarchitect-repo]: https://github.com/roboarchitect-ai/RoboArchitect

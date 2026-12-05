@@ -4,7 +4,7 @@ source: https://generativeprogrammer.com/p/12-agentic-harness-patterns-from
 purpose: Taxonomy of reusable harness-level patterns extracted from the Claude Code source leak.
 status: research
 created: 2026-04-06
-updated: 2026-12-04
+updated: 2026-12-05
 validated_links_on: 2026-11-18
 ---
 
@@ -308,7 +308,7 @@ It compares CC against a second system ("OpenClaw") to show how deployment conte
 
 ## Eleven-System Source-Code Study (arXiv 2609.00006)
 
-[Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents][barbaste-harness] (Barbaste, Darrigol, Vu, Wiltberger; abs page lists v1 as submitted 15 Jul 2026, with a 2609 ID; cs.SE, cross-list cs.MA) is a second, substantially expanded edition of an April 2026 study (the paper calls it "this study's April 2026 edition"); the abs page says the corpus grew from eight to eleven systems. We found no citation of the April edition elsewhere in this repository; its own arXiv ID is not known to us. Like the design-space paper above it works from source code, but across systems instead of one. The 83-page paper has no code link on its abs page or in the part of the text read (read 2026-11-29).
+[Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents][barbaste-harness] (Barbaste, Darrigol, Vu, Wiltberger; abs page lists v1 as submitted 15 Jul 2026, with a 2609 ID; cs.SE, cross-list cs.MA) is a second, substantially expanded edition of an April 2026 study (the paper calls it "this study's April 2026 edition"); the abs page says the corpus grew from eight to eleven systems. We found no citation of the April edition elsewhere in this repository; its own arXiv ID is not known to us. Like the design-space paper above it works from source code, but across systems instead of one. The 83-page paper has no code link on its abs page or in the part of the text read (read 2026-11-29); the HTML version (partly read, about the first third), the Hugging Face papers page and a GitHub search showed none either (2026-12-05).
 
 - **Corpus:** Claude Code, Codex CLI, Gemini CLI, Mistral Vibe, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode and OpenClaw, with Omnigent analysed as a meta-harness contrast, not one of the eleven (read 2026-11-29).
 - **Structure:** each system is mapped to seven subsystems (agent loop, LLM integration, tools and actions, memory and context, safety and permissions, orchestration, extensibility; § 2.3), yielding 13 cross-cutting observations, a catalog of 29 design patterns, 18 design recommendations and a 90-line minimum-viable-harness scaffold (abstract; read 2026-11-29).
