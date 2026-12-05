@@ -16,7 +16,7 @@ it. Shipped rows and their history stay in plan 0021 and its predecessors.
 **State on 2026-12-05:** plan 0021 closed with every agent row shipped (N178 in `#1275`, N179 in `#1274`) except N177, which waits on the arXiv API (HTTP 429 on 2026-12-04).
 The owner then asked for two things: falsify and enrich the corpus on OpenTelemetry (OTel), its usage and
 its alternatives (N180), and reassess the BigSurvey citation, whose PDF link failed the CI link check (N181,
-shipped in the PR that opens this plan, `#1276`). N180 shipped in `#1277` (Claude Code docs) and `#1278` (observability doc). N177 shipped once the arXiv API answered again on 2026-12-05. Next free row ID: N182.
+shipped in the PR that opens this plan, `#1276`). N180 shipped in `#1277` (Claude Code docs) and `#1278` (observability doc). N177 shipped once the arXiv API answered again on 2026-12-05 (`#1279`). The owner's second screenshot inbox gave two rows: N182 (cost cases) and N183 (industrial MCP servers); its other leads were already covered or couldn't be confirmed at source. Next free row ID: N184.
 
 **Next, in order:**
 
@@ -67,6 +67,8 @@ their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020-gold-set-re
 | N175 | `docs/sdlc-lcm/agent-code-analysis-landscape.md` § Not included (everystate row) | The everystate repo (`gh api`: stars, push date, releases) and any named users | Re-check pruning criterion 3; add an entry or keep it under Not included with the new date |
 | N176 | `CHANGELOG.md`, `changelog.d/` | None | Collect the fragments into v0.34.0 once the owner says go |
 | N177 | `triage/kb-papers/arxiv-kb.jsonl` (built by `.github/scripts/build-kb-papers-feed.py`) | arXiv API | Run `make kb-papers`; six cited papers were still to fetch on 2026-12-04 |
+| N182 | `docs/non-cc/infrastructure/llm-routers-gateways-landscape.md` § Self-hosted inference: published cost cases; `docs/_topics/cost.md` | ai.engineer Revolut talk page; Parity, Atlassian and Prosus posts | Read each source again before changing a figure |
+| N183 | `docs/cc-native/plugins-ecosystem/CC-business-api-integrations.md` | Vendor docs: Microsoft Learn (Dynamics 365 ERP MCP), PTC Windchill help, Tulip, Limble, CODESYS help, B&R community news | Read each vendor page; state read or write only as the page documents it |
 
 ## Remaining work
 
@@ -75,11 +77,13 @@ their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020-gold-set-re
 | ~~N180~~ | ~~Falsify and enrich OpenTelemetry: its usage and its alternatives (owner 2026-12-05)~~ | agent | Shipped: lane B (Claude Code docs) in `#1277`, lane A (observability methods doc, glossary Observability section, hub row, disciplines link label) in this PR; two falsification passes ran on each lane |
 | ~~N181~~ | ~~Reassess the BigSurvey citation, whose PDF link failed the CI link check (owner 2026-12-05)~~ | agent | Shipped in this PR: the row links the IJCAI-22 proceedings page and the dataset repo, states the task and the README licence, and gives both abstract counts the paper reports |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
-| 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
+| 13-A5 | Labels from `decide()` in issue triage at a measured threshold (13 issues and PRs across 7 repos carried the shadow section on 2026-12-05) | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
 | 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes | owner (deferred 2026-11-22, again 2026-12-02) | Owner has closed the private checklist |
 | N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`) | data | ajoa's owner reopens `#544` and names the format; the list ships here |
 | N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | data | Site named: `qte77.github.io` (owner 2026-12-02). Built once ajoa ships the aggregates with its minimum-n rule |
 | N175 | Re-check everystate under the pruning rule, as its Not-included entry promises | data (from 2026-12-12) | Re-checked on or after 2026-12-12: added as an entry, or kept under Not included with the new date and reason |
 | N176 | Release v0.34.0 with N163 to N174 | owner | Owner says go; release published with the collected fragments |
-| ~~N177~~ | ~~`make kb-papers` catch-up for papers cited in N174~~ | agent | Shipped in this PR: the arXiv API answered on 2026-12-05; six papers fetched, 362 in the feed |
+| ~~N177~~ | ~~`make kb-papers` catch-up for papers cited in N174~~ | agent | Shipped in `#1279`: the arXiv API answered on 2026-12-05; six papers fetched, 362 in the feed |
+| ~~N182~~ | ~~Self-hosted inference cost cases from the owner's screenshot inbox (owner 2026-12-05)~~ | agent | Shipped in this PR: four cases read at source with their baselines; hub row in `cost.md` |
+| N183 | Industrial and manufacturing software with an official MCP server, from the same inbox (owner 2026-12-05) | agent | Section in the business integrations doc lists only servers documented on the vendor's own pages, with read or write as documented |
