@@ -2,7 +2,7 @@
 title: Glossary and concept owners
 purpose: Where each recurring term and abbreviation is defined in this corpus, so a doc links its owner instead of defining it again.
 created: 2026-11-21
-updated: 2026-12-03
+updated: 2026-12-05
 validated_links_on: 2026-11-25
 status: reference
 ---
@@ -34,6 +34,15 @@ definition first; if one exists, link it, and if not, add the term here with its
 | Permission modes | — | [CC-permissions-bypass-analysis.md § The Six Permission Modes][perm-modes] (Claude Code) |
 | Sandbox | — | [CC-sandboxing-analysis.md § How It Works][sandbox] (Claude Code) |
 | Guardrails | — | [agentic-ai-vulnerability-landscape.md § Guardrail layers: a comparison][guardrails] |
+
+## Observability
+
+| Term | Expansion | Owner |
+|---|---|---|
+| OTel, OTLP | OpenTelemetry; OpenTelemetry Protocol | [agent-observability-methods-analysis.md § 3. OpenTelemetry Standard Implementation Pattern][otel] |
+| GenAI semantic conventions | OpenTelemetry semantic conventions for generative AI | [agent-observability-methods-analysis.md § OpenTelemetry GenAI Semantic Conventions][genai-semconv] |
+| OpenInference, W3C Trace Context | — | [agent-observability-methods-analysis.md § OpenTelemetry Complements and Alternatives][otel-alt] |
+| Claude Code traces, `TRACEPARENT` | — | [CC-monitoring-telemetry-analysis.md § Span Hierarchy (Beta Traces)][cc-traces] (Claude Code) |
 
 ## Memory and retrieval
 
@@ -120,6 +129,10 @@ This page cites only corpus docs; each owner section carries its own sources.
 [harness-blocks]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#harness-building-blocks
 [harness-context]: cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#category-1-memory-and-context-5-patterns
 [checkpoint]: non-cc/frameworks/workflow-frameworks-landscape.md#checkpoint-and-resume-matrix
+[otel]: non-cc/protocols/agent-observability-methods-analysis.md#3-opentelemetry-standard-implementation-pattern
+[genai-semconv]: non-cc/protocols/agent-observability-methods-analysis.md#opentelemetry-genai-semantic-conventions
+[otel-alt]: non-cc/protocols/agent-observability-methods-analysis.md#opentelemetry-complements-and-alternatives
+[cc-traces]: cc-native/configuration/CC-monitoring-telemetry-analysis.md#span-hierarchy-beta-traces
 [perm-modes]: cc-native/sandboxing/CC-permissions-bypass-analysis.md#the-six-permission-modes
 [sandbox]: cc-native/sandboxing/CC-sandboxing-analysis.md#how-it-works
 [guardrails]: sdlc-lcm/agentic-ai-vulnerability-landscape.md#guardrail-layers-a-comparison
