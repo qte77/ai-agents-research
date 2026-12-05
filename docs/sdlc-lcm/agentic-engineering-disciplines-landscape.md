@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-04
+updated: 2026-12-05
 validated_links_on: 2026-11-25
 status: assess
 ---
@@ -22,7 +22,7 @@ The same two control points recur at every layer: **"agents drive"** = the autom
 | **1. Disciplines** (think) | how to think | prompt → context → harness → loop → graph → flow → spec **engineering** | §1 below |
 | **2. Methodology** (work) | how to work | TDD → BDD → EDD → SDD (+ DDD / ATDD / RDD) | §2 below |
 | **3. Execution** (run) | how it runs | workflows, harness, the agentic loop | [CC-dynamic-workflows][workflows], [agent-frameworks §1/§3][frameworks] |
-| **4. Feedback** (stay honest) | observe + verify | OTel tracing; hooks / EDD verify gates | [CC-dynamic-workflows §Observability][workflows], [CC-agent-observability][observability], eval landscapes |
+| **4. Feedback** (stay honest) | observe + verify | OTel tracing; hooks / EDD verify gates | [CC-dynamic-workflows §Observability][workflows], [agent-observability-methods][observability], eval landscapes |
 | **5. Compound** (persist) | memory + learnings | CLAUDE.md, auto-memory, CRLA | [CC-memory-system][memory], `docs/learnings/` |
 
 **Through-line:** Discipline → Methodology → Execution → Feedback → Compound. **EDD is the keystone** — simultaneously a Layer-2 methodology (evals-as-spec), a Layer-4 feedback mechanism (verify non-deterministic output), and the engine of Layer-5 compounding. The repo's own [agentic-sdlc-patterns.md][sdlc-patterns] ADLC (Build → Evaluate → Observe → Correct) is this loop.
