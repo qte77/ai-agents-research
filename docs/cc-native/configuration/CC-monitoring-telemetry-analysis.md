@@ -2,7 +2,7 @@
 title: CC Monitoring & Telemetry (First-Party OTel)
 purpose: Claude Code's first-party OpenTelemetry integration — span hierarchy, distributed-trace propagation, privacy-default gates, and metric cardinality controls for monitoring CC agent behavior.
 created: 2026-06-27
-updated: 2026-11-26
+updated: 2026-12-05
 validated_links_on: 2026-07-23
 status: assess
 ---
@@ -26,7 +26,17 @@ claude_code.interaction                        # root span: one per user prompt
 - Agent-tool (legacy Task) spawned subagents nest their own `llm_request` and `tool` spans under the parent's `claude_code.tool` span
 - Retries on `claude_code.llm_request` are recorded as `gen_ai.request.attempt` span events with `attempt` and `client_request_id` attributes
 - Tool span attributes include `file_path` (Read/Edit/Write), `full_command` (Bash), `skill_name` (Skill tool), `mcp_server_name`/`mcp_tool_name` (MCP tools), `subagent_type` (Agent tool or legacy Task tool) — all gated behind `OTEL_LOG_TOOL_DETAILS`. Note this plain tool-span namespace is distinct from the redacted `attribution` namespace on metrics/events (see [Attribution Chain](#attribution-chain-skillpluginmcp))
-- The `claude_code.hook` span (fields: `hook_event`, `hook_name`, `num_hooks`, gated `hook_definitions`, `duration_ms`, success/blocking/non-blocking-error/cancelled counts) sits behind a **second beta tier**: beyond `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`, detailed tracing requires `ENABLE_BETA_TRACING_DETAILED=1` + `BETA_TRACING_ENDPOINT`, and in **interactive CLI sessions additionally org-level allowlisting** (Agent SDK / `claude -p` sessions are not org-gated). Content-bearing attrs (`new_context`, `system_prompt_preview`, `tool_input`, `response.model_output`; `user_system_prompt` also needs `OTEL_LOG_USER_PROMPTS`) live in this tier. The beta is imperfect in streaming/Agent-SDK mode ([#53954][gh-53954]: missing interaction/tool spans). Verified against live docs 2026-07-23; introduction versions not pinned in the public changelog — no version gate asserted
+- The `claude_code.hook` span (fields: `hook_event`, `hook_name`, `num_hooks`, gated `hook_definitions`, `duration_ms`, success/blocking/non-blocking-error/cancelled counts) sits behind a **second beta tier**: beyond `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1`, detailed tracing requires `ENABLE_BETA_TRACING_DETAILED=1` + `BETA_TRACING_ENDPOINT`, and in **interactive CLI sessions additionally org-level allowlisting** (Agent SDK / `claude -p` sessions are not org-gated). Content-bearing attrs (`new_context`, `system_prompt_preview`, `tool_input`, `response.model_output`; `user_system_prompt` also needs `OTEL_LOG_USER_PROMPTS`) live in this tier. The beta is imperfect in streaming/Agent-SDK mode ([#53954][gh-53954]: missing interaction/tool spans). Verified against live docs 2026-07-23 and re-read 2026-12-05 (the page does not give the `BETA_TRACING_ENDPOINT` value); introduction versions not pinned in the public changelog — no version gate asserted
+
+## GenAI Attributes and Export Defaults
+
+Documented, read 2026-12-05 ([monitoring][cc-monitoring]). CC keeps its own `claude_code.*` span names; it borrows only a few `gen_ai.*` attribute names and does not follow the OpenTelemetry `invoke_agent` / `execute_tool` span naming (that convention is still in Development status per the [observability doc](../../non-cc/protocols/agent-observability-methods-analysis.md)).
+
+- `gen_ai.system` (always `anthropic`, on `llm_request`), `gen_ai.request.model` (same as `model`), `gen_ai.response.id` (same as `request_id`), `gen_ai.response.finish_reasons` (same as `stop_reason`, a string array), `gen_ai.tool.call.id` (same as `tool_use_id`, on `tool` and `tool.execution`).
+- Enabling: `CLAUDE_CODE_ENABLE_TELEMETRY=1`, `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1` (alias `ENABLE_ENHANCED_TELEMETRY_BETA`) and `OTEL_TRACES_EXPORTER` (`console`, `otlp`, `none`). Tracing is off by default.
+- Export interval defaults: metrics `OTEL_METRIC_EXPORT_INTERVAL` 60000 ms, logs `OTEL_LOGS_EXPORT_INTERVAL` 5000 ms, traces `OTEL_TRACES_EXPORT_INTERVAL` 5000 ms.
+- `tool.output` span events need `OTEL_LOG_TOOL_CONTENT=1`; `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` sets the truncation limit (default 61440 UTF-16 code units).
+- The page warns to set `ENABLE_BETA_TRACING_DETAILED` only for debugging, not production: export volume is high and its content attributes are outside the stable schema.
 
 ## Privacy-First Defaults
 
@@ -82,7 +92,7 @@ Documented building blocks for charging Claude Code spend to people, teams and a
 
 `TRACEPARENT` is auto-injected into Bash and PowerShell subprocesses so any W3C-compliant child can parent its spans under the active tool execution span. In Agent SDK and headless (`claude -p`) sessions, CC **reads** `TRACEPARENT` + `TRACESTATE` from its own environment so an embedding process can pass in its active context. Interactive sessions deliberately ignore inbound `TRACEPARENT` to prevent accidental inheritance from CI/container ambient values.
 
-**Outbound proxy propagation**: when running through a custom `ANTHROPIC_BASE_URL` proxy, the `traceparent` header is suppressed by default (some proxies reject unrecognized headers); set `CLAUDE_CODE_PROPAGATE_TRACEPARENT=1` to propagate it to model and HTTP-MCP requests (also gates the subprocess `TRACEPARENT` var). Verified live docs, 2026-07-23; introduction version unpinned.
+**Outbound proxy propagation**: when running through a custom `ANTHROPIC_BASE_URL` proxy, the `traceparent` header is suppressed by default (some proxies reject unrecognized headers); set `CLAUDE_CODE_PROPAGATE_TRACEPARENT=1` to propagate it to model and HTTP-MCP requests (also gates the subprocess `TRACEPARENT` var). Verified live docs, 2026-07-23, re-read 2026-12-05 (the docs add that model requests to the Anthropic API carry `traceparent`, the `traceresponse` header is recorded as a span link, and outbound HTTP MCP requests carry `traceparent`); introduction version unpinned.
 
 ## Cardinality Controls
 
@@ -104,7 +114,7 @@ Toggle metric attributes to trade granularity for storage cost:
 
 | Source | Content |
 |---|---|
-| [Claude Code — Monitoring usage][cc-monitoring] | First-party OTel: metrics, logs, events, attribution chain, beta distributed traces, privacy gates, cardinality controls (re-fetched 2026-07-23; cost-attribution facts read 2026-11-20) |
+| [Claude Code — Monitoring usage][cc-monitoring] | First-party OTel: metrics, logs, events, attribution chain, beta distributed traces, privacy gates, cardinality controls (re-fetched 2026-07-23; cost-attribution facts read 2026-11-20; traces, intervals and propagation re-read 2026-12-05) |
 | [Claude Code — Manage costs][cc-costs-tools] | Usage and cost tools per billing path; the three per-user attribution options on cloud providers (read 2026-11-20) |
 | [Claude apps gateway spend limits][cc-gateway-spend] | Per-user spend caps on a self-hosted gateway |
 | [anthropics/claude-code#53954][gh-53954] | Beta-tracing gap in streaming/Agent-SDK mode (issue closed 2026-05-29 as not planned; whether the gap persists is unverified, checked 2026-11-26) |

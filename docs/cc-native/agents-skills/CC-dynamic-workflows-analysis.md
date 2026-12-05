@@ -3,7 +3,7 @@ title: CC Dynamic Workflows, Ultracode & deep-research
 source: https://code.claude.com/docs/en/workflows
 purpose: Document Claude Code's dynamic workflow orchestration tool, the ultracode effort setting, and the bundled /deep-research workflow, with first-party sourcing.
 created: 2026-06-11
-updated: 2026-11-26
+updated: 2026-12-05
 validated_links_on: 2026-11-09
 status: trial
 ---
@@ -118,8 +118,8 @@ So a `completed` run can still be missing agents: a collector should check cover
 Workflow and subagent execution is observable via Claude Code's OpenTelemetry export (opt-in: `CLAUDE_CODE_ENABLE_TELEMETRY=1`) — **metrics** and **log events** are GA; **traces (spans)** are **beta** (`CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1` + `OTEL_TRACES_EXPORTER`) ([monitoring][cc-monitoring]).
 
 - **Per-subagent spans.** With beta traces on, a spawned subagent's `claude_code.llm_request` and `claude_code.tool` spans **nest under the parent `claude_code.tool` (Agent tool) span**, carrying `agent_id` / `parent_agent_id` — a real agent-trajectory trace, not just session metrics. There is **no dedicated "workflow phase" span**, but spans of agents spawned by a Workflow run carry `workflow.run_id` (prefixed `wf_`) and `workflow.name` attributes (user-authored names report as `custom` unless `OTEL_LOG_TOOL_DETAILS=1`), so run grouping needs no inference from Agent-tool nesting. Without beta traces you still get per-subagent attribution on metrics/log events (`query_source` = `main`/`subagent`/`auxiliary`, `agent.name`, token/cost) but no span waterfall.
-- **GenAI conventions (partial):** spans carry `gen_ai.system`, `gen_ai.request.model`, `gen_ai.response.*`, `gen_ai.tool.call.id`, but CC uses its own `claude_code.*` span namespace (not the `invoke_agent` naming). The in-session `/workflows` progress view is a **TUI**, not OTel export.
-- **Backends:** the output is standard **OTLP**, so any OTLP backend ingests it — Arize Phoenix, Pydantic Logfire, Grafana/Tempo, Honeycomb, Datadog, Langfuse. **None has a CC-specific integration** — it's generic OTLP, so you get the span waterfall but not bespoke CC topology rendering. Datadog's GenAI-convention support (v1.37+) parses the `gen_ai.*` attributes closest to CC-aware; Phoenix lacks OpenInference tags natively; Logfire's "zero-config CC" path is CC→Logfire-as-MCP-server, not Logfire parsing CC's OTel. Full platform + OTel-attribute detail: [agent-observability-methods-analysis.md](../../non-cc/protocols/agent-observability-methods-analysis.md).
+- **GenAI conventions (partial):** CC uses its own `claude_code.*` span namespace, not the `invoke_agent` naming; the borrowed `gen_ai.*` attributes are listed in [CC-monitoring-telemetry-analysis.md](../configuration/CC-monitoring-telemetry-analysis.md#genai-attributes-and-export-defaults). The in-session `/workflows` progress view is a **TUI**, not OTel export.
+- **Backends:** the output is standard **OTLP**, so any OTLP backend ingests it — Arize Phoenix, Pydantic Logfire, Grafana/Tempo, Honeycomb, Datadog, Langfuse. **None has a CC-specific integration** — it's generic OTLP, so you get the span waterfall but not bespoke CC topology rendering. Datadog's GenAI-convention support (v1.37+) parses the `gen_ai.*` attributes closest to CC-aware; Logfire's "zero-config CC" path is CC→Logfire-as-MCP-server, not Logfire parsing CC's OTel. Full platform + OTel-attribute detail: [agent-observability-methods-analysis.md](../../non-cc/protocols/agent-observability-methods-analysis.md).
 
 ## Disabling
 
