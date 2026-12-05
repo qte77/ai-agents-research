@@ -2,7 +2,7 @@
 title: Cross-Repo Pattern Digest
 purpose: Recurring operational patterns identified across multiple qte77 repos — GitHub API, CC sandbox, CI tooling, release management.
 created: 2026-03-27
-updated: 2026-03-27
+updated: 2026-12-05
 validated_links_on: 2026-11-21
 status: reference
 ---
@@ -86,6 +86,7 @@ Patterns that recur across two or more repos. Each entry is distilled from AGENT
 - **Context**: Configuring `OTEL_*` env vars in `.claude/settings.json` for CC observability
 - **Problem**: CC OTel exports only metrics and logs — no distributed trace spans despite documentation suggesting otherwise.
 - **Solution**: Use artifact collection (`CCTraceAdapter` / `raw_stream.jsonl`) for trace-level analysis; OTel for cost/token dashboards only.
+- **Superseded 2026-12-05**: Claude Code now exports trace spans as an opt-in beta; see [CC-monitoring-telemetry-analysis.md](../cc-native/configuration/CC-monitoring-telemetry-analysis.md). The entry is kept as history.
 - **References**: AGENT_LEARNINGS.md (Agents-eval), upstream issues #9584 and #2090
 
 ---

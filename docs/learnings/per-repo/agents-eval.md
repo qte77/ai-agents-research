@@ -1,7 +1,7 @@
 ---
 title: "Agents-eval AGENT_LEARNINGS"
 purpose: Mirror of AGENT_LEARNINGS.md from qte77/Agents-eval.
-updated: 2026-11-02
+updated: 2026-12-05
 source: https://github.com/qte77/Agents-eval/blob/main/AGENT_LEARNINGS.md
 created: 2026-03-27
 validated_links_on: 2026-11-21
@@ -169,6 +169,7 @@ status: reference
 - **Context**: Configuring `OTEL_*` env vars in `.claude/settings.json` for CC observability
 - **Problem**: CC OTel integration was described as providing "Tool-level traces" and "LLM-call traces", implying trace spans. In practice, CC OTel exports only metrics and logs — no distributed trace spans. This is an upstream limitation in the CC instrumentation layer.
 - **Solution**: For trace-level execution analysis (required for evaluation), use artifact collection (`CCTraceAdapter` parses `raw_stream.jsonl`). OTel is supplementary for cost/token dashboards only.
+- **Superseded 2026-12-05**: Claude Code now exports trace spans as an opt-in beta; see [CC-monitoring-telemetry-analysis.md](../../cc-native/configuration/CC-monitoring-telemetry-analysis.md). The entry is kept as history.
 - **Key distinction**: metrics/logs → OTel → Phoenix dashboards; trace spans → artifact collection → `CCTraceAdapter` → `GraphTraceData`
 - **Upstream issues**: [anthropics/claude-code#9584](https://github.com/anthropics/claude-code/issues/9584), [#2090](https://github.com/anthropics/claude-code/issues/2090)
 - **References**: `ai-agents-research/docs/cc-native/agents-skills/CC-agent-teams-orchestration.md`, `.claude/settings.json` (OTel vars currently disabled)

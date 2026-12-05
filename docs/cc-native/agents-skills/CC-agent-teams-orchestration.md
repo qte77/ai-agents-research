@@ -4,7 +4,7 @@ source: https://code.claude.com/docs/en/agent-teams
 purpose: Analysis of Claude Code Agent Teams for parallel code review, cross-layer implementation, and adversarial debugging.
 test_run: 2026-02-11 (parallel code review with 3 teammates)
 created: 2026-02-08
-updated: 2026-11-26
+updated: 2026-12-05
 validated_links_on: 2026-09-23
 status: trial
 ---
@@ -150,14 +150,14 @@ Compare a multi-agent system (MAS) against simpler patterns using the same evalu
 | Token/cost tracking | Yes | No | No |
 | Tool-level traces | Yes | Yes | Yes (via a trace adapter parsing `raw_stream.jsonl`) |
 | LLM-call traces | Yes | No | No |
-| Trace spans | No — upstream limitation | No | Yes — via artifact collection |
+| Trace spans | Yes — beta, opt-in (read 2026-12-05) | No | Yes — via artifact collection |
 | Setup complexity | Medium (Collector) | Low (script) | Low (parse files) |
 | Unified dashboard | Yes | Yes | No |
 | In settings.json | Yes (vars exist, currently disabled) | No | No |
 
 **Task Tool Metrics** (v2.1.30): Task completions now include per-task metrics (tokens consumed, tool uses, duration) natively in the task completion response — no OTel required. Useful for cost/performance tracking per teammate without additional infrastructure.
 
-**Upstream limitation**: CC OTel exports metrics and logs only — no trace spans. This is a known limitation tracked in [anthropics/claude-code#9584](https://github.com/anthropics/claude-code/issues/9584) and [#2090](https://github.com/anthropics/claude-code/issues/2090). Until resolved, trace-level execution analysis requires artifact collection: parse `raw_stream.jsonl` for `TeamCreate`, `Task`, `TodoWrite` events into structured trace data.
+**Traces (beta)**: CC OTel exports trace spans as an opt-in beta, off by default (read 2026-12-05). Span names, attributes and propagation are in [CC-monitoring-telemetry-analysis.md](../configuration/CC-monitoring-telemetry-analysis.md#span-hierarchy-beta-traces). Earlier versions of this doc recorded "metrics and logs only" per the upstream issues [anthropics/claude-code#9584](https://github.com/anthropics/claude-code/issues/9584) (closed as a duplicate 2025-10-19) and [#2090](https://github.com/anthropics/claude-code/issues/2090) (closed as not planned 2026-01-23); that is superseded. Whether the beta covers Agent Teams (as opposed to Agent-tool subagents) is not stated on the monitoring page, so artifact collection stays the primary route here: parse `raw_stream.jsonl` for `TeamCreate`, `Task`, `TodoWrite` events into structured trace data.
 
 ### OTel -> Phoenix (Recommended)
 
@@ -186,7 +186,7 @@ Can be configured in `.claude/settings.json`. Richest data, reuses an existing P
 
 ### Langfuse (Last Resort)
 
-Official CC integration. Turnkey setup but splits observability across two platforms. Use only if OTel approach proves insufficient.
+Langfuse documents a Claude Code integration on its own site: it uses a `Stop` hook that reads the transcript files and sends turns through the Langfuse SDK, not CC's OTel export (read 2026-12-05, [Langfuse][langfuse]). Turnkey setup but splits observability across two platforms. Use only if OTel approach proves insufficient.
 
 ### Integration Points
 
@@ -223,8 +223,8 @@ CC OTel integrates at the infrastructure level (env vars + Phoenix endpoint), se
 ### Observability Strategy for CC Evaluation
 
 - **Artifact collection is primary** for evaluation: parse `raw_stream.jsonl` for `TeamCreate`, `Task`, `TodoWrite` events into structured trace data → feed evaluation pipeline
-- **OTel is supplementary** for cost/token dashboards only (metrics + logs, no trace spans due to upstream limitation)
-- **`settings.json` OTel vars** (`OTEL_EXPORTER_OTLP_PROTOCOL`, `OTEL_LOGS_EXPORTER`, `OTEL_EXPORTER_OTLP_METRICS_PROTOCOL`) are disabled by default (empty string values). Enable to collect cost/token metrics in Phoenix; does not provide trace spans.
+- **OTel is supplementary** for cost/token dashboards (metrics + logs); beta trace spans exist (read 2026-12-05) but are not yet the evaluation source
+- **`settings.json` OTel vars** (`OTEL_EXPORTER_OTLP_PROTOCOL`, `OTEL_LOGS_EXPORTER`, `OTEL_EXPORTER_OTLP_METRICS_PROTOCOL`) are disabled by default (empty string values). Enable to collect cost/token metrics in Phoenix; add `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA` and `OTEL_TRACES_EXPORTER` for beta spans.
 
 ## Trace & Communication Storage
 

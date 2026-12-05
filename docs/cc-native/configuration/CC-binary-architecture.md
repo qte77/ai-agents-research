@@ -2,7 +2,7 @@
 title: CC Binary Architecture
 purpose: Analysis of Claude Code CLI binary and VS Code extension internals — build system, shared codebase proof, internal API endpoints, model IDs, directory map, /stats data flow, /voice timeline.
 created: 2026-03-29
-updated: 2026-11-26
+updated: 2026-12-05
 validated_links_on: 2026-04-13
 status: research
 ---
@@ -193,7 +193,7 @@ Direct observation, Codespaces, 2026-03-29.
 | Path | Purpose | Evidence |
 |---|---|---|
 | `cache/` | Only `changelog.md` (fetched from GitHub). **Not login tokens** | Direct observation — only 1 file |
-| `telemetry/` | OTel export staging. **Empty unless `CLAUDE_CODE_ENABLE_TELEMETRY=1`** | Binary: `lH(process.env.CLAUDE_CODE_ENABLE_TELEMETRY)`. Exports at 300s intervals (unverified: the monitoring docs give `OTEL_METRIC_EXPORT_INTERVAL` default 60000 ms and `OTEL_LOGS_EXPORT_INTERVAL` default 5000 ms, and a `telemetry/` directory was not confirmed there). See [monitoring docs][monitoring] |
+| `telemetry/` | OTel export staging. **Empty unless `CLAUDE_CODE_ENABLE_TELEMETRY=1`** | Binary: `lH(process.env.CLAUDE_CODE_ENABLE_TELEMETRY)`. Exports at 300s intervals (unverified binary observation; the monitoring docs give defaults of 60000 ms for `OTEL_METRIC_EXPORT_INTERVAL`, 5000 ms for `OTEL_LOGS_EXPORT_INTERVAL` and 5000 ms for `OTEL_TRACES_EXPORT_INTERVAL` (read 2026-12-05), and a `telemetry/` directory was not confirmed there). See [monitoring docs][monitoring] |
 | `session-env/<session>/` | Per-session environment snapshots | Direct observation |
 | `shell-snapshots/` | Bash shell state snapshots (aliases, functions) | Direct observation |
 | `plugins/` | Plugin cache, blocklist, marketplace metadata. Contains `installed_plugins.json` with `projectPath` entries scoping installs to projects — stale paths cause plugins to silently stop loading for that project. See [plugins reference](https://code.claude.com/docs/en/plugins/loading#find-plugins-on-disk). Observation: Opus 4.6, 2026-04-13 | Rebuilt on install |

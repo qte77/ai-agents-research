@@ -2,7 +2,7 @@
 title: CC Environment Variables Reference
 purpose: Consolidated reference for CLAUDE_CODE_* and related env vars relevant to autonomous agent workflows, including undocumented vars from binary string extraction.
 created: 2026-03-27
-updated: 2026-11-26
+updated: 2026-12-05
 validated_links_on: 2026-11-18
 status: adopt
 ---
@@ -81,7 +81,9 @@ Cross-ref: [CC-prompt-caching-behavior.md][cc-caching-behavior]
 |---|---|---|---|
 | `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | `0` | Equivalent of `DISABLE_AUTOUPDATER` + `DISABLE_FEEDBACK_COMMAND` + `DISABLE_ERROR_REPORTING` + `DISABLE_TELEMETRY`. **Blocks Remote Control** — eligibility check uses this path. Use individual flags instead if Remote Control is needed. See [CC-remote-control-analysis.md](../ci-remote/CC-remote-control-analysis.md#environment-variable-blockers) | [env-vars][env-vars] |
 | `CLAUDE_CODE_ENABLE_TELEMETRY` | `0` | Enable OTel metrics/logs export (prerequisite for all `OTEL_*` vars below) | [env-vars][env-vars], [monitoring][monitoring] |
-| `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA` | `0` | Enable distributed tracing (beta) in addition to metrics/logs | [monitoring][monitoring] |
+| `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA` | `0` | Enable distributed tracing (beta) in addition to metrics/logs; `ENABLE_ENHANCED_TELEMETRY_BETA` is also accepted (read 2026-12-05) | [monitoring][monitoring] |
+| `CLAUDE_CODE_PROPAGATE_TRACEPARENT` | (unset) | `1` sends `traceparent` and the subprocess `TRACEPARENT` when `ANTHROPIC_BASE_URL` points at a custom proxy; without it they are sent only for the Anthropic API (read 2026-12-05) | [monitoring][monitoring] |
+| `ENABLE_BETA_TRACING_DETAILED` + `BETA_TRACING_ENDPOINT` | (unset) | Detailed beta tracing (adds the `claude_code.hook` span and content attributes); debugging only, interactive CLI needs org allowlisting; shell, user or managed settings only. See [CC-monitoring-telemetry-analysis.md](CC-monitoring-telemetry-analysis.md#span-hierarchy-beta-traces) | [monitoring][monitoring] |
 | `CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL` | (unset) | Re-enable the session quality survey for enterprises capturing responses through OpenTelemetry (disabled by default when OTel is active). Set to `1` to opt in. (v2.1.136) | CHANGELOG v2.1.136 |
 | `CLAUDE_CODE_OTEL_HEADERS_HELPER_DEBOUNCE_MS` | `1740000` (29 min) | Refresh interval for dynamic OTLP headers | [monitoring][monitoring] |
 | `DISABLE_AUTOUPDATER` | `0` | Prevent automatic CC updates | [env-vars][env-vars] |
@@ -107,6 +109,7 @@ Standard `OTEL_*` variables (per the [OpenTelemetry specification][otel-spec]) t
 | `OTEL_METRIC_EXPORT_INTERVAL` | `60000` ms | Metrics export interval |
 | `OTEL_LOGS_EXPORT_INTERVAL` | `5000` ms | Logs export interval |
 | `OTEL_TRACES_EXPORT_INTERVAL` | `5000` ms | Span batch export interval |
+| `CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH` | `61440` | Truncation limit for span content, in UTF-16 code units (read 2026-12-05) |
 | `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE` | `delta` | Set to `cumulative` if backend requires it |
 | `OTEL_RESOURCE_ATTRIBUTES` | — | Custom `key=value` attributes (comma-separated, no spaces in values) on every metric and event, e.g. `team.id`, `cost_center`; see [cost attribution][telemetry-cost-attr] |
 
