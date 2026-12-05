@@ -2,7 +2,7 @@
 title: Business API & MCP Server Integrations
 purpose: Landscape of business-oriented MCP servers for Claude Code — payments, accounting, CRM, ERP, legal/IP, and universal hubs. First-party and official sources prioritized.
 created: 2026-03-26
-updated: 2026-11-26
+updated: 2026-12-05
 validated_links_on: 2026-07-23
 status: research
 ---
@@ -11,7 +11,7 @@ status: research
 
 ## Summary
 
-20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
+20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations) and several manufacturing software vendors also document official servers; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
 
 ## Payments
 
@@ -92,7 +92,29 @@ No public MCP server found (2026-03-26). Accountable is a German freelancer acco
 - Auth: OAuth 2.0 + PKCE
 - Launched August 2025 (2025-08-12)
 
+### Microsoft Dynamics 365 finance and operations (Official)
+
+**Source**: [Microsoft Learn][d365-mcp] (page dated 2026-08-18, read 2026-12-05)
+
+- The "Dynamics 365 ERP MCP" server reads and writes: data tools "create, read, update, and delete data", form tools fill in and save forms, and action tools call custom API classes.
+- Other agent platforms can connect once an admin adds them on the Allowed MCP Clients page; licensing has a separate column for other agent clients.
+- Needs app version 10.0.47 (or 10.0.46 PQU-2, 10.0.45 PQU-7); not supported on cloud-hosted environments. The page doesn't say preview or GA. The older static server with 13 tools retired on 2026-10-01.
+
 **SAP**: SAP's own GitHub orgs publish MCP servers for developer tooling, for example [cap-js/mcp-server](https://github.com/cap-js/mcp-server) and [SAP/mdk-mcp-server](https://github.com/SAP/mdk-mcp-server) (checked 2026-11-26); a first-party MCP server for SAP business data was not found as of 2026-03-26 (unverified).
+
+## Manufacturing and industrial (PLM, MES, CMMS, PLC)
+
+Vendor-documented MCP servers for factory software, read at each vendor's own page on 2026-12-05.
+Read or write is stated only as the page documents it. Wiring an agent into plant systems puts it
+next to physical equipment, so start from the read-only setting where one exists.
+
+| Vendor and product | Layer | What the server lets an agent do | Source |
+|---|---|---|---|
+| PTC Windchill (AI Assistant plugin) | PLM | Six tools that answer, search and summarise documents and help content; the page lists no tool that changes data, and which tools appear depends on configuration and licence | [PTC help][windchill-mcp] |
+| Tulip | Frontline operations (MES-like apps) | Tool groups `read-only`, `write` and `admin`, plus groups by resource (tables, machines, apps, stations and others); "By default, for safety, the server enables only `read-only` and `table` tools". Apache-2.0 repo | [setup][tulip-mcp-docs] · [repo][tulip-mcp] |
+| Limble | CMMS | Limble calls it its "Official MCP Server"; the setup guide (2026-09-15) lists no tools or permissions, and the client lists them at run time | [setup guide][limble-mcp] |
+| CODESYS Development System | PLC programming (IDE) | Read, write and edit Structured Text, browse and save projects, manage libraries, check compile errors, log in, start and stop applications, read and write online values; graphical-language objects "can be read, but not created or modified" | [CODESYS help][codesys-mcp] |
+| B&R (ABB) | Automation knowledge | Gives an assistant "B&R automation knowledge and community data" (2026-06-24); the post describes no control of Automation Studio projects | [B&R community news][br-mcp] |
 
 ## Productivity / Google Workspace
 
@@ -162,7 +184,8 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | Accounting (global) | Xero official MCP | First-party XeroAPI, full CRUD |
 | Accounting (US) | QuickBooks community MCP | Draft-mode writes, P&L/BS reports |
 | CRM | HubSpot official (read/write) or Composio Salesforce (CRUD) | Depends on vendor |
-| ERP | NetSuite official | Only ERP with native MCP |
+| ERP | NetSuite or Dynamics 365 finance and operations, both official | Both vendors document their own MCP server with record reads and writes |
+| Factory software | The vendor's own server, read-only first (see [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc)) | Coverage is patchy; several servers only answer questions about documents |
 | Multi-app | Composio Rube | about 1,900 toolkits, single setup |
 | Legal/IP | USPTO patent_mcp_server | 65 tools (42 registered by default) |
 
@@ -184,6 +207,8 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | [NetSuite MCP][netsuite] / [tools list][netsuite-tools] | Official Oracle NetSuite MCP |
 | [USPTO patent MCP][patent] | Patent search, 65 tools (42 registered by default) |
 | [Salesforce Hosted MCP GA][sf-ga] | Salesforce's own hosted MCP server, GA April 2026 |
+| [Dynamics 365 ERP MCP][d365-mcp] | Tools, client allowlist, prerequisites, retirement of the static server (read 2026-12-05) |
+| [Windchill][windchill-mcp] · [Tulip][tulip-mcp-docs] · [Limble][limble-mcp] · [CODESYS][codesys-mcp] · [B&R][br-mcp] | Manufacturing MCP servers: tools and read or write as documented (read 2026-12-05) |
 
 [stripe]: https://mcp.stripe.com
 [xero]: https://github.com/XeroAPI/xero-mcp-server
@@ -196,3 +221,10 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [patent]: https://github.com/riemannzeta/patent_mcp_server
 [sf-ga]: https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available
 [sf-agentforce-analysis]: ../../non-cc/agents/salesforce-agentforce-analysis.md
+[d365-mcp]: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp
+[windchill-mcp]: https://support.ptc.com/help/windchill/ai_plugin/en/Windchill_Help_Center/document_vault/WCAIAssistAIPluginMCPServer.html
+[tulip-mcp-docs]: https://support.tulip.co/docs/set-up-the-tulip-mcp
+[tulip-mcp]: https://github.com/tulip/tulip-mcp
+[limble-mcp]: https://help.limblecmms.com/en/articles/12902567-limble-mcp-user-setup-guide
+[codesys-mcp]: https://content.helpme-codesys.com/en/CODESYS%20Development%20System%20MCP%20Server/_idemcp_start_page.html
+[br-mcp]: https://community.br-automation.com/t/news-official-b-r-mcp-sever-was-released/11707

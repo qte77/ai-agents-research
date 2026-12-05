@@ -24,7 +24,7 @@ Extension packaging: plugins, MCP servers, marketplaces across the corpus. Point
 | [CC-codex-plugin-cc-analysis.md](../cc-community/CC-codex-plugin-cc-analysis.md) | OpenAI's official Claude Code plugin that delegates work to Codex | cc-community |
 | [CC-compass-mcp-analysis.md](../cc-community/CC-compass-mcp-analysis.md) | compass-mcp MCP server: architecture and Claude Code integration | cc-community |
 | [CC-netdata-mcp-analysis.md](../cc-community/CC-netdata-mcp-analysis.md) | Netdata's built-in MCP server for incident-time infrastructure queries | cc-community |
-| [CC-business-api-integrations.md](../cc-native/plugins-ecosystem/CC-business-api-integrations.md) | Business MCP servers: payments, accounting, CRM, ERP, legal | cc-native |
+| [CC-business-api-integrations.md](../cc-native/plugins-ecosystem/CC-business-api-integrations.md) | Business MCP servers: payments, accounting, CRM, ERP, manufacturing (PLM, MES, CMMS, PLC), legal | cc-native |
 | [CC-channels-analysis.md](../cc-native/plugins-ecosystem/CC-channels-analysis.md) | Channels: MCP server plugins that push external events into running sessions | cc-native |
 | [CC-ide-integration-protocol.md](../cc-native/configuration/CC-ide-integration-protocol.md) | The WebSocket MCP protocol between the CLI and IDE extensions | cc-native |
 | [ag-ui-protocol-landscape.md](../non-cc/protocols/ag-ui-protocol-landscape.md) | Protocol triangle: AG-UI and A2UI (frontend), A2A (agent to agent), MCP (model to tools) | non-cc |
