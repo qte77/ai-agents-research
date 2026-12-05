@@ -218,7 +218,7 @@ ask for is short:
 | Dataset | Link | Content | Size |
 |---|---|---|---|
 | PeerRead | [github](https://github.com/allenai/PeerRead), [arxiv][peerread-paper] | Paper drafts + expert peer reviews + decisions (JSONL) | 14K drafts, 10K+ reviews |
-| BigSurvey | [IJCAI-22][bigsurvey-paper], [github][bigsurvey-repo] | Survey papers as target summaries, the abstracts of the papers they cite as input (multi-document summarisation); dataset on Google Drive, ODC-BY per the README (no LICENSE file; read 2026-12-05) | 7K+ surveys, 430K–434K abstracts (the paper gives both figures) |
+| BigSurvey | [IJCAI-22][bigsurvey-paper], [github][bigsurvey-repo] | Survey papers as target summaries, the abstracts of the papers they cite as input, truncated to 200 words (multi-document summarisation); dataset on Google Drive, ODC-BY per the README (no LICENSE file; read 2026-12-05) | 7K+ surveys, 430K–434K abstracts (the paper gives both figures) |
 | scientific_papers | [hf](https://huggingface.co/datasets/armanc/scientific_papers) | Long structured arXiv/PubMed papers | 300K+ |
 | FEVER | [site](https://fever.ai/dataset/fever.html) | Fact extraction & verification | 185.4K |
 | LIAR | [zip](https://www.cs.ucsb.edu/~william/data/liar_dataset.zip) | Fake-news detection | 12.8K |

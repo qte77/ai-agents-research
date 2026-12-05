@@ -13,7 +13,7 @@ it. Shipped rows and their history stay in plan 0021 and its predecessors.
 
 ## Handoff (read first)
 
-**State on 2026-12-05:** plan 0021 closed with every agent row shipped (N178 in `#1275`, N179 in `#1274`).
+**State on 2026-12-05:** plan 0021 closed with every agent row shipped (N178 in `#1275`, N179 in `#1274`) except N177, which waits on the arXiv API (HTTP 429 on 2026-12-04).
 The owner then asked for two things: falsify and enrich the corpus on OpenTelemetry (OTel), its usage and
 its alternatives (N180), and reassess the BigSurvey citation, whose PDF link failed the CI link check (N181,
 shipped in the PR that opens this plan). Next free row ID: N182.
@@ -37,7 +37,7 @@ strike the row in the PR that ships it; merges one at a time (bring the branch u
 failures against `main`, merge pinned to the head commit, confirm MERGED, delete the worktree and both
 branches).
 
-**Stop when:** N180 is done, or the owner pauses the arc. The carried rows wait on the owner or on data;
+**Stop when:** N180 is done (and N177, if the arXiv API answers), or the owner pauses the arc. The other carried rows wait on the owner or on data;
 their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020-gold-set-refresh-and-carryover.md#owner-decisions).
 
 **Watch-outs:**
