@@ -58,7 +58,7 @@ The OpenTelemetry community maintains semantic conventions for generative AI and
 
 ### Status and hosting
 
-- **Status**: every GenAI convention page read carries Status: Development (README, agent spans, invoke agent, execute tool, MCP, A2A; read 2026-12-05). OpenTelemetry's [status levels][otel-status] run from Development through Alpha, Beta and Release Candidate to Stable.
+- **Status**: every GenAI convention page read carries Status: Development (README, agent spans, invoke agent, execute tool, MCP, Agent-to-Agent Protocol (A2A); read 2026-12-05). OpenTelemetry's [status levels][otel-status] run from Development through Alpha, Beta and Release Candidate to Stable.
 - **Hosting**: the conventions moved out of the core `semantic-conventions` repo into [`semantic-conventions-genai`][semconv-genai] (the old pages in the core repo now hold only a moved notice). Its first standalone release, v0.1.0 (2026-11-21), lists changes since core v1.41.0, the last core release before the move, and depends on core v1.45.0. v0.1.0 has breaking changes, for example the workflow span was merged into the internal invoke-agent span.
 - **Agent spans**: [agent and framework spans][otel-agent-spans] define create agent, invoke agent (client span for remote agents, internal span for in-process agents), plan and execute tool spans. Both invoke-agent spans are named `{gen_ai.operation.name} {gen_ai.agent.name}` when the agent name is known, else `{gen_ai.operation.name}`, with operation `invoke_agent`. MCP and A2A have their own convention pages.
 - **Open work**: the umbrella issue [#2664][otel-2664] on agentic-systems conventions is open (read 2026-12-05).
