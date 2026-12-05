@@ -16,11 +16,11 @@ it. Shipped rows and their history stay in plan 0021 and its predecessors.
 **State on 2026-12-05:** plan 0021 closed with every agent row shipped (N178 in `#1275`, N179 in `#1274`) except N177, which waits on the arXiv API (HTTP 429 on 2026-12-04).
 The owner then asked for two things: falsify and enrich the corpus on OpenTelemetry (OTel), its usage and
 its alternatives (N180), and reassess the BigSurvey citation, whose PDF link failed the CI link check (N181,
-shipped in the PR that opens this plan). Next free row ID: N182.
+shipped in the PR that opens this plan, `#1276`). N180 shipped in `#1277` (Claude Code docs) and the observability-doc PR that strikes its row. Next free row ID: N182.
 
 **Next, in order:**
 
-1. **N180, OTel falsify and enrich**, in the enrich-topic mode of the `adding-research-source` skill:
+1. ~~**N180, OTel falsify and enrich**~~ (shipped; kept as the record of how the enrich-topic run went), in the enrich-topic mode of the `adding-research-source` skill:
    - a read-only gap survey (done 2026-12-05; its findings are leads, re-checked with `git grep`);
    - shared evidence gathered once by the lead: the current status, repository and file paths of the
      generative AI (GenAI) semantic conventions, what "v1.37" refers to on Datadog's page, the licence
@@ -72,7 +72,7 @@ their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020-gold-set-re
 
 | Row | Item | Gate | Done when |
 |---|---|---|---|
-| N180 | Falsify and enrich OpenTelemetry: its usage and its alternatives (owner 2026-12-05) | agent | Every OTel claim in the lane docs is sourced at first party with a read date, corrected, or removed; a who-emits-OTel table and an alternatives-and-complements section ship; the Claude Code docs agree on trace support; glossary and hub rows added; two falsification passes run |
+| ~~N180~~ | ~~Falsify and enrich OpenTelemetry: its usage and its alternatives (owner 2026-12-05)~~ | agent | Shipped: lane B (Claude Code docs) in `#1277`, lane A (observability methods doc, glossary Observability section, hub row, disciplines link label) in this PR; two falsification passes ran on each lane |
 | ~~N181~~ | ~~Reassess the BigSurvey citation, whose PDF link failed the CI link check (owner 2026-12-05)~~ | agent | Shipped in this PR: the row links the IJCAI-22 proceedings page and the dataset repo, states the task and the README licence, and gives both abstract counts the paper reports |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
