@@ -99,7 +99,7 @@ Checked and left out: GitHub Copilot (the Copilot CLI docs page read had no Open
 | [OpenLIT][olit-repo] | platform that exports OTel traces and metrics over OTLP | Apache-2.0 | 3,134 | 2026-12-04 |
 | [opentelemetry-python-contrib][otel-contrib] | hosts OpenTelemetry's own `instrumentation-genai` packages | Apache-2.0 | 1,133 | 2026-12-04 |
 
-**True alternatives** (capture without OTel as the base; each documents some OTel bridge):
+**True alternatives** (capture without OTel as the base; of the three, only LangSmith documents an OTel bridge on the pages read):
 
 - **Vendor SDK tracing, OpenAI Agents SDK**: traces go in batches to the OpenAI backend by default; `add_trace_processor()` adds and `set_trace_processors()` replaces processors. The [tracing page][oai-tracing] lists many third-party processors (for example Datadog, Pydantic Logfire, Langfuse) and does not mention OpenTelemetry. See [openai-agents-sdk-analysis.md](../frameworks/openai-agents-sdk-analysis.md).
 - **Vendor SDK tracing, [LangSmith](#langsmith)**: own `@traceable` SDK; also ingests OTLP and can export from LangChain or LangGraph ([docs][ls-otel]).
@@ -635,7 +635,7 @@ Setup complexity for local MAS tracing (most relevant to development workflows):
 
 ## Conclusions
 
-The landscape in 2026 shows maturation in tooling and standards (adoption statistic: see the Executive Summary). The analysis of 21 tools finds decorator-based instrumentation the most common pattern (7 of 21), with five OpenTelemetry-based platforms. Native framework integration gained significance with the addition of Pydantic Logfire, the first-party observability solution for PydanticAI.
+The landscape in 2026 shows maturation in tooling and standards (adoption statistic: see the Executive Summary). The analysis of 21 tools finds decorator-based instrumentation the most common pattern (7 of 21), with five tools in the OpenTelemetry-standard pattern. Native framework integration gained significance with the addition of Pydantic Logfire, the first-party observability solution for PydanticAI.
 
 ### Key 2026 Developments
 
