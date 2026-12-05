@@ -48,7 +48,7 @@ The "Next, in order" list below is historical (N159 to N162, all shipped). Three
 everystate re-check its Not-included entry promises; N176, the next release, which waits on the owner; and N177,
 a `make kb-papers` catch-up, since the arXiv API returned HTTP 429 on three tries on 2026-12-04.
 The carried rows still wait on the owner or on data. The next batch of agent work opens plan 0022.
-Next free row ID: N179.
+Next free row ID: N180.
 
 **Next, in order:**
 
@@ -138,3 +138,4 @@ or on data; their defaults are in [plan 0020 § Owner decisions](2026-12-01-0020
 | N176 | Release v0.34.0 with N163 to N174 | owner | Owner says go; release published with the collected fragments |
 | N177 | `make kb-papers` catch-up for papers cited in N174 | agent | The feed lists every arXiv paper cited in docs/; run before N176 so the release includes it |
 | N178 | Re-check paper absence claims made against the abstract page only (about 35 candidate lines in 16 docs, `git grep` 2026-12-04) under the new CONTRIBUTING rule (owner 2026-12-04) | agent | Each claim names the sources checked, or is corrected with the code link or affiliations found |
+| ~~N179~~ | ~~Reassess iKnow (owner 2026-12-04: N173 dropped it; don't drop, salvage the concepts)~~ | agent | Shipped in this PR: worked example in `privacy-law-touchpoints-landscape.md` plus memory and knowledge-graphs hub rows |
