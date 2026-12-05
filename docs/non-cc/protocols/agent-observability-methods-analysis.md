@@ -1,29 +1,31 @@
 ---
 title: "Agent Observability Methods Analysis"
-purpose: Technical analysis of 18 observability platforms and five primary tracing patterns for AI agent behavior.
+purpose: Technical analysis of 21 observability tools in seven categories (five tracing patterns, multi-agent, lightweight) for AI agent behavior.
 created: 2025-08-24
-updated: 2026-12-04
+updated: 2026-12-05
 validated_links_on: 2026-09-24
 status: assess
 ---
 
 ## Executive Summary
 
-This analysis examines the specific technical mechanisms used by 18 observability platforms (updated June 2026) to trace and observe AI agent behavior. The research reveals five primary technical patterns plus emerging multi-agent observability capabilities: decorator-based instrumentation, proxy-based interception, OpenTelemetry standard implementation, native framework integration, specialized statistical approaches, and distributed multi-agent coordination tracking.
+This analysis examines the technical mechanisms 21 observability tools use to trace and observe AI agent behavior. They fall into seven categories: five tracing patterns (decorator-based instrumentation, proxy-based interception, OpenTelemetry standard implementation, native framework integration, specialized statistical approaches), emerging multi-agent observability, and lightweight development tools.
 
-**2026 Update**: The landscape has matured significantly with 89% of organizations implementing agent observability. OpenTelemetry GenAI semantic conventions for agent applications are in Development status ([status page][otel-invoke-agent], checked 2026-11-26), with framework-specific conventions in active development. New standards enable consistent tracing across IBM Bee Stack, CrewAI, AutoGen, LangGraph, and other major frameworks.
+**Adoption statistic**: in [LangChain's State of Agent Engineering][lc-survey] survey (public and self-selected, 18 Nov to 2 Dec 2025, 1,340 responses; a vendor survey of its own audience, not an industry-wide rate), about 89% of respondents said they had implemented observability for their agents and about a third (32%) named quality as a top barrier (read 2026-12-05). The survey says nothing about which tracing standard respondents use.
 
-**Key Developments**: Six new tools added (Braintrust, Maxim AI, AgentOps, Datadog LLM Observability, Pydantic Logfire, otel-tui), six existing tools received major feature updates (Langfuse v2 APIs, MLflow TypeScript support, Arize Phoenix continuous releases, enhanced multi-agent observability across platforms).
+**OpenTelemetry**: the GenAI semantic conventions for agents have Development status and moved to their own repository; see [Status and hosting](#status-and-hosting).
+
+**Key Developments**: Six tools added (Braintrust, Maxim AI, AgentOps, Datadog LLM Observability, Pydantic Logfire, otel-tui), six existing tools received major feature updates (Langfuse v2 APIs, MLflow TypeScript support, Arize Phoenix continuous releases, enhanced multi-agent observability across platforms).
 
 **See**: [agent-frameworks-infrastructure-landscape.md](../frameworks/agent-frameworks-infrastructure-landscape.md)
 
 ## Key Features of the Analysis
 
-1. **Detailed Technical Patterns**: Five distinct technical approaches plus multi-agent coordination patterns with specific implementation details
+1. **Detailed Technical Patterns**: Five tracing patterns plus multi-agent and lightweight-tool categories with specific implementation details
 2. **Primary Source Citations**: All claims backed by official documentation, GitHub repositories, and technical sources
 3. **Implementation Specifics**: Actual decorator names, API calls, configuration methods, and performance characteristics
 4. **OpenTelemetry Standards**: Coverage of GenAI semantic conventions for agent applications and frameworks
-5. **2026 Updates**: Recent feature releases, performance benchmarks, and industry adoption metrics
+5. **2026 Updates**: Recent feature releases and performance figures (unverified where marked)
 6. **Research Methodology**: Transparent verification process and source validation
 
 ## Design Stance (Practitioner Talk): Instrument Before the Bug
@@ -38,64 +40,86 @@ A further pattern from the talk, single-source: trace design, code and execution
 
 ## Technical Insights Documented
 
-- **18 tools analyzed** across 5 technical patterns (updated June 2026)
+- **21 tools analyzed** across 7 categories (five tracing patterns, multi-agent, lightweight development tools)
 - **Specific implementation mechanisms** rather than generic feature descriptions
 - **Performance characteristics** (latency, scalability, storage backends) with updated benchmarks
 - **Export capabilities** for offline analysis and graph construction
 - **Integration complexity** assessment for each approach
-- **OpenTelemetry adoption** rates and semantic convention compliance
+- **OpenTelemetry** conventions support, from first-party sources
 - **Multi-agent observability** patterns for distributed agent coordination
 
 ## Claude Code (First-Party OTel Integration)
 
 Claude Code's own first-party OTel telemetry — span hierarchy, distributed-trace propagation, privacy-default gates, and metric cardinality controls — now lives in [CC-monitoring-telemetry-analysis.md](../../cc-native/configuration/CC-monitoring-telemetry-analysis.md). The OTel-native backends catalogued below can ingest CC's OTLP output directly (Logfire advertises a "zero-config" Claude Code path via its MCP server).
 
-## OpenTelemetry GenAI Semantic Conventions (2025-2026)
+## OpenTelemetry GenAI Semantic Conventions
 
-The OpenTelemetry community has established standardized semantic conventions for generative AI and agent observability, providing vendor-neutral frameworks for consistent tracing across platforms.
+The OpenTelemetry community maintains semantic conventions for generative AI and agent telemetry, a vendor-neutral naming scheme for spans, metrics and events. The agent conventions came out of a 2025 effort described in the [OpenTelemetry blog][otel-blog] (the blog's page text shows no date; its URL path says 2025): the initial agent convention was based on Google's AI agent [white paper][kaggle-agents], and the blog named IBM Bee Stack, IBM wxFlow, CrewAI, AutoGen, LangGraph and others as targets of a framework-conventions effort. Those are the 2025 stated targets, not a current status.
 
-### Agent Application Conventions (Development status)
+### Status and hosting
 
-**Foundation**: Based on Google's AI agent white paper
-**Adoption**: Datadog native support since v1.37 (2025)
-
-**Key Specifications**:
-
-- Standardized span naming convention: `invoke_agent {gen_ai.agent.name}` when agent name is available, otherwise `invoke_agent`
-- Attributes for tracing tasks, actions, agents, teams, artifacts, and memory with defined relationships
-- Support for multi-agent system tracing with hierarchical agent coordination
-
-### Agent Framework Conventions (In Active Development)
-
-**Status**: In progress with community collaboration
-**Target Frameworks**: IBM Bee Stack, IBM wxFlow, CrewAI, AutoGen, LangGraph, and others
-
-**Objectives**:
-
-- Common semantic convention applicable across all AI agent frameworks
-- Standardized approach for framework-agnostic instrumentation
-- Unified observability enabling cross-platform agent analysis
-
-**Industry Impact**: 89% of organizations have implemented agent observability, with OpenTelemetry emerging as the dominant standard for vendor-neutral tracing.
+- **Status**: every GenAI convention page read carries Status: Development (README, agent spans, invoke agent, execute tool, MCP, A2A; read 2026-12-05). OpenTelemetry's [status levels][otel-status] run from Development through Alpha, Beta and Release Candidate to Stable.
+- **Hosting**: the conventions moved out of the core `semantic-conventions` repo into [`semantic-conventions-genai`][semconv-genai] (the old pages in the core repo now hold only a moved notice). Its first standalone release, v0.1.0 (2026-11-21), lists changes since core v1.41.0, the last core release before the move, and depends on core v1.45.0. v0.1.0 has breaking changes, for example the workflow span was merged into the internal invoke-agent span.
+- **Agent spans**: [agent and framework spans][otel-agent-spans] define create agent, invoke agent (client span for remote agents, internal span for in-process agents), plan and execute tool spans. Both invoke-agent spans are named `{gen_ai.operation.name} {gen_ai.agent.name}` when the agent name is known, else `{gen_ai.operation.name}`, with operation `invoke_agent`. MCP and A2A have their own convention pages.
+- **Open work**: the umbrella issue [#2664][otel-2664] on agentic-systems conventions is open (read 2026-12-05).
 
 **Primary Sources**:
 
-- [OpenTelemetry AI Agent Observability Blog](https://opentelemetry.io/blog/2025/ai-agent-observability/)
-- [Semantic Conventions for GenAI Agent Spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md) (moved from opentelemetry.io)
-- [GenAI Semantic Conventions Issue #2664](https://github.com/open-telemetry/semantic-conventions/issues/2664)
+- [OpenTelemetry AI Agent Observability Blog][otel-blog]
+- [Semantic Conventions for GenAI Agent Spans][otel-agent-spans]
+- [GenAI Semantic Conventions Issue #2664][otel-2664]
+
+## Who emits OpenTelemetry for agents
+
+What each agent product or framework documents emitting, as read in its own docs on 2026-12-05. Products absent from this table were not checked or the page read did not cover them; absence here is not a claim that they lack OpenTelemetry.
+
+| Product | Emits | Conventions | Status | Source |
+|---|---|---|---|---|
+| Claude Code | spans, metrics, logs | own `claude_code.*` spans, a few `gen_ai.*` attributes | traces beta, off by default | [docs][cc-monitor]; [our analysis](../../cc-native/configuration/CC-monitoring-telemetry-analysis.md#span-hierarchy-beta-traces) |
+| Codex CLI | logs, metrics (traces not documented on the page read) | not stated on the page | log export opt-in via `[otel]` | [docs][codex-otel] |
+| Gemini CLI | logs, metrics, traces | own `gemini_cli.*`; two `gen_ai.client.*` metrics follow the GenAI conventions | documented | [docs][gemini-otel] |
+| Pydantic AI | spans per run, model request and tool call; histogram metrics | GenAI conventions 1.37.0 (docs call them experimental) | documented | [docs][pai-logfire] |
+| LangChain, LangGraph | spans, via LangSmith's OTel switch | LangSmith attribute mapping incl. GenAI attributes | documented | [docs][ls-otel] |
+| Strands Agents | traces; metrics on a separate page | GenAI conventions; opt-in variable for the latest | documented | [docs][strands-traces] |
+| Microsoft Agent Framework | traces, logs, metrics | GenAI conventions (`invoke_agent`, `chat`, `execute_tool` spans) | documented (page dated 2026-11-10) | [docs][maf-obs] |
+| Google ADK | traces over OTLP in the Kotlin quick start; page also lists logs and metrics | none named on the page | documented | [docs][adk-obs] |
+| LiteLLM proxy | operational spans; opt-in metrics and events | default spans are infrastructure spans; opt-in variable switches to the latest GenAI conventions | documented | [docs][litellm-otel] |
+| MCP | convention page only (not a product) | GenAI conventions `mcp.md` | Development | [spec page][otel-mcp] |
+
+Checked and left out: GitHub Copilot (the Copilot CLI docs page read had no OpenTelemetry text), CrewAI (its observability overview names OpenLIT as OTel-native, no own export documented there).
+
+## OpenTelemetry Complements and Alternatives
+
+**Complements built on OpenTelemetry** (they add instrumentation or conventions on top of it; stars and push dates from `gh api`, licence from each LICENSE file, read 2026-12-05):
+
+| Project | What it adds | Licence | Stars | Last push |
+|---|---|---|---|---|
+| [OpenInference][oi-repo] | its own semantic conventions and instrumentors on OTel (used by [Phoenix](#arize-phoenix)) | Apache-2.0 | 1,353 | 2026-12-05 |
+| [OpenLLMetry][ollm-repo] | extensions on OTel; README says its conventions are now part of OpenTelemetry | Apache-2.0 | 7,568 | 2026-12-02 |
+| [OpenLIT][olit-repo] | platform that exports OTel traces and metrics over OTLP | Apache-2.0 | 3,134 | 2026-12-04 |
+| [opentelemetry-python-contrib][otel-contrib] | hosts OpenTelemetry's own `instrumentation-genai` packages | Apache-2.0 | 1,133 | 2026-12-04 |
+
+**True alternatives** (capture without OTel as the base; each documents some OTel bridge):
+
+- **Vendor SDK tracing, OpenAI Agents SDK**: traces go in batches to the OpenAI backend by default; `add_trace_processor()` adds and `set_trace_processors()` replaces processors. The [tracing page][oai-tracing] lists many third-party processors (for example Datadog, Pydantic Logfire, Langfuse) and does not mention OpenTelemetry. See [openai-agents-sdk-analysis.md](../frameworks/openai-agents-sdk-analysis.md).
+- **Vendor SDK tracing, [LangSmith](#langsmith)**: own `@traceable` SDK; also ingests OTLP and can export from LangChain or LangGraph ([docs][ls-otel]).
+- **Proxy capture, [Helicone](#helicone)**: change the base URL to its gateway; no app instrumentation. The gateway page read does not mention OpenTelemetry. For gateways generally see [llm-routers-gateways-landscape.md](../infrastructure/llm-routers-gateways-landscape.md).
+
+**History and propagation**: OpenTelemetry is a CNCF project formed by merging OpenTracing and OpenCensus ([OpenTelemetry docs][otel-what]); cross-service trace propagation uses the W3C Trace Context `traceparent` header, a W3C Recommendation (2021-11-23 edition, [W3C][w3c-tc]).
 
 ## Technical Patterns Overview
 
-### Pattern Distribution (Updated February 2026)
+### Pattern Distribution
 
-- **Decorator-Based Instrumentation**: 7 tools (41%) - AgentNeo, Comet Opik, MLflow, Langfuse, W&B Weave, Braintrust, AgentOps
-- **OpenTelemetry Standard**: 5 tools (29%) - Arize Phoenix, LangWatch, Uptrace, Langtrace, Datadog LLM Observability
-- **Proxy-Based Interception**: 1 tool (6%) - Helicone
-- **Native Framework Integration**: 2 tools (12%) - LangSmith, Pydantic Logfire
-- **Specialized Approaches**: 3 tools (18%) - Neptune.ai, Evidently AI, Maxim AI
-- **Lightweight Development Tools**: 2 tools (11%) - otel-tui, AgentCanvas
+- **Decorator-Based Instrumentation**: 7 of 21 tools - AgentNeo, Comet Opik, MLflow, Langfuse, W&B Weave, Braintrust, AgentOps
+- **OpenTelemetry Standard**: 5 - Arize Phoenix, LangWatch, Uptrace, Langtrace, Datadog LLM Observability
+- **Proxy-Based Interception**: 1 - Helicone
+- **Native Framework Integration**: 2 - LangSmith, Pydantic Logfire
+- **Specialized Approaches**: 3 - Neptune.ai, Evidently AI, Maxim AI
+- **Multi-Agent Observability**: 1 - Superlog
+- **Lightweight Development Tools**: 2 - otel-tui, AgentCanvas
 
-**Note**: Percentages reflect the updated landscape of 17 analyzed tools. Decorator-based instrumentation remains the dominant pattern, while OpenTelemetry adoption continues growing as the vendor-neutral standard. Pydantic Logfire is notable as the first-party observability solution for PydanticAI, the framework used by this project.
+**Note**: Counts are tool sections in this document (21 in total); a tool appears under one pattern only. Pydantic Logfire is notable as the first-party observability solution for PydanticAI, the framework used by this project.
 
 ## Detailed Technical Analysis
 
@@ -279,7 +303,7 @@ This pattern leverages the OpenTelemetry standard for vendor-neutral observabili
 **2025-2026 Updates**:
 
 - **Continuous Releases**: Active development with versions 12.29.0 (Jan 12, 2026), 12.28.1 (Jan 7, 2026), 12.28.0 (Jan 6, 2026), 12.27.0 (Dec 26, 2025)
-- **OpenInference Adoption**: OpenInference standard rapidly adopted beyond Arize ecosystem, with tools like Comet Opik and LangSmith leveraging OpenInference-based integrations
+- **OpenInference in other tools**: Comet Opik documents reading OpenInference conventions ([Opik docs][opik-otel]) and LangSmith documents an OpenInference attribute mapping when ingesting OTLP ([LangSmith docs][ls-otel]), both read 2026-12-05
 - **Enhanced Features**: Evaluation, versioned datasets, experiments tracking, playground for prompt optimization, prompt management with version control
 - **Framework Support**: Framework-agnostic with extensive support for LlamaIndex, LangChain, Haystack, DSPy, smolagents, and LLM providers (OpenAI, Bedrock, MistralAI, VertexAI)
 
@@ -339,13 +363,13 @@ This pattern leverages the OpenTelemetry standard for vendor-neutral observabili
 
 **Technical Mechanism**: Enterprise-grade OpenTelemetry implementation with native GenAI semantic conventions support
 
-- Native support for OpenTelemetry GenAI Semantic Conventions (v1.37 and up) announced 2025
+- Native support for OpenTelemetry GenAI Semantic Conventions at OTel semantic-conventions version 1.37 and up, announced in a [Datadog blog][dd-blog] dated 2025-12-01 (the version number is the OTel conventions version, not a Datadog product version)
 - Monitors agentic systems with structured LLM experiments
 - Evaluates usage patterns and impact of both custom and third-party agents
 - Part of comprehensive Datadog observability platform integrating with infrastructure monitoring
 
 **Architecture**: Enterprise platform with unified infrastructure and application monitoring
-**Standards Compliance**: Native GenAI semantic conventions support (v1.37+; "first major vendor" is unverified)
+**Standards Compliance**: Native GenAI semantic conventions support (OTel conventions v1.37+). Ingestion paths documented in the blog: OTLP exporter direct to Datadog, the Datadog Agent with OTLP ingest, or an OpenTelemetry Collector (read 2026-12-05)
 
 **Primary Sources**:
 
@@ -386,7 +410,7 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 - `logfire.configure()` + `logfire.instrument_pydantic_ai()` for zero-config instrumentation
 - `Agent.instrument_all()` for global PydanticAI agent instrumentation
 - `InstrumentationSettings(tracer_provider=..., logger_provider=...)` for custom OTel providers
-- Follows OpenTelemetry Semantic Conventions for GenAI (v1.37.0)
+- Pydantic AI documents that its instrumentation follows version 1.37.0 of the GenAI conventions (default `version=5`; the docs call the conventions experimental; [Pydantic AI docs][pai-logfire], read 2026-12-05)
 - Can route traces to any OTel backend via `logfire.configure(send_to_logfire=False)`
 
 **PydanticAI Integration**: Native, first-party. Three instrumentation paths:
@@ -483,11 +507,11 @@ This emerging pattern addresses the specific challenges of distributed multi-age
 
 - **AgentOps**: Specialized tracking for multi-agent coordination quality and communication patterns
 - **MLflow**: Chat sessions tab for organizing multi-agent conversational workflows
-- **Semantic Kernel/Microsoft Agent Framework**: Enhanced multi-agent observability with OpenTelemetry contributions for standardized tracing
+- **Semantic Kernel/Microsoft Agent Framework**: Documents traces, logs and metrics per the GenAI semantic conventions (docs dated 2026-11-10, read 2026-12-05); see [Who emits OpenTelemetry for agents](#who-emits-opentelemetry-for-agents)
 - **AgentNeo**: Agent state transition tracking with specialized agent metadata capture
 - **Datadog**: Agentic system monitoring evaluating both custom and third-party agent interactions
 
-**Industry Adoption**: 89% of organizations have implemented agent observability, with 32% citing quality issues as the primary production barrier, driving demand for sophisticated multi-agent observability capabilities.
+**Why it matters**: In LangChain's survey, respondents named quality as a top production barrier (Executive Summary has scope and caveats), which is the motivation usually given for multi-agent observability; the survey does not measure multi-agent observability itself.
 
 **Primary Sources**:
 
@@ -520,7 +544,7 @@ This emerging pattern addresses the specific challenges of distributed multi-age
 - **Standard Formats**: MLflow (OpenTelemetry), Uptrace (OpenTelemetry)
 - **Proprietary Formats**: Helicone (JSONL), LangSmith (limited export)
 
-#### Technical Characteristics (Updated 2026)
+#### Technical Characteristics
 
 - **Hierarchical Data Structures**: Comet Opik, Langfuse, MLflow, Arize Phoenix, Braintrust provide nested span/trace architectures
 - **Agent-Specific Metadata**: AgentNeo, Comet Opik, AgentOps, Datadog include specialized agent tracking capabilities
@@ -528,7 +552,7 @@ This emerging pattern addresses the specific challenges of distributed multi-age
 - **Execution Context Capture**: All decorator-based tools capture detailed function-level execution context
 - **Performance Benchmarks**: LangSmith (0% overhead), AgentOps (12% overhead), Langfuse (15% overhead) (all unverified) enabling informed tradeoff decisions
 - **Multi-Agent Coordination**: AgentOps, MLflow, Datadog, AgentNeo provide specialized multi-agent observability features
-- **OpenTelemetry Compliance**: Phoenix, LangWatch, Uptrace, Langtrace, Datadog, LangSmith support GenAI semantic conventions
+- **OpenTelemetry GenAI conventions support, first-party sources only (read 2026-12-05)**: Datadog (native, semantic-conventions v1.37 and up), Comet Opik (documents the GenAI conventions and OpenInference), LangSmith (accepts OTLP and documents a GenAI attribute mapping), Pydantic Logfire via Pydantic AI (follows version 1.37.0 of the conventions). Phoenix builds on OpenTelemetry and OpenInference instrumentation (README) and Langtrace states its traces adhere to OpenTelemetry standards (README; repo last pushed 2025-11-17), but neither README names the GenAI conventions. LangWatch and Uptrace: GenAI conventions support not verified.
 
 ### 7. Lightweight Development Tools
 
@@ -597,9 +621,9 @@ Setup complexity for local MAS tracing (most relevant to development workflows):
 3. **Technical Claims**: Cross-referenced multiple sources for accuracy verification
 4. **Performance Data**: Sourced from official benchmarks and case studies where available
 
-### Tools Examined (Updated January 2026)
+### Tools Examined
 
-18 observability platforms were analyzed across 7 technical categories (5 core patterns, emerging multi-agent observability, and lightweight development tools), focusing on:
+21 observability tools were analyzed across 7 categories (five tracing patterns, emerging multi-agent observability, and lightweight development tools), focusing on:
 
 - Actual implementation mechanisms (not just feature descriptions)
 - Data capture and storage approaches
@@ -609,13 +633,13 @@ Setup complexity for local MAS tracing (most relevant to development workflows):
 - Multi-agent coordination and collaboration tracking
 - Performance overhead benchmarks and production readiness
 
-## Conclusions (Updated February 2026)
+## Conclusions
 
-The 2026 landscape shows significant maturation with 89% of organizations implementing agent observability, up from earlier adoption rates. The analysis of 18 platforms (up from 17 in February 2026) reveals decorator-based instrumentation remains dominant at 41%, while OpenTelemetry adoption continues growing. Native framework integration gained significance with the addition of Pydantic Logfire, the first-party observability solution for PydanticAI.
+The landscape in 2026 shows maturation in tooling and standards (adoption statistic: see the Executive Summary). The analysis of 21 tools finds decorator-based instrumentation the most common pattern (7 of 21), with five OpenTelemetry-based platforms. Native framework integration gained significance with the addition of Pydantic Logfire, the first-party observability solution for PydanticAI.
 
 ### Key 2026 Developments
 
-**OpenTelemetry Standardization**: GenAI semantic conventions for agent applications are in Development status ([status page][otel-invoke-agent], checked 2026-11-26), with framework-specific conventions actively developed for IBM Bee Stack, CrewAI, AutoGen, and LangGraph. Datadog added native support (v1.37+; "first major vendor" is unverified), signaling enterprise adoption of standardized agent observability.
+**OpenTelemetry Standardization**: GenAI semantic conventions are in Development status and now live in a standalone repository (see [Status and hosting](#status-and-hosting)). Datadog documents native support for the conventions at OTel semantic-conventions version 1.37 and up ([blog][dd-blog], read 2026-12-05), which shows vendor uptake of the standard.
 
 **Multi-Agent Observability Emerges**: New pattern addressing distributed agent coordination, with specialized tracking for agent-to-agent communication, coordination quality metrics, and behavioral deviation detection. Tools like AgentOps, MLflow (chat sessions), and Datadog now provide dedicated multi-agent capabilities.
 
@@ -623,35 +647,73 @@ The 2026 landscape shows significant maturation with 89% of organizations implem
 
 **Enterprise Tool Combinations**: Organizations deploy 2-3 tool combinations rather than single platforms: open-source loggers (Helicone, Langfuse) for raw data, evaluation platforms (Braintrust, Maxim AI) for advanced analysis, infrastructure monitoring (Datadog) for alerts. This multi-tool strategy addresses diverse observability needs across development and production environments.
 
-**Quality Issues Drive Adoption**: 32% cite quality issues as primary production barrier, accelerating demand for sophisticated observability. Enhanced features include Langfuse v2 high-performance APIs, MLflow TypeScript support expanding observability to JavaScript frameworks, and comprehensive guardrails in Comet Opik for safer deployments.
+**Quality Issues Drive Adoption**: In LangChain's survey, respondents cited quality as a top barrier (see the Executive Summary for scope and caveats). Enhanced features include Langfuse v2 high-performance APIs, MLflow TypeScript support expanding observability to JavaScript frameworks, and comprehensive guardrails in Comet Opik for safer deployments.
 
 ### Technical Implementation Patterns
 
-- **Decorator-based tools** (47%): Provide fine-grained control with minimal code changes, dominating landscape with proven effectiveness
-- **OpenTelemetry implementations** (33%): Offer standardized, vendor-neutral tracing with growing ecosystem adoption and semantic convention compliance
-- **Proxy-based approaches** (7%): Capture comprehensive data without code modification through middleware interception
-- **Framework-specific integrations** (7%): Provide deep, native functionality within specific ecosystems with minimal performance overhead
-- **Specialized tools** (20%): Address specific use cases with domain-optimized approaches, including full-stack platforms blurring development and monitoring boundaries
-- **Multi-agent observability** (Emerging): Cross-cutting pattern addressing distributed coordination challenges with 89% organizational adoption rate
+- **Decorator-based tools** (7 of 21): Provide fine-grained control with minimal code changes
+- **OpenTelemetry implementations** (5 of 21): Standardized, vendor-neutral tracing; see [Who emits OpenTelemetry for agents](#who-emits-opentelemetry-for-agents) for first-party conventions support
+- **Proxy-based approaches** (1 of 21): Capture comprehensive data without code modification through middleware interception
+- **Framework-specific integrations** (2 of 21): Deep, native functionality within specific ecosystems
+- **Specialized tools** (3 of 21): Address specific use cases with domain-optimized approaches, including full-stack platforms blurring development and monitoring boundaries
+- **Multi-agent observability** (1 of 21, Superlog; the pattern itself is cross-cutting): Addresses distributed coordination challenges
+- **Lightweight development tools** (2 of 21): otel-tui and AgentCanvas
 
 **Local Development Simplification**: A notable trend is the shift toward zero-infrastructure local tracing. Tools like Arize Phoenix (`pip install && phoenix serve`) and Pydantic Logfire eliminate the multi-container Docker setups (e.g., Opik's 11 containers) that create friction in local development. The combination of Logfire SDK instrumentation with Phoenix as a local OTLP receiver provides first-party PydanticAI span generation with a full web UI, all without Docker.
 
 ### Future Outlook
 
-The observability landscape continues rapid evolution toward standardization (OpenTelemetry), specialization (multi-agent coordination), and integration (development-to-production workflows). Framework-specific semantic conventions completion expected through 2026 will further unify agent observability across diverse technical stacks, while multi-agent capabilities will become standard rather than specialized features as agentic systems scale in production environments.
+The observability landscape is moving toward standardization (OpenTelemetry), specialization (multi-agent coordination) and integration (development to production workflows). The GenAI conventions are in Development status with breaking changes between releases (see [Status and hosting](#status-and-hosting)), so treat convention-level details as provisional; multi-agent capabilities may become standard rather than specialized features, a forecast and not a measured trend.
 
 ## Sources
 
-Each of the 18 platforms cites its official docs/repo inline across the five tracing-pattern sections above. Claude Code's own first-party OTel telemetry is documented separately in [CC-monitoring-telemetry-analysis.md](../../cc-native/configuration/CC-monitoring-telemetry-analysis.md).
+Each of the 21 tools cites its official docs/repo inline across the five tracing-pattern sections above. Claude Code's own first-party OTel telemetry is documented separately in [CC-monitoring-telemetry-analysis.md](../../cc-native/configuration/CC-monitoring-telemetry-analysis.md).
 
 Design-stance sources: [ai-that-works ep. #64, "agent observability" (2026-07-07)][aiw-obs] (practitioner talk, a conversation rather than shipped code); [OpenTelemetry: handling sensitive data][otel-sensitive]; [OpenTelemetry common specification (attributes)][otel-common].
 
 Logfire MCP sources (read 2026-12-04): [remote MCP server guide][lf-mcp-docs] (endpoints, auth, tool families, read-only admin option), [pydantic/logfire-mcp][lf-mcp-repo] (archived stdio server, MIT, v0.9.0 2026-07-13, `gh api`) and the [coding-harness tracing article][lf-harness] (2026-11-13).
 
+OpenTelemetry and usage sources (all read 2026-12-05):
+
+- GenAI conventions: [semantic-conventions-genai repo and v0.1.0 release][semconv-genai], [core semantic-conventions releases][semconv-core], [OpenTelemetry blog on agent observability (2025)][otel-blog], [Kaggle agents white paper][kaggle-agents], [issue #2664][otel-2664], [OpenTelemetry document status levels][otel-status].
+- Survey: [LangChain, State of Agent Engineering][lc-survey] (vendor survey of its own audience; self-selected, 1,340 responses, 18 Nov to 2 Dec 2025).
+- Vendor docs: [Datadog blog (2025-12-01)][dd-blog], [Pydantic AI Logfire integration][pai-logfire], [Gemini CLI telemetry][gemini-otel], [Codex advanced configuration][codex-otel], [Strands traces][strands-traces], [Microsoft Agent Framework observability][maf-obs], [Google ADK observability][adk-obs], [LiteLLM OpenTelemetry callback][litellm-otel], [LangSmith OpenTelemetry tracing][ls-otel], [Opik OpenTelemetry][opik-otel], [OpenAI Agents SDK tracing][oai-tracing], [Helicone gateway][helicone-gw], [Claude Code monitoring][cc-monitor].
+- History and propagation: [What is OpenTelemetry][otel-what], [W3C Trace Context][w3c-tc].
+- Repos (licence from each LICENSE file, stars and push dates from `gh api`): [OpenInference][oi-repo], [OpenLLMetry][ollm-repo], [OpenLIT][olit-repo], [opentelemetry-python-contrib][otel-contrib], [Langtrace][langtrace-repo].
+
 [aiw-obs]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-07-07-agent-observability
 [otel-sensitive]: https://opentelemetry.io/docs/security/handling-sensitive-data/
 [otel-common]: https://opentelemetry.io/docs/specs/otel/common/
-[otel-invoke-agent]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-invoke-agent.md
+[otel-agent-spans]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md
+[otel-mcp]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md
 [lf-mcp-docs]: https://pydantic.dev/docs/logfire/guides/mcp-server/
 [lf-mcp-repo]: https://github.com/pydantic/logfire-mcp
 [lf-harness]: https://pydantic.dev/articles/coding-harness-tracing
+
+[semconv-genai]: https://github.com/open-telemetry/semantic-conventions-genai
+[semconv-core]: https://github.com/open-telemetry/semantic-conventions/releases
+[otel-blog]: https://opentelemetry.io/blog/2025/ai-agent-observability/
+[kaggle-agents]: https://www.kaggle.com/whitepaper-agents
+[otel-2664]: https://github.com/open-telemetry/semantic-conventions/issues/2664
+[otel-status]: https://opentelemetry.io/docs/specs/otel/document-status/
+[lc-survey]: https://www.langchain.com/state-of-agent-engineering
+[dd-blog]: https://www.datadoghq.com/blog/llm-otel-semantic-convention/
+[pai-logfire]: https://pydantic.dev/docs/ai/integrations/logfire/
+[gemini-otel]: https://google-gemini.github.io/gemini-cli/docs/cli/telemetry.html
+[codex-otel]: https://learn.chatgpt.com/docs/config-file/config-advanced
+[strands-traces]: https://strandsagents.com/latest/documentation/docs/user-guide/observability-evaluation/traces/
+[maf-obs]: https://learn.microsoft.com/en-us/agent-framework/agents/observability
+[adk-obs]: https://adk.dev/observability/
+[litellm-otel]: https://docs.litellm.ai/docs/observability/opentelemetry_integration
+[ls-otel]: https://docs.langchain.com/langsmith/trace-with-opentelemetry
+[opik-otel]: https://www.comet.com/docs/opik/integrations/opentelemetry
+[oai-tracing]: https://openai.github.io/openai-agents-python/tracing/
+[helicone-gw]: https://docs.helicone.ai/getting-started/integration-method/gateway
+[cc-monitor]: https://code.claude.com/docs/en/monitoring-usage
+[otel-what]: https://opentelemetry.io/docs/what-is-opentelemetry/
+[w3c-tc]: https://www.w3.org/TR/trace-context/
+[oi-repo]: https://github.com/Arize-ai/openinference
+[ollm-repo]: https://github.com/traceloop/openllmetry
+[olit-repo]: https://github.com/openlit/openlit
+[otel-contrib]: https://github.com/open-telemetry/opentelemetry-python-contrib
+[langtrace-repo]: https://github.com/Scale3-Labs/langtrace
