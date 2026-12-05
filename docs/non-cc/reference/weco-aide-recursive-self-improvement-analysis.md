@@ -727,7 +727,7 @@ rows are **not comparable with each other**; read each row against its own basel
 | [arXiv 2610.12598 abstract page and PDF][bsr] | BSR method, affiliations (PDF title block) and Table 1 results (2026-12-03) |
 | [yiranwu0/behavioral-self-rewarding][bsr-gh] | Code repository linked from the PDF; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
 | [arXiv 2610.13912 abstract page][rsi-anything] · [repo][rsi-anything-gh] | RSI-Anything method and abstract-reported results; licence from LICENSE, stars and push date via the GitHub API (2026-12-03) |
-| [arXiv 2611.00463][exo] · [2611.09218][boxbox] · [2610.42141][roboarchitect] abstract pages (+ HTML versions for code links) | Exo, BoxBox/PerfRace and RoboArchitect methods and abstract-reported results; no repository links found on those pages (2026-12-04); for RoboArchitect the Hugging Face papers page links a repository (2026-12-05) |
+| [arXiv 2611.00463][exo] · [2611.09218][boxbox] · [2610.42141][roboarchitect] abstract pages (+ HTML versions for code links) | Exo, BoxBox/PerfRace and RoboArchitect methods and abstract-reported results; no repository links found for Exo and BoxBox (2026-12-04); for RoboArchitect the Hugging Face papers page links a repository and the HTML title block links the project site (2026-12-05) |
 | [Meta-level landmarks (MAML, learned optimizers, OPRO, Promptbreeder, TextGrad, DSPy, AlphaEvolve, AFlow, ADAS, STOP, Gödel Agent, DGM)][maml] | arXiv abstract pages (links in the Meta-levels table), read 2026-11-27: authors, year, method summary and each paper's own reported result |
 
 [blog]: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
