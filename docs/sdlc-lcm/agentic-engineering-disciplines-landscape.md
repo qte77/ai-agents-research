@@ -49,12 +49,12 @@ Each rung scaffolds the next; together they describe the environment built *arou
 
 NEW vs current repo coverage: the Anthropic context-engineering and OpenAI harness-engineering first-party anchors, **Flow Engineering** (no current coverage), and the **spec-engineering** landscape (see §3).
 
-**Context engineering, late 2026 (vendor view):** [LangChain's Harrison Chase][lc-ce-late26] (2026-11-02;
-vendor CEO opinion, LangChain sells LangSmith) calls a set of practices "standard-ish": summarising long
+**Context engineering, late 2026 (vendor view):** [Harrison Chase on the LangChain blog][lc-ce-late26] (2026-11-02, read 2026-12-06;
+vendor opinion, LangChain sells LangSmith) calls a set of practices "standard-ish": summarising long
 threads, offloading large tool results, skills for progressive disclosure, tool search, subagents for context
 isolation, and bash as a primary tool. He names six problems without general solutions: being proactive
-without being annoying, memory (what to remember and when), async work (notifying the main agent, handling
-running and finished subagents, pausing for human approval), goal tracking, alignment and browser use.
+without being annoying, memory (figuring out what to remember), async work (notifying the main agent when
+background work is done, whether the main agent is still running or has finished), goal tracking, alignment and browser use.
 Corpus coverage of the open ones: [memory hub](../_topics/memory.md),
 [goal-loops-landscape.md](../non-cc/coding-agents/goal-loops-landscape.md) and the
 [long-running hub](../_topics/long-running.md) for async work.
@@ -363,7 +363,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | [Lulla et al. (arXiv 2608.21884)][loop-study] · [Guo et al. (arXiv 2606.20683)][harness-survey] | Loop-engineering study (grey literature, 217 repositories) and agent-harness survey; abstracts read 2026-11-25 |
 | [Anthropic, "Working with AI"][anthropic-wwai] · [Claude customer stories][claude-customers] · [Zendesk story][claude-zendesk-story] | Vendor-authored interview study (66 interviews, 58 customers, non-random; PDF appendix read) and the vendor customer-story index (299 stories); Zendesk figure is vendor-reported (read 2026-12-04) |
 | [Anthropic — Effective Context Engineering][anthropic-ce] | Context-engineering article (context elements; compaction, note-taking, sub-agents) |
-| [LangChain — New context engineering challenges in late 2026][lc-ce-late26] | Vendor (2026-11-02, Harrison Chase): standard practices vs six open problems; sells LangSmith |
+| [LangChain — New context engineering challenges in late 2026][lc-ce-late26] | Vendor (2026-11-02, Harrison Chase; read 2026-12-06): standard practices vs six open problems; sells LangSmith |
 | [Anthropic — Building Effective Agents][anthropic-bea] | Workflows-vs-agents; 5 patterns |
 | [OpenAI — Harness Engineering][openai-harness] | Convergent harness definition; Codex throughput evidence |
 | [Pydantic — The Harness Thesis][pydantic-thesis] · [What Makes a Good Harness][pydantic-good-harness] | Harness > model; *disclosure* + *steering* operational axioms |
