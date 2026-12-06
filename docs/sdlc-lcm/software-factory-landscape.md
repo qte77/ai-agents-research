@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-04
+updated: 2026-12-06
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -219,11 +219,23 @@ A single-source practitioner talk, ["5 Types of AI Software Factories Clearly Ex
 
 | Type (talk's name) | Relation to this page |
 |---|---|
-| Dark | Our reading of the name: the opposite pole of the gates-at-spec-and-merge design in [the convergence](#the-convergence--and-why-it-matters); the README above distances itself from it |
+| Dark | Our reading of the name: the opposite pole of the gates-at-spec-and-merge design in [the convergence](#the-convergence--and-why-it-matters); the README above distances itself from it. Tornhill's post ([below](#a-practitioner-caution-task-uncertainty-sets-autonomy)) uses the same meaning: no human near the code |
 | Release | Fits the convergence: human at the PRD and at staging, independent reviewers at merge (README) |
 | Fleet, PR, self-improving | Names and chapter titles only ("How Much Human in the Loop?", "Changing the Human in the Loop"); not mapped without the definitions |
 
 The taxonomy is a labelling convenience from one practitioner, not a standard; the repository's adoption is in [Not included](#not-included).
+
+### A practitioner caution: task uncertainty sets autonomy
+
+Adam Tornhill's ["Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] (Substack, 2026-12-03; read 2026-12-06 from a copy of the page the owner supplied, because the site returns 403 to automated fetchers) takes the dark factory literally: a software process in which "no human comes near the code". It is one practitioner's opinion, with no data beyond his own observations. His argument, in our words:
+
+- **Only compilation is production.** Everything before it is design and discovery. Citing Brooks (1986), he argues that removing the accidental effort of writing code leaves the essential work of understanding the problem and finding the requirements untouched.
+- **Factories suit low-uncertainty, repeatable work.** His examples are dependency upgrades driven by incoming vulnerabilities, routine bug fixes (with the agent made to show evidence for the fix and to analyse the root cause, which is fed back to tighten the factory) and framework or library migrations.
+- **Uncertainty decides how much autonomy a task gets.** Low uncertainty: full automation, a dark factory is fine. Moderate, such as extending a well-understood feature: check the assumptions, improve the spec and validate the result. High, such as exploring a new product capability: a human stays tightly in the loop.
+- **The risk is lost knowledge, not bad code alone.** Building software used to produce two things: working code and the team's understanding of it. Applied to novel work, a dark factory drops the second, so it is likely to ship "legacy code" faster than ever; he defines legacy code as low-quality code nobody on the team wrote, and frames the loss as a bus-factor risk.
+- **The payoff is in unplanned work.** He reports organisations spending 40 to 50% of the work week on bug fixes and vulnerability patching (his observation, not a measured figure) and says his own organisation automates that work.
+
+Relation to this page: the convergence below is about *where* humans gate a task inside the pipeline; Tornhill's model adds a step before it, *which* tasks enter the factory at all, sorted by uncertainty. The two do not conflict, and neither is evidence for the other.
 
 ### The convergence — and why it matters
 
@@ -317,6 +329,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [github.com/withastro/flue][flue-repo] | Apache-2.0, ~8,400 stars (`gh api`, 2026-09-30); not yet rubric-scored here |
 | [agent-substrate-rubric.md](agent-substrate-rubric.md) | Rubric method used above |
 | [YouTube: "5 Types of AI Software Factories Clearly Explained"][yt-5types] | Practitioner taxonomy (dark, fleet, PR, release, self-improving); description and chapters only; read 2026-12-03 |
+| [Adam Tornhill: "Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] | Practitioner opinion, 2026-12-03: task uncertainty sets agent autonomy; read 2026-12-06 from an owner-supplied copy (site returns 403 to fetchers) |
 
 Cross-refs: [agentic-sdlc-patterns.md](agentic-sdlc-patterns.md) (the "no review agent" gap this
 convergence bears on), [mas-design-principles.md](mas-design-principles.md) (12-Factor Agents /
@@ -368,6 +381,7 @@ HumanLayer's separate approval-gate SDK),
 [swecc]: https://arxiv.org/abs/2610.06193
 [featurearc]: https://arxiv.org/abs/2610.37434
 [yt-5types]: https://www.youtube.com/watch?v=r5iPi8RL7A8
+[tornhill-dark]: https://adamtornhill.substack.com/p/dark-software-factories-before-you
 [asf-repo]: https://github.com/coleam00/ai-software-factory
 [aidlc]: https://github.com/awslabs/aidlc-workflows
 [entire]: https://entire.com/blog/the-git-forge-for-agent-human-collaboration
