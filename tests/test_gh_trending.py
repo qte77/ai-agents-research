@@ -1,0 +1,145 @@
+"""Unit tests for lib/gh_trending.py (query building, state, gains, report).
+
+Run: python3 -m unittest discover -s tests
+"""
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".github" / "scripts"))
+
+from lib import gh_trending as gt  # noqa: E402
+
+TODAY = date(2026, 12, 7)
+
+
+def item(name, stars, desc="d", created="2026-12-05T00:00:00Z", fork=False, archived=False, lang="Python"):
+    return {
+        "full_name": name,
+        "stargazers_count": stars,
+        "description": desc,
+        "created_at": created,
+        "fork": fork,
+        "archived": archived,
+        "language": lang,
+    }
+
+
+class BuildQueriesTests(unittest.TestCase):
+    def test_new_and_rising_query_per_topic(self):
+        qs = gt.build_queries(TODAY, ["llm", "mcp-server"])
+        self.assertEqual(len(qs), 4)
+        self.assertIn(("new", "llm", "topic:llm created:>=2026-11-30"), qs)
+        self.assertIn(("rising", "mcp-server", "topic:mcp-server created:>=2026-06-10 pushed:>=2026-11-07"), qs)
+
+    def test_queries_stay_under_search_length_limit(self):
+        for _, _, q in gt.build_queries(TODAY, gt.TOPICS):
+            self.assertLess(len(q), 256)
+
+
+class FullNameTests(unittest.TestCase):
+    def test_accepts_owner_repo(self):
+        self.assertTrue(gt.is_safe_full_name("hydro-project/infinity"))
+        self.assertTrue(gt.is_safe_full_name("a.b_c/d-e.f"))
+
+    def test_rejects_markup_and_traversal(self):
+        for bad in ["a/b/c", "a b/c", "a/<img>", "a/b)", "../x", "a/[x](y)", "", "a/"]:
+            self.assertFalse(gt.is_safe_full_name(bad), bad)
+
+
+class CleanDescriptionTests(unittest.TestCase):
+    def test_wraps_in_code_span_to_neutralise_mentions_and_refs(self):
+        self.assertEqual(gt.clean_description("ping @org see #12"), "`ping @org see #12`")
+
+    def test_strips_backticks_pipes_newlines_and_html(self):
+        out = gt.clean_description("a`b|c\nd <b>x</b>")
+        self.assertEqual(out, "`ab/c d bx/b`")
+
+    def test_truncates(self):
+        out = gt.clean_description("x" * 500, max_len=20)
+        self.assertEqual(out, "`" + "x" * 19 + "…`")
+
+    def test_empty_or_none(self):
+        self.assertEqual(gt.clean_description(None), "")
+        self.assertEqual(gt.clean_description("  `` "), "")
+
+
+class MergeItemsTests(unittest.TestCase):
+    def test_dedupes_and_drops_forks_archived_and_unsafe_names(self):
+        merged = gt.merge_items([
+            [item("a/one", 10), item("a/fork", 99, fork=True)],
+            [item("a/one", 12), item("a/old", 50, archived=True), item("bad name/x", 70)],
+        ])
+        self.assertEqual(sorted(merged), ["a/one"])
+        self.assertEqual(merged["a/one"]["stargazers_count"], 12)
+
+
+class StateTests(unittest.TestCase):
+    def test_roundtrip_through_issue_body(self):
+        body = "# report\n\n" + gt.encode_state(TODAY, {"a/b": 5, "c/d": 7})
+        state = gt.decode_state(body)
+        self.assertEqual(state["date"], "2026-12-07")
+        self.assertEqual(state["stars"], {"a/b": 5, "c/d": 7})
+
+    def test_missing_or_corrupt_state_is_none(self):
+        self.assertIsNone(gt.decode_state(""))
+        self.assertIsNone(gt.decode_state("<!-- gh-trending-state: {not json} -->"))
+        self.assertIsNone(gt.decode_state('<!-- gh-trending-state: {"date": "x", "stars": []} -->'))
+
+    def test_state_drops_unsafe_names(self):
+        body = '<!-- gh-trending-state: {"date": "2026-12-01", "stars": {"a/b": 1, "x y/z": 2, "c/d": "9"}} -->'
+        self.assertEqual(gt.decode_state(body)["stars"], {"a/b": 1})
+
+    def test_state_is_capped_to_fit_an_issue_body(self):
+        stars = {f"owner{i}/repo-name-{i}": i for i in range(5000)}
+        encoded = gt.encode_state(TODAY, stars)
+        self.assertLess(len(encoded), 40000)
+        kept = gt.decode_state(encoded)["stars"]
+        self.assertEqual(len(kept), gt.STATE_CAP)
+        self.assertIn("owner4999/repo-name-4999", kept)  # highest-starred kept
+
+    def test_encoded_state_cannot_close_the_comment_early(self):
+        encoded = gt.encode_state(TODAY, {"a/b": 1})
+        self.assertEqual(encoded.count("-->"), 1)
+
+
+class GainsTests(unittest.TestCase):
+    def test_gain_only_for_repos_with_a_baseline(self):
+        gains = gt.compute_gains({"a/b": 150, "c/d": 40, "new/one": 900}, {"a/b": 100, "c/d": 45})
+        self.assertEqual(gains, [("a/b", 50)])
+
+    def test_sorted_by_gain_then_name(self):
+        gains = gt.compute_gains({"z/z": 20, "a/a": 20, "m/m": 50}, {"z/z": 10, "a/a": 10, "m/m": 10})
+        self.assertEqual(gains, [("m/m", 40), ("a/a", 10), ("z/z", 10)])
+
+
+class RenderReportTests(unittest.TestCase):
+    def setUp(self):
+        self.new = [item("n/one", 300, desc="hi @you"), item("n/two", 900)]
+        self.cur = {"r/up": item("r/up", 5000, created="2026-09-01T00:00:00Z")}
+
+    def test_sections_baseline_date_and_safe_links(self):
+        out = gt.render_report(TODAY, self.new, [("r/up", 1200)], self.cur, "2026-11-30", [])
+        self.assertIn("since 2026-11-30", out)
+        self.assertIn("[n/two](https://github.com/n/two)", out)
+        self.assertLess(out.index("n/two"), out.index("n/one"))  # by stars
+        self.assertIn("`hi @you`", out)
+        self.assertIn("+1200", out)
+
+    def test_first_run_says_no_baseline(self):
+        out = gt.render_report(TODAY, self.new, [], self.cur, None, [])
+        self.assertIn("No baseline yet", out)
+
+    def test_warnings_are_listed(self):
+        out = gt.render_report(TODAY, self.new, [], self.cur, None, ["incomplete results for topic:llm (new)"])
+        self.assertIn("incomplete results for topic:llm (new)", out)
+
+    def test_respects_top_n(self):
+        many = [item(f"o/r{i}", i) for i in range(100)]
+        out = gt.render_report(TODAY, many, [], {}, None, [], top_n=10)
+        self.assertEqual(out.count("](https://github.com/o/"), 10)
+
+
+if __name__ == "__main__":
+    unittest.main()
