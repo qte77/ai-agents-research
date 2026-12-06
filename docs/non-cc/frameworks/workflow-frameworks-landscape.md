@@ -29,9 +29,9 @@ Claude Code's own Workflow tool implements these in a deterministic JS script â€
 Agentic Software Engineering, per the arXiv comments line) studied 443 open-source LangGraph systems that ship
 deployment artifacts. Per the abstract, 67.3% are fixed workflows or single-agent applications, and 40.7% of the
 systems that make architectural claims overstate how many agents they run. A replication package is on
-[Zenodo][zenodo-multiagent]. One framework and open-source code only, so treat it as evidence that the
-workflow/agent line above is blurred in practice, not as a rate for all agent systems. Check a project's
-control flow, not its README, before calling it multi-agent.
+[Zenodo][zenodo-multiagent]. It covers one framework and open-source code only, so it is not a rate for all agent
+systems. Our reading: the finding suggests checking a project's control flow, not its README, before
+calling it multi-agent.
 
 ## Framework landscape
 
