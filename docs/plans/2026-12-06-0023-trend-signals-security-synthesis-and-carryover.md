@@ -28,8 +28,8 @@ ID: N196.
 **Next, in order:** N187 (agent), then N186 (agent, tier-3 review), then N185 once the owner picks the
 approach. N175 opens on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190;
 the owner's LinkedIn links for the same batch added N191 to N195 (2026-12-06). Each company, tool,
-concept and number in those posts was checked at its own source where reachable (still unread: the
-N190 article and some N194 vendor pages); the rest were dropped as off-scope or already covered.
+concept and number in those posts was checked at its own source where reachable (still unread: some N194 vendor
+pages; the N190 article was read from an owner-supplied copy); the rest were dropped as off-scope or already covered.
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
@@ -97,7 +97,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N187 | Refresh the observability methods doc against first-party sources | agent | Refresh PR merged; `validated_links_on` bumped after a full link check |
 | ~~N188~~ | ~~arXiv 2612.05071: how many LangGraph "multi-agent" systems are agents (inbox_2 batch 2)~~ | agent | Shipped in this PR: section in `workflow-frameworks-landscape.md` and a harness hub row |
 | ~~N189~~ | ~~LangChain, "New context engineering challenges in late 2026" (2026-11-02): standard practices vs open problems (inbox_2 batch 2)~~ | agent | Shipped in this PR: paragraph in `agentic-engineering-disciplines-landscape.md` §1 and a context hub row, labelled vendor opinion |
-| N190 | Adam Tornhill, "dark software factories" (Substack): extend `software-factory-landscape.md` | data | The article is read first-party (it returned 403 to every fetcher on 2026-12-06, also via the owner's LinkedIn links); until then nothing is added. |
+| ~~N190~~ | ~~Adam Tornhill, "dark software factories" (Substack): extend `software-factory-landscape.md`~~ | data | Shipped in this PR: subsection in `software-factory-landscape.md` from an owner-supplied copy (the site returns 403 to fetchers), labelled practitioner opinion |
 | N191 | "Infinity" agent runtime (`hydro-project/infinity`, Apache-2.0 per its repo; AWS open-source blog post): a paragraph in the agent session runtimes section (owner LinkedIn links, 2026-12-06) | agent | Paragraph and Sources row merged; claims read first-party |
 | N192 | Policy engines beyond Cedar: OPA, Kyverno, Conftest in the guardrail comparison (from a governance-as-code post) | agent | Row updated with checked facts; hub rows unchanged unless a new section is added |
 | N193 | PyRIT (Microsoft, MIT) next to garak in dynamic analysis | agent | Entry merged with license and repo read first-party |
