@@ -19,17 +19,17 @@ rows and their history stay in plan 0022 and its predecessors.
   that opens this plan), and whether GitHub Trending can be followed on a schedule (N186);
 - an approach for strengthening, enriching and falsifying the security, analysis, evaluation, permission,
   runtime and harness coverage into one current landscape with best practices, certifications and
-  governance (N185; the approach waits on the owner's choice);
+  governance (N185; the owner approved the default approach on 2026-12-06);
 - a refresh of the observability methods doc (N187).
 
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
 ID: N196.
 
-**Next, in order:** dispatch N186's first run after its merge, then N187 (agent), then N185 (the owner
-approved the default approach on 2026-12-06). N175 opens on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190;
-the owner's LinkedIn links for the same batch added N191 to N195 (2026-12-06). Each company, tool,
-concept and number in those posts was checked at its own source where reachable (still unread: some N194 vendor
-pages; the N190 article was read from an owner-supplied copy); the rest were dropped as off-scope or already covered.
+**Next, in order:** dispatch N186's first run after its merge, then N187 (agent), then N185. N175 opens
+on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
+links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
+posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
+article was read from an owner-supplied copy); the rest were dropped as off-scope or already covered.
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
