@@ -54,6 +54,17 @@ description: Non-obvious patterns that prevent repeated mistakes across sprints
   - Lane briefs now forbid process voice in docs and require repeated numbers to agree across files. Every lane diff gets the second pass before merge.
 - **References**: PRs #559, #561, #568, #571–#573; #1100–#1107 and this PR (N61).
 
+### Triage drops posts without first-party links instead of mining them
+
+- **Context**: triage of owner screenshots, talks and social posts (plans 0015 and 0023).
+- **Problem**: posts were skipped as "generic, no sources" or "promo links only". The owner had asked on
+  2026-11-22 for concepts, trends and how-tos, not only tool names; on 2026-12-06 nine skipped posts still
+  named checkable items: OPA, Kyverno, Conftest, PyRIT, six vendor MCP servers and two YC companies.
+- **Solution**: never skip a post for lacking a link. List every company, tool, standard, concept and
+  number it mentions, check each at its own source (confirmed, partly, refuted, unverifiable), then decide
+  add, extend or drop per item. Numbers stay labelled as the post's claims unless a source states them.
+- **References**: plan 0023 rows N191 to N195.
+
 ### Pruning lanes misjudge "no code" and "no adoption" from the wrong page or repo
 
 - **Context**: Plan 0015 P2 pruning sweep (2026-11-21/22), one worktree lane per landscape, two fact-check passes.
