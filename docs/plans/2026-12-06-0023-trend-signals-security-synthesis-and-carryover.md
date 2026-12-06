@@ -23,11 +23,13 @@ rows and their history stay in plan 0022 and its predecessors.
 - a refresh of the observability methods doc (N187).
 
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
-ID: N191.
+ID: N196.
 
 **Next, in order:** N187 (agent), then N186 (agent, tier-3 review), then N185 once the owner picks the
 approach. N175 opens on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190;
-the rest were out of scope or had no first-party source.
+the owner's LinkedIn links for the same batch added N191 to N195 (2026-12-06). Each company, tool,
+concept and number in those posts was checked at its own source where reachable (still unread: the
+N190 article and some N194 vendor pages); the rest were dropped as off-scope or already covered.
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
@@ -57,6 +59,11 @@ or on data; their defaults are in
 | N187 | `docs/non-cc/protocols/agent-observability-methods-analysis.md` only | Each platform's own docs and releases | Run the `refresh-docs` workflow on that doc |
 | N189 | `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md` §1; `docs/_topics/context.md` | <https://www.langchain.com/blog/context-engineering-challenges-late-2026> | Add the paragraph after the ladder table |
 | N190 | `docs/sdlc-lcm/software-factory-landscape.md` | <https://adamtornhill.substack.com/p/dark-software-factories-before-you> | Read the article first-party, then decide what to add |
+| N191 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` §1 "Agent session runtimes" | <https://aws.amazon.com/blogs/opensource/introducing-infinity-a-runtime-for-extreme-agent-concurrency/>; <https://github.com/hydro-project/infinity> | Read the post and the repo README and LICENSE; the 75,000-agent figure is the post's own benchmark |
+| N192 | `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md` "Policy engines" row of the guardrail table | <https://www.openpolicyagent.org/docs>; <https://kyverno.io/docs/>; <https://www.conftest.dev/>; CNCF project pages | Replace "OPA … not checked here" with checked facts; Conftest's LICENSE file is an Apache-2.0 header only |
+| N193 | `docs/sdlc-lcm/agent-code-analysis-landscape.md` §2, next to garak | <https://github.com/microsoft/PyRIT> (the `Azure/PyRIT` repo is archived) | Read the README and LICENSE |
+| N194 | `docs/cc-native/plugins-ecosystem/CC-business-api-integrations.md` "Manufacturing and industrial" table | Each vendor's own MCP page: Infor, Autodesk Fusion Data, Siemens WinCC OA, AVEVA (announced only), Poka, 3DEXPERIENCE | Several were read only as search snippets; read each page before adding a row; post counts stay out |
+| N195 | `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md`, `docs/sdlc-lcm/software-factory-landscape.md`, `docs/sdlc-lcm/agent-silent-failure-taxonomy-analysis.md` | <https://kevinferron.com/lab/agent-neuron/business-like-a-video-game>; <https://github.com/overfocus/agent-neuron> | Practitioner source (one author; 2 stars as of 2026-12-06): concepts only, run numbers labelled unverified |
 | N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187 | Run it in a paperverse session from that plan's handoff |
 | 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
 | 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
@@ -90,7 +97,12 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N187 | Refresh the observability methods doc against first-party sources | agent | Refresh PR merged; `validated_links_on` bumped after a full link check |
 | ~~N188~~ | ~~arXiv 2612.05071: how many LangGraph "multi-agent" systems are agents (inbox_2 batch 2)~~ | agent | Shipped in this PR: section in `workflow-frameworks-landscape.md` and a harness hub row |
 | ~~N189~~ | ~~LangChain, "New context engineering challenges in late 2026" (2026-11-02): standard practices vs open problems (inbox_2 batch 2)~~ | agent | Shipped in this PR: paragraph in `agentic-engineering-disciplines-landscape.md` §1 and a context hub row, labelled vendor opinion |
-| N190 | Adam Tornhill, "dark software factories" (Substack): extend `software-factory-landscape.md` | data | The article is read first-party (it returned 403 to every fetcher on 2026-12-06); until then nothing is added |
+| N190 | Adam Tornhill, "dark software factories" (Substack): extend `software-factory-landscape.md` | data | The article is read first-party (it returned 403 to every fetcher on 2026-12-06, also via the owner's LinkedIn links); until then nothing is added. |
+| N191 | "Infinity" agent runtime (`hydro-project/infinity`, Apache-2.0 per its repo; AWS open-source blog post): a paragraph in the agent session runtimes section (owner LinkedIn links, 2026-12-06) | agent | Paragraph and Sources row merged; claims read first-party |
+| N192 | Policy engines beyond Cedar: OPA, Kyverno, Conftest in the guardrail comparison (from a governance-as-code post) | agent | Row updated with checked facts; hub rows unchanged unless a new section is added |
+| N193 | PyRIT (Microsoft, MIT) next to garak in dynamic analysis | agent | Entry merged with license and repo read first-party |
+| N194 | Manufacturing MCP servers: vendor-official servers missing from the N183 table (Infor, Autodesk, WinCC OA; AVEVA announced) | agent | Rows added only for pages read first-party; announced-only marked as such |
+| N195 | Practitioner notes from Kevin Ferron's agent-neuron write-up: share of run time spent waiting, loop-to-graph layering, a timeout-mismatch failure example (low priority) | agent | Notes merged, each cited as a practitioner source, or dropped with a reason |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold (13 issues and PRs across 7 repos carried the shadow section on 2026-12-05) | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
