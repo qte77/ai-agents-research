@@ -91,13 +91,29 @@ class StateTests(unittest.TestCase):
         body = '<!-- gh-trending-state: {"date": "2026-12-01", "stars": {"a/b": 1, "x y/z": 2, "c/d": "9"}} -->'
         self.assertEqual(gt.decode_state(body)["stars"], {"a/b": 1})
 
-    def test_state_is_capped_to_fit_an_issue_body(self):
-        stars = {f"owner{i}/repo-name-{i}": i for i in range(5000)}
+    def test_a_full_run_of_1000_repos_is_kept_whole(self):
+        stars = {f"owner-{i}/repo-name-{i}": i for i in range(1000)}  # live names average under 30 chars
+        kept = gt.decode_state(gt.encode_state(TODAY, stars))["stars"]
+        self.assertEqual(len(kept), 1000)
+
+    def test_long_names_are_trimmed_from_the_least_starred_to_fit(self):
+        stars = {f"{'o' * 39}{i}/{'r' * 95}{i:04d}": i for i in range(1000)}
         encoded = gt.encode_state(TODAY, stars)
-        self.assertLess(len(encoded), 40000)
+        self.assertLessEqual(len(encoded), gt.STATE_MAX_CHARS)
         kept = gt.decode_state(encoded)["stars"]
-        self.assertEqual(len(kept), gt.STATE_CAP)
-        self.assertIn("owner4999/repo-name-4999", kept)  # highest-starred kept
+        self.assertLess(len(kept), 1000)
+        self.assertEqual(min(kept.values()), 1000 - len(kept))  # least-starred dropped first
+
+    def test_worst_case_report_plus_state_fits_an_issue_body(self):
+        new = [item(f"{'o' * 39}/{'r' * 100}{i}", 10**6, desc="d" * 400, lang="l" * 50) for i in range(50)]
+        cur = {it["full_name"]: it for it in new}
+        gains = [(it["full_name"], 10**6) for it in new]
+        warnings = ["incomplete results for `topic:claude-code` (rising)"] * 10
+        report = gt.render_report(TODAY, new, gains, cur, "2026-11-30", warnings, entry_bars={t: 10**6 for t in gt.TOPICS})
+        stars = {f"{'o' * 39}{i}/{'r' * 95}{i:04d}": i for i in range(1000)}
+        budget = min(gt.STATE_MAX_CHARS, gt.ISSUE_BODY_LIMIT - len(report) - 1024)  # as the script does
+        body = report + "\n" + gt.encode_state(TODAY, stars, budget) + "\n"
+        self.assertLess(len(body), gt.ISSUE_BODY_LIMIT)
 
     def test_encoded_state_cannot_close_the_comment_early(self):
         encoded = gt.encode_state(TODAY, {"a/b": 1})
@@ -134,6 +150,10 @@ class RenderReportTests(unittest.TestCase):
     def test_warnings_are_listed(self):
         out = gt.render_report(TODAY, self.new, [], self.cur, None, ["incomplete results for topic:llm (new)"])
         self.assertIn("incomplete results for topic:llm (new)", out)
+
+    def test_entry_bars_are_reported(self):
+        out = gt.render_report(TODAY, self.new, [], self.cur, None, [], entry_bars={"llm": 1222, "mcp-server": 370})
+        self.assertIn("`llm` 1222, `mcp-server` 370", out)
 
     def test_respects_top_n(self):
         many = [item(f"o/r{i}", i) for i in range(100)]

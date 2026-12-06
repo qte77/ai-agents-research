@@ -26,6 +26,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.gh_trending import (
+    ISSUE_BODY_LIMIT,
+    STATE_MAX_CHARS,
     TOPICS,
     build_queries,
     compute_gains,
@@ -71,10 +73,17 @@ def main() -> int:
     state = decode_state(prev_body)
 
     new_lists, rising_lists, warnings, total = [], [], [], 0
-    for kind, topic, query in build_queries(today, TOPICS):
+    queries = build_queries(today, TOPICS)
+    results = []
+    for kind, topic, query in queries:
         data = search(query, token)
         items = data.get("items") or []
+        results.append(items)
         total += len(items)
+        if not items:
+            msg = f"no results for `topic:{topic}` ({kind}); that source is missing from this report"
+            print(f"::warning::{msg}")
+            warnings.append(msg)
         if data.get("incomplete_results"):
             msg = f"incomplete results (search timed out) for `topic:{topic}` ({kind})"
             print(f"::warning::{msg}")
@@ -86,11 +95,18 @@ def main() -> int:
 
     new_items = list(merge_items(new_lists).values())
     current = merge_items(rising_lists + new_lists)
+    bars = {}
+    for (kind, topic, _), items in zip(queries, results):
+        if kind == "rising" and items:
+            bars[topic] = min(it["stargazers_count"] for it in items)
     stars = {name: it["stargazers_count"] for name, it in current.items()}
     gains = compute_gains(stars, state["stars"]) if state else []
 
-    report = render_report(today, new_items, gains, current, state["date"] if state else None, warnings)
-    args.report.write_text(report + "\n" + encode_state(today, stars) + "\n", encoding="utf-8")
+    report = render_report(
+        today, new_items, gains, current, state["date"] if state else None, warnings, entry_bars=bars
+    )
+    budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
+    args.report.write_text(report + "\n" + encode_state(today, stars, budget) + "\n", encoding="utf-8")
     print(f"new={len(new_items)} tracked={len(stars)} gains={len(gains)} baseline={state['date'] if state else 'none'}")
     return 1 if (new_items or gains) else 0
 

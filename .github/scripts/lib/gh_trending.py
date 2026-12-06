@@ -23,7 +23,10 @@ TOPICS = ["ai-agents", "agentic-ai", "llm", "mcp-server", "claude-code"]
 NEW_DAYS = 7
 RISING_CREATED_DAYS = 180
 RISING_PUSHED_DAYS = 30
-STATE_CAP = 600
+# Reason: GitHub rejects issue bodies over 65,536 characters; the state block shares
+# the body with the report, so the caller passes whatever the report leaves free.
+ISSUE_BODY_LIMIT = 65536
+STATE_MAX_CHARS = 45000
 TOP_N = 25
 
 _FULL_NAME = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
@@ -80,9 +83,18 @@ def merge_items(result_lists: list[list[dict]]) -> dict[str, dict]:
     return merged
 
 
-def encode_state(today: date, stars: dict[str, int]) -> str:
-    """Encode star counts as a hidden HTML comment, keeping the top ``STATE_CAP``."""
-    top = sorted(stars.items(), key=lambda kv: (-kv[1], kv[0]))[:STATE_CAP]
+def encode_state(today: date, stars: dict[str, int], max_chars: int = STATE_MAX_CHARS) -> str:
+    """Encode star counts as a hidden HTML comment of at most ``max_chars``.
+
+    Every repo fetched is kept while it fits (at most 1,000 per run); only if the
+    names are unusually long are the least-starred dropped.
+    """
+    top, size = [], 80
+    for name, count in sorted(stars.items(), key=lambda kv: (-kv[1], kv[0])):
+        size += len(json.dumps(name)) + len(str(count)) + 2
+        if size > max_chars:
+            break
+        top.append((name, count))
     payload = json.dumps({"date": today.isoformat(), "stars": dict(top)}, separators=(",", ":"), sort_keys=True)
     return f"<!-- gh-trending-state: {payload} -->"
 
@@ -125,6 +137,7 @@ def render_report(
     baseline_date: str | None,
     warnings: list[str],
     top_n: int = TOP_N,
+    entry_bars: dict[str, int] | None = None,
 ) -> str:
     """Render the weekly markdown report (without the state block)."""
     lines = [
@@ -153,8 +166,8 @@ def render_report(
     else:
         lines += [
             (
-                f"Stars gained since {baseline_date} (the previous stored run). Only repos among the "
-                f"{STATE_CAP} most-starred candidates in both runs are compared."
+                f"Stars gained since {baseline_date} (the previous stored run). Only the 100 "
+                "most-starred repos per topic are tracked, so only repos tracked in both runs are compared."
             ),
             "",
             "| Repo | Gained | Stars | Created | Description |",
@@ -168,6 +181,9 @@ def render_report(
             )
         if not gains:
             lines.append("| none | | | | |")
+    if entry_bars:
+        bars = ", ".join(f"`{t}` {n}" for t, n in sorted(entry_bars.items()))
+        lines += ["", f"Entry bar this run (fewest stars among a topic's tracked repos): {bars}."]
     if warnings:
         lines += ["", "## Warnings", ""] + [f"- {w}" for w in warnings]
     return "\n".join(lines) + "\n"
