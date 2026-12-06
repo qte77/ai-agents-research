@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-05
+updated: 2026-12-06
 validated_links_on: 2026-11-25
 status: assess
 ---
@@ -48,6 +48,16 @@ Each rung scaffolds the next; together they describe the environment built *arou
 > This repo's **ACE-FCA** context rules (40–60% utilization, compaction triggers, subagent isolation) are an independent convergent implementation of Anthropic's context-engineering framework (`compress` = compaction, `isolate` = subagents) — now citable against a [first-party source][anthropic-ce].
 
 NEW vs current repo coverage: the Anthropic context-engineering and OpenAI harness-engineering first-party anchors, **Flow Engineering** (no current coverage), and the **spec-engineering** landscape (see §3).
+
+**Context engineering, late 2026 (vendor view):** [LangChain's Harrison Chase][lc-ce-late26] (2026-11-02;
+vendor CEO opinion, LangChain sells LangSmith) calls a set of practices "standard-ish": summarising long
+threads, offloading large tool results, skills for progressive disclosure, tool search, subagents for context
+isolation, and bash as a primary tool. He names six problems without general solutions: being proactive
+without being annoying, memory (what to remember and when), async work (notifying the main agent, handling
+running and finished subagents, pausing for human approval), goal tracking, alignment and browser use.
+Corpus coverage of the open ones: [memory hub](../_topics/memory.md),
+[goal-loops-landscape.md](../non-cc/coding-agents/goal-loops-landscape.md) and the
+[long-running hub](../_topics/long-running.md) for async work.
 
 **Quantified evidence for the thesis:** [The Harness Effect][harness-effect] (Sayed Ali et al., 31 authors, Jul 2026) shows the orchestration layer — not model choice — dominates agentic cost/quality: holding six foundation models constant (Claude Sonnet 4.6, Gemini 3.1, Gemini Flash 3.5, Qwen 3.6, GLM 5.1, Palmyra X6), a purpose-built "Writer Agent Harness" cut blended cost per task 41% ($0.21→$0.12), with the efficiency gain model-invariant (every model 33–61% cheaper) while quality gains correlated almost perfectly with each model's baseline strength (r=0.99) — direct quantitative support for *Agent = Model + Harness*.
 
@@ -353,6 +363,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | [Lulla et al. (arXiv 2608.21884)][loop-study] · [Guo et al. (arXiv 2606.20683)][harness-survey] | Loop-engineering study (grey literature, 217 repositories) and agent-harness survey; abstracts read 2026-11-25 |
 | [Anthropic, "Working with AI"][anthropic-wwai] · [Claude customer stories][claude-customers] · [Zendesk story][claude-zendesk-story] | Vendor-authored interview study (66 interviews, 58 customers, non-random; PDF appendix read) and the vendor customer-story index (299 stories); Zendesk figure is vendor-reported (read 2026-12-04) |
 | [Anthropic — Effective Context Engineering][anthropic-ce] | Context-engineering article (context elements; compaction, note-taking, sub-agents) |
+| [LangChain — New context engineering challenges in late 2026][lc-ce-late26] | Vendor (2026-11-02, Harrison Chase): standard practices vs six open problems; sells LangSmith |
 | [Anthropic — Building Effective Agents][anthropic-bea] | Workflows-vs-agents; 5 patterns |
 | [OpenAI — Harness Engineering][openai-harness] | Convergent harness definition; Codex throughput evidence |
 | [Pydantic — The Harness Thesis][pydantic-thesis] · [What Makes a Good Harness][pydantic-good-harness] | Harness > model; *disclosure* + *steering* operational axioms |
@@ -417,6 +428,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | [Startup CTO Handbook (Goldberg)][cto-handbook] · [qte77 mapping][cto-map] | Traditional engineering-leadership baseline — contrast to the agentic disciplines |
 
 [anthropic-ce]: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+[lc-ce-late26]: https://www.langchain.com/blog/context-engineering-challenges-late-2026
 [anthropic-bea]: https://www.anthropic.com/research/building-effective-agents
 [openai-harness]: https://openai.com/index/harness-engineering/
 [pydantic-thesis]: https://pydantic.dev/articles/the-harness-thesis
