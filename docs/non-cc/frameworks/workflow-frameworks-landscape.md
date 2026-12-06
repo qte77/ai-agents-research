@@ -2,7 +2,7 @@
 title: Agentic Workflow Frameworks — Landscape
 purpose: The workflows-vs-agents distinction (Anthropic's 5 patterns), agentic-workflow frameworks, durable-execution engines and production anti-patterns, beyond Claude Code's own workflow tool.
 created: 2026-06-27
-updated: 2026-12-04
+updated: 2026-12-06
 validated_links_on: 2026-11-27
 status: research
 ---
@@ -22,6 +22,16 @@ Per [Anthropic — Building Effective Agents][anthropic-bea]: **workflows** orch
 5. **Evaluator–optimizer** — one LLM generates, another critiques, in a loop until a bar is met.
 
 Claude Code's own Workflow tool implements these in a deterministic JS script — see the cross-ref.
+
+### How many "multi-agent" systems are agents? (arXiv 2612.05071)
+
+[Mastouri, Ksontini and Barrak][arx-multiagent] (preprint, 2026-12-03; accepted at the AAAI 2027 Workshop on
+Agentic Software Engineering, per the arXiv comments line) studied 443 open-source LangGraph systems that ship
+deployment artifacts. Per the abstract, 67.3% are fixed workflows or single-agent applications, and 40.7% of the
+systems that make architectural claims overstate how many agents they run. A replication package is on
+[Zenodo][zenodo-multiagent]. One framework and open-source code only, so treat it as evidence that the
+workflow/agent line above is blurred in practice, not as a rate for all agent systems. Check a project's
+control flow, not its README, before calling it multi-agent.
 
 ## Framework landscape
 
@@ -140,6 +150,7 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 | Source | Content |
 |---|---|
 | [Anthropic — Building Effective Agents][anthropic-bea] | Workflows-vs-agents; the 5 composable patterns |
+| [arXiv 2612.05071][arx-multiagent] · [replication package][zenodo-multiagent] | Empirical study of 443 LangGraph systems: workflows vs agents and overstated agent counts (abstract page, 2026-12-06) |
 | [Temporal][temporal] · [Inngest][inngest] · [Restate][restate] | Durable-execution engines |
 | [Pydantic AI Temporal integration][pai-temporal] · [Temporal workflow execution][temporal-we] · [activity failures][temporal-af] · [DBOS architecture][dbos-arch] · [Restate durable execution][restate-de] · [Inngest execution][inngest-ex] | Engine recovery and heartbeat semantics (2026-11-18; Pydantic AI Temporal integration 2026-12-04) |
 | [CC sessions][cc-sessions] · [CC CLI][cc-cli] · [Codex commands][codex-cmds] · [Gemini sessions][gem-sessions] · [OpenCode CLI][oc-cli] | Harness resume and caps (2026-11-18) |
@@ -149,6 +160,8 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 | [LangGraph][langgraph] · [CrewAI][crewai] · [Langflow][langflow] · [Mastra][mastra] · [Burr][burr] · [Conductor (OSS)][conductor] | Workflow / orchestration frameworks (stars via `gh api`, 2026-11-26) |
 
 [anthropic-bea]: https://www.anthropic.com/research/building-effective-agents
+[arx-multiagent]: https://arxiv.org/abs/2612.05071
+[zenodo-multiagent]: https://doi.org/10.5281/zenodo.24770819
 [temporal]: https://github.com/temporalio/temporal
 [inngest]: https://github.com/inngest/inngest
 [restate]: https://github.com/restatedev/restate
