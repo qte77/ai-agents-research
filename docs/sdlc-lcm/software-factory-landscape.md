@@ -219,7 +219,7 @@ A single-source practitioner talk, ["5 Types of AI Software Factories Clearly Ex
 
 | Type (talk's name) | Relation to this page |
 |---|---|
-| Dark | Our reading of the name: the opposite pole of the gates-at-spec-and-merge design in [the convergence](#the-convergence--and-why-it-matters); the README above distances itself from it. Tornhill's post ([below](#a-practitioner-caution-task-uncertainty-sets-autonomy)) uses the same meaning: no human near the code |
+| Dark | Our reading of the name: the opposite pole of the gates-at-spec-and-merge design in [the convergence](#the-convergence--and-why-it-matters); the README above distances itself from it. Tornhill's post ([below](#a-practitioner-caution-task-uncertainty-sets-autonomy)) defines a dark factory as one where no human comes near the code, which is how we read the name here |
 | Release | Fits the convergence: human at the PRD and at staging, independent reviewers at merge (README) |
 | Fleet, PR, self-improving | Names and chapter titles only ("How Much Human in the Loop?", "Changing the Human in the Loop"); not mapped without the definitions |
 
@@ -229,10 +229,10 @@ The taxonomy is a labelling convenience from one practitioner, not a standard; t
 
 Adam Tornhill's ["Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] (Substack, 2026-12-03; read 2026-12-06 from a copy of the page the owner supplied, because the site returns 403 to automated fetchers) takes the dark factory literally: a software process in which "no human comes near the code". It is one practitioner's opinion, with no data beyond his own observations. His argument, in our words:
 
-- **Only compilation is production.** Everything before it is design and discovery. Citing Brooks (1986), he argues that removing the accidental effort of writing code leaves the essential work of understanding the problem and finding the requirements untouched.
+- **Compilation is the one repeatable production step.** Everything before it is design and discovery. Citing Brooks (1986), he argues that removing the accidental effort of writing code leaves the essential work of understanding the problem and finding the requirements untouched.
 - **Factories suit low-uncertainty, repeatable work.** His examples are dependency upgrades driven by incoming vulnerabilities, routine bug fixes (with the agent made to show evidence for the fix and to analyse the root cause, which is fed back to tighten the factory) and framework or library migrations.
 - **Uncertainty decides how much autonomy a task gets.** Low uncertainty: full automation, a dark factory is fine. Moderate, such as extending a well-understood feature: check the assumptions, improve the spec and validate the result. High, such as exploring a new product capability: a human stays tightly in the loop.
-- **The risk is lost knowledge, not bad code alone.** Building software used to produce two things: working code and the team's understanding of it. Applied to novel work, a dark factory drops the second, so it is likely to ship "legacy code" faster than ever; he defines legacy code as low-quality code nobody on the team wrote, and frames the loss as a bus-factor risk.
+- **The risk is lost knowledge, not bad code alone.** Writing the code was also how a team came to understand what it built. In his view a dark factory works against that learning, so applied to novel work it so it is likely to ship "legacy code" faster than ever; he defines legacy code as low-quality code nobody on the team wrote, and frames the loss as a bus-factor risk, which he says agents can reduce only if workflows built for feedback accumulate that knowledge on purpose.
 - **The payoff is in unplanned work.** He reports organisations spending 40 to 50% of the work week on bug fixes and vulnerability patching (his observation, not a measured figure) and says his own organisation automates that work.
 
 Relation to this page: the convergence below is about *where* humans gate a task inside the pipeline; Tornhill's model adds a step before it, *which* tasks enter the factory at all, sorted by uncertainty. The two do not conflict, and neither is evidence for the other.
