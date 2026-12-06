@@ -10,8 +10,8 @@ status: assess
 ## What It Is
 
 The rest of the corpus documents tools, papers and practices. This doc covers three signals from outside it
-that say where the field is heading. Each signal measures something different, and none of them is evidence
-of adoption:
+that show what traders, funds and GitHub users are pointing at. Each signal measures something different, and
+none of them is evidence of adoption:
 
 | Signal | What it measures | What it does not measure |
 |---|---|---|
@@ -27,23 +27,26 @@ Every figure below has a read date. Treat a figure older than a few weeks as his
 ([help.kalshi.com][kalshi-help]). Its market data is public: the API quick start says "No authentication
 headers are required for the endpoints in this guide", covering series, events, markets and order books
 ([market-data quick start][kalshi-quickstart]). A market's record carries the bid, ask and last price, the
-volume, the close time and the settlement rules (`rules_primary`). A series record names its
-`settlement_sources`. The kalshi.com AI pages returned HTTP 429 to automated reads on 2026-12-06, so read
+volume, the close time and the settlement rules (`rules_primary`), and a series record names its
+`settlement_sources` ([API reference][kalshi-api-series]). The kalshi.com AI pages returned HTTP 429 to automated reads on 2026-12-06, so read
 prices and rules through the API or a browser.
 
-What the AI contracts settle on matters more than the price. The Science and Technology series list returned
-by the API on 2026-12-06 names, among others, the LMSYS Chatbot Arena leaderboard (a series on whether a
-Chinese model is top), Epoch AI (a capability-score series) and Vercel's AI Gateway leaderboard (a
-request-share series) as settlement sources. A "best model" price is therefore a bet on one leaderboard's
-ranking method on one date. For how those leaderboards work, see
+What the AI contracts settle on matters more than the price. The part of the Science and Technology series
+list read from the API on 2026-12-06 names, among others, the LMSYS Chatbot Arena leaderboard (series on
+Chinese models' rank), Epoch AI, Artificial Analysis and LiveBench (together, for "Best LLM" series) and
+Vercel's AI Gateway leaderboard (a request-share series) as settlement sources. A "best model" price is
+therefore a bet on one or a few leaderboards' ranking methods on one date. For how those leaderboards work, see
 [evaluation-data-resources-landscape.md § 2. Benchmarks](../../sdlc-lcm/evaluation-data-resources-landscape.md#2-benchmarks).
 
-**Snapshot, read 2026-12-06 through EVDESK.** [EVDESK][evdesk] describes itself as "research and trading
-software. It is not a broker, not an exchange, not a fund and not investment advice." It is a paid front end
-for Kalshi, states "Not affiliated with Kalshi, Inc." and names no operator. Its
-[science and technology page][evdesk-scitech] shows "Chances and prices from Kalshi's public order book at
-Dec 4, 2026, 3:40 AM ET" but no settlement rule. Figures are the leading outcome and the amount traded, as
-that page shows them:
+**Snapshot, read 2026-12-06 through EVDESK (page timestamp Dec 4, 2026, 3:40 AM ET).** EVDESK's
+[markets page][evdesk-markets] says "EVDESK is research and trading software. It is not a broker, not an
+exchange, not a fund and not investment advice." It is a paid front end for Kalshi with a trial, states "Not
+affiliated with Kalshi, Inc." and names no operator on the three pages read ([home][evdesk], markets, science
+and technology). Its [science and technology page][evdesk-scitech] shows "Chances and prices from Kalshi's
+public order book at Dec 4, 2026, 3:40 AM ET" and says each market settles on the source its rules name,
+without stating those rules. The table shows four of the twenty contracts on that page, picked as the ones
+about frontier models and AGI, with the leading outcome and the "traded" figure as the page shows it (its
+unit was not checked):
 
 | Contract (Kalshi, via EVDESK) | Closes | Leading outcome | Traded |
 |---|---|---|---|
@@ -52,51 +55,52 @@ that page shows them:
 | When will OpenAI achieve AGI? | 2027-01-01 to 2030-01-01 | Before 2030, 65% | 929,929 |
 | Which AI will be the first to hit 1550 on Text Arena before 2027? | 2027-01-01 | Gemini 15% | 366,690 |
 
-Read the contract's rules on Kalshi before citing any of these: the EVDESK page does not say which
-leaderboard or method settles them.
+These prices show what traders paid on one date. They are not forecasts or advice. Read the contract's
+rules on Kalshi before citing any of them: the EVDESK page does not say which leaderboard or method settles
+them.
 
 **Other venues.**
 
 - **Polymarket** publishes market data through its Gamma API (`gamma-api.polymarket.com`); its documentation
-  shows an example request with no key ([docs.polymarket.com][polymarket-docs]). Its site returned HTTP 429.
+  shows an example request with no key, without stating whether one is needed
+([docs.polymarket.com][polymarket-docs]). Its site returned HTTP 429 to automated reads.
 - **Manifold** groups AI markets under an AI topic with subtopics such as Technical AI Timelines and AI
   Safety ([manifold.markets][manifold-ai]); its market list renders only in a browser.
-- **Metaculus** runs forecasting questions rather than a money market; its question list returned HTTP 403.
 
 ## Investor requests
 
-**Y Combinator Requests for Startups (RFS).** The [current list][yc-rfs] is headed "Winter 2027" and carries
-no publication date; earlier lists are tabs back to Summer 2024. Its AI-related requests, each signed by a
+**Y Combinator Requests for Startups (RFS).** The [current list][yc-rfs] is headed "Winter 2027" and shows no
+publication date on the page read; earlier lists are tabs back to Summer 2024. Its AI-related requests, each signed by a
 partner, in our words:
 
 | Theme | Requests |
 |---|---|
 | Own the model, not the API | Vertical foundation models for manufacturing, energy and biology; companies owning fine-tuned open-weight models ("Own Your Intelligence"); frontier AI run on premises for defence, banks and hospitals ("AI for the Air-Gapped Economy") |
-| Agents doing regulated work | A verified data layer so agents can enrol people in government benefits ("Plaid for Government Benefits"); AI for permits, licensing and inspections ("AI for City Hall"); AI that lets workers without credentials do specialist work ("The $15-an-Hour Expert") |
-| Model quality beyond coding | Models that write well, on the argument that agent and coding training flattens style ("LLMs That Write Well") |
-| Physical build-out | Robots made in the US; financing for robots and GPU capacity; data-centre supply chain (transformers, switchgear, cooling) |
+| AI in public services and expert work | A verified data layer so agents can enrol people in government benefits ("Plaid for Government Benefits"); AI for permits, licensing and inspections ("AI for City Hall"); AI that lets workers without credentials do specialist work ("The $15-an-Hour Expert") |
+| Model quality beyond coding | Models that write well, on the argument that optimising for coding and agentic work may be flattening style ("LLMs That Write Well") |
+| Physical build-out | Robots made in the US ("Robots Made in America"); financing for robots, GPU capacity and data centres ("Wall Street for the Physical Buildout"); transformers, switchgear and cooling ("Data Center Supply Chain") |
 
 **Sequoia.** "[2026: This is AGI][sequoia-agi]" (Pat Grady and Sonya Huang, published January 14, 2026)
 defines AGI by function, the ability to figure things out. It argues that long-horizon coding agents crossed
 a threshold around the time of Claude Code, that building the harness (memory hand-offs, compaction) is the
 application layer's job while scaling reinforcement learning is the labs', and it extrapolates METR's
 task-length doubling (about every seven months) to day-long tasks by 2028. The essay concedes that agents
-still hallucinate and lose context. The [AI Ascent 2026 recap][sequoia-ascent] (published May 8, 2026) calls
-2026 the year of agents. Harness design is covered in the [harness hub](../../_topics/harness.md).
+still hallucinate and lose context, and calls those failures increasingly fixable. In the
+[AI Ascent 2026 recap][sequoia-ascent] (published May 8, 2026), Sonya Huang declared 2026 the year of agents. Harness design is covered in the [harness hub](../../_topics/harness.md).
 
 These lists show where funds want founders to look. They do not show that anything was built, funded or used.
 
 ## GitHub Trending
 
-[GitHub Trending][gh-trending] ranks repositories by stars gained per day, week or month ("stars today",
-"stars this week"). The page is server-rendered HTML, shows no date and has no documented API. The search
-API is the documented alternative: repository search supports `created`, `pushed`, `stars` and `topic`
-qualifiers and `sort=stars`, at 30 requests a minute when authenticated ([search API][gh-search-api],
-[qualifiers][gh-search-repos]). GitHub's Acceptable Use Policies exclude API collection from scraping ("Scraping
+[GitHub Trending][gh-trending] ranks repositories by stars gained over a day, a week or a month, and the
+weekly view shows "stars this week" per repository and no date. We found no trending endpoint in GitHub's REST
+documentation. The search API is the documented alternative: repository search supports the `created`,
+`pushed`, `stars` and `topic` qualifiers ([qualifiers][gh-search-repos]) and `sort=stars`, at 30 requests a
+minute when authenticated, lower for code search ([search API][gh-search-api]). GitHub's Acceptable Use Policies exclude API collection from scraping ("Scraping
 does not refer to the collection of information through our API") and let researchers use public,
 non-personal information "only if any publications resulting from that research are open access"
-([policies][gh-aup]). The same policies list "rank abuse, such as automated starring" as an abuse, which is why
-star gains alone don't prove quality.
+([policies][gh-aup]). The same policies list "rank abuse, such as automated starring" as an abuse; we read that as a
+reason not to treat star gains alone as proof of quality.
 
 **Snapshot, weekly view read 2026-12-06** (page order, which is GitHub's ranking, with stars gained that week):
 anthropics/formal-math 864; VoltAgent/awesome-design-md 4,625; p-e-w/heretic 2,158;
@@ -118,8 +122,8 @@ adding any of these to the corpus, check them under the
 | Source | Type | Read |
 |---|---|---|
 | [Kalshi help centre][kalshi-help] | Venue (first-party) | 2026-12-06 |
-| [Kalshi API: market-data quick start][kalshi-quickstart] | Venue documentation | 2026-12-06 |
-| [EVDESK home][evdesk], [science and technology markets][evdesk-scitech] | Third-party front end for Kalshi | 2026-12-06 |
+| [Kalshi API: market-data quick start][kalshi-quickstart], [series list reference][kalshi-api-series] | Venue documentation | 2026-12-06 |
+| [EVDESK home][evdesk], [markets][evdesk-markets], [science and technology markets][evdesk-scitech] | Third-party front end for Kalshi | 2026-12-06 |
 | [Polymarket documentation][polymarket-docs] | Venue documentation | 2026-12-06 |
 | [Manifold AI topic][manifold-ai] | Venue | 2026-12-06 |
 | [Y Combinator Requests for Startups][yc-rfs] | Investor (first-party) | 2026-12-06 |
@@ -129,7 +133,9 @@ adding any of these to the corpus, check them under the
 
 [kalshi-help]: https://help.kalshi.com/
 [kalshi-quickstart]: https://docs.kalshi.com/getting_started/quick_start_market_data
+[kalshi-api-series]: https://docs.kalshi.com/api-reference/market/get-series-list
 [evdesk]: https://evdesk.ai/
+[evdesk-markets]: https://evdesk.ai/markets/
 [evdesk-scitech]: https://evdesk.ai/markets/science-and-technology
 [polymarket-docs]: https://docs.polymarket.com/
 [manifold-ai]: https://manifold.markets/browse?topic=ai
