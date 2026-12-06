@@ -64,7 +64,11 @@ description: Non-obvious patterns that prevent repeated mistakes across sprints
   number it mentions, try to check each at its own source (confirmed, partly, refuted, unverifiable;
   say which could not be read), then decide
   add, extend or drop per item. Numbers stay labelled as the post's claims unless a source states them.
-- **References**: plan 0023 rows N191 to N195.
+  Before dropping an item as off-scope here, check whether another estate repo covers its area (its README
+  purpose, then a search of its docs). If one fits, post it as research input on that repo's issue tracker,
+  in our own words and with what was verified; that repo's session decides.
+- **References**: plan 0023 rows N191 to N195; routed items in agentic-cax-gauge#153,
+  agentic-market-research-to-gtm#34 and polyfetch-scrape#228.
 
 ### Pruning lanes misjudge "no code" and "no adoption" from the wrong page or repo
 
