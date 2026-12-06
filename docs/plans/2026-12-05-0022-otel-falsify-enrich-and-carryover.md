@@ -1,9 +1,9 @@
 ---
 title: OpenTelemetry falsify-and-enrich pass and owner-gated carry-over
-status: approved
+status: superseded
 issue: "#1071"
 created: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 Tracking issue: #1071 (kept from plan 0021). Successor to
