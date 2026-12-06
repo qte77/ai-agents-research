@@ -62,13 +62,12 @@ description: Non-obvious patterns that prevent repeated mistakes across sprints
   named checkable items, among them OPA, Kyverno, Conftest, PyRIT and several vendor MCP servers.
 - **Solution**: never skip a post for lacking a link. List every company, tool, standard, concept and
   number it mentions, try to check each at its own source (confirmed, partly, refuted, unverifiable;
-  say which could not be read), then decide
-  add, extend or drop per item. Numbers stay labelled as the post's claims unless a source states them.
+  say which could not be read), then decide add, extend, route or drop per item. Numbers stay labelled as the post's claims unless a source states them.
   Before dropping an item as off-scope here, check whether another estate repo covers its area (its README
   purpose, then a search of its docs). If one fits, post it as research input on that repo's issue tracker,
   in our own words and with what was verified; that repo's session decides.
-- **References**: plan 0023 rows N191 to N195; routed items in agentic-cax-gauge#153,
-  agentic-market-research-to-gtm#34 and polyfetch-scrape#228.
+- **References**: plan 0023 rows N191 to N195; routed items in qte77/agentic-cax-gauge#153,
+  qte77/agentic-market-research-to-gtm#34 and qte77/polyfetch-scrape#228.
 
 ### Pruning lanes misjudge "no code" and "no adoption" from the wrong page or repo
 
