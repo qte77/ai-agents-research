@@ -13,6 +13,63 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.34.0] - 2026-12-06
+
+### Added
+
+- Wiz in the agent code-analysis landscape: Wiz Code's scan categories, the Wiz MCP server and its partner endpoint, the Red, Blue and Green agents, and AI-SPM and AI-BOM, from first-party pages read 2026-12-04, with Google's completed acquisition (N163).
+
+- `docs/cc-community/CC-community-skills-landscape.md` gains a "UI and design skills" table (ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing) and an "Engineering-discipline skills" section with mattpocock/skills (including `/retro` and `/to-questionnaire`) and unclebob/ub-mode, each with licence, stars and the agents its README names (read 2026-12-04).
+
+- Six tools placed in four landscapes (read 2026-12-04): Orca in the orchestrators landscape, AWS AI-DLC and Entire in the software-factory landscape, the CrewAI evals beta in the test- and eval-driven landscape, Langroid and Rivet in the agent-frameworks landscape.
+
+- Paper leads folded in: Agent4Sci (research-agents landscape), MANDATE delegation-failure taxonomy (silent-failure analysis), Exo, BoxBox/PerfRace and RoboArchitect (recursive self-improvement analysis), a tool-selection training paper (skill-evolution landscape) and the Harness Leaderboard (evaluation resources).
+
+- A vendor-reported incident (Cohere: an open-weight model attempted an upload, blocked by an egress-less sandbox) in the vulnerability landscape, plus FreeToken (edge MoE serving), Open Ontologies (ontology change control) and Flide (decision-model serving engine) in the KV-cache, graph-database and open-decision-model landscapes.
+
+- `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md`: a vendor interview study subsection on Anthropic's "Working with AI" (66 interviews, 58 customers, non-random, with its stated limits) and a dated pointer to the Claude customer-story index.
+- `docs/non-cc/frameworks/agentic-enterprise-os-landscape.md`: a paragraph on Notion's "A new shape for work" field guide (context system and factories, autonomy and permissions advice) under the company-brain section.
+
+- Batch-7 paper and tool leads (N169): TRUST and MetaPI in the agent-evaluation metrics doc, ACES/SkillEvaluator and EfficientSkill in the skill-evolution doc, Pro², PaperOrchestra, OpenScientist and the alphaXiv/AgentAlphaXiv update in the research-agents doc, Delegent in the routers doc, BioBasicsBench in the MAS benchmarking doc, and 801-30B in the AIDE² analysis.
+
+- Tool leads batch 7 (N170): A2UI v1.0, AWS Emulator, kagent, Agent Substrate and the Logfire remote MCP server added to their landscapes from first-party sources (read 2026-12-04); Keenable listed under Not included (pruning rule, criterion 3); rust-anything licence corrected from MIT to MIT OR Apache-2.0 and its PHP and C# support to Verified.
+
+- Claude for Manufacturing entry in the official plugins landscape, a vendor-reported wfx-loot CI credential incident note in the GitHub Actions analysis, Copilot SDK 2.0 specifics and a refreshed status line, and a safe-anything row in the new-and-unproven plugins table; refreshed modern-web-guidance facts and corrected the fast-anything licence (now MIT or Apache-2.0).
+
+- Agent frameworks landscape: RAG-Anything (GraphRAG family), Hugging Face speech-to-speech (voice), and a self-evolving-memory failure-modes paper (arXiv 2611.39847). Workflow landscape: Pydantic AI `TemporalDurability` row in the checkpoint matrix. LLM gateways landscape: the howardjohn keyless-access write-up on the agentgateway row, labelled as a personal blog.
+
+- Pydantic Monty entry in the sandbox platforms landscape; LikeC4 MCP entry in the agent code-analysis landscape (everystate listed under Not included: 22 days of star growth, no named users); Uber's internal skill marketplace figures (Uber-reported) in the skills adoption analysis.
+
+- `CC-agentic-harness-patterns-analysis.md` gains a section on Freehand (arXiv 2612.02442, MIT code) and HyperHarness (arXiv 2611.29062); `CC-connectors-overview.md` gains a short section on Claude artifacts installed as desktop apps (beta, Mac and Windows; read 2026-12-04).
+
+- `privacy-law-touchpoints-landscape.md` gains a worked example on iKnow (8rank, Apache-2.0), a local viewer for the personal knowledge graph macOS builds. It draws four ideas for agent systems: label recorded versus inferred facts, get the owner's consent before an agent sends local personal data to its model provider, lock down local viewers, and remember that OS grants such as Full Disk Access belong to the host app. Rows added to the memory and knowledge-graphs hubs.
+
+- LLM routers and gateways landscape: a section on published self-hosted inference cost cases (Revolut, Parity, Atlassian, Prosus), each with its setup, reported figures and baseline, read at source; row in the Cost topic hub. Plan 0022 rows N182 and N183 (N182).
+
+- Business API and MCP integrations: Microsoft's Dynamics 365 ERP MCP server under ERP, and a manufacturing and industrial section (PTC Windchill, Tulip, Limble, CODESYS, B&R) stating read or write only as each vendor's page documents it; the adoption table no longer calls NetSuite the only ERP with an MCP server (N183).
+
+### Changed
+
+- HyperHarness (arXiv 2611.29062) in `CC-agentic-harness-patterns-analysis.md` now cites its code repo, project page and affiliations, which the paper's HTML header gives and the abstract page omits; the repo has no LICENSE file.
+- `CONTRIBUTING.md` § Source Citation Rules: a paper's "no code link", "paper only" or "no affiliations" claim must check the abstract page, the HTML or PDF, the Hugging Face papers page, the project page and a GitHub search, and name the sources checked. Plan 0021 row N178 re-checks older claims.
+
+- Paper absence claims ("no code link", "paper only", "no affiliations") made from the arXiv abstract page alone now name the sources checked: the HTML version, the Hugging Face papers page and a GitHub search (32 papers in 14 docs). Corrected: code links for RSI-Dojo, RoboArchitect and Doc2Harness (Apache-2.0), and the meta-reasoning paper's affiliation; the hub rows for MemoProAgent (code under CC-BY-NC-4.0, noncommercial) and Épi (results repository only, no agent code) no longer call them paper-only. SEB's promised open-source release is noted as not yet found.
+
+- Agent observability methods analysis: OpenTelemetry GenAI conventions status and hosting corrected (Development status, move to `semantic-conventions-genai`, v0.1.0), the 89% and 32% survey figures attributed to LangChain's public survey of 1,340 respondents, the Datadog and Pydantic AI "v1.37" labelled as the OTel conventions version, vendor support claims narrowed to first-party sources, tool counts made consistent (21), and new sections on who emits OpenTelemetry for agents plus OpenTelemetry complements and alternatives.
+- Glossary: new Observability section (OTel, OTLP, GenAI semantic conventions, OpenInference, W3C Trace Context, Claude Code traces); the visualization hub row and the agentic engineering disciplines link label now match the observability doc.
+
+- Claude Code OTel docs reconciled with the first-party monitoring page (read 2026-12-05): traces are an opt-in beta, not absent (agent teams doc, plus superseded notes on two dated learnings entries); the monitoring doc is the main home for the `gen_ai.*` attributes, export defaults and trace propagation, and the dynamic-workflows doc points to it; the env-vars reference gains the documented trace variables; the binary doc's 300 s interval is labelled unverified; the Langfuse Claude Code integration is described as its own docs give it (a `Stop` hook, not CC's OTel export); an unsourced Phoenix remark is removed.
+
+- BigSurvey in the evaluation-data resources landscape now links the IJCAI-22 proceedings page and the dataset repository instead of the PDF, whose link failed the CI link check. The row states the task (survey papers as target summaries, cited papers' abstracts, truncated to 200 words, as input), the README's ODC-BY licence (the repository has no LICENSE file) and both abstract counts the paper reports (430K in the abstract, 434K in the body).
+- Plan 0022 opens for the OpenTelemetry falsify-and-enrich pass (N180) and carries plan 0021's nine open rows; plan 0021 is superseded.
+
+- Paper triage pins `qte77/gha-rxiv-paper-eval` v0.8.0: week auto-discovery skips the in-progress ISO week stub, the arxiv CSV reader accepts the renamed feed headers (`Date`, `DOI`, `Category`) as well as the old ones, and an opt-in JSON mode for the extraction call (off by default)
+
+### Fixed
+
+- `docs/architecture.md` no longer mentions a local session hook for the newsletter reminder; the `newsletter-reminder` workflow's issue is the only reminder. The AI-Trader row in `docs/non-cc/README.md` no longer says its SKILL.md targets Claude Code, Codex or Cursor, which the doc itself found it does not mention.
+- The SWE-sweep link in `docs/sdlc-lcm/evaluation-data-resources-landscape.md` pointed at a paper page that now returns 404; it now points at the paper's arXiv entry (2611.35250, submitted 2026-11-25).
+
 ## [0.33.0] - 2026-12-03
 
 ### Added
