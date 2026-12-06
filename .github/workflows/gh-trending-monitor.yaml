@@ -44,8 +44,11 @@ jobs:
           set -euo pipefail
           gh label create gh-trending --color 1D76DB \
             --description "Weekly GitHub trending scan (search API)" --force
-          latest="$(gh issue list --state all --label gh-trending --limit 1 \
-            --json number,state --jq '.[0] // empty | "\(.number) \(.state)"')"
+          # Only issues this workflow filed count, so a hand-labelled issue can't
+          # replace the stored baseline or have its body overwritten.
+          latest="$(gh issue list --state all --label gh-trending --author app/github-actions \
+            --limit 20 --json number,state,title \
+            --jq '[.[] | select(.title == "GitHub trending report (weekly)")][0] // empty | "\(.number) \(.state)"')"
           num="" ; state=""
           if [ -n "$latest" ]; then read -r num state <<< "$latest"; fi
           if [ -n "$num" ]; then

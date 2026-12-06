@@ -163,3 +163,92 @@ class RenderReportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewHardeningTests(unittest.TestCase):
+    """Edge cases from the tier-3 review of the first version."""
+
+    def test_names_with_dot_segments_or_trailing_newline_are_unsafe(self):
+        for name in ["a/b\n", "./x", "a/.", "../x", "a/.."]:
+            self.assertFalse(gt.is_safe_full_name(name), name)
+        self.assertTrue(gt.is_safe_full_name("a.b/c.d"))
+
+    def test_control_and_format_characters_are_dropped(self):
+        self.assertEqual(gt.clean_description("ab‮cd​\x00e\x08f"), "`abcdef`")
+
+    def test_non_string_description_is_empty(self):
+        self.assertEqual(gt.clean_description(42), "")
+
+    def test_negative_counts_in_state_are_dropped(self):
+        body = '<!-- gh-trending-state: {"date":"2026-11-30","stars":{"a/b":-100,"c/d":5}} -->'
+        self.assertEqual(gt.decode_state(body)["stars"], {"c/d": 5})
+
+    def test_deeply_nested_state_is_rejected_not_raised(self):
+        body = "<!-- gh-trending-state: {" + '"a":[' * 5000 + "]" * 5000 + "} -->"
+        self.assertIsNone(gt.decode_state(body))
+
+    def test_items_without_an_int_star_count_are_dropped(self):
+        bad = {"full_name": "x/y", "stargazers_count": None}
+        self.assertEqual(list(gt.merge_items([[bad, item("a/b", 3)]])), ["a/b"])
+
+
+class NextBaselineTests(unittest.TestCase):
+    def test_first_run_stores_current_counts(self):
+        self.assertEqual(gt.next_baseline(TODAY, None, {"a/b": 3}), (TODAY, {"a/b": 3}))
+
+    def test_a_week_old_baseline_is_replaced(self):
+        prev = {"date": "2026-11-30", "stars": {"a/b": 1}}
+        self.assertEqual(gt.next_baseline(TODAY, prev, {"a/b": 3}), (TODAY, {"a/b": 3}))
+
+    def test_a_rerun_within_the_week_keeps_the_older_baseline(self):
+        prev = {"date": "2026-12-05", "stars": {"a/b": 1}}
+        self.assertEqual(gt.next_baseline(TODAY, prev, {"a/b": 3}), (date(2026, 12, 5), {"a/b": 1}))
+
+
+class MainTests(unittest.TestCase):
+    """Run the CLI's main() with the search call stubbed out."""
+
+    def setUp(self):
+        import importlib.util
+        import tempfile
+
+        path = Path(__file__).resolve().parents[1] / ".github" / "scripts" / "gh-trending-monitor.py"
+        spec = importlib.util.spec_from_file_location("gh_trending_monitor", path)
+        self.mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.mod)
+        self.tmp = Path(tempfile.mkdtemp())
+        self.prev = self.tmp / "prev.md"
+        self.report = self.tmp / "report.md"
+        self.prev.write_text("", encoding="utf-8")
+
+    def run_main(self, search):
+        from unittest import mock
+
+        argv = ["x", "--prev-body", str(self.prev), "--report", str(self.report)]
+        with mock.patch.object(self.mod, "search", search), mock.patch.object(sys, "argv", argv), \
+                mock.patch.dict("os.environ", {"GH_TOKEN": "t"}), mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+            try:
+                return self.mod.run()
+            except SystemExit as exc:
+                return exc.code
+
+    def test_first_run_writes_report_and_state_and_exits_1(self):
+        code = self.run_main(lambda q, t: {"items": [item("a/b", 10)]})
+        self.assertEqual(code, 1)
+        body = self.report.read_text(encoding="utf-8")
+        self.assertIn("No baseline yet", body)
+        self.assertEqual(gt.decode_state(body)["stars"], {"a/b": 10})
+
+    def test_all_queries_empty_exits_2(self):
+        self.assertEqual(self.run_main(lambda q, t: {"items": []}), 2)
+
+    def test_unexpected_exception_exits_2_not_1(self):
+        def boom(q, t):
+            raise RuntimeError("bug")
+
+        self.assertEqual(self.run_main(boom), 2)
+
+    def test_empty_rising_topic_warns_about_next_baseline(self):
+        code = self.run_main(lambda q, t: {"items": [] if "topic:llm " in q and "pushed" in q else [item("a/b", 10)]})
+        self.assertEqual(code, 1)
+        self.assertIn("next run", self.report.read_text(encoding="utf-8"))

@@ -16,6 +16,7 @@ Exit codes:
     2 = API error, missing token, or no search results at all (fails the run)
 """
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -34,6 +35,7 @@ from lib.gh_trending import (
     decode_state,
     encode_state,
     merge_items,
+    next_baseline,
     render_report,
 )
 from lib.monitor_utils import fatal, fetch_text
@@ -54,7 +56,8 @@ def search(query: str, token: str) -> dict:
         # Reason: 403/429 mean the search rate limit was hit; a partial report would
         # look like a quiet week, so the run fails instead.
         fatal(f"::error::search failed ({exc.code}) for query: {query}")
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+    except (OSError, http.client.HTTPException, ValueError) as exc:
+        # Reason: URLError, timeouts and dropped connections are OSError; bad JSON is ValueError.
         fatal(f"::error::search failed ({exc}) for query: {query}")
 
 
@@ -82,10 +85,14 @@ def main() -> int:
         total += len(items)
         if not items:
             msg = f"no results for `topic:{topic}` ({kind}); that source is missing from this report"
+            if kind == "rising":
+                msg += " and its repos have no baseline for the next run"
             print(f"::warning::{msg}")
             warnings.append(msg)
         if data.get("incomplete_results"):
             msg = f"incomplete results (search timed out) for `topic:{topic}` ({kind})"
+            if kind == "rising":
+                msg += "; repos it missed have no baseline for the next run"
             print(f"::warning::{msg}")
             warnings.append(msg)
         (new_lists if kind == "new" else rising_lists).append(items)
@@ -106,10 +113,23 @@ def main() -> int:
         today, new_items, gains, current, state["date"] if state else None, warnings, entry_bars=bars
     )
     budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
-    args.report.write_text(report + "\n" + encode_state(today, stars, budget) + "\n", encoding="utf-8")
+    base_date, base_stars = next_baseline(today, state, stars)
+    if base_date != today:
+        print(f"keeping the {base_date} baseline (younger than a week)")
+    args.report.write_text(report + "\n" + encode_state(base_date, base_stars, budget) + "\n", encoding="utf-8")
     print(f"new={len(new_items)} tracked={len(stars)} gains={len(gains)} baseline={state['date'] if state else 'none'}")
     return 1 if (new_items or gains) else 0
 
 
+def run() -> int:
+    """Run main(); any unexpected error exits 2, never 1 (which means "new items")."""
+    try:
+        return main()
+    except SystemExit:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        fatal(f"::error::gh-trending-monitor crashed: {type(exc).__name__}: {exc}")
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run())

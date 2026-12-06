@@ -17,19 +17,23 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import date, timedelta
 
 TOPICS = ["ai-agents", "agentic-ai", "llm", "mcp-server", "claude-code"]
 NEW_DAYS = 7
 RISING_CREATED_DAYS = 180
 RISING_PUSHED_DAYS = 30
+# Reason: a manual re-run within the week must not reset the baseline, or the
+# next scheduled run would measure gains over a few days instead of a week.
+MIN_REBASE_DAYS = 6
 # Reason: GitHub rejects issue bodies over 65,536 characters; the state block shares
 # the body with the report, so the caller passes whatever the report leaves free.
 ISSUE_BODY_LIMIT = 65536
 STATE_MAX_CHARS = 45000
 TOP_N = 25
 
-_FULL_NAME = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+_FULL_NAME = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 _STATE_RE = re.compile(r"<!-- gh-trending-state: (\{.*?\}) -->", re.DOTALL)
 
 
@@ -48,7 +52,9 @@ def build_queries(today: date, topics: list[str]) -> list[tuple[str, str, str]]:
 def is_safe_full_name(name: str) -> bool:
     """True for a plain ``owner/repo`` name (no markup, spaces or extra slashes)."""
     # Reason: names are interpolated into markdown links and URLs in the issue body.
-    return bool(_FULL_NAME.match(name or "")) and ".." not in name
+    if not isinstance(name, str) or not _FULL_NAME.fullmatch(name):
+        return False
+    return not any(part in (".", "..") for part in name.split("/")) and ".." not in name
 
 
 def clean_description(text: str | None, max_len: int = 100) -> str:
@@ -57,10 +63,12 @@ def clean_description(text: str | None, max_len: int = 100) -> str:
     The result is wrapped in a code span, so GitHub renders no @-mentions,
     #-references, links or HTML inside it.
     """
-    if not text:
+    if not text or not isinstance(text, str):
         return ""
     text = text.replace("`", "").replace("|", "/").replace("<", "").replace(">", "")
-    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text)
+    # Reason: control and format characters (e.g. U+202E) can reorder or hide text.
+    text = "".join(ch for ch in text if unicodedata.category(ch) not in ("Cc", "Cf")).strip()
     if not text:
         return ""
     if len(text) > max_len:
@@ -77,6 +85,9 @@ def merge_items(result_lists: list[list[dict]]) -> dict[str, dict]:
     for items in result_lists:
         for it in items:
             name = it.get("full_name", "")
+            count = it.get("stargazers_count")
+            if not isinstance(count, int) or isinstance(count, bool):
+                continue
             if it.get("fork") or it.get("archived") or not is_safe_full_name(name):
                 continue
             merged[name] = it
@@ -108,15 +119,25 @@ def decode_state(body: str) -> dict | None:
         data = json.loads(match.group(1))
         when = date.fromisoformat(data["date"]).isoformat()
         raw = data["stars"]
-    except (ValueError, KeyError, TypeError):
+    except (ValueError, KeyError, TypeError, RecursionError):
         return None
     if not isinstance(raw, dict):
         return None
     stars = {
         k: v for k, v in raw.items()
-        if is_safe_full_name(k) and isinstance(v, int) and not isinstance(v, bool)
+        if is_safe_full_name(k) and isinstance(v, int) and not isinstance(v, bool) and v >= 0
     }
     return {"date": when, "stars": stars}
+
+
+def next_baseline(today: date, state: dict | None, stars: dict[str, int]) -> tuple[date, dict[str, int]]:
+    """Return the ``(date, stars)`` to store: today's counts, unless the stored
+    baseline is younger than ``MIN_REBASE_DAYS``, in which case it is kept."""
+    if state is not None:
+        when = date.fromisoformat(state["date"])
+        if (today - when).days < MIN_REBASE_DAYS:
+            return when, state["stars"]
+    return today, stars
 
 
 def compute_gains(current: dict[str, int], previous: dict[str, int]) -> list[tuple[str, int]]:
