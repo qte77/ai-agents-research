@@ -3,7 +3,7 @@ title: CC Code-Analysis Tooling Landscape
 purpose: Code-understanding tools that integrate with Claude Code (knowledge graphs, semantic LSP, structural search, repo packers) and cross-harness evidence on grep vs. semantic search.
 status: research
 created: 2026-06-14
-updated: 2026-11-26
+updated: 2026-12-07
 validated_links_on: 2026-11-18
 ---
 
@@ -334,7 +334,7 @@ Cross-ref: cocoindex-code above — the other embeddings-based semantic search t
 
 ## XERJ (xerj-org)
 
-**Repo**: [xerj-org/xerj][xerj] | **Stars**: 21,600 (checked 2026-11-26; GitHub's Trendshift badges label it "#1 Rust Repository of the Day/Week") | **License**: Apache-2.0 | **Version**: v1.0.0-rc.105 (2026-11-23, `gh api` checked 2026-11-26)
+**Repo**: [xerj-org/xerj][xerj] | **Stars**: 25,607 (`gh api` read 2026-12-07; 21,600 on 2026-11-26; GitHub's Trendshift badges label it "#1 Rust Repository of the Day/Week") | **License**: Apache-2.0 | **Version**: v1.0.0-rc.105 (2026-11-23, still the latest release on `gh api` read 2026-12-07)
 
 Local-first, Elasticsearch-API-compatible search engine and MCP server: one Rust binary indexes code, docs, logs, JSONL/CSV and PDFs for BM25 full-text, vector and hybrid search. Its flagship coding-agent use case is **reference coding** — `xerj autoindex` clones and indexes the open-source repos closest to a task so a coding agent reuses how they solved the same problem instead of writing from memory.
 
