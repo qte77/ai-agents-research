@@ -2,8 +2,8 @@
 title: "Agent Observability Methods Analysis"
 purpose: Technical analysis of 21 observability tools in seven categories (five tracing patterns, multi-agent, lightweight) for AI agent behavior.
 created: 2025-08-24
-updated: 2026-12-05
-validated_links_on: 2026-09-24
+updated: 2026-12-07
+validated_links_on: 2026-12-07
 status: assess
 ---
 
@@ -77,7 +77,7 @@ What each agent product or framework documents emitting, as read in its own docs
 |---|---|---|---|---|
 | Claude Code | spans, metrics, logs | own `claude_code.*` spans, a few `gen_ai.*` attributes | traces beta, off by default | [docs][cc-monitor]; [our analysis](../../cc-native/configuration/CC-monitoring-telemetry-analysis.md#span-hierarchy-beta-traces) |
 | Codex CLI | logs, metrics (the page configures log and metric exporters; it names traces only where its auth-header helper lists OTLP/HTTP logs, traces and metrics) | not stated on the page | export opt-in via `[otel]` | [docs][codex-otel] |
-| Gemini CLI | logs, metrics, traces | own `gemini_cli.*`; two `gen_ai.client.*` metrics follow the GenAI conventions | documented | [docs][gemini-otel] |
+| Gemini CLI | logs, metrics, traces | own `gemini_cli.*`; two `gen_ai.client.*` metrics follow the GenAI conventions; span attributes use `gen_ai.*`, detailed trace attributes off by default (`telemetry.traces`) | documented | [docs][gemini-otel] |
 | Pydantic AI | spans per run, model request and tool call; histogram metrics | GenAI conventions 1.37.0 (docs call them experimental) | documented | [docs][pai-logfire] |
 | LangChain, LangGraph | spans, via LangSmith's OTel switch | LangSmith attribute mapping incl. GenAI attributes | documented | [docs][ls-otel] |
 | Strands Agents | traces; metrics on a separate page | GenAI conventions; opt-in variable for the latest | documented | [docs][strands-traces] |
@@ -140,7 +140,7 @@ This pattern uses Python decorators to intercept function calls and capture exec
 
 **Primary Sources**:
 
-- [AgentNeo GitHub Repository](https://github.com/raga-ai-hub/agentneo)
+- [AgentNeo GitHub Repository](https://github.com/raga-ai-hub/RagaAI-Catalyst) (the former `raga-ai-hub/agentneo` repo now redirects to RagaAI Catalyst, read 2026-12-07)
 - [RagaAI Documentation](https://docs.raga.ai/agentneo)
 - [AgentNeo v1.0 Technical Overview](https://medium.com/@asif_rehan/agentneo-v1-0-open-source-monitoring-for-multi-agent-systems-7d2071ddb9e0)
 
@@ -181,10 +181,10 @@ This pattern uses Python decorators to intercept function calls and capture exec
 
 **2026 Updates**:
 
-- **TypeScript Support**: Auto-tracing for Vercel AI SDK, LangChain.js, Mastra, Anthropic SDK, Gemini SDK expanding observability to JavaScript/TypeScript frameworks
+- **TypeScript Support**: auto-tracing for TypeScript agent frameworks, listed as LangChain, LangGraph, Vercel AI SDK, Mastra, VoltAgent, Claude Agent SDK, Cloudflare Agents and Flue ([integrations][mlflow-integrations], read 2026-12-07)
 - **Chat Sessions Tab**: Dedicated view for organizing and analyzing related traces at session level for conversational workflows
 - **OpenTelemetry Metrics**: Exports span-level statistics as OpenTelemetry metrics for enhanced monitoring capabilities
-- **Integration**: 20+ GenAI libraries support including OpenAI, LangChain, LlamaIndex, DSPy, Pydantic AI enabling framework-agnostic observability
+- **Integration**: 40+ LLM and agent libraries and frameworks, including OpenAI, LangChain, LlamaIndex, DSPy and Pydantic AI ([integrations][mlflow-integrations], read 2026-12-07)
 - **Open Source**: 100% FREE with no SaaS costs, providing cost-effective observability for GenAI stack
 
 **Primary Sources**:
@@ -215,9 +215,12 @@ This pattern uses Python decorators to intercept function calls and capture exec
 
 - [Langfuse GitHub Repository](https://github.com/langfuse/langfuse)
 - [Langfuse Changelog](https://langfuse.com/changelog)
-- [Langfuse Tracing Documentation](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)
+- [Langfuse Tracing Documentation](https://langfuse.com/docs/observability/overview)
+- [Langfuse Export to Blob Storage](https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage)
 
 #### Weights & Biases (Weave)
+
+**Status (read 2026-12-07)**: the [Weave docs][weave-docs] now sit on CoreWeave's docs site and name CoreWeave Agent Lens "the successor to Weights & Biases Weave" for agent tracing. The [quickstart][weave-quickstart] still documents `weave.init()`, `@weave.op()` and automatic tracking of OpenAI, Anthropic and other LLM libraries.
 
 **Technical Mechanism**: `weave.init()` with automatic library tracking
 
@@ -230,7 +233,7 @@ This pattern uses Python decorators to intercept function calls and capture exec
 **Primary Sources**:
 
 - [Weights & Biases Weave](https://wandb.ai/site/traces/)
-- [W&B Weave Documentation](https://docs.wandb.ai/guides/track/)
+- [W&B Weave Documentation][weave-docs]
 
 #### Braintrust
 
@@ -253,12 +256,12 @@ This pattern uses Python decorators to intercept function calls and capture exec
 **Technical Mechanism**: Lightweight SDK-based monitoring with minimal performance overhead
 
 - Session replay capabilities for post-execution analysis
-- Cost tracking across 400+ LLM frameworks with claims of 25x cost reduction in fine-tuning
+- Cost tracking (third-party listicles claim 400+ supported LLMs and a 25x fine-tuning cost cut; neither appears in AgentOps' README or docs, so both are unverified)
 - Agent-to-agent communication tracking for multi-agent coordination quality
 - Resource usage monitoring and behavioral deviation detection
 
 **Performance**: 12% overhead (unverified; moderate trade-off between features and performance)
-**Framework Support**: 400+ LLMs with extensive integration ecosystem
+**Framework Support**: the [docs introduction](https://docs.agentops.ai/v2/introduction) lists 10 agent frameworks and 8 LLM providers (read 2026-12-07)
 
 **Primary Sources**:
 
@@ -273,7 +276,7 @@ This pattern routes requests through proxy servers to automatically capture all 
 
 **Technical Mechanism**: Proxy-based middleware architecture using Cloudflare Workers
 
-- Routes requests through `https://oai.helicone.ai/v1`
+- Routes requests through the gateway base URL `https://gateway.helicone.ai`; the docs list `oai.helicone.ai` only as OpenAI's dedicated domain ([gateway docs][helicone-gw], read 2026-12-07)
 - Automatically captures all requests/responses, metadata, latency, and tokens
 - No code changes required beyond URL modification
 
@@ -302,7 +305,7 @@ This pattern leverages the OpenTelemetry standard for vendor-neutral observabili
 
 **2025-2026 Updates**:
 
-- **Continuous Releases**: Active development with versions 12.29.0 (Jan 12, 2026), 12.28.1 (Jan 7, 2026), 12.28.0 (Jan 6, 2026), 12.27.0 (Dec 26, 2025)
+- **Continuous Releases**: latest release `arize-phoenix-v22.1.0`, published 2026-11-26 ([releases](https://github.com/Arize-ai/phoenix/releases), read 2026-12-07)
 - **OpenInference in other tools**: Comet Opik documents reading OpenInference conventions ([Opik docs][opik-otel]) and LangSmith documents an OpenInference attribute mapping when ingesting OTLP ([LangSmith docs][ls-otel]), both read 2026-12-05
 - **Enhanced Features**: Evaluation, versioned datasets, experiments tracking, playground for prompt optimization, prompt management with version control
 - **Framework Support**: Framework-agnostic with extensive support for LlamaIndex, LangChain, Haystack, DSPy, smolagents, and LLM providers (OpenAI, Bedrock, MistralAI, VertexAI)
@@ -393,7 +396,7 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 
 **2025-2026 Updates**:
 
-- **Performance**: Virtually no measurable overhead making it ideal for performance-critical production environments
+- **Performance**: virtually no measurable overhead (unverified; from a third-party comparison, not LangSmith's docs)
 - **OpenTelemetry Support**: Supports OpenTelemetry (OTel) to unify observability stacks across services
 - **Production Grade**: Complete visibility into agent behavior with tracing, real-time monitoring, alerting, and high-level usage insights
 - **Enterprise Adoption**: Proven enterprise deployment with production-grade reliability
@@ -401,7 +404,7 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 **Primary Sources**:
 
 - [LangSmith Observability](https://www.langchain.com/langsmith/observability)
-- [LangSmith Data Export Documentation](https://docs.smith.langchain.com/observability/how_to_guides/data_export)
+- [LangSmith Data Export Documentation](https://docs.langchain.com/langsmith/data-export)
 
 #### Pydantic Logfire
 
@@ -424,7 +427,7 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 **Deployment**:
 
 - Cloud (free tier): `pip install logfire` — zero infrastructure
-- Self-hosted: Enterprise plan required — Kubernetes + Helm + PostgreSQL + Object Storage + Identity Provider (heavier than Opik)
+- Self-hosted: Enterprise plan required — Kubernetes (Helm chart), PostgreSQL (three databases), object storage, managed Redis and a Dex-supported identity provider (heavier than Opik; [overview](https://pydantic.dev/docs/logfire/deploy/self-hosted-deployment/overview/), read 2026-12-07)
 - Local development: Cloud free tier or route to local OTel backend (Phoenix, otel-tui)
 
 **License**: Proprietary SaaS (cloud), Enterprise license (self-hosted)
@@ -436,8 +439,8 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 **Primary Sources**:
 
 - [Pydantic Logfire Documentation](https://logfire.pydantic.dev/)
-- [PydanticAI Logfire Integration](https://ai.pydantic.dev/logfire/)
-- [Logfire Self-Hosted Overview](https://logfire.pydantic.dev/docs/reference/self-hosted/overview/)
+- [PydanticAI Logfire Integration][pai-logfire]
+- [Logfire Self-Hosted Overview](https://pydantic.dev/docs/logfire/deploy/self-hosted-deployment/overview/)
 - [Logfire Self-Hosting Announcement](https://pydantic.dev/articles/logfire-self-hosting-announcement)
 
 ### 5. Specialized Approaches Pattern
@@ -445,6 +448,8 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 This pattern uses domain-specific methods for particular use cases.
 
 #### Neptune.ai
+
+**Status (read 2026-12-07)**: Neptune's [transition hub][neptune-transition] says it agreed to be acquired by OpenAI, "subject to closing conditions", and that the hosted (SaaS) service shut down on 2026-03-05, with remaining hosted data deleted. Its Helm and container image repositories were to be deleted on 2026-03-08; self-hosted customers are handled individually. The section below describes the product as it was and is kept for the pattern only.
 
 **Technical Mechanism**: SDK-based fault-tolerant data ingestion
 
@@ -573,7 +578,7 @@ This emerging pattern addresses the specific challenges of distributed multi-age
 **Primary Sources**:
 
 - [otel-tui GitHub Repository](https://github.com/ymtdzzz/otel-tui)
-- [PydanticAI Alternative OTel Backends](https://ai.pydantic.dev/logfire/#using-opentelemetry)
+- [PydanticAI Alternative OTel Backends](https://pydantic.dev/docs/ai/integrations/logfire/#using-opentelemetry)
 
 #### AgentCanvas
 
@@ -673,6 +678,8 @@ Design-stance sources: [ai-that-works ep. #64, "agent observability" (2026-07-07
 
 Logfire MCP sources (read 2026-12-04): [remote MCP server guide][lf-mcp-docs] (endpoints, auth, tool families, read-only admin option), [pydantic/logfire-mcp][lf-mcp-repo] (archived stdio server, MIT, v0.9.0 2026-07-13, `gh api`) and the [coding-harness tracing article][lf-harness] (2026-11-13).
 
+Refresh sources (read 2026-12-07, plan 0023 N187): [Helicone gateway docs][helicone-gw], [Neptune transition hub][neptune-transition], Phoenix and RagaAI Catalyst repos (`gh api`), [Weave docs][weave-docs] and [quickstart][weave-quickstart], [MLflow integrations][mlflow-integrations], [Gemini CLI telemetry][gemini-otel], AgentOps docs, and the moved Langfuse, LangSmith and Logfire pages.
+
 OpenTelemetry and usage sources (all read 2026-12-05):
 
 - GenAI conventions: [semantic-conventions-genai repo and v0.1.0 release][semconv-genai], [core semantic-conventions releases][semconv-core], [OpenTelemetry blog on agent observability (2025)][otel-blog], [Kaggle agents white paper][kaggle-agents], [issue #2664][otel-2664], [OpenTelemetry document status levels][otel-status].
@@ -699,7 +706,7 @@ OpenTelemetry and usage sources (all read 2026-12-05):
 [lc-survey]: https://www.langchain.com/state-of-agent-engineering
 [dd-blog]: https://www.datadoghq.com/blog/llm-otel-semantic-convention/
 [pai-logfire]: https://pydantic.dev/docs/ai/integrations/logfire/
-[gemini-otel]: https://google-gemini.github.io/gemini-cli/docs/cli/telemetry.html
+[gemini-otel]: https://geminicli.com/docs/cli/telemetry/
 [codex-otel]: https://learn.chatgpt.com/docs/config-file/config-advanced
 [strands-traces]: https://strandsagents.com/latest/documentation/docs/user-guide/observability-evaluation/traces/
 [maf-obs]: https://learn.microsoft.com/en-us/agent-framework/agents/observability
@@ -717,3 +724,7 @@ OpenTelemetry and usage sources (all read 2026-12-05):
 [olit-repo]: https://github.com/openlit/openlit
 [otel-contrib]: https://github.com/open-telemetry/opentelemetry-python-contrib
 [langtrace-repo]: https://github.com/Scale3-Labs/langtrace
+[neptune-transition]: https://docs.neptune.ai/transition_hub
+[weave-docs]: https://docs.coreweave.com/weave
+[weave-quickstart]: https://docs.coreweave.com/products/wandb/weave/quickstart
+[mlflow-integrations]: https://mlflow.org/docs/latest/genai/tracing/integrations/
