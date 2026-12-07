@@ -108,7 +108,7 @@ DAST is defined above in this section; the table covers only tools with a docume
 | Tool | AI / agent surface (documented) | Status and licence |
 |---|---|---|
 | OWASP ZAP | The ZAP MCP add-on lets AI assistants run spiders and active scans and read alerts; the [announcement][zap-mcp] (Bennetts, 2026-04-02) lists tools for contexts, spiders, active scans and reports, plus read-only resources and two scan prompts, and says authenticating to target apps is not supported yet | The post labels it alpha. The [add-on page][zap-mcp-addon] shows no status label, and the add-on's [changelog][zap-mcp-changelog] lists releases 0.1.0 (2026-05-21) to 0.5.0 (2026-12-02), so treat the interface as still changing. ZAP is Apache-2.0 (`gh api` read 2026-12-07) |
-| Burp Suite (PortSwigger) | [AI features][burp-ai]: agentic testing in Professional (Burp AT), AI assistance for scanning and authentication workflows in Burp Suite DAST (Burp AI). The page does not mention MCP | The page shows no beta label (read 2026-12-07), though a separate DAST page seen in search says limited-access beta. Commercial |
+| Burp Suite (PortSwigger) | [AI features][burp-ai]: agentic testing in Professional (Burp AT), AI assistance for scanning and authentication workflows in Burp Suite DAST (Burp AI). The page does not mention MCP | The AI-features page shows no beta label, but the [Burp AI page][burp-ai-beta] says Burp AT is in public beta for Professional users (both read 2026-12-07). Commercial |
 | Burp MCP server | PortSwigger's own [extension][burp-mcp] connects Burp to MCP clients (Streamable HTTP, SSE and a stdio proxy; auto-install for Claude Desktop) | GPL-3.0, 31 stars, no GitHub release, last push 2026-11-05 (`gh api` read 2026-12-07); small adoption, so a pointer, not a recommendation |
 
 **Code-to-cloud platform: Wiz.** Wiz has been part of Google Cloud since 2026-03-11, when
@@ -139,9 +139,10 @@ like the vendors above it is listed, not benchmarked.
 
 **Wiz and its peers.** Cloud-native application protection platform (CNAPP) is the category for suites that
 combine cloud posture management, workload protection and code security; application security posture
-management (ASPM) ties code findings to what runs. The table compares Wiz with three CNAPP vendors on what bears
+management (ASPM) ties code findings to what runs. The table compares Wiz with three cloud security suites on what bears
 on AI coding agents. Peers were chosen as large suites with first-party documentation on these
-points; adoption was not measured here, so the choice is ours. Each cell reflects only the page named; "not
+points; adoption was not measured here, so the choice is ours. Microsoft ([overview][mdc-intro]) and CrowdStrike
+([platform page][cs-cloud]) call their products a CNAPP; the Cortex 2.3 post does not use the term. Each cell reflects only the page named; "not
 documented" means that page is silent, not that the capability is absent.
 
 | | Wiz (read 2026-12-04) | Palo Alto Cortex Cloud | Microsoft Defender for Cloud | CrowdStrike Falcon Cloud Security |
@@ -388,7 +389,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Black Duck: Gartner MQ for AST][bd-mq-ast] | Report title and date, 16 evaluated vendors, Black Duck's own placement claim (read 2026-11-29) |
 | OpenText: Gartner MQ for AST (opentext.com, not link-checked) | OpenText's own Leader claim (read 2026-11-29) |
 | [Veracode Fix][veracode-fix] · [Snyk Agent Fix][snyk-fix] · [SonarQube AI CodeFix][sonar-codefix] · [Semgrep Multimodal][semgrep-ai] | AI autofix, vendor docs (read 2026-11-29) |
-| [ZAP MCP add-on][zap-mcp] · [add-on page][zap-mcp-addon] · [changelog][zap-mcp-changelog] · [Burp AI features][burp-ai] · [Burp MCP server][burp-mcp] | AI in DAST, first-party (read 2026-11-29; refreshed 2026-12-07) |
+| [ZAP MCP add-on][zap-mcp] · [add-on page][zap-mcp-addon] · [changelog][zap-mcp-changelog] · [Burp AI features][burp-ai] · [Burp AI][burp-ai-beta] · [Burp MCP server][burp-mcp] | AI in DAST, first-party (read 2026-11-29; refreshed 2026-12-07) |
 | [Cortex Cloud 2.3 post][cortex-23] · [Cortex MCP server docs][cortex-mcp] · [Defender for Cloud overview][mdc-intro] · [Defender AI-SPM][mdc-ai] · [Falcon Cloud Security][cs-cloud] · [falcon-mcp][falcon-mcp] | Wiz peer comparison: code-to-cloud, MCP, AI posture (read 2026-12-07) |
 | [Joern repo][joern-gh] · [Joern docs][joern-docs] · [joern.io][joern-site] | Code property graph platform: licence, stars, release, languages (read 2026-12-07) |
 | [OWASP solution taxonomy][owasp-tax] · [solutions initiative][owasp-init] | Vendor-description directory; no stated vetting |
@@ -450,6 +451,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [zap-mcp-addon]: https://www.zaproxy.org/docs/desktop/addons/mcp-integration/
 [zap-mcp-changelog]: https://github.com/zaproxy/zap-extensions/blob/main/addOns/mcp/CHANGELOG.md
 [burp-mcp]: https://github.com/PortSwigger/mcp-server
+[burp-ai-beta]: https://portswigger.net/burp/ai
 [cortex-23]: https://www.paloaltonetworks.com/blog/cloud-security/cortex-cloud-2-3-advancing-autonomous-cloud-defense
 [cortex-mcp]: https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/cortex-mcp-server/install-the-cortex-mcp-server.md
 [mdc-intro]: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
