@@ -1,0 +1,1 @@
+- docs(code-analysis): add comparison of Wiz with three cloud security suites, DAST table (ZAP, Burp, Burp MCP), Joern code property graph entry; refresh stars, versions and ZAP MCP add-on status (N185a)

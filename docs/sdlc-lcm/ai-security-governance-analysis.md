@@ -1,14 +1,15 @@
 ---
 title: "AI Security & Governance Frameworks Analysis"
-purpose: Analysis of four AI security and governance frameworks (NIST AI RMF, EU AI Act, OWASP LLM Top 10, ISO 42001) applicable to multi-agent systems.
+purpose: Analysis of AI security and governance frameworks (MAESTRO, MITRE ATLAS, NIST AI RMF, ISO 42001/23894) plus the EU AI Act regulation text and SOC 2 touchpoints, applicable to multi-agent systems.
 created: 2026-03-01
-updated: 2026-11-26
-validated_links_on: 2026-11-12
+updated: 2026-12-07
+validated_links_on: 2026-12-07
 status: assess
 ---
 
-Analysis of four frameworks applicable to the Agents-eval multi-agent evaluation
-system (PydanticAI-based MAS evaluating academic papers via LLM providers).
+Analysis of four frameworks (overview below), plus the EU AI Act regulation text
+(section 5) and SOC 2 touchpoints (section 6), applicable to the Agents-eval multi-agent
+evaluation system (PydanticAI-based MAS evaluating academic papers via LLM providers).
 
 **Category**: Research / Informational
 **Authority**: [Security policy](https://github.com/qte77/ai-agents-research/security/policy) for CVE status;
@@ -73,10 +74,16 @@ ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems) extends
 the ATT&CK methodology to AI/ML systems. Uses the same Tactics → Techniques →
 Procedures hierarchy with `AML.Txxxx` technique IDs.
 
-**Tactics** cover the full ML attack lifecycle: Reconnaissance, Resource
-Development, Initial Access, Execution, Persistence, Defense Evasion, Discovery,
-Collection, ML Attack Staging, Exfiltration, Impact, Credential Access, Privilege
-Escalation, and Agentic Behaviors (2024-2025 addition).
+**Tactics** cover the full AI attack lifecycle. ATLAS data v5.6.0 (release v2026.11,
+read 2026-12-07 from the [ATLAS data repository][atlas-data]) lists 16 tactics:
+Reconnaissance, Resource Development, Initial Access, AI Model Access, Execution,
+Persistence, Privilege Escalation, Defense Evasion, Credential Access, Discovery, Lateral
+Movement, Collection, AI Attack Staging, Command and Control, Exfiltration and Impact.
+There is no tactic named "Agentic Behaviors"; agent-specific coverage appears as
+techniques (for example AML.T0053 AI Agent Tool Invocation, AML.T0080 AI Agent Context
+Poisoning, AML.T0110 AI Agent Tool Poisoning). Technique IDs and names below were
+checked against that data file; descriptions in the right-hand columns are this
+corpus's reading, not ATLAS text.
 
 ### Key Techniques for Multi-Agent Systems
 
@@ -84,11 +91,12 @@ Escalation, and Agentic Behaviors (2024-2025 addition).
 | --- | --- | --- |
 | AML.T0051 | LLM Prompt Injection | One agent's output becomes another's prompt — injection propagates across the agent graph; attack/defense taxonomy: [vulnerability landscape](agentic-ai-vulnerability-landscape.md#prompt-injection-attacks-and-defenses) |
 | AML.T0054 | LLM Jailbreak | Bypassing safety guardrails on individual agents corrupts downstream reasoning |
-| AML.T0056 | Meta-Prompt Extraction | Recovering agent system prompts reveals orchestration logic and trust assumptions |
-| AML.T0040 | ML Supply Chain Compromise | Compromising agent frameworks (PydanticAI), tool registries (MCP), or model weights |
+| AML.T0056 | Extract LLM System Prompt | Recovering agent system prompts reveals orchestration logic and trust assumptions |
+| AML.T0010 | AI Supply Chain Compromise | Compromising agent frameworks (PydanticAI), tool registries (MCP), or model weights (sub-techniques include AML.T0010.005 AI Agent Tool) |
 | AML.T0043 | Craft Adversarial Data | Poisoning evaluation datasets to corrupt benchmark integrity |
-| AML.T0024 | Exfiltration via ML Inference API | Using agent output channels to exfiltrate sensitive data extracted during inference |
-| AML.T0096 | AI Service API Abuse | Credential theft, cost amplification, rate limit bypass on LLM provider APIs |
+| AML.T0024 | Exfiltration via AI Inference API | Inference-API access used to extract private information (ATLAS sub-techniques: training-data membership inference, model inversion, model extraction) |
+| AML.T0096 | AI Service API | Adversary command-and-control channel hidden in normal AI-service API traffic (a Command and Control technique in ATLAS) |
+| AML.T0098 | AI Agent Tool Credential Harvesting | Agent tools used to collect credentials from the sources they connect to |
 
 ### Agentic AI Attack Surfaces (2024-2025)
 
@@ -116,10 +124,10 @@ ATLAS expanded to cover AI agents that take autonomous actions:
 | --- | --- | --- |
 | PydanticAI agents | AML.T0051, AML.T0054 | System prompts overridden via injected inputs in evaluation datasets |
 | PeerRead dataset ingestion | AML.T0043 | Poisoned papers skew evaluation metrics |
-| Tool registry / function calls | Agentic Behaviors | Evaluation tools (file I/O, HTTP) are attack surfaces if scope is unbounded |
-| API credentials | AML.T0096 | Prompt injection could exfiltrate keys via agent outputs or logs |
-| Agent graph orchestration | AML.T0056 | Compromised evaluation agent corrupts downstream assessments |
-| Trace/artifact collection | AML.T0024 | Execution traces may contain sensitive model outputs |
+| Tool registry / function calls | AML.T0053 | Evaluation tools (file I/O, HTTP) are attack surfaces if scope is unbounded |
+| API credentials | AML.T0098 | Prompt injection could harvest keys via agent tools, outputs or logs |
+| Agent graph orchestration | AML.T0080 | Compromised evaluation agent corrupts downstream assessments |
+| Trace/artifact collection | AML.T0024 | Inference-API outputs retained in traces may leak training-data or model information |
 
 ### How ATLAS Complements MAESTRO
 
@@ -151,19 +159,21 @@ functions applied continuously throughout the AI lifecycle.
 #### GOVERN — Culture, Policies, Accountability
 
 Establishes organizational structures that enable risk management. Without
-governance, Map/Measure/Manage are ad hoc.
+governance, Map/Measure/Manage are ad hoc. Category titles below were checked against
+the [NIST AI RMF Playbook][nist-playbook] (read 2026-12-07).
 
 | Category | Description |
 | --- | --- |
-| GOVERN 1 | Policies, processes, procedures for AI risk management |
-| GOVERN 2 | Accountability structures and roles defined |
-| GOVERN 4 | Teams trained and resourced |
-| GOVERN 5 | Stakeholder feedback and organizational learning |
-| GOVERN 6 | Responsible disclosure provisions |
+| GOVERN 1 | Policies and practices for mapping, measuring and managing AI risk in place and implemented (1.5 planned monitoring and review; 1.6 AI system inventory) |
+| GOVERN 2 | Accountability structures: documented roles, AI risk training, executive responsibility |
+| GOVERN 3 | Workforce diversity, equity, inclusion and accessibility; human roles and oversight defined (3.2) |
+| GOVERN 4 | Risk-aware organizational culture (red-teaming, impact documentation, incident sharing) |
+| GOVERN 5 | Engagement with relevant AI actors and feedback processes |
+| GOVERN 6 | Policies for third-party software, data and supply-chain risk |
 
 **MAS application**: Define risk appetite for evaluation confidence thresholds;
-assign risk owner; review LLM provider API terms; establish disclosure process
-for evaluation errors.
+assign risk owner; review LLM provider API terms (GOVERN 6); document how
+evaluation errors are communicated (GOVERN 4).
 
 #### MAP — Context, Risk Identification, Categorization
 
@@ -172,10 +182,11 @@ before measurement begins.
 
 | Category | Description |
 | --- | --- |
-| MAP 1 | Context established (purpose, deployment, stakeholders) |
-| MAP 2 | Scientific knowledge supporting risk decisions documented |
-| MAP 3 | Risks to individuals, groups, society identified |
-| MAP 5 | Likelihood and magnitude of impacts characterized |
+| MAP 1 | Context established and understood (purpose, deployment, stakeholders; 1.6 requirements and socio-technical impact) |
+| MAP 2 | Categorization of the AI system (task, knowledge limits, test and validation considerations) |
+| MAP 3 | Capabilities, targeted usage, benefits and costs understood (incl. 3.5 human oversight processes) |
+| MAP 4 | Risks and benefits mapped for all components, including third-party software and data |
+| MAP 5 | Impacts to individuals, groups, communities and society characterized (5.1 likelihood and magnitude) |
 
 **MAS application**: Document intended use vs foreseeable misuse; catalog AI
 supply chain (PydanticAI, LLM APIs, PeerRead); identify stakeholder impact
@@ -188,10 +199,10 @@ converting subjective awareness into evidence-based understanding.
 
 | Category | Description |
 | --- | --- |
-| MEASURE 1 | Measurement approaches identified and applied |
-| MEASURE 2 | Risks analyzed, assessed, ranked, tracked |
-| MEASURE 3 | Risks tracked over time |
-| MEASURE 4 | Results documented and communicated |
+| MEASURE 1 | Appropriate methods and metrics identified and applied |
+| MEASURE 2 | AI systems evaluated for trustworthy characteristics (2.5 validity and reliability, 2.6 safety, 2.7 security and resilience, 2.10 privacy, 2.11 fairness and bias) |
+| MEASURE 3 | Mechanisms for tracking identified AI risks over time |
+| MEASURE 4 | Feedback on the efficacy of measurement gathered and assessed |
 
 **Trustworthiness characteristics**: Accuracy/reliability, explainability,
 fairness/bias, privacy, safety, security/resilience, transparency, accountability.
@@ -206,10 +217,10 @@ Implements risk treatment decisions and establishes response processes.
 
 | Category | Description |
 | --- | --- |
-| MANAGE 1 | Risk treatment plan established |
-| MANAGE 2 | Strategies planned, implemented, documented |
-| MANAGE 3 | Risks tracked and managed over time |
-| MANAGE 4 | Treatment impacts documented |
+| MANAGE 1 | AI risks prioritized, responded to and managed |
+| MANAGE 2 | Strategies to maximize benefits and minimize harms planned and documented (2.4 mechanisms to deactivate misbehaving systems) |
+| MANAGE 3 | Third-party risks and benefits managed |
+| MANAGE 4 | Risk treatments, response, recovery and communication documented and monitored (4.1 post-deployment monitoring) |
 
 **Treatment options**: Avoid, Mitigate, Transfer, Accept (with documented rationale).
 
@@ -256,16 +267,16 @@ High-Level Structure (Annex SL), enabling integration with ISO 27001, ISO 9001.
 | 9 | Performance Evaluation | Monitoring, internal audit, management review |
 | 10 | Improvement | Corrective action, continual improvement |
 
-**Annex A controls** — 38 controls across 8 domains:
-
-| Domain | Key Controls |
-| --- | --- |
-| A.2 Policies | AI policy, role-specific policies |
-| A.5 Impact Assessment | AI system impact assessment process |
-| A.6 AI Lifecycle | Specification, data, design, testing, deployment, monitoring, decommissioning |
-| A.7 Responsible AI | Transparency, explainability, fairness, accountability, privacy, safety |
-| A.8 Third Parties | Supplier assessment, contractual obligations |
-| A.9 Documentation | Technical documentation, model cards |
+**Annex A controls**: not read in the published standard. The ISO/IEC 42001 text is paywalled, and
+the ISO catalogue page returned HTTP 403 to both a plain fetch and a headless-browser fetch
+(2026-12-07). The nearest free source is the Microsoft-provided [AI RMF to ISO/IEC 42001
+crosswalk][nist-42001-xwalk] that NIST hosts (read 2026-12-07). It maps the final draft (FDIS), is
+dated 23 May 2023 and numbers the controls B.x.y. Its control titles include an AI system impact
+assessment process and its documentation (B.5.2 to B.5.5), AI system verification and validation
+(B.6.2.4), acquisition, quality, provenance and preparation of data (B.7.3 to B.7.6), and
+allocating responsibilities, suppliers and customers (B.10.2 to B.10.4). The published standard's
+numbering may differ from the draft's, so this doc names ISO 42001 controls by topic, not by ID;
+check a purchased copy before citing an ID.
 
 ### ISO 23894 — AI Risk Management Guidance
 
@@ -310,17 +321,17 @@ requires. ISO 23894 answers "how do we identify AI risks?"; ISO 42001 answers
 
 ### Applicability to Agents-eval (ISO)
 
-**Highest-priority ISO 42001 controls**:
+**Highest-priority ISO 42001 control topics** (named by topic; IDs not checked, see above):
 
-- **A.5 Impact Assessment**: Evaluation outputs influence research decisions —
+- **AI system impact assessment**: Evaluation outputs influence research decisions —
   requires documented impact assessment
-- **A.6.2 Data for AI Systems**: PeerRead dataset provenance, quality, and bias
+- **Data quality and provenance**: PeerRead dataset provenance, quality, and bias
   assessment
-- **A.6.4 Verification and Validation**: Multi-agent evaluation accuracy
+- **AI system verification and validation**: Multi-agent evaluation accuracy
   validated against ground truth
-- **A.7.4 Bias and Fairness**: LLM judges inherit training data biases —
+- **Bias and fairness** (topic only; no matching control title read): LLM judges inherit training data biases —
   requires bias testing
-- **A.8 Third Parties**: LLM API providers require supplier assessment
+- **Suppliers**: LLM API providers require supplier assessment
 
 **Highest-priority ISO 23894 risks**:
 
@@ -332,9 +343,130 @@ requires. ISO 23894 answers "how do we identify AI risks?"; ISO 42001 answers
 | Agent coordination failures | MEDIUM | MEDIUM | Pydantic schema enforcement, circuit breakers |
 | Over-reliance by downstream users | MEDIUM | HIGH | Limitation documentation, confidence indicators |
 
+## 5. EU AI Act (Regulation (EU) 2024/1689)
+
+**Sources**: the regulation as published in the Official Journal (12.7.2024) and the amending
+[Regulation (EU) 2026/1744][eu-omnibus] ("Digital Omnibus on AI", OJ 24.7.2026), both read in full text
+on EUR-Lex on 2026-12-07; the Commission's [AI Act policy page][ec-ai-act] for status. I read the
+original text and the amending act separately, not a consolidated version, so check Article 113
+against a consolidated text before relying on it. Evidence level: documented (law text);
+the "for agents" readings are this corpus's own interpretation, not legal advice.
+
+**Agents are not a category.** The 2024/1689 text contains no occurrence of "agentic" or "AI agent"
+(searched the full text, read 2026-12-07). Obligations attach to the role (provider, deployer,
+Article 3(3) and 3(4)) and to the classification of the AI system or model.
+
+### Risk tiers and application dates (as amended)
+
+| Tier | Key articles | Applies from |
+| --- | --- | --- |
+| Prohibited practices | Art. 5(1) (manipulation, exploiting vulnerabilities, social scoring, untargeted face scraping, emotion inference at work or school, and others); fines up to EUR 35 000 000 or 7 % of worldwide turnover, whichever is higher (Art. 99(3)) | 2 Feb 2025 (Art. 113 third paragraph, point (a)); two new prohibitions, points (ba) and (bb) on non-consensual intimate or child-abuse material generation, from 2 Dec 2026 |
+| AI literacy | Art. 4 (providers and deployers support staff AI literacy) | 2 Feb 2025 (Chapters I and II); Art. 4 replaced by 2026/1744 (measures to support literacy, no guarantee of any individual's level) |
+| Transparency | Art. 50 (below); fines up to EUR 15 000 000 or 3 % (Art. 99(4)(g)) | 2 Aug 2026 (Art. 113 second paragraph, general date) |
+| General-purpose AI (GPAI) models | Arts. 51 to 55 (below) | 2 Aug 2025 (Chapter V, Art. 113(b)); models placed on the market before that date: 2 Aug 2027 (Art. 111(3)) |
+| High-risk, Annex III use cases | Art. 6(2) and Annex III; Chapter III Sections 1 to 3 | 2 Dec 2027 (was 2 Aug 2026) |
+| High-risk, Annex I products | Art. 6(1); Chapter III Sections 1 to 3 | 2 Aug 2028 (was 2 Aug 2027) |
+
+### Article 50 transparency (relevant to agents that talk to people or generate content)
+
+- **50(1), providers**: design AI systems that interact directly with people so the person is told it is
+  an AI system, unless obvious to a reasonably well-informed person. A user-facing agent falls here
+  (our reading).
+- **50(2), providers**: outputs of systems generating synthetic audio, image, video or text must be marked
+  in a machine-readable format and be detectable as artificially generated, as far as technically
+  feasible; exempt where the system only assists standard editing or does not substantially alter the
+  input. Providers of generative systems already on the market before 2 Aug 2026 must comply by
+  2 Dec 2026 (new Art. 111(4), added by 2026/1744).
+- **50(3), 50(4), deployers**: inform people exposed to emotion recognition or biometric categorisation;
+  disclose deepfakes; disclose AI-generated text published to inform the public on matters of public
+  interest, unless a human reviewed it and someone holds editorial responsibility.
+- **50(5)**: information is given at the latest at first interaction or exposure, in an accessible form.
+  **50(7)** (as replaced by 2026/1744): the Commission encourages codes of practice on marking and
+  labelling and assesses whether adhering to one is adequate for 50(2) and 50(4).
+- The application date was not moved: 2026/1744 amends Art. 113 points (a), (c) and a new (d), not the
+  general 2 Aug 2026 date.
+
+### GPAI model obligations (apply to the model provider, not to an agent built on an API)
+
+- **Art. 51**: a GPAI model is classified as having systemic risk on high-impact capabilities or a
+  Commission decision; presumed when cumulative training compute exceeds 10^25 floating-point
+  operations (51(2); the EUR-Lex text renders the exponent as plain "1025" in text extraction).
+- **Art. 53(1)**: providers keep technical documentation (a), give downstream AI-system providers
+  information on capabilities and limits (b), keep a copyright-compliance policy (c) and publish a
+  training-content summary (d). 53(2) exempts free and open-source models from (a) and (b) only if
+  they are not systemic-risk models.
+- **Art. 55(1)**: systemic-risk providers additionally evaluate with adversarial testing (a), assess and
+  mitigate systemic risk (b), report serious incidents (c) and ensure cybersecurity (d).
+- Our reading: a team that only calls a third-party model through an API is normally a downstream
+  provider or deployer, and receives the model provider's Art. 53(1)(b) documentation. Fines on GPAI
+  providers are in Art. 101 (up to 3 % or EUR 15 000 000); Art. 113(b) excepts Art. 101 from the 2025
+  date, so on our reading of that article it applies from the general 2 Aug 2026 date.
+
+### High-risk obligations relevant to agents
+
+- **Classification**: Annex III areas include employment and workers' management, education and
+  vocational training, and access to essential services (Annex III points 3 to 5). Art. 6(3) lets an
+  Annex III system escape high-risk status when it only does a narrow procedural or preparatory task
+  or improves a prior human result, but never when it profiles natural persons.
+- **Becoming a provider**: under Art. 25(1) a deployer or other party takes on provider obligations when
+  it substantially modifies a high-risk system or changes a system's intended purpose so that it becomes
+  high-risk. Repurposing a general agent for an Annex III use is the exposure (our reading).
+- **Deployer duties (Art. 26)**: human oversight by competent, trained, authorised staff (26(2)); relevant
+  and representative input data where the deployer controls it (26(4)); monitoring and suspension on
+  risk (26(5)); keeping automatically generated logs under its control for at least six months (26(6));
+  informing workers before workplace use (26(7)); informing people subject to Annex III decisions
+  (26(11)). Fundamental-rights impact assessment (Art. 27) applies only to certain deployers (public
+  bodies, private entities providing public services, and some Annex III point 5 uses).
+  Fines for deployer breaches: up to EUR 15 000 000 or 3 % (Art. 99(4)(e)); for SMEs the lower amount
+  applies (Art. 99(6)).
+
+### Have the dates moved? Status of the Digital Omnibus on AI
+
+- **Adopted, in force.** Regulation (EU) 2026/1744 of 8 July 2026, published in OJ L on 24.7.2026,
+  enters into force on the third day after publication (Art. 4 of that act); the Commission's policy
+  page gives 27 July 2026 and states the Omnibus was adopted and is in force (page last updated
+  27 Nov 2026, read 2026-12-07). The Commission proposed it on 19 Nov 2025 and the page records political
+  agreement on 7 May 2026.
+- **What moved**: Chapter III Sections 1 to 3 (high-risk classification, requirements, provider and
+  deployer duties) from 2 Aug 2026 and 2 Aug 2027 to 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I);
+  Article 6(5) is excepted from the postponement.
+- **What did not move**: the general 2 Aug 2026 date and so Art. 50; GPAI obligations from 2 Aug 2025.
+- Watch: the Commission page says the 2 Dec 2026 prohibitions were added by the Omnibus; later changes
+  after the read date are not covered.
+
+## 6. SOC 2 (AICPA Trust Services Criteria)
+
+**Sources**: AICPA and CIMA pages read 2026-12-07 ([TSC resource page][aicpa-tsc], [SOC suite page][aicpa-soc],
+[AICPA and AIUC release][aicpa-aiuc]). Evidence level: documented for what the AICPA pages say;
+the agent-control mapping below is this corpus's own, not AICPA guidance.
+
+- **What a SOC 2 is**: an examination by a licensed CPA under the AICPA attestation standards of controls
+  at a service organization relevant to security, availability, processing integrity, confidentiality
+  or privacy, ending in an auditor's report on those controls (the pages read do not describe the report
+  types); the joint engagement below renews annually (AICPA and AIUC release).
+- **Criteria text not read**: the criteria are the "2017 Trust Services Criteria (With Revised Points of
+  Focus - 2022)"; the PDF sits behind a free AICPA account login, so the criteria group titles were
+  not read at source. The common-criteria series names used below (CC6 logical access, CC7 system
+  operations, CC8 change management) are unverified here.
+- **AI-specific AICPA material**: the pages read contain no AI-specific Trust Services Criteria. On
+  19 Oct 2026 the AICPA announced, with the Artificial Intelligence Underwriting Company (AIUC), a joint
+  engagement combining a SOC 2 examination with AIUC-1 certification (described by the two
+  organizations as a standard for AI agent safety, security and reliability, with quarterly technical
+  retesting); several CPA firms already offer it and a full launch is expected in early 2027. The release
+  does not say the Trust Services Criteria changed. On 16 Nov 2026 the AICPA posted
+  [exposure drafts][aicpa-ed] of proposed 2027 SOC 2 criteria; their text sits behind the same login and
+  was not read, so whether they address AI is unknown.
+- **Our mapping, what an auditor would likely probe on an agent deployment** (unverified against the
+  criteria text): scoped agent identities, tool credentials and MCP authentication (logical access,
+  CC6); tool-call logging, anomaly monitoring and incident response (system operations, CC7);
+  reviewed and versioned changes to prompts, model versions and tool configurations (change
+  management, CC8); data sent to LLM providers (confidentiality); output correctness checks
+  (processing integrity); and the LLM provider as a subservice organization.
+
 ## Cross-Framework Mapping
 
-How the four frameworks relate to each other:
+How the four frameworks relate to each other (this corpus's own reading, not a published
+crosswalk):
 
 ```text
 MITRE ATLAS (attack taxonomy — what adversaries do)
@@ -354,15 +486,22 @@ ISO 42001 + 23894 (certifiable management system + risk methodology)
 
 ### Unified Mapping Table
 
-| Concern | ATLAS Technique | MAESTRO Layer | NIST Function | ISO Control |
-| --- | --- | --- | --- | --- |
-| Prompt injection | AML.T0051 | L1 Model | MEASURE 2.6 | A.7.3 |
-| API credential theft | AML.T0096 | L3 Integration | GOVERN 1.5 | A.8 |
-| Log data leakage | AML.T0024 | L4 Monitoring | MAP 3 | A.7.5 |
-| Resource exhaustion | — | L5 Execution | MANAGE 2 | A.6.6 |
-| Supply chain compromise | AML.T0040 | L6 Environment | MAP 1.6 | A.8 |
-| Agent hijacking | AML.T0056 | L7 Orchestration | MEASURE 2.6 | A.6.4 |
-| Evaluation bias | AML.T0043 | L2 Agent Logic | MEASURE 2.5 | A.7.4 |
+**This table is the corpus's own mapping, not a first-party crosswalk.** ATLAS IDs and NIST
+IDs were checked against their sources (read 2026-12-07). ISO 42001 has no column: its published
+control IDs could not be read (paywalled, see section 4). NIST publishes [crosswalks][nist-crosswalks] to other frameworks, among them
+NIST AI RMF to ISO/IEC 42001 (listed as provided by Microsoft, undated) and ISO/IEC 23894 and
+NIST AI RMF (INCITS/AI, 14 Aug 2025); the page lists none for MITRE ATLAS or MAESTRO. The
+ISO 42001 crosswalk is not NIST-authored and maps the 2023 draft (section 4).
+
+| Concern | ATLAS Technique | MAESTRO Layer | NIST Function |
+| --- | --- | --- | --- |
+| Prompt injection | AML.T0051 | L1 Model | MEASURE 2.7 |
+| API credential theft | AML.T0098 | L3 Integration | MEASURE 2.7 |
+| Log data leakage | AML.T0024 | L4 Monitoring | MEASURE 2.10 |
+| Resource exhaustion | — | L5 Execution | MANAGE 2 |
+| Supply chain compromise | AML.T0010 | L6 Environment | MAP 4.1 |
+| Agent hijacking | AML.T0110 | L7 Orchestration | MEASURE 2.7 |
+| Evaluation bias | AML.T0043 | L2 Agent Logic | MEASURE 2.5, 2.11 |
 
 ### Reward-Integrity Instrumentation (BenchShield)
 
@@ -424,9 +563,9 @@ The frameworks above model threats; [AgentSeal](https://github.com/getagentseal/
 
 | Command | What it does | Maps to (this doc) |
 | --- | --- | --- |
-| `guard` | Offline scan of agent configs (skills, MCP) across 28+ agents for dangerous patterns | Supply chain — AML.T0040 / MAESTRO L6 |
+| `guard` | Offline scan of agent configs (skills, MCP) across 28+ agents for dangerous patterns | Supply chain — AML.T0010 / MAESTRO L6 |
 | `scan` | Tests system prompts against 225+ adversarial probes | Prompt injection / jailbreak — AML.T0051, AML.T0054 / MAESTRO L1 |
-| `scan-mcp` | Audits live MCP servers for tool-description poisoning | Agent hijacking / tool poisoning — AML.T0056 / MAESTRO L7 |
+| `scan-mcp` | Audits live MCP servers for tool-description poisoning | Agent hijacking / tool poisoning — AML.T0110 / MAESTRO L7 |
 | `shield` | Real-time file monitoring with threat alerts | Continuous monitoring — MAESTRO L4 |
 
 Backed by an MCP Security Registry (6,600+ indexed servers), semantic analysis (MiniLM-L6-v2 embeddings), and payload deobfuscation. It complements MAESTRO's prescriptive controls with an executable check: MAESTRO says *what* to defend; AgentSeal scans *whether* a given skill/MCP setup is exposed — operationalizing the Unified Mapping Table above.
@@ -515,9 +654,9 @@ users to read its safety guide before trusting a VM with a project.
 
 ## MCP Ecosystem Security
 
-Model Context Protocol is now the dominant tool-integration standard — Anthropic, Block, and OpenAI donated it to the [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) (a Linux Foundation directed fund) on 2025-12-09, with Google, Microsoft, and AWS as supporting members. That ubiquity makes MCP servers a first-class attack surface, mapped here to the threat model above.
+Model Context Protocol is widely adopted for tool integration: Anthropic contributed it to the [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) at the foundation's launch on 2025-12-09, alongside Block's goose and OpenAI's AGENTS.md, and the launch release counts more than 10,000 published MCP servers and lists Amazon Web Services, Google and Microsoft among the platinum members. That reach makes MCP servers a first-class attack surface, mapped here to the threat model above.
 
-### Threats (map to MAESTRO L7 / ATLAS AML.T0056, AML.T0051)
+### Threats (map to MAESTRO L7 / ATLAS AML.T0110, AML.T0051)
 
 - **Authentication gaps** — [Knostic's July 2025 scan](https://www.knostic.ai/blog/mapping-mcp-servers-study) found 1,862 internet-exposed MCP servers; all 119 it manually verified answered unauthenticated requests and exposed their full tool listings, since the spec requires no auth by default. This is the dominant real-world exposure.
 - **Prompt injection** — content returned by a tool can hijack agent behavior (AML.T0051 / MAESTRO L1).
@@ -546,7 +685,7 @@ is not warranted. A lightweight alignment approach:
    against ground truth, disaggregate for bias, track confabulation rates
 4. **Implement ISO 23894 risk register** as a lightweight governance artifact —
    track the top 5-7 risks identified above with treatment status
-5. **Document an AI impact assessment** (ISO 42001 A.5 / NIST MAP) covering
+5. **Document an AI impact assessment** (ISO 42001 impact-assessment controls / NIST MAP) covering
    evaluation output consequences on research community stakeholders
 
 ## References
@@ -559,6 +698,12 @@ is not warranted. A lightweight alignment approach:
 - [ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html)
 - [ISO/IEC 23894:2023](https://www.iso.org/standard/77304.html)
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
+- [Regulation (EU) 2024/1689 (AI Act), EUR-Lex][eu-ai-act]
+- [Regulation (EU) 2026/1744 (Digital Omnibus on AI), EUR-Lex][eu-omnibus]
+- [European Commission: AI Act regulatory framework][ec-ai-act]
+- [NIST AI RMF Playbook][nist-playbook] and [NIST AI RMF crosswalks][nist-crosswalks], including the [AI RMF to ISO/IEC 42001 crosswalk][nist-42001-xwalk] (FDIS, 23 May 2023)
+- [MITRE ATLAS data (ATLAS.yaml v5.6.0)][atlas-data]
+- [AICPA 2017 Trust Services Criteria with revised points of focus 2022][aicpa-tsc]; [AICPA SOC suite][aicpa-soc]; [AICPA and AIUC AI assurance release][aicpa-aiuc]; [AICPA 2027 SOC 2 exposure drafts][aicpa-ed]
 - [Knostic — Mapping Exposed MCP Servers (July 2025)](https://www.knostic.ai/blog/mapping-mcp-servers-study)
 - [Linux Foundation — Agentic AI Foundation (Dec 2025)](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)
 - [Anthropic — Donating MCP & establishing the Agentic AI Foundation](https://anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation)
@@ -572,3 +717,15 @@ is not warranted. A lightweight alignment approach:
 - [Divide, Consult, Conquer (arXiv:2609.15383)](https://arxiv.org/abs/2609.15383) — capability laundering via task decomposition across aligned LLMs
 - [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — open-source policy engine, kill switch, privilege rings, and OWASP Agentic Top 10 coverage for autonomous agents
 - [deepsec (Vercel Labs)](https://github.com/vercel-labs/deepsec) — agent-powered codebase vulnerability scanner
+
+[eu-ai-act]: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+[eu-omnibus]: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+[ec-ai-act]: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+[nist-playbook]: https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook
+[nist-crosswalks]: https://airc.nist.gov/airmf-resources/crosswalks/
+[nist-42001-xwalk]: https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf
+[atlas-data]: https://github.com/mitre-atlas/atlas-data
+[aicpa-tsc]: https://www.aicpa-cima.com/resources/article/2017-trust-services-criteria-with-revised-points-of-focus-2022
+[aicpa-soc]: https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
+[aicpa-aiuc]: https://www.aicpa-cima.com/news/article/auditors-meet-urgent-demand-for-ai-assurance-with-new-offering-from-aicpa-and-aiuc
+[aicpa-ed]: https://www.aicpa-cima.com/resources/download/aicpa-exposure-drafts-proposed-2027-soc-2-trust-services-criteria-and-description-criteria

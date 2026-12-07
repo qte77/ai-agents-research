@@ -2,7 +2,7 @@
 title: Privacy Law Touchpoints for Agent Systems (GDPR, UK GDPR, CCPA, PIPEDA, Quebec)
 purpose: Map of what five privacy regimes require, and where those duties touch memory, logs, model-provider data use, transfers, automated decisions and scraping in this knowledge base.
 created: 2026-11-27
-updated: 2026-12-04
+updated: 2026-12-07
 validated_links_on: 2026-12-04
 status: assess
 ---
@@ -18,7 +18,8 @@ Quebec's private-sector law as changed by Law 25.
 **Not legal advice.** This is a research note by a non-lawyer, built from statute and regulator text read on
 2026-11-27. Whether a regime applies to a given system, and how, is a question for counsel. Cells that could not
 be read at the first-party source say **unverified**. The EU AI Act and the AI-specific frameworks are out of
-scope here; see [ai-security-governance-analysis.md](ai-security-governance-analysis.md).
+scope here; see [ai-security-governance-analysis.md](ai-security-governance-analysis.md), and its
+[§ 5. EU AI Act](ai-security-governance-analysis.md#5-eu-ai-act-regulation-eu-20241689) for the Act's dates and obligations.
 
 Every regime below is a different statute with different definitions; the table lines up topics, not
 equivalence. Article and section numbers are the load-bearing part; the wording is our paraphrase unless quoted.

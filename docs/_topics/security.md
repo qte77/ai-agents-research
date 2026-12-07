@@ -7,7 +7,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
-| [ai-security-governance-analysis.md](../sdlc-lcm/ai-security-governance-analysis.md) | CSA MAESTRO, MITRE ATLAS, NIST AI RMF, ISO/IEC 42001 and 23894 | sdlc-lcm |
+| [ai-security-governance-analysis.md](../sdlc-lcm/ai-security-governance-analysis.md) | CSA MAESTRO, MITRE ATLAS, NIST AI RMF, ISO/IEC 42001 and 23894, the EU AI Act (dates as amended in 2026, Article 50 transparency, high-risk duties) and what a SOC 2 examination would probe on an agent deployment | sdlc-lcm |
 | [mas-security-framework.md](../sdlc-lcm/mas-security-framework.md) | MAESTRO layers with threats, mitigations and a security checklist | sdlc-lcm |
 | [privacy-law-touchpoints-landscape.md](../sdlc-lcm/privacy-law-touchpoints-landscape.md) | GDPR (EU), UK GDPR, CCPA/CPRA and PIPEDA duties mapped to agent memory, logs, transfers and automated decisions; not legal advice | sdlc-lcm |
 | [ai-certifications-landscape.md](../sdlc-lcm/ai-certifications-landscape.md) | What security, governance and vendor exams now test about agents, with dated launches | sdlc-lcm |
@@ -64,7 +64,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [agentic-ai-vulnerability-landscape.md § 2. Vendor discovery & remediation systems](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#2-vendor-discovery--remediation-systems) | MDASH, Vuln.AI, Uber ADR, SkillSpector | sdlc-lcm |
-| [agent-code-analysis-landscape.md § AI-assisted commercial SAST/DAST](../sdlc-lcm/agent-code-analysis-landscape.md#ai-assisted-commercial-sastdast) | AI triage and autofix in commercial SAST, AI in DAST (ZAP MCP add-on, Burp), Wiz code-to-cloud platform (Wiz Code, MCP server, agents, AI-SPM), threat categories of AI-generated code | sdlc-lcm |
+| [agent-code-analysis-landscape.md § AI-assisted commercial SAST/DAST](../sdlc-lcm/agent-code-analysis-landscape.md#ai-assisted-commercial-sastdast) | AI triage and autofix in commercial SAST, AI in DAST (ZAP MCP add-on, Burp), Wiz code-to-cloud platform (Wiz Code, MCP server, agents, AI-SPM) compared with three cloud security suites (Microsoft, Palo Alto Networks, CrowdStrike), threat categories of AI-generated code | sdlc-lcm |
 | [agent-code-analysis-landscape.md § Dormice](../sdlc-lcm/agent-code-analysis-landscape.md#dormice-self-hosted-e2b-compatible-sandboxes) | Self-hosted, E2B-compatible agent sandboxes on Docker with gVisor; early-stage by its own README | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § 7. Offensive-security agents (authorized testing)](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#7-offensive-security-agents-authorized-testing) | ARTEX, Claude-BugHunter, cross-tool observations | sdlc-lcm |
 | [CC-community-skills-landscape.md § cloudflare/security-audit-skill](../cc-community/CC-community-skills-landscape.md#cloudflaresecurity-audit-skill) | Community security-audit skill | cc-community |
