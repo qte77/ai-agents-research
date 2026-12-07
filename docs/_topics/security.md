@@ -45,6 +45,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [sovereign-execution-brokers-analysis.md](../sdlc-lcm/sovereign-execution-brokers-analysis.md) | Certificate-bound authority before an agent can change production infrastructure | sdlc-lcm |
 | [ledger-state-tool-calling-analysis.md](../sdlc-lcm/ledger-state-tool-calling-analysis.md) | Ledger-state tracking and pre-execution policy gating for tool calls | sdlc-lcm |
 | [llm-routers-gateways-landscape.md § MCP gateways](../non-cc/infrastructure/llm-routers-gateways-landscape.md#mcp-gateways) | Gateway-side OAuth or JWT checks, per-tool authorization and audit logs for MCP traffic | non-cc |
+| [microsoft-agent-stack-analysis.md § Checking agent configuration in a tenant](../non-cc/agents/microsoft-agent-stack-analysis.md#checking-agent-configuration-in-a-tenant-community-tools-2026-12-07) | Maester's Copilot Studio and agent-identity checks; Microsoft365DSC tenant configuration as code | non-cc |
 
 ## Sandboxes
 

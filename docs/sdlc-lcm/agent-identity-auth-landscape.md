@@ -38,6 +38,8 @@ The agent has its own identity, independent of any human.
   Foundry's current docs describe it as a specialised Entra identity type with a parent
   "blueprint" per agent; roles and tool authentication are in
   [microsoft-agent-stack-analysis.md § Roles, identity and licences](../non-cc/agents/microsoft-agent-stack-analysis.md#roles-identity-and-licences) (read 2026-11-20).
+  Community checks of how a tenant configures agent identities and Copilot Studio agents (Maester) are in
+  [microsoft-agent-stack-analysis.md § Checking agent configuration in a tenant](../non-cc/agents/microsoft-agent-stack-analysis.md#checking-agent-configuration-in-a-tenant-community-tools-2026-12-07).
 - **ERC-8004 "Trustless Agents"** (Draft EIP) — on-chain Identity / Reputation / Validation registries
   (ERC-721 identity handle → off-chain agent registration JSON) for cross-org agent discovery/trust
   without pre-existing trust. Contracts deployed, EIP still Draft. [eips.ethereum.org][erc8004].
