@@ -1,0 +1,1 @@
+- docs(N185b): AI security governance analysis gains an EU AI Act section (articles and application dates read on EUR-Lex, Digital Omnibus on AI status) and a SOC 2 section; NIST AI RMF and MITRE ATLAS IDs and names checked against their sources and corrected; ISO 42001 Annex A IDs marked unchecked (paywalled); unified mapping table labelled as the corpus own mapping.
