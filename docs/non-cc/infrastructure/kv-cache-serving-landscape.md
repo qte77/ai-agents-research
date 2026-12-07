@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-12-04
+updated: 2026-12-07
 validated_links_on: 2026-09-24
 status: reference
 ---
@@ -222,6 +222,7 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 ### Edge MoE serving with state reuse
 
 - **FreeToken** ([repo][freetoken] · [arXiv 2608.16157][freetoken-paper], Apache-2.0 per its `LICENSE`, 17,895 stars, pushed 2026-12-04, `gh api`, read 2026-12-04) — a Mixture-of-Experts (MoE) serving engine for personal machines. Per the paper abstract it coordinates weight layout and loading, expert placement, CPU-GPU execution, agent state reuse and memory management, adapting to each machine's resources; the README adds an expert cache and checkpoints that let KV or recurrent state be reused when an agent edits its context, and Anthropic- and OpenAI-compatible APIs. The abstract reports model-size reach (a 35B model on a laptop, a 284B model on a gaming desktop, GLM-5.2 at 753B on one workstation GPU) and gives no throughput or latency figures; the README gives none either. The abstract's author list and the README name no institution, so none is stated here. **Project-reported, early**: releases up to v0.2.3 (2026-11-23, read 2026-12-04); not benchmarked by us.
+- **Basalt** ([repo][basalt], MIT per its `LICENSE`, 3,642 stars, created 2026-10-06, 18 releases from v0.1.0 (2026-10-29) to v0.7.1 (2026-12-06), `gh api`, read 2026-12-07) — a C++/CUDA local inference engine for NVIDIA Blackwell GPUs (compute capability 12.0 on Linux x86-64 with AVX2 and Windows x64; the GB10 in DGX Spark on Arm64; Windows-on-Arm laptops with an integrated Blackwell GPU when built from source). Per the README it keeps what does not fit in VRAM, the experts of an MoE model, in system RAM, can spread a model over several GPUs, and serves the OpenAI and Anthropic APIs on 127.0.0.1. It runs one model per `.basalt` pack from Hugging Face across ten listed models (Qwen, DeepSeek, Gemma, GLM, ERNIE and others, with listed contexts of 262K to 1M) and turns a speculative drafter on by default for most of them. The README credits it as a fork of [Strata][strata] (MIT, 54,995 stars, `gh api` 2026-12-07) with kernels adapted from Infernix, ggml/llama.cpp and NInfer. **Project-reported, early**; not benchmarked by us.
 
 ## Current state of the art (2026)
 
@@ -250,6 +251,7 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 | [DistServe][distserve] · [Mooncake][mooncake] · [LMCache][lmcache] | Offload / disaggregation |
 | [Execution-State Capsules][capsules] · [FlashRT][flashrt] | Checkpoint/restore, physical-AI/robotics serving |
 | [FreeToken][freetoken] · [paper][freetoken-paper] | Edge MoE serving with agent-state reuse; repo metadata via `gh api` and abstract page, read 2026-12-04 |
+| [Basalt][basalt] · [Strata][strata] | Local MoE inference engine for Blackwell GPUs and the project it forks; README, `LICENSE` and `gh api`, read 2026-12-07 |
 | [Gu et al. audit][gu-audit] · [PromptPeek][promptpeek] · [InputSnatch][inputsnatch] · [Early Bird][earlybird] | Cache-timing attacks and audits |
 | [KV-Cloak][kvcloak] · [SafeKV][safekv] | KV-cache reconstruction defences |
 | [Deshpande and Africa][lw-sidechannel] · [code][lw-sidechannel-repo] | Covert channels between sandboxed models via a shared server (forum post, not peer-reviewed) |
@@ -305,3 +307,5 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 [lw-sidechannel-repo]: https://github.com/niranjan-deshpande/side-channel-communication
 [freetoken]: https://github.com/FlashML-org/FreeToken
 [freetoken-paper]: https://arxiv.org/abs/2608.16157
+[basalt]: https://github.com/jesdga95/basalt
+[strata]: https://github.com/Niko1221/Strata
