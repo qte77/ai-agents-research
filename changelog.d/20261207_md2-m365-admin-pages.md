@@ -1,0 +1,1 @@
+- Microsoft 365 Copilot agents analysis: re-read the Copilot Managed Runtime admin pages flagged by drift #1320 (revised 2026-12-02): Cowork app building is now plainly "On by default", and the admin overview no longer carries the default-governance sentences quoted on 2026-11-09 (read 2026-12-07).

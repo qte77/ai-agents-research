@@ -2,7 +2,7 @@
 title: Microsoft 365 Copilot Agents Analysis — Cowork, Copilot Code, Managed Runtime, Declarative Agents
 purpose: First-party read of the agent surfaces in Microsoft 365 Copilot (Cowork, the new Copilot, Managed Runtime, declarative agents, Researcher and Analyst) and the paths for building on them.
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-07
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -171,7 +171,7 @@ Studio is still "in preview" [studio-overview], and Cowork's App skill is still 
 
 | Path | Who it's for | Default enablement |
 |---|---|---|
-| Cowork (app builder skill) | Business users describing an app in chat | Requires Frontier; "On by default through Frontier program" once onboarded, otherwise unavailable [managed-runtime-admin] |
+| Cowork (app builder skill) | Business users describing an app in chat | "On by default", and admins can turn it off or limit it to specific users and groups [managed-runtime-admin] (read 2026-12-07; this row earlier quoted "On by default through Frontier program") |
 | Microsoft Copilot Studio | Makers wanting more control | On by default [managed-runtime-admin] |
 | Copilot Code | Business users and pro developers | Frontier gate of Copilot Code itself [code-use]; the admin page (2026-11-18) adds "Only users included in a spending policy for Copilot Code can build apps" [managed-runtime-admin] |
 | SDK/CLI (`ms` CLI from `@microsoft/cmr-cli`, SDK `@microsoft/cmr-apps` [managed-runtime-overview]; earlier `@microsoft/managed-apps`) | Pro-code developers | Off by default; admin-enabled per environment [managed-runtime-admin] |
@@ -201,7 +201,10 @@ access but leaves deployed apps in place [managed-runtime-lovable].
 - **Entra ID, default governance:** "Each developer works in a personal, Microsoft-managed
   sandbox"; "Every app uses Microsoft Entra ID—no extra identity configuration needed"; and
   "Conditional access, data loss prevention (DLP), advanced connector policies, sharing limits, and
-  data source restrictions apply to every app by default" [managed-runtime-admin] (2026-11-09).
+  data source restrictions apply to every app by default" [managed-runtime-admin] (2026-11-09). The
+  page revised on 2026-12-02 no longer carries these three sentences (read 2026-12-07); the default
+  governance page now says "The default settings are restrictive on day one" and lists the rules for
+  connectors and MCP servers, sharing, content security policy and Fabric [managed-runtime-governance].
 - **Credit pricing (Microsoft-stated, accessed 2026-11-10):** "US$1 buys 100 Copilot Credits, which
   cover about 1,000 API calls," consumed "at 0.1 Copilot Credits per call (1 credit covers 10 API
   calls)"; "Users with a Power Apps Premium license don't consume Copilot Credits when they run
