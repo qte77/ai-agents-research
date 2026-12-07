@@ -2,7 +2,7 @@
 title: Agentic Workflow Frameworks — Landscape
 purpose: The workflows-vs-agents distinction (Anthropic's 5 patterns), agentic-workflow frameworks, durable-execution engines and production anti-patterns, beyond Claude Code's own workflow tool.
 created: 2026-06-27
-updated: 2026-12-06
+updated: 2026-12-07
 validated_links_on: 2026-11-27
 status: research
 ---
@@ -67,11 +67,24 @@ Caveat on the Airflow MCP absence: searched the `apache` GitHub org's repository
 
 When a workflow must survive process crashes, provider timeouts, or human-in-the-loop pauses lasting hours, **durable-execution engines** persist each step so a fresh process resumes from the last checkpoint. The pattern mainstreamed across AWS / Cloudflare / Vercel in late 2025.
 
-| Engine | Stars (2026-11-26) | Model |
-|---|---|---|
-| [Temporal][temporal] | 24.6K (MIT) | workflows-as-code; deterministic replay from an event history |
-| [Inngest][inngest] | 6.1K | event-driven durable functions with built-in flow control |
-| [Restate][restate] | 4.7K | durable execution + virtual objects; low-latency |
+Runtimes compared, read 2026-12-07 from each vendor's docs and pricing pages; licenses and stars from the repos' `LICENSE` files and `gh api`. Rows with a public repository run by GitHub stars; the AWS and Azure services follow. "Not found on the pages read" means exactly that, not that the feature is absent. Prices drift, so the last column gives the billing unit and the free tier only.
+
+| Runtime | License | Hosting | Durability model | Agent frameworks the vendor's docs name | Waiting for a human | Billing unit, free tier |
+|---|---|---|---|---|---|---|
+| [LangGraph][langgraph] persistence (45,940 stars) | MIT | Library; LangSmith Agent Server in the cloud, hybrid or self-hosted | A checkpointer saves graph state per thread (in-memory, SQLite, Postgres) ([persistence][lg-persist]) | LangChain's own | `interrupt()` pauses a node; `Command(resume=...)` continues from the checkpoint ([interrupts][lg-int]) | Library free; LangSmith from a USD 0 Developer plan ([pricing][ls-price]) |
+| [Temporal][temporal] (24,915) | MIT (server and SDKs) | Self-host; Temporal Cloud | Event history replayed by the worker ([matrix](#checkpoint-and-resume-matrix)) | OpenAI Agents SDK, Vercel AI SDK, LiteLLM, Strands Agents SDK, Google ADK ([AI cookbook][temporal-ai]); Pydantic AI integrates from its own side ([matrix](#checkpoint-and-resume-matrix)) | Signals: an external system sends the approval decision ([recipe][temporal-hitl]) | Actions plus storage; USD 150 of credits for 90 days ([pricing][temporal-price]) |
+| [Trigger.dev][triggerdev] (16,911) | Apache-2.0 | Trigger.dev Cloud; self-host | Not described on the pages read | Not found (the AI overview page returned 404) | Waitpoint tokens pause a run until the token is completed ([wait for token][trigger-wait]) | Compute seconds plus a fee per run; USD 5 of compute credit a month ([pricing][trigger-price]) |
+| [Hatchet][hatchet] (8,401) | MIT | Hatchet Cloud; self-host on Postgres; bring-your-own-cloud on the Custom plan | Each task and agent invocation is persisted to a durable event log ([docs][hatchet-docs]) | None named on the docs home; SDKs for Python, TypeScript, Go, Ruby | Not found on the pages read | Runs and events; 1M of each a month ([pricing][hatchet-price]) |
+| [Cloudflare Workflows][cf-wf] with the [Agents SDK][cf-agents] (SDK 6,241, [repo][cf-agents-repo]) | Managed service; Agents SDK MIT | Cloudflare Workers only | Multi-step execution without timeouts; each agent is a Durable Object with its own SQL storage | None named on the Agents landing page | `step.waitForEvent`, for example an approval event | Requests, CPU time, storage and steps; 3,000 steps a day on the Free plan; steps and storage billed from 2026-08-10 ([pricing][cf-wf-price]) |
+| [Inngest][inngest] (6,105) | Server SSPL v1, with Apache-2.0 named as its future license; SDKs (JavaScript, Python, Go) Apache-2.0 | Inngest Cloud; self-host | Memoized step results ([matrix](#checkpoint-and-resume-matrix)) | AgentKit names E2B, Browserbase, Smithery and Daytona, and OpenAI, Anthropic and Gemini models ([AgentKit][inngest-ak]) | AgentKit has a human-in-the-loop page; its mechanism was not read | Executions (a run plus each step); 50k a month ([pricing][inngest-price]) |
+| [Restate][restate] (4,792) | Server Business Source License 1.1: each release becomes Apache-2.0 four years after it ships, and the grant forbids only offering Restate as a public platform service; SDKs MIT | Restate Cloud; bring-your-own-cloud; self-host | A journal of `ctx.run` steps; virtual objects keep state per key; durable promises ([concepts][restate-de]) | Vercel AI SDK, OpenAI Agents SDK, Google ADK, Pydantic AI, LangChain, plus a guide for other SDKs ([AI docs][restate-ai]) | An agent suspends while it waits for a person, a webhook or a timer, also on serverless hosts | Durable actions (an invocation, step, sleep, call or state access; payloads one more per started 64 KiB); 100k a month ([pricing][restate-price]) |
+| [Vercel Workflow][vercel-wf] (2,557) | Apache-2.0 | Vercel; other infrastructure through a "World" adapter such as Postgres | Event log with deterministic replay ([Workflow SDK][wf-sdk]) | AI SDK agent loop (`WorkflowAgent`); a durable harness for Pi, Claude Code, Codex and OpenCode ([AI docs][wf-ai]) | Hooks and sleep; Chat SDK `requestApproval` suspends until someone answers or a timeout passes | Events, data written, data retained; 50,000 events a month on Hobby ([pricing][vercel-wf-price]) |
+| [DBOS][dbos] (1,729, Python) | MIT | A library in your app plus Postgres; DBOS Conductor | A Postgres checkpoint per workflow and step ([matrix](#checkpoint-and-resume-matrix)) | None named on the docs home | Not found on the pages read | Checkpoints; the libraries are free, paid plans from USD 99 a month ([pricing][dbos-price]) |
+| AWS Step Functions | Proprietary | AWS | State machine; Standard runs last up to a year | Optimized integrations include Amazon Bedrock and Bedrock AgentCore ([integrations][sfn-int]) | `.waitForTaskToken`, for example while a task waits for a human approval | State transitions; 4,000 a month on Standard ([pricing][sfn-price]) |
+| AWS Lambda durable functions | Proprietary; the JavaScript SDK is Apache-2.0 | AWS Lambda | Checkpoint and replay; runs up to a year ([docs][lambda-df]) | None named; the docs cite agentic AI applications as a use | Waits suspend without compute charges | Durable operations, data written and data retained ([pricing][lambda-price]) |
+| Azure Durable Functions and Durable Task Scheduler | Durable Task SDKs open source (the Python one MIT; others not checked); the scheduler is proprietary | Azure Functions or other Azure compute; managed scheduler | Orchestrators, activities and entities, with history kept by the scheduler ([overview][az-df]) | None named on the pages read; multi-agent orchestration is listed as a scenario | Waits for external events (approvals, webhooks, timers) without consuming compute ([scheduler][az-dts]) | Dedicated: per capacity unit; Consumption: per action; rates not read |
+
+Two license notes. Restate's pricing page calls it open source, but its `LICENSE` file is source-available until the change date; read the file. The `gh api` license field reads NOASSERTION for both Restate and Inngest's server, and GPL-3.0 for the `inngest-js` repo, whose package files are Apache-2.0; the reason for that repo-level tag was not found.
 
 The core primitive is idempotency on a stable **`(workflow_id, step_id)`** key — so a replayed step is a no-op, not a duplicated side-effect.
 
@@ -152,6 +165,7 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 | [Anthropic — Building Effective Agents][anthropic-bea] | Workflows-vs-agents; the 5 composable patterns |
 | [arXiv 2612.05071][arx-multiagent] · [replication package][zenodo-multiagent] | Empirical study of 443 LangGraph systems: workflows vs agents and overstated agent counts (abstract page, 2026-12-06) |
 | [Temporal][temporal] · [Inngest][inngest] · [Restate][restate] | Durable-execution engines |
+| Runtime docs and pricing pages linked in § Durable execution | Comparison table (read 2026-12-07) |
 | [Pydantic AI Temporal integration][pai-temporal] · [Temporal workflow execution][temporal-we] · [activity failures][temporal-af] · [DBOS architecture][dbos-arch] · [Restate durable execution][restate-de] · [Inngest execution][inngest-ex] | Engine recovery and heartbeat semantics (2026-11-18; Pydantic AI Temporal integration 2026-12-04) |
 | [CC sessions][cc-sessions] · [CC CLI][cc-cli] · [Codex commands][codex-cmds] · [Gemini sessions][gem-sessions] · [OpenCode CLI][oc-cli] | Harness resume and caps (2026-11-18) |
 | [Codex recorder][cx-rec] · [Codex lib][cx-lib] · [OpenCode TUI][oc-tui] · [OpenCode cli.mdx][oc-src] · [Copilot CLI session data][cop-chron] · [Copilot CLI reference][cop-ref] · [VS Code sessions][vsc-sess] · [VS Code review edits][vsc-ckpt] · [Cursor CLI][cur-cli] · [Cursor agent][cur-agent] · [Cline tasks][cline-task] · [Cline checkpoints][cline-ck] · [Aider options][aider-opt] · [Aider commands][aider-cmd] · [Amp threads][amp-th] · [Windsurf Cascade (legacy)][ws-cas] | Session and resume rows added or re-checked (2026-11-27) |
@@ -177,6 +191,38 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 [dbos-arch]: https://docs.dbos.dev/architecture
 [restate-de]: https://docs.restate.dev/concepts/durable_execution
 [inngest-ex]: https://www.inngest.com/docs/learn/how-functions-are-executed
+[temporal-ai]: https://docs.temporal.io/ai-cookbook
+[temporal-hitl]: https://docs.temporal.io/ai-cookbook/human-in-the-loop-python
+[temporal-price]: https://temporal.io/pricing
+[triggerdev]: https://github.com/triggerdotdev/trigger.dev
+[trigger-wait]: https://trigger.dev/docs/wait-for-token
+[trigger-price]: https://trigger.dev/pricing
+[lg-persist]: https://docs.langchain.com/oss/python/langgraph/persistence
+[lg-int]: https://docs.langchain.com/oss/python/langgraph/interrupts
+[ls-price]: https://www.langchain.com/pricing
+[hatchet]: https://github.com/hatchet-dev/hatchet
+[hatchet-docs]: https://docs.hatchet.run
+[hatchet-price]: https://hatchet.run/pricing
+[cf-wf]: https://developers.cloudflare.com/workflows/
+[cf-agents]: https://developers.cloudflare.com/agents/
+[cf-agents-repo]: https://github.com/cloudflare/agents
+[cf-wf-price]: https://developers.cloudflare.com/workflows/reference/pricing/
+[inngest-ak]: https://agentkit.inngest.com
+[inngest-price]: https://www.inngest.com/pricing
+[restate-ai]: https://docs.restate.dev/ai
+[restate-price]: https://restate.dev/pricing
+[vercel-wf]: https://github.com/vercel/workflow
+[wf-sdk]: https://workflow-sdk.dev
+[wf-ai]: https://workflow-sdk.dev/docs/ai
+[vercel-wf-price]: https://vercel.com/docs/workflows/pricing
+[dbos]: https://github.com/dbos-inc/dbos-transact-py
+[dbos-price]: https://www.dbos.dev/pricing
+[sfn-int]: https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html
+[sfn-price]: https://aws.amazon.com/step-functions/pricing/
+[lambda-df]: https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html
+[lambda-price]: https://aws.amazon.com/lambda/pricing/
+[az-df]: https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-functions-overview
+[az-dts]: https://learn.microsoft.com/en-us/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler
 [cc-sessions]: https://code.claude.com/docs/en/sessions
 [cc-cli]: https://code.claude.com/docs/en/cli-reference
 [codex-cmds]: https://learn.chatgpt.com/docs/developer-commands?surface=cli
