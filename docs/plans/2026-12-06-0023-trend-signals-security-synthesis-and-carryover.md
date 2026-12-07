@@ -19,13 +19,12 @@ rows and their history stay in plan 0022 and its predecessors.
   that opens this plan), and whether GitHub Trending can be followed on a schedule (N186);
 - an approach for strengthening, enriching and falsifying the security, analysis, evaluation, permission,
   runtime and harness coverage into one current landscape with best practices, certifications and
-  governance (N185; the owner approved the default approach on 2026-12-06);
-- a refresh of the observability methods doc (N187).
+  governance (N185; the owner approved the default approach on 2026-12-06).
 
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
 ID: N196.
 
-**Next, in order:** dispatch N186's first run after its merge, then N187 (agent), then N185. N175 opens
+**Next, in order:** N185 (agent), then N191 to N195. N175 opens
 on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
 links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
 posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
@@ -93,8 +92,8 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 |---|---|---|---|
 | ~~N184~~ | ~~AI trend signals: prediction markets, investor requests, GitHub Trending (owner 2026-12-06)~~ | agent | Shipped in this PR: new reference landscape with a dated snapshot, index row and evals-benchmarks hub row |
 | N185 | Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06) | agent (approach approved 2026-12-06) | Both waves shipped with two falsification passes each |
-| ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in this PR: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body). Still to confirm after merge: the first dispatched run filed its issue |
-| N187 | Refresh the observability methods doc against first-party sources | agent | Refresh PR merged; `validated_links_on` bumped after a full link check |
+| ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in #1292: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body); its first run (dispatched 2026-12-07) filed #1293 |
+| ~~N187~~ | ~~Refresh the observability methods doc against first-party sources~~ | agent | Shipped in this PR: two `refresh-docs` passes; Neptune and Weave status notes, Phoenix, MLflow, Gemini CLI and Logfire facts, moved URLs; listicle-only AgentOps and LangSmith figures marked unverified; `validated_links_on` 2026-12-07 |
 | ~~N188~~ | ~~arXiv 2612.05071: how many LangGraph "multi-agent" systems are agents (inbox_2 batch 2)~~ | agent | Shipped in this PR: section in `workflow-frameworks-landscape.md` and a harness hub row |
 | ~~N189~~ | ~~LangChain, "New context engineering challenges in late 2026" (2026-11-02): standard practices vs open problems (inbox_2 batch 2)~~ | agent | Shipped in this PR: paragraph in `agentic-engineering-disciplines-landscape.md` §1 and a context hub row, labelled vendor opinion |
 | ~~N190~~ | ~~Adam Tornhill, "dark software factories" (Substack): extend `software-factory-landscape.md`~~ | data | Shipped in this PR: subsection in `software-factory-landscape.md` from an owner-supplied copy (the site returns 403 to fetchers), labelled practitioner opinion |
