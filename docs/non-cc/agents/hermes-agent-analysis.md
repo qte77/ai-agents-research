@@ -3,7 +3,7 @@ title: Hermes Agent Analysis
 source: https://github.com/nousresearch/hermes-agent
 purpose: Analysis of Hermes as a self-improving autonomous agent by Nous Research with multi-platform presence and skill creation.
 created: 2026-04-09
-updated: 2026-12-03
+updated: 2026-12-07
 validated_links_on: 2026-06-28
 status: assess
 ---
@@ -110,6 +110,7 @@ Hermes shares a category with products that give each agent its own computer and
 | [OpenMausBot][openmaus] | milind-soni | Apache-2.0 (`enterprise/` source-available), 28,081 stars | Local-first desktop chat over your `claude`/`codex`/`grok` CLIs; per-bot thread memory; permission broker (README) |
 | [Tucano][tucano] | eduwxyz | Apache-2.0, 467 stars | Desktop team of agents over installed harnesses (incl. Hermes, Claude Code); user-approvable memory, Model Context Protocol (MCP) gateway with approvals (README) |
 | [OpenBot][openbot] | CopilotKit | MIT (memory service separately licensed), 14,535 stars; the earlier OpenFuse repo (`CopilotKit/openfuse`) says in its README that it is no longer maintained and was merged into OpenBot (read 2026-12-03) | See [AG-UI landscape](../protocols/ag-ui-protocol-landscape.md#openbot-copilotkit-governed-ai-coworker-template) (Agent-User Interaction Protocol) |
+| [OpenBot (nightly-labs)][openbot-nl] | nightly-labs | Source-available: PolyForm Noncommercial 1.0.0 (LICENSE file read 2026-12-07), so not open source and no commercial use; 15,031 stars; **a different project from the CopilotKit OpenBot above** (same name) | Local-first desktop workspace of persistent agents over installed Codex, Claude Code, Grok and other CLIs (via ACP, the Agent Client Protocol); per-agent workspaces, queues and an embedded browser; the README warns that agents run with full access and no per-action approval (README, `gh api` 2026-12-07; created 2026-08-12, 8,999 open issues, v0.85.0 on 2026-12-05, so treat the star count as popularity only) |
 | [Claude Duet][duet] | Anthropic | Hosted; no source release stated; research preview, waitlist for Pro/Max/Ultra in the US, India, Indonesia, Brazil and Japan (not Team or Enterprise) | Own cloud VM with browser; iOS and Android apps and claude.ai; reuses your Claude account memory, skills and connectors; morning brief; approvals before sending or paying (vendor page; [announcement][duet-news], announced 2026-10-21) |
 | [dots][dots] | OpenAI | Hosted in ChatGPT; no source release stated; first dot included in Pro and Business Premium | Announced 2026-09-29, beginning to roll out with more users planned; Enterprise users (including Edu and Healthcare) can try the beta; own cloud computer and browser; learns preferences over time (no routines stated); reached via ChatGPT apps, Slack, Teams (vendor post) |
 | [Cue][cue] | Manus | Not stated; apps for web, macOS, Windows, iOS and Android | Each agent gets its own email, phone number, wallet and computer, plus routines; chat via Apple Messages and WhatsApp; you control which actions need approval (FAQ); memory and pricing not stated (vendor page) |
@@ -162,6 +163,7 @@ on multi-channel deployment but different architecture.
 | [Hermes memory docs][hermes-mem] | File sizes, snapshot injection, FTS5 session search, providers, review nudges |
 | [Grok Bot][grokbot] · [Meta Muse][muse] · [Claude Duet][duet] ([announcement][duet-news]) · [OpenAI dots][dots] · [Cue][cue] | Closed always-on agent products (vendor pages, checked 2026-11-26) |
 | [Rakazo][rakazo] · [OpenMausBot][openmaus] · [Tucano][tucano] · [OpenBot][openbot] | Open-source teammate-agent projects (READMEs, `gh api` 2026-11-26) |
+| [OpenBot (nightly-labs)][openbot-nl] | Source-available desktop teammate workspace (README, LICENSE and `gh api` read 2026-12-07) |
 | [Hermes integrations index][hermes-int] | Full channel roster (27+ platforms incl. SimpleX) |
 | [SimpleX Chat repo][simplex] | Privacy-preserving messaging transport (no user identifiers; AGPLv3) — a Hermes channel |
 | [Hermes Index][hermes-index] | Leaderboard description, four suites, top-row score and cost (marked provisional), read 2026-12-03 |
@@ -186,4 +188,5 @@ on multi-channel deployment but different architecture.
 [openmaus]: https://github.com/milind-soni/OpenMausBot
 [tucano]: https://github.com/eduwxyz/tucano
 [openbot]: https://github.com/CopilotKit/openbot
+[openbot-nl]: https://github.com/nightly-labs/openbot
 [hermes-index]: https://portal.nousresearch.com/bench
