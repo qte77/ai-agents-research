@@ -127,10 +127,10 @@ Reading the table (our inference): no row in that doc names build-time analysis 
 
 What the corpus does not yet cover across these stages, as of this branch on 2026-12-07. Each line is about this corpus, not about the field, and says where the topic is mentioned without being owned.
 
-- **Incident response for agent deployments.** No doc owns containment, credential revocation, forensics or post-incident review for an agent. The topic appears only as a named item: an exam objective in the [certifications tables][cert-neutral], a line in the SOC 2 mapping ([owner][gov-soc]) and a required artefact in the lifecycle spec. The stage above therefore covers observation far better than response.
-- **Provenance and signing of agent artefacts.** Skill and MCP scanning is covered ([vendor systems][vuln-vendor], [defenses][vuln-defenses]), but no doc covers signing or attesting models, skills or MCP servers. Signature verification is one mitigation row in the MAESTRO [layer tables][mas-layers], and build attestation appears only as a GitHub platform feature in the platform-capabilities doc.
+- **Incident response for agent deployments.** No doc owns containment, credential revocation, forensics or post-incident review for an agent. The topic appears only as a named item: an exam objective in the [certifications tables][cert-neutral], a line in the SOC 2 mapping ([owner][gov-soc]) and a required artefact in the [lifecycle spec][sdlc-maintain]. The stage above therefore covers observation far better than response.
+- **Provenance and signing of agent artefacts.** Skill and MCP scanning is covered ([vendor systems][vuln-vendor], [defenses][vuln-defenses]), but no doc covers signing or attesting models, skills or MCP servers. Signature verification is one mitigation row in the MAESTRO [layer tables][mas-layers], and build attestation appears only as a GitHub platform feature in the [platform-capabilities doc][gh-actions].
 - **The OWASP agentic top-ten list.** It is named in the code-analysis doc's [frameworks section][ca-frameworks], which says its categories are not enumerated there; no doc maps them to stages or controls.
-- **Secrets handling inside agent runtimes.** Vaulting and rotation of the credentials an agent holds appear as single rows or bullets (the MAESTRO [layer tables][mas-layers], workload identity in [authenticate the agent][id-authn], a key-helper setting in the Claude Code auth doc) with no owner section. Detecting secrets that leave through tool calls is covered by a tool in [defensive tooling][gov-defensive].
+- **Secrets handling inside agent runtimes.** Vaulting and rotation of the credentials an agent holds appear as single rows or bullets (the MAESTRO [layer tables][mas-layers], workload identity in [authenticate the agent][id-authn], a key-helper setting in the [Claude Code auth doc][cc-keyhelper]) with no owner section. Detecting secrets that leave through tool calls is covered by a tool in [defensive tooling][gov-defensive].
 - **The AIUC-1 standard.** It is mentioned through a scoring crosswalk and a joint engagement with SOC 2 ([scoring standards][vuln-scoring], [SOC 2][gov-soc]); its content is not described anywhere.
 - **Unread primary texts.** The ISO/IEC 42001 control annex and the Trust Services Criteria text were not read at source, as their owner sections state ([ISO][gov-iso], [SOC 2][gov-soc]).
 - **Independent adaptive-attack measurements of a coding agent's own layers.** The guardrail section states this gap for Claude Code itself ([evaluating a guardrail][vuln-eval]).
@@ -204,6 +204,9 @@ All sources are corpus docs; no external page is cited here. Each was read on th
 [gov-defensive]: ai-security-governance-analysis.md#defensive-tooling
 [gov-mcp]: ai-security-governance-analysis.md#mcp-ecosystem-security
 [mas-layers]: mas-security-framework.md#layer-threats-and-mitigations
+[sdlc-maintain]: sdlc-spec.md#7-maintain
+[gh-actions]: github-platform-capabilities-analysis.md#actions-and-workflows
+[cc-keyhelper]: ../cc-native/ci-remote/CC-web-auth-setup-analysis.md#apikeyhelper-for-dynamic-credentials
 [cert-what]: ai-certifications-landscape.md#what-it-is
 [cert-neutral]: ai-certifications-landscape.md#neutral-and-governance-bodies
 [cert-vendor]: ai-certifications-landscape.md#platform-vendors
