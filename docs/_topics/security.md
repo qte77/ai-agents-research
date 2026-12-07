@@ -45,7 +45,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [sovereign-execution-brokers-analysis.md](../sdlc-lcm/sovereign-execution-brokers-analysis.md) | Certificate-bound authority before an agent can change production infrastructure | sdlc-lcm |
 | [ledger-state-tool-calling-analysis.md](../sdlc-lcm/ledger-state-tool-calling-analysis.md) | Ledger-state tracking and pre-execution policy gating for tool calls | sdlc-lcm |
 | [llm-routers-gateways-landscape.md § MCP gateways](../non-cc/infrastructure/llm-routers-gateways-landscape.md#mcp-gateways) | Gateway-side OAuth or JWT checks, per-tool authorization and audit logs for MCP traffic | non-cc |
-| [openworker-analysis.md § Governance Design](../non-cc/agents/openworker-analysis.md#governance-design) | Desktop coworker governance: hard floors, an earned-autonomy approval ladder with a reviewer model, audit trail, OpenShell sandbox | non-cc |
+| [openworker-analysis.md § Governance Design](../non-cc/agents/openworker-analysis.md#governance-design) | Desktop coworker governance as the README describes it (untested): hard floors, an earned-autonomy approval ladder with a reviewer model, audit trail, OpenShell sandbox | non-cc |
 
 ## Sandboxes
 
