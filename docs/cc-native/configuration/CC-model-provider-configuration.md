@@ -190,11 +190,13 @@ Smaller European clouds that sell inference on open-weight models through an Ope
 | Provider (country) | API style | Representative models, price in / out per 1M tokens (read 2026-12-07) | Free tier | Data location (vendor claim) |
 | --- | --- | --- | --- | --- |
 | [OVHcloud AI Endpoints][ovh-catalog] (France) | OpenAI-compatible | `nemotron3-nano-30b` EUR 0.05 / 0.20; `Qwen3.8-27B` EUR 0.40 / 2.70; `Qwen3.5-397B-A17B` EUR 0.60 / 3.60 (EUR site, tax status not stated) | Playground without sign-up; a few models listed as free (for example the beta `Qwen3Guard-Gen-8B`); no free API quota read | "Hosted and run in the European Union"; data not used to train models; only billing data kept ([product page][ovh-ai]) |
-| [Scaleway Generative APIs][scw-pricing] (France) | OpenAI-compatible; base URL `https://api.scaleway.ai/v1` ([quickstart][scw-quickstart]) | `gpt-oss-120b` EUR 0.15 / 0.60; `mistral-small-3.2-24b-instruct-2506` EUR 0.15 / 0.35; `qwen3.8-27b` EUR 0.60 / 3.30 (before tax); batch API at -50% | First 1M tokens, plus 60 minutes of audio transcription | Models hosted in a Paris datacenter, per the [product page FAQ][scw-genapi]; prompts and outputs not collected, read or reused. That FAQ also still says the service is free while in beta, which the pricing page contradicts |
+| Scaleway Generative APIs (France; pages listed below the table) | OpenAI-compatible; base URL `https://api.scaleway.ai/v1` (quickstart) | `gpt-oss-120b` EUR 0.15 / 0.60; `mistral-small-3.2-24b-instruct-2506` EUR 0.15 / 0.35; `qwen3.8-27b` EUR 0.60 / 3.30 (before tax); batch API at -50% | First 1M tokens, plus 60 minutes of audio transcription | Models hosted in a Paris datacenter, per the product page FAQ; prompts and outputs not collected, read or reused. That FAQ also still says the service is free while in beta, which the pricing page contradicts |
 | [IONOS AI Model Hub][ionos-hub] (Germany) | OpenAI-compatible REST API | `Qwen3.5-9B` USD 0.11 / 0.17; `gpt-oss-120b` USD 0.17 / 0.71; `Qwen3.8-27B` USD 0.45 / 2.70 (page served in USD; EUR not seen, tax status not stated) | None read | "Hosting in IONOS CLOUD data centers"; the page names no country for the Model Hub |
 | [STACKIT AI Model Serving][stackit-ams] (Germany) | OpenAI-compatible, per the [service description][stackit-docs]; base URL `https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1` | `gpt-oss-20b` EUR 0.15 / 0.25; `Qwen3.8 27B` EUR 0.45 / 0.65; `Qwen3 VL 235B A22B Instruct FP8` EUR 1.50 / 1.75 (region EU01, tax status not stated) | 30-day trial; each registration checked manually, token issued within 24 hours | "Data-sovereign STACKIT Cloud"; queries neither stored nor used for training; the page lists region EU01 without naming a country |
 | [Hetzner Inference API][hetzner-inference] (Germany) | OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`) and Anthropic-compatible (`/v1/messages`); base host `https://inference.hetzner.com` | `GLM 5.3 Flash` EUR 0.10 / 0.40; `GLM 5.3` EUR 0.63 / 2.52; `Kolibri 1` EUR 0.07 / 0.28 (excluding VAT; cached input cheaper) | No free trial; per-token spending cap, default EUR 10 | Models run "in our own data centers" in Europe, GDPR-compliant and ISO 27001-certified; zero retention, no training on requests |
 | Infomaniak (Switzerland) | OpenAI-compatible | See [Infomaniak AI](#infomaniak-ai-swiss-hosted-openai-compatible): for example `Qwen3.8-27B-FP8` CHF 0.40 / 3.00, `Mistral-Small-4-119B-2603` CHF 0.20 / 0.75 | 1M free credits, payment card required | Switzerland, per the vendor ([AI Services page][infomaniak-ai]) |
+
+Scaleway pages read 2026-12-07 with a browser fetcher, given as plain text and not link-checked because scaleway.com answers link checkers with HTTP 403: pricing `scaleway.com/en/pricing/model-as-a-service/`, product page `scaleway.com/en/generative-apis/`, quickstart `scaleway.com/en/docs/generative-apis/quickstart/`.
 
 Hetzner's FAQ lists an Anthropic-style `/v1/messages` endpoint, so in principle `ANTHROPIC_BASE_URL` could point CC at it. We have not tested this, and the models are not Claude models (GLM, Kolibri), so CC's behaviour and tool use on them are unknown. Mistral's own pricing page (read 2026-12-07) gives only one example price in running text, not a per-model table, so Mistral is left out of the table.
 
@@ -558,7 +560,7 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 - [Local setup guide][local-setup]
 - [Infomaniak — AI Services][infomaniak-ai], [Open-Source AI Models][infomaniak-models] and [Prices][infomaniak-prices] (read 2026-11-23)
 - [models.dev — Infomaniak provider][infomaniak-modelsdev] (third-party catalog)
-- EU-hosted inference providers (read 2026-12-07): [OVHcloud AI Endpoints catalog][ovh-catalog] and [product page][ovh-ai], [OVHcloud AI Agents (Labs)][ovh-agents], [Scaleway pricing][scw-pricing], [Scaleway Generative APIs][scw-genapi] and [quickstart][scw-quickstart], [IONOS AI Model Hub][ionos-hub], [STACKIT AI Model Serving][stackit-ams] and [docs][stackit-docs], [Hetzner Inference API][hetzner-inference]
+- EU-hosted inference providers (read 2026-12-07): [OVHcloud AI Endpoints catalog][ovh-catalog] and [product page][ovh-ai], [OVHcloud AI Agents (Labs)][ovh-agents], Scaleway pricing, Generative APIs product page and quickstart (plain-text URLs under the table), [IONOS AI Model Hub][ionos-hub], [STACKIT AI Model Serving][stackit-ams] and [docs][stackit-docs], [Hetzner Inference API][hetzner-inference]
 - Rate-limit pages re-checked 2026-11-23: [Gemini API][rl-gemini], [Cerebras][rl-cerebras], [Groq][rl-groq], [OpenRouter][rl-openrouter]
 - [OpenCode + Infomaniak AI Tools setup (janikvonrotz)][infomaniak-opencode]
 - [n8n community — add Infomaniak AI language model][infomaniak-n8n]
@@ -590,9 +592,6 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 [ovh-catalog]: https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/catalog/
 [ovh-ai]: https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/
 [ovh-agents]: https://labs.ovhcloud.com/en/ai-agents/
-[scw-pricing]: https://www.scaleway.com/en/pricing/model-as-a-service/
-[scw-genapi]: https://www.scaleway.com/en/generative-apis/
-[scw-quickstart]: https://www.scaleway.com/en/docs/generative-apis/quickstart/
 [ionos-hub]: https://cloud.ionos.com/managed/ai-model-hub
 [stackit-ams]: https://stackit.com/en/products/data-ai/stackit-ai-model-serving
 [stackit-docs]: https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/service-description/
