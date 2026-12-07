@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-12-05
+updated: 2026-12-07
 validated_links_on: 2026-11-27
 ---
 
@@ -175,6 +175,38 @@ Local-first engine plus desktop app that controls Claude Code, Codex, Cursor, De
 Cross-ref: [CC-hooks-system-analysis.md](../../cc-native/configuration/CC-hooks-system-analysis.md) — the CC hook surface both tools sit alongside without replacing
 
 Moved here from the cc-community tooling landscape on 2026-11-19 (owner decision); facts as last checked there, not re-verified in the move.
+
+### Agent execution runtime: Infinity (Hydro)
+
+**Repo**: [hydro-project/infinity][infinity-repo] | **Stars**: 878 | **License**: Apache-2.0 (LICENSE.txt) |
+**Language**: Rust | **Latest release**: `sandbox-remote-v0.2.0` (2026-10-22) (`gh api`, 2026-12-07)
+
+A Rust library for running many long-lived agents at once, from the Hydro project, a collaboration
+between AWS and UC Berkeley. The [launch post][infinity-post] (Shadaj Laddad, AWS, 2026-10-23) calls it
+"an early research release". Unlike herdr and Zeron, it does not host existing coding-agent CLIs: agents
+are written against its API.
+
+- **Agents as stackless coroutines:** each tool call is a suspension point. The runtime runs an agent in
+  bounded slices (load history from a pluggable store, one model completion, persist, dispatch at most one
+  tool call), so a waiting agent is only its stored conversation history and holds no process.
+- **Tools return immediately:** a tool starts its work and later sends the result to the agent's input
+  queue. Messages for one thread are processed in order; different threads run in parallel, much like an
+  actor system.
+- **Serverless step mode:** the same agent code runs in a local process or one step per queue delivery.
+  The reference AWS deployment uses SQS FIFO, Lambda, Aurora DSQL and DynamoDB, with CDK constructs in the
+  repository; redelivered messages are skipped by ID.
+- **Synthetic tool calls:** asynchronous events (subscription updates, reports from child agents spawned
+  with a built-in `spawn_thread` tool) reach the model as an injected tool call and result, which keeps
+  the conversation in the shape model APIs accept.
+- **Memory figure (the post's own benchmark):** 80,000 agents on one thread of an AMD EPYC 9R14 with
+  in-memory stores and a simulated model used about 100 KB per idle agent, from which the post projects
+  "about 75,000 agents fit in 8 GB", the memory of a Raspberry Pi 5. The figure measures runtime memory
+  with a simulated model, not real model calls.
+- **Open questions the post lists:** how models reason about interleaved events, scheduling priorities,
+  compaction across a tree of agents, and the authenticity of incoming events.
+
+**Fit:** a design reference for event-driven agents that wait hours or days on tools (CI, approvals,
+subscriptions) without holding compute; its authors call it an early research release.
 
 ## 2. LLM Orchestration & Routing
 
@@ -759,6 +791,16 @@ herdr and Zeron (§1), moved from the cc-community tooling landscape 2026-11-19:
 [herdr]: https://github.com/herdrdev/herdr
 [herdr-agent-support]: https://herdr.dev/docs/add-herdr-support/
 [zeron]: https://github.com/zeronsh/zeron
+
+Infinity (§1), read 2026-12-07:
+
+| Source | Content |
+|---|---|
+| [Introducing Infinity][infinity-post] (AWS Open Source blog, 2026-10-23) | Design (slices, step mode, synthetic tool calls), research-release status, memory benchmark setup |
+| [hydro-project/infinity][infinity-repo] | README (Rust framework, Lambda deployment, Reactive Agent Protocol with an MCP compatibility layer), LICENSE.txt (Apache-2.0), releases via the GitHub API |
+
+[infinity-post]: https://aws.amazon.com/blogs/opensource/introducing-infinity-a-runtime-for-extreme-agent-concurrency/
+[infinity-repo]: https://github.com/hydro-project/infinity
 
 RAG and retrieval refresh (§7) — first-party pages read 2026-11-21:
 
