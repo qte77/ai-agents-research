@@ -61,7 +61,7 @@ Lifecycle management specs for the qte77 coding agent ecosystem.
 
 ## Framework Grounding
 
-Specs build on NIST AI RMF, ISO 42001 A.6, ISO 23894, and CSA MAESTRO. See sdlc-spec.md cross-framework summary table.
+Specs build on NIST AI RMF, ISO 42001 (lifecycle control topics), ISO 23894, and CSA MAESTRO. See sdlc-spec.md cross-framework summary table.
 
 ## Target Repo
 
