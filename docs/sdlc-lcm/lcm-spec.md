@@ -95,7 +95,7 @@ The **ISO 42001 topics** rows use control titles from the [AI RMF to ISO/IEC 420
 | **Allowed changes** | None (archived) |
 | **Entry criteria** | Sunset date passed, dependents migrated |
 | **Exit criteria** | N/A (terminal state) |
-| **ISO 42001 topics** | No control title in the crosswalk names decommissioning; it maps the AI RMF's decommissioning practice to AI system operation and monitoring |
+| **ISO 42001 topics** | No control title in the crosswalk names decommissioning; it maps the AI RMF's decommissioning practice (Govern 1.7) to AI system operation and monitoring |
 | **Actions** | Archive repo, update downstream references, retain docs |
 
 ## Phase Transition Rules
