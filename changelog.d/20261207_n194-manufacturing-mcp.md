@@ -1,0 +1,1 @@
+- Business integrations: Infor, Autodesk Fusion and WinCC OA MCP servers added to the manufacturing table, AVEVA marked announced only (N194)
