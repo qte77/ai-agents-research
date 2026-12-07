@@ -28,6 +28,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
+| [agentic-enterprise-os-landscape.md § Microsoft 365 alternatives and their AI assistants](../non-cc/frameworks/agentic-enterprise-os-landscape.md#microsoft-365-alternatives-and-their-ai-assistants) | AI features in Nextcloud, OpenCloud and ownCloud, and an overlap matrix against Microsoft 365 and Copilot (Google Workspace, Zoho, Proton, Infomaniak kSuite, openDesk, La Suite): mail, office, files, chat, assistant and where its models run, agent access, self-host, entry price (read 2026-12-07) | non-cc |
 | [agentic-enterprise-os-landscape.md § Agent registries compared](../non-cc/frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared) | A2A agent cards, MCP Registry, AWS, Google Cloud, Agent 365, Agentforce: versions, ownership, retirement | non-cc |
 | [microsoft-365-copilot-analysis.md § Governance: Agent 365 covers agents, not SharePoint skills](../non-cc/agents/microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills) | What Agent 365 governs and what it doesn't | non-cc |
 | [microsoft-agent-stack-analysis.md](../non-cc/agents/microsoft-agent-stack-analysis.md) | Frontier, Foundry, Copilot Studio, Agent 365 and the other names | non-cc |

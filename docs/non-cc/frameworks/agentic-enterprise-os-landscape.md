@@ -3,7 +3,7 @@ title: Agentic Enterprise OS Landscape
 purpose: Survey of the "agentic enterprise OS" pattern (the operating-environment layer for AI agents) across enterprise platforms, open-source workspaces and the qte77 estate, with registry and pricing views.
 platform_scope: [salesforce-agentforce, microsoft-copilot-studio, servicenow, sap-joule, databricks-genie, glean, lyzr, claude-code]
 created: 2026-06-28
-updated: 2026-12-04
+updated: 2026-12-07
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -114,6 +114,55 @@ Not captured: base suites (the qualifying Microsoft 365 plan the add-on needs) a
 charges, prompt/LLM rows and Data 360 on the rate card, discounts, commitments, other currencies, and the fair-use
 limits. Salesforce's page says to contact sales for detailed pricing. Treat every figure as a snapshot, as both
 analyses' Pricing sections ask.
+
+## Microsoft 365 alternatives and their AI assistants
+
+Rows below were read on 2026-12-07 from each vendor's own page unless a cell says otherwise. "Not found on the
+pages read" means those pages named nothing, not that the feature is absent. Prices are shown with the currency,
+billing basis and tax note the page gave; most are marketing-page figures that vary by country.
+
+### Self-hosted suites and their AI features
+
+- **Nextcloud: documented, shipped as optional apps.** The admin manual calls the Assistant app the main interface to
+  the AI features: summarise, headline, free questions, transcription, image generation, a chat interface (with file
+  attachments when the backend supports them) and answers about your own files through Context Chat
+  ([Assistant][sx-nc-assistant], read against the manual that `latest` pointed to, Nextcloud 36 upcoming).
+  Every feature is an optional separate app ([overview][sx-nc-overview]).
+  - **Where models run is the admin's choice.** Local backends: `llm2` (language models, MIT), a local translation, speech-to-text, image-generation, OCR and text-to-speech app each. Remote backends: the OpenAI integration app (it also talks to a self-hosted LocalAI or Ollama, or any OpenAI-like API such as IONOS AI Model Hub, Plusserver, Groq, Mistral or Together), IBM watsonx and Replicate ([AI as a Service][sx-nc-aaas]) and DeepL for translation ([Assistant][sx-nc-assistant]). For the OpenAI and watsonx integration apps, Nextcloud has tested only OpenAI models against the OpenAI API and watsonx foundation models against IBM Cloud, so other providers behind those apps carry no guarantee ([AI as a Service][sx-nc-aaas]); the Assistant page lists its text tasks as tested with OpenAI GPT-3.5 and the local Llama 3.1 8B ([Assistant][sx-nc-assistant]). The AI as a Service page, read in full, names no hosted offer from Nextcloud itself and says nothing on how an external provider handles data.
+  - **Agent and MCP.** Context Agent lets the chat act in Nextcloud through "tools" (calendar, tasks, teams, Talk and Mail when installed, document generation in Nextcloud Office) and "makes all tools available via an MCP server" for third-party agents; administrators can also attach custom MCP services ([Context Agent][eda-nc-ca]). Context Chat was introduced in Hub 7 (v28) and Context Agent in Hub 9 (v30); the docs warn that Context Chat may be "a little rough around the edges" ([overview][sx-nc-overview]).
+  - **Licences (GitHub-detected from each LICENSE file, read 2026-12-07):** `server` AGPL-3.0 ([repo][eda-nc-gh]); `assistant`, `context_agent` and `context_chat` AGPL-3.0, `llm2` MIT ([assistant][sx-nc-assistant-gh], [context_agent][sx-nc-ca-gh], [context_chat][sx-nc-cc-gh], [llm2][sx-nc-llm2-gh]).
+  - **Ethical AI rating** (Red to Green, one point each for open-source software, a freely available model and free training data): the local `llm2` text backend rates Green, the OpenAI API route Red, Ollama Yellow, hosted OpenAI-compatible providers Orange ([overview][sx-nc-overview]). This is Nextcloud's own scheme.
+  - **Not read:** nextcloud.com (pricing, enterprise terms, which apps need an Enterprise subscription) was unreachable from the research host (plain, curl-impersonation and browser fetch tiers all failed or timed out). The docs only say that customer support for several AI apps is "available upon request".
+- **OpenCloud: no built-in assistant found; an MCP bridge exists in lab status.** None found on the home page, subscription page, docs landing page or the MCP README ([plans][eda-oc-subs], [docs][sx-oc-docs]); the home page ([OpenCloud][sx-oc-home]) only says "Built for AI" as marketing. `opencloud-mcp` (Apache-2.0, "Lab status", "not production use") offers a read-only mode and acts as the signed-in user ([repo][eda-oc-mcp]); the table in [Enterprise data APIs for agents](#enterprise-data-apis-for-agents) has the auth detail. The server is Apache-2.0 ([repo][eda-oc-gh]). The docs sub-pages were not searched.
+- **ownCloud: no built-in assistant found; an MCP server exists.** The docs landing page lists oCIS and Classic, and a "MCP Server (coming soon)" entry under oCIS, with the header "A Kiteworks Company" ([docs][sx-owncloud-docs]); no AI feature was named on that page or the oCIS README. `owncloud/ocis-mcp-server` (Apache-2.0, v1.1.0, 2026-07-14 per the releases API, read 2026-12-07) exposes oCIS as "80+" tools over LibreGraph, WebDAV and OCS to MCP clients such as Claude or Ollama ([repo][sx-ocis-mcp]). oCIS is Apache-2.0 ([repo][sx-ocis-gh]); ownCloud Classic (`core`) is AGPL-3.0 ([repo][sx-owncloud-core-gh]). owncloud.com sits behind a bot check and was not read, so pricing and any marketing-page AI claims are not read.
+
+### Overlap matrix
+
+Column meanings: "AI and where models run" separates the vendor's own statement from our reading. Microsoft's cells point
+to existing analyses rather than restating them ([Microsoft 365 Copilot][ms-analysis], [Microsoft agent stack][ms-stack]).
+
+| Suite | Mail | Office | Files | Chat / meetings | AI assistant and where its models run | Agent or API access | Self-host | Entry price |
+|---|---|---|---|---|---|---|---|---|
+| Microsoft 365 + Copilot (reference) | Yes (Business Basic page) | Web and mobile Word, Excel, PowerPoint | Cloud storage | Teams in the "with Teams" plan | Copilot Chat in the plans; Microsoft-operated; Anthropic models excluded from the EU Data Boundary and off by default for EU and UK tenants; an end-of-2026 change for EU/EFTA tenants was announced, not shipped ([residency][ms-residency]) | See [MS stack][ms-stack] | No self-host offer on the page read | Business Basic $7.00 user/month, paid yearly, no currency code; page said "not available in your market" from the fetching host ([page][sx-ms-basic], read 2026-12-07); Copilot add-on $30.00 user/month, paid yearly ([enterprise page][m365-pricing-ent], read 2026-11-20) |
+| Google Workspace + Gemini | Gmail, custom domain | Docs, Sheets, Slides, Vids | Drive, pooled storage (Starter 30 GB per user) | Chat, Meet (100 participants on Starter) | Gemini in Gmail on Starter; Gemini in Docs, Meet and more from Standard; Google-operated, model location not stated (a "Data regions" row sits in the plan-comparison table, not read in detail); company data "not used to train models" ([pricing][sx-goog]) | Not on the pricing page; Workspace API access (OAuth, domain-wide delegation) is in [Enterprise data APIs](#enterprise-data-apis-for-agents) | No self-host offer on the page read | Starter EUR 6.80 user/month, "All plans billed monthly", excludes tax; an annual commitment is offered at 16% off; a 50% promotion for new customers is shown for 2026-12-21 to 2027-03-21, the footnote limits the introductory price to the first 20 users added, for 12 months; Starter to Plus can be bought for at most 300 users ([pricing][sx-goog], read 2026-12-07) |
+| Zoho Workplace + Zia | Zoho Mail | Writer, Sheet, Show (Workplace) | WorkDrive | Cliq, Meeting | an AI assistant (Zia) is a listed feature of the Workplace and Mail plans (the page was served in Dutch with EUR prices); its scope and model location not found on the page read ([pricing][sx-zoho]) | Not found on the page read | Not found on the page read | Workplace Standard EUR 2.70 user/month paid yearly, EUR 3.60 monthly; local taxes such as VAT are added ([pricing][sx-zoho], read 2026-12-07) |
+| Proton | Proton Mail | Docs, Sheets | Drive | Meet (100 participants on Standard) | Lumo, from Workspace Premium or as the Lumo Professional add-on; vendor says Lumo is a European service, does not log chats and never trains on your data (vendor claims); no model list or inference location on the page read ([plans][sx-proton], [Lumo][sx-lumo]) | Not found on the page read | No self-host offer on the pages read | Workspace Standard EUR 12.99 user/month billed yearly, EUR 14.99 monthly, "taxes may apply"; Premium (with Lumo) EUR 19.99 yearly; Lumo Professional add-on EUR 11.99 yearly ([plans][sx-proton], read 2026-12-07) |
+| Infomaniak kSuite Pro + Euria | Mail Service | Docs, Grids, Points (OnlyOffice); Microsoft Office Online from Business | kDrive | kChat, kMeet | Euria: the page says "Hosted exclusively in Switzerland" on open-source models, data not stored or used for training (vendor claims); email writing from Standard, file-content search from Business ([Euria][sx-euria], [prices][sx-kpro]) | Infomaniak's separate AI platform serves open-source models over an OpenAI-compatible API (the Euria page does not say Euria itself is that API), see [Infomaniak AI][ik-ai] | No self-host offer on the pages read | Free tier (up to 200 users), then Standard CHF 1.76 user/month, excluding VAT; the page's monthly/annual toggle state was not captured, and Business shows CHF 7.34 with 3.67 for the first year ([prices][sx-kpro], read 2026-12-07) |
+| Nextcloud | Mail app | Nextcloud Office (Collabora Online) | Files | Talk | Assistant app with the backends above: local, OpenAI-compatible or hosted, the admin's choice ([Assistant][sx-nc-assistant]) | Context Agent MCP server and custom MCP services ([Context Agent][eda-nc-ca]) | Yes, AGPL-3.0 server ([repo][eda-nc-gh]) | Not read (nextcloud.com unreachable) |
+| OpenCloud | Not found on the pages read | Collabora integration on all plans; Writer, Calc, Impress and Draw licences optional on Professional and Premium, not on Basic | Core product | Not found on the pages read | None found | `opencloud-mcp`, lab status ([repo][eda-oc-mcp]) | Yes, Apache-2.0 ([repo][eda-oc-gh]) | Basic EUR 2 user/month from 100 users, Professional EUR 4, Premium EUR 8, "price examples" ([plans][eda-oc-subs], read 2026-12-07) |
+| ownCloud | Not found on the pages read | Not found on the pages read | Core product | Not found on the pages read | None found | `ocis-mcp-server` ([repo][sx-ocis-mcp]) | Yes, oCIS Apache-2.0, Classic AGPL-3.0 | Not read (owncloud.com bot check) |
+| openDesk (ZenDiS, Germany) | Email | Docs | File storage | Chat, video calls | None found on the landing page ([openDesk][sx-opendesk]) | Not found on the page read | "Platform agnostic"; whether it can be self-hosted, its licence and prices not read | No price on the page read |
+| La Suite numerique (France) | Messagerie | Docs, Grist | Fichiers | Tchap, Visio | AI in Visio (call transcription) and Docs (summarise, rephrase, improve); data hosted in France, Docs and Visio on SecNumCloud hosting; models not stated ([La Suite][sx-lasuite]) | Not found on the page read | The page says any organisation not eligible for the state offer may deploy its own instance and run it under its own responsibility; licence of each tool not read | Access reserved to French state agents and invited partners via ProConnect; not for private companies' internal use ([La Suite][sx-lasuite], read 2026-12-07) |
+
+AWS is not a row because it sells no suite on the pages read: [WorkMail][sx-aws-wm] carries an end-of-support notice
+for 2027-03-31, and [AWS Quick][sx-aws-quick] is an agentic AI workspace with chat, research, Flows and app building
+(Free $0; Plus $20 user/month billed annually, $25 monthly; organisation plans from $3 user/month plus a $250 infrastructure fee per account, no currency code), with no mail product listed (it can create documents, sheets and decks and index connected sources); the AWS side of the stack is in the [AWS agent stack analysis][aws-stack].
+openDesk and La Suite numerique were read on their landing pages only; their rows are partial.
+
+Reading the matrix (our synthesis): Infomaniak states where its AI runs ("Hosted exclusively in Switzerland"), Nextcloud lets the
+admin choose, and La Suite states France-hosted data; Google, Zoho and Proton pages read give no inference location
+(Proton's gives a European base only). Of the three self-hosted platforms, on the pages read, only Nextcloud ships an
+in-product assistant and an agent; OpenCloud and ownCloud are file stores with an MCP bridge, not Copilot equivalents.
 
 ## Tier 2 — Open-source self-operating workspaces & runtimes
 
@@ -250,6 +299,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | Source | Content |
 |---|---|
 | [M365 Copilot pricing][m365-pricing-ent], [Copilot Studio pricing][m365-pricing-cs], [billing rates][cs-billing-rates], [Agentforce pricing][agentforce-pricing], [Flex Credits rate card][sf-rate-card] | Rates for the worked example; Learn billing rates, the rate card and the Salesforce pricing page confirmed from raw text 2026-11-20; Microsoft pricing pages from the rendered en-us pages (headless browser) 2026-11-20 |
+| [Microsoft 365 alternatives](#microsoft-365-alternatives-and-their-ai-assistants) (read 2026-12-07): Microsoft [Business Basic][sx-ms-basic], Google [pricing][sx-goog], Zoho [pricing][sx-zoho], Proton [plans][sx-proton] and [Lumo][sx-lumo], Infomaniak [kSuite Pro][sx-kpro] and [Euria][sx-euria], Nextcloud [Assistant][sx-nc-assistant], [overview][sx-nc-overview] and [AI as a Service][sx-nc-aaas], [OpenCloud docs][sx-oc-docs], [ownCloud docs][sx-owncloud-docs], [openDesk][sx-opendesk], [La Suite][sx-lasuite], [OpenCloud home][sx-oc-home], [ocis-mcp-server][sx-ocis-mcp], AWS [WorkMail][sx-aws-wm] and [Quick][sx-aws-quick] | Vendor pages for the matrix; licences from the GitHub repos ([assistant][sx-nc-assistant-gh], [context_agent][sx-nc-ca-gh], [context_chat][sx-nc-cc-gh], [llm2][sx-nc-llm2-gh], [oCIS][sx-ocis-gh], [core][sx-owncloud-core-gh]) |
 | [Notion, "A new shape for work"][notion-shape] | Vendor field guide: context system plus factories, synced context over direct tool access, autonomy and permissions advice; undated, numbers not evidenced (read 2026-12-04) |
 | [Salesforce Agentforce (news)][agentforce] | Agentforce 360 "digital labor" platform; per-action/Flex-Credit billing |
 | [salesforce/einstein-platform][einstein] | LLM Open Connector spec (Apache-2.0) — the OSS-adjacent connector piece |
@@ -341,7 +391,6 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [m365-agent365]: ../agents/microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills
 [sf-agentforce-registry]: ../agents/salesforce-agentforce-analysis.md#agentforce-registry-and-mulesoft-agent-fabric
 [ag-ui-a2a]: ../protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol
-[aws-stack]: ../agents/aws-agent-stack-analysis.md
 [gcp-stack]: ../agents/google-cloud-agent-stack-analysis.md
 [cc-fleet]: ../../cc-native/configuration/CC-managed-settings-fleet-analysis.md
 [ms-graph-copilot]: ../agents/microsoft-365-copilot-agents-analysis.md#microsoft-graph-copilot-apis-learn-read-2026-11-26
@@ -406,4 +455,30 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [eda-nc-oauth]: https://docs.nextcloud.com/server/latest/admin_manual/configuration_server/oauth2.html
 [eda-nc-ca]: https://docs.nextcloud.com/server/latest/admin_manual/ai/app_context_agent.html
 [eda-nc-gh]: https://github.com/nextcloud/server
+[sx-ms-basic]: https://www.microsoft.com/en-us/microsoft-365/business/microsoft-365-business-basic
+[sx-goog]: https://workspace.google.com/pricing
+[sx-zoho]: https://www.zoho.com/workplace/pricing.html
+[sx-proton]: https://proton.me/business/plans
+[sx-lumo]: https://proton.me/lumo
+[sx-kpro]: https://www.infomaniak.com/en/ksuite/ksuite-pro/prices
+[sx-euria]: https://www.infomaniak.com/en/euria
+[ik-ai]: ../../cc-native/configuration/CC-model-provider-configuration.md#infomaniak-ai-swiss-hosted-openai-compatible
+[sx-nc-assistant]: https://docs.nextcloud.com/server/latest/admin_manual/ai/app_assistant.html
+[sx-nc-overview]: https://docs.nextcloud.com/server/latest/admin_manual/ai/overview.html
+[sx-nc-aaas]: https://docs.nextcloud.com/server/latest/admin_manual/ai/ai_as_a_service.html
+[sx-nc-assistant-gh]: https://github.com/nextcloud/assistant
+[sx-nc-ca-gh]: https://github.com/nextcloud/context_agent
+[sx-nc-cc-gh]: https://github.com/nextcloud/context_chat
+[sx-nc-llm2-gh]: https://github.com/nextcloud/llm2
+[sx-oc-docs]: https://docs.opencloud.eu/
+[sx-owncloud-docs]: https://doc.owncloud.com/
+[sx-ocis-mcp]: https://github.com/owncloud/ocis-mcp-server
+[sx-ocis-gh]: https://github.com/owncloud/ocis
+[sx-owncloud-core-gh]: https://github.com/owncloud/core
+[sx-oc-home]: https://opencloud.eu/en
+[sx-opendesk]: https://www.opendesk.eu/en
+[sx-lasuite]: https://lasuite.numerique.gouv.fr/
+[aws-stack]: ../agents/aws-agent-stack-analysis.md
+[sx-aws-wm]: https://aws.amazon.com/workmail/
+[sx-aws-quick]: https://aws.amazon.com/quick/pricing/
 [notion-shape]: https://www.notion.com/a-new-shape-for-work
