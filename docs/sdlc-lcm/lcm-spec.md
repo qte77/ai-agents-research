@@ -2,7 +2,7 @@
 title: Product Lifecycle Management (LCM) Specification
 purpose: Product/project lifecycle phases for RAPID-managed products in the qte77 ecosystem.
 created: 2026-03-24
-updated: 2026-06-21
+updated: 2026-12-07
 validated_links_on: 2026-11-21
 status: reference
 ---
@@ -18,6 +18,8 @@ product/project level (cross-repo), not per-feature.
 
 ## Phase Definitions
 
+The **ISO 42001 topics** rows use control titles from the [AI RMF to ISO/IEC 42001 crosswalk][iso-xwalk] that NIST hosts (read 2026-12-07), which maps the final draft (FDIS). They name topics, not control IDs: the published standard was not read, and its numbering may differ ([governance analysis, ISO 42001][gov-iso]).
+
 ### 1. Incubation
 
 | Attribute | Value |
@@ -27,7 +29,7 @@ product/project level (cross-repo), not per-feature.
 | **Allowed changes** | Any (breaking changes expected) |
 | **Entry criteria** | BRD approved, initial repo created |
 | **Exit criteria** | Core functionality works, first users onboarded |
-| **ISO 42001** | A.6.1 (specification), A.6.2 (data assessment) |
+| **ISO 42001 topics** | AI system requirements and specification; acquisition, quality, provenance and preparation of data |
 
 ### 2. Alpha
 
@@ -38,7 +40,7 @@ product/project level (cross-repo), not per-feature.
 | **Allowed changes** | Breaking changes with notice, rapid iteration |
 | **Entry criteria** | Core features functional, basic tests exist |
 | **Exit criteria** | Feature-complete for MVP scope, integration tests pass |
-| **ISO 42001** | A.6.3 (design), A.6.4 (build) |
+| **ISO 42001 topics** | Documentation of AI system design and development |
 
 ### 3. Beta
 
@@ -49,7 +51,7 @@ product/project level (cross-repo), not per-feature.
 | **Allowed changes** | Non-breaking preferred, breaking with migration guide |
 | **Entry criteria** | Feature-complete, integration tests pass, docs exist |
 | **Exit criteria** | No critical bugs, performance acceptable, security review done |
-| **ISO 42001** | A.6.5 (verification and validation) |
+| **ISO 42001 topics** | AI system verification and validation |
 
 ### 4. Active
 
@@ -60,7 +62,7 @@ product/project level (cross-repo), not per-feature.
 | **Allowed changes** | Semver-compliant (patch: fixes, minor: features, major: breaking) |
 | **Entry criteria** | Beta exit criteria met, release runbook executed |
 | **Exit criteria** | Superseded by successor OR usage drops below threshold |
-| **ISO 42001** | A.6.6 (deployment), A.6.7 (operation and monitoring) |
+| **ISO 42001 topics** | AI system deployment; AI system operation and monitoring |
 
 ### 5. Maintenance
 
@@ -71,7 +73,7 @@ product/project level (cross-repo), not per-feature.
 | **Allowed changes** | Security fixes, critical bug fixes, dependency updates |
 | **Entry criteria** | Decision to wind down active development |
 | **Exit criteria** | Deprecation notice published, migration path documented |
-| **ISO 42001** | A.6.7 (monitoring), A.7.3 (transparency) |
+| **ISO 42001 topics** | AI system operation and monitoring; information for interested parties |
 
 ### 6. Deprecated
 
@@ -82,7 +84,7 @@ product/project level (cross-repo), not per-feature.
 | **Allowed changes** | None (read-only) |
 | **Entry criteria** | Deprecation notice published with sunset date |
 | **Exit criteria** | Sunset date reached, no active dependents |
-| **ISO 42001** | A.7.3 (transparency) |
+| **ISO 42001 topics** | System documentation and information for users; information for interested parties |
 
 ### 7. Retired
 
@@ -93,7 +95,7 @@ product/project level (cross-repo), not per-feature.
 | **Allowed changes** | None (archived) |
 | **Entry criteria** | Sunset date passed, dependents migrated |
 | **Exit criteria** | N/A (terminal state) |
-| **ISO 42001** | A.6.7 (decommissioning) |
+| **ISO 42001 topics** | No control title in the crosswalk names decommissioning; it maps the AI RMF's decommissioning practice (Govern 1.7) to AI system operation and monitoring |
 | **Actions** | Archive repo, update downstream references, retain docs |
 
 ## Phase Transition Rules
@@ -137,3 +139,6 @@ phase = "active"
 | Knowledge loss | Maintenance | MEDIUM | HIGH | AGENT_LEARNINGS.md, architecture docs |
 | Continued use after deprecation | Deprecated | LOW | MEDIUM | Deprecation notices, migration guides |
 | Orphaned dependencies | Retired | LOW | LOW | Audit downstream refs before archiving |
+
+[iso-xwalk]: https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf
+[gov-iso]: ai-security-governance-analysis.md#iso-42001--ai-management-system-aims
