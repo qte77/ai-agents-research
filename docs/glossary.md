@@ -94,6 +94,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 | ASPM | application security posture management | [agent-code-analysis-landscape.md § AI-assisted commercial SAST/DAST][sast-dast] |
 | CNAPP | cloud-native application protection platform | [same section][sast-dast] |
 | CPG | code property graph | [agent-code-analysis-landscape.md § Structural code navigation][code-nav] |
+| IPI | indirect prompt injection | [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection][ipi] |
 
 ## Privacy law
 
@@ -146,3 +147,4 @@ This page cites only corpus docs; each owner section carries its own sources.
 [guardrails]: sdlc-lcm/agentic-ai-vulnerability-landscape.md#guardrail-layers-a-comparison
 [sast-dast]: sdlc-lcm/agent-code-analysis-landscape.md#ai-assisted-commercial-sastdast
 [code-nav]: sdlc-lcm/agent-code-analysis-landscape.md#structural-code-navigation-and-reverse-engineering-servers
+[ipi]: sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection

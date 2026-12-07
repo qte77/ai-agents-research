@@ -2,7 +2,7 @@
 title: SDLC & LCM Research
 purpose: Research overview for Software Development Lifecycle (SDLC) and Lifecycle Management (LCM) applied to AI coding agent ecosystems.
 created: 2026-03-24
-updated: 2026-09-24
+updated: 2026-12-07
 ---
 
 ## SDLC & LCM Research
@@ -37,7 +37,7 @@ Lifecycle management specs for the qte77 coding agent ecosystem.
 | [mas-benchmarking-best-practices.md](mas-benchmarking-best-practices.md) | Production best practices for MAS development and benchmarking |
 | [mas-security-framework.md](mas-security-framework.md) | Seven-layer threat model for multi-agent systems, inspired by CSA MAESTRO |
 | [distributed-systems-concepts-landscape.md](distributed-systems-concepts-landscape.md) | Distributed systems as a concept space for agents: fallacies, system borders, contracts, communication, timeline of key papers, layers, topologies, patterns |
-| [ai-security-governance-analysis.md](ai-security-governance-analysis.md) | NIST AI RMF, EU AI Act, OWASP LLM Top 10, ISO 42001 frameworks |
+| [ai-security-governance-analysis.md](ai-security-governance-analysis.md) | NIST AI RMF, EU AI Act, OWASP LLM Top 10, ISO 42001 frameworks; SOC 2 examinations of agent deployments |
 | [privacy-law-touchpoints-landscape.md](privacy-law-touchpoints-landscape.md) | Privacy law for agent systems: GDPR (EU), UK GDPR, CCPA/CPRA, PIPEDA (Quebec unverified), with KB touchpoints; not legal advice |
 | [agentic-ai-vulnerability-landscape.md](agentic-ai-vulnerability-landscape.md) | Operational vuln layer: AIVSS scoring, MITRE ATLAS + AI Incident Sharing, vendor discovery (MDASH/Vuln.AI), Berkeley tracker; prompt-injection taxonomy; guardrail layers comparison |
 | [agent-identity-auth-landscape.md](agent-identity-auth-landscape.md) | Agent identity/auth/personhood: SPIFFE, Entra Agent ID, MCP-OAuth, Okta XAA, AP2 Mandates, World ID, Cloudflare Web Bot Auth |
@@ -57,6 +57,7 @@ Lifecycle management specs for the qte77 coding agent ecosystem.
 | [agent-substrate-rubric.md](agent-substrate-rubric.md) | Scoring rubric (shared, distributed, reproducible, adaptable, versionable, traceable × memory, ontology, graphs/RAG, context, skills, plugins, harness, long-running) used by plan 0009 |
 | [software-factory-landscape.md](software-factory-landscape.md) | Disambiguates historical, DevSecOps-vendor, and agentic "software factory" senses; rubric-scores Cloudflare's Astro triage GitHub Action; convergence finding on human gates at spec/merge; economics, failure and verification evidence (Stripe and Uber claims vs seven 2026 studies) |
 | [agent-substrate-reference-architecture.md](agent-substrate-reference-architecture.md) | Synthesis of the plan 0009 rubric rows: store-first reference architecture for shared, versioned, traceable memory/context (8×6 evidence matrix, layers, composed rubric row, open cells, estate mapping) |
+| [agent-security-lifecycle-landscape.md](agent-security-lifecycle-landscape.md) | Synthesis: agent security by lifecycle stage (build-time analysis, pre-deployment evaluation, runtime enforcement, observation, governance), owner sections per stage, credentials by stage, practices and corpus gaps |
 
 ## Framework Grounding
 

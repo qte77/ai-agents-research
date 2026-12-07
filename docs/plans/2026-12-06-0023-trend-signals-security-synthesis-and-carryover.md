@@ -24,7 +24,7 @@ rows and their history stay in plan 0022 and its predecessors.
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
 ID: N198.
 
-**Next, in order:** N185 wave 2 (agent; wave 1 shipped in #1295, #1296 and #1297 on 2026-12-07), then N191 to N197. N175 opens
+**Next, in order:** N191 to N197 (N185 shipped in both waves on 2026-12-07). N175 opens
 on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
 links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
 posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
@@ -53,7 +53,7 @@ or on data; their defaults are in
 | Row | Files and functions | External references | First step once unblocked |
 |---|---|---|---|
 | N184 | `docs/non-cc/reference/ai-trend-signals-landscape.md`; `docs/non-cc/README.md`; `docs/_topics/evals-benchmarks.md` | Kalshi help and API docs; EVDESK; Polymarket and Manifold; YC RFS; Sequoia; GitHub Trending, search API and Acceptable Use Policies | Shipped |
-| N185 | `docs/sdlc-lcm/agent-code-analysis-landscape.md`, `docs/sdlc-lcm/ai-security-governance-analysis.md`, `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md`, `docs/sdlc-lcm/ai-certifications-landscape.md`; `docs/_topics/security.md` | Vendor docs (Wiz and other CNAPP/ASPM vendors, DAST tools, Joern); EU AI Act text; benchmark papers and repos | Wave 1 shipped; wave 2: the synthesis landscape (below) |
+| N185 | `docs/sdlc-lcm/agent-code-analysis-landscape.md`, `docs/sdlc-lcm/ai-security-governance-analysis.md`, `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md`, `docs/sdlc-lcm/ai-certifications-landscape.md`; `docs/_topics/security.md` | Vendor docs (Wiz and other CNAPP/ASPM vendors, DAST tools, Joern); EU AI Act text; benchmark papers and repos | Shipped (both waves) |
 | N186 | New `.github/workflows/` monitor and script under `.github/scripts/` with tests; pattern: `link-rot-monitor.yaml`, `newsletter-reminder.yaml` | GitHub repository search API | Shipped |
 | N187 | `docs/non-cc/protocols/agent-observability-methods-analysis.md` only | Each platform's own docs and releases | Shipped |
 | N189 | `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md` §1; `docs/_topics/context.md` | <https://www.langchain.com/blog/context-engineering-challenges-late-2026> | Add the paragraph after the ladder table |
@@ -93,7 +93,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | Row | Item | Gate | Done when |
 |---|---|---|---|
 | ~~N184~~ | ~~AI trend signals: prediction markets, investor requests, GitHub Trending (owner 2026-12-06)~~ | agent | Shipped in this PR: new reference landscape with a dated snapshot, index row and evals-benchmarks hub row |
-| N185 | Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06) | agent (approach approved 2026-12-06) | Both waves shipped with two falsification passes each. Wave 1 shipped in #1295 (code analysis), #1296 (governance) and #1297 (evaluation and permissions), 2026-12-07 |
+| ~~N185~~ | ~~Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06)~~ | agent (approach approved 2026-12-06) | Shipped: wave 1 in #1295 (code analysis), #1296 (governance) and #1297 (evaluation and permissions); wave 2 in #1298 (the lifecycle synthesis `agent-security-lifecycle-landscape.md` with hub, index and glossary rows), 2026-12-07; two falsification passes per wave |
 | ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in #1292: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body); its first run (dispatched 2026-12-07) filed #1293 |
 | ~~N187~~ | ~~Refresh the observability methods doc against first-party sources~~ | agent | Shipped in this PR: two `refresh-docs` passes; Neptune and Weave status notes, Phoenix, MLflow, Gemini CLI and Logfire facts, moved URLs; listicle-only AgentOps and LangSmith figures marked unverified; `validated_links_on` 2026-12-07 |
 | ~~N188~~ | ~~arXiv 2612.05071: how many LangGraph "multi-agent" systems are agents (inbox_2 batch 2)~~ | agent | Shipped in this PR: section in `workflow-frameworks-landscape.md` and a harness hub row |
