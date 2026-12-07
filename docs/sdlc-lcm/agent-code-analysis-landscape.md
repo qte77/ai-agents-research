@@ -116,8 +116,8 @@ DAST is defined above in this section; the table covers only tools with a docume
 and Wiz products keep running on AWS, Azure and Oracle Cloud. Its first-party pages, read 2026-12-04:
 
 - **Wiz Code** ([product page][wiz-code]) lists SAST and AI-SAST, SCA and SBOM, infrastructure-as-code
-  scanning, secrets scanning, DSPM in code, malware scanning, code and CI/CD security posture, and AppSec
-  posture management (ASPM) under one policy "from commit to runtime". It ties code findings to the
+  scanning, secrets scanning, DSPM in code, malware scanning, code and CI/CD security posture, and application
+  security posture management (ASPM) under one policy "from commit to runtime". It ties code findings to the
   running cloud resources ("code to cloud") and says developers get "AI generated fixes". "MCP Server"
   appears only as a label in a product screenshot, with no further detail. The page carries no GA or
   beta label.
