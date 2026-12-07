@@ -371,8 +371,9 @@ project's own site, README and LICENSE (read 2026-12-07) and from `gh api` (2026
 
 **Maester** ([maester.dev][maester], [`maester365/maester`][maester-repo]; MIT, copyright "Maester Team";
 1,214 stars; release 3.0.0 on 2026-11-30) is a test framework for Microsoft security configuration. It
-runs locally or in CI (GitHub Actions, Azure DevOps and others) and writes HTML, JSON or JUnit results.
-Since 3.0 its checks run on its own engine; custom tests written for 2.x with Pester still run. Its
+runs locally or in CI (GitHub Actions, Azure DevOps and others) and exports results as CSV, Excel, HTML,
+JSON or Markdown. Since 3.0 its checks run on its own engine; custom tests written for 2.x with Pester
+still run when Pester 5.7.1 or later is installed (README). Its
 [test list][maester-tests] has an "AI and agents" area (34 checks on 2026-12-07) and a
 [Copilot Studio filter][maester-copilot-studio] with ten checks, among them:
 
@@ -389,8 +390,8 @@ directory roles (Preview)." (filed under privileged access, not the AI area) and
 should not have high-risk Microsoft Graph permissions (Preview)." These are a sample, not the full list.
 The homepage also suggests that an agent which changes tenant configuration run the Maester tests to check
 its own work; that is a described use, not a check. [Maester Cloud][maester-cloud] is a paid layer for run
-history, drift detection and evidence, built on the open-source runner; maester.cloud says the hosted
-version is "coming soon", while maester.dev's pricing table describes it as hosted.
+history, drift detection and evidence, built on the open-source runner. maester.dev describes it as
+running in the customer's own Azure subscription; maester.cloud marks a hosted version "coming soon".
 
 **Microsoft365DSC** ([microsoft365dsc.com][m365dsc], [`Microsoft365DSC/Microsoft365DSC`][m365dsc-repo];
 MIT, copyright Microsoft Corporation; the site says it is "led by Microsoft engineers and maintained by the
