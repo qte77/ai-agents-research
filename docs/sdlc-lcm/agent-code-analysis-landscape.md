@@ -175,6 +175,14 @@ Three categories recur; each is owned by a source already here or cited below.
   `atkgen` (automated red-teaming), `realtoxicityprompts`, `glitch`, and `snowball`
   (hallucination escalation). Tests the _model's behavior_, complementing static
   code/config scanners.
+- **[PyRIT][pyrit]** (Python Risk Identification Tool for generative AI; Microsoft AI Red
+  Team and outside contributors, **MIT** per its LICENSE file) — a red-teaming toolkit that,
+  per its [README][pyrit], combines automated scans, adaptive multi-turn attacks and
+  human-led testing in three surfaces: a command-line scanner, a browser GUI (CoPyRIT) and a
+  Python framework for custom workflows. Targets include hosted model APIs and whole
+  applications reached over HTTP, WebSockets or Playwright browser automation. Latest release
+  v1.2.1, 2026-11-18 (read 2026-12-07). The repository is `microsoft/PyRIT`; the older
+  `Azure/PyRIT` repository is archived.
 - **[AgentSight][agentsight]** (arXiv:2508.02736; OSS `eunomia-bpf/agentsight`) —
   "boundary tracing": eBPF intercepts TLS-encrypted LLM traffic + kernel syscall events
   and causally correlates agent _intent_ to system _action_ across process boundaries,
@@ -344,7 +352,7 @@ Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sand
 
 ## Adoption & Licensing Notes
 
-- **OSS / free**: garak (Apache-2.0), Semgrep OSS engine, Bandit, Trivy, CodeQL (free on
+- **OSS / free**: garak (Apache-2.0), PyRIT (MIT), Semgrep OSS engine, Bandit, Trivy, CodeQL (free on
   public repos), AgentSight/VIPER-MCP (research code), Specular, formerly Specula (Apache-2.0).
 - **Commercial-tiered**: Semgrep Guardian; GitLab DAST / Dependency-Scanning / Duo auto-fix
   (Ultimate); GitHub Advanced Security (private repos); ARMO/Metoro.
@@ -369,6 +377,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 |---|---|
 | [A.S.E 2.0 (arXiv 2611.06294)][ase2] | Repository context vs secure code; CASE-Bench |
 | [garak][garak] · [NVIDIA/garak README][garak-gh] | LLM red-team probe/detector scanner; probe families, CLI, Apache-2.0 (first-party) |
+| [microsoft/PyRIT README][pyrit] | AI red-teaming toolkit: scanner, GUI, Python framework, targets; MIT from the LICENSE file; release and archive status via the GitHub API (first-party, read 2026-12-07) |
 | [Semgrep Guardian docs][guardian] · [announcement blog][guardian-blog] | Agent-generated-code scanner; launch 2026-06-23 (first-party; rule counts unconfirmable, omitted) |
 | [CodeQL][codeql] · [Semgrep][semgrep] · [Bandit][bandit] · [Trivy][trivy] | SCA engines |
 | [agent-audit][agent-audit] | Agent-framework static taint analyzer (repo, MIT) |
@@ -408,6 +417,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [agent-audit]: https://github.com/HeadyZhang/agent-audit
 [garak]: https://garak.ai/
 [garak-gh]: https://github.com/NVIDIA/garak
+[pyrit]: https://github.com/microsoft/PyRIT
 [agentsight]: https://github.com/eunomia-bpf/agentsight
 [viper]: https://arxiv.org/abs/2605.21392
 [gcloud-blueprint]: https://cloud.google.com/blog/topics/threat-intelligence/ai-assisted-vulnerability-management/

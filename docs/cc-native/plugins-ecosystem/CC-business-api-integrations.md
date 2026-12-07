@@ -2,7 +2,7 @@
 title: Business API & MCP Server Integrations
 purpose: Landscape of business-oriented MCP servers for Claude Code — payments, accounting, CRM, ERP, legal/IP, and universal hubs. First-party and official sources prioritized.
 created: 2026-03-26
-updated: 2026-12-05
+updated: 2026-12-07
 validated_links_on: 2026-07-23
 status: research
 ---
@@ -104,7 +104,8 @@ No public MCP server found (2026-03-26). Accountable is a German freelancer acco
 
 ## Manufacturing and industrial (PLM, MES, CMMS, PLC)
 
-Vendor-documented MCP servers for factory software, read at each vendor's own page on 2026-12-05.
+Vendor-documented MCP servers for factory software, read at each vendor's own page on 2026-12-05
+(Infor, Autodesk, WinCC OA and AVEVA read 2026-12-07).
 Read or write is stated only as the page documents it. Wiring an agent into plant systems puts it
 next to physical equipment, so start from the read-only setting where one exists.
 
@@ -115,6 +116,10 @@ next to physical equipment, so start from the read-only setting where one exists
 | Limble | CMMS | Limble calls it its "Official MCP Server"; the setup guide (2026-09-15) lists no tools or permissions, and the client lists them at run time | [setup guide][limble-mcp] |
 | CODESYS Development System | PLC programming (IDE) | Read, write and edit Structured Text, browse and save projects, manage libraries, check compile errors, log in, start and stop applications, read and write online values; graphical-language objects "can be read, but not created or modified" | [CODESYS help][codesys-mcp] |
 | B&R (ABB) | Automation knowledge | Gives an assistant "B&R automation knowledge and community data" (2026-06-24); the post describes no control of Automation Studio projects | [B&R community news][br-mcp] |
+| Infor (Claude connector) | ERP for industrial sectors | "The connector goes beyond read-only": Claude recommends a next step, such as a purchase order or a stock move, and "executes it once the user gives the go-ahead"; access follows role-based permissions. The page states no release status | [Infor][infor-mcp] |
+| Autodesk Fusion | CAD/CAM and manufacturing data | Two servers. The local Fusion MCP Server lets an agent "drive modeling, execute commands, and inspect the active document" with Fusion running and no sign-in; the cloud Fusion Data MCP Server covers "Querying and managing" hubs, projects, folders and items after an Autodesk sign-in. Tools are discovered at connection, and the page does not split read from write | [Autodesk help][fusion-mcp] |
+| WinCC OA (SIMATIC) | SCADA | Repository in the "SIMATIC WinCC OA" GitHub organisation (LICENSE file: MIT, copyright ETM professional control GmbH; the README's License section says ISC). The README warns it "can modify your WinCC OA system configuration and runtime data" (for example `dp_set`, `alarm_set`, `archive_delete`); the `TOOLS` setting limits it to read tools, and its HTTP transport is unencrypted by default | [repo][winccoa-mcp] |
+| AVEVA | Industrial data (CONNECT, Historian, PI) | Announced only: the AVEVA World release of 2026-05-20 says "Looking ahead, AVEVA will bring Model Context Protocol (MCP) integrations", with no date or status | [AVEVA release][aveva-mcp] |
 
 ## Productivity / Google Workspace
 
@@ -208,7 +213,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | [USPTO patent MCP][patent] | Patent search, 65 tools (42 registered by default) |
 | [Salesforce Hosted MCP GA][sf-ga] | Salesforce's own hosted MCP server, GA April 2026 |
 | [Dynamics 365 ERP MCP][d365-mcp] | Tools, client allowlist, prerequisites, retirement of the static server (read 2026-12-05) |
-| [Windchill][windchill-mcp] · [Tulip][tulip-mcp-docs] · [Limble][limble-mcp] · [CODESYS][codesys-mcp] · [B&R][br-mcp] | Manufacturing MCP servers: tools and read or write as documented (read 2026-12-05) |
+| [Windchill][windchill-mcp] · [Tulip][tulip-mcp-docs] · [Limble][limble-mcp] · [CODESYS][codesys-mcp] · [B&R][br-mcp] · [Infor][infor-mcp] · [Autodesk Fusion][fusion-mcp] · [WinCC OA][winccoa-mcp] · [AVEVA][aveva-mcp] | Manufacturing MCP servers: tools and read or write as documented (read 2026-12-05; Infor, Autodesk, WinCC OA and AVEVA 2026-12-07) |
 
 [stripe]: https://mcp.stripe.com
 [xero]: https://github.com/XeroAPI/xero-mcp-server
@@ -228,3 +233,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [limble-mcp]: https://help.limblecmms.com/en/articles/12902567-limble-mcp-user-setup-guide
 [codesys-mcp]: https://content.helpme-codesys.com/en/CODESYS%20Development%20System%20MCP%20Server/_idemcp_start_page.html
 [br-mcp]: https://community.br-automation.com/t/news-official-b-r-mcp-sever-was-released/11707
+[infor-mcp]: https://www.infor.com/platform/enterprise-ai/claude-connector
+[fusion-mcp]: https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm
+[winccoa-mcp]: https://github.com/winccoa/winccoa-ae-js-mcpserver
+[aveva-mcp]: https://www.aveva.com/en/about/news/press-releases/2026/aveva-announces-new-capabilities-to-embed-ai-across-industrial-organizations-and-data-infrastructure-at-aveva-world-2026/
