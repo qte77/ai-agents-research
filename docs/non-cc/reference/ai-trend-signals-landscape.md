@@ -96,7 +96,7 @@ These lists show where funds want founders to look. They do not show that anythi
 weekly view shows "stars this week" per repository and no date. We found no trending endpoint in GitHub's REST
 documentation. The search API is the documented alternative: repository search supports the `created`,
 `pushed`, `stars` and `topic` qualifiers ([qualifiers][gh-search-repos]) and `sort=stars`, at 30 requests a
-minute when authenticated, lower for code search ([search API][gh-search-api]). GitHub's Acceptable Use Policies exclude API collection from scraping ("Scraping
+minute when authenticated, lower for code search ([search API][gh-search-api]). This repo runs such a scan weekly (`gh-trending-monitor`, described in [architecture.md](../../architecture.md#automated-monitors)). GitHub's Acceptable Use Policies exclude API collection from scraping ("Scraping
 does not refer to the collection of information through our API") and let researchers use public,
 non-personal information "only if any publications resulting from that research are open access"
 ([policies][gh-aup]). The same policies list "rank abuse, such as automated starring" as an abuse; we read that as a

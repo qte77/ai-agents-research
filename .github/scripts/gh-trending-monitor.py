@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Weekly GitHub trending monitor over the repository search API (plan 0023 N186).
+
+GitHub's Trending page has no API; this runs two searches per topic (new repos
+this week; younger repos ranked by stars gained since the last run) and writes
+a markdown report. The previous run's star counts are read from the monitor's
+issue body and the new counts are appended to the report as a hidden block,
+so the state travels with the issue. Pure logic lives in lib/gh_trending.py.
+
+Usage:
+    GH_TOKEN=... python gh-trending-monitor.py --prev-body PATH --report PATH
+
+Exit codes:
+    0 = report written; nothing new this week and no star gains
+    1 = report written with new repos and/or star gains
+    2 = API error, missing token, or no search results at all (fails the run)
+"""
+import argparse
+import http.client
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+from datetime import UTC, datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from lib.gh_trending import (
+    ISSUE_BODY_LIMIT,
+    STATE_MAX_CHARS,
+    TOPICS,
+    build_queries,
+    compute_gains,
+    decode_state,
+    encode_state,
+    merge_items,
+    next_baseline,
+    render_report,
+)
+from lib.monitor_utils import fatal, fetch_text
+
+API = "https://api.github.com/search/repositories"
+
+
+def search(query: str, token: str) -> dict:
+    params = urllib.parse.urlencode({"q": query, "sort": "stars", "order": "desc", "per_page": 100})
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {token}",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    try:
+        return json.loads(fetch_text(f"{API}?{params}", headers=headers))
+    except urllib.error.HTTPError as exc:
+        # Reason: 403/429 mean the search rate limit was hit; a partial report would
+        # look like a quiet week, so the run fails instead.
+        fatal(f"::error::search failed ({exc.code}) for query: {query}")
+    except (OSError, http.client.HTTPException, ValueError) as exc:
+        # Reason: URLError, timeouts and dropped connections are OSError; bad JSON is ValueError.
+        fatal(f"::error::search failed ({exc}) for query: {query}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--prev-body", type=Path, required=True, help="previous issue body (may be empty)")
+    parser.add_argument("--report", type=Path, required=True, help="where to write the markdown report")
+    args = parser.parse_args()
+
+    token = os.environ.get("GH_TOKEN", "")
+    if not token:
+        fatal("::error::GH_TOKEN is not set")
+
+    today = datetime.now(UTC).date()
+    prev_body = args.prev_body.read_text(encoding="utf-8") if args.prev_body.exists() else ""
+    state = decode_state(prev_body)
+
+    new_lists, rising_lists, warnings, total = [], [], [], 0
+    queries = build_queries(today, TOPICS)
+    results = []
+    for kind, topic, query in queries:
+        data = search(query, token)
+        items = data.get("items") or []
+        results.append(items)
+        total += len(items)
+        if not items:
+            msg = f"no results for `topic:{topic}` ({kind}); that source is missing from this report"
+            if kind == "rising":
+                msg += " and its repos have no baseline for the next run"
+            print(f"::warning::{msg}")
+            warnings.append(msg)
+        if data.get("incomplete_results"):
+            msg = f"incomplete results (search timed out) for `topic:{topic}` ({kind})"
+            if kind == "rising":
+                msg += "; repos it missed have no baseline for the next run"
+            print(f"::warning::{msg}")
+            warnings.append(msg)
+        (new_lists if kind == "new" else rising_lists).append(items)
+
+    if total == 0:
+        fatal("::error::every search returned zero results; the query or the API changed")
+
+    new_items = list(merge_items(new_lists).values())
+    current = merge_items(rising_lists + new_lists)
+    bars = {}
+    for (kind, topic, _), items in zip(queries, results):
+        if kind == "rising" and items:
+            bars[topic] = min(it["stargazers_count"] for it in items)
+    stars = {name: it["stargazers_count"] for name, it in current.items()}
+    gains = compute_gains(stars, state["stars"]) if state else []
+
+    report = render_report(
+        today, new_items, gains, current, state["date"] if state else None, warnings, entry_bars=bars
+    )
+    budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
+    base_date, base_stars = next_baseline(today, state, stars)
+    if base_date != today:
+        print(f"keeping the {base_date} baseline (younger than a week)")
+    args.report.write_text(report + "\n" + encode_state(base_date, base_stars, budget) + "\n", encoding="utf-8")
+    print(f"new={len(new_items)} tracked={len(stars)} gains={len(gains)} baseline={state['date'] if state else 'none'}")
+    return 1 if (new_items or gains) else 0
+
+
+def run() -> int:
+    """Run main(); any unexpected error exits 2, never 1 (which means "new items")."""
+    try:
+        return main()
+    except SystemExit:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        fatal(f"::error::gh-trending-monitor crashed: {type(exc).__name__}: {exc}")
+
+
+if __name__ == "__main__":
+    sys.exit(run())

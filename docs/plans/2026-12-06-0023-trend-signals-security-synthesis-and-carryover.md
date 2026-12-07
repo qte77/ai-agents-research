@@ -19,17 +19,17 @@ rows and their history stay in plan 0022 and its predecessors.
   that opens this plan), and whether GitHub Trending can be followed on a schedule (N186);
 - an approach for strengthening, enriching and falsifying the security, analysis, evaluation, permission,
   runtime and harness coverage into one current landscape with best practices, certifications and
-  governance (N185; the approach waits on the owner's choice);
+  governance (N185; the owner approved the default approach on 2026-12-06);
 - a refresh of the observability methods doc (N187).
 
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
 ID: N196.
 
-**Next, in order:** N187 (agent), then N186 (agent, tier-3 review), then N185 once the owner picks the
-approach. N175 opens on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190;
-the owner's LinkedIn links for the same batch added N191 to N195 (2026-12-06). Each company, tool,
-concept and number in those posts was checked at its own source where reachable (still unread: some N194 vendor
-pages; the N190 article was read from an owner-supplied copy); the rest were dropped as off-scope or already covered.
+**Next, in order:** dispatch N186's first run after its merge, then N187 (agent), then N185. N175 opens
+on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
+links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
+posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
+article was read from an owner-supplied copy); the rest were dropped as off-scope or already covered.
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
@@ -72,7 +72,7 @@ or on data; their defaults are in
 | N127 | None yet | `qte77/agentic-job-offer-to-application-kit#544`, `#545` (open, deferred) | Wait for ajoa's aggregates |
 | N175 | `docs/sdlc-lcm/agent-code-analysis-landscape.md` § Not included (everystate row) | The everystate repo (`gh api`: stars, push date, releases) and any named users | Re-check pruning criterion 3 |
 
-## N185 approach (default; the owner may change it)
+## N185 approach (approved by the owner on 2026-12-06)
 
 Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 
@@ -92,8 +92,8 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | Row | Item | Gate | Done when |
 |---|---|---|---|
 | ~~N184~~ | ~~AI trend signals: prediction markets, investor requests, GitHub Trending (owner 2026-12-06)~~ | agent | Shipped in this PR: new reference landscape with a dated snapshot, index row and evals-benchmarks hub row |
-| N185 | Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06) | owner (approach), then agent | Owner picked an approach; both waves shipped with two falsification passes each |
-| N186 | Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor | agent (tier-3 review: new workflow and token) | Workflow merged with tests; first run filed or updated its issue |
+| N185 | Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06) | agent (approach approved 2026-12-06) | Both waves shipped with two falsification passes each |
+| ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in this PR: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body). Still to confirm after merge: the first dispatched run filed its issue |
 | N187 | Refresh the observability methods doc against first-party sources | agent | Refresh PR merged; `validated_links_on` bumped after a full link check |
 | ~~N188~~ | ~~arXiv 2612.05071: how many LangGraph "multi-agent" systems are agents (inbox_2 batch 2)~~ | agent | Shipped in this PR: section in `workflow-frameworks-landscape.md` and a harness hub row |
 | ~~N189~~ | ~~LangChain, "New context engineering challenges in late 2026" (2026-11-02): standard practices vs open problems (inbox_2 batch 2)~~ | agent | Shipped in this PR: paragraph in `agentic-engineering-disciplines-landscape.md` §1 and a context hub row, labelled vendor opinion |

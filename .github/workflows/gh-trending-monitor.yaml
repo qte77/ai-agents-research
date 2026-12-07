@@ -1,0 +1,92 @@
+---
+name: GitHub trending monitor
+
+# Weekly approximation of GitHub Trending (which has no API) through the
+# repository search API: new repos per AI topic this week, and younger repos
+# ranked by stars gained since the previous run. Writes one `gh-trending`
+# issue, edited in place while open; the star counts the next run diffs
+# against live in a hidden block in that issue's body, so no state commit is
+# needed. Closing the issue is fine: the next run reads the state from the
+# newest labelled issue, open or closed, and opens a new one.
+
+on:
+  schedule:
+    - cron: '0 15 * * 1'  # Mon 15:00 UTC, free slot (other Monday monitors run 08-14)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: gh-trending
+  cancel-in-progress: false
+
+jobs:
+  trending:
+    name: Search scan + issue upsert
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Read previous state from the newest gh-trending issue
+        id: prev
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create gh-trending --color 1D76DB \
+            --description "Weekly GitHub trending scan (search API)" --force
+          # Only issues this workflow filed count, so a hand-labelled issue can't
+          # replace the stored baseline or have its body overwritten.
+          latest="$(gh issue list --state all --label gh-trending --author app/github-actions \
+            --limit 20 --json number,state,title \
+            --jq '[.[] | select(.title == "GitHub trending report (weekly)")][0] // empty | "\(.number) \(.state)"')"
+          num="" ; state=""
+          if [ -n "$latest" ]; then read -r num state <<< "$latest"; fi
+          if [ -n "$num" ]; then
+            gh issue view "$num" --json body --jq .body > /tmp/prev-body.md
+          else
+            : > /tmp/prev-body.md
+          fi
+          echo "num=$num" >> "$GITHUB_OUTPUT"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+
+      - name: Run trending monitor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python .github/scripts/gh-trending-monitor.py --prev-body /tmp/prev-body.md --report /tmp/report.md
+          code=$?
+          set -e
+          case "$code" in
+            0|1) ;;
+            *) echo "::error::gh-trending-monitor exited with code $code"; exit "$code" ;;
+          esac
+          if [ ! -s /tmp/report.md ]; then
+            echo "::error::monitor exited $code but wrote no report"
+            exit 1
+          fi
+          grep -v '^<!-- gh-trending-state:' /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upsert gh-trending issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV_NUM: ${{ steps.prev.outputs.num }}
+          PREV_STATE: ${{ steps.prev.outputs.state }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PREV_NUM" ] && [ "$PREV_STATE" = "OPEN" ]; then
+            gh issue edit "$PREV_NUM" --body-file /tmp/report.md
+            echo "Updated issue #$PREV_NUM"
+          else
+            gh issue create --title "GitHub trending report (weekly)" --label gh-trending --body-file /tmp/report.md
+          fi
