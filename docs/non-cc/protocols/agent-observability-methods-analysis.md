@@ -115,7 +115,7 @@ Checked and left out: GitHub Copilot (the Copilot CLI docs page read had no Open
 - **OpenTelemetry Standard**: 5 - Arize Phoenix, LangWatch, Uptrace, Langtrace, Datadog LLM Observability
 - **Proxy-Based Interception**: 1 - Helicone
 - **Native Framework Integration**: 2 - LangSmith, Pydantic Logfire
-- **Specialized Approaches**: 3 - Neptune.ai, Evidently AI, Maxim AI
+- **Specialized Approaches**: 3 - Neptune.ai, Evidently AI, Maxim AI (Neptune's hosted service shut down on 2026-03-05; see its status note)
 - **Multi-Agent Observability**: 1 - Superlog
 - **Lightweight Development Tools**: 2 - otel-tui, AgentCanvas
 
