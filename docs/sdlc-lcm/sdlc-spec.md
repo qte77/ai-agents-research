@@ -2,7 +2,7 @@
 title: SDLC Phase Specification
 purpose: Standardized dev process phases for all repos in the qte77 ecosystem, mapped to governance frameworks.
 created: 2026-03-24
-updated: 2026-06-21
+updated: 2026-12-07
 validated_links_on: 2026-11-21
 status: reference
 ---
@@ -111,12 +111,17 @@ Phase is inferred from repo artifacts, not stored explicitly:
 
 ## Cross-Framework Mapping
 
-| Phase | NIST RMF | ISO 42001 A.6 | MAESTRO Layers |
+| Phase | NIST RMF | ISO 42001 topic | MAESTRO Layers |
 |-------|----------|---------------|----------------|
-| Plan | MAP | A.6.1 | L7 |
-| Design | MAP | A.6.2, A.6.3 | L2, L3 |
-| Build | MANAGE | A.6.4 | L1, L5 |
-| Test | MEASURE | A.6.5 | L1-L7 |
-| Release | MANAGE | A.6.6 | L6 |
-| Deploy | MANAGE | A.6.6 | L4, L6 |
-| Maintain | GOVERN+MEASURE | A.6.7 | L4 |
+| Plan | MAP | Requirements and specification | L7 |
+| Design | MAP | Design and development documentation; data | L2, L3 |
+| Build | MANAGE | Design and development documentation | L1, L5 |
+| Test | MEASURE | Verification and validation | L1-L7 |
+| Release | MANAGE | Deployment | L6 |
+| Deploy | MANAGE | Deployment | L4, L6 |
+| Maintain | GOVERN+MEASURE | Operation and monitoring | L4 |
+
+The ISO 42001 column names control topics from the titles in the [AI RMF to ISO/IEC 42001 crosswalk][iso-xwalk] that NIST hosts (read 2026-12-07), which maps the final draft (FDIS); no control IDs are given, because the published standard was not read ([governance analysis, ISO 42001][gov-iso]). The phase mapping is this spec's own.
+
+[iso-xwalk]: https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf
+[gov-iso]: ai-security-governance-analysis.md#iso-42001--ai-management-system-aims
