@@ -21,7 +21,7 @@ rows and their history stay in plan 0022 and its predecessors.
   runtime and harness coverage into one current landscape with best practices, certifications and
   governance (N185; the owner approved the default approach on 2026-12-06).
 
-The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
+The owner dropped the history rewrite that was one of 13-O10's options (2026-12-06) and closed 13-O10 (2026-12-07). Next free row
 ID: N201.
 
 **Next, in order:** N191 to N196, then N198 to N200 (owner links 2026-12-07; N126 and N127 handed off to ajoa the same day; N185 shipped in both waves and N197 shipped). N175 opens
@@ -110,10 +110,10 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N199 | Four more posts on Adam Tornhill's Substack (the welcome post; controlling the uncertainty machine; compressed cognition; coding is dead but it still smells), owner links 2026-12-07 | data: all five URLs, including the profile page, returned HTTP 403 to fetchers on 2026-12-07; needs owner-supplied copies, as for N190 | Each post's claims checked and folded into the docs they fit, or dropped with a reason |
 | N200 | Microsoft 365 security tooling: Maester (`maester.dev`, `maester.cloud`, `maester365/maester`), Microsoft365DSC (`microsoft365dsc.com`, `Microsoft365DSC/Microsoft365DSC`) and `securigeek/M365-Investigation-Toolkit` (owner links 2026-12-07) | agent | Facts read first-party (license, scope, any AI-agent coverage) and placed here, or routed to a better-fitting estate repo with a reason |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
-| 13-A5 | Labels from `decide()` in issue triage at a measured threshold (13 issues and PRs across 7 repos carried the shadow section on 2026-12-05) | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
+| 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
-| 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes. History rewrite dropped (owner 2026-12-06) | owner (deferred 2026-11-22, again 2026-12-02) | Owner has closed the private checklist |
+| ~~13-O10~~ | ~~Cloudflare account details in public repos; the open decisions are in the owner's private notes. History rewrite dropped (owner 2026-12-06)~~ | owner | Closed by the owner (2026-12-07); the fixes shipped earlier in `qte77/ldnmxx-hack` and `qte77/qte77.github.io` |
 | ~~N126~~ | ~~Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`, open and deferred)~~ | owner (ajoa) | Dropped here (owner 2026-12-07): handed off to ajoa `#544`, which now owns the match list and covers every cert in `ai-certifications-landscape.md` |
 | ~~N127~~ | ~~Career pages built on ajoa's anonymised trend data (`#544`, `#545`)~~ | data | Dropped here (owner 2026-12-07): handed off to ajoa `#544` and `#545`, which track the `qte77.github.io` career page |
-| N175 | Re-check everystate under the pruning rule, as its Not-included entry promises | data (from 2026-12-12) | Re-checked on or after 2026-12-12: added as an entry, or kept under Not included with the new date and reason |
+| N175 | Re-check everystate under the pruning rule, as its Not-included entry promises | data (from 2026-12-12) | Re-checked once on or after 2026-12-12: added as an entry, or kept under Not included with the new date and reason and no further re-check (owner 2026-12-07) |
 | ~~N176~~ | ~~Release v0.34.0 with N163 to N174~~ | owner | Shipped in `#1284` on the owner's go (2026-12-06); release v0.34.0 published |
