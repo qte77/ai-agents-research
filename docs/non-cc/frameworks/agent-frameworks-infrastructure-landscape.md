@@ -179,7 +179,7 @@ Moved here from the cc-community tooling landscape on 2026-11-19 (owner decision
 ### Agent execution runtime: Infinity (Hydro)
 
 **Repo**: [hydro-project/infinity][infinity-repo] | **Stars**: 878 | **License**: Apache-2.0 (LICENSE.txt) |
-**Language**: Rust | **Latest release**: `sandbox-remote-v0.2.0` (2026-10-22) (`gh api`, 2026-12-07)
+**Language**: Rust | **Latest tag**: `sandbox-remote-v0.2.0` (2026-10-22), a per-crate release of the sandbox component, not a project-wide version (`gh api`, 2026-12-07)
 
 A Rust library for running many long-lived agents at once, from the Hydro project, a collaboration
 between AWS and UC Berkeley. The [launch post][infinity-post] (Shadaj Laddad, AWS, 2026-10-23) calls it
