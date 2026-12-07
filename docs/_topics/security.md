@@ -7,7 +7,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
-| [ai-security-governance-analysis.md](../sdlc-lcm/ai-security-governance-analysis.md) | CSA MAESTRO, MITRE ATLAS, NIST AI RMF, ISO/IEC 42001 and 23894 | sdlc-lcm |
+| [ai-security-governance-analysis.md](../sdlc-lcm/ai-security-governance-analysis.md) | CSA MAESTRO, MITRE ATLAS, NIST AI RMF, ISO/IEC 42001 and 23894, the EU AI Act (dates as amended in 2026, Article 50 transparency, high-risk duties) and what a SOC 2 examination would probe on an agent deployment | sdlc-lcm |
 | [mas-security-framework.md](../sdlc-lcm/mas-security-framework.md) | MAESTRO layers with threats, mitigations and a security checklist | sdlc-lcm |
 | [privacy-law-touchpoints-landscape.md](../sdlc-lcm/privacy-law-touchpoints-landscape.md) | GDPR (EU), UK GDPR, CCPA/CPRA and PIPEDA duties mapped to agent memory, logs, transfers and automated decisions; not legal advice | sdlc-lcm |
 | [ai-certifications-landscape.md](../sdlc-lcm/ai-certifications-landscape.md) | What security, governance and vendor exams now test about agents, with dated launches | sdlc-lcm |
