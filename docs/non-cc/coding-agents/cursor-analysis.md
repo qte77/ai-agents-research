@@ -14,17 +14,17 @@ status: trial
 
 **Announced (read 2026-12-07):** the cursor.com changelog carries a banner "Cursor is now Grok Build",
 linking to [grok.com/product/build][grok-build-product]; the banner shows no date. The grok.com product
-page carries the same banner and credits "SpaceX Super Intelligence LLC" in its footer. Entries from
-2026-11-05 onward on the changelog refer to Grok Build, for example [2026-12-07][cursor-multiplayer]
-(`@Build` mentions in Slack, Teams, Linear, GitHub and Jira). Everything below this section was read
+page repeats the line in its hero text and credits "SpaceX Super Intelligence LLC" in its footer. On the
+changelog's first page, only the [2026-12-07 entry][cursor-multiplayer] (`@Build` mentions in Slack,
+Teams, Linear, GitHub and Jira) uses the Grok Build name; the entries of 2026-11-06 and earlier still say Cursor. Everything below this section was read
 before the rename and describes the product as "Cursor" (formerly Anysphere's editor).
 
 **Carried over (documented, read 2026-12-07):**
 
 - **Agent harness:** the Grok Build [changelog][grok-build-product] entry of 2026-11-30 (version 2.0.5)
-  says Grok Build 2.0 combines the Grok Build terminal UI with Cursor's upgraded agent harness.
-- **Editor:** the product page shows an Agents and Editor toggle in the desktop app; it does not describe
-  the editor further.
+  says Grok Build 2.0 unifies the Grok Build terminal interface with Cursor's upgraded agent harness.
+- **Editor:** a product mockup on the product page shows Agents and Editor labels; the page does not
+  describe the editor further.
 - **CLI:** the [Grok Build overview][grok-build-overview] documents the terminal UI as the `grok` command and
   does not document `agent`. The `agent` commands in [CLI (`agent`)](#cli-agent) are pre-rename and
   unverified against the new docs.
