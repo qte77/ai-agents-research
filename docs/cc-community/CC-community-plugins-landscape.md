@@ -3,7 +3,7 @@ title: CC Community Plugins Landscape
 purpose: Survey of community plugin catalogs — awesome-claude-code (curated resource list) and awesome-claude-code-plugins (installable plugin registry with marketplace format).
 status: research
 created: 2026-03-13
-updated: 2026-11-26
+updated: 2026-12-07
 validated_links_on: 2026-11-12
 ---
 
@@ -170,7 +170,7 @@ Manual install via `git clone` + `install.sh` (Unix) or `install.ps1` (Windows) 
 
 ## Notable Plugin Profile: ponytail (Code Quality — Cross-Agent)
 
-**Repo**: [DietrichGebert/ponytail][ponytail] | **License**: MIT | **Stars**: 199,224 (`gh api`, checked 2026-11-26) | **Language**: JavaScript is largest at about 49% by bytes (JavaScript 309,843, Python 157,958, TypeScript 157,343; checked 2026-11-26)
+**Repo**: [DietrichGebert/ponytail][ponytail] | **License**: MIT | **Stars**: 206,470 (`gh api`, read 2026-12-07; 199,224 on 2026-11-26) | **Language**: JavaScript is largest at about 49% by bytes (JavaScript 309,843, Python 157,958, TypeScript 157,343; checked 2026-11-26)
 
 A cross-agent ruleset/plugin that enforces YAGNI-first minimalism across all major AI coding platforms. Tagline: *"Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."*
 
@@ -221,7 +221,7 @@ See also the Cursor-hosted cross-harness pack [pstack](CC-community-skills-lands
 
 ## Notable Plugin Profile: Elephant-Goldfish Model (Google — Design/Spec Review, Cross-Agent)
 
-**Repo**: [google/elephant-goldfish-model][egm] | **License**: Apache-2.0 | **Stars**: 23,170★/1,710 forks (`gh api`, checked 2026-11-26) | **Category**: Spec review
+**Repo**: [google/elephant-goldfish-model][egm] | **License**: Apache-2.0 | **Stars**: 25,761★/1,912 forks (`gh api`, read 2026-12-07; 23,170★/1,710 on 2026-11-26) | **Category**: Spec review
 
 EGM pairs two agent roles for spec-driven work: "Elephant," a context-holding drafter that keeps the project's context and drafts a specification, and "Goldfish," a fresh-context reviewer that examines the draft and its referenced source material without the drafting conversation — "Design with an elephant. Review with a goldfish," per the README. A human still makes the architectural trade-offs and approves the specification before implementation. Skills cover brainstorm, draft, resolve, bootstrap, review, review-loop and drift-report; if the host agent cannot spin up a genuinely fresh subagent context for the Goldfish step, EGM stops the review rather than fake it.
 
