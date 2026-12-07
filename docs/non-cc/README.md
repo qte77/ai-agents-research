@@ -26,6 +26,7 @@ Standalone analyses of coding agents and orchestration tools beyond Claude Code.
 | [odysseus-analysis.md](agents/odysseus-analysis.md) | Odysseus (self-hosted all-in-one AI workspace: chat, agents, research, email, calendar) | Yes | Yes (AGPL-3.0) |
 | [databricks-genie-analysis.md](agents/databricks-genie-analysis.md) | Databricks Genie One (agentic data coworker; Genie Ontology semantic graph + Genie Agents) | Partial (Slack/Teams/mobile) | No (proprietary; OSS lakehouse base) |
 | [apache-maka-analysis.md](agents/apache-maka-analysis.md) | Apache Maka (Incubating; local-first, event-sourced agent workspace — "the log is the runtime"; Desktop/TUI/CLI) | Partial | Yes (Apache-2.0; ASF podling, no approved release yet) |
+| [openworker-analysis.md](agents/openworker-analysis.md) | OpenWorker (local-first desktop AI coworker with tiered approvals and an OpenShell sandbox; Harness SDK in TypeScript and Rust) | Partial | Yes (MIT) |
 | [qwenpaw-analysis.md](agents/qwenpaw-analysis.md) | QwenPaw (AgentScope + Qwen; self-hosted personal AI assistant, multi-channel, three-tier memory) | Partial | Yes (Apache-2.0) |
 | [moss-self-evolving-agent-analysis.md](agents/moss-self-evolving-agent-analysis.md) | MOSS (HKGAI, on OpenClaw; self-evolving assistant that rewrites its own TypeScript source via a 7-stage benchmark-gated pipeline) | Yes | Yes (Apache-2.0; OpenClaw vendored MIT) |
 | [openresearch-analysis.md](agents/openresearch-analysis.md) | OpenResearch (alphaXiv; local-first, git-native workspace turning coding agents into autonomous research/experiment agents) | Yes | Yes (MIT) |
@@ -53,7 +54,7 @@ Terminal/CLI agents and agentic IDEs beyond Claude Code — the former "Planned"
 | [opencode-analysis.md](coding-agents/opencode-analysis.md) | opencode (terminal agent; TUI + headless CLI, 75+ providers) | Yes | Yes (MIT) |
 | [codebuff-analysis.md](coding-agents/codebuff-analysis.md) | Codebuff (terminal agent; shuts down 2026-12-01, free Freebuff variant) | Yes | Yes (Apache-2.0) |
 | [gemini-cli-analysis.md](coding-agents/gemini-cli-analysis.md) | Gemini CLI (Google; no longer served for free, AI Pro, AI Ultra or Google One users since 2026-06-18, replaced by Antigravity CLI; Standard/Enterprise on a separate deprecation schedule per the Code Assist FAQ; re-checked 2026-11-18) — **Hold** | Yes | Yes (Apache-2.0) |
-| [cursor-analysis.md](coding-agents/cursor-analysis.md) | Cursor (GUI AI editor, VS Code fork; Composer agent + CLI) | Partial | No |
+| [cursor-analysis.md](coding-agents/cursor-analysis.md) | Cursor, now Grok Build (GUI AI editor, VS Code fork; Composer agent + CLI; rename read 2026-12-07) | Partial | No |
 | [antigravity-analysis.md](coding-agents/antigravity-analysis.md) | Google Antigravity (agent-first IDE + CLI; preview) | Partial | No |
 | [kiro-analysis.md](coding-agents/kiro-analysis.md) | Kiro (AWS spec-driven agentic IDE) | Partial | No |
 | [codex-cli-analysis.md](coding-agents/codex-cli-analysis.md) | OpenAI Codex CLI (terminal agent; sandbox, headless CI) | Partial | Yes (Apache-2.0) |

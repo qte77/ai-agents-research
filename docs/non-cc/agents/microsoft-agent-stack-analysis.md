@@ -1,8 +1,8 @@
 ---
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
-purpose: First-party map of the Microsoft agent stack (Foundry, Copilot Studio, Agent Builder, Agent 365, Frontier, Microsoft IQ), with roles, identity, licences and Claude availability; no prices.
+purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-07
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -363,6 +363,44 @@ see the previous names in some places" and that role IDs and core permissions ar
 | Regions | Claude: no EU Data Zone (see Residency) | EU Data Boundary excludes Anthropic |
 | Release status | Foundry Learn pages read 2026-11-20 (no status label recorded); Entra agent identity status in [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal) | See [Timeline](microsoft-365-copilot-analysis.md#timeline) |
 
+## Checking agent configuration in a tenant (community tools, 2026-12-07)
+
+The Microsoft pages above say what an agent can be granted. Two open-source PowerShell projects check
+what a tenant has actually configured. Neither is a Microsoft product page: the facts below come from each
+project's own site, README and LICENSE (read 2026-12-07) and from `gh api` (2026-12-07).
+
+**Maester** ([maester.dev][maester], [`maester365/maester`][maester-repo]; MIT, copyright "Maester Team";
+1,214 stars; release 3.0.0 on 2026-11-30) is a test framework for Microsoft security configuration. It
+runs locally or in CI (GitHub Actions, Azure DevOps and others) and exports results as CSV, Excel, HTML,
+JSON or Markdown. Since 3.0 its checks run on its own engine; custom tests written for 2.x with Pester
+still run when Pester 5.7.1 or later is installed (README). Its
+[test list][maester-tests] has an "AI and agents" area (34 checks on 2026-12-07) and a
+[Copilot Studio filter][maester-copilot-studio] with ten checks, among them:
+
+- MT.1113 "AI agents should not be shared with broad access control policies."
+- MT.1114 "AI agents should require user authentication."
+- MT.1119 "AI agents should not have hard-coded credentials in topics."
+- MT.1120 "AI agents should not use MCP server tools without review."
+- MT.1122 "AI agents should not have orphaned ownership."
+
+For Entra agent identities (see [Roles, identity and licences](#roles-identity-and-licences)) it lists
+preview checks, for example MT.1181 "Conditional Access policy is present that blocks high agent risk
+sign-ins.", MT.1209 "Agent Identities and Blueprint Principals should not be assigned privileged Entra
+directory roles (Preview)." (filed under privileged access, not the AI area) and MT.1223 "Agent Identities
+should not have high-risk Microsoft Graph permissions (Preview)." These are a sample, not the full list.
+The homepage also suggests that an agent which changes tenant configuration run the Maester tests to check
+its own work; that is a described use, not a check. [Maester Cloud][maester-cloud] is a paid layer for run
+history, drift detection and evidence, built on the open-source runner. maester.dev describes it as
+running in the customer's own Azure subscription; maester.cloud marks a hosted version "coming soon".
+
+**Microsoft365DSC** ([microsoft365dsc.com][m365dsc], [`Microsoft365DSC/Microsoft365DSC`][m365dsc-repo];
+MIT, copyright Microsoft Corporation; the site says it is "led by Microsoft engineers and maintained by the
+community"; 2,480 stars; release 2.26.1202.1 on 2026-12-02) keeps tenant configuration as code with
+PowerShell Desired State Configuration: export a snapshot, compare tenants, and report or correct drift.
+Its resource index names two AI-related resources, `TeamsAIPolicy` and
+`O365CopilotSettingsPeopleEnhancedPersonalization`, and no resource for agent identities or Copilot Studio
+agents. It collects telemetry by default; the README gives the opt-out.
+
 ## Grounding layers
 
 "Microsoft IQ is a unified intelligence layer for enterprise AI" with four parts [microsoft-iq]:
@@ -440,10 +478,18 @@ licensing availability and terms can change, so confirm in the Product Terms bef
   for agent-generated code (MXC), shown in the [overview diagram](#overview-diagram-2026-12-03)
 - [glossary.md](../../glossary.md) — abbreviations used here
 
+## Not included
+
+| Name | Reason | Date | Link |
+|---|---|---|---|
+| M365-Investigation-Toolkit (securigeek) | Read-only PowerShell evidence collector for Microsoft 365 and Entra ID incident response, with no agent or Copilot checks in its README; 89 stars, created 2026-03-07, last push 2026-03-09 (`gh api` 2026-12-07) | 2026-12-07 | [repo](https://github.com/securigeek/M365-Investigation-Toolkit) |
+
 ## Sources
 
 | Source | Content |
 |---|---|
+| [Maester][maester], [`maester365/maester`][maester-repo], [checks][maester-tests], [Copilot Studio checks][maester-copilot-studio], [Maester Cloud][maester-cloud] | Community test framework: license, engine, CI targets, agent check titles, the cloud layer (read 2026-12-07) |
+| [Microsoft365DSC][m365dsc], [`Microsoft365DSC/Microsoft365DSC`][m365dsc-repo] | Tenant configuration as code: scope, AI-related resources, telemetry (read 2026-12-07) |
 | [Microsoft Agent 365 — Overview][agent365-overview] | GA date, registry scope, per-user licensing model |
 | [Agent 365 GA blog (2026-05-01)][agent365-ga-blog] | GA statement, E7 or standalone USD15 price, local-agent discovery plan naming Claude Code (read 2026-12-03) |
 | [Agent 365 connected platforms][a365-connected-platforms], [Anthropic Claude connector][a365-connected-claude], [Third-party agent observability][a365-third-party-obs] | Seven synced platforms, read-only, manual sync, key-based credentials; Claude connector preview; third-party observability a Frontier preview (read 2026-12-03) |
@@ -541,3 +587,10 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [fabric-overview]: https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview
 [fabric-data-agent]: https://learn.microsoft.com/en-us/fabric/data-science/concept-data-agent
 [service-fabric]: https://learn.microsoft.com/en-us/azure/service-fabric/service-fabric-overview
+[maester]: https://maester.dev/
+[maester-repo]: https://github.com/maester365/maester
+[maester-tests]: https://maester.dev/docs/tests
+[maester-copilot-studio]: https://maester.dev/docs/tests/products/copilot-studio
+[maester-cloud]: https://maester.cloud/
+[m365dsc]: https://microsoft365dsc.com/
+[m365dsc-repo]: https://github.com/Microsoft365DSC/Microsoft365DSC

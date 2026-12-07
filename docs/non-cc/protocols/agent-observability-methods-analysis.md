@@ -256,7 +256,7 @@ This pattern uses Python decorators to intercept function calls and capture exec
 **Technical Mechanism**: Lightweight SDK-based monitoring with minimal performance overhead
 
 - Session replay capabilities for post-execution analysis
-- Cost tracking (third-party listicles claim 400+ supported LLMs and a 25x fine-tuning cost cut; neither appears in AgentOps' README or docs, so both are unverified)
+- Cost tracking. The agentops.ai homepage lists "LLM Cost Tracking (400+ LLMs)" and says saved completions can fine-tune specialized LLMs "up to 25x cheaper", with no method or baseline; neither figure is in the GitHub README or the docs pages [Introduction](https://docs.agentops.ai/v2/introduction) and [Tracking LLM calls](https://docs.agentops.ai/v2/usage/tracking-llm-calls) (all read 2026-12-07), so both are vendor marketing claims
 - Agent-to-agent communication tracking for multi-agent coordination quality
 - Resource usage monitoring and behavioral deviation detection
 
@@ -396,7 +396,7 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 
 **2025-2026 Updates**:
 
-- **Performance**: virtually no measurable overhead (unverified; from a third-party comparison, not LangSmith's docs)
+- **Performance**: virtually no measurable overhead (unverified; from a third-party comparison). The LangSmith docs pages [Observability](https://docs.langchain.com/langsmith/observability), [Observability concepts](https://docs.langchain.com/langsmith/observability-concepts) and [Trace with OpenTelemetry](https://docs.langchain.com/langsmith/trace-with-opentelemetry) and the `langsmith-sdk` README make no overhead claim (read 2026-12-07)
 - **OpenTelemetry Support**: Supports OpenTelemetry (OTel) to unify observability stacks across services
 - **Production Grade**: Complete visibility into agent behavior with tracing, real-time monitoring, alerting, and high-level usage insights
 - **Enterprise Adoption**: Proven enterprise deployment with production-grade reliability
