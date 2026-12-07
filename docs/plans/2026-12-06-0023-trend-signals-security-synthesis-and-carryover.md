@@ -24,11 +24,14 @@ rows and their history stay in plan 0022 and its predecessors.
 The owner dropped the history rewrite that was one of 13-O10's options (2026-12-06) and closed 13-O10 (2026-12-07). Next free row
 ID: N211.
 
-**Next, in order:** N191 to N196, then N198 to N200 (owner links 2026-12-07; N126 and N127 handed off to ajoa the same day; N185 shipped in both waves and N197 shipped). N175 opens
-on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
-links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
-posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
-article was read from an owner-supplied copy); the rest were dropped as off-scope or already covered.
+**State on 2026-12-07:** every agent row from N184 to N209 has shipped (the last were N206 in `#1318`
+and N205 with N207 in `#1319`). The same day's monitor issues were triaged in their own PRs: the
+newsletter (`#1323`), GitHub Trending (`#1324`), the bot outputs landed as signed commits (`#1325`) and the
+Microsoft 365 docs drift (`#1326`).
+
+**Next, in order:** N175 opens on 2026-12-12. Every other open row waits on the owner or on data: N210
+(approve the Kalshi watch build), N203 (approve the approach), N199 (copies of the posts), N38 (the
+`SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
