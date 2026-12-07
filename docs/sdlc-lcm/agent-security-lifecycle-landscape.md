@@ -108,7 +108,7 @@ Notes:
 - (e) The owner row says the page text has no agent mention; the marks are for generative-AI applications.
 - (f) Both marks come from the Architect: Professional description only.
 
-Reading the table (our inference): no row in that doc names build-time analysis (scanning, SAST or DAST) as a topic, and runtime enforcement topics (approval, tool-access limits, guardrails, identity) are the most often named. This matches the recurring themes the owner doc lists in its own [trajectory][cert-traj] and inherits its limits: a sample of credentials, partly read. Agent credentials that the certifications doc hands to other docs (Microsoft's and GitHub's further agent exams) are left out here for the same reason; follow its [cross-references][cert-xref].
+Reading the table (our inference): no row in that doc names build-time analysis (scanning, SAST or DAST) as a topic, governance is the stage most rows name, and the runtime enforcement marks rest on specific topics (approval, tool-access limits, guardrails, identity) where most evaluation marks rest on general wording. Compare the recurring themes the owner doc lists in its own [trajectory][cert-traj]; this reading inherits that doc's limits: a sample of credentials, partly read. Agent credentials that the certifications doc hands to other docs (Microsoft's and GitHub's further agent exams) are left out here for the same reason; follow its [cross-references][cert-xref].
 
 ## Cross-cutting practices
 
