@@ -28,6 +28,7 @@ corpus. Pointers only; see [the hub index](README.md).
 | [ai-trader-analysis.md](../non-cc/infrastructure/ai-trader-analysis.md) | ai4trade.ai's SKILL.md onboarding for agents trading on live signals | non-cc |
 | [agent-skill-evolution-research-landscape.md § ACES / SkillEvaluator and EfficientSkill](../non-cc/frameworks/agent-skill-evolution-research-landscape.md#aces--skillevaluator-and-efficientskill--measuring-and-trimming-skills-added-2026-12-04) | Measuring a skill's effect with paired trials (ACES, NVIDIA SkillEvaluator) and trimming skills to save tokens (EfficientSkill); results are the authors' own | non-cc |
 | [CC-community-skills-landscape.md § GoogleChrome/modern-web-guidance](../cc-community/CC-community-skills-landscape.md#googlechromemodern-web-guidance) | Modern Web Guidance (stewarded by the Chrome, Edge, Firefox and MDN teams): skills that steer coding agents from legacy web patterns to current ones; also an npm package | cc-community |
+| [CC-community-skills-landscape.md § kajisho5/ffmpeg-skill](../cc-community/CC-community-skills-landscape.md#kajisho5ffmpeg-skill) | FFmpeg video-editing skill plus MCP server (MIT); its stars show popularity, not measured effect | cc-community |
 | [CC-skills-adoption-analysis.md § Ecosystem Context](../cc-native/agents-skills/CC-skills-adoption-analysis.md#ecosystem-context) | Includes Uber's internal skill marketplace: growth, invocation volume and token figures, all Uber-reported | cc-native |
 
 Related hubs: [plugins.md](plugins.md), [harness.md](harness.md).
