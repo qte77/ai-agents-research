@@ -273,6 +273,14 @@ See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents
   LLM-agent integration; the README only points AI coding agents to an `AGENTS.md` for contributing. Agents could drive
   its CLI or REST API (the site lists REST use), but that is our inference, not a documented workflow. Compare
   Sonar Vortex above for a vendor graph engine with a documented MCP surface.
+- **Auryn (FalkorDB)** — builds a code graph of functions, types, tables and endpoints from a repository into FalkorDB and exposes it to coding agents over MCP
+  ([repo][auryn-gh]: MIT, 461 stars, latest release v0.8.21 (2026-12-07); `gh api` read 2026-12-07). The README says it indexes 16 languages, records references into other
+  repositories and links them once that repo is ingested, and has optional HTTP-call-to-endpoint links (README read 2026-12-07). Its headline result (Claude Code on Django structural
+  questions: 22% to 92% key-fact coverage, cost per task $0.72 to $0.38) is a vendor claim on the author's own task set, not independently reproduced (read 2026-12-07).
+  Compare Sonar Vortex above (commercial) and Joern (no documented agent surface).
+- **relore (Hugging Face)** — indexes a repository's issue and pull-request history plus a working clone behind one HTTP API, so an agent can ask who is already working on an issue,
+  why code looks as it does (comment-level answers filterable by author trust tier) and whether a past claim still holds at HEAD
+  ([repo][relore-gh]: Apache-2.0, 68 stars, created 2026-09-09; `gh api` and README read 2026-12-07). Running it needs a Postgres and a read-only GitHub token; freshness is bounded by the last indexing visit (README).
 - **LikeC4** — architecture-as-code: a DSL (`.c4` files) rendered into live C4-style diagrams
   (MIT, 6,475 stars, v1.61.1 (2026-11-23), `gh api` read 2026-12-07). Its [MCP server][likec4-mcp]
   (`likec4 mcp`, or `npx -y @likec4/mcp`) lets an agent query the architecture model by
@@ -470,3 +478,5 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [joern-gh]: https://github.com/joernio/joern
 [joern-docs]: https://docs.joern.io/
 [joern-site]: https://joern.io/
+[auryn-gh]: https://github.com/FalkorDB/Auryn
+[relore-gh]: https://github.com/huggingface/relore
