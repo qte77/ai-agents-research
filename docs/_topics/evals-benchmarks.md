@@ -24,6 +24,7 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 | [agent-silent-failure-taxonomy-analysis.md § MANDATE](../sdlc-lcm/agent-silent-failure-taxonomy-analysis.md#mandate-the-users-view-of-delegation-failures-added-2026-12-04) | MANDATE (arXiv 2610.34748): delegation failures as users report them, clustered from public posts | sdlc-lcm |
 | [automata-agent-traces-analysis.md](../sdlc-lcm/automata-agent-traces-analysis.md) | Finite-state machines rebuilt from agent traces to predict failures and audit behaviour | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | Turning a utility benchmark into an indirect-prompt-injection suite so a defense is scored on attack success and utility cost (MetaPI, self-reported) | sdlc-lcm |
+| [agent-evaluation-metrics-landscape.md § Agent-security benchmarks](../sdlc-lcm/agent-evaluation-metrics-landscape.md#agent-security-benchmarks) | InjecAgent, AgentHarm and CyberSecEval with metrics, sizes and licences; AgentDojo and Cybench linked to their owner sections | sdlc-lcm |
 
 ## Benchmark catalogue and validity
 

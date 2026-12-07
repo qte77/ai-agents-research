@@ -28,6 +28,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [computer-use-agents-landscape.md § Safety](../non-cc/agents/computer-use-agents-landscape.md#safety) | Computer-use safety guidance | non-cc |
 | [detokenization-leaks-analysis.md](../sdlc-lcm/detokenization-leaks-analysis.md) | Cache-timing side channel that reconstructs local LLM output | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | MetaPI: indirect-prompt-injection suites built from utility benchmarks, scoring defenses on utility cost as well as attack success | sdlc-lcm |
+| [agent-evaluation-metrics-landscape.md § Agent-security benchmarks](../sdlc-lcm/agent-evaluation-metrics-landscape.md#agent-security-benchmarks) | InjecAgent, AgentHarm and CyberSecEval with metrics, sizes and licences; AgentDojo and Cybench linked to their owner sections | sdlc-lcm |
 | [CC-github-actions-analysis.md § Vendor-reported incident](../cc-native/ci-remote/CC-github-actions-analysis.md#vendor-reported-incident-stolen-accounts-pushing-a-ci-secret-stealer-2026-11) | An Aikido-reported 2026-11 campaign in which stolen accounts opened pull requests to push a CI secret stealer; mechanism at concept level, figures from the vendor | cc-native |
 
 ## Guardrails and permissions
@@ -48,6 +49,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
+| [agent-evaluation-metrics-landscape.md § Permission-enforcement matrix](../sdlc-lcm/agent-evaluation-metrics-landscape.md#permission-enforcement-matrix-across-coding-agents) | Approval modes, allow and deny rules, sandbox, network control and managed policy across Claude Code, Codex CLI, Gemini CLI, Cursor (now Grok Build) and Copilot CLI | sdlc-lcm |
 | [CC-sandboxing-analysis.md § Security Model](../cc-native/sandboxing/CC-sandboxing-analysis.md#security-model) | What Claude Code's sandbox protects against, and its limits | cc-native |
 | [CC-sandbox-platforms-landscape.md § Platform Comparison](../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#platform-comparison) | Built-in sandbox vs OpenSandbox, E2B, Sprites.dev, Daytona | cc-native |
 | [nvidia-openshell-analysis.md](../non-cc/infrastructure/nvidia-openshell-analysis.md) | NVIDIA OpenShell: kernel-enforced policy runtime for agent fleets | non-cc |
