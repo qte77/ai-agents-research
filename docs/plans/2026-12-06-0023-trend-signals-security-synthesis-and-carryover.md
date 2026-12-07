@@ -24,7 +24,7 @@ rows and their history stay in plan 0022 and its predecessors.
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
 ID: N198.
 
-**Next, in order:** N191 to N197 (N185 shipped in both waves on 2026-12-07). N175 opens
+**Next, in order:** N191 to N196 (N185 shipped in both waves and N197 shipped, 2026-12-07). N175 opens
 on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
 links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
 posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
@@ -105,7 +105,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N194 | Manufacturing MCP servers: vendor-official servers missing from the N183 table (Infor, Autodesk, WinCC OA; AVEVA announced) | agent | Rows added only for pages read first-party; announced-only marked as such |
 | N195 | Practitioner notes from Kevin Ferron's agent-neuron write-up: share of run time spent waiting, loop-to-graph layering, a timeout-mismatch failure example (low priority) | agent | Notes merged, each cited as a practitioner source, or dropped with a reason |
 | N196 | Cursor is now Grok Build: the cursor.com changelog banner says so and `cursor.com/docs` redirects to `docs.grok.com` (read 2026-12-07); refresh the Cursor analysis and the coding-agents comparison | agent | Both docs say what changed, with first-party links and read dates; names and URLs updated |
-| N197 | ISO/IEC 42001 control IDs in `lcm-spec.md` and `sdlc-spec.md` (for example A.6.4, A.6.6, A.7.3) were never checked; the governance analysis now names controls by topic (#1296) | agent | IDs replaced by topic names, or checked against a readable source and cited |
+| ~~N197~~ | ~~ISO/IEC 42001 control IDs in `lcm-spec.md` and `sdlc-spec.md` (for example A.6.4, A.6.6, A.7.3) were never checked; the governance analysis now names controls by topic (#1296)~~ | agent | Shipped in this PR (2026-12-07): topic names from the NIST-hosted crosswalk (FDIS titles) replace the IDs in both specs and the sdlc-lcm index line |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold (13 issues and PRs across 7 repos carried the shadow section on 2026-12-05) | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
