@@ -660,7 +660,7 @@ users to read its safety guide before trusting a VM with a project.
 
 ## MCP Ecosystem Security
 
-Model Context Protocol is now the dominant tool-integration standard — Anthropic, Block, and OpenAI donated it to the [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) (a Linux Foundation directed fund) on 2025-12-09, with Google, Microsoft, and AWS as supporting members. That ubiquity makes MCP servers a first-class attack surface, mapped here to the threat model above.
+Model Context Protocol is widely adopted for tool integration: Anthropic contributed it to the [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) at the foundation's launch on 2025-12-09, alongside Block's goose and OpenAI's AGENTS.md, and the launch release counts more than 10,000 published MCP servers and lists Amazon Web Services, Google and Microsoft among the platinum members. That reach makes MCP servers a first-class attack surface, mapped here to the threat model above.
 
 ### Threats (map to MAESTRO L7 / ATLAS AML.T0110, AML.T0051)
 
