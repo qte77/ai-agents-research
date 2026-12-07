@@ -267,22 +267,16 @@ High-Level Structure (Annex SL), enabling integration with ISO 27001, ISO 9001.
 | 9 | Performance Evaluation | Monitoring, internal audit, management review |
 | 10 | Improvement | Corrective action, continual improvement |
 
-**Annex A controls** — 38 controls across 8 domains:
-
-| Domain | Key Controls |
-| --- | --- |
-| A.2 Policies | AI policy, role-specific policies |
-| A.5 Impact Assessment | AI system impact assessment process |
-| A.6 AI Lifecycle | Specification, data, design, testing, deployment, monitoring, decommissioning |
-| A.7 Responsible AI | Transparency, explainability, fairness, accountability, privacy, safety |
-| A.8 Third Parties | Supplier assessment, contractual obligations |
-| A.9 Documentation | Technical documentation, model cards |
-
-**Unverified (read 2026-12-07)**: the ISO/IEC 42001 text is paywalled, and the ISO catalogue
-page returned HTTP 403 to both a plain fetch and a headless-browser fetch, so none of the Annex A
-domain names, control counts or control IDs in this doc (here, in the ISO applicability list
-and in the mapping table) were checked against the standard text. Treat them as not checked
-against the standard text (paywalled); verify against a purchased copy before citing.
+**Annex A controls**: not read in the published standard. The ISO/IEC 42001 text is paywalled, and
+the ISO catalogue page returned HTTP 403 to both a plain fetch and a headless-browser fetch
+(2026-12-07). The nearest free source is the Microsoft-provided [AI RMF to ISO/IEC 42001
+crosswalk][nist-42001-xwalk] that NIST hosts (read 2026-12-07). It maps the final draft (FDIS), is
+dated 23 May 2023 and numbers the controls B.x.y. Its control titles include an AI system impact
+assessment process and its documentation (B.5.2 to B.5.5), AI system verification and validation
+(B.6.2.4), acquisition, quality, provenance and preparation of data (B.7.3 to B.7.6), and
+allocating responsibilities, suppliers and customers (B.10.2 to B.10.4). The published standard's
+numbering may differ from the draft's, so this doc names ISO 42001 controls by topic, not by ID;
+check a purchased copy before citing an ID.
 
 ### ISO 23894 — AI Risk Management Guidance
 
@@ -327,17 +321,17 @@ requires. ISO 23894 answers "how do we identify AI risks?"; ISO 42001 answers
 
 ### Applicability to Agents-eval (ISO)
 
-**Highest-priority ISO 42001 controls** (IDs not checked against the standard text, see above):
+**Highest-priority ISO 42001 control topics** (named by topic; IDs not checked, see above):
 
-- **A.5 Impact Assessment**: Evaluation outputs influence research decisions —
+- **AI system impact assessment**: Evaluation outputs influence research decisions —
   requires documented impact assessment
-- **A.6.2 Data for AI Systems**: PeerRead dataset provenance, quality, and bias
+- **Data quality and provenance**: PeerRead dataset provenance, quality, and bias
   assessment
-- **A.6.4 Verification and Validation**: Multi-agent evaluation accuracy
+- **AI system verification and validation**: Multi-agent evaluation accuracy
   validated against ground truth
-- **A.7.4 Bias and Fairness**: LLM judges inherit training data biases —
+- **Bias and fairness** (topic only; no matching control title read): LLM judges inherit training data biases —
   requires bias testing
-- **A.8 Third Parties**: LLM API providers require supplier assessment
+- **Suppliers**: LLM API providers require supplier assessment
 
 **Highest-priority ISO 23894 risks**:
 
@@ -448,8 +442,8 @@ the agent-control mapping below is this corpus's own, not AICPA guidance.
 
 - **What a SOC 2 is**: an examination by a licensed CPA under the AICPA attestation standards of controls
   at a service organization relevant to security, availability, processing integrity, confidentiality
-  or privacy, ending in an opinion on design and operating effectiveness; reports and certifications
-  renew annually (AICPA and AIUC release).
+  or privacy, ending in an auditor's report on those controls (the pages read do not describe the report
+  types); the joint engagement below renews annually (AICPA and AIUC release).
 - **Criteria text not read**: the criteria are the "2017 Trust Services Criteria (With Revised Points of
   Focus - 2022)"; the PDF sits behind a free AICPA account login, so the criteria group titles were
   not read at source. The common-criteria series names used below (CC6 logical access, CC7 system
@@ -493,21 +487,21 @@ ISO 42001 + 23894 (certifiable management system + risk methodology)
 ### Unified Mapping Table
 
 **This table is the corpus's own mapping, not a first-party crosswalk.** ATLAS IDs and NIST
-IDs were checked against their sources (read 2026-12-07); ISO IDs are not checked (paywalled,
-see section 4). NIST publishes [crosswalks][nist-crosswalks] to other frameworks, among them
+IDs were checked against their sources (read 2026-12-07). ISO 42001 has no column: its published
+control IDs could not be read (paywalled, see section 4). NIST publishes [crosswalks][nist-crosswalks] to other frameworks, among them
 NIST AI RMF to ISO/IEC 42001 (listed as provided by Microsoft, undated) and ISO/IEC 23894 and
 NIST AI RMF (INCITS/AI, 14 Aug 2025); the page lists none for MITRE ATLAS or MAESTRO. The
-ISO 42001 crosswalk is not NIST-authored and was not read here.
+ISO 42001 crosswalk is not NIST-authored and maps the 2023 draft (section 4).
 
-| Concern | ATLAS Technique | MAESTRO Layer | NIST Function | ISO Control |
-| --- | --- | --- | --- | --- |
-| Prompt injection | AML.T0051 | L1 Model | MEASURE 2.7 | A.7.3 |
-| API credential theft | AML.T0098 | L3 Integration | MEASURE 2.7 | A.8 |
-| Log data leakage | AML.T0024 | L4 Monitoring | MEASURE 2.10 | A.7.5 |
-| Resource exhaustion | — | L5 Execution | MANAGE 2 | A.6.6 |
-| Supply chain compromise | AML.T0010 | L6 Environment | MAP 4.1 | A.8 |
-| Agent hijacking | AML.T0110 | L7 Orchestration | MEASURE 2.7 | A.6.4 |
-| Evaluation bias | AML.T0043 | L2 Agent Logic | MEASURE 2.5, 2.11 | A.7.4 |
+| Concern | ATLAS Technique | MAESTRO Layer | NIST Function |
+| --- | --- | --- | --- |
+| Prompt injection | AML.T0051 | L1 Model | MEASURE 2.7 |
+| API credential theft | AML.T0098 | L3 Integration | MEASURE 2.7 |
+| Log data leakage | AML.T0024 | L4 Monitoring | MEASURE 2.10 |
+| Resource exhaustion | — | L5 Execution | MANAGE 2 |
+| Supply chain compromise | AML.T0010 | L6 Environment | MAP 4.1 |
+| Agent hijacking | AML.T0110 | L7 Orchestration | MEASURE 2.7 |
+| Evaluation bias | AML.T0043 | L2 Agent Logic | MEASURE 2.5, 2.11 |
 
 ### Reward-Integrity Instrumentation (BenchShield)
 
@@ -691,7 +685,7 @@ is not warranted. A lightweight alignment approach:
    against ground truth, disaggregate for bias, track confabulation rates
 4. **Implement ISO 23894 risk register** as a lightweight governance artifact —
    track the top 5-7 risks identified above with treatment status
-5. **Document an AI impact assessment** (ISO 42001 A.5 / NIST MAP) covering
+5. **Document an AI impact assessment** (ISO 42001 impact-assessment controls / NIST MAP) covering
    evaluation output consequences on research community stakeholders
 
 ## References
@@ -707,7 +701,7 @@ is not warranted. A lightweight alignment approach:
 - [Regulation (EU) 2024/1689 (AI Act), EUR-Lex][eu-ai-act]
 - [Regulation (EU) 2026/1744 (Digital Omnibus on AI), EUR-Lex][eu-omnibus]
 - [European Commission: AI Act regulatory framework][ec-ai-act]
-- [NIST AI RMF Playbook][nist-playbook] and [NIST AI RMF crosswalks][nist-crosswalks]
+- [NIST AI RMF Playbook][nist-playbook] and [NIST AI RMF crosswalks][nist-crosswalks], including the [AI RMF to ISO/IEC 42001 crosswalk][nist-42001-xwalk] (FDIS, 23 May 2023)
 - [MITRE ATLAS data (ATLAS.yaml v5.6.0)][atlas-data]
 - [AICPA 2017 Trust Services Criteria with revised points of focus 2022][aicpa-tsc]; [AICPA SOC suite][aicpa-soc]; [AICPA and AIUC AI assurance release][aicpa-aiuc]; [AICPA 2027 SOC 2 exposure drafts][aicpa-ed]
 - [Knostic — Mapping Exposed MCP Servers (July 2025)](https://www.knostic.ai/blog/mapping-mcp-servers-study)
@@ -729,6 +723,7 @@ is not warranted. A lightweight alignment approach:
 [ec-ai-act]: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 [nist-playbook]: https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook
 [nist-crosswalks]: https://airc.nist.gov/airmf-resources/crosswalks/
+[nist-42001-xwalk]: https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf
 [atlas-data]: https://github.com/mitre-atlas/atlas-data
 [aicpa-tsc]: https://www.aicpa-cima.com/resources/article/2017-trust-services-criteria-with-revised-points-of-focus-2022
 [aicpa-soc]: https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
