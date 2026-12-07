@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-04
+updated: 2026-12-07
 validated_links_on: 2026-10-11
 ---
 
@@ -720,6 +720,16 @@ collections, already covered in
 condition (the API reports NOASSERTION), so it is source-available rather than OSI open source. All three
 pass the star, liveness and artifact tests, so the omission is scope, not the pruning rule.
 
+## Media skills
+
+### kajisho5/ffmpeg-skill
+
+**Repo**: [kajisho5/ffmpeg-skill][ffmpegskill] | **Stars**: 14,951 (`gh api` read 2026-12-07) | **License**: MIT (LICENSE file read 2026-12-07) | **Version**: v4.40.11 (2026-12-07, `gh api`)
+
+An Agent Skill plus a Model Context Protocol (MCP) server that gives a coding agent local FFmpeg video editing: the README states 41 typed tools (12 of them marked stable), a machine-readable `contract --json` from which the MCP tool list is derived, and a probe, edit, measure workflow so the agent checks its own output. It names Claude Code, Cursor and Codex as targets (`npx ffmpeg-skill setup` installs for each it finds) and says it needs no cloud and no API keys, only `ffmpeg` and Python (README, documented). Vendor claims: the "repository of the day" and star-rank badges are the repo's own embeds.
+
+**Adoption check (read 2026-12-07).** The repo is three months old (created 2026-09-03) and its star count grew fast, so stars are popularity, not proof of effect. Signals that fit organic growth: 1,153 forks, 26 contributors, 30 or more releases, 14 open issues, an OpenSSF Scorecard badge and a CI workflow in the README. No named independent users or measured benefit were found in the README (searched there only). It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity; treat the adoption as unproven beyond that.
+
 ## Engineering-discipline skills
 
 Two skill sets that encode how an agent should work rather than what it should build. Read 2026-12-04.
@@ -817,6 +827,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [cathrynlavery/diagram-design][diagram-design] | Editorial diagram-design skill for Claude Code, Codex, Copilot, Droid, Pi — 44 types by live count, README tagline says 42 (73.7K stars, MIT; `gh api` checked 2026-11-26) |
 | [cursor/plugins pstack][pstack-repo] | Playbook-router skill pack (22 playbooks) for Cursor, installable in Claude Code (MIT; `gh api` 2026-11-20) |
 | [wheresryan22/anatomy][anatomy] | Isometric interactive figure-generation Agent Skill, audited geometry + screenshot verification loop (29.3K stars, MIT; `gh api` checked 2026-11-26) |
+| [kajisho5/ffmpeg-skill][ffmpegskill] | FFmpeg video-editing skill and MCP server (14,951 stars, MIT, v4.40.11; README, LICENSE and `gh api` read 2026-12-07) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
 | [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
 | [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
@@ -863,6 +874,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [uupm]: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 [taste]: https://github.com/Leonxlnx/taste-skill
 [od]: https://github.com/nexu-io/open-design
+[ffmpegskill]: https://github.com/kajisho5/ffmpeg-skill
 [emil]: https://github.com/emilkowalski/skills
 [hallmark]: https://github.com/Nutlope/hallmark
 [gsap]: https://github.com/greensock/gsap-skills
