@@ -3,7 +3,7 @@ title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
 updated: 2026-12-07
-validated_links_on: 2026-12-05
+validated_links_on: 2026-12-07
 status: assess
 ---
 
