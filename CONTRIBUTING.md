@@ -114,6 +114,12 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
   introduction, appendix), the Hugging Face papers page, the project page if one exists, and a GitHub search for the
   title or method name. Name the sources checked in the claim ("abs page, HTML and GitHub search, read 2026-12-04").
   Checked against the abstract page alone, write "the abstract page lists no code link", never "no code".
+- **Paywalled standards** (ISO/IEC and similar, where the text is sold): cite the standard's catalogue page for
+  its title, edition and scope. For control content, use a free crosswalk hosted by a first party (for example
+  NIST's) and say which draft it maps; IDs taken from it are marked as draft numbering, which can differ from
+  the published text. Otherwise name controls by topic, and give a control ID of the published text only from a
+  copy someone has read. Vendor control lists and summaries are secondary sources: label them so, or leave them
+  out.
 
 ## Research Workflow
 

@@ -22,7 +22,7 @@ rows and their history stay in plan 0022 and its predecessors.
   governance (N185; the owner approved the default approach on 2026-12-06).
 
 The owner dropped the history rewrite that was one of 13-O10's options (2026-12-06) and closed 13-O10 (2026-12-07). Next free row
-ID: N209.
+ID: N210.
 
 **Next, in order:** N191 to N196, then N198 to N200 (owner links 2026-12-07; N126 and N127 handed off to ajoa the same day; N185 shipped in both waves and N197 shipped). N175 opens
 on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
@@ -117,6 +117,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N206 | Smaller cloud vendors as AWS, GCP and Azure replacements for AI work: re-check Infomaniak, add OVHcloud, Scaleway, IONOS, STACKIT, Hetzner (models, prices, OpenAI-compatible APIs, data location claims) (owner 2026-12-07) | agent | Infomaniak facts re-read; vendor table with dated prices placed, or off-scope parts routed with a reason |
 | N207 | Microsoft 365 competitors: where Google Workspace, AWS, Zoho, Proton, Infomaniak kSuite, Nextcloud, OpenCloud, ownCloud and EU suites overlap with Microsoft 365 and Copilot (owner 2026-12-07) | agent | Overlap matrix (mail, office, files, chat, AI assistant and where its models run, agent or API access, self-host, entry price) placed next to the N205 section |
 | ~~N208~~ | ~~Fold in the peer session's Microsoft 365 configuration-tool findings: Maester Cloud, Microsoft365DSC 2.x and TCM, broader posture tools (owner 2026-12-07)~~ | agent | Shipped in #1314 (2026-12-07): `microsoft-agent-stack-analysis.md` § Checking agent configuration, each fact re-read first-party (`gh api`, READMEs, maester.cloud); unchecked vendors left out |
+| ~~N209~~ | ~~Standing rule for paywalled standards: catalogue page, first-party crosswalks marked with their draft numbering, controls by topic (owner "do recoms" 2026-12-07)~~ | agent | Shipped in #1316 (2026-12-07): CONTRIBUTING § Source Citation Rules |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
