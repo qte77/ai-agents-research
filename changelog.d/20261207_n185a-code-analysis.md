@@ -1,0 +1,1 @@
+- docs(code-analysis): add Wiz-vs-peers CNAPP comparison, DAST table (ZAP, Burp, Burp MCP), Joern code property graph entry; refresh stars, versions and ZAP MCP add-on status (N185a)
