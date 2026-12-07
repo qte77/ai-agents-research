@@ -19,13 +19,12 @@ rows and their history stay in plan 0022 and its predecessors.
   that opens this plan), and whether GitHub Trending can be followed on a schedule (N186);
 - an approach for strengthening, enriching and falsifying the security, analysis, evaluation, permission,
   runtime and harness coverage into one current landscape with best practices, certifications and
-  governance (N185; the owner approved the default approach on 2026-12-06);
-- a refresh of the observability methods doc (N187).
+  governance (N185; the owner approved the default approach on 2026-12-06).
 
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
 ID: N196.
 
-**Next, in order:** dispatch N186's first run after its merge, then N187 (agent), then N185. N175 opens
+**Next, in order:** N185 (agent), then N191 to N195. N175 opens
 on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
 links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
 posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
@@ -55,8 +54,8 @@ or on data; their defaults are in
 |---|---|---|---|
 | N184 | `docs/non-cc/reference/ai-trend-signals-landscape.md`; `docs/non-cc/README.md`; `docs/_topics/evals-benchmarks.md` | Kalshi help and API docs; EVDESK; Polymarket and Manifold; YC RFS; Sequoia; GitHub Trending, search API and Acceptable Use Policies | Shipped |
 | N185 | `docs/sdlc-lcm/agent-code-analysis-landscape.md`, `docs/sdlc-lcm/ai-security-governance-analysis.md`, `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md`, `docs/sdlc-lcm/ai-certifications-landscape.md`; `docs/_topics/security.md` | Vendor docs (Wiz and other CNAPP/ASPM vendors, DAST tools, Joern); EU AI Act text; benchmark papers and repos | Owner picks the approach (below) |
-| N186 | New `.github/workflows/` monitor and script under `.github/scripts/` with tests; pattern: `link-rot-monitor.yaml`, `newsletter-reminder.yaml` | GitHub repository search API | Write the failing tests for the query builder and the report |
-| N187 | `docs/non-cc/protocols/agent-observability-methods-analysis.md` only | Each platform's own docs and releases | Run the `refresh-docs` workflow on that doc |
+| N186 | New `.github/workflows/` monitor and script under `.github/scripts/` with tests; pattern: `link-rot-monitor.yaml`, `newsletter-reminder.yaml` | GitHub repository search API | Shipped |
+| N187 | `docs/non-cc/protocols/agent-observability-methods-analysis.md` only | Each platform's own docs and releases | Shipped |
 | N189 | `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md` §1; `docs/_topics/context.md` | <https://www.langchain.com/blog/context-engineering-challenges-late-2026> | Add the paragraph after the ladder table |
 | N190 | `docs/sdlc-lcm/software-factory-landscape.md` | <https://adamtornhill.substack.com/p/dark-software-factories-before-you> | Read the article first-party, then decide what to add |
 | N191 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` §1 "Agent session runtimes" | <https://aws.amazon.com/blogs/opensource/introducing-infinity-a-runtime-for-extreme-agent-concurrency/>; <https://github.com/hydro-project/infinity> | Read the post and the repo README and LICENSE; the 75,000-agent figure is the post's own benchmark |
@@ -93,8 +92,8 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 |---|---|---|---|
 | ~~N184~~ | ~~AI trend signals: prediction markets, investor requests, GitHub Trending (owner 2026-12-06)~~ | agent | Shipped in this PR: new reference landscape with a dated snapshot, index row and evals-benchmarks hub row |
 | N185 | Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06) | agent (approach approved 2026-12-06) | Both waves shipped with two falsification passes each |
-| ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in this PR: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body). Still to confirm after merge: the first dispatched run filed its issue |
-| N187 | Refresh the observability methods doc against first-party sources | agent | Refresh PR merged; `validated_links_on` bumped after a full link check |
+| ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in #1292: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body); its first run (dispatched 2026-12-07) filed #1293 |
+| ~~N187~~ | ~~Refresh the observability methods doc against first-party sources~~ | agent | Shipped in this PR: two `refresh-docs` passes; Neptune and Weave status notes, Phoenix, MLflow, Gemini CLI and Logfire facts, moved URLs; listicle-only AgentOps and LangSmith figures marked unverified; `validated_links_on` 2026-12-07 |
 | ~~N188~~ | ~~arXiv 2612.05071: how many LangGraph "multi-agent" systems are agents (inbox_2 batch 2)~~ | agent | Shipped in this PR: section in `workflow-frameworks-landscape.md` and a harness hub row |
 | ~~N189~~ | ~~LangChain, "New context engineering challenges in late 2026" (2026-11-02): standard practices vs open problems (inbox_2 batch 2)~~ | agent | Shipped in this PR: paragraph in `agentic-engineering-disciplines-landscape.md` §1 and a context hub row, labelled vendor opinion |
 | ~~N190~~ | ~~Adam Tornhill, "dark software factories" (Substack): extend `software-factory-landscape.md`~~ | data | Shipped in this PR: subsection in `software-factory-landscape.md` from an owner-supplied copy (the site returns 403 to fetchers), labelled practitioner opinion |
