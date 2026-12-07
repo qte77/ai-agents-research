@@ -2,7 +2,7 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-12-05
+updated: 2026-12-07
 validated_links_on: 2026-11-12
 status: assess
 ---
@@ -89,6 +89,8 @@ self-reported, no independent replication found.
 `subject: skills`
 
 Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
+
+**skill-distill (practitioner tool, added 2026-12-07).** [sybil-solutions/skill-distill][skill-distill] (MIT, 1,338 stars, created 2026-11-21; `gh api` read 2026-12-07) is a Claude Code or Codex skill: at the end of a good session the teacher model writes a skill for a named open-weight student, runs the student in tmux on a fresh copy of the start state, fixes the skill at the first divergence and repeats with three trials per version until the student matches the reference. Per the README the user accepts the result. Unlike CASD above, the loop does run the student against a reference, but "matches" is judged by the teacher on one task, so there is no held-out gate (our reading).
 
 ## CASD — Coding-Agent Skill Distillation (added 2026-12-03)
 
@@ -239,4 +241,5 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [aces]: https://arxiv.org/abs/2608.20614
 [skilleval]: https://github.com/NVIDIA/SkillEvaluator
 [efficientskill]: https://arxiv.org/abs/2611.19823
+[skill-distill]: https://github.com/sybil-solutions/skill-distill
 [gepa]: agent-frameworks-infrastructure-landscape.md#2-llm-orchestration--routing
