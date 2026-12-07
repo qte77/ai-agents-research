@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents and harnesses compared from their own docs: input, media processing, configuration and policy, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-02
+updated: 2026-12-07
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -13,6 +13,13 @@ what the underlying model can do: a model that accepts video says nothing about 
 line interface (CLI) or integrated development environment (IDE) lets you attach one. "not documented
 (checked 2026-11-22)" means the sentence was not found on the vendor pages listed in
 [Sources](#sources), not that the feature is absent.
+
+**Cursor rename (announced, read 2026-12-07):** the cursor.com changelog banner says "Cursor is now Grok Build".
+Every Cursor cell here was read before the rename and is labelled by its original read date. The
+`cursor.com/docs/models-and-pricing` link redirects (HTTP 308) to
+[docs.grok.com/build/agents-window/models-and-pricing][grok-build-pricing], and the CLI docs now document a
+`grok` command; neither page was re-read cell by cell, so treat Cursor rows as pre-rename and unverified
+against the new docs. Detail: [cursor-analysis.md § Rename](cursor-analysis.md#rename-cursor-is-now-grok-build).
 
 ## What It Is
 
@@ -639,6 +646,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [copilot-billing]: https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing
 [vscode-lm]: https://code.visualstudio.com/docs/copilot/customization/language-models
 [cursor-pricing]: https://cursor.com/docs/models-and-pricing
+[grok-build-pricing]: https://docs.grok.com/build/agents-window/models-and-pricing
 [cursor-keys]: https://cursor.com/docs/settings/api-keys
 [cline-start]: https://docs.cline.bot/getting-started/what-is-cline
 [cline-oai]: https://docs.cline.bot/provider-config/openai-compatible
