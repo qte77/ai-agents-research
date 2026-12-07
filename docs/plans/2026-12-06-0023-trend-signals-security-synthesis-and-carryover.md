@@ -22,9 +22,9 @@ rows and their history stay in plan 0022 and its predecessors.
   governance (N185; the owner approved the default approach on 2026-12-06).
 
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
-ID: N198.
+ID: N201.
 
-**Next, in order:** N191 to N196 (N185 shipped in both waves and N197 shipped, 2026-12-07). N175 opens
+**Next, in order:** N191 to N196, then N198 to N200 (owner links 2026-12-07; N126 and N127 handed off to ajoa the same day; N185 shipped in both waves and N197 shipped). N175 opens
 on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
 links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
 posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
@@ -106,11 +106,14 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N195 | Practitioner notes from Kevin Ferron's agent-neuron write-up: share of run time spent waiting, loop-to-graph layering, a timeout-mismatch failure example (low priority) | agent | Notes merged, each cited as a practitioner source, or dropped with a reason |
 | N196 | Cursor is now Grok Build: the cursor.com changelog banner says so and `cursor.com/docs` redirects to `docs.grok.com` (read 2026-12-07); refresh the Cursor analysis and the coding-agents comparison | agent | Both docs say what changed, with first-party links and read dates; names and URLs updated |
 | ~~N197~~ | ~~ISO/IEC 42001 control IDs in `lcm-spec.md` and `sdlc-spec.md` (for example A.6.4, A.6.6, A.7.3) were never checked; the governance analysis now names controls by topic (#1296)~~ | agent | Shipped in #1299 (2026-12-07): topic names from the NIST-hosted crosswalk (FDIS titles) replace the IDs in both specs and the sdlc-lcm index line |
+| N198 | Narrow the AgentOps and LangSmith "not in docs" wording in `agent-observability-methods-analysis.md` to what was checked | agent | Wording states which pages were read and when |
+| N199 | Four more posts on Adam Tornhill's Substack (the welcome post; controlling the uncertainty machine; compressed cognition; coding is dead but it still smells), owner links 2026-12-07 | data: all five URLs, including the profile page, returned HTTP 403 to fetchers on 2026-12-07; needs owner-supplied copies, as for N190 | Each post's claims checked and folded into the docs they fit, or dropped with a reason |
+| N200 | Microsoft 365 security tooling: Maester (`maester.dev`, `maester.cloud`, `maester365/maester`), Microsoft365DSC (`microsoft365dsc.com`, `Microsoft365DSC/Microsoft365DSC`) and `securigeek/M365-Investigation-Toolkit` (owner links 2026-12-07) | agent | Facts read first-party (license, scope, any AI-agent coverage) and placed here, or routed to a better-fitting estate repo with a reason |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold (13 issues and PRs across 7 repos carried the shadow section on 2026-12-05) | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
 | 13-O10 | Cloudflare account details in public repos; the open decisions are in the owner's private notes. History rewrite dropped (owner 2026-12-06) | owner (deferred 2026-11-22, again 2026-12-02) | Owner has closed the private checklist |
-| N126 | Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`, open and deferred) | owner (ajoa) | ajoa's owner gives `#544` the go; the list ships here |
-| N127 | Career pages built on ajoa's anonymised trend data (`#544`, `#545`) | data | Site named: `qte77.github.io` (owner 2026-12-02). Built once ajoa ships the aggregates with its minimum-n rule |
+| ~~N126~~ | ~~Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`, open and deferred)~~ | owner (ajoa) | Dropped here (owner 2026-12-07): handed off to ajoa `#544`, which now owns the match list and covers every cert in `ai-certifications-landscape.md` |
+| ~~N127~~ | ~~Career pages built on ajoa's anonymised trend data (`#544`, `#545`)~~ | data | Dropped here (owner 2026-12-07): handed off to ajoa `#544` and `#545`, which track the `qte77.github.io` career page |
 | N175 | Re-check everystate under the pruning rule, as its Not-included entry promises | data (from 2026-12-12) | Re-checked on or after 2026-12-12: added as an entry, or kept under Not included with the new date and reason |
 | ~~N176~~ | ~~Release v0.34.0 with N163 to N174~~ | owner | Shipped in `#1284` on the owner's go (2026-12-06); release v0.34.0 published |
