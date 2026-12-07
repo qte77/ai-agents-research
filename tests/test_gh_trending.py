@@ -174,7 +174,7 @@ class ReviewHardeningTests(unittest.TestCase):
         self.assertTrue(gt.is_safe_full_name("a.b/c.d"))
 
     def test_control_and_format_characters_are_dropped(self):
-        self.assertEqual(gt.clean_description("ab‮cd​\x00e\x08f"), "`abcdef`")
+        self.assertEqual(gt.clean_description("ab\u202ecd\u200b\x00e\x08f"), "`abcdef`")
 
     def test_non_string_description_is_empty(self):
         self.assertEqual(gt.clean_description(42), "")
