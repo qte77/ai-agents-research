@@ -2,7 +2,7 @@
 title: Glossary and concept owners
 purpose: Where each recurring term and abbreviation is defined in this corpus, so a doc links its owner instead of defining it again.
 created: 2026-11-21
-updated: 2026-12-05
+updated: 2026-12-07
 validated_links_on: 2026-11-25
 status: reference
 ---
@@ -87,6 +87,14 @@ definition first; if one exists, link it, and if not, add the term here with its
 | RLVR | Reinforcement Learning with Verifiable Rewards | [agent-evaluation-metrics-landscape.md § Verifiable rewards (RLVR)][rlvr] |
 | RSI | recursive self-improvement | [weco-aide-recursive-self-improvement-analysis.md][rsi] |
 
+## Security and code analysis
+
+| Term | Expansion | Owner |
+|---|---|---|
+| ASPM | application security posture management | [agent-code-analysis-landscape.md § AI-assisted commercial SAST/DAST][sast-dast] |
+| CNAPP | cloud-native application protection platform | [same section][sast-dast] |
+| CPG | code property graph | [agent-code-analysis-landscape.md § Structural code navigation][code-nav] |
+
 ## Privacy law
 
 | Term | Expansion | Owner |
@@ -136,3 +144,5 @@ This page cites only corpus docs; each owner section carries its own sources.
 [perm-modes]: cc-native/sandboxing/CC-permissions-bypass-analysis.md#the-six-permission-modes
 [sandbox]: cc-native/sandboxing/CC-sandboxing-analysis.md#how-it-works
 [guardrails]: sdlc-lcm/agentic-ai-vulnerability-landscape.md#guardrail-layers-a-comparison
+[sast-dast]: sdlc-lcm/agent-code-analysis-landscape.md#ai-assisted-commercial-sastdast
+[code-nav]: sdlc-lcm/agent-code-analysis-landscape.md#structural-code-navigation-and-reverse-engineering-servers

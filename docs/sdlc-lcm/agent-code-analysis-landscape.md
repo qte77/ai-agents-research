@@ -3,8 +3,8 @@ title: Agent Code Analysis Landscape — SCA & DCA for AI Coding Agents
 purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in both directions (of agent code, and by agents), the tooling, the CI matrix and sandboxing as an analysis boundary.
 status: assess
 created: 2026-07-23
-updated: 2026-12-04
-validated_links_on: 2026-11-12
+updated: 2026-12-07
+validated_links_on: 2026-12-07
 ---
 
 ## What It Is
@@ -56,7 +56,7 @@ confirmed on any first-party Semgrep source** and are omitted here._
 [SkillSpector][skillspector] (NVIDIA, Apache-2.0) is a further agent-specific static analyzer: a
 two-stage (static + optional LLM) scanner for AI-agent skills (Claude Code, Codex CLI, Gemini CLI,
 MCP) across 71 vulnerability patterns. First-party-verified (repo and `LICENSE` read directly,
-27,769★ (checked 2026-11-26)) — the full write-up, with its research-basis figures and
+28,991★ (checked 2026-12-07)) — the full write-up, with its research-basis figures and
 Verified Skills pipeline role, is at
 [agentic-ai-vulnerability-landscape.md § NVIDIA SkillSpector][skillspector-vuln].
 
@@ -102,20 +102,22 @@ vendors tell the reader to review the output). GitHub's Copilot Autofix is in th
   Tencent's enterprise-customised static analysis tool were false positives (about 76%, our arithmetic from the abstract; one company's tool and three bug types, so no general rate),
   and hybrid LLM-plus-static approaches removed 94-98% of the false positives while keeping high recall (paper-reported).
 
-**AI in DAST** (first-party docs, read 2026-11-29; a vendor listicle was the lead and is not cited):
+**AI in DAST** (first-party docs, read 2026-11-29, ZAP and Burp MCP rows refreshed 2026-12-07; a vendor listicle was the lead and is not cited).
+DAST is defined above in this section; the table covers only tools with a documented AI or MCP surface.
 
-- **OWASP ZAP** — the ZAP MCP add-on lets AI assistants run spiders and active scans and read alerts; the
-  [announcement][zap-mcp] (Bennetts, 2026-04-02) labels it alpha, so the interface may change.
-- **Burp Suite** — [AI features][burp-ai] cover agentic testing in Professional (Burp AT) and AI assistance for scanning and
-  authentication workflows in Burp Suite DAST; the page shows no beta label (read 2026-11-29), though a separate DAST page seen in search says limited-access beta.
+| Tool | AI / agent surface (documented) | Status and licence |
+|---|---|---|
+| OWASP ZAP | The ZAP MCP add-on lets AI assistants run spiders and active scans and read alerts; the [announcement][zap-mcp] (Bennetts, 2026-04-02) lists tools for contexts, spiders, active scans and reports, plus read-only resources and two scan prompts, and says authenticating to target apps is not supported yet | The post labels it alpha. The [add-on page][zap-mcp-addon] shows no status label, and the add-on's [changelog][zap-mcp-changelog] lists releases 0.1.0 (2026-05-21) to 0.5.0 (2026-12-02), so we read the interface as still changing. ZAP is Apache-2.0 (`gh api` read 2026-12-07) |
+| Burp Suite (PortSwigger) | [AI features][burp-ai]: agentic testing in Professional (Burp AT), AI assistance for scanning and authentication workflows in Burp Suite DAST (Burp AI). The page does not mention MCP | The AI-features page shows no beta label, but the [Burp AI page][burp-ai-beta] says Burp AT is in public beta for Professional users (both read 2026-12-07). Commercial |
+| Burp MCP server | PortSwigger's own [extension][burp-mcp] connects Burp to MCP clients (Streamable HTTP, SSE and a stdio proxy; auto-install for Claude Desktop) | GPL-3.0, 31 stars, no GitHub release, last push 2026-11-05 (`gh api` read 2026-12-07); small adoption, so a pointer, not a recommendation |
 
 **Code-to-cloud platform: Wiz.** Wiz has been part of Google Cloud since 2026-03-11, when
 [Google's blog][wiz-google] announced it had completed the acquisition; the post says the Wiz brand stays
 and Wiz products keep running on AWS, Azure and Oracle Cloud. Its first-party pages, read 2026-12-04:
 
 - **Wiz Code** ([product page][wiz-code]) lists SAST and AI-SAST, SCA and SBOM, infrastructure-as-code
-  scanning, secrets scanning, DSPM in code, malware scanning, code and CI/CD security posture, and AppSec
-  posture management (ASPM) under one policy "from commit to runtime". It ties code findings to the
+  scanning, secrets scanning, DSPM in code, malware scanning, code and CI/CD security posture, and application
+  security posture management (ASPM) under one policy "from commit to runtime". It ties code findings to the
   running cloud resources ("code to cloud") and says developers get "AI generated fixes". "MCP Server"
   appears only as a label in a product screenshot, with no further detail. The page carries no GA or
   beta label.
@@ -134,6 +136,22 @@ and Wiz products keep running on AWS, Azure and Oracle Cloud. Its first-party pa
 
 Pricing is by quote ([pricing page][wiz-pricing], read 2026-12-04). Wiz is a commercial platform, so
 like the vendors above it is listed, not benchmarked.
+
+**Wiz and its peers.** Cloud-native application protection platform (CNAPP) is the category for suites that
+combine cloud posture management, workload protection and code security; ASPM (expanded in the Wiz Code entry above) ties code findings to what runs. The table compares Wiz with three cloud security suites on what bears
+on AI coding agents. Peers were chosen as large suites with first-party documentation on these
+points; adoption was not measured here, so the choice is ours. Microsoft ([overview][mdc-intro]) and CrowdStrike
+([platform page][cs-cloud]) call their products a CNAPP; the Cortex 2.3 post does not use the term. Each cell reflects only the page named; "not
+documented" means that page is silent, not that the capability is absent.
+
+| | Wiz (read 2026-12-04) | Palo Alto Cortex Cloud | Microsoft Defender for Cloud | CrowdStrike Falcon Cloud Security |
+|---|---|---|---|---|
+| Code-to-cloud scanning | [Wiz Code][wiz-code]: SAST, SCA, IaC, secrets tied to running cloud resources | The [2.3 release post][cortex-23] (2026-11-02) says it brings code scanning to AI coding agents; a code-to-cloud link is not documented there | [Overview][mdc-intro]: DevOps security for GitHub, Azure DevOps and GitLab, with IaC and secrets findings correlated with cloud context | The [platform page][cs-cloud] describes ASPM that shows what each app runs and connects to, under a "code to cloud" heading |
+| MCP server or agent integration | [Wiz MCP server][wiz-mcp] (preview, 2025-04-21); partner endpoint GA ([2026-09-22][wiz-win-mcp]) | Cortex MCP server for cases, issues and XQL queries ([install docs][cortex-mcp]; no status label); the 2.3 post names native integrations for Claude Code and Cursor | Not documented on the pages read; the overview page does not mention MCP | A separate [falcon-mcp][falcon-mcp] repo (MIT, 291 stars, v0.20.2 (2026-11-03), `gh api` read 2026-12-07) has a Cloud Security module; the platform page is silent on it |
+| AI / LLM workload posture | [AI-SPM and AI-BOM][wiz-ai-spm] | The 2.3 post names expanded AI security for AWS Bedrock AgentCore, SageMaker and GCP's Gemini Enterprise Agent Platform; no status labels | [AI security posture management][mdc-ai]: AI BOM and recommendations for Azure, AWS and GCP AI services; agent-level posture is marked Preview and, since 2026-07-01, needs a Microsoft Agent 365 licence | Platform page lists AI-SPM for AI applications and LLMs, and ASPM discovery of MCP servers and AI models |
+| Evidence level | Vendor pages | Vendor blog and docs; no GA or preview labels on the pages read | Vendor docs (Learn pages dated 2026-06-17 and 2026-08-10) | Vendor marketing page and README |
+
+All four are commercial platforms, so none is benchmarked here. Pages were read 2026-12-07 unless stated.
 
 ### Threat categories of AI-generated code
 
@@ -175,8 +193,8 @@ Three categories recur; each is owned by a source already here or cited below.
 ### e2e (agentic end-to-end testing)
 
 [e2e][e2e] (`e2e-inc/e2e`, formerly reached as `tester-army/e2e`) is an agentic testing framework: the README describes agents that
-write and run end-to-end tests, a CI release-gate mode and an MCP server (Apache-2.0, 14,620 stars, latest release
-`@e2e-dev/core@0.26.1` published 2026-12-02; `gh api` read 2026-12-03). Evidence level: README-documented, no independent benchmark read.
+write and run end-to-end tests, a CI release-gate mode and an MCP server (Apache-2.0, 14,836 stars, latest release
+`@e2e-dev/core@0.26.1` published 2026-12-02; `gh api` read 2026-12-07). Evidence level: README-documented, no independent benchmark read.
 See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents-landscape.md#qa-and-exploratory-testing-agents) section of the browser-agents doc.
 
 ## 3. Agents _Performing_ SCA/DCA (agent-as-scanner)
@@ -197,7 +215,7 @@ See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents
   discovering zero-days (paper-claimed — a signal that agent detection is now measured
   head-to-head against incumbent SCA/DCA tools, not just used alongside them).
 - **[Specular][specula]** (formerly Specula, renamed by 2026-11-22; `specular-org/Specular`,
-  Apache-2.0, 715★ (checked 2026-11-26), created 2025-06-15; paper
+  Apache-2.0, 792★ (checked 2026-12-07), created 2025-06-15; paper
   [arXiv:2607.25333][specular-arxiv]) — an agentic tool that has coding agents write and check **TLA+
   formal specifications** to find deep bugs in concurrent/distributed system code, a
   different verification mode from the fuzzing/dataflow tools above. A five-skill
@@ -209,8 +227,8 @@ See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents
   of bugs found in open-source projects. No aggregate precision/recall benchmark was found in
   the README fetch (2026-09-24); the paper's results are summarised in
   [agentic-engineering-disciplines-landscape.md](agentic-engineering-disciplines-landscape.md).
-- **[OpenQodex](https://github.com/openqodex/openqodex)** (Apache-2.0, 1,220★/88
-  forks, created 2026-10-02, checked 2026-11-26) — a pre-push review pipeline that
+- **[OpenQodex](https://github.com/openqodex/openqodex)** (Apache-2.0, 1,572★/100
+  forks, created 2026-10-02, checked 2026-12-07) — a pre-push review pipeline that
   pairs conventional scanners with agent-as-reviewer. A `scan` pass (no model) runs
   the scanners matching the changed files — including gitleaks, semgrep,
   osv-scanner, brakeman, rubocop and kubeconform — and keeps only findings on
@@ -236,11 +254,19 @@ See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents
   at Opus 4.8 prices, with mean cost deltas from -36% (Apache Commons Collections BloomFilter refactor) to +5% (QuartzNET, which the post
   says three heavy edit-and-build runs inflated; median -20%), so "up to 36%" is the best case on navigation-heavy refactors, and the post itself says tasks where navigation is not the constraint gain nothing
   (read 2026-12-03). The product is commercial; licensing was not checked.
-- **Hex-Rays IDA MCP** — the vendor's official [MCP server][ida-mcp] for IDA (MIT, 1,720 stars, requires IDA 9.4 or higher with idalib)
-  (read 2026-12-03). Its [announcement post][ida-post] says it uses a code-mode design in which the agent writes IDAPython, and reports about
+- **Hex-Rays IDA MCP** — the vendor's official [MCP server][ida-mcp] for IDA (MIT, 1,743 stars, latest release v20261204.0.1 (2026-12-04), requires IDA 9.4 or higher with idalib)
+  (`gh api` read 2026-12-07; the IDA 9.4 requirement is from the 2026-12-03 README read). Its [announcement post][ida-post] says it uses a code-mode design in which the agent writes IDAPython, and reports about
   20% lower token use than popular alternatives on the vendor's internal malware-analysis benchmark (vendor claim, benchmark not published).
+- **Joern** — open-source code analysis platform ([repo][joern-gh]: Apache-2.0, 3,693 stars, latest release v4.0.702
+  (2026-12-06); `gh api` read 2026-12-07) that turns source, bytecode and binaries into a **code property graph (CPG)**,
+  a graph representation of code, queried in a Scala-based query language, with a taint-analysis
+  engine ([docs][joern-docs], read 2026-12-07). The docs list C/C++ and Java as very-high-maturity frontends,
+  then JavaScript, Python and x86/x64 as high. Neither the docs, [joern.io][joern-site] nor the README documents an MCP server or
+  LLM-agent integration; the README only points AI coding agents to an `AGENTS.md` for contributing. Agents could drive
+  its CLI or REST API (the site lists REST use), but that is our inference, not a documented workflow. Compare
+  Sonar Vortex above for a vendor graph engine with a documented MCP surface.
 - **LikeC4** — architecture-as-code: a DSL (`.c4` files) rendered into live C4-style diagrams
-  (MIT, 6,412 stars, v1.61.1 (2026-11-23), `gh api` read 2026-12-04). Its [MCP server][likec4-mcp]
+  (MIT, 6,475 stars, v1.61.1 (2026-11-23), `gh api` read 2026-12-07). Its [MCP server][likec4-mcp]
   (`likec4 mcp`, or `npx -y @likec4/mcp`) lets an agent query the architecture model by
   natural language: browse and search elements, find direct and indirect relationships and
   upstream or downstream paths, and assess removal impact. A separate Agent Skills package
@@ -291,7 +317,7 @@ synthesis opportunity, not an existing CC feature.
 
 ### Dormice (self-hosted, E2B-compatible sandboxes)
 
-[Dormice][dormice] (BitMiracle-AI, Apache-2.0, 1,978 stars, no GitHub releases, last push 2026-11-12; `gh api` read 2026-12-03) is a self-hosted
+[Dormice][dormice] (BitMiracle-AI, Apache-2.0, 1,980 stars, no GitHub releases, last push 2026-11-12; `gh api` read 2026-12-07) is a self-hosted
 sandbox platform whose sandboxes are permanent and cool down from active to frozen, stopped and archived when idle. Its README
 speaks the E2B protocol so the unmodified `e2b` SDK works after changing two URLs, runs Docker with gVisor, and states **early
 development** status. The README's freeze figure (about 1 GiB idle to about 5 MiB resident, wake in about 50 ms) is the author's own measurement.
@@ -325,7 +351,7 @@ Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sand
 - **Research, not shipped products**: VIPER-MCP, AgentSight, VulnLLM-R,
   CodeMender (not public at time of Google's post).
 - **Unverified**: Forgejo-Actions portability of GitHub-marketplace
-  security actions. SkillSpector is now first-party-verified (Apache-2.0, 27,769★ (checked 2026-11-26)) — see [agentic-ai-vulnerability-landscape.md § NVIDIA SkillSpector][skillspector-vuln].
+  security actions. SkillSpector is now first-party-verified (Apache-2.0, 28,991★ (checked 2026-12-07)) — see [agentic-ai-vulnerability-landscape.md § NVIDIA SkillSpector][skillspector-vuln].
 
 ## Not included
 
@@ -348,7 +374,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [agent-audit][agent-audit] | Agent-framework static taint analyzer (repo, MIT) |
 | [AgentSight][agentsight] (arXiv:2508.02736) · [VIPER-MCP][viper] (arXiv:2605.21392) | eBPF boundary tracing; hybrid MCP taint+PoC (106 zero-days/67 CVEs, paper-reported) |
 | [Google Cloud — AI-Assisted Vulnerability Management][gcloud-blueprint] | Agents-as-scanner blueprint, 2026-07-16, −7-day TTE, binary-oracle finding (first-party, single source) |
-| [Specular][specula] (`specular-org/Specular`, formerly Specula) | Agentic TLA+ formal-verification bug finder; 715★ (checked 2026-11-26), Apache-2.0 |
+| [Specular][specula] (`specular-org/Specular`, formerly Specula) | Agentic TLA+ formal-verification bug finder; 792★ (checked 2026-12-07), Apache-2.0 |
 | [Specula paper (arXiv:2607.25333)][specular-arxiv] (the tool is now Specular) | Method and results of the TLA+ trace and invariant checker |
 | [VulnLLM-R][vulnllm] (2512.07533) · [ICLR formalization][iclr-formalize] (#10016279) | Agent-based detection papers (arXiv/ICLR-first-party; results paper-claimed) |
 | [OWASP Top 10 for Agentic Applications 2026][owasp-agentic-top10] | Ranked agentic-risk list, 2025-12-09 (distinct from MAESTRO / LLM Top 10; categories not enumerated here) |
@@ -362,7 +388,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Black Duck: Gartner MQ for AST][bd-mq-ast] | Report title and date, 16 evaluated vendors, Black Duck's own placement claim (read 2026-11-29) |
 | OpenText: Gartner MQ for AST (opentext.com, not link-checked) | OpenText's own Leader claim (read 2026-11-29) |
 | [Veracode Fix][veracode-fix] · [Snyk Agent Fix][snyk-fix] · [SonarQube AI CodeFix][sonar-codefix] · [Semgrep Multimodal][semgrep-ai] | AI autofix, vendor docs (read 2026-11-29) |
-| [ZAP MCP add-on][zap-mcp] · [Burp AI features][burp-ai] | AI in DAST, first-party (read 2026-11-29) |
+| [ZAP MCP add-on][zap-mcp] · [add-on page][zap-mcp-addon] · [changelog][zap-mcp-changelog] · [Burp AI features][burp-ai] · [Burp AI][burp-ai-beta] · [Burp MCP server][burp-mcp] | AI in DAST, first-party (read 2026-11-29; refreshed 2026-12-07) |
+| [Cortex Cloud 2.3 post][cortex-23] · [Cortex MCP server docs][cortex-mcp] · [Defender for Cloud overview][mdc-intro] · [Defender AI-SPM][mdc-ai] · [Falcon Cloud Security][cs-cloud] · [falcon-mcp][falcon-mcp] | Wiz peer comparison: code-to-cloud, MCP, AI posture (read 2026-12-07) |
+| [Joern repo][joern-gh] · [Joern docs][joern-docs] · [joern.io][joern-site] | Code property graph platform: licence, stars, release, languages (read 2026-12-07) |
 | [OWASP solution taxonomy][owasp-tax] · [solutions initiative][owasp-init] | Vendor-description directory; no stated vetting |
 | [arXiv 2601.18844][fp-llm] · [arXiv 2406.10279][pkg-halluc] | LLM false-positive reduction; package hallucination rates |
 | [Sonar Vortex post][sonar-vortex] | Navigation engine, per-experiment cost table, caveat on non-navigation tasks, read 2026-12-03 |
@@ -419,3 +447,16 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [wiz-mcp]: https://www.wiz.io/blog/introducing-mcp-server-for-wiz
 [wiz-win-mcp]: https://www.wiz.io/blog/wiz-mcp-agent-integrations
 [likec4-mcp]: https://likec4.dev/tooling/mcp/
+[zap-mcp-addon]: https://www.zaproxy.org/docs/desktop/addons/mcp-integration/
+[zap-mcp-changelog]: https://github.com/zaproxy/zap-extensions/blob/main/addOns/mcp/CHANGELOG.md
+[burp-mcp]: https://github.com/PortSwigger/mcp-server
+[burp-ai-beta]: https://portswigger.net/burp/ai
+[cortex-23]: https://www.paloaltonetworks.com/blog/cloud-security/cortex-cloud-2-3-advancing-autonomous-cloud-defense
+[cortex-mcp]: https://cortex-docs.paloaltonetworks.com/cortex-cloud-runtime-security/onboard-and-configure/post-deployment-steps/cortex-mcp-server/install-the-cortex-mcp-server.md
+[mdc-intro]: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+[mdc-ai]: https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-security-posture
+[cs-cloud]: https://www.crowdstrike.com/en-us/platform/cloud-security/
+[falcon-mcp]: https://github.com/CrowdStrike/falcon-mcp
+[joern-gh]: https://github.com/joernio/joern
+[joern-docs]: https://docs.joern.io/
+[joern-site]: https://joern.io/
