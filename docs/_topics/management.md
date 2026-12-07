@@ -42,6 +42,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 | [aws-agent-stack-analysis.md](../non-cc/agents/aws-agent-stack-analysis.md) | AWS: AgentCore, Bedrock Agents, Amazon Quick; IAM roles, identity, licences | non-cc |
 | [google-cloud-agent-stack-analysis.md](../non-cc/agents/google-cloud-agent-stack-analysis.md) | Google Cloud: Agent Platform, ADK, Gemini Enterprise; roles, identity, licences | non-cc |
 | [microsoft-agent-stack-analysis.md § Roles, identity and licences](../non-cc/agents/microsoft-agent-stack-analysis.md#roles-identity-and-licences) | Azure/Foundry: RBAC roles, managed identity, Entra agent identity, licences | non-cc |
+| [microsoft-agent-stack-analysis.md § Checking agent configuration in a tenant](../non-cc/agents/microsoft-agent-stack-analysis.md#checking-agent-configuration-in-a-tenant-community-tools-2026-12-07) | Maester's Copilot Studio and agent-identity checks; Microsoft365DSC tenant configuration as code | non-cc |
 | [oracle-cloud-agent-stack-analysis.md](../non-cc/agents/oracle-cloud-agent-stack-analysis.md) | Oracle: OCI Generative AI Agents, Fusion AI Agent Studio; IAM, licences | non-cc |
 | [ibm-agent-stack-analysis.md](../non-cc/agents/ibm-agent-stack-analysis.md) | IBM: watsonx Orchestrate and ADK; connections, MAU plans | non-cc |
 | [ibm-agent-stack-analysis.md § IBM Bob](../non-cc/agents/ibm-agent-stack-analysis.md#ibm-bob-coding-agent) | IBM Bob, IBM's coding and SDLC agent: surfaces, models, list prices and GA dates (SaaS and self-hosted) | non-cc |

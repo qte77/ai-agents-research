@@ -54,7 +54,7 @@ Terminal/CLI agents and agentic IDEs beyond Claude Code — the former "Planned"
 | [opencode-analysis.md](coding-agents/opencode-analysis.md) | opencode (terminal agent; TUI + headless CLI, 75+ providers) | Yes | Yes (MIT) |
 | [codebuff-analysis.md](coding-agents/codebuff-analysis.md) | Codebuff (terminal agent; shuts down 2026-12-01, free Freebuff variant) | Yes | Yes (Apache-2.0) |
 | [gemini-cli-analysis.md](coding-agents/gemini-cli-analysis.md) | Gemini CLI (Google; no longer served for free, AI Pro, AI Ultra or Google One users since 2026-06-18, replaced by Antigravity CLI; Standard/Enterprise on a separate deprecation schedule per the Code Assist FAQ; re-checked 2026-11-18) — **Hold** | Yes | Yes (Apache-2.0) |
-| [cursor-analysis.md](coding-agents/cursor-analysis.md) | Cursor (GUI AI editor, VS Code fork; Composer agent + CLI) | Partial | No |
+| [cursor-analysis.md](coding-agents/cursor-analysis.md) | Cursor, now Grok Build (GUI AI editor, VS Code fork; Composer agent + CLI; rename read 2026-12-07) | Partial | No |
 | [antigravity-analysis.md](coding-agents/antigravity-analysis.md) | Google Antigravity (agent-first IDE + CLI; preview) | Partial | No |
 | [kiro-analysis.md](coding-agents/kiro-analysis.md) | Kiro (AWS spec-driven agentic IDE) | Partial | No |
 | [codex-cli-analysis.md](coding-agents/codex-cli-analysis.md) | OpenAI Codex CLI (terminal agent; sandbox, headless CI) | Partial | Yes (Apache-2.0) |
