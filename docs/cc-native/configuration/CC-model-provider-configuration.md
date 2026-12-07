@@ -3,7 +3,7 @@ title: CC Model & Provider Configuration
 source: https://code.claude.com/docs/en/env-vars
 purpose: Reference for configuring Claude Code with alternative models, endpoints, API keys, third-party providers, local models and LLM gateway proxies.
 created: 2026-03-07
-updated: 2026-11-26
+updated: 2026-12-07
 validated_links_on: 2026-11-09
 status: reference
 ---
@@ -152,7 +152,7 @@ Foundry as Microsoft's agent platform (agent types, tools, Claude model hosting 
 
 ### Infomaniak AI (Swiss-hosted, OpenAI-Compatible)
 
-Infomaniak (Swiss host) runs an **OpenAI-compatible** inference API serving open-source models. Read 2026-11-23 from the vendor's [models page][infomaniak-models], [prices page][infomaniak-prices] and [AI Services page][infomaniak-ai]; data-location and privacy statements below are **vendor claims**, not independently verified. Because it speaks OpenAI Chat Completions rather than the Anthropic Messages API, **using it from CC needs a translation proxy** (LiteLLM or claude-code-proxy; see the LLM Gateway / Proxy section below); OpenAI-native agents such as OpenCode and n8n point at it directly. The same generic route for Codex CLI is limited by the Responses-API requirement noted in [codex-cli-analysis.md § Providers](../../non-cc/coding-agents/codex-cli-analysis.md#providers).
+Infomaniak (Swiss host) runs an **OpenAI-compatible** inference API serving open-source models. Read 2026-11-23 and re-read 2026-12-07 (model list, prices and beta flags unchanged) from the vendor's [models page][infomaniak-models], [prices page][infomaniak-prices] and [AI Services page][infomaniak-ai]; data-location and privacy statements below are **vendor claims**, not independently verified. Because it speaks OpenAI Chat Completions rather than the Anthropic Messages API, **using it from CC needs a translation proxy** (LiteLLM or claude-code-proxy; see the LLM Gateway / Proxy section below); OpenAI-native agents such as OpenCode and n8n point at it directly. The same generic route for Codex CLI is limited by the Responses-API requirement noted in [codex-cli-analysis.md § Providers](../../non-cc/coding-agents/codex-cli-analysis.md#providers).
 
 ```bash
 # product_id is per-organization: GET https://api.infomaniak.com/1/ai (Authorization: Bearer $API_TOKEN)
@@ -162,7 +162,7 @@ https://api.infomaniak.com/2/ai/${PRODUCT_ID}/openai/v1
 
 The v2 base URL form is also listed by the third-party catalog [models.dev][infomaniak-modelsdev] (read 2026-11-23, via the `@ai-sdk/openai-compatible` package).
 
-**Models (vendor models page, 2026-11-23).** All chat models list function calling. Max input tokens as the page states them:
+**Models (vendor models page, 2026-11-23; re-read 2026-12-07).** All chat models list function calling. Max input tokens as the page states them:
 
 | Model id | Max input | Notes (vendor wording, condensed) |
 | --- | --- | --- |
@@ -176,12 +176,29 @@ The v2 base URL form is also listed by the third-party catalog [models.dev][info
 
 The page also lists re-rankers (`BAAI/bge-reranker-v2-m3`, `Qwen/Qwen3-Reranker-0.6B`), embeddings (`Qwen/Qwen3-Embedding-8B`, Bge Multilingual Gemma2, All MiniLM L12 v2), Whisper V3 transcription and image generation. The catalog moves: the older `qwen3` / `llama3` / `mistral3` / `gemma3n` ids in this doc's earlier recipe no longer match this list, and models.dev (10 models at the same read) lacked Qwen3.8-27B, so check the vendor page before pinning an id.
 
-**Pricing (vendor prices page, 2026-11-23, CHF per 1M tokens, excluding VAT, input / output).** Gemma 4 31B 0.20 / 0.40; Ministral 3 14B 0.30 / 0.40; Kimi K2.6 0.60 / 3.00; Mistral Small 4 0.20 / 0.75; Qwen3.5 397B 0.80 / 3.60; Apertus 70B 0.70 / 2.50; Qwen3.8 27B 0.40 / 3.00. Billing is per token, invoiced monthly; Whisper V3 is CHF 0.006 per minute. The vendor offers 1M free credits; the page does not state an expiry, and the prices page says a valid payment card is required. Earlier versions of this doc listed Llama-family models and an Infomaniak build of TranslateGemma-27B; the 2026-11-23 models page lists neither. models.dev (third party) lists different USD prices for some of the same models, so treat vendor CHF prices as the reference.
+**Pricing (vendor prices page, 2026-11-23; re-read 2026-12-07, CHF per 1M tokens, excluding VAT, input / output).** Gemma 4 31B 0.20 / 0.40; Ministral 3 14B 0.30 / 0.40; Kimi K2.6 0.60 / 3.00; Mistral Small 4 0.20 / 0.75; Qwen3.5 397B 0.80 / 3.60; Apertus 70B 0.70 / 2.50; Qwen3.8 27B 0.40 / 3.00. Billing is per token, invoiced monthly; Whisper V3 is CHF 0.006 per minute. The prices page also lists (read 2026-12-07) re-rankers at CHF 0.01 (`bge-reranker-v2-m3`) and 0.009 (`Qwen3-Reranker-0.6B`) per 1M input tokens, embeddings at CHF 0.07 (`Qwen3-Embedding-8B`) and 0.065 (Bge Multilingual Gemma2) per 1M tokens with All MiniLM L12 v2 free, and Flux schnell and Photomaker V2 image models at CHF 0.30 per minute of generation. The same page's FAQ still says image generation is "being analysed", so the page contradicts itself on images. The vendor offers 1M free credits; the page does not state an expiry, and the prices page says a valid payment card is required. Earlier versions of this doc listed Llama-family models and an Infomaniak build of TranslateGemma-27B; the 2026-11-23 models page lists neither. models.dev (third party) lists different USD prices for some of the same models, so treat vendor CHF prices as the reference.
 
 **Data location (vendor claims).** The page says infrastructure is in Switzerland, that queries are not stored or used for training, and that the service complies with the Swiss FADP and GDPR (Federal Act on Data Protection; General Data Protection Regulation).
 
 - **OpenCode** ([source][infomaniak-opencode], blog dated 2026-04-01): register a provider in `~/.config/opencode/opencode.json` using the `@ai-sdk/openai-compatible` package with `baseURL` set to the v2 endpoint; the recipe's model ids predate the current list. It wires `API_TOKEN` (created with the `ai-tools` scope at manager.infomaniak.com) and `PRODUCT_ID` as environment variables.
 - **n8n** ([source][infomaniak-n8n]): no native node; use the built-in OpenAI node with a custom base URL (`.../1/ai/{product_id}/openai`) and the API token as the key. The credential test fails but inference works; early threads predated function-calling support.
+
+### EU-hosted OpenAI-compatible inference providers
+
+Smaller European clouds that sell inference on open-weight models through an OpenAI-style API, read first-party 2026-12-07. Prices are the vendors' list prices per 1M tokens, input / output, in the currency each page showed; tax treatment (VAT, value-added tax) differs per row. Data-location and privacy statements are **vendor claims**, not verified. None serves Claude models, so CC needs the translation proxy described under [Infomaniak AI](#infomaniak-ai-swiss-hosted-openai-compatible) unless the vendor documents an Anthropic-style endpoint. Model catalogs and prices move, so re-read the vendor page before pinning anything.
+
+| Provider (country) | API style | Representative models, price in / out per 1M tokens (read 2026-12-07) | Free tier | Data location (vendor claim) |
+| --- | --- | --- | --- | --- |
+| [OVHcloud AI Endpoints][ovh-catalog] (France) | OpenAI-compatible | `nemotron3-nano-30b` EUR 0.05 / 0.20; `Qwen3.8-27B` EUR 0.40 / 2.70; `Qwen3.5-397B-A17B` EUR 0.60 / 3.60 (EUR site, tax status not stated) | Playground without sign-up; a few models listed as free (for example the beta `Qwen3Guard-Gen-8B`); no free API quota read | "Hosted and run in the European Union"; data not used to train models; only billing data kept ([product page][ovh-ai]) |
+| [Scaleway Generative APIs][scw-pricing] (France) | OpenAI-compatible; base URL `https://api.scaleway.ai/v1` ([quickstart][scw-quickstart]) | `gpt-oss-120b` EUR 0.15 / 0.60; `mistral-small-3.2-24b-instruct-2506` EUR 0.15 / 0.35; `qwen3.8-27b` EUR 0.60 / 3.30 (before tax); batch API at -50% | First 1M tokens, plus 60 minutes of audio transcription | Models hosted in a Paris datacenter, per the [product page FAQ][scw-genapi]; prompts and outputs not collected, read or reused. That FAQ also still says the service is free while in beta, which the pricing page contradicts |
+| [IONOS AI Model Hub][ionos-hub] (Germany) | OpenAI-compatible REST API | `Qwen3.5-9B` USD 0.11 / 0.17; `gpt-oss-120b` USD 0.17 / 0.71; `Qwen3.8-27B` USD 0.45 / 2.70 (page served in USD; EUR not seen, tax status not stated) | None read | "Hosting in IONOS CLOUD data centers"; the page names no country for the Model Hub |
+| [STACKIT AI Model Serving][stackit-ams] (Germany) | OpenAI-compatible, per the [service description][stackit-docs]; base URL `https://api.openai-compat.model-serving.eu01.onstackit.cloud/v1` | `gpt-oss-20b` EUR 0.15 / 0.25; `Qwen3.8 27B` EUR 0.45 / 0.65; `Qwen3 VL 235B A22B Instruct FP8` EUR 1.50 / 1.75 (region EU01, tax status not stated) | 30-day trial; each registration checked manually, token issued within 24 hours | "Data-sovereign STACKIT Cloud"; queries neither stored nor used for training; the page lists region EU01 without naming a country |
+| [Hetzner Inference API][hetzner-inference] (Germany) | OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`) and Anthropic-compatible (`/v1/messages`); base host `https://inference.hetzner.com` | `GLM 5.3 Flash` EUR 0.10 / 0.40; `GLM 5.3` EUR 0.63 / 2.52; `Kolibri 1` EUR 0.07 / 0.28 (excluding VAT; cached input cheaper) | No free trial; per-token spending cap, default EUR 10 | Models run "in our own data centers" in Europe, GDPR-compliant and ISO 27001-certified; zero retention, no training on requests |
+| Infomaniak (Switzerland) | OpenAI-compatible | See [Infomaniak AI](#infomaniak-ai-swiss-hosted-openai-compatible): for example `Qwen3.8-27B-FP8` CHF 0.40 / 3.00, `Mistral-Small-4-119B-2603` CHF 0.20 / 0.75 | 1M free credits, payment card required | Switzerland, per the vendor ([AI Services page][infomaniak-ai]) |
+
+Hetzner's FAQ lists an Anthropic-style `/v1/messages` endpoint, so in principle `ANTHROPIC_BASE_URL` could point CC at it. We have not tested this, and the models are not Claude models (GLM, Kolibri), so CC's behaviour and tool use on them are unknown. Mistral's own pricing page (read 2026-12-07) gives only one example price in running text, not a per-model table, so Mistral is left out of the table.
+
+**As replacements for AWS, GCP and Azure AI work.** On the product pages read, these vendors cover token-priced inference APIs for open-weight models, GPU (graphics processing unit) compute and managed Kubernetes in navigation or product pages (OVHcloud, Scaleway, IONOS and Infomaniak; STACKIT lists GPU virtual machines, and for Hetzner only a GPU server line was seen; Kubernetes was not checked there). None lists proprietary frontier models of the Claude, GPT or Gemini kind in the catalogs read. Agent-runtime products are mostly absent: OVHcloud's AI Agents (an agent harness with Model Context Protocol (MCP) connectors, memory, schedules and approvals) is listed in OVHcloud Labs as coming soon, with an alpha announced for December 2026 and free apart from AI Endpoints token usage, so it is pre-GA ([Labs page][ovh-agents]); no agent platform was seen on the Scaleway, IONOS, STACKIT, Hetzner or Infomaniak pages read.
 
 ### Free-tier and OSS inference providers
 
@@ -541,6 +558,7 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 - [Local setup guide][local-setup]
 - [Infomaniak — AI Services][infomaniak-ai], [Open-Source AI Models][infomaniak-models] and [Prices][infomaniak-prices] (read 2026-11-23)
 - [models.dev — Infomaniak provider][infomaniak-modelsdev] (third-party catalog)
+- EU-hosted inference providers (read 2026-12-07): [OVHcloud AI Endpoints catalog][ovh-catalog] and [product page][ovh-ai], [OVHcloud AI Agents (Labs)][ovh-agents], [Scaleway pricing][scw-pricing], [Scaleway Generative APIs][scw-genapi] and [quickstart][scw-quickstart], [IONOS AI Model Hub][ionos-hub], [STACKIT AI Model Serving][stackit-ams] and [docs][stackit-docs], [Hetzner Inference API][hetzner-inference]
 - Rate-limit pages re-checked 2026-11-23: [Gemini API][rl-gemini], [Cerebras][rl-cerebras], [Groq][rl-groq], [OpenRouter][rl-openrouter]
 - [OpenCode + Infomaniak AI Tools setup (janikvonrotz)][infomaniak-opencode]
 - [n8n community — add Infomaniak AI language model][infomaniak-n8n]
@@ -569,6 +587,16 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 [infomaniak-models]: https://www.infomaniak.com/en/hosting/ai-services/open-source-models
 [infomaniak-prices]: https://www.infomaniak.com/en/hosting/ai-services/prices
 [infomaniak-modelsdev]: https://models.dev/providers/infomaniak/
+[ovh-catalog]: https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/catalog/
+[ovh-ai]: https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/
+[ovh-agents]: https://labs.ovhcloud.com/en/ai-agents/
+[scw-pricing]: https://www.scaleway.com/en/pricing/model-as-a-service/
+[scw-genapi]: https://www.scaleway.com/en/generative-apis/
+[scw-quickstart]: https://www.scaleway.com/en/docs/generative-apis/quickstart/
+[ionos-hub]: https://cloud.ionos.com/managed/ai-model-hub
+[stackit-ams]: https://stackit.com/en/products/data-ai/stackit-ai-model-serving
+[stackit-docs]: https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/service-description/
+[hetzner-inference]: https://www.hetzner.com/ai/inference-api/
 [rl-gemini]: https://aistudio.google.com/docs/rate-limits
 [rl-cerebras]: https://inference-docs.cerebras.ai/support/rate-limits
 [rl-groq]: https://console.groq.com/docs/rate-limits
