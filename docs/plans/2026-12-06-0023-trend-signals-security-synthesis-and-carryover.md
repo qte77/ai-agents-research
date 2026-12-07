@@ -3,7 +3,7 @@ title: Trend signals, security landscape synthesis and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 Tracking issue: #1071 (kept from plan 0022). Successor to
@@ -22,9 +22,9 @@ rows and their history stay in plan 0022 and its predecessors.
   governance (N185; the owner approved the default approach on 2026-12-06).
 
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
-ID: N196.
+ID: N198.
 
-**Next, in order:** N185 (agent), then N191 to N195. N175 opens
+**Next, in order:** N185 wave 2 (agent; wave 1 shipped in #1295, #1296 and #1297 on 2026-12-07), then N191 to N197. N175 opens
 on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
 links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
 posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
@@ -53,7 +53,7 @@ or on data; their defaults are in
 | Row | Files and functions | External references | First step once unblocked |
 |---|---|---|---|
 | N184 | `docs/non-cc/reference/ai-trend-signals-landscape.md`; `docs/non-cc/README.md`; `docs/_topics/evals-benchmarks.md` | Kalshi help and API docs; EVDESK; Polymarket and Manifold; YC RFS; Sequoia; GitHub Trending, search API and Acceptable Use Policies | Shipped |
-| N185 | `docs/sdlc-lcm/agent-code-analysis-landscape.md`, `docs/sdlc-lcm/ai-security-governance-analysis.md`, `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md`, `docs/sdlc-lcm/ai-certifications-landscape.md`; `docs/_topics/security.md` | Vendor docs (Wiz and other CNAPP/ASPM vendors, DAST tools, Joern); EU AI Act text; benchmark papers and repos | Owner picks the approach (below) |
+| N185 | `docs/sdlc-lcm/agent-code-analysis-landscape.md`, `docs/sdlc-lcm/ai-security-governance-analysis.md`, `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md`, `docs/sdlc-lcm/ai-certifications-landscape.md`; `docs/_topics/security.md` | Vendor docs (Wiz and other CNAPP/ASPM vendors, DAST tools, Joern); EU AI Act text; benchmark papers and repos | Wave 1 shipped; wave 2: the synthesis landscape (below) |
 | N186 | New `.github/workflows/` monitor and script under `.github/scripts/` with tests; pattern: `link-rot-monitor.yaml`, `newsletter-reminder.yaml` | GitHub repository search API | Shipped |
 | N187 | `docs/non-cc/protocols/agent-observability-methods-analysis.md` only | Each platform's own docs and releases | Shipped |
 | N189 | `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md` §1; `docs/_topics/context.md` | <https://www.langchain.com/blog/context-engineering-challenges-late-2026> | Add the paragraph after the ladder table |
@@ -63,6 +63,8 @@ or on data; their defaults are in
 | N193 | `docs/sdlc-lcm/agent-code-analysis-landscape.md` §2, next to garak | <https://github.com/microsoft/PyRIT> (the `Azure/PyRIT` repo is archived) | Read the README and LICENSE |
 | N194 | `docs/cc-native/plugins-ecosystem/CC-business-api-integrations.md` "Manufacturing and industrial" table | Each vendor's own MCP page: Infor, Autodesk Fusion Data, Siemens WinCC OA, AVEVA (announced only), Poka, 3DEXPERIENCE | Several were read only as search snippets; read each page before adding a row; post counts stay out |
 | N195 | `docs/sdlc-lcm/agentic-engineering-disciplines-landscape.md`, `docs/sdlc-lcm/software-factory-landscape.md`, `docs/sdlc-lcm/agent-silent-failure-taxonomy-analysis.md` | <https://kevinferron.com/lab/agent-neuron/business-like-a-video-game>; <https://github.com/overfocus/agent-neuron> | Practitioner source (one author; 2 stars as of 2026-12-06): concepts only, run numbers labelled unverified |
+| N196 | `docs/non-cc/coding-agents/cursor-analysis.md`, `docs/non-cc/coding-agents/coding-agents-comparison-landscape.md` | <https://cursor.com/changelog>; <https://docs.grok.com/> | Read the changelog entry and the Grok Build docs first-party |
+| N197 | `docs/sdlc-lcm/lcm-spec.md`, `docs/sdlc-lcm/sdlc-spec.md` | NIST-hosted AI RMF to ISO/IEC 42001 crosswalk (draft numbering) | `git grep -n 'A\.[0-9]' -- docs/sdlc-lcm/*-spec.md`, then name each control by topic |
 | N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187 | Run it in a paperverse session from that plan's handoff |
 | 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
 | 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
@@ -91,7 +93,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | Row | Item | Gate | Done when |
 |---|---|---|---|
 | ~~N184~~ | ~~AI trend signals: prediction markets, investor requests, GitHub Trending (owner 2026-12-06)~~ | agent | Shipped in this PR: new reference landscape with a dated snapshot, index row and evals-benchmarks hub row |
-| N185 | Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06) | agent (approach approved 2026-12-06) | Both waves shipped with two falsification passes each |
+| N185 | Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06) | agent (approach approved 2026-12-06) | Both waves shipped with two falsification passes each. Wave 1 shipped in #1295 (code analysis), #1296 (governance) and #1297 (evaluation and permissions), 2026-12-07 |
 | ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in #1292: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body); its first run (dispatched 2026-12-07) filed #1293 |
 | ~~N187~~ | ~~Refresh the observability methods doc against first-party sources~~ | agent | Shipped in this PR: two `refresh-docs` passes; Neptune and Weave status notes, Phoenix, MLflow, Gemini CLI and Logfire facts, moved URLs; listicle-only AgentOps and LangSmith figures marked unverified; `validated_links_on` 2026-12-07 |
 | ~~N188~~ | ~~arXiv 2612.05071: how many LangGraph "multi-agent" systems are agents (inbox_2 batch 2)~~ | agent | Shipped in this PR: section in `workflow-frameworks-landscape.md` and a harness hub row |
@@ -102,6 +104,8 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N193 | PyRIT (Microsoft, MIT) next to garak in dynamic analysis | agent | Entry merged with license and repo read first-party |
 | N194 | Manufacturing MCP servers: vendor-official servers missing from the N183 table (Infor, Autodesk, WinCC OA; AVEVA announced) | agent | Rows added only for pages read first-party; announced-only marked as such |
 | N195 | Practitioner notes from Kevin Ferron's agent-neuron write-up: share of run time spent waiting, loop-to-graph layering, a timeout-mismatch failure example (low priority) | agent | Notes merged, each cited as a practitioner source, or dropped with a reason |
+| N196 | Cursor is now Grok Build: the cursor.com changelog banner says so and `cursor.com/docs` redirects to `docs.grok.com` (read 2026-12-07); refresh the Cursor analysis and the coding-agents comparison | agent | Both docs say what changed, with first-party links and read dates; names and URLs updated |
+| N197 | ISO/IEC 42001 control IDs in `lcm-spec.md` and `sdlc-spec.md` (for example A.6.4, A.6.6, A.7.3) were never checked; the governance analysis now names controls by topic (#1296) | agent | IDs replaced by topic names, or checked against a readable source and cited |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold (13 issues and PRs across 7 repos carried the shadow section on 2026-12-05) | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
