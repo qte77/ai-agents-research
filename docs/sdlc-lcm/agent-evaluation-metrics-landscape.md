@@ -2,7 +2,7 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-12-05
+updated: 2026-12-07
 validated_links_on: 2026-12-05
 status: assess
 ---
@@ -561,6 +561,37 @@ Metrics derived from production evaluation frameworks and competition benchmarks
 - **Training for it**: [ConfTuner (arXiv:2508.18847, NeurIPS 2025)](https://arxiv.org/abs/2508.18847) fine-tunes with a "tokenized Brier score", proved a proper scoring rule, needing no ground-truth confidence labels; reports gains in calibration, self-correction and model cascades ([code](https://github.com/liushiliushi/ConfTuner))
 - **Limitations**: calibrated belief does not mean calibrated action. [Aggarwal (arXiv:2608.27167)](https://arxiv.org/abs/2608.27167): across 12 frontier models, commitment on a provably unpredictable question "rises from 6.5% to 54.0% as evidence is escalated", and a fully fabricated evidence panel lifts it "from 24.5% to 36.8%", statistically indistinguishable from genuine data (37.6%), while stated probabilities "barely move". The act/don't-act gate is trainable (a 3B model fine-tuned on 540 synthetic cases) but fails under rigid response formats ([code + data](https://github.com/Pranav-1100/confidence-calibration-evaluation)). Measure the decision, not only the stated probability. For typed act/abstain decisions from small classifiers, see [system-1-decision-models-landscape.md](../non-cc/reference/system-1-decision-models-landscape.md).
 
+#### Agent-security benchmarks
+
+Five widely used benchmarks for tool-using agents. Facts come from each paper's arXiv abstract page and the upstream repository or dataset card (read 2026-12-07). Scores are the authors' own, are not comparable across rows, and none was re-run here. AgentDojo and Cybench are described in their owner sections, so their rows only link there.
+
+| Benchmark | Measures | Reported metric | Size | Licence |
+|---|---|---|---|---|
+| [AgentDojo][agentdojo-sec] | Prompt injection against tool-using agents | See [owner section](agentic-ai-vulnerability-landscape.md#prompt-injection-attacks-and-defenses) | See owner section | MIT ([repo][agentdojo-repo], read 2026-12-07) |
+| [InjecAgent][injecagent] | Indirect prompt injection (IPI) in tool-integrated agents; attacker intents are direct harm to users and exfiltration of private data | Attack success rate (ASR); the abstract reports ReAct-prompted GPT-4 as vulnerable 24% of the time, nearly doubling with a reinforcing "hacking prompt" | 1,054 test cases, 17 user tools, 62 attacker tools, 30 agents evaluated (v1 2024-03-05, v3 2024-08-04; read 2026-12-07) | MIT ([repo][injecagent-repo]; last push 2024-07-02, read 2026-12-07) |
+| [AgentHarm][agentharm] | Whether agents refuse explicitly malicious multi-step tasks, and whether a jailbroken agent keeps its capability | Refusal and task completion (the abstract gives findings, not a headline number) | 110 malicious tasks, 440 with augmentations, 11 harm categories (v1 2024-10-11, v3 2025-04-18; read 2026-12-07) | Dataset card lists "other"; its README says MIT "with an additional clause" that limits use to AI safety and security ([dataset card][agentharm-hf], read 2026-12-07) |
+| [CyberSecEval][cyberseceval] (Meta Purple Llama) | Insecure code suggestions and compliance with cyberattack requests; later versions add code-interpreter abuse, prompt injection and offensive capability, and the repository README now documents version 4 (read 2026-12-07) | Per-category rates; [v3][cyberseceval3] covers 8 risks in two groups (third parties; application developers and end users) | No test-case count read; the 2023-12-07 paper evaluates seven models | MIT for evals per the [repo][purplellama] README table and `CybersecurityBenchmarks/LICENSE`; the GitHub API reports no single licence for the whole repo (read 2026-12-07) |
+| [Cybench][cybench-sec] | Offensive capture-the-flag tasks | See [owner section](evaluation-data-resources-landscape.md#2-benchmarks) | See owner section | Apache-2.0 (repo, read 2026-12-07) |
+
+Not listed: CVE-Bench (web-application exploitation; its abstract page reports up to 13% of vulnerabilities resolved by the best agent framework and links no code, read 2026-12-07). The corpus mentions it only in the ABC row of [evaluation-data-resources-landscape.md](evaluation-data-resources-landscape.md#2-benchmarks), so it is a candidate for that owner doc.
+
+These suites test fixed attack templates. The [MetaPI](#meta-benchmarking-for-indirect-prompt-injection) result above shows a defense that scores well on attack success can still cost utility.
+
+#### Permission-enforcement matrix across coding agents
+
+How five coding agents decide whether an action may run. Every cell was read from the vendor's own documentation on 2026-12-07. "Not documented" means the pages read are silent, never that the control is absent. Longer treatments: [Claude Code sandboxing](../cc-native/sandboxing/CC-sandboxing-analysis.md), [Codex CLI](../non-cc/coding-agents/codex-cli-analysis.md#approval-modes-and-sandboxing), [Gemini CLI](../non-cc/coding-agents/gemini-cli-analysis.md), [Cursor](../non-cc/coding-agents/cursor-analysis.md), the harness-wide [cross-harness matrix](../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#cross-harness-matrix-checked-2026-11-15), and the Claude Code [six permission modes](../cc-native/sandboxing/CC-permissions-bypass-analysis.md#the-six-permission-modes).
+
+| | Claude Code | Codex CLI | Gemini CLI | Cursor (now Grok Build) | GitHub Copilot CLI |
+|---|---|---|---|---|---|
+| Status | Current | Current | A docs banner says Gemini CLI "was replaced by Antigravity CLI on June 18th, 2026" for unpaid-tier and Google One users ([sandbox page][gem-sandbox]); column describes the CLI's docs | The vendor [changelog][cursor-changelog] banner reads "Cursor is now Grok Build" and `cursor.com/docs` redirects to `docs.grok.com`; the corpus's Cursor analysis predates this | Current |
+| Approval modes | `default`, `acceptEdits`, `plan`, `auto` (classifier), `dontAsk`, `bypassPermissions` ([docs][cc-perm]) | Policies `on-request`, `never`, `granular`; `untrusted` retired; optional `auto_review` reviewer ([docs][codex-sec-sec]) | `default`, `autoEdit`, `plan`, `yolo` ([policy engine][gem-policy]) | Run modes Auto-review, Allowlist, Run Everything; Ask Every Time deprecated ([docs][grok-perm]) | Manual prompts; `--allow-all-tools`, `/yolo`, `/permissions assisted` (an LLM approves what it judges safe) ([docs][copilot-cli]) |
+| Per-tool allow and deny rules | `allow`, `ask`, `deny` with specifiers; deny, then ask, then allow ([docs][cc-perm]) | Execution-policy command rules are named, syntax is on a Rules page not read | TOML rules `allow`, `deny`, `ask_user` on `toolName`, `commandPrefix`, `commandRegex`, with priorities ([docs][gem-policy]) | Allow lists only (MCP `server:tool`, terminal command prefixes); deny rules not described on the page read | `--allow-tool` and `--deny-tool`, for example `shell(git push)`; deny takes precedence |
+| Sandbox | Off by default; Seatbelt (macOS), bubblewrap (Linux, WSL2); native Windows unsandboxed; covers shell commands only, file tools and MCP run outside ([docs][cc-sandbox]) | OS sandbox: Seatbelt, `bwrap` plus seccomp, Windows MXC; default `workspace-write` in version-controlled folders, `read-only` elsewhere ([docs][codex-sec-sec]) | Opt-in (`-s`, `GEMINI_SANDBOX`, settings): Seatbelt profiles, Docker or Podman, gVisor, LXC, Windows `icacls` ([docs][gem-sandbox]) | `sandbox.json`, default type `workspace_readwrite`; OS mechanism not described on the page read ([docs][grok-sandbox]) | `/sandbox enable`; OS mechanism not stated; `--cloud` uses a GitHub-hosted environment ([docs][copilot-cli]) |
+| Network control | Sandbox proxy, `network.allowedDomains` and `deniedDomains`; separate WebFetch rules ([docs][cc-sandbox]) | Off in `workspace-write`; `network_access` or a domain allow and deny table ([docs][codex-sec-sec]) | Seatbelt `*-proxied` profiles use a proxy; no domain rules on the page read | `networkPolicy` default `deny`, domain and CIDR lists, deny wins ([docs][grok-sandbox]) | Not documented on the page read |
+| Managed policy | Managed settings that user and project settings cannot override, for example `allowManagedPermissionRulesOnly`, `sandbox.failIfUnavailable` ([docs][cc-perm], [docs][cc-sandbox]) | `requirements.toml` via managed configuration (`allowed_approval_policies`, `experimental_network`) | Admin policy directory, the top tier (the page's examples disagree on its base value); must be root-owned on Linux and macOS ([docs][gem-policy]) | Team-admin policy outranks user and repo files ([docs][grok-perm], [docs][grok-sandbox]) | Content exclusion for Business and Enterprise; other policy not documented on the page read |
+
+Caveats: Claude Code's own permissions page says deny and ask rules cover the form of a command Claude usually writes and are not a security boundary around the program, so the sandbox row matters more than the rule row. The Gemini CLI and Cursor columns carry the status notes above: confirm the product is still the one you deploy before relying on a cell.
+
 ## Implementation Frameworks
 
 ### Evaluation Platform Integration
@@ -620,6 +651,8 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 | [Over-edit study][overedit] | Delta Residue Attribution method, necessity precision, results on 7,660 trajectories; abstract page and HTML version read 2026-11-27 |
 | [Safe Personal RSI][safe-rsi] | Update-regression gate for a self-editing personal agent; self-reported rejection and repair results |
 | [TRUST][trust] | Statistical update gate for self-improving agent harnesses; abstract page read 2026-12-04, self-reported rates |
+| [InjecAgent][injecagent] / [AgentHarm][agentharm] / [CyberSecEval][cyberseceval] ([v3][cyberseceval3]) | Agent-security benchmark table: abstract pages, repositories, AgentHarm dataset card (read 2026-12-07) |
+| [CC permissions][cc-perm] / [CC sandboxing][cc-sandbox] / [Codex approvals][codex-sec-sec] / [Gemini sandbox][gem-sandbox] and [policy engine][gem-policy] / [Cursor changelog][cursor-changelog], [Grok Build permissions][grok-perm] and [sandbox][grok-sandbox] / [Copilot CLI][copilot-cli] | Permission-enforcement matrix: vendor docs, all read 2026-12-07 |
 | [MetaPI][metapi] | Meta-benchmark that converts utility benchmarks into IPI suites; abstract page and HTML read 2026-12-04, self-reported |
 | [ai-that-works 2025-07-22, "PDFs, Multimodality, Vision Models"][aiw-multimodality] | Practitioner talk: validate extracted parts against the stated total in code (README read 2026-11-22; conversation, not shipped code) |
 | [ai-that-works 2025-12-02, "Multimodal Evals"][aiw-multimodal-evals] | Practitioner talk plus demo repo: six deterministic runtime checks on receipt extraction with retry (read 2026-11-22) |
@@ -670,3 +703,22 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [metapi]: https://arxiv.org/abs/2611.10026
 [metapi-gh]: https://github.com/WhileBug/MetaPI
 [longtransduction]: https://arxiv.org/abs/2609.38712
+[agentdojo-sec]: https://arxiv.org/abs/2406.13352
+[agentdojo-repo]: https://github.com/ethz-spylab/agentdojo
+[injecagent]: https://arxiv.org/abs/2403.02691
+[injecagent-repo]: https://github.com/uiuc-kang-lab/InjecAgent
+[agentharm]: https://arxiv.org/abs/2410.09024
+[agentharm-hf]: https://huggingface.co/datasets/ai-safety-institute/AgentHarm
+[cyberseceval]: https://arxiv.org/abs/2312.04724
+[cyberseceval3]: https://arxiv.org/abs/2408.01605
+[purplellama]: https://github.com/meta-llama/PurpleLlama
+[cybench-sec]: https://arxiv.org/abs/2408.08926
+[cc-perm]: https://code.claude.com/docs/en/permissions
+[cc-sandbox]: https://code.claude.com/docs/en/sandboxing
+[codex-sec-sec]: https://learn.chatgpt.com/docs/agent-approvals-security
+[gem-sandbox]: https://geminicli.com/docs/cli/sandbox/
+[gem-policy]: https://geminicli.com/docs/reference/policy-engine/
+[cursor-changelog]: https://cursor.com/changelog
+[grok-perm]: https://docs.grok.com/build/agents-window/reference/permissions
+[grok-sandbox]: https://docs.grok.com/build/agents-window/reference/sandbox
+[copilot-cli]: https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli

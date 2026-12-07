@@ -1,0 +1,1 @@
+- docs(N185c): agent-evaluation-metrics-landscape gains an agent-security benchmark table (InjecAgent, AgentHarm, CyberSecEval; AgentDojo and Cybench link to their owner sections) and a permission-enforcement matrix for Claude Code, Codex CLI, Gemini CLI, Cursor (now Grok Build per its changelog) and Copilot CLI, all read from vendor docs 2026-12-07.
