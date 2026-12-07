@@ -392,6 +392,10 @@ The homepage also suggests that an agent which changes tenant configuration run 
 its own work; that is a described use, not a check. [Maester Cloud][maester-cloud] is a paid layer for run
 history, drift detection and evidence, built on the open-source runner. maester.dev describes it as
 running in the customer's own Azure subscription; maester.cloud marks a hosted version "coming soon".
+Its [pricing page][maester-cloud-pricing] lists "SOC 2 / ISO 27001 and vendor review support" under
+enterprise readiness: help with a buyer's review, not a certificate it holds. Its two pages describe
+reports kept as JSON and HTML, with changes pinned to a date and run ID; neither says the evidence is
+signed or attested (read 2026-12-07).
 
 **Microsoft365DSC** ([microsoft365dsc.com][m365dsc], [`Microsoft365DSC/Microsoft365DSC`][m365dsc-repo];
 MIT, copyright Microsoft Corporation; the site says it is "led by Microsoft engineers and maintained by the
@@ -399,7 +403,24 @@ community"; 2,480 stars; release 2.26.1202.1 on 2026-12-02) keeps tenant configu
 PowerShell Desired State Configuration: export a snapshot, compare tenants, and report or correct drift.
 Its resource index names two AI-related resources, `TeamsAIPolicy` and
 `O365CopilotSettingsPeopleEnhancedPersonalization`, and no resource for agent identities or Copilot Studio
-agents. It collects telemetry by default; the README gives the opt-out.
+agents. It collects telemetry by default; the README gives the opt-out. The 2.x line began with
+2.26.1007.1 (2026-10-08), whose notes mark many changes `[BREAKING CHANGE]`, after a refactor to
+class-based resources ([PR #7445][m365dsc-7445], merged 2026-09-13). Microsoft's own tenant configuration
+management API in Microsoft Graph (UTCM/TCM, see
+[Microsoft 365 Copilot analysis](microsoft-365-copilot-analysis.md)) overlaps it. A project collaborator
+wrote on 2026-03-18 ([issue #6975][m365dsc-6975]) that there is "no roadmap to start "migrating" to cover
+the TCM APIs"; the project will reuse TCM's open schema instead. Microsoft publishes a converter from
+Microsoft365DSC files to TCM templates ([`microsoft/M365DSC-to-TCM`][m365dsc-to-tcm], MIT).
+
+**Broader tenant posture tools.** These check Microsoft 365 configuration in general; we did not check
+them for agent-specific tests. Repository facts from `gh api` (2026-12-07), scope from each README.
+
+| Tool | Repository, license, stars | Latest release | What its README says it checks |
+|---|---|---|---|
+| ScubaGear | [`cisagov/ScubaGear`][scubagear], CC0-1.0, 2,845 | v2.0.0 (2026-10-22) | A tenant against CISA's Secure Cloud Business Applications (SCuBA) baselines for Entra ID, Exchange Online, Power BI, Power Platform, SharePoint, Teams and the security suite, plus a "Super Intelligence (SI)" baseline for "SI and SI Agents security and governance settings" marked "in development"; HTML, JSON and CSV reports |
+| Monkey365 | [`silverhack/monkey365`][monkey365], Apache-2.0, 1,427 | v1.2.0 (2026-12-04) | Microsoft 365, Azure and Entra ID, with rulesets for the CIS Microsoft 365 Foundations Benchmark v7.0.0 and CIS Azure benchmarks |
+| Prowler | [`prowler-cloud/prowler`][prowler], Apache-2.0, 15,404 | 5.54.0 (2026-12-04) | A multi-cloud security platform; its provider table lists M365 with 144 checks |
+| CIPP | [`CyberDrain/CIPP`][cipp], AGPL-3.0, 119 | v11.5.0 (2026-11-30) | "a multi-tenant management portal for Microsoft Partners"; the older `KelvinTegelaar/CIPP` (1,259 stars) last released v10.7.0 (2026-07-24) |
 
 ## Grounding layers
 
@@ -488,8 +509,9 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 
 | Source | Content |
 |---|---|
-| [Maester][maester], [`maester365/maester`][maester-repo], [checks][maester-tests], [Copilot Studio checks][maester-copilot-studio], [Maester Cloud][maester-cloud] | Community test framework: license, engine, CI targets, agent check titles, the cloud layer (read 2026-12-07) |
-| [Microsoft365DSC][m365dsc], [`Microsoft365DSC/Microsoft365DSC`][m365dsc-repo] | Tenant configuration as code: scope, AI-related resources, telemetry (read 2026-12-07) |
+| [Maester][maester], [`maester365/maester`][maester-repo], [checks][maester-tests], [Copilot Studio checks][maester-copilot-studio], [Maester Cloud][maester-cloud], [pricing][maester-cloud-pricing] | Community test framework: license, engine, CI targets, agent check titles, the cloud layer (read 2026-12-07) |
+| [Microsoft365DSC][m365dsc], [`Microsoft365DSC/Microsoft365DSC`][m365dsc-repo] | Tenant configuration as code: scope, AI-related resources, telemetry, 2.x release notes; [PR #7445][m365dsc-7445], [issue #6975][m365dsc-6975] on TCM, [`microsoft/M365DSC-to-TCM`][m365dsc-to-tcm] (read 2026-12-07) |
+| [ScubaGear][scubagear], [Monkey365][monkey365], [Prowler][prowler], [CIPP][cipp] | Broader tenant posture tools: README scope; license, stars and releases via `gh api` (read 2026-12-07) |
 | [Microsoft Agent 365 — Overview][agent365-overview] | GA date, registry scope, per-user licensing model |
 | [Agent 365 GA blog (2026-05-01)][agent365-ga-blog] | GA statement, E7 or standalone USD15 price, local-agent discovery plan naming Claude Code (read 2026-12-03) |
 | [Agent 365 connected platforms][a365-connected-platforms], [Anthropic Claude connector][a365-connected-claude], [Third-party agent observability][a365-third-party-obs] | Seven synced platforms, read-only, manual sync, key-based credentials; Claude connector preview; third-party observability a Frontier preview (read 2026-12-03) |
@@ -594,3 +616,11 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [maester-cloud]: https://maester.cloud/
 [m365dsc]: https://microsoft365dsc.com/
 [m365dsc-repo]: https://github.com/Microsoft365DSC/Microsoft365DSC
+[maester-cloud-pricing]: https://maester.cloud/pricing
+[m365dsc-7445]: https://github.com/Microsoft365DSC/Microsoft365DSC/pull/7445
+[m365dsc-6975]: https://github.com/Microsoft365DSC/Microsoft365DSC/issues/6975
+[m365dsc-to-tcm]: https://github.com/microsoft/M365DSC-to-TCM
+[scubagear]: https://github.com/cisagov/ScubaGear
+[monkey365]: https://github.com/silverhack/monkey365
+[prowler]: https://github.com/prowler-cloud/prowler
+[cipp]: https://github.com/CyberDrain/CIPP
