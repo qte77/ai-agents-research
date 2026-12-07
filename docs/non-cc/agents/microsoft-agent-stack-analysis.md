@@ -393,8 +393,8 @@ its own work; that is a described use, not a check. [Maester Cloud][maester-clou
 history, drift detection and evidence, built on the open-source runner. maester.dev describes it as
 running in the customer's own Azure subscription; maester.cloud marks a hosted version "coming soon".
 Its [pricing page][maester-cloud-pricing] lists "SOC 2 / ISO 27001 and vendor review support" under
-enterprise readiness: help with a buyer's review, not a certificate it holds. Both Maester Cloud pages
-describe reports kept as raw JSON and HTML, pinned to a date and run ID; neither says the evidence is
+enterprise readiness: help with a buyer's review, not a certificate it holds. Its two pages describe
+reports kept as JSON and HTML, with changes pinned to a date and run ID; neither says the evidence is
 signed or attested (read 2026-12-07).
 
 **Microsoft365DSC** ([microsoft365dsc.com][m365dsc], [`Microsoft365DSC/Microsoft365DSC`][m365dsc-repo];
@@ -417,7 +417,7 @@ them for agent-specific tests. Repository facts from `gh api` (2026-12-07), scop
 
 | Tool | Repository, license, stars | Latest release | What its README says it checks |
 |---|---|---|---|
-| ScubaGear | [`cisagov/ScubaGear`][scubagear], CC0-1.0, 2,845 | v2.0.0 (2026-10-22) | A tenant against CISA's Secure Cloud Business Applications (SCuBA) baselines for Entra ID, Exchange Online, Power BI, Power Platform, SharePoint, Teams and the security suite; HTML, JSON and CSV reports |
+| ScubaGear | [`cisagov/ScubaGear`][scubagear], CC0-1.0, 2,845 | v2.0.0 (2026-10-22) | A tenant against CISA's Secure Cloud Business Applications (SCuBA) baselines for Entra ID, Exchange Online, Power BI, Power Platform, SharePoint, Teams and the security suite, plus a "Super Intelligence (SI)" baseline for "SI and SI Agents security and governance settings" marked "in development"; HTML, JSON and CSV reports |
 | Monkey365 | [`silverhack/monkey365`][monkey365], Apache-2.0, 1,427 | v1.2.0 (2026-12-04) | Microsoft 365, Azure and Entra ID, with rulesets for the CIS Microsoft 365 Foundations Benchmark v7.0.0 and CIS Azure benchmarks |
 | Prowler | [`prowler-cloud/prowler`][prowler], Apache-2.0, 15,404 | 5.54.0 (2026-12-04) | A multi-cloud security platform; its provider table lists M365 with 144 checks |
 | CIPP | [`CyberDrain/CIPP`][cipp], AGPL-3.0, 119 | v11.5.0 (2026-11-30) | "a multi-tenant management portal for Microsoft Partners"; the older `KelvinTegelaar/CIPP` (1,259 stars) last released v10.7.0 (2026-07-24) |
