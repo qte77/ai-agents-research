@@ -22,13 +22,16 @@ rows and their history stay in plan 0022 and its predecessors.
   governance (N185; the owner approved the default approach on 2026-12-06).
 
 The owner dropped the history rewrite that was one of 13-O10's options (2026-12-06) and closed 13-O10 (2026-12-07). Next free row
-ID: N210.
+ID: N211.
 
-**Next, in order:** N191 to N196, then N198 to N200 (owner links 2026-12-07; N126 and N127 handed off to ajoa the same day; N185 shipped in both waves and N197 shipped). N175 opens
-on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
-links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
-posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
-article was read from an owner-supplied copy); the rest were dropped as off-scope or already covered.
+**State on 2026-12-07:** every agent row from N184 to N209 has shipped (the last were N206 in `#1318`
+and N205 with N207 in `#1319`). The same day's monitor issues were triaged in their own PRs: the
+newsletter (`#1323`), GitHub Trending (`#1324`), the bot outputs landed as signed commits (`#1325`) and the
+Microsoft 365 docs drift (`#1326`).
+
+**Next, in order:** N175 opens on 2026-12-12. Every other open row waits on the owner or on data: N210
+(approve the Kalshi watch build), N203 (approve the approach), N199 (copies of the posts), N38 (the
+`SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
@@ -88,13 +91,26 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
   harnesses, and maps certifications to controls, with a row in the security hub.
 - Two falsification passes per wave; the `refresh-docs` workflow on any doc the gap survey found lagging.
 
+## N210 design: Kalshi AI-market watch (proposal; the owner approves the build)
+
+- **What:** a weekly scheduled read of Kalshi's public market-data API (no authentication, per the quick
+  start cited in `ai-trend-signals-landscape.md`) for the AI contracts that doc tracks, filing or updating
+  one issue, like `gh-trending-monitor`.
+- **Scope:** series in the API's AI-related categories and tags (the tags-by-category endpoint answered on
+  2026-12-07); the full series list is over 10 MB, so filter by category before listing markets.
+- **Per market:** title, close date, last price, volume and `settlement_sources` from the API record,
+  never from a front end; the previous run's prices are kept in the issue body to report moves.
+- **Failure handling:** a known exit code for "nothing new" and one for "new items"; any other code, a
+  rate-limit reply or an empty category fails the run with a warning.
+- **Gate:** owner approval to build; tier-3 review (new workflow and network calls); TDD for the script.
+
 ## Remaining work
 
 | Row | Item | Gate | Done when |
 |---|---|---|---|
 | ~~N184~~ | ~~AI trend signals: prediction markets, investor requests, GitHub Trending (owner 2026-12-06)~~ | agent | Shipped in this PR: new reference landscape with a dated snapshot, index row and evals-benchmarks hub row |
 | ~~N185~~ | ~~Security, analysis (SAST, DAST, repo graphs), evaluation, permission enforcement, runtime and harness coverage as one current landscape with best practices, certifications and governance (owner 2026-12-06)~~ | agent (approach approved 2026-12-06) | Shipped: wave 1 in #1295 (code analysis), #1296 (governance) and #1297 (evaluation and permissions); wave 2 in #1298 (the lifecycle synthesis `agent-security-lifecycle-landscape.md` with hub, index and glossary rows), 2026-12-07; two falsification passes per wave |
-| ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in #1292: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body); its first run (dispatched 2026-12-07) filed #1293 |
+| ~~N186~~ | ~~Weekly GitHub trending monitor through the search API, filing an issue like the link-rot monitor~~ | agent (tier-3 review: new workflow and token) | Shipped in #1292: `gh-trending-monitor` with tests (new repos per AI topic this week; stars gained since the last run, state in the issue body); its first run (dispatched 2026-12-07) filed `#1293` |
 | ~~N187~~ | ~~Refresh the observability methods doc against first-party sources~~ | agent | Shipped in this PR: two `refresh-docs` passes; Neptune and Weave status notes, Phoenix, MLflow, Gemini CLI and Logfire facts, moved URLs; listicle-only AgentOps and LangSmith figures marked unverified; `validated_links_on` 2026-12-07 |
 | ~~N188~~ | ~~arXiv 2612.05071: how many LangGraph "multi-agent" systems are agents (inbox_2 batch 2)~~ | agent | Shipped in this PR: section in `workflow-frameworks-landscape.md` and a harness hub row |
 | ~~N189~~ | ~~LangChain, "New context engineering challenges in late 2026" (2026-11-02): standard practices vs open problems (inbox_2 batch 2)~~ | agent | Shipped in this PR: paragraph in `agentic-engineering-disciplines-landscape.md` §1 and a context hub row, labelled vendor opinion |
@@ -118,6 +134,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N207~~ | ~~Microsoft 365 competitors: where Google Workspace, AWS, Zoho, Proton, Infomaniak kSuite, Nextcloud, OpenCloud, ownCloud and EU suites overlap with Microsoft 365 and Copilot (owner 2026-12-07)~~ | agent | Shipped in #1319 (2026-12-07): overlap matrix in the same section (Microsoft 365 reference row, Google Workspace, Zoho, Proton, Infomaniak kSuite, Nextcloud, OpenCloud, ownCloud, openDesk, La Suite); AWS not a row (WorkMail end of support 2027-03-31; AWS Quick is no mail suite) |
 | ~~N208~~ | ~~Fold in the peer session's Microsoft 365 configuration-tool findings: Maester Cloud, Microsoft365DSC 2.x and TCM, broader posture tools (owner 2026-12-07)~~ | agent | Shipped in #1314 (2026-12-07): `microsoft-agent-stack-analysis.md` § Checking agent configuration, each fact re-read first-party (`gh api`, READMEs, maester.cloud); unchecked vendors left out |
 | ~~N209~~ | ~~Standing rule for paywalled standards: catalogue page, first-party crosswalks marked with their draft numbering, controls by topic (owner "do recoms" 2026-12-07)~~ | agent | Shipped in #1316 (2026-12-07): CONTRIBUTING § Source Citation Rules |
+| N210 | Kalshi AI-market watch: a weekly read of the public market-data API for the AI contracts in `ai-trend-signals-landscape.md`, filing an issue (design in § N210 design) | owner (approve the build), then agent (tier-3 review) | The owner approves the design; the monitor ships with tests and its first run files an issue with settlement sources from the API record |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
