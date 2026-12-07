@@ -22,7 +22,7 @@
   "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow": {
     "quote": "Microsoft Foundry is retiring workflows on December 1, 2026.",
     "ms_date": "2026-07-31T00:00:00Z",
-    "due": "2026-12-01"
+    "due": "2026-12-14"
   },
   "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started#powershell-retirement-2026-11-01": {
     "quote": "Existing settings are honored until November 1, 2026",
