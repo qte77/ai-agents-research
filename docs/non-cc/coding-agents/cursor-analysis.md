@@ -3,16 +3,52 @@ title: Cursor AI Code Editor Analysis
 source: https://cursor.com/
 purpose: Analysis of Cursor as a GUI-first AI code editor with agentic composer and a secondary headless CLI.
 created: 2026-06-16
-updated: 2026-11-26
+updated: 2026-12-07
 validated_links_on: 2026-06-16
 status: trial
 ---
 
 **Details:** **Proprietary** (no open-source license stated) | **GA**: actively shipping | **Version**: not shown on the changelog as of 2026-11-26 (3.7 on 2026-06-05, unverified) | **Vendor**: Anysphere, Inc.
 
+## Rename: Cursor is now Grok Build
+
+**Announced (read 2026-12-07):** the cursor.com changelog carries a banner "Cursor is now Grok Build",
+linking to [grok.com/product/build][grok-build-product]; the banner shows no date. The grok.com product
+page repeats the line in its hero text and credits "SpaceX Super Intelligence LLC" in its footer. On the
+changelog's first page, only the [2026-12-07 entry][cursor-multiplayer] (`@Build` mentions in Slack,
+Teams, Linear, GitHub and Jira) uses the Grok Build name; the entries of 2026-11-06 and earlier still say Cursor. Everything below this section was read
+before the rename and describes the product as "Cursor" (formerly Anysphere's editor).
+
+**Carried over (documented, read 2026-12-07):**
+
+- **Agent harness:** the Grok Build [changelog][grok-build-product] entry of 2026-11-30 (version 2.0.5)
+  says Grok Build 2.0 unifies the Grok Build terminal interface with Cursor's upgraded agent harness.
+- **Editor:** a product mockup on the product page shows Agents and Editor labels; the page does not
+  describe the editor further.
+- **CLI:** the [Grok Build overview][grok-build-overview] documents the terminal UI as the `grok` command and
+  does not document `agent`. The `agent` commands in [CLI (`agent`)](#cli-agent) are pre-rename and
+  unverified against the new docs.
+- **Plans:** [grok.com/pricing][grok-pricing] lists Free ($0), Plus ($8), Premium ($30), Super ($100) and
+  Ultra ($200) per month (read 2026-12-07), the same tiers and prices as the pre-rename table below. The
+  [models and pricing page][grok-build-pricing] adds Teams and Enterprise, one weekly pool shared across
+  Grok and Grok Build, and a Grok Build Token Rate of $0.25 per million tokens on eligible third-party
+  requests for Teams and Enterprise.
+
+**Redirects (observed, read 2026-12-07; HTTP 308 Permanent Redirect, Location header only, targets not
+all followed):** `cursor.com/docs` to `docs.grok.com/build`, `cursor.com/docs/cli` to
+`docs.grok.com/build/overview`, `cursor.com/docs/models-and-pricing` to
+`docs.grok.com/build/agents-window/models-and-pricing`, and `cursor.com/pricing` to `grok.com/pricing`.
+Other `cursor.com/docs/...` links in this doc and in the
+[comparison landscape](coding-agents-comparison-landscape.md) were not tested and are kept as pre-rename sources.
+
+**Not confirmed:** the date of the rename; the legal vendor of Grok Build (the docs pages name none, the
+product page footer names SpaceX Super Intelligence LLC); whether Anysphere, Inc. still operates the
+product; whether Composer, Tab, the SDK and `/goal` kept their behaviour (the models-and-pricing page still lists
+Composer 2.5).
+
 ## What It Is
 
-Cursor is a **GUI-first AI code editor** built by Anysphere, Inc., forked from VS
+Cursor (now Grok Build, see [Rename](#rename-cursor-is-now-grok-build); the text below is pre-rename) is a **GUI-first AI code editor** built by Anysphere, Inc., forked from VS
 Code and extended with deep agentic capabilities. The headline product is a
 desktop IDE; a secondary [CLI][cursor-cli-docs] (`agent`) was added for terminal
 and headless workflows. The homepage (checked 2026-11-26) describes Cursor as "an applied research team focused on building the future of software development"
@@ -111,7 +147,7 @@ subject to change.
 | **Model flexibility** | Multi-provider via model picker in IDE |
 | **Extensibility** | MCP, rules, skills, SDK with custom tools and subagents |
 | **License** | Proprietary — no open-source license stated |
-| **Pricing** | Free ($0), Plus ($8/mo, Grok models only), Premium ($30/mo), Super ($100/mo), Ultra ($200/mo), Teams ($30+/user/mo), Enterprise (custom) (cursor.com/pricing, checked 2026-11-26) |
+| **Pricing** | Free ($0), Plus ($8/mo, Grok models only), Premium ($30/mo), Super ($100/mo), Ultra ($200/mo), Teams ($30+/user/mo), Enterprise (custom) (cursor.com/pricing, checked 2026-11-26, pre-rename; the page now redirects to grok.com/pricing, same Free to Ultra prices, read 2026-12-07) |
 | **Maturity** | Version number not shown on the changelog (3.7 on 2026-06-05, unverified); newest changelog entry 2026-11-06 |
 
 **Strengths**: Best-in-class GUI IDE experience with AI deeply integrated at
@@ -164,6 +200,11 @@ user message, up to `loop_limit` (default 5) times ([hooks][goal-cursor-hooks]).
 | [Cursor pricing][cursor-pricing] | Plan tiers, prices, feature matrix (2026-06-16) |
 | [Cursor agent docs][cursor-agent-docs] | Agent mode, tool set, checkpoints, queued messages (2026-06-16) |
 | [Cursor CLI docs][cursor-cli-docs] | CLI install, commands, modes, headless usage (2026-06-16) |
+| [Grok Build product page][grok-build-product] | Rename banner, 2.0 changelog, publisher footer (read 2026-12-07) |
+| [Grok Build docs: overview][grok-build-overview] | `grok` terminal UI, install, headless (read 2026-12-07) |
+| [Grok Build docs: models and pricing][grok-build-pricing] | Plans, pools, Token Rate (read 2026-12-07) |
+| [Grok pricing][grok-pricing] | Free to Ultra prices (read 2026-12-07) |
+| [Cursor changelog 2026-12-07][cursor-multiplayer] | Grok Build naming, `@Build` (read 2026-12-07) |
 | [Cursor changelog][cursor-changelog] | Changelog entries (newest 2026-11-06; 3.7 / 2026-06-05 unverified), Bugbot, SDK updates, Canvas (2026-06-16) |
 
 [cursor-home]: https://cursor.com/
@@ -171,6 +212,11 @@ user message, up to `loop_limit` (default 5) times ([hooks][goal-cursor-hooks]).
 [cursor-agent-docs]: https://cursor.com/docs/agent
 [cursor-cli-docs]: https://cursor.com/docs/cli
 [cursor-changelog]: https://cursor.com/changelog
+[cursor-multiplayer]: https://cursor.com/changelog/multiplayer-slack
+[grok-build-product]: https://grok.com/product/build
+[grok-build-overview]: https://docs.grok.com/build/overview
+[grok-build-pricing]: https://docs.grok.com/build/agents-window/models-and-pricing
+[grok-pricing]: https://grok.com/pricing
 [copilot-cli-analysis]: ../agents/github-copilot-cli-analysis.md
 [goal-cursor-changelog]: https://cursor.com/changelog/08-19-26
 [goal-cursor-hooks]: https://cursor.com/docs/agent/hooks
