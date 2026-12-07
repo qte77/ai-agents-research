@@ -24,7 +24,7 @@ rows and their history stay in plan 0022 and its predecessors.
 The owner also dropped the history rewrite that was one of 13-O10's options (2026-12-06). Next free row
 ID: N201.
 
-**Next, in order:** N191 to N196, then N198 to N200 (owner links 2026-12-07; N126 and N127 handed off to ajoa the same day) (N185 shipped in both waves and N197 shipped, 2026-12-07). N175 opens
+**Next, in order:** N191 to N196, then N198 to N200 (owner links 2026-12-07; N126 and N127 handed off to ajoa the same day; N185 shipped in both waves and N197 shipped). N175 opens
 on 2026-12-12. Owner screenshots batch 2 (inbox_2, 2026-12-06) became N188 to N190; the owner's LinkedIn
 links for the same batch added N191 to N195 (2026-12-06). Each company, tool, concept and number in those
 posts was checked at its own source where reachable (still unread: some N194 vendor pages; the N190
