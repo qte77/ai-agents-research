@@ -54,7 +54,7 @@ paper-only submission as of v1.
 Locksmith Loop's "prove it with a deterministic check, don't let the agent self-judge
 correctness" design is the same shape as the binary-oracle requirement Google Cloud's
 vulnerability-management blueprint recommends for agent-as-scanner work — see
-[agent-code-analysis-landscape.md §3](agent-code-analysis-landscape.md#3-agents-_performing_-scadca-agent-as-scanner),
+[agent-code-analysis-landscape.md §3](agent-code-analysis-landscape.md#3-agents-performing-scadca-agent-as-scanner),
 which cites that blueprint's finding that LLM detection is weakest exactly where there
 is no clean pass/fail oracle. Locksmith Loop applies the same principle to legacy
 migration rather than vulnerability discovery: Witness Search substitutes for a
