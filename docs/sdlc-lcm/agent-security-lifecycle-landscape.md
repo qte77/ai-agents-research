@@ -19,7 +19,7 @@ What it is not:
 - **Not legal or audit advice.** The governance stage links readings of the EU AI Act, SOC 2 and ISO/IEC 42001 that are this corpus's own and carry the caveats stated in their owner sections.
 - **Not a ranking.** No tool, benchmark or credential is recommended here.
 
-How to read it: the stage questions, the hand-offs between stages and every table cell are **our synthesis**. A statement about a tool, paper or law is the owner section's, at the evidence level that section gives (documented, paper result, vendor claim, practitioner talk), and the link goes there. No doc in the corpus follows one finding through all five stages, so the hand-offs are a reading aid, not an observed workflow.
+How to read it: the stage questions, the hand-offs between stages and every table cell are **our synthesis**. A statement about a tool, paper or law is the owner section's, at the evidence level that section gives (documented, paper result, vendor claim, practitioner talk), and the link goes there. The hand-offs are a reading aid, not an observed workflow.
 
 ## The stage spine
 
@@ -91,7 +91,7 @@ How to read it: the stage questions, the hand-offs between stages and every tabl
 | [AWS AIP-C01][cert-vendor] | | ✓ (b) | ✓ | | ✓ |
 | [Microsoft AI-103][cert-vendor] | | ✓ (b) | ✓ | ✓ | |
 | [NVIDIA NCP-AAI][cert-vendor] (a) | | ✓ (b) | ✓ | ✓ | ✓ |
-| [Databricks Context Engineer Associate][cert-vendor] | | | | | ✓ |
+| [Databricks Context Engineer Associate][cert-vendor] (i) | | | | | ✓ |
 | [Databricks Generative AI Engineer Associate][cert-vendor] (e) | | ✓ (b) | | ✓ | ✓ |
 | [Anthropic Claude Certified Architect: Foundations][cert-vendor] | | | | | |
 | [Anthropic Developer, Associate, Architect: Professional][cert-vendor] (f) | | ✓ (b) | | | ✓ |
@@ -109,6 +109,7 @@ Notes:
 - (f) Both marks come from the Architect: Professional description only.
 - (g) The owner row covers all three add-ons and says no page mentions agents; the mark rests on the AAISM domain names it quotes (governance, AI risk management).
 - (h) The owner row's one agent mention is a module heading on securing the agentic control plane; a heading alone is not marked.
+- (i) The mark rests on one word, governance, at the end of the owner row's content list; it is weaker than the other governance marks.
 
 Reading the table (our inference): only one row names a build-time topic, the draft TAISE Agentic domain on secure development and deployment, and no row names scanning, SAST or DAST; governance is the stage most rows name, and the runtime enforcement marks rest on specific topics (approval, tool-access limits, guardrails, identity) where most evaluation marks rest on general wording. Compare the recurring themes the owner doc lists in its own [trajectory][cert-traj]; this reading inherits that doc's limits: a sample of credentials, partly read. Agent credentials that the certifications doc hands to other docs (Microsoft's and GitHub's further agent exams) are left out here for the same reason; follow its [cross-references][cert-xref].
 
@@ -121,7 +122,7 @@ Reading the table (our inference): only one row names a build-time topic, the dr
 3. **Bind an approval to the exact operation that runs.** A single-author paper reproduces approvals reused for a different operation in several frameworks ([Loopjacking][vuln-loop]), and a vendor reports that users accept most manual prompts ([approval fatigue][vuln-fatigue]).
 4. **Keep authority outside the model's reasoning.** A paper proposal gates each mutating action on an externally verified, revocable grant ([execution brokers][seb-arch]); in the [layers table][vuln-layers], an OS sandbox holds whatever the model chose, while a policy engine is only as good as the request description it is given.
 5. **Judge a defense on utility cost and against attackers who adapt.** Self-reported meta-benchmark results show a defense with low attack success losing task utility ([owner][ev-metapi]); a paper result shows published defenses bypassed by tuned attacks ([evaluating a guardrail][vuln-eval]).
-6. **Keep "who is the agent" apart from "what may it do for whom", and keep grants short-lived.** The first is the identity doc's takeaway; the second is a pattern its just-in-time section takes from a vendor page, in a field that doc rates as early and fragmented ([authenticate][id-authn], [authorize][id-authz], [just-in-time][id-jit]); for MCP servers, require authentication and audit tool combinations ([MCP ecosystem security][gov-mcp]).
+6. **Keep authenticating the agent apart from authorizing it for a human, and keep grants short-lived.** The split is the identity doc's takeaway; short-lived grants are a pattern its just-in-time section takes from a vendor page, in a field that doc rates as early and fragmented ([authenticate][id-authn], [authorize][id-authz], [just-in-time][id-jit]); for MCP servers, require authentication and audit tool combinations ([MCP ecosystem security][gov-mcp]).
 7. **Instrument before the incident, redact in the pipeline, and treat traces as personal data.** A single practitioner talk argues the first two, and the owner section notes OpenTelemetry's guidance agrees on redaction ([design stance][obs-stance]); the third is the privacy doc's synthesis ([touchpoints][priv-kb]).
 8. **Expect audits to catch recurrences, not predict new failures, and prove each guard fires.** One single-author case study ([defense framework][sf-pillars]); the [update-regression gate][ev-gate] applies the replay idea to instruction changes (self-reported papers).
 
@@ -130,7 +131,7 @@ Reading the table (our inference): only one row names a build-time topic, the dr
 What the corpus does not yet cover across these stages, as of this branch on 2026-12-07. Each line is about this corpus, not about the field, and says where the topic is mentioned without being owned.
 
 - **Incident response for agent deployments.** No doc owns containment, credential revocation, forensics or post-incident review for an agent. The topic appears as named items, for example an exam objective in the [certifications tables][cert-neutral], a line in the SOC 2 mapping ([owner][gov-soc]) and a required artefact in the [lifecycle spec][sdlc-maintain]. The stage above therefore covers observation far better than response.
-- **Provenance and signing of agent artefacts.** Skill and MCP scanning is covered ([vendor systems][vuln-vendor], [defenses][vuln-defenses]), but no doc covers signing or attesting models, skills or MCP servers. Signature verification is one mitigation row in the MAESTRO [layer tables][mas-layers], and build attestation appears only as a GitHub platform feature in the [platform-capabilities doc][gh-actions].
+- **Provenance and signing of agent artefacts.** Skill and MCP scanning is covered ([vendor systems][vuln-vendor], [defenses][vuln-defenses]), but no section owns signing or attesting models, skills or MCP servers. Signature verification is one mitigation row in the MAESTRO [layer tables][mas-layers], and build attestation appears only as a GitHub platform feature in the [platform-capabilities doc][gh-actions].
 - **The OWASP agentic top-ten list.** It is named in the code-analysis doc's [frameworks section][ca-frameworks], which says its categories are not enumerated there, and in one tool description in the governance doc's [references][gov-refs]; no doc maps its categories to stages or controls.
 - **Secrets handling inside agent runtimes.** Secrets are handled piecemeal: single rows or bullets in the MAESTRO [layer tables][mas-layers], workload identity in [authenticate the agent][id-authn], a key-helper setting in the [Claude Code auth doc][cc-keyhelper], a "don't mount secrets" row in the Claude Code [security considerations][cc-perm-sec], and secret scanning and push protection as GitHub [platform features][gh-org]. Detecting secrets that leave through tool calls is covered by a tool in [defensive tooling][gov-defensive]. No section owns vaulting and rotation of the credentials an agent holds at run time.
 - **The AIUC-1 standard.** The SOC 2 section describes it in one line, as a standard for agent safety, security and reliability with periodic retesting, and the scoring section mentions a crosswalk ([SOC 2][gov-soc], [scoring standards][vuln-scoring]); its requirements are not described anywhere.
