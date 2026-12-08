@@ -34,7 +34,7 @@ before the merge), and its first run, a manual dispatch, filed `#1333`: 250 seri
 of them kept in the state block. Also merged: the Microsoft 365 admin pages re-read (`#1328`), the media
 skills index row (`#1329`) and the 2026-12-08 rxiv triage landed as a signed commit (`#1331`).
 
-N203 shipped the same day on the recommended approach (owner reply "proceed", 2026-12-08).
+N203 ships on the recommended approach (owner reply "proceed", 2026-12-08).
 
 **Next, in order:** N175, which opens on 2026-12-12. Every other open row waits on the owner or on data:
 N199 (copies of the posts), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold
