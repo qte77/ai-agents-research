@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-10-11
 ---
 
@@ -730,6 +730,26 @@ An Agent Skill plus a Model Context Protocol (MCP) server that gives a coding ag
 
 **Adoption check (read 2026-12-07).** The repo is three months old (created 2026-09-03) and its star count grew fast, so stars are popularity, not proof of effect. Signals that fit organic growth: 1,153 forks, 26 contributors, 30 or more releases, 14 open issues, an OpenSSF Scorecard badge and a CI workflow in the README. No named independent users or measured benefit were found in the README (searched there only). It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity; treat the adoption as unproven beyond that.
 
+## Domain skills: LLM-serving infrastructure
+
+### BBuf/AI-Infra-Auto-Driven-SKILLS
+
+**Repo**: [BBuf/AI-Infra-Auto-Driven-SKILLS][bbuf-skills] | **Stars**: 1,224 (`gh api` read 2026-12-08) | **License**: none (no LICENSE file; the license API returns 404, so no reuse rights are granted) | **Version**: v0.1.6 (2026-10-31)
+
+Eleven Agent Skills for performance work on LLM serving engines (SGLang, vLLM, TensorRT-LLM, TokenSpeed):
+cross-framework benchmarking under one workload, GPU set and SLA, capacity planning, torch-profiler and
+pipeline analysis, compute simulation, Day-0 model support for SGLang, production incident triage and
+architecture diagrams. Beside them sit 171 model-PR history dossiers regenerated from upstream git
+history. It installs as a Claude Code plugin marketplace, and the README says any skill runtime (Claude
+Code, Codex, Kimi) can link the skill folders (README read 2026-12-08).
+
+**Tactic worth noting:** an "Evidence Rules" section the skills follow. A benchmark row records model,
+framework commit, GPUs, workload, concurrency, SLA status, both commands and raw artifacts. A profiler
+report never reuses an older trace for a new capture. A performance claim is scoped to the exact model,
+hardware, precision, workload and revision. Historical evidence keeps its audit date, because "a source
+refresh is not a GPU rerun". The pack is a domain example of the same idea the engineering-discipline
+skills below apply generally: the skill states what counts as evidence, not only what to do.
+
 ## Engineering-discipline skills
 
 Two skill sets that encode how an agent should work rather than what it should build. Read 2026-12-04.
@@ -832,6 +852,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
 | [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
 | [scottduncanai/pid-to-knowledge-graph][pidkg-repo] | P&ID-to-knowledge-graph Claude skill (431 stars, MIT, created and last pushed 2026-11-08; `gh api` checked 2026-11-26) |
+| [BBuf/AI-Infra-Auto-Driven-SKILLS][bbuf-skills] | LLM-serving performance skills and evidence rules (1,224 stars, no licence, read 2026-12-08) |
 
 [agent-skills]: https://github.com/addyosmani/agent-skills
 [gstack]: https://github.com/garrytan/gstack
@@ -870,6 +891,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [mwg-docs]: https://developer.chrome.com/docs/modern-web-guidance
 [mwg-evals]: https://googlechrome.github.io/modern-web-guidance-src/
 [pidkg-repo]: https://github.com/ScottDuncanAI/PID-to-Knowledge-Graph
+[bbuf-skills]: https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS
 [unslop-repo]: https://github.com/erkamyaman/unslop-anything
 [uupm]: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 [taste]: https://github.com/Leonxlnx/taste-skill

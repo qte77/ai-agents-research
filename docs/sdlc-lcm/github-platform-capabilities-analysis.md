@@ -2,7 +2,7 @@
 title: GitHub Platform Capabilities (Actions, Dev Environments, Rules, Org and Enterprise)
 purpose: Map of what the GitHub platform itself offers around code hosting for teams and agents, with the plan tier of each feature, from GitHub's own docs.
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-08
 validated_links_on: 2026-11-27
 status: reference
 ---
@@ -82,6 +82,17 @@ Two systems coexist and layer: all applicable protections apply, and where two d
 
 Required status checks report only if the workflow runs for the event that triggers them; with a merge queue, that includes `merge_group` ([merge queue][mq]). The standalone Actions required workflows feature was retired on 2023-10-18 in favour of rulesets ([changelog, 2023-08-02][rw-move]), and requiring workflows through repository rules became generally available on 2023-10-11 ([changelog][rw-ga]). The current available-rules page lists no workflow rule (read 2026-11-27), so whether that rule still exists in this form is unverified (see Not verified).
 
+**Contributor trust gate (community tool, not a GitHub feature):** [mitchellh/vouch][vouch] (MIT, 5,218
+stars, last push 2026-10-11; `gh api` and README read 2026-12-08) requires people to be vouched for
+before they take part in the parts of a project it guards, and lets maintainers denounce someone to block
+them. The list is one flat file in the repository. A Nushell CLI checks a user (`vouch check` exits 0,
+1 or 2 for vouched, denounced or unknown). GitHub Actions check issue and pull request authors when an
+item is opened or reopened, let bots and collaborators with write access through, and can close the rest;
+the pull request check runs on `pull_request_target`. The README's reason is that AI tools "allow people
+to trivially create plausible-looking but extremely low-quality contributions", so the effort of
+submitting a change no longer filters anyone. Who may vouch, and what vouching unlocks, is left to each
+project.
+
 ## Org, business and enterprise features
 
 | Area | What it is | Gate (read 2026-11-27) |
@@ -130,6 +141,7 @@ What an agent can drive without a browser:
 | [Enterprise Managed Users][emu], [audit log streaming][auditstream], [enterprise policies][policies], [Advanced Security][ghas], [push protection][pushprot] | Enterprise and security |
 | [Copilot policies][copol], [enterprise Copilot policies][copent] | Copilot governance |
 | [REST][rest], [GraphQL][gql], [GitHub CLI][ghcli], [github-mcp-server][mcp-repo] | Agent surfaces |
+| [mitchellh/vouch][vouch] | Community contributor trust gate: vouch list, CLI exit codes, issue and PR check actions, AI-contribution rationale (README read 2026-12-08) |
 | [Required workflows move to rules][rw-move], [requiring workflows GA][rw-ga], [repository rules REST API][rest-rules] | Required workflows history; ruleset REST endpoints |
 
 [plans]: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
@@ -149,6 +161,7 @@ What an agent can drive without a browser:
 [prebuild]: https://docs.github.com/en/codespaces/prebuilding-your-codespaces/about-github-codespaces-prebuilds
 [dcintro]: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
 [devcspec]: https://github.com/devcontainers/spec
+[vouch]: https://github.com/mitchellh/vouch
 [rulesets]: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
 [avail]: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
 [orgrules]: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization
