@@ -3,7 +3,7 @@ title: Research Agents & Discovery Platforms Landscape
 purpose: Catalog of autonomous research agents, scientific-domain models and literature platforms for research automation, mapped to Claude Code's bundled /deep-research harness.
 status: research
 created: 2026-06-14
-updated: 2026-12-05
+updated: 2026-12-08
 validated_links_on: 2026-11-18
 ---
 
@@ -21,6 +21,7 @@ Agents that conduct multi-step research and generate research outputs.
 - [Agent Laboratory][agent-laboratory] — human-in-the-loop end-to-end research assistant (lit review → experiments → report); stale: 5.9k stars, last push 2025-08-20 (`gh api` 2026-11-22).
 - [SciSciGPT][sciscigpt] — open-source "science of science" collaborator proposing an LLM-agent capability-maturity model.
 - [autoresearch (Karpathy)][autoresearch] — minimalist overnight ML research: agents edit one `train.py`, fixed 5-min GPU runs, single metric (val bits-per-byte), meta-programmed via `program.md`.
+- [Onyx agent (onyx-robotics)][onyx-agent] — autoresearch for code and hardware: a base agent studies the repository, a "var-op" agent proposes hypotheses, and workers queue experiments; for an experiment that needs hardware, a separate `onyx-site` process runs it through a driver for that kind of unit and reports metrics back. Runs, hypotheses and results live in a hosted org knowledge graph, so an Onyx org account is required; the run's agents are Claude Code or Codex CLI. Apache-2.0, 98 stars, created 2026-06-07, pushed 2026-11-30 (`gh api` and README read 2026-12-08); small adoption so far. Not the same project as [Onyx (onyx-dot-app)](onyx-analysis.md), the enterprise search platform.
 - [Kosmos (Edison Scientific)][kosmos] — autonomous scientist using structured world models; claims ~6 months of PhD-equivalent work per run (proprietary).
 - [Denario (AstroPilot-AI)][denario] — AG2 + LangGraph multi-agent pipeline producing publication-ready LaTeX; uses CMBAgent as backend.
 - [CMBAgent][cmbagent] — AG2-based autonomous "Planning & Control" multi-agent system; 1st place, NeurIPS 2025 Fair Universe Competition.
@@ -142,6 +143,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Agent Laboratory][agent-laboratory] | Human-in-the-loop research assistant |
 | [SciSciGPT][sciscigpt] | "Science of science" agent (capability-maturity model) |
 | [autoresearch (Karpathy)][autoresearch] | Minimalist overnight ML research |
+| [Onyx agent (onyx-robotics)][onyx-agent] | README: roles, site/driver split, hosted graph; licence, stars and dates via `gh api` (2026-12-08) |
 | [Kosmos (Edison Scientific)][kosmos] | Autonomous scientist (proprietary) |
 | [Denario (AstroPilot-AI)][denario] | AG2 + LangGraph LaTeX-producing pipeline |
 | [CMBAgent][cmbagent] | AG2 planning-and-control multi-agent system |
@@ -196,6 +198,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [agent-laboratory]: https://github.com/SamuelSchmidgall/AgentLaboratory
 [sciscigpt]: https://arxiv.org/abs/2504.05559
 [autoresearch]: https://github.com/karpathy/autoresearch
+[onyx-agent]: https://github.com/onyx-robotics/onyx-agent
 [kosmos]: https://edisonscientific.com/
 [denario]: https://github.com/AstroPilot-AI/Denario
 [cmbagent]: https://github.com/CMBAgents/cmbagent
