@@ -11,14 +11,16 @@ lib/kalshi_watch.py. The API needs no key, so no credential is sent.
 
 A run less than MIN_BASELINE_DAYS after the stored baseline (for example a manual
 run the day after the scheduled one) reports against it but keeps it, so the next
-weekly run still compares a week of moves; --force replaces it anyway.
+weekly run still compares a week of moves; --force replaces it anyway. The workflow
+passes --force on scheduled runs, so only manual runs keep a baseline.
 
 Usage:
     python kalshi-watch.py --prev-body PATH --report PATH [--force]
 
 Exit codes:
     0 = report written; no price moves and no new markets (or first run)
-    1 = report written with price moves and/or new markets
+    1 = report written with price moves and/or new markets (a run that keeps the
+        baseline repeats them, and exits 1 again)
     2 = API error, rate limit after retries, no AI series or no open markets
         (fails the run)
 """
@@ -29,7 +31,7 @@ import sys
 import time
 import urllib.error
 import urllib.parse
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -38,12 +40,12 @@ from lib.kalshi_watch import (
     CATEGORIES,
     MIN_BASELINE_DAYS,
     STATE_MAX_CHARS,
-    baseline_too_recent,
     compute_moves,
     decode_state,
-    encode_state,
+    keeps_baseline,
     market_row,
     new_markets,
+    next_state_block,
     render_report,
     select_series,
 )
@@ -149,7 +151,7 @@ def main() -> int:
     previous = state["prices"] if state else None
     moves = compute_moves(prices, previous) if previous is not None else []
     new = new_markets(prices, previous)
-    keep = state is not None and not args.force and baseline_too_recent(state["date"], today)
+    keep = keeps_baseline(state, today, args.force)
     if keep:
         msg = (f"the baseline of {state['date']} is under {MIN_BASELINE_DAYS} days old, so it was kept for the "
                "next weekly run (run with force to replace it)")
@@ -160,13 +162,9 @@ def main() -> int:
     budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
     if budget < 1000:
         fatal("::error::report leaves no room for the state block in the issue body")
-    if keep:
-        block = encode_state(date.fromisoformat(state["date"]), state["prices"], None, budget)
-    else:
-        block = encode_state(today, prices, volume, budget)
-    kept = len(decode_state(block)["prices"])
-    if not keep and kept < len(prices):
-        msg = (f"the state block holds {kept} of {len(prices)} markets (issue body limit); the least traded "
+    block, _, held, total = next_state_block(state, today, prices, volume, budget, args.force)
+    if held < total:
+        msg = (f"the state block holds {held} of {total} markets (issue body limit); the least traded "
                "were left out and may show as new markets next run")
         print(f"::warning::{msg}")
         report += f"\n- {msg}\n" if warnings else f"\n## Warnings\n\n- {msg}\n"

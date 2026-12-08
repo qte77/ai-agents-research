@@ -164,6 +164,32 @@ def baseline_too_recent(state_date: str | None, today: date, min_days: int = MIN
     return 0 <= age < min_days
 
 
+def keeps_baseline(state: dict | None, today: date, force: bool = False) -> bool:
+    """True when this run should store the previous baseline again instead of today's prices."""
+    return state is not None and not force and baseline_too_recent(state["date"], today)
+
+
+def next_state_block(
+    state: dict | None,
+    today: date,
+    prices: dict[str, Decimal],
+    volume: dict[str, Decimal],
+    max_chars: int,
+    force: bool = False,
+) -> tuple[str, bool, int, int]:
+    """Choose the state block to store: the stored baseline when it is too recent and
+    ``force`` is off, otherwise today's prices. Returns ``(block, kept, held, total)``,
+    where ``held`` of ``total`` markets fit the budget; both paths rank by this run's
+    volume, so a trimmed block keeps the most traded markets."""
+    keep = keeps_baseline(state, today, force)
+    if keep:
+        source, when = state["prices"], date.fromisoformat(state["date"])
+    else:
+        source, when = prices, today
+    block = encode_state(when, source, volume, max_chars)
+    return block, keep, len(decode_state(block)["prices"]), len(source)
+
+
 def compute_moves(
     current: dict[str, Decimal], previous: dict[str, Decimal], threshold: Decimal = MOVE_THRESHOLD
 ) -> list[tuple[str, Decimal, Decimal]]:

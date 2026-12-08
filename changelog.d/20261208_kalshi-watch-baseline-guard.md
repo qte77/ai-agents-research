@@ -1,1 +1,1 @@
-- Kalshi AI-market watch: a run less than 6 days after the stored baseline keeps it, so a manual run no longer shortens the next weekly comparison; a `force` input on manual runs replaces it (plan 0023 N210 follow-up).
+- Kalshi AI-market watch: a run less than 6 days after the stored baseline keeps it, so a manual run no longer shortens the next weekly comparison; a `force` input on manual runs replaces it, and scheduled runs always replace it (plan 0023 N210 follow-up).

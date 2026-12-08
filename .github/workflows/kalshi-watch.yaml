@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Replace the stored baseline even if it is under 6 days old'
+        description: 'Replace the stored baseline even if it is under 6 days old (scheduled runs always do)'
         type: boolean
         default: false
 
@@ -67,10 +67,12 @@ jobs:
       - name: Run Kalshi watch
         env:
           FORCE: ${{ inputs.force }}
+          EVENT: ${{ github.event_name }}
         run: |
           set +e
+          # Scheduled runs always replace the baseline; only manual runs keep a recent one.
           force=()
-          if [ "$FORCE" = "true" ]; then force=(--force); fi
+          if [ "$FORCE" = "true" ] || [ "$EVENT" = "schedule" ]; then force=(--force); fi
           python .github/scripts/kalshi-watch.py --prev-body /tmp/prev-body.md --report /tmp/report.md "${force[@]}"
           code=$?
           set -e
