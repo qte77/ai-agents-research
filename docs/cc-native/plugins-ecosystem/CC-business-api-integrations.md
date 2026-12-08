@@ -127,21 +127,22 @@ MCP servers for running infrastructure: monitoring, infrastructure as code (IaC)
 hypervisors. Each was read at the vendor's own page or repository on 2026-12-08. A server counts as the
 vendor's own only where the vendor's docs carry it or the repository sits in the vendor's GitHub
 organisation; the row says which. Star counts are from the GitHub API. Several of these servers
-can change live systems, so start from the write-off setting where one exists.
+can change live systems; as with the factory servers above, start from the read-only setting where one exists.
 
 | Vendor and product | Track | Server | Write controls | Source |
 |---|---|---|---|---|
-| Netdata | Monitoring | Built into the Netdata Agent and Netdata Cloud; analysed in [CC-netdata-mcp-analysis.md][netdata-analysis] | Discovery, query and log tools, plus running a discovered node function such as `processes`; the analysis names no write switch | [Netdata docs][netdata-mcp] |
+| Netdata | Monitoring | Built into the Netdata Agent and Netdata Cloud | Tools and write behaviour: [CC-netdata-mcp-analysis.md][netdata-analysis] | [Netdata docs][netdata-mcp] |
 | Grafana | Monitoring | Repository in the Grafana organisation, Apache-2.0, 3,741 stars (read 2026-12-08); runs over stdio, SSE or streamable HTTP | `--disable-write` removes every write tool; admin tools are off by default | [repo][grafana-mcp] |
-| Datadog | Monitoring | Hosted remote server in Datadog's docs, which say it "is under significant development"; no source repository found | Calls act as the user or a service account; write tools need write permissions such as `monitors_write`, and admins can turn write tools off for the organisation | [Datadog docs][datadog-mcp] |
+| Datadog | Monitoring | Hosted remote server in Datadog's docs, which say it "is under significant development". Datadog's `datadog-labs/mcp-server` repository, MIT, 50 stars (read 2026-12-08), describes itself as the "Official Datadog MCP Server" but holds setup docs and examples, not server source | Calls act as the user or a service account; write tools need write permissions such as `monitors_write`, and admins can turn write tools off for the organisation | [Datadog docs][datadog-mcp] |
 | Prometheus | Monitoring | Repository in the Prometheus organisation, Apache-2.0, 154 stars (read 2026-12-08); its README does not call it an official project server and points its container images at a maintainer's `ghcr.io/tjhop` namespace. Query, metadata and series tools over stdio or streamable HTTP | TSDB admin tools stay off unless `--dangerous.enable-tsdb-admin-tools` is set | [repo][prometheus-mcp] |
 | HashiCorp Terraform | IaC | Repository in the HashiCorp organisation, MPL-2.0, 1,564 stars (read 2026-12-08), documented on HashiCorp's developer site; registry lookups plus HCP Terraform and Terraform Enterprise workspaces, over stdio or streamable HTTP | `ENABLE_TF_OPERATIONS` (default off) enables the "tools that require explicit approval"; in the source (read 2026-12-08) these are project, team and workspace deletion, force-unlock and `action_run`, and `create_run` falls back to a safe variant without it. Other tools, such as workspace create and update or variable deletion, are not gated. The README warns "Do not use the MCP server with untrusted MCP clients or LLMs" | [docs][terraform-mcp-docs] · [repo][terraform-mcp] |
-| Pulumi | IaC | Pulumi hosts the server at `https://mcp.ai.pulumi.com/mcp`; registry, stack and policy tools; no source repository found | `neo-bridge` acts: it starts a Neo task in Pulumi Cloud and can approve or reject the task's requests. `deploy-to-aws` only returns instructions the agent follows to write Pulumi code | [Pulumi docs][pulumi-mcp] · [tools][pulumi-mcp-tools] |
+| Pulumi | IaC | Pulumi hosts the server at `https://mcp.ai.pulumi.com/mcp`; registry, stack and policy tools; no source repository found in the Pulumi GitHub organisation | `neo-bridge` acts: it starts a Neo task in Pulumi Cloud and can approve or reject the task's requests. `deploy-to-aws` only returns instructions the agent follows to write Pulumi code | [Pulumi docs][pulumi-mcp] · [tools][pulumi-mcp-tools] |
 | Red Hat Ansible Automation Platform | IaC and automation | Red Hat's docs say that "As of the June 3, 2026 release, the MCP server for Red Hat Ansible Automation Platform is generally available and fully supported in Ansible Automation Platform 2.6 and later versions" (read 2026-12-08). Repository in the Ansible organisation, Apache-2.0, 36 stars (read 2026-12-08): an HTTP service that turns the platform's APIs into tools, authenticated with a platform token. That Red Hat's image is built from this repository is not confirmed | `ALLOW_WRITE_OPERATIONS` (default false in Red Hat's configuration reference) enables POST, PUT, PATCH and DELETE operations | [Red Hat docs][aap-mcp-docs] · [configuration][aap-mcp-config] · [repo][aap-mcp] |
 | Microsoft Azure (Bicep) | IaC | No Bicep-only server. The Azure MCP Server (`microsoft/mcp`, MIT, 3,922 stars; its server README: "Azure MCP Server 2.0 is now generally available" (read 2026-12-08)) offers `bicepschema`, which looks up Bicep resource schemas. The older `Azure/azure-mcp` repository is archived | A read-only start option blocks write operations; it is off by default | [repo][azure-mcp] · [overview][azure-mcp-docs] · [tools][azure-mcp-tools] |
 | OVHcloud | Hosting | Remote server over streamable HTTP with OAuth2, with EU, Canada and US endpoints; the OVHcloud Labs page says it "is generally available since May 1st, 2026" (read 2026-12-08). No source repository linked | The page does not say which tools write | [OVHcloud Labs][ovh-mcp] |
-| Hetzner | Hosting | No Hetzner server found in Hetzner's docs or the `hetznercloud` GitHub organisation. The largest Hetzner-only community server, `dkruyt/mcp-hetzner`, MIT, 158 stars (read 2026-12-08), was last pushed on 2025-04-10 | Community server; write tools not checked | [community repo][hetzner-community] |
-| Proxmox VE | Hypervisor | No server found in the `proxmox` GitHub organisation or by a Proxmox VE wiki search; the forum, news pages and git server were not checked. The largest community server, `im-xiangda-li/ProxmoxMCP-Plus`, MIT, 686 stars (read 2026-12-08), last pushed 2026-12-08, controls VMs, containers, backups and snapshots | Community server; write tools not checked | [community repo][proxmox-community] |
+| Hetzner | Hosting | Not found in the `hetznercloud` or `hetzner` GitHub organisations, Hetzner's [docs index][hetzner-docs-index], the [Cloud changelog][hetzner-changelog] or the hetzner.com news and page sitemaps (read 2026-12-08); the docs' own search and the community tutorials site were not readable. The largest Hetzner-only community server, `dkruyt/mcp-hetzner`, MIT, 158 stars (read 2026-12-08), was last pushed on 2025-04-10 | Community server; write tools not checked | [community repo][hetzner-community] |
+| Proxmox VE | Hypervisor | Not found in the `proxmox` GitHub organisation, the [git server][proxmox-git] project list, the [roadmap][proxmox-roadmap], Proxmox's press releases (latest 2026-12-02) or the forum's [`mcp` tag][proxmox-forum-mcp], which lists only community projects (read 2026-12-08); forum full-text search and the blog were not checked. The largest community server, `im-xiangda-li/ProxmoxMCP-Plus`, MIT, 686 stars (read 2026-12-08), last pushed 2026-12-08, controls VMs, containers, backups and snapshots | Community server; write tools not checked | [community repo][proxmox-community] |
+| VMware by Broadcom (vSphere, VCF) | Hypervisor and private cloud | No vSphere or VCF server found in the `vmware`, `vmware-tanzu`, `vmware-samples` or `broadcom` GitHub organisations (read 2026-12-08). Broadcom's [VCF 9.1 post][vcf91-blog] says VCF Operations has APIs to integrate with Model Context Protocol (MCP) frameworks, which is not a server. The largest vSphere community server found, `vmware-skills/VMware-AIops`, MIT, 92 stars (read 2026-12-08), last pushed 2026-11-19, says it is not an official VMware or Broadcom product | Community server with VM lifecycle, guest operations and file transfer tools; its Claude Desktop extension offers read-only tools until that setting is changed | [community repo][vmware-community] |
 
 Hetzner and OVHcloud also sell model inference; that side is covered in
 [CC-model-provider-configuration.md][model-providers].
@@ -215,7 +216,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | Accounting (US) | QuickBooks community MCP | Draft-mode writes, P&L/BS reports |
 | CRM | HubSpot official (read/write) or Composio Salesforce (CRUD) | Depends on vendor |
 | ERP | NetSuite or Dynamics 365 finance and operations, both official | Both vendors document their own MCP server with record reads and writes |
-| Infrastructure operations | The vendor's own server, with writes off where the server has that setting (see [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting)) | Monitoring and IaC vendors ship servers; for Hetzner and Proxmox only community servers were found |
+| Infrastructure operations | The vendor's own server, with writes off where the server has that setting (see [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting)) | Monitoring and IaC vendors ship servers; for Hetzner, Proxmox and VMware vSphere only community servers were found |
 | Factory software | The vendor's own server, read-only first (see [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc)) | Coverage is patchy; several servers only answer questions about documents |
 | Multi-app | Composio Rube | about 1,900 toolkits, single setup |
 | Legal/IP | USPTO patent_mcp_server | 65 tools (42 registered by default) |
@@ -223,7 +224,6 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 ## Cross-References
 
 - [CC-connectors-overview.md](CC-connectors-overview.md) — Built-in connectors (Google, M365, GitHub, Slack)
-- [CC-netdata-mcp-analysis.md](../../cc-community/CC-netdata-mcp-analysis.md) — Netdata's built-in MCP server in depth
 - [CC-office-document-skills.md](CC-office-document-skills.md) — Document generation skills that consume data from these APIs
 - [CC-office-worker-workflows.md](../../cc-community/CC-office-worker-workflows.md) — End-to-end workflows combining APIs + document skills
 
@@ -267,11 +267,11 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [netdata-analysis]: ../../cc-community/CC-netdata-mcp-analysis.md
 [netdata-mcp]: https://learn.netdata.cloud/docs/netdata-ai/mcp
 [grafana-mcp]: https://github.com/grafana/mcp-grafana
-[datadog-mcp]: https://docs.datadoghq.com/bits_ai/mcp_server/
+[datadog-mcp]: https://docs.datadoghq.com/mcp_server/
 [prometheus-mcp]: https://github.com/prometheus/prometheus-mcp
 [terraform-mcp-docs]: https://developer.hashicorp.com/terraform/docs/tools/mcp-server
 [terraform-mcp]: https://github.com/hashicorp/terraform-mcp-server
-[pulumi-mcp]: https://www.pulumi.com/docs/iac/using-pulumi/mcp-server/
+[pulumi-mcp]: https://www.pulumi.com/docs/ai/guides/set-up-mcp-server/
 [pulumi-mcp-tools]: https://www.pulumi.com/docs/ai/reference/mcp-server-tools/
 [aap-mcp]: https://github.com/ansible/aap-mcp-server
 [aap-mcp-docs]: https://docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.6/extend-con_about_ansible_mcp_server
@@ -282,4 +282,11 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [ovh-mcp]: https://labs.ovhcloud.com/en/mcp-server/
 [hetzner-community]: https://github.com/dkruyt/mcp-hetzner
 [proxmox-community]: https://github.com/im-xiangda-li/ProxmoxMCP-Plus
+[hetzner-docs-index]: https://docs.hetzner.com/llms.txt
+[hetzner-changelog]: https://docs.hetzner.cloud/changelog
+[proxmox-git]: https://git.proxmox.com/
+[proxmox-roadmap]: https://pve.proxmox.com/wiki/Roadmap
+[proxmox-forum-mcp]: https://forum.proxmox.com/tags/mcp/
+[vcf91-blog]: https://blogs.vmware.com/cloud-foundation/2026/05/05/scale-simplify-and-secure-your-private-cloud-operations-with-vcf-9-1/
+[vmware-community]: https://github.com/vmware-skills/VMware-AIops
 [model-providers]: ../configuration/CC-model-provider-configuration.md
