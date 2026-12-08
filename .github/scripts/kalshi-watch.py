@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Weekly Kalshi AI-market watch over the public market-data API (plan 0023 N210).
+
+Lists the series of the watched categories, keeps those with an AI tag, reads
+each series' open markets and writes a markdown report: price moves and new
+markets since the previous run, the most traded open markets, and each
+series' settlement sources from its API record. The previous run's prices are
+read from the monitor's issue body and the new ones are appended to the report
+as a hidden block, so the state travels with the issue. Pure logic lives in
+lib/kalshi_watch.py. The API needs no key, so no credential is sent.
+
+Usage:
+    python kalshi-watch.py --prev-body PATH --report PATH
+
+Exit codes:
+    0 = report written; no price moves and no new markets (or first run)
+    1 = report written with price moves and/or new markets
+    2 = API error, rate limit after retries, no AI series or no open markets
+        (fails the run)
+"""
+import argparse
+import http.client
+import json
+import sys
+import time
+import urllib.error
+import urllib.parse
+from datetime import UTC, datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from lib.gh_trending import ISSUE_BODY_LIMIT
+from lib.kalshi_watch import (
+    CATEGORIES,
+    STATE_MAX_CHARS,
+    compute_moves,
+    decode_state,
+    encode_state,
+    market_row,
+    new_markets,
+    render_report,
+    select_series,
+)
+from lib.monitor_utils import fatal, fetch_text
+
+API = "https://external-api.kalshi.com/trade-api/v2"
+RETRIES = 4
+MAX_PAGES = 10
+PAUSE = 0.25
+
+
+def get_json(path: str, params: dict) -> dict:
+    """GET an API path; back off on 429 (the docs give no Retry-After), fail on anything else."""
+    url = f"{API}{path}?{urllib.parse.urlencode(params)}"
+    for attempt in range(RETRIES + 1):
+        try:
+            data = json.loads(fetch_text(url, headers={"Accept": "application/json"}))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt < RETRIES:
+                time.sleep(2 ** (attempt + 1))
+                continue
+            fatal(f"::error::Kalshi API returned {exc.code} for {path}")
+        except (OSError, http.client.HTTPException, ValueError) as exc:
+            # Reason: URLError, timeouts and dropped connections are OSError; bad JSON is ValueError.
+            fatal(f"::error::Kalshi API request failed ({exc}) for {path}")
+        if not isinstance(data, dict):
+            fatal(f"::error::unexpected Kalshi API response for {path}")
+        return data
+    fatal(f"::error::Kalshi API rate limit persisted for {path}")
+
+
+def open_markets(series_ticker: str, warnings: list[str]) -> list[dict]:
+    records, cursor = [], ""
+    for _ in range(MAX_PAGES):
+        params = {"series_ticker": series_ticker, "status": "open", "limit": 1000}
+        if cursor:
+            params["cursor"] = cursor
+        data = get_json("/markets", params)
+        records += data.get("markets") or []
+        cursor = data.get("cursor") or ""
+        time.sleep(PAUSE)
+        if not cursor:
+            return records
+    msg = f"`{series_ticker}` has more than {MAX_PAGES} pages of open markets; the rest were not read"
+    print(f"::warning::{msg}")
+    warnings.append(msg)
+    return records
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--prev-body", type=Path, required=True, help="previous issue body (may be empty)")
+    parser.add_argument("--report", type=Path, required=True, help="where to write the markdown report")
+    args = parser.parse_args()
+
+    today = datetime.now(UTC).date()
+    prev_body = args.prev_body.read_text(encoding="utf-8") if args.prev_body.exists() else ""
+    state = decode_state(prev_body)
+    warnings: list[str] = []
+
+    records = []
+    for category in CATEGORIES:
+        found = get_json("/series", {"category": category}).get("series") or []
+        if not found:
+            msg = f"category `{category}` returned no series"
+            print(f"::warning::{msg}")
+            warnings.append(msg)
+        records += found
+    series = select_series(records)
+    if not series:
+        fatal("::error::no series carry a watched AI tag; the tags or the API changed")
+
+    rows, dropped = [], 0
+    for s in series:
+        for rec in open_markets(s["ticker"], warnings):
+            row = market_row(rec, s["ticker"]) if isinstance(rec, dict) else None
+            if row is None:
+                dropped += 1
+            else:
+                rows.append(row)
+    if not rows:
+        fatal("::error::no open markets in any watched series")
+    if dropped:
+        msg = f"{dropped} market records had an invalid ticker, price or volume and were skipped"
+        print(f"::warning::{msg}")
+        warnings.append(msg)
+
+    rows = list({r["ticker"]: r for r in rows}.values())
+    prices = {r["ticker"]: r["price"] for r in rows}
+    volume = {r["ticker"]: r["volume"] for r in rows}
+    previous = state["prices"] if state else None
+    moves = compute_moves(prices, previous) if previous is not None else []
+    new = new_markets(prices, previous)
+
+    report = render_report(today, series, rows, moves, new, state["date"] if state else None, warnings)
+    budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
+    if budget < 1000:
+        fatal("::error::report leaves no room for the state block in the issue body")
+    args.report.write_text(report + "\n" + encode_state(today, prices, volume, budget) + "\n", encoding="utf-8")
+    print(f"series={len(series)} markets={len(rows)} moves={len(moves)} new={len(new)} "
+          f"baseline={state['date'] if state else 'none'}")
+    return 1 if (moves or new) else 0
+
+
+def run() -> int:
+    """Run main(); any unexpected error exits 2, never 1 (which means "new items")."""
+    try:
+        return main()
+    except SystemExit:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        fatal(f"::error::kalshi-watch crashed: {type(exc).__name__}: {exc}")
+
+
+if __name__ == "__main__":
+    sys.exit(run())
