@@ -30,12 +30,28 @@ class BuildQueriesTests(unittest.TestCase):
     def test_new_and_rising_query_per_topic(self):
         qs = gt.build_queries(TODAY, ["llm", "mcp-server"])
         self.assertEqual(len(qs), 4)
-        self.assertIn(("new", "llm", "topic:llm created:>=2026-11-30"), qs)
-        self.assertIn(("rising", "mcp-server", "topic:mcp-server created:>=2026-06-10 pushed:>=2026-11-07"), qs)
+        self.assertIn(("new", "topic:llm", "topic:llm created:>=2026-11-30"), qs)
+        self.assertIn(("rising", "topic:mcp-server", "topic:mcp-server created:>=2026-06-10 pushed:>=2026-11-07"), qs)
 
     def test_queries_stay_under_search_length_limit(self):
-        for _, _, q in gt.build_queries(TODAY, gt.TOPICS):
+        for _, _, q in gt.build_queries(TODAY, gt.TOPICS, gt.KEYWORDS):
             self.assertLess(len(q), 256)
+
+    def test_keyword_sources_match_name_or_description(self):
+        # Reason: repos without topics (e.g. one described as an "Agent skill") never match topic:.
+        qs = gt.build_queries(TODAY, [], ["agent"])
+        self.assertEqual(qs, [
+            ("new", "agent in:name,description", "agent in:name,description created:>=2026-11-30"),
+            ("rising", "agent in:name,description",
+             "agent in:name,description created:>=2026-06-10 pushed:>=2026-11-07"),
+        ])
+
+    def test_topic_source_is_labelled_with_its_qualifier(self):
+        self.assertEqual(gt.build_queries(TODAY, ["llm"])[0][1], "topic:llm")
+
+    def test_default_sources_leave_headroom_under_the_search_rate_limit(self):
+        # Reason: authenticated search allows 30 requests a minute and the run fires them back to back.
+        self.assertLessEqual(len(gt.build_queries(TODAY, gt.TOPICS, gt.KEYWORDS)), 20)
 
 
 class FullNameTests(unittest.TestCase):
@@ -108,9 +124,10 @@ class StateTests(unittest.TestCase):
         new = [item(f"{'o' * 39}/{'r' * 100}{i}", 10**6, desc="d" * 400, lang="l" * 50) for i in range(50)]
         cur = {it["full_name"]: it for it in new}
         gains = [(it["full_name"], 10**6) for it in new]
-        warnings = ["incomplete results for `topic:claude-code` (rising)"] * 10
-        report = gt.render_report(TODAY, new, gains, cur, "2026-11-30", warnings, entry_bars={t: 10**6 for t in gt.TOPICS})
-        stars = {f"{'o' * 39}{i}/{'r' * 95}{i:04d}": i for i in range(1000)}
+        warnings = ["incomplete results for `topic:claude-code` (rising)"] * 20
+        labels = {label for _, label, _ in gt.build_queries(TODAY, gt.TOPICS, gt.KEYWORDS)}
+        report = gt.render_report(TODAY, new, gains, cur, "2026-11-30", warnings, entry_bars={s: 10**6 for s in labels})
+        stars = {f"{'o' * 39}{i}/{'r' * 95}{i:04d}": i for i in range(2000)}
         budget = min(gt.STATE_MAX_CHARS, gt.ISSUE_BODY_LIMIT - len(report) - 1024)  # as the script does
         body = report + "\n" + gt.encode_state(TODAY, stars, budget) + "\n"
         self.assertLess(len(body), gt.ISSUE_BODY_LIMIT)
@@ -152,8 +169,14 @@ class RenderReportTests(unittest.TestCase):
         self.assertIn("incomplete results for topic:llm (new)", out)
 
     def test_entry_bars_are_reported(self):
-        out = gt.render_report(TODAY, self.new, [], self.cur, None, [], entry_bars={"llm": 1222, "mcp-server": 370})
-        self.assertIn("`llm` 1222, `mcp-server` 370", out)
+        bars = {"topic:llm": 1222, "mcp in:name,description": 370}
+        out = gt.render_report(TODAY, self.new, [], self.cur, None, [], entry_bars=bars)
+        self.assertIn("`mcp in:name,description` 370, `topic:llm` 1222", out)
+
+    def test_intro_lists_topic_and_keyword_sources(self):
+        out = gt.render_report(TODAY, self.new, [], self.cur, None, [])
+        self.assertIn("`topic:claude-code`", out.splitlines()[0])
+        self.assertIn("`agent in:name,description`", out.splitlines()[0])
 
     def test_respects_top_n(self):
         many = [item(f"o/r{i}", i) for i in range(100)]
@@ -247,6 +270,17 @@ class MainTests(unittest.TestCase):
             raise RuntimeError("bug")
 
         self.assertEqual(self.run_main(boom), 2)
+
+    def test_every_default_source_is_searched_and_warnings_name_the_source(self):
+        seen = []
+
+        def search(q, t):
+            seen.append(q)
+            return {"items": [] if q.startswith("mcp in:name,description") else [item("a/b", 10)]}
+
+        self.assertEqual(self.run_main(search), 1)
+        self.assertEqual(len(seen), len(gt.build_queries(TODAY, gt.TOPICS, gt.KEYWORDS)))
+        self.assertIn("no results for `mcp in:name,description` (new)", self.report.read_text(encoding="utf-8"))
 
     def test_empty_rising_topic_warns_about_next_baseline(self):
         code = self.run_main(lambda q, t: {"items": [] if "topic:llm " in q and "pushed" in q else [item("a/b", 10)]})

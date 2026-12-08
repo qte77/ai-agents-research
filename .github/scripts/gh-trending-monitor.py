@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Weekly GitHub trending monitor over the repository search API (plan 0023 N186).
 
-GitHub's Trending page has no API; this runs two searches per topic (new repos
+GitHub's Trending page has no API; this runs two searches per source, a topic
+or a keyword in the repo name or description (new repos
 this week; younger repos ranked by stars gained since the last run) and writes
 a markdown report. The previous run's star counts are read from the monitor's
 issue body and the new counts are appended to the report as a hidden block,
@@ -28,6 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.gh_trending import (
     ISSUE_BODY_LIMIT,
+    KEYWORDS,
     STATE_MAX_CHARS,
     TOPICS,
     build_queries,
@@ -76,21 +78,21 @@ def main() -> int:
     state = decode_state(prev_body)
 
     new_lists, rising_lists, warnings, total = [], [], [], 0
-    queries = build_queries(today, TOPICS)
+    queries = build_queries(today, TOPICS, KEYWORDS)
     results = []
-    for kind, topic, query in queries:
+    for kind, source, query in queries:
         data = search(query, token)
         items = data.get("items") or []
         results.append(items)
         total += len(items)
         if not items:
-            msg = f"no results for `topic:{topic}` ({kind}); that source is missing from this report"
+            msg = f"no results for `{source}` ({kind}); that source is missing from this report"
             if kind == "rising":
                 msg += " and its repos have no baseline for the next run"
             print(f"::warning::{msg}")
             warnings.append(msg)
         if data.get("incomplete_results"):
-            msg = f"incomplete results (search timed out) for `topic:{topic}` ({kind})"
+            msg = f"incomplete results (search timed out) for `{source}` ({kind})"
             if kind == "rising":
                 msg += "; repos it missed have no baseline for the next run"
             print(f"::warning::{msg}")
@@ -103,9 +105,9 @@ def main() -> int:
     new_items = list(merge_items(new_lists).values())
     current = merge_items(rising_lists + new_lists)
     bars = {}
-    for (kind, topic, _), items in zip(queries, results):
+    for (kind, source, _), items in zip(queries, results):
         if kind == "rising" and items:
-            bars[topic] = min(it["stargazers_count"] for it in items)
+            bars[source] = min(it["stargazers_count"] for it in items)
     stars = {name: it["stargazers_count"] for name, it in current.items()}
     gains = compute_gains(stars, state["stars"]) if state else []
 
