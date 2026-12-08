@@ -2,7 +2,7 @@
 title: Agentic Workflow Frameworks — Landscape
 purpose: The workflows-vs-agents distinction (Anthropic's 5 patterns), agentic-workflow frameworks, durable-execution engines and production anti-patterns, beyond Claude Code's own workflow tool.
 created: 2026-06-27
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-27
 status: research
 ---
@@ -86,6 +86,8 @@ Runtimes compared, read 2026-12-07 from each vendor's docs and pricing pages; li
 
 Two license notes. Restate's pricing page calls it open source, but its `LICENSE` file is source-available until the change date; read the file. The `gh api` license field reads NOASSERTION for both Restate and Inngest's server, and GPL-3.0 for the `inngest-js` repo, whose package files are Apache-2.0; the reason for that repo-level tag was not found.
 
+**Restate Harness (owner-directed include).** [restatedev/harness][restate-harness] is a TypeScript library for running AI agents inside Restate handlers; its README says Restate journals each model call and tool call, so a crashed run continues from its last completed step, with sessions as Virtual Objects, steering and interrupt signals, and approvals that suspend a run. It is a young, low-adoption project: MIT (LICENSE file), 20 stars, created 2026-09-18, last push 2026-12-03, five GitHub releases from v0.1.0 (2026-11-02) to v0.4.0 (2026-12-02) (`gh api` read 2026-12-08). No named independent users or measured benefit were read; the durable-execution claims are the README's own and were not run here.
+
 The core primitive is idempotency on a stable **`(workflow_id, step_id)`** key — so a replayed step is a no-op, not a duplicated side-effect.
 
 ### Checkpoint and resume matrix
@@ -165,6 +167,7 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 | [Anthropic — Building Effective Agents][anthropic-bea] | Workflows-vs-agents; the 5 composable patterns |
 | [arXiv 2612.05071][arx-multiagent] · [replication package][zenodo-multiagent] | Empirical study of 443 LangGraph systems: workflows vs agents and overstated agent counts (abstract page, 2026-12-06) |
 | [Temporal][temporal] · [Inngest][inngest] · [Restate][restate] | Durable-execution engines |
+| [restatedev/harness][restate-harness] | README, LICENSE, releases, stars (read 2026-12-08) |
 | Runtime docs and pricing pages linked in § Durable execution | Comparison table (read 2026-12-07) |
 | [Pydantic AI Temporal integration][pai-temporal] · [Temporal workflow execution][temporal-we] · [activity failures][temporal-af] · [DBOS architecture][dbos-arch] · [Restate durable execution][restate-de] · [Inngest execution][inngest-ex] | Engine recovery and heartbeat semantics (2026-11-18; Pydantic AI Temporal integration 2026-12-04) |
 | [CC sessions][cc-sessions] · [CC CLI][cc-cli] · [Codex commands][codex-cmds] · [Gemini sessions][gem-sessions] · [OpenCode CLI][oc-cli] | Harness resume and caps (2026-11-18) |
@@ -179,6 +182,7 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 [temporal]: https://github.com/temporalio/temporal
 [inngest]: https://github.com/inngest/inngest
 [restate]: https://github.com/restatedev/restate
+[restate-harness]: https://github.com/restatedev/harness
 [langgraph]: https://github.com/langchain-ai/langgraph
 [crewai]: https://github.com/crewAIInc/crewAI
 [langflow]: https://github.com/langflow-ai/langflow

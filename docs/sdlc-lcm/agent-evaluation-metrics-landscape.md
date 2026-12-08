@@ -2,8 +2,8 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-12-07
-validated_links_on: 2026-12-07
+updated: 2026-12-08
+validated_links_on: 2026-12-08
 status: assess
 ---
 
@@ -272,6 +272,18 @@ which this section does not repeat.
 - **Reference**: [Staying on Task: Testing the Foundations of Long-Horizon Agent Reliability][longtransduction] (Willette, Puvvada, Ginsburg, NVIDIA; arXiv 2609.38712, submitted 2026-09-30). No code link on the abstract page or in the PDF text; release promised on acceptance (read 2026-12-03)
 - **Headline results** (abstract, author-reported, not re-run here): drops of 62.8% when scaling context from 4K to 128K, 36.5% when varying input format and 39.9% when raising local task complexity. The abstract says seven open-weight models; the PDF body lists eight checkpoints, seven of which span the full grid (read 2026-12-03)
 - **Application**: Use it as a pre-check on the model behind a long-running agent, and report a drop per axis next to end-to-end task success
+
+#### Professional Deliverable Scoring (PLE)
+
+- **Definition**: Score of an agent's engineering deliverable (calculation package, design review, drawing, technical memo) from 0 to 1 per task, graded by automated checks, an LLM rubric judge, or both. PLE (Physical-Engineering's Last Exam) has 85 tasks across structural, civil, electrical and mechanical engineering, each run in an isolated container with a 6-hour limit
+- **Use Case**: Compare agent harnesses on long-horizon professional work whose output is a document or design, not a code patch
+- **Calculation**: For tasks graded on constraints and a design objective, each deliverable item scores `s = 0.4 p + 0.6 G O'`: `p` is the fraction of constraints met, `G` is 1 only if every hard (safety, feasibility) constraint is met, and `O'` is the design objective normalised against an unoptimized compliant baseline. Breaking a hard constraint caps an item at 0.4; a task with no result scores 0 (rules doc, read 2026-12-08)
+- **Strengths**: Hard-constraint gating means an unsafe design cannot score well on cost or optimality alone
+- **Limitations**: Rubric and `checks-judge` tasks use an LLM judge, so local scores vary by judge (the rules doc says so); the benchmark is tied to a competition that requires Google-sponsored models for submitted entries
+- **Reference**: [PLE: Physical-Engineering's Last Exam][ple] (Han et al., Google; arXiv 2610.30537, v1 2026-10-21, v2 2026-10-30; the abstract page links no code); code: [google-research/ple][ple-repo], Apache-2.0, 169 stars, created 2026-10-09, last push 2026-11-23, no releases (`gh api` read 2026-12-08); site: [ple-bench.com][ple-site]
+- **What is public** (README and rules doc, read 2026-12-08): the repo ships the submission kit (`kit/`), the dev-set runner (`eval/run.py`, `eval/dev_set.yaml`), eight starter entries (`sample_submissions/`) and docs; it does not contain the tasks. The 29 dev tasks, graders included, are in a gated Hugging Face dataset (terms and token required; not opened here). The other 56 test tasks are hidden, and the README says how entries are ranked on them "will be announced"
+- **Headline results** (author-reported, not re-run here): the abstract states that across seven public agent harnesses the best configuration averages 50.6%, using about 27M tokens and 63 minutes per task. The site's leaderboard, described as the 56 hidden test tasks with each model on its native or best harness and three runs each, lists Gemini 4 Neon with agy at 0.507 plus or minus 0.003, then Claude Opus 5.5 with claude-code at 0.483 plus or minus 0.014 (read 2026-12-08; the page shows no last-updated date)
+- **Application**: Use the dev set and the scoring rule as a template for graded, constraint-gated deliverables; treat the leaderboard as organizer-run and not independently reproduced
 
 ### Multi-Agent Coordination Metrics
 
@@ -647,6 +659,7 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 | [Infrastructure noise][infra-noise] / [HAL][hal] | Container-resource effect on agentic coding scores; standardized evaluation harness and log review (read 2026-11-18) |
 | [Tulu 3][tulu3] / [RLVR-World][rlvr-world] / [RLVR exploration][rlvr-explore] / [Modal (vendor)][modal-rlvr] | RLVR named and defined; two training papers that apply it; a vendor's list of open models for code-execution rewards |
 | [SlopCodeBench][slopcodebench] / [repo][slopcodebench-repo] | Checkpoint-based benchmark of code erosion and verbosity under iterative spec changes; paper v2 and repo metadata read 2026-11-22 |
+| [PLE][ple] / [repo][ple-repo] / [site][ple-site] | Engineering-deliverable benchmark: abstract, repo, rules doc and leaderboard read 2026-12-08 |
 | [Long-Transduction][longtransduction] | Axis-wise long-horizon reliability diagnostic; abstract page and PDF text read 2026-12-03 |
 | [Over-edit study][overedit] | Delta Residue Attribution method, necessity precision, results on 7,660 trajectories; abstract page and HTML version read 2026-11-27 |
 | [Safe Personal RSI][safe-rsi] | Update-regression gate for a self-editing personal agent; self-reported rejection and repair results |
@@ -703,6 +716,9 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [metapi]: https://arxiv.org/abs/2611.10026
 [metapi-gh]: https://github.com/WhileBug/MetaPI
 [longtransduction]: https://arxiv.org/abs/2609.38712
+[ple]: https://arxiv.org/abs/2610.30537
+[ple-repo]: https://github.com/google-research/ple
+[ple-site]: https://ple-bench.com
 [agentdojo-sec]: https://arxiv.org/abs/2406.13352
 [agentdojo-repo]: https://github.com/ethz-spylab/agentdojo
 [injecagent]: https://arxiv.org/abs/2403.02691
