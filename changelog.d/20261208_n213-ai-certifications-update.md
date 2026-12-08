@@ -1,0 +1,1 @@
+- AI certifications landscape: Linux Foundation SAIA and Salesforce Agentforce Specialist rows; AWS AI Business Strategist, Google Generative AI Leader and CNCF KAIA/CKIE read and dropped for naming no agent topic; a note on tracking catalogue changes (Microsoft Learn Catalog API, msfthub.com) (plan 0023 N213).
