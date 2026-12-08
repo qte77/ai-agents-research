@@ -533,7 +533,7 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| M365-Investigation-Toolkit (securigeek) | Read-only PowerShell evidence collector for Microsoft 365 and Entra ID incident response, with no agent or Copilot checks in its README; 89 stars, created 2026-03-07, last push 2026-03-09 (`gh api` 2026-12-07) | 2026-12-07 | [repo](https://github.com/securigeek/M365-Investigation-Toolkit) |
+| M365-Investigation-Toolkit (securigeek) | Off scope (not an agent tool): read-only PowerShell evidence collector for Microsoft 365 and Entra ID incident response, with no agent or Copilot checks in its README; 90 stars, created 2026-03-07, last push 2026-03-09, v1.0.0 only (`gh api` 2026-12-08). Reassess: 1,000 stars, a named independent user, or agent and Copilot checks added | 2026-12-07 | [repo](https://github.com/securigeek/M365-Investigation-Toolkit) |
 
 ## Sources
 

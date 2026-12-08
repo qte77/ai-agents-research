@@ -493,7 +493,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | ultraship | 124 stars (`gh api` 2026-11-21); README reports no measured benefit and no named independent users | 2026-11-21 | <https://github.com/Houseofmvps/ultraship> |
 | fable-baton | 30 stars (`gh api` 2026-11-21); its own benchmark (n=2 per cell, one small project) shows the top model's output tokens falling 38–44% but total cost about the same, so no measured net benefit | 2026-11-21 | <https://github.com/realgarit/fable-baton> |
 | Selective Context | Not alive: last push 2024-02-12, last release 0.1.4 on PyPI (2023-10-28); an EMNLP 2023 paper (arXiv:2310.06201), but at 426 stars below the ~1,000 that would keep a dated line | 2026-11-21 | <https://github.com/liyucheng09/Selective_Context> |
-| Tiger | Criterion 3: 109 stars (`jtaoufik/tiger`, `gh api` 2026-12-03); the README (read 2026-12-03) names no independent users and reports no measured benefit | 2026-12-03 | <https://github.com/jtaoufik/tiger> |
+| Tiger | Criterion 3: 109 stars (`jtaoufik/tiger`, `gh api` 2026-12-03; 108 on 2026-12-08, v0.9.0 released 2026-11-11, last push 2026-11-17); the README (read 2026-12-03) names no independent users and reports no measured benefit. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | <https://github.com/jtaoufik/tiger> |
 
 ## Sources
 

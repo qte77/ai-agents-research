@@ -286,9 +286,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| coleam00/ai-software-factory | Criterion 3: 573 stars, MIT, last push 2026-11-13 (`gh api` 2026-12-03); no named independent users found and no measured benefit | 2026-12-03 | <https://github.com/coleam00/ai-software-factory> |
-| coleam00/factory-mission-control | Criterion 3: 48 stars, no licence file in the repo root, last push 2026-11-15 (`gh api` 2026-12-03); no named independent users found | 2026-12-03 | <https://github.com/coleam00/factory-mission-control> |
-| dynamous-community/archon-software-factory | Criterion 3: 20 stars, MIT, last push 2026-12-03 (`gh api` 2026-12-03); no named independent users found | 2026-12-03 | <https://github.com/dynamous-community/archon-software-factory> |
+| coleam00/ai-software-factory | Criterion 3: 573 stars, MIT, last push 2026-11-13 (`gh api` 2026-12-03; 582 stars on 2026-12-08); no named independent users found and no measured benefit. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | <https://github.com/coleam00/ai-software-factory> |
+| coleam00/factory-mission-control | Criterion 3: 48 stars (50 on 2026-12-08), no licence file in the repo root, last push 2026-11-15 (`gh api` 2026-12-03); no named independent users found. Reassess: 1,000 stars, a named independent user, or a licence file plus a measured benefit | 2026-12-03 | <https://github.com/coleam00/factory-mission-control> |
+| dynamous-community/archon-software-factory | Criterion 3: 20 stars (30 on 2026-12-08), MIT, last push 2026-12-08 (`gh api` 2026-12-08); no named independent users found. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | <https://github.com/dynamous-community/archon-software-factory> |
 
 ## Sources
 

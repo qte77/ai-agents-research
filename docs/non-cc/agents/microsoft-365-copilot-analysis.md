@@ -545,6 +545,7 @@ in declarative agents GA" claim, which stays out of this table for exactly that 
 | 2026-03-09 (passed) | Microsoft 365 E7 "Frontier Suite" announced on the Microsoft 365 blog: "Microsoft 365 E7 will be available for purchase on May 1 at a retail price of $99 per user per month"; the Learn comparison page documents what it includes | announced | [e7-m365-blog], [m365-licence-compare] |
 | 2026-05-01 (passed) | Microsoft 365 E7 purchase date announced in March ("available for purchase on May 1"); no Microsoft post confirming E7 availability on the day was read. Agent 365 GA on this date is the first row of this table | announced purchase date | [e7-m365-blog], [agent365-overview] |
 | 2026-11-17 (passed) | Business Frontier admin page updated; the unified release preferences experience (Settings > Org settings > Release preferences) rolls out gradually from mid-November 2026 | documented, rolling out | [frontier-admin] |
+| 2026-12-03 (page update) | Learn page "Frontier Tuning overview (Frontier)" (page updated 2026-12-03; formerly Copilot Tuning, URL path `copilot-tuning-overview`) describes tuning environments that produce tuned models, skills and a runtime harness for Microsoft 365 agents; it is in private preview for Frontier-program customers, free during the preview, and the page says preview features "might not reach general availability" (read 2026-12-08) | private preview | [frontier-tuning] |
 | January 2027 (upcoming) | Targeted release retires; users already enrolled in Frontier stay enrolled | scheduled | [frontier-admin] |
 | — | Copilot Studio's bring-your-own-model feature for prompt-tool nodes explicitly excludes the GPT-5 family and later models | current, no preview label found | [byom-prompts] |
 
@@ -851,6 +852,7 @@ re-checked even when Microsoft leaves the page unchanged.
 
 | Source | Content |
 |---|---|
+| [Frontier Tuning overview][frontier-tuning] | Private-preview status, "might not reach general availability" wording, what a tuning environment produces |
 | [Copilot in SharePoint — Skills][sp-skills] | Mechanics, categories, built-in skills, governance, Agent Assets path |
 | [Copilot in SharePoint — Get started][sp-get-started] | GA date, PowerShell retirement date, settings panel, "Workflow" terminology |
 | [Copilot in SharePoint — Structured document generation][sp-doc-gen] | Template format, preview-labelled automation actions |
@@ -1075,3 +1077,4 @@ re-checked even when Microsoft leaves the page unchanged.
 [frontier-app-builder]: https://support.microsoft.com/en-us/microsoft-365-copilot/build-apps-with-microsoft-365-copilot-frontier
 [foundry-overview]: https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry
 [graph-overview]: https://learn.microsoft.com/en-us/graph/overview
+[frontier-tuning]: https://learn.microsoft.com/microsoft-365/copilot/copilot-tuning-overview

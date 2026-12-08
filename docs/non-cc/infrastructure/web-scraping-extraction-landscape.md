@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-04
+updated: 2026-12-08
 validated_links_on: 2026-11-09
 status: reference
 ---
@@ -309,7 +309,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | scrapelex (Python) | Not alive within 12 months and not adopted (criteria 2 and 3): 2 stars, last push 2024-03-08, no releases (`gh api` 2026-11-22) | 2026-11-22 | <https://github.com/bocchilorenzo/scrapelex> |
 | paperscraper | 547 stars (`gh api` 2026-11-22), about 2,300 PyPI downloads in the last month (pypistats 2026-11-22); no named independent users or measured benefit in its README (criterion 3) | 2026-11-22 | <https://github.com/jannisborn/paperscraper> |
 | eurlex (R) | Alive (CRAN 0.5.1, 2026-10-22) but not adopted (criterion 3): 61 stars (`gh api` 2026-11-22); the only use its README and CRAN page cite is the author's own paper; no measured benefit | 2026-11-22 | <https://github.com/michalovadek/eurlex> |
-| Keenable | Usable and alive (1.0 post dated 2026-11-12) but not adopted or proven (criterion 3): a closed search API whose token-saving and ranking claims are the vendor's own, on its own NEEDLE benchmark; no named independent users read (2026-12-04) | 2026-12-04 | <https://keenable.ai> |
+| Keenable | Usable and alive (1.0 post dated 2026-11-12) but not adopted or proven (criterion 3): a closed search API whose token-saving and ranking claims are the vendor's own, on its own NEEDLE benchmark; no named independent users read (2026-12-04). Its site says it is "in production at several AI labs and inference providers" without naming them (re-read 2026-12-08). Reassess: a named customer or an independent benchmark | 2026-12-04 | <https://keenable.ai> |
 
 ## Sources
 
