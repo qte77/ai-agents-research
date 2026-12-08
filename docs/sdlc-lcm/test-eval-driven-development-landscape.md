@@ -3,7 +3,7 @@ title: Test- and Eval-Driven Development Landscape (TDD, BDD, PBT, EDD, Tripwire
 purpose: Compares the write-the-check-first practices (TDD, BDD, property-based testing, EDD) and the tripwire tests and evals that guard them, with first-party sources and how coding agents use each.
 status: assess
 created: 2026-11-27
-updated: 2026-12-04
+updated: 2026-12-08
 validated_links_on: 2026-11-27
 ---
 
@@ -204,6 +204,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 - **Agents writing property tests.** The Hypothesis team published a paper and a Claude Code command in which Claude
   writes and runs Hypothesis tests and found real bugs in numpy, pandas and other packages (their own report, linked
   from the [Hypothesis articles page][hyp-articles], read 2026-11-27; the linked paper itself was not read).
+- **Agents writing generators for property tests.** Datadog Systems Research's [Ephyra][ephyra] is a Rust property-based testing library whose README says it has an agent write a simple input generator, measure code coverage, and rewrite the generator to reach new regions (the README contrasts this with coverage-guided fuzzing, which mutates inputs). It is MIT-licensed (LICENSE file), created 2026-10-16, last pushed 2026-12-07, 851 stars, no releases or tags published; the README calls almost all the code experimental and subject to change (`gh api` and README read 2026-12-08). The measured benefit is the repository's [TROPHIES.md][ephyra-trophies], a self-reported list of upstream bug reports: 514 bugs in 27 projects, 318 fixed or partly fixed (as stated there, read 2026-12-08; the file warns statuses may be stale). Three linked reports were opened and exist: Turso issue 10339 (closed as completed), a SQLite forum post on R-Tree and Geopoly NULL storage (posted 2026-11-03, marked resolved) and PostgreSQL BUG 19758 (nested BETWEEN, no reply on the page). The other counts were not checked, and the list repeats a few links and contains a row labelled "weak candidate, not filed", so treat the totals as the authors' tally.
 - **Agents as the system under EDD.** [Evaluation-data catalog][eval-cat] lists the graders and datasets;
   `/claude-api build-eval` and `hillclimb` are documented there as EDD loops inside Claude Code. For checks that must
   hold when the verifier is itself probabilistic, see
@@ -238,6 +239,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 | [Hypothesis docs][hyp-docs], [site][hyp-site], [articles][hyp-articles] | PBT definition, agent-written tests |
 | [Stryker][stryker], [PIT][pit], [mutmut][mutmut] | Mutation testing |
 | [OpenAI Agents SDK guardrails][oai-guardrails] | Guardrail tripwires |
+| [Ephyra][ephyra], [TROPHIES.md][ephyra-trophies] | Agentic property-based testing library; self-reported upstream bug list (read 2026-12-08) |
 | [CrewAI Evals beta][crewai-evals] | Vendor blog: experimental `crewai eval` CLI, agent-readable brief, exit code (read 2026-12-04) |
 
 [sdd]: ../non-cc/frameworks/spec-driven-frameworks-landscape.md
@@ -260,3 +262,5 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 [mutmut]: https://mutmut.readthedocs.io/en/latest/
 [oai-guardrails]: https://openai.github.io/openai-agents-python/guardrails/
 [crewai-evals]: https://www.crewai.com/blog/crewai-evals-beta-built-for-claude-code-codex-and-antigravity-first
+[ephyra]: https://github.com/datadog-labs/ephyra
+[ephyra-trophies]: https://github.com/datadog-labs/ephyra/blob/main/TROPHIES.md
