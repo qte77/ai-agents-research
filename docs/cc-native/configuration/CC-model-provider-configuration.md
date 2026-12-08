@@ -3,7 +3,7 @@ title: CC Model & Provider Configuration
 source: https://code.claude.com/docs/en/env-vars
 purpose: Reference for configuring Claude Code with alternative models, endpoints, API keys, third-party providers, local models and LLM gateway proxies.
 created: 2026-03-07
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-09
 status: reference
 ---
@@ -198,7 +198,9 @@ Smaller European clouds that sell inference on open-weight models through an Ope
 
 Scaleway pages read 2026-12-07 with a browser fetcher, given as plain text and not link-checked because scaleway.com answers link checkers with HTTP 403: pricing `scaleway.com/en/pricing/model-as-a-service/`, product page `scaleway.com/en/generative-apis/`, quickstart `scaleway.com/en/docs/generative-apis/quickstart/`.
 
-Hetzner's FAQ lists an Anthropic-style `/v1/messages` endpoint, so in principle `ANTHROPIC_BASE_URL` could point CC at it. We have not tested this, and the models are not Claude models (GLM, Kolibri), so CC's behaviour and tool use on them are unknown. Mistral's own pricing page (read 2026-12-07) gives only one example price in running text, not a per-model table, so Mistral is left out of the table.
+Hetzner's FAQ lists an Anthropic-style `/v1/messages` endpoint, so in principle `ANTHROPIC_BASE_URL` could point CC at it. We have not tested this, and the models are not Claude models (GLM, Kolibri), so CC's behaviour and tool use on them are unknown. Mistral's main pricing page (read 2026-12-07) gives only one example price in running text, but its [developer docs pricing page][mistral-docs-pricing] (read 2026-12-08) has a per-model table per 1M tokens, in USD with a EUR switch: Mistral Large 4 USD 0.70 / 2.10, Mistral Small 4 USD 0.15 / 0.60, and third-party models such as GLM-5.4 USD 1.40 / 4.40. It also offers "global or EU inference endpoints for supported models", with regional inference labelled "+10%". We leave Mistral out of the table because EU processing is an option there (labelled +10%), while the table lists clouds that host the inference in Europe.
+
+Two more providers were read on 2026-12-08 and stay out of the table. [Nebius Token Factory's public model catalogue][nebius-catalogue] lists per-model prices per 1M tokens, for example `google/gemma-3-27b-it` 0.10 / 0.30 in region `eu-north1` (country code FI), but it names no currency. Reassess: a pricing page that states the currency. [Berget AI's pricing page][berget-pricing] showed a "Model pricing" heading with no table under it when fetched on 2026-12-08 (the table may be drawn by script); it lists Serverless Inference plans from EUR 0 (trial) to "From €500 / month" (Enterprise), each with credits. Reassess: the per-model table readable.
 
 **As replacements for AWS, GCP and Azure AI work.** On the product pages read, these vendors cover token-priced inference APIs for open-weight models, GPU (graphics processing unit) compute and managed Kubernetes in navigation or product pages (OVHcloud, Scaleway, IONOS and Infomaniak; STACKIT lists GPU virtual machines, and for Hetzner only a GPU server line was seen; Kubernetes was not checked there). None lists proprietary frontier models of the Claude, GPT or Gemini kind in the catalogs read. Agent-runtime products are mostly absent: OVHcloud's AI Agents (an agent harness with Model Context Protocol (MCP) connectors, memory, schedules and approvals) is listed in OVHcloud Labs as coming soon, with an alpha announced for December 2026 and free apart from AI Endpoints token usage, so it is pre-GA ([Labs page][ovh-agents]); no agent platform was seen on the Scaleway, IONOS, STACKIT, Hetzner or Infomaniak pages read.
 
@@ -561,6 +563,7 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 - [Infomaniak — AI Services][infomaniak-ai], [Open-Source AI Models][infomaniak-models] and [Prices][infomaniak-prices] (read 2026-11-23)
 - [models.dev — Infomaniak provider][infomaniak-modelsdev] (third-party catalog)
 - EU-hosted inference providers (read 2026-12-07): [OVHcloud AI Endpoints catalog][ovh-catalog] and [product page][ovh-ai], [OVHcloud AI Agents (Labs)][ovh-agents], Scaleway pricing, Generative APIs product page and quickstart (plain-text URLs under the table), [IONOS AI Model Hub][ionos-hub], [STACKIT AI Model Serving][stackit-ams] and [docs][stackit-docs], [Hetzner Inference API][hetzner-inference]
+- Re-read 2026-12-08, kept out of the EU table: [Mistral docs pricing][mistral-docs-pricing], [Nebius Token Factory model catalogue][nebius-catalogue] (JSON), [Berget AI pricing][berget-pricing]
 - Rate-limit pages re-checked 2026-11-23: [Gemini API][rl-gemini], [Cerebras][rl-cerebras], [Groq][rl-groq], [OpenRouter][rl-openrouter]
 - [OpenCode + Infomaniak AI Tools setup (janikvonrotz)][infomaniak-opencode]
 - [n8n community — add Infomaniak AI language model][infomaniak-n8n]
@@ -590,6 +593,9 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 [infomaniak-prices]: https://www.infomaniak.com/en/hosting/ai-services/prices
 [infomaniak-modelsdev]: https://models.dev/providers/infomaniak/
 [ovh-catalog]: https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/catalog/
+[mistral-docs-pricing]: https://docs.mistral.ai/inference/pricing
+[nebius-catalogue]: https://tokenfactory.nebius.com/api/public/models_info
+[berget-pricing]: https://berget.ai/en/pricing
 [ovh-ai]: https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/
 [ovh-agents]: https://labs.ovhcloud.com/en/ai-agents/
 [ionos-hub]: https://cloud.ionos.com/managed/ai-model-hub
