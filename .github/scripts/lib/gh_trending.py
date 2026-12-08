@@ -1,7 +1,9 @@
 """Pure logic for the weekly GitHub trending monitor (plan 0023 row N186).
 
 GitHub's Trending page has no API, so the monitor approximates it with the
-repository search API, one topic at a time:
+repository search API, one source at a time. A source is a topic
+(``topic:llm``) or a keyword matched in the repo name or description
+(``agent in:name,description``), which catches repos that set no topics:
 
 - **new**: repos created in the last 7 days, most-starred first;
 - **rising**: repos created in the last 180 days and pushed in the last 30,
@@ -18,9 +20,13 @@ from __future__ import annotations
 import json
 import re
 import unicodedata
+from collections.abc import Sequence
 from datetime import date, timedelta
 
 TOPICS = ["ai-agents", "agentic-ai", "llm", "mcp-server", "claude-code"]
+# Reason: two queries per source; 9 sources = 18 searches, inside the authenticated
+# search limit of 30 a minute (the monitor does not retry; a 403/429 fails the run).
+KEYWORDS = ["agent", "llm", "mcp", "claude"]
 NEW_DAYS = 7
 RISING_CREATED_DAYS = 180
 RISING_PUSHED_DAYS = 30
@@ -37,15 +43,20 @@ _FULL_NAME = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")
 _STATE_RE = re.compile(r"<!-- gh-trending-state: (\{.*?\}) -->", re.DOTALL)
 
 
-def build_queries(today: date, topics: list[str]) -> list[tuple[str, str, str]]:
-    """Return ``(kind, topic, query)`` tuples for the new and rising searches."""
+def source_labels(topics: Sequence[str], keywords: Sequence[str]) -> list[str]:
+    """Search qualifier per source: ``topic:<t>`` or ``<kw> in:name,description``."""
+    return [f"topic:{t}" for t in topics] + [f"{kw} in:name,description" for kw in keywords]
+
+
+def build_queries(today: date, topics: Sequence[str], keywords: Sequence[str] = ()) -> list[tuple[str, str, str]]:
+    """Return ``(kind, source, query)`` tuples for the new and rising searches."""
     new_since = (today - timedelta(days=NEW_DAYS)).isoformat()
     created_since = (today - timedelta(days=RISING_CREATED_DAYS)).isoformat()
     pushed_since = (today - timedelta(days=RISING_PUSHED_DAYS)).isoformat()
     queries = []
-    for topic in topics:
-        queries.append(("new", topic, f"topic:{topic} created:>={new_since}"))
-        queries.append(("rising", topic, f"topic:{topic} created:>={created_since} pushed:>={pushed_since}"))
+    for source in source_labels(topics, keywords):
+        queries.append(("new", source, f"{source} created:>={new_since}"))
+        queries.append(("rising", source, f"{source} created:>={created_since} pushed:>={pushed_since}"))
     return queries
 
 
@@ -97,8 +108,8 @@ def merge_items(result_lists: list[list[dict]]) -> dict[str, dict]:
 def encode_state(today: date, stars: dict[str, int], max_chars: int = STATE_MAX_CHARS) -> str:
     """Encode star counts as a hidden HTML comment of at most ``max_chars``.
 
-    Every repo fetched is kept while it fits (at most 1,000 per run); only if the
-    names are unusually long are the least-starred dropped.
+    Every repo fetched is kept while it fits (at most 1,800 per run, fewer after
+    overlap between sources); when they do not fit, the least-starred are dropped.
     """
     top, size = [], 80
     for name, count in sorted(stars.items(), key=lambda kv: (-kv[1], kv[0])):
@@ -164,7 +175,7 @@ def render_report(
     lines = [
         (
             f"Weekly scan of GitHub repository search, run {today.isoformat()}. "
-            f"Topics: {', '.join(f'`{t}`' for t in TOPICS)}. "
+            f"Sources: {', '.join(f'`{s}`' for s in source_labels(TOPICS, KEYWORDS))}. "
             "Forks and archived repos are left out. These are leads to triage, not findings."
         ),
         "",
@@ -188,7 +199,7 @@ def render_report(
         lines += [
             (
                 f"Stars gained since {baseline_date} (the previous stored run). Only the 100 "
-                "most-starred repos per topic are tracked, so only repos tracked in both runs are compared."
+                "most-starred repos per source are tracked, so only repos tracked in both runs are compared."
             ),
             "",
             "| Repo | Gained | Stars | Created | Description |",
@@ -204,7 +215,7 @@ def render_report(
             lines.append("| none | | | | |")
     if entry_bars:
         bars = ", ".join(f"`{t}` {n}" for t, n in sorted(entry_bars.items()))
-        lines += ["", f"Entry bar this run (fewest stars among a topic's tracked repos): {bars}."]
+        lines += ["", f"Entry bar this run (fewest stars among a source's tracked repos): {bars}."]
     if warnings:
         lines += ["", "## Warnings", ""] + [f"- {w}" for w in warnings]
     return "\n".join(lines) + "\n"

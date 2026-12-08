@@ -2,8 +2,9 @@
 name: GitHub trending monitor
 
 # Weekly approximation of GitHub Trending (which has no API) through the
-# repository search API: new repos per AI topic this week, and younger repos
-# ranked by stars gained since the previous run. Writes one `gh-trending`
+# repository search API: new repos per AI topic or name/description keyword
+# this week, and younger repos ranked by stars gained since the previous run.
+# Writes one `gh-trending`
 # issue, edited in place while open; the star counts the next run diffs
 # against live in a hidden block in that issue's body, so no state commit is
 # needed. Closing the issue is fine: the next run reads the state from the
