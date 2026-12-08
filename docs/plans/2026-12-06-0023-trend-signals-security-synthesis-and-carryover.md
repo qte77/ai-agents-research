@@ -29,10 +29,14 @@ and N205 with N207 in `#1319`). The same day's monitor issues were triaged in th
 newsletter (`#1323`), GitHub Trending (`#1324`), the bot outputs landed as signed commits (`#1325`) and the
 Microsoft 365 docs drift (`#1326`).
 
-**Next, in order:** N210's first run (a manual dispatch of `kalshi-watch` after its PR merges), then N175,
-which opens on 2026-12-12. N203 runs on the recommended approach (owner reply "proceed", 2026-12-08). Every
-other open row waits on the owner or on data: N199 (copies of the posts), N38 (the
-`SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
+**State on 2026-12-08:** N210 shipped in `#1332` (tier-3 review; its two blocking findings were fixed
+before the merge), and its first run, a manual dispatch, filed `#1333`: 250 series, 862 open markets, all
+of them kept in the state block. Also merged: the Microsoft 365 admin pages re-read (`#1328`), the media
+skills index row (`#1329`) and the 2026-12-08 rxiv triage landed as a signed commit (`#1331`).
+
+**Next, in order:** N203, which runs on the recommended approach (owner reply "proceed", 2026-12-08), then
+N175, which opens on 2026-12-12. Every other open row waits on the owner or on data: N199 (copies of the
+posts), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
@@ -139,7 +143,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N207~~ | ~~Microsoft 365 competitors: where Google Workspace, AWS, Zoho, Proton, Infomaniak kSuite, Nextcloud, OpenCloud, ownCloud and EU suites overlap with Microsoft 365 and Copilot (owner 2026-12-07)~~ | agent | Shipped in #1319 (2026-12-07): overlap matrix in the same section (Microsoft 365 reference row, Google Workspace, Zoho, Proton, Infomaniak kSuite, Nextcloud, OpenCloud, ownCloud, openDesk, La Suite); AWS not a row (WorkMail end of support 2027-03-31; AWS Quick is no mail suite) |
 | ~~N208~~ | ~~Fold in the peer session's Microsoft 365 configuration-tool findings: Maester Cloud, Microsoft365DSC 2.x and TCM, broader posture tools (owner 2026-12-07)~~ | agent | Shipped in #1314 (2026-12-07): `microsoft-agent-stack-analysis.md` § Checking agent configuration, each fact re-read first-party (`gh api`, READMEs, maester.cloud); unchecked vendors left out |
 | ~~N209~~ | ~~Standing rule for paywalled standards: catalogue page, first-party crosswalks marked with their draft numbering, controls by topic (owner "do recoms" 2026-12-07)~~ | agent | Shipped in #1316 (2026-12-07): CONTRIBUTING § Source Citation Rules |
-| N210 | Kalshi AI-market watch: a weekly read of the public market-data API for the AI contracts in `ai-trend-signals-landscape.md`, filing an issue (design in § N210 design) | agent (built with tests on 2026-12-08; first run after merge) | The monitor ships with tests and its first run files an issue with settlement sources from the API record |
+| ~~N210~~ | ~~Kalshi AI-market watch: a weekly read of the public market-data API for the AI contracts in `ai-trend-signals-landscape.md`, filing an issue (design in § N210 design)~~ | agent | Shipped in #1332 (2026-12-08) with 23 module tests; the first run, dispatched by hand, filed `#1333` with settlement sources from the API record |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
