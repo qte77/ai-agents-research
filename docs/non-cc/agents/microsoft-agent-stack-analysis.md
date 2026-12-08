@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -81,8 +81,12 @@ source. Rows marked with a read date add a fact from that page.
   where Claude Code is a supported client ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)).
 - **How third-party platforms reach it:** connected platforms sync agents from Bedrock, Vertex AI,
   Agentforce, Databricks Genie, Claude Managed Agents (preview), Oracle and Snowflake, read-only
-  and by manual sync only. Discovery of local agents such as Claude Code through Defender and
-  Intune was announced at GA as coming, not shipped on 2026-05-01
+  and by manual sync only. Local agents on Windows and macOS come in separately, through Defender
+  for Endpoint, which lists Claude Code; the Claude Code extension for VS Code on macOS is
+  preview. Discovery "is generally available on supported Windows and macOS
+  devices, except for the preview scenarios identified in this section", such as Windows Subsystem
+  for Linux, per Microsoft's support matrix (ms.date 2026-11-12, read 2026-12-08)
+  [defender-agent-matrix]. The GA blog of 2026-05-01 had listed Claude Code as coming
   ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)).
 - **What it does:** one registry and one set of lifecycle actions (approve, block, delete, pin,
   reassign owner) across agent types; observability, with observability data kept 30 days; a
@@ -96,6 +100,23 @@ source. Rows marked with a read date add a fact from that page.
   honours EU Data Boundary commitments, without Advanced Data Residency ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)).
   It does not cover SharePoint skills, which have no registry entry or Entra identity
   ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)).
+- **What Defender adds:** "When you enable an Agent 365 license, Microsoft Defender integrates with
+  Agent 365 to secure all managed agents, including local AI agents on supported endpoints". For
+  tool calls of Agent 365 agents that use Work IQ MCP or customer MCP tools onboarded to Agent 365,
+  "The default rule audits activity, while custom rules can block matching actions before they
+  execute"; that page gives no preview or GA label (read 2026-12-08) [defender-ai]. The support
+  matrix labels runtime protection for local agents on Windows as preview [defender-agent-matrix]. Inventory queries use the `AgentsInfo` table, which replaces `AIAgentsInfo`; in
+  GCC, discovery and inventory are supported but agent risk assessment is not (read 2026-12-08)
+  [defender-agent-inventory].
+- **Admin policies and tools:** policy templates "bundle predefined policies and protections from
+  Microsoft Entra, Purview, SharePoint Online, and Defender", but "Agent 365 policy templates
+  support only new agent activation", so they do not reach agents already approved, and
+  "Scenarios for AI templates are in preview and available only for Frontier tenants" (ms.date
+  2026-07-08, read 2026-12-08) [a365-policy-template]. The Tools page lists plugins, skills, MCP
+  servers and connectors with block and unblock actions; "An approval or block doesn't
+  necessarily apply across all products or connected components", and "Blocking a plugin doesn't
+  block associated MCP servers or connectors that other plugins use" (ms.date 2026-11-06, read
+  2026-12-08) [a365-tools]. It does not mention SharePoint skills.
 
 ## Microsoft agent estate (2026-12-03)
 
@@ -447,7 +468,9 @@ them for agent-specific tests. Repository facts from `gh api` (2026-12-07), scop
 ## Licences (2026-11-18)
 
 What a tenant needs, from Microsoft's pages as of 2026-11-18. Microsoft's licence pages call the
-product "Microsoft Copilot"; this doc keeps "Microsoft 365 Copilot". Both Learn pages warn that
+product "Microsoft Copilot"; this doc keeps "Microsoft 365 Copilot". In the apps, users see a
+label of "Copilot Chat (Basic)", "M365 Copilot (Basic)" or "M365 Copilot (Premium)" under their
+name, per [copilot-chat-labels] (read 2026-12-08). Both Learn pages warn that
 licensing availability and terms can change, so confirm in the Product Terms before buying.
 
 | Licence | What it gives for agents | Source |
@@ -472,10 +495,17 @@ licensing availability and terms can change, so confirm in the Product Terms bef
   management rules, agent and plugin access, user access, sharing) but names no role
   [a365-agent-settings].
 - **Navigation aids, not sources:** [M365 Maps][m365maps] is a licensing-diagram and
-  feature-matrix site by Aaron Dinnage (page dated August 2026, read 2026-11-18; it does not say
-  whether it is Microsoft-affiliated). [MSPortals.io][msportals] is a community-run index of
-  Microsoft admin and other portals (974 listed on 2026-11-18; no operator named, corrections via
-  its GitHub repository). Neither was used for any fact above; every licence statement rests on a
+  feature-matrix site by Aaron Dinnage (page dated August 2026, read 2026-11-18). Its
+  [guide][m365maps-guide] says "This site does not represent Microsoft, and no warranty is given
+  or implied" and that it runs as an Azure Static Web App; its [change log][m365maps-changes] is
+  grouped by month (both read 2026-12-08). The guide links no source repository, and a GitHub
+  repository search for "m365maps" found none for the current site. An older repository of the
+  licensing diagrams, `ksagala/Licensing` (created 2019, last pushed 2023, its homepage a
+  LinkedIn article by Dinnage), has no licence file, so link to the diagrams, never copy them.
+  [MSPortals.io][msportals] is an index of Microsoft admin and other portals (974 listed on
+  2026-11-18), set up and owned by Adam Fowler; its About page says it "is not owned or endorsed
+  by Microsoft in any way", and corrections go through its GitHub repository, which has no
+  licence file (read 2026-12-08). Neither was used for any fact above; every licence statement rests on a
   Microsoft page.
 
 ## Cross-References
@@ -585,6 +615,14 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [e7-m365-blog]: https://www.microsoft.com/en-us/microsoft-365/blog/2026/03/09/powering-frontier-transformation-with-copilot-and-agents/
 [a365-agent-settings]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings
 [m365maps]: https://m365maps.com/
+[m365maps-guide]: https://m365maps.com/guide.htm
+[m365maps-changes]: https://m365maps.com/changes.htm
+[defender-agent-matrix]: https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix
+[defender-ai]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/defender-security-for-ai
+[defender-agent-inventory]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory
+[a365-policy-template]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/policy-template
+[a365-tools]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview
+[copilot-chat-labels]: https://support.microsoft.com/microsoft-365-copilot/how-copilot-chat-works-with-and-without-a-microsoft-365-copilot-license
 [msportals]: https://msportals.io/
 [frontier-app-builder]: https://support.microsoft.com/en-us/microsoft-365-copilot/build-apps-with-microsoft-365-copilot-frontier
 [foundry-overview]: https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry
