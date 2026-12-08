@@ -36,6 +36,13 @@ skills index row (`#1329`) and the 2026-12-08 rxiv triage landed as a signed com
 
 N203 ships on the recommended approach (owner reply "proceed", 2026-12-08).
 
+Later on 2026-12-08 the owner's eight-item request and link batches shipped: N203 (`#1335`), N211
+(`#1336`), N212 (`#1337`), the Kalshi baseline guard (`#1338`), N213 (`#1339`), N214 (`#1340`), N215
+(`#1341`), N216 (`#1342`) and N217 (this PR). Two owner questions are open, each with a default: widen
+the GitHub Trending monitor beyond topic search with keyword queries and a star floor (default yes), and
+keep dated snapshots of monitored sources in a separate data repository (default; the alternatives are
+run artifacts, which expire, or release assets).
+
 **Next, in order:** N175, which opens on 2026-12-12. Every other open row waits on the owner or on data:
 N199 (copies of the posts), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold
 data).
