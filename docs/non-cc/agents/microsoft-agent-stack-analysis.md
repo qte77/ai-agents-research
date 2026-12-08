@@ -81,8 +81,9 @@ source. Rows marked with a read date add a fact from that page.
   where Claude Code is a supported client ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)).
 - **How third-party platforms reach it:** connected platforms sync agents from Bedrock, Vertex AI,
   Agentforce, Databricks Genie, Claude Managed Agents (preview), Oracle and Snowflake, read-only
-  and by manual sync only. Local agents, Claude Code among them, are discovered by Defender for
-  Endpoint on Windows and macOS. Discovery "is generally available on supported Windows and macOS
+  and by manual sync only. Local agents on Windows and macOS come in separately, through Defender
+  for Endpoint, which lists Claude Code; the Claude Code extension for VS Code on macOS is
+  preview. Discovery "is generally available on supported Windows and macOS
   devices, except for the preview scenarios identified in this section", such as Windows Subsystem
   for Linux, per Microsoft's support matrix (ms.date 2026-11-12, read 2026-12-08)
   [defender-agent-matrix]. The GA blog of 2026-05-01 had listed Claude Code as coming
@@ -101,9 +102,10 @@ source. Rows marked with a read date add a fact from that page.
   ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)).
 - **What Defender adds:** "When you enable an Agent 365 license, Microsoft Defender integrates with
   Agent 365 to secure all managed agents, including local AI agents on supported endpoints". For
-  agent tool calls, "The default rule audits activity, while custom rules can block matching
-  actions before they execute"; the page gives no preview or GA label (read 2026-12-08)
-  [defender-ai]. Inventory queries use the `AgentsInfo` table, which replaces `AIAgentsInfo`; in
+  tool calls of Agent 365 agents that use Work IQ MCP or customer MCP tools onboarded to Agent 365,
+  "The default rule audits activity, while custom rules can block matching actions before they
+  execute"; that page gives no preview or GA label (read 2026-12-08) [defender-ai]. The support
+  matrix labels runtime protection for local agents on Windows as preview [defender-agent-matrix]. Inventory queries use the `AgentsInfo` table, which replaces `AIAgentsInfo`; in
   GCC, discovery and inventory are supported but agent risk assessment is not (read 2026-12-08)
   [defender-agent-inventory].
 - **Admin policies and tools:** policy templates "bundle predefined policies and protections from
@@ -495,12 +497,15 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 - **Navigation aids, not sources:** [M365 Maps][m365maps] is a licensing-diagram and
   feature-matrix site by Aaron Dinnage (page dated August 2026, read 2026-11-18). Its
   [guide][m365maps-guide] says "This site does not represent Microsoft, and no warranty is given
-  or implied" and that it runs as an Azure Static Web App; a [change log][m365maps-changes] dates
-  each update (both read 2026-12-08). No public source repository of the current site was found;
-  older GitHub copies of its diagrams (`ksagala/Licensing` and its forks) have no licence file, so
-  link to the diagrams, never copy them. [MSPortals.io][msportals] is a community-run index of
-  Microsoft admin and other portals (974 listed on 2026-11-18; no operator named, corrections via
-  its GitHub repository). Neither was used for any fact above; every licence statement rests on a
+  or implied" and that it runs as an Azure Static Web App; its [change log][m365maps-changes] is
+  grouped by month (both read 2026-12-08). The guide links no source repository, and a GitHub
+  repository search for "m365maps" found none for the current site. An older repository of the
+  licensing diagrams, `ksagala/Licensing` (created 2019, last pushed 2023, its homepage a
+  LinkedIn article by Dinnage), has no licence file, so link to the diagrams, never copy them.
+  [MSPortals.io][msportals] is an index of Microsoft admin and other portals (974 listed on
+  2026-11-18), set up and owned by Adam Fowler; its About page says it "is not owned or endorsed
+  by Microsoft in any way", and corrections go through its GitHub repository, which has no
+  licence file (read 2026-12-08). Neither was used for any fact above; every licence statement rests on a
   Microsoft page.
 
 ## Cross-References

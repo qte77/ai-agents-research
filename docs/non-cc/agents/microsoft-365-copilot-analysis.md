@@ -905,7 +905,7 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Roadmap feed 559800][rm-sp-custom-skills] | Copilot in SharePoint custom-skills preview/GA timing |
 | [Microsoft 365 Copilot pricing — Enterprise][m365-copilot-pricing] | Pricing pointer only, no figures reproduced |
 | [Microsoft 365 Copilot pricing — Copilot Studio][copilot-studio-pricing] | Pricing pointer only, no figures reproduced |
-| [Microsoft Agent 365][agent365-pricing] | Pricing pointer; E7 (No Teams) $90.45 figure only (read 2026-12-03) |
+| [Microsoft Agent 365][agent365-pricing] | Pricing pointer (read 2026-12-03) |
 | [Work IQ general availability][work-iq-ga] | GA date, licensing model, "illustrative"-labelled pricing examples |
 | [Power Automate pricing][power-automate-pricing] | Pricing pointer only, no figures reproduced |
 | [Claude pricing][claude-pricing] | Pricing pointer only, no figures reproduced |
