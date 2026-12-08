@@ -1,0 +1,1 @@
+- **GitHub trending monitor widened to keywords** (N218): `gh-trending-monitor` now also searches the repo name and description for `agent`, `llm`, `mcp` and `claude`, so repos that set no topics are caught; 18 searches a run, and reports, warnings and entry bars name each source by its search qualifier.
