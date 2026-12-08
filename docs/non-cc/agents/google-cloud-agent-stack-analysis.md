@@ -2,7 +2,7 @@
 title: Google Cloud Agent Stack Analysis — Gemini Enterprise Agent Platform, ADK, Gemini Enterprise
 purpose: First-party read of what Google Cloud ships for business and developer agents (platform, runtime, identity, gateway, registry, IAM roles, editions, regions), with Claude availability; no prices.
 created: 2026-11-20
-updated: 2026-12-03
+updated: 2026-12-08
 validated_links_on: 2026-11-20
 status: assess
 ---
@@ -150,6 +150,9 @@ processing follows the model endpoint's location.
 - [aws-agent-stack-analysis.md](aws-agent-stack-analysis.md),
   [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md) — sibling cloud stacks.
 - [data-platforms-lakehouse-landscape.md][data-platforms] — data platforms, not covered here.
+- Vendor diagrams (navigation aid; no fact in this doc rests on it): Google Cloud Architecture Center [agentic AI architecture guides][gc-arch-agentic],
+  including [Choose a design pattern for your agentic AI system][gc-arch-patterns] with a diagram per pattern
+  (last reviewed 2026-11-13, read 2026-12-08).
 
 [overview]: https://docs.cloud.google.com/gemini-enterprise-agent-platform/overview
 [names]: https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes
@@ -171,3 +174,5 @@ processing follows the model endpoint's location.
 [registries]: ../frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared
 [cc-vertex]: ../../cc-native/configuration/CC-model-provider-configuration.md#google-vertex-ai
 [data-platforms]: ../infrastructure/data-platforms-lakehouse-landscape.md
+[gc-arch-agentic]: https://docs.cloud.google.com/architecture/agentic-ai-overview
+[gc-arch-patterns]: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system

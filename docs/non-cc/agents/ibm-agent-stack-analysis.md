@@ -2,7 +2,7 @@
 title: IBM Agent Stack Analysis — watsonx Orchestrate, its Agent Development Kit and IBM Bob
 purpose: First-party fact-check of IBM's agent stack (watsonx Orchestrate, ADK, MCP/A2A, models incl. Claude, identity, licences, regions) and IBM Bob, its coding agent, with list prices.
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-12-08
 validated_links_on: 2026-11-20
 status: assess
 ---
@@ -161,6 +161,8 @@ customer figures quoted on the product page (testimonials, not evidence).
   agent type Orchestrate can integrate
 - [agentic-enterprise-os-landscape.md][registries] — agent registries compared
 - [data-platforms-lakehouse-landscape.md][data-platforms] — data platforms (linked only)
+- Vendor diagrams (navigation aid; no fact in this doc rests on it): IBM Architecture Center [An IBM Guide to Agentic AI Systems][ibm-arch-agentic],
+  a pattern with an IBM product mapping; updated 2025-02-21, so product names may predate this doc (read 2026-12-08).
 
 ## Sources
 
@@ -207,3 +209,4 @@ customer figures quoted on the product page (testimonials, not evidence).
 [bob-models]: https://bob.ibm.com/docs/ide/enterprise/on-premises/model-gateway/supported-models
 [bob-sep]: https://bob.ibm.com/blog/september-2026-release/
 [bob-news]: https://newsroom.ibm.com/2026-04-28-introducing-ibm-bob-ai-development-partner-that-takes-enterprises-from-ai-assisted-coding-to-production-ready-software
+[ibm-arch-agentic]: https://www.ibm.com/think/architectures/patterns/agentic-ai

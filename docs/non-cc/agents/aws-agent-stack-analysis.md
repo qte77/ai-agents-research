@@ -2,7 +2,7 @@
 title: AWS Agent Stack Analysis — Bedrock AgentCore, Agents Classic, Quick
 purpose: First-party read of what AWS ships for business and developer agents (services, least-privilege IAM, identity, licences, regions, release status), with Claude availability; no prices.
 created: 2026-11-20
-updated: 2026-12-04
+updated: 2026-12-08
 validated_links_on: 2026-11-20
 status: assess
 ---
@@ -169,6 +169,8 @@ five-region count at GA has grown). Check the table for the exact region before 
 - [microsoft-agent-stack-analysis.md](microsoft-agent-stack-analysis.md) and
   [salesforce-agentforce-analysis.md](salesforce-agentforce-analysis.md) — sibling enterprise stacks.
 - [data-platforms-lakehouse-landscape.md][data-platforms] — data platforms, not covered here.
+- Vendor diagrams (navigation aid; no fact in this doc rests on it): AWS Prescriptive Guidance [Agentic AI patterns and workflows on AWS][aws-pg-agentic],
+  agent and workflow patterns mapped to AWS services (read 2026-12-08).
 
 [ac-overview]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
 [ac-ga]: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
@@ -199,3 +201,4 @@ five-region count at GA has grown). Check the table for the exact region before 
 [data-platforms]: ../infrastructure/data-platforms-lakehouse-landscape.md
 [awsemu-gh]: https://github.com/aws/aws-emulator
 [awsemu-rel]: https://github.com/aws/aws-emulator/releases
+[aws-pg-agentic]: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/introduction.html
