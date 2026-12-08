@@ -34,9 +34,11 @@ before the merge), and its first run, a manual dispatch, filed `#1333`: 250 seri
 of them kept in the state block. Also merged: the Microsoft 365 admin pages re-read (`#1328`), the media
 skills index row (`#1329`) and the 2026-12-08 rxiv triage landed as a signed commit (`#1331`).
 
-**Next, in order:** N203, which runs on the recommended approach (owner reply "proceed", 2026-12-08), then
-N175, which opens on 2026-12-12. Every other open row waits on the owner or on data: N199 (copies of the
-posts), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
+N203 ships on the recommended approach (owner reply "proceed", 2026-12-08).
+
+**Next, in order:** N175, which opens on 2026-12-12. Every other open row waits on the owner or on data:
+N199 (copies of the posts), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold
+data).
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
@@ -136,7 +138,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N200~~ | ~~Microsoft 365 security tooling: Maester (`maester.dev`, `maester.cloud`, `maester365/maester`), Microsoft365DSC (`microsoft365dsc.com`, `Microsoft365DSC/Microsoft365DSC`) and `securigeek/M365-Investigation-Toolkit` (owner links 2026-12-07)~~ | agent | Shipped in #1307 (2026-12-07): Maester and Microsoft365DSC in a new section of the Microsoft agent stack analysis, facts from each site, README, LICENSE and `gh api`; M365-Investigation-Toolkit under Not included (pruning rule) |
 | ~~N202~~ | ~~Basalt (`jesdga95/basalt`, MIT), owner link 2026-12-07~~ | agent | Shipped in #1311 (2026-12-07): a bullet in `kv-cache-serving-landscape.md` § Edge MoE serving with state reuse, with Strata (the project it forks); no speed figures used |
 | ~~N201~~ | ~~OpenWorker (`andrewyng/openworker`, MIT), owner link 2026-12-07~~ | agent | Shipped in #1310 (2026-12-07): new `docs/non-cc/agents/openworker-analysis.md` from the README, LICENSE and `gh api`; index and hub rows |
-| N203 | AI-assisted infrastructure: monitoring, infrastructure-as-code (Terraform, Ansible, Bicep) and hypervisor or hosting (Hetzner, OVHcloud and similar) MCP servers and agent integrations, starting from Netdata (owner 2026-12-07) | agent | Approach agreed with the owner; official or most-adopted integrations read first-party and placed |
+| ~~N203~~ | ~~AI-assisted infrastructure: monitoring, infrastructure-as-code (Terraform, Ansible, Bicep) and hypervisor or hosting (Hetzner, OVHcloud and similar) MCP servers and agent integrations, starting from Netdata (owner 2026-12-07)~~ | agent | Shipped in this PR (2026-12-08): a section in `CC-business-api-integrations.md` with twelve rows (vendor servers read first-party, community servers only where no vendor server was found: Hetzner, Proxmox, VMware), three falsifier passes, and a `plugins` hub row |
 | ~~N204~~ | ~~Agent runtimes and durable execution: strengthen with Restate (`restate.dev`, `restatedev/restate`) and a current comparison of the widely adopted runtimes (owner 2026-12-07)~~ | agent | Shipped in #1315 (2026-12-07): `workflow-frameworks-landscape.md` § Durable execution, a 12-runtime comparison (license, hosting, durability model, agent frameworks named, human-in-the-loop wait, billing unit) from each vendor's docs and `gh api`; `_topics/long-running.md` row |
 | ~~N205~~ | ~~AI assistants in self-hosted collaboration suites: Nextcloud Assistant and AI as a Service, OpenCloud, ownCloud; owner links include two third-party comparisons (owner 2026-12-07)~~ | agent | Shipped in #1319 (2026-12-07): agentic-enterprise-os-landscape § Microsoft 365 alternatives and their AI assistants, self-hosted suites subsection (Nextcloud Assistant, Context Agent, AI as a Service backends; OpenCloud and ownCloud: no assistant found, MCP bridges); nextcloud.com and owncloud.com unreachable, prices marked not read |
 | ~~N206~~ | ~~Smaller cloud vendors as AWS, GCP and Azure replacements for AI work: re-check Infomaniak, add OVHcloud, Scaleway, IONOS, STACKIT, Hetzner (models, prices, OpenAI-compatible APIs, data location claims) (owner 2026-12-07)~~ | agent | Shipped in #1318 (2026-12-07): CC-model-provider-configuration § EU-hosted OpenAI-compatible inference providers (OVHcloud, Scaleway, IONOS, STACKIT, Hetzner; Infomaniak re-read, unchanged); Mistral left out (no per-model price table); certification detail and OVHcloud AI Agents (Labs) left as routing notes |
