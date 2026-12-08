@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents and harnesses compared from their own docs: input, media processing, configuration and policy, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -396,6 +396,11 @@ pages and repository files on 2026-12-02; nothing was run.
   integration (a status hook and session workgroup), which are not compared here.
 - **Warp prices.** The pricing page lists plans Free, Build, Max, Business and Enterprise
   ([pricing][warp-price], read 2026-12-02); it shows two unlabelled sets of Build, Max and Business prices, so none are quoted here.
+- **Stale but widely adopted: Plandex.** [Plandex][plandex-repo] is an MIT-licensed terminal coding agent
+  (CLI plus a server you can self-host) with 15,934 stars; the last push was 2025-10-03 and the latest
+  release is v2.2.1 (cli and server tags) on 2025-07-16 (`gh api` read 2026-12-08). Its README says Plandex
+  Cloud is "Winding down as of 10/3/2025" and no longer accepts new users; that is the hosted service, and
+  the README does not say the project is archived (the repo is not).
 - **How candidates were found.** Warp, Wave and iTerm2 came from the gap survey; a web search for
   terminal emulators with a built-in agent surfaced the small projects in the next table. Ghostty's docs
   index lists no AI feature and was left out; kitty's `kittens` directory has no AI kitten (`gh api`,
@@ -435,10 +440,10 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| con (`nowledge-co/con-terminal`) | Criterion 3: terminal with an agent panel; 651 stars (`gh api`) and no named independent users found | 2026-12-02 | [repo][con-repo] |
-| uniTerm (`itsharex/uniterm`) | Criterion 3: terminal with an autonomous agent; 0 stars (`gh api`) | 2026-12-02 | [repo][uniterm-repo] |
-| KAi (`Omodaka9375/kai`) | Criterion 3: AI-native terminal; 6 stars (`gh api`) | 2026-12-02 | [repo][kai-repo] |
-| Open Terminal Agent (`yujieco/open-terminal-agent`) | Criterion 3: terminal agent with an approval gate; 0 stars (`gh api`); its README says "phase 2 in progress"; first releases v0.2.0 and v0.2.1 on 2026-11-25 | 2026-12-02 | [repo][ota-repo] |
+| con (`nowledge-co/con-terminal`) | Criterion 3: terminal with an agent panel; 651 stars (`gh api` 2026-12-08), latest release v0.1.0-beta.213 (2026-12-08), and no named independent users found. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][con-repo] |
+| uniTerm (`itsharex/uniterm`) | Criterion 3: terminal with an autonomous agent; 0 stars, no release, last push 2026-11-25 (`gh api` 2026-12-08). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][uniterm-repo] |
+| KAi (`Omodaka9375/kai`) | Criterion 3: AI-native terminal; 6 stars, latest release v3.6.7 (2026-12-07) (`gh api` 2026-12-08). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][kai-repo] |
+| Open Terminal Agent (`yujieco/open-terminal-agent`) | Criterion 3: terminal agent with an approval gate; 0 stars (`gh api` 2026-12-08); its README says "phase 2 in progress"; first releases v0.2.0 and v0.2.1 on 2026-11-25. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][ota-repo] |
 
 ## Sources
 
@@ -599,6 +604,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [warpdotdev/warp][warp-repo] | Licence split, stars, release |
 | [Wave AI docs][wave-ai], [waveterm repo][wave-repo] | Approval, providers, BYOK, beta status; licence, stars, release |
 | [iTerm2 documentation][it2-docs], [iTerm2 repo][it2-repo] | AI plugin, consent, toggles, key storage; licence, stars |
+| [Plandex][plandex-repo] | Stale-line facts: stars, push, release, README on cloud wind-down (read 2026-12-08) |
 | [con][con-repo], [uniTerm][uniterm-repo], [KAi][kai-repo], [Open Terminal Agent][ota-repo] | Candidates failing the adoption bar |
 | [Stack Overflow Developer Survey 2023: AI][so-2023] | AI usage, Copilot, Tabnine, CodeWhisperer shares (read 2026-11-29) |
 | [Stack Overflow Developer Survey 2024: AI][so-2024] | Usage, sentiment, accuracy trust (read 2026-11-29) |
@@ -800,4 +806,5 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [con-repo]: https://github.com/nowledge-co/con-terminal
 [uniterm-repo]: https://github.com/itsharex/uniterm
 [kai-repo]: https://github.com/Omodaka9375/kai
+[plandex-repo]: https://github.com/plandex-ai/plandex
 [ota-repo]: https://github.com/yujieco/open-terminal-agent
