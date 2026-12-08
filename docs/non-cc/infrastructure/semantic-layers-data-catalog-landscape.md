@@ -3,7 +3,7 @@ title: Semantic Layers & Data Catalogs — Agentic Data Access Landscape
 source: https://docs.cube.dev/docs/integrations/mcp-server
 purpose: "The semantic-layer and data-catalog substrate that grounds agentic data access: what each tool exposes to an agent and how it relates to agent-native context layers. Verified 2026-06-22."
 created: 2026-06-22
-updated: 2026-12-03
+updated: 2026-12-08
 validated_links_on: 2026-11-27
 status: assess
 ---
@@ -214,8 +214,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | OaK (arXiv:2608.22974, "Toward Effective and Reliable LLM Agents via Dynamic Ontology") | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link, and a GitHub search on 2026-10-06 found none (oaklib, the Ontology Access Kit, is an unrelated library that shares the name) | 2026-11-22 | [paper][oak-paper] |
 | SciToolAgent-Evo (arXiv:2607.28692) | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link. A same-named repo, HICAI-ZJU/SciToolAgent (434 stars, MIT, last push 2025-08-26), is not stated to be this paper's code | 2026-11-22 | [paper][scitoolagent-paper] |
 | Evo-DKD (arXiv:2507.21438) | Criterion 1: no usable artifact; arXiv HTML read 2026-11-22 shows no code link, and the authors say the dual decoder was only simulated with prompts | 2026-11-22 | [paper][evodkd-paper] |
-| Ontolith (ontolith/ontolith; Python SDK for governed, bitemporal knowledge bases where agents propose and humans review, with an MCP interface in `src/ontolith/interfaces/mcp.py`) | Criterion 3: 14 stars, far below the 1,000-star bar, Apache-2.0, v1.2.1 released 2026-11-09, created 2026-06-24 (`gh api` 2026-12-03); no named users or measured result found in the repo metadata | 2026-12-03 | [repo][ontolith] |
-| SLayer (MotleyAI; embeddable semantic layer with expression queries and MCP/API use) | Criterion 3: 360 stars, MIT, v2.2.0 released 2026-12-02 (`gh api` 2026-12-03); below the 1,000-star bar, no standards body or measured benefit read | 2026-12-03 | [repo][slayer] |
+| Ontolith (ontolith/ontolith; Python SDK for governed, bitemporal knowledge bases where agents propose and humans review, with an MCP interface in `src/ontolith/interfaces/mcp.py`) | Criterion 3: 14 stars (15 on 2026-12-08), far below the 1,000-star bar, Apache-2.0, v1.2.1 released 2026-11-09, created 2026-06-24 (`gh api` 2026-12-03); no named users or measured result found in the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | [repo][ontolith] |
+| SLayer (MotleyAI; embeddable semantic layer with expression queries and MCP/API use) | Criterion 3: 360 stars (366 on 2026-12-08), MIT, v2.2.0 released 2026-12-02 (`gh api` 2026-12-03); below the 1,000-star bar, no standards body or measured benefit read. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | [repo][slayer] |
 | Auto Ontology MCP (gogoymh) | Third-party port of NVIDIA Auto Ontology (the NVIDIA original stays above); 518 stars, below the adoption bar | 2026-11-21 | [repo][auto-ontology-mcp] |
 
 ## Sources

@@ -146,8 +146,8 @@ Read first-party but dropped: ISC2 (the AI security certification page returned 
 Machine Learning Engineer page (its text had no agent content), the GIAC GAIPS detail page (not readable; the GAIPT row
 above rests on the catalogue text only). The AWS AI Business Strategist, Google Generative AI Leader, KAIA and CKIE
 credentials, left out on a first read on 2026-12-08, were re-read the same day and are now rows above with their status.
-Oracle's OCI Generative AI Professional (1Z0-1127-25) page timed out on two tries on 2026-12-08; search snippets suggest an
-agent-related domain, but they are not a page read, so it stays out until the page can be read. Not read first-party and therefore left out: EC-Council, PMI-CPMAI, Snowflake, IBM. The GIAC and
+Oracle's OCI Generative AI Professional (1Z0-1127-25) page timed out on two tries on 2026-12-08 and again on a third try the same day; search snippets suggest an
+agent-related domain, but they are not a page read, so it stays out. Reassess: the issuer page readable. Not assessed: EC-Council and PMI-CPMAI (issuer pages returned 403 on 2026-12-08), IBM (its training page loaded on 2026-12-08 but listed no AI or agentic certification) and Snowflake (its certification page loaded on 2026-12-08 and lists SnowPro Specialty Gen AI, AI Governance & Security and Advanced MLOps Engineer, but their agent content was not read). The GIAC and
 Linux Foundation catalogues were read in part only.
 
 Tracking changes: of the issuers here, only Microsoft documents a machine-readable catalogue, the
