@@ -2,7 +2,7 @@
 title: Salesforce Agentforce 360 Analysis — Claude on Bedrock, Agentforce Registry, Agent Script, Pricing
 purpose: "First-party fact-check of Salesforce Agentforce 360 against Salesforce's own docs, press releases and rate card: platform scope, Claude via Bedrock, registry, pricing, data masking, licences, roles."
 created: 2026-11-12
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -679,6 +679,9 @@ four as background context, not as verified facts of this analysis.
   here, the EU Data Boundary there). Copilotforce and Microsoft's own Salesforce connectors are placed in the
   [Salesforce CRM vs. Copilotforce](#salesforce-crm-vs-copilotforce-vs-microsofts-own-salesforce-connections) table; the Microsoft-side
   agent stack is in its [Microsoft agent stack](microsoft-agent-stack-analysis.md) section.
+- Vendor diagrams (navigation aid; no fact in this doc rests on it): the Salesforce Architects [reference diagrams gallery][sf-arch-diagrams] (Agentforce
+  system landscape, release plan and roadmap among them) and the [Enterprise Agentic Architecture and Design
+  Patterns][sf-arch-agentic] guide (read 2026-12-08).
 
 ## Sources
 
@@ -787,3 +790,5 @@ four as background context, not as verified facts of this analysis.
 [adlc]: https://architect.salesforce.com/fundamentals/agent-development-lifecycle
 [claude-in-claude]: https://claude.com/resources/articles/salesforce-in-claude
 [polyfetch]: https://github.com/qte77/polyfetch-scrape
+[sf-arch-diagrams]: https://architect.salesforce.com/diagrams
+[sf-arch-agentic]: https://architect.salesforce.com/fundamentals/enterprise-agentic-architecture
