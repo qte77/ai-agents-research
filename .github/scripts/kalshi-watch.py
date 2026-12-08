@@ -9,12 +9,18 @@ read from the monitor's issue body and the new ones are appended to the report
 as a hidden block, so the state travels with the issue. Pure logic lives in
 lib/kalshi_watch.py. The API needs no key, so no credential is sent.
 
+A run less than MIN_BASELINE_DAYS after the stored baseline (for example a manual
+run the day after the scheduled one) reports against it but keeps it, so the next
+weekly run still compares a week of moves; --force replaces it anyway. The workflow
+passes --force on scheduled runs, so only manual runs keep a baseline.
+
 Usage:
-    python kalshi-watch.py --prev-body PATH --report PATH
+    python kalshi-watch.py --prev-body PATH --report PATH [--force]
 
 Exit codes:
     0 = report written; no price moves and no new markets (or first run)
-    1 = report written with price moves and/or new markets
+    1 = report written with price moves and/or new markets (a run that keeps the
+        baseline repeats them, and exits 1 again)
     2 = API error, rate limit after retries, no AI series or no open markets
         (fails the run)
 """
@@ -32,12 +38,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 from lib.gh_trending import ISSUE_BODY_LIMIT
 from lib.kalshi_watch import (
     CATEGORIES,
+    MIN_BASELINE_DAYS,
     STATE_MAX_CHARS,
     compute_moves,
     decode_state,
-    encode_state,
+    keeps_baseline,
     market_row,
     new_markets,
+    next_state_block,
     render_report,
     select_series,
 )
@@ -97,6 +105,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--prev-body", type=Path, required=True, help="previous issue body (may be empty)")
     parser.add_argument("--report", type=Path, required=True, help="where to write the markdown report")
+    parser.add_argument("--force", action="store_true",
+                        help=f"replace the baseline even if it is under {MIN_BASELINE_DAYS} days old")
     args = parser.parse_args()
 
     today = datetime.now(UTC).date()
@@ -141,21 +151,26 @@ def main() -> int:
     previous = state["prices"] if state else None
     moves = compute_moves(prices, previous) if previous is not None else []
     new = new_markets(prices, previous)
+    keep = keeps_baseline(state, today, args.force)
+    if keep:
+        msg = (f"the baseline of {state['date']} is under {MIN_BASELINE_DAYS} days old, so it was kept for the "
+               "next weekly run (run with force to replace it)")
+        print(f"::notice::{msg}")
+        warnings.append(msg)
 
     report = render_report(today, series, rows, moves, new, state["date"] if state else None, warnings)
     budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
     if budget < 1000:
         fatal("::error::report leaves no room for the state block in the issue body")
-    block = encode_state(today, prices, volume, budget)
-    kept = len(decode_state(block)["prices"])
-    if kept < len(prices):
-        msg = (f"the state block holds {kept} of {len(prices)} markets (issue body limit); the least traded "
+    block, _, held, total = next_state_block(state, today, prices, volume, budget, args.force)
+    if held < total:
+        msg = (f"the state block holds {held} of {total} markets (issue body limit); the least traded "
                "were left out and may show as new markets next run")
         print(f"::warning::{msg}")
         report += f"\n- {msg}\n" if warnings else f"\n## Warnings\n\n- {msg}\n"
     args.report.write_text(report + "\n" + block + "\n", encoding="utf-8")
     print(f"series={len(series)} markets={len(rows)} moves={len(moves)} new={len(new)} "
-          f"baseline={state['date'] if state else 'none'}")
+          f"baseline={state['date'] if state else 'none'} kept={keep}")
     return 1 if (moves or new) else 0
 
 
