@@ -682,6 +682,12 @@ it is below the 1,000-star bar in the
 at the owner's request (2026-11-29) as a watch entry. Its deterministic-detector-plus-skill split is the
 useful pattern: the CI gate does not depend on a model.
 
+## DeadInternetStudios/100x-engineer-skill
+
+**Repo**: [DeadInternetStudios/100x-engineer-skill][x100] | **Stars**: 5,572 (`gh api` read 2026-12-08) | **License**: MIT (LICENSE via `gh api` 2026-12-08) | **Version**: v0.1.7 (2026-12-07)
+
+A long-running build skill for Claude Code, Codex, Cursor, OpenCode, Pi and Grok: it splits a task into small blocks, says it formally verifies each block, has a second model review code and screenshots in rounds, and writes a closing report from saved evidence (screenshots, test output, review findings). The README warns that "A normal run takes hours" and uses a good part of a subscription plan; its benchmark headline is still an empty placeholder (README read 2026-12-08). Adoption check: created 2026-11-23, 6 contributors, no measured benefit and no named users; it passes the pruning rule on stars only.
+
 ## UI and design skills
 
 Community skills that steer a coding agent's UI output away from generic, "AI-looking" pages. All rows were
@@ -729,6 +735,30 @@ pass the star, liveness and artifact tests, so the omission is scope, not the pr
 An Agent Skill plus a Model Context Protocol (MCP) server that gives a coding agent local FFmpeg video editing: the README states 41 typed tools (12 of them marked stable), a machine-readable `contract --json` from which the MCP tool list is derived, and a probe, edit, measure workflow so the agent checks its own output. It names Claude Code, Cursor and Codex as targets (`npx ffmpeg-skill setup` installs for each it finds) and says it needs no cloud and no API keys, only `ffmpeg` and Python (README, documented). Vendor claims: the "repository of the day" and star-rank badges are the repo's own embeds.
 
 **Adoption check (read 2026-12-07).** The repo is three months old (created 2026-09-03) and its star count grew fast, so stars are popularity, not proof of effect. Signals that fit organic growth: 1,153 forks, 26 contributors, 30 or more releases, 14 open issues, an OpenSSF Scorecard badge and a CI workflow in the README. No named independent users or measured benefit were found in the README (searched there only). It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity; treat the adoption as unproven beyond that.
+
+### Vincentwei1021/video-shotcraft
+
+**Repo**: [Vincentwei1021/video-shotcraft][shotcraft] | **Stars**: 25,861 (`gh api` read 2026-12-08) | **License**: Apache-2.0 (LICENSE file read 2026-12-08) | **Version**: release tag `showcase-media` (2026-09-01); last push 2026-12-05
+
+A skill that has the agent make a short product video: it captures the product's real pages, storyboards with a library of motion recipe cards (the README counts "124 cards / 150 shots"), animates in [Remotion](https://www.remotion.dev/), cuts to the beat, adds sound and renders an MP4. It installs as a Claude Code or Codex skill. The README says no API key is needed, but notes that Remotion carries its own licence under which "companies may need a paid license"; its sound-effect tools search and download from Freesound, whose clips carry their own credit terms (README read 2026-12-08). Adoption check: created 2026-07-19, 2,328 forks, 15 contributors; no named independent users or measured benefit in the README (searched there only).
+
+### JuneYaooo/rea-video
+
+**Repo**: [JuneYaooo/rea-video][reavideo] | **Stars**: 17,206 (`gh api` read 2026-12-08) | **License**: Apache-2.0 (LICENSE file read 2026-12-08) | **Version**: v0.1.0 (2026-11-11)
+
+The reverse direction: it analyses an existing video shot by shot, judges whether each shot was filmed, AI-generated or made in code, and writes a remake plan to a `VIDEO.md` file. It installs as a Claude Code or Codex plugin, or as a skill elsewhere, and runs a local Python CLI that needs FFmpeg; an optional video-capable model (Gemini or Doubao) is reached through that vendor's endpoint and key. The project's own evaluation, weighted by shot duration, gives 98.3% on its 15-video tuning set, 99.6% and 98.9% on two holdout sets of 9 and 7 videos, and 88.6% on 10 re-encoded WeChat videos with local tools only (99.6% on those with the vision model); shot boundaries reach "95% recall and 94% precision" on nine hand-labelled clips (README read 2026-12-08). These are small, self-built sets: a vendor-measured benefit, not an independent one. Adoption check: created 2026-10-29, 31 contributors.
+
+### lemomo-ai/lemo-opuscar
+
+**Repo**: [lemomo-ai/lemo-opuscar][lemoopuscar] | **Stars**: 27,108 (`gh api` read 2026-12-08) | **License**: mixed, per file (LICENSE file read 2026-12-08): code MIT; every Markdown file, which includes each style's `STYLE.md` and the skill's own instructions, CC BY-NC 4.0, plus a written permission to follow them for your own films, commercial ones included; demo films CC BY 4.0 | **Version**: v2.0.0 (2026-11-12)
+
+A Claude Code plugin with 99 film styles (repo description), each a `STYLE.md` the agent follows to build a short film entirely in code, with a demo film per style; the README says it is built for Claude and that other models may not reproduce the styles well. Licence note: since 2.0.0, putting the style docs into a paid product or service needs a written commercial licence; the README says the change followed the library being "repackaged and sold inside paid products" (README read 2026-12-08). Some demo narration uses online text-to-speech services. Adoption check: created 2026-09-26, 10 contributors; no named independent users in the README.
+
+### nexu-io/opengame
+
+**Repo**: [nexu-io/opengame][opengame] | **Stars**: 6,245 (`gh api` read 2026-12-08) | **License**: Apache-2.0 (LICENSE via `gh api` 2026-12-08) | **Version**: no GitHub releases; last push 2026-12-08
+
+A game-making stack for coding agents (not the OpenGameEval benchmark in the October paper list): a skill plus a local studio app with 25 playable templates, MCP tools and a model gateway for generated art and audio, with publishing to game platforms. The README lists Claude Code, Codex, Cursor and Gemini CLI among "22 supported local agents" and works with your own model keys; the README says the local stack charges no subscription and links a hosted OpenDesign Go service as an option (README read 2026-12-08). Adoption check: created 2026-11-25, so under a month old; 951 forks, 16 contributors; no performance figures and no named users. Stars here are popularity, not proof.
 
 ## Domain skills: LLM-serving infrastructure
 
@@ -849,6 +879,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [cursor/plugins pstack][pstack-repo] | Playbook-router skill pack (22 playbooks) for Cursor, installable in Claude Code (MIT; `gh api` 2026-11-20) |
 | [wheresryan22/anatomy][anatomy] | Isometric interactive figure-generation Agent Skill, audited geometry + screenshot verification loop (29.3K stars, MIT; `gh api` checked 2026-11-26) |
 | [kajisho5/ffmpeg-skill][ffmpegskill] | FFmpeg video-editing skill and MCP server (14,951 stars, MIT, v4.40.11; README, LICENSE and `gh api` read 2026-12-07) |
+| [Vincentwei1021/video-shotcraft][shotcraft] · [JuneYaooo/rea-video][reavideo] · [lemomo-ai/lemo-opuscar][lemoopuscar] · [nexu-io/opengame][opengame] | Video, film-style and game-making skills (stars, licences, READMEs; `gh api` and LICENSE files read 2026-12-08) |
+| [DeadInternetStudios/100x-engineer-skill][x100] | Long-running build-and-review skill (5,572 stars, MIT; README read 2026-12-08) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
 | [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
 | [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
@@ -898,6 +930,11 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [taste]: https://github.com/Leonxlnx/taste-skill
 [od]: https://github.com/nexu-io/open-design
 [ffmpegskill]: https://github.com/kajisho5/ffmpeg-skill
+[shotcraft]: https://github.com/Vincentwei1021/video-shotcraft
+[reavideo]: https://github.com/JuneYaooo/rea-video
+[lemoopuscar]: https://github.com/lemomo-ai/lemo-opuscar
+[opengame]: https://github.com/nexu-io/opengame
+[x100]: https://github.com/DeadInternetStudios/100x-engineer-skill
 [emil]: https://github.com/emilkowalski/skills
 [hallmark]: https://github.com/Nutlope/hallmark
 [gsap]: https://github.com/greensock/gsap-skills
