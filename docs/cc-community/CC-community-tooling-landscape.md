@@ -4,7 +4,7 @@ purpose: Survey of community developer tools that integrate with Claude Code (co
 status: research
 platform_scope: [claude-code, cursor, codex, gemini-cli, opencode, windsurf, zed, antigravity]
 created: 2026-03-13
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-12
 ---
 
@@ -465,7 +465,7 @@ Design-systems / format tooling (awesome-design-md, Google Labs DESIGN.md spec +
 | **MemPalace** | Persistent memory | MCP server + plugin marketplace | Verbatim palace-metaphor memory | Active (33.6K stars, v3.0.0) |
 | **MemSearch** | Persistent memory (cross-agent) | Plugin (hooks + skill, no MCP) | Markdown source-of-truth + Milvus hybrid search | Active (~2K stars, v0.4.7) |
 | **Code-Review-Graph** | Structural code analysis | MCP server (22 tools, auto-config) | AST-based blast radius for reviews | Active (7.1K stars) |
-| **codebase-memory-mcp** | Code→graph + LSP + embeddings | MCP (14 tools) + PreToolUse hook + auto-config | Single-binary knowledge graph | Active (~19K stars, v0.8.1) |
+| **codebase-memory-mcp** | Code→graph + LSP + embeddings | MCP (17 tools) + PreToolUse hook + auto-config | Single-binary knowledge graph | Active (~49.8K stars, v0.12.1; read 2026-12-08) |
 | **Serena** | Semantic code (live LSP) | MCP server (20+ tools) | Symbol-level retrieve/edit/refactor | Active (25.2K stars, v1.5.3) |
 | **ast-grep MCP** | Structural search/rewrite | MCP server (4 tools) | tree-sitter AST patterns | Experimental (419 stars, no release) |
 | **Repomix** | Repo→single-file context export | MCP server + official CC plugins | tree-sitter compression + token counts | Stable (29.4K stars, v1.19.0, checked 2026-11-26) |
@@ -525,7 +525,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [MemPalace][mempalace] | Local-first AI memory with palace metaphor, 96.6% LongMemEval (33.6K stars) |
 | [MemSearch][memsearch] | Markdown + Milvus persistent memory for CC/OpenCode/Codex, hooks+skill (no MCP), hybrid vector+BM25 (~2K stars, MIT) |
 | [Code-Review-Graph][code-review-graph] | AST-based blast radius analysis, 22 MCP tools (7.1K stars) |
-| [codebase-memory-mcp][codebase-memory-mcp] | Single-binary code knowledge graph: 159 tree-sitter grammars + hybrid LSP + embeddings, 14 MCP tools (3.2K stars, MIT) |
+| [codebase-memory-mcp][codebase-memory-mcp] | Single-binary code knowledge graph: 165 tree-sitter grammars + hybrid LSP + embeddings, 17 MCP tools (~49.8K stars, MIT; read 2026-12-08) |
 | [Serena][serena] | LSP-based semantic coding MCP toolkit, 20+ symbol-level tools, 40+ languages (25.2K stars, MIT) |
 | [ast-grep MCP][ast-grep-mcp] | MCP wrapper for ast-grep structural AST search/rewrite, 4 tools (419 stars, MIT) |
 | [Repomix][repomix] | Repo→single-file packer, tree-sitter `--compress`, MCP server + CC plugins (29.4K stars, MIT; checked 2026-11-26) |

@@ -3,7 +3,7 @@ title: CC Code-Analysis Tooling Landscape
 purpose: Code-understanding tools that integrate with Claude Code (knowledge graphs, semantic LSP, structural search, repo packers) and cross-harness evidence on grep vs. semantic search.
 status: research
 created: 2026-06-14
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-18
 ---
 
@@ -167,29 +167,31 @@ Cross-ref: [CC-official-plugins-landscape.md](../cc-native/plugins-ecosystem/CC-
 
 ## codebase-memory-mcp (DeusData)
 
-**Repo**: [DeusData/codebase-memory-mcp][codebase-memory-mcp] | **Docs**: [deusdata.github.io][codebase-memory-mcp-docs] | **Stars**: 49,203 (checked 2026-11-26) | **License**: MIT | **Version**: v0.12.1 (2026-10-16)
+**Repo**: [DeusData/codebase-memory-mcp][codebase-memory-mcp] | **Docs**: [deusdata.github.io][codebase-memory-mcp-docs] | **Stars**: 49,813 (checked 2026-12-08) | **License**: MIT | **Version**: v0.12.1 (2026-10-16; v0.12.2-rc.1 pre-release 2026-12-07)
 
-Single static binary that builds a persistent code knowledge graph for agents — no runtime dependencies, no external API. Combines 164 vendored tree-sitter grammars (syntactic parse), a clean-room hybrid-LSP type-resolution layer (Python, TS/JS, PHP, C#, Go, C/C++), and bundled `nomic-embed-code` embeddings (semantic search) into a SQLite-backed graph of typed nodes (Function, Class, Route) and edges (CALLS, IMPORTS, HTTP_CALLS).
+Single static binary that builds a persistent code knowledge graph for agents — no runtime dependencies, no external API. Combines 165 vendored tree-sitter grammars (syntactic parse), a clean-room hybrid-LSP type-resolution layer (Python, TypeScript/JavaScript, PHP, C#, Go, C, C++, Java, Kotlin, Rust, Ruby, Perl per the README, read 2026-12-08), and bundled `nomic-embed-code` embeddings (semantic search) into a SQLite-backed graph of typed nodes (Function, Class, Route) and edges (CALLS, IMPORTS, HTTP_CALLS).
 
 ### CC Integration
 
 | Surface | Mechanism |
 |---------|-----------|
 | **MCP server** | 17 tools — `index_repository`, `search_graph`, `trace_path`, `query_graph` (Cypher-like read-only), `get_architecture`, `detect_changes`, `manage_adr`, `ingest_traces` |
-| **PreToolUse hook** | Augments Grep/Glob with graph results before keyword search |
+| **PreToolUse hook** | Non-blocking; observes Grep/Glob/Bash and adds matching graph symbols (README, read 2026-12-08) |
 | **Auto-config** | `install` wires up Claude Code, Codex, Gemini CLI, Zed, OpenCode, Aider + others (46 automatic or conditional client surfaces per the README, checked 2026-11-26; PreToolUse hook for CC; SessionStart reminders for the rest) |
 
 ### Key Features
 
-- **99.2% token reduction** claim: ~3,400 tokens for 5 structural queries vs ~412,000 via file-by-file grep
-- **164 languages** per the README badge (the earlier 88 full AST / 71 additional split was not re-checked, unverified); Linux kernel (~28M LOC) indexed in ~3 min, sub-ms queries
+- **Token claim**: the README now cites the project's own 31-repository preprint ([arXiv 2603.27277][cbm-preprint]): "10× lower token use" and "2.1× fewer tool calls" than file-by-file exploration, measured March 2026. The earlier 99.2% figure no longer appears in the README (read 2026-12-08)
+- **Change-aware test selection (experimental)**: `test-impact select` picks tests from static reachability, changed tests and per-test coverage, and gives reasons; `test-impact publish` builds the baseline; `detect_changes` with `scope: "tests"` exposes it over MCP. Narrowing supports only C/C++ code with the repo's test conventions, and missing or stale evidence widens the selection or returns `run_all`
+- **CBM Lens**: an optional browser companion in open beta (v0.0.1): source reader, architecture and call-path maps, coverage gaps, ADRs, and chat with a local model that it downloads only after you enable it. The README calls the MCP server "the core of the project"
+- **165 languages** per the README badge; Linux kernel (~28M LOC) indexed in ~3 min, sub-ms queries
 - **Install**: one-line `curl … | bash`, plus AUR / Homebrew / PyPI / npm; macOS / Linux / Windows
 
 ### Adoption Considerations
 
 **Strengths**: Zero-dependency single binary (vs graphify's PyPI + LLM calls). Bundled local embeddings — semantic search with no API cost or data egress. Broadest language coverage in this category.
 
-**Risks**: 99.2% reduction is self-reported (no independent benchmark). Hybrid-LSP type resolution is a clean-room reimplementation (only 7 languages fully resolved). Overlaps graphify and Code-Review-Graph on the AST/graph layer. Early stage (v0.x).
+**Risks**: The token figures come from the authors' own preprint, with no independent benchmark. Hybrid-LSP type resolution is a clean-room reimplementation (12 language families listed). Test selection is experimental and limited to C/C++. Overlaps graphify and Code-Review-Graph on the AST/graph layer. Early stage (v0.x).
 
 Cross-ref: Graphify and Code-Review-Graph above — same code→graph category; Serena below — live-LSP alternative
 
@@ -508,6 +510,7 @@ before native reads"). Aider's repo map and LSP tools were not tested. Code:
 [code-review-graph]: https://github.com/tirth8205/code-review-graph
 [codebase-memory-mcp]: https://github.com/DeusData/codebase-memory-mcp
 [codebase-memory-mcp-docs]: https://deusdata.github.io/codebase-memory-mcp/
+[cbm-preprint]: https://arxiv.org/abs/2603.27277
 [cocoindex-code]: https://github.com/cocoindex-io/cocoindex-code
 [serena]: https://github.com/oraios/serena
 [ast-grep-mcp]: https://github.com/ast-grep/ast-grep-mcp
