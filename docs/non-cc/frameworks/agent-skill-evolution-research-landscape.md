@@ -2,7 +2,7 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-12
 status: assess
 ---
@@ -205,9 +205,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| WikiSkill ("Compiling Agent Experience into Persistent Knowledge for Skill Evolution") | Criterion 1: paper only, no official code link on the abstract page, the HTML version (partly read) or the Hugging Face papers page (arXiv:2608.27454; read 2026-12-05); results self-reported; a GitHub search finds repositories named wikiskill that cite the paper, but nothing ties them to the authors (unconfirmed) | 2026-11-22 | <https://arxiv.org/abs/2608.27454> |
-| AutoTailor ("Automatic, User-Aligned Capability Selection and Adaptation for Web Agents") | Criterion 1: paper only, no code link on the abstract page, the HTML version or in a GitHub search; no Hugging Face papers page exists (arXiv:2609.13548; read 2026-12-05); single-benchmark self-reported results | 2026-11-22 | <https://arxiv.org/abs/2609.13548> |
-| Skill++ ("Towards Lifelong Agents via Routing-Aware Skill Refinement") | Criterion 1: paper only, no code link on the abstract page or the HTML version (partly read) or in a GitHub search; no Hugging Face papers page exists (arXiv:2611.00544; read 2026-12-05); self-reported results | 2026-11-22 | <https://arxiv.org/abs/2611.00544> |
+| WikiSkill ("Compiling Agent Experience into Persistent Knowledge for Skill Evolution") | Criterion 1: paper only, no official code link on the abstract page, the HTML version (partly read) or the Hugging Face papers page (arXiv:2608.27454; read 2026-12-05); results self-reported; the HTML version (first 100,000 of 119,264 characters) links no code and the Hugging Face papers address returned 404 (re-checked 2026-12-08); `gh search repos` on the title and ID finds third-party ports citing the paper (for example `ashutoshsinghpr7/wikiskill`, 297 stars, MIT, and `Stahl-G/wikiskill`, 55 stars), unofficial and not tied to the authors. Reassess: an official code release by the authors | 2026-11-22 | <https://arxiv.org/abs/2608.27454> |
+| AutoTailor ("Automatic, User-Aligned Capability Selection and Adaptation for Web Agents") | Criterion 1: paper only, no code link on the abstract page (read 2026-12-05) or in the HTML version, and `gh search repos` on the title and the ID finds none (`liu-mengyang/AutoTailor` is a different, edge-deployment paper); the Hugging Face papers address returns 404 (arXiv:2609.13548; re-checked 2026-12-08); single-benchmark self-reported results. Reassess: an official code release by the authors | 2026-11-22 | <https://arxiv.org/abs/2609.13548> |
+| Skill++ ("Towards Lifelong Agents via Routing-Aware Skill Refinement") | Criterion 1: paper only, no code link on the abstract page or the HTML version (partly read) (read 2026-12-05); the Hugging Face papers address returns 404 (re-checked 2026-12-08); `gh search repos` finds only unofficial ports (`Gjusev/skillpp`, 1 star, MIT, pushed 2026-11-10; `Medenor/skillpp`, 1 star), not tied to the authors; self-reported results (arXiv:2611.00544). Reassess: an official code release by the authors | 2026-11-22 | <https://arxiv.org/abs/2611.00544> |
 
 ## Sources
 
