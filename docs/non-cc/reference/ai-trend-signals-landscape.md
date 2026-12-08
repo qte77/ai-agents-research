@@ -2,7 +2,7 @@
 title: AI Trend Signals Landscape
 purpose: "AI trend signals: prediction markets, investor requests (YC RFS, Sequoia) and GitHub Trending; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-08
 validated_links_on: 2026-12-06
 status: assess
 ---
@@ -29,7 +29,8 @@ headers are required for the endpoints in this guide", covering series, events, 
 ([market-data quick start][kalshi-quickstart]). A market's record carries the bid, ask and last price, the
 volume, the close time and the settlement rules (`rules_primary`), and a series record names its
 `settlement_sources` ([API reference][kalshi-api-series]). The kalshi.com AI pages returned HTTP 429 to automated reads on 2026-12-06, so read
-prices and rules through the API or a browser.
+prices and rules through the API or a browser. This repo reads the AI-tagged series weekly through that API
+(`kalshi-watch`, described in [architecture.md](../../architecture.md#automated-monitors)).
 
 What the AI contracts settle on matters more than the price. The part of the Science and Technology series
 list read from the API on 2026-12-06 names, among others, the LMSYS Chatbot Arena leaderboard (series on

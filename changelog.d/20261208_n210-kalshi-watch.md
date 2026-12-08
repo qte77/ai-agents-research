@@ -1,0 +1,1 @@
+- Kalshi AI-market watch (`kalshi-watch`, plan 0023 row N210): a weekly workflow reads the open markets of AI-tagged series from Kalshi's public market-data API and keeps one `kalshi-watch` issue with price moves, new markets, the most traded markets and the settlement sources of the series shown; `issue-triage` skips those issues.

@@ -2,7 +2,7 @@
 title: Architecture - ai-agents-research
 purpose: Document hierarchy, conventions, and downstream consumer relationships for the ai-agents-research repository
 created: 2026-03-22
-updated: 2026-12-02
+updated: 2026-12-08
 validated_links_on: 2026-11-21
 status: reference
 ---
@@ -48,7 +48,7 @@ ai-agents-research/
 ├── ui/                        # gh-pages site: the doc graph (doc-graph.html), a root redirect (index.html), assets
 ├── changelog.d/               # scriv changelog fragments (collected on release)
 └── .github/
-    ├── workflows/             # content-monitor crons, link-rot, m365-drift + plan-reconcile health monitors, gh-trending lead scan, newsletter reminder, manual model evals, lint, release, Pages
+    ├── workflows/             # content-monitor crons, link-rot, m365-drift + plan-reconcile health monitors, gh-trending and kalshi-watch lead scans, newsletter reminder, manual model evals, lint, release, Pages
     ├── actions/               # Composite actions (create-triage-pr)
     ├── scripts/               # Monitor scripts, plan-reconcile.py + shared lib/
     └── state/                 # Per-monitor fingerprint files (committed)
@@ -107,6 +107,8 @@ An eighth — `decision-model-eval` (1st of each month, 15:00 UTC; also manual) 
 A ninth — `newsletter-reminder` (Monday 08:00 UTC) — is a reminder, not a monitor: it fetches nothing and opens a single `newsletter-check` issue asking for the weekly manual check of André Lindenberg's *Artificial Engineering* newsletter on LinkedIn, or comments on that issue if it is still open. The check itself stays manual, in a local session (owner decision, 2026-11-23; the reminder issue was added at the owner's request on 2026-11-30); closing the issue marks it done.
 
 A tenth — `gh-trending-monitor` (Monday 15:00 UTC, plan 0023 row N186) — is a lead scan, not a health check. GitHub Trending has no API (see [ai-trend-signals-landscape.md](non-cc/reference/ai-trend-signals-landscape.md)), so it runs two repository searches per AI topic (`ai-agents`, `agentic-ai`, `llm`, `mcp-server`, `claude-code`): repos created in the last 7 days, most stars first, and repos created in the last 180 days and pushed in the last 30, ranked by stars gained since the previous run. It writes one `gh-trending` issue, edited in place while open. The star counts it diffs against are stored as a hidden block in that issue's body rather than committed, because state commits from the workflow token would be unsigned; closing the issue keeps the baseline, as the next run reads the newest such issue the workflow filed (hand-labelled issues are ignored) and opens a new one. A manual run less than six days after the stored baseline keeps that baseline, so the weekly comparison still spans a week. It fails the run on an API error or rate limit, on no results at all, or on an empty report; incomplete results and a topic query with no results become warnings, and the report states each topic's entry bar (the fewest stars among its tracked repos). `issue-triage` skips `gh-trending` issues, whose bodies are third-party repo descriptions.
+
+An eleventh — `kalshi-watch` (Monday 16:00 UTC, plan 0023 row N210) — is also a lead scan. It reads Kalshi's public market-data API, which needs no key, so the script gets no credential: the series in the Science and Technology and Companies categories tagged `AI`, `AI Labs` or `AI Indices`, then each series' open markets. It writes one `kalshi-watch` issue with last-price moves of 0.05 or more and new markets since the previous run, the most traded open markets, and the settlement sources from the API record of each series in those tables, plus the series that list none (name and host in code spans, never links). The previous prices live in a hidden block in the issue body, as for `gh-trending`. It backs off and retries on HTTP 429, 5xx and network errors, then fails the run, as it does on any other API error, on no AI series or on no open markets. `issue-triage` skips `kalshi-watch` issues too, whose bodies are third-party market titles.
 
 **On-demand refresh (session-driven, not CI):** `.claude/workflows/refresh-docs.js` is a Claude Code Workflow-tool script (companion to the `adding-research-source` skill's `batch-sources` workflow) that re-verifies a given list of docs against their first-party sources — one read-only checker agent per doc plus an adversarial verifier per proposed correction set — and returns a corrections list the session then applies. The link-rot monitor guards URL *liveness*; `refresh-docs` guards claim *currency* (version gates, counts, renamed features). First run: the 2026-07-23 stale-cohort refresh (27 docs with `validated_links: 2026-03-*`).
 
