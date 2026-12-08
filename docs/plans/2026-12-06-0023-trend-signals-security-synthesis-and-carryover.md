@@ -40,12 +40,12 @@ Later on 2026-12-08 the owner's eight-item request and link batches shipped: N20
 (`#1336`), N212 (`#1337`), the Kalshi baseline guard (`#1338`), N213 (`#1339`), N214 (`#1340`), N215
 (`#1341`), N216 (`#1342`) and N217 (`#1343`). The owner approved widening the GitHub Trending monitor:
 N218 (`#1344`) adds keyword queries on the repo name and description, with no star floor, since results
-are already sorted by stars and capped at 100 per query. N219 (this PR) adds Lean FRO's AI projects with
+are already sorted by stars and capped at 100 per query. N219 (`#1345`) adds Lean FRO's AI projects with
 teorth/analysis, onyx-robotics/onyx-agent and Bending Spoons' Q3 2026 cost per pull request. One owner question is open: where to keep dated
 snapshots of monitored sources. The owner suggested a separate `data` branch, as in analyze-stock-kpi;
 publishing there waits on a terms check per source.
 
-**Next, in order:** N175, which opens on 2026-12-12. Every other open row waits on the owner or on data:
+**Next, in order:** N175 shipped early on the owner's word (2026-12-08). Every other open row waits on the owner or on data:
 N199 (copies of the posts), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold
 data).
 
@@ -171,5 +171,5 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~13-O10~~ | ~~Cloudflare account details in public repos; the open decisions are in the owner's private notes. History rewrite dropped (owner 2026-12-06)~~ | owner | Closed by the owner (2026-12-07); the fixes shipped earlier in `qte77/ldnmxx-hack` and `qte77/qte77.github.io` |
 | ~~N126~~ | ~~Certification-name list for ajoa's cert-demand counts (`qte77/agentic-job-offer-to-application-kit#544`, open and deferred)~~ | owner (ajoa) | Dropped here (owner 2026-12-07): handed off to ajoa `#544`, which now owns the match list and covers every cert in `ai-certifications-landscape.md` |
 | ~~N127~~ | ~~Career pages built on ajoa's anonymised trend data (`#544`, `#545`)~~ | data | Dropped here (owner 2026-12-07): handed off to ajoa `#544` and `#545`, which track the `qte77.github.io` career page |
-| N175 | Re-check everystate under the pruning rule, as its Not-included entry promises | data (from 2026-12-12) | Re-checked once on or after 2026-12-12: added as an entry, or kept under Not included with the new date and reason and no further re-check (owner 2026-12-07) |
+| ~~N175~~ | ~~Re-check everystate under the pruning rule, as its Not-included entry promises~~ | data | Shipped in this PR, on the owner's word on 2026-12-08 (four days early): everystate passes all three criteria (1,240 stars, v0.4.6 on 2026-12-01, a README benchmark) and moved from Not included to §3 |
 | ~~N176~~ | ~~Release v0.34.0 with N163 to N174~~ | owner | Shipped in `#1284` on the owner's go (2026-12-06); release v0.34.0 published |
