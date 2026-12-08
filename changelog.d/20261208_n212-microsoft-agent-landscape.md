@@ -1,0 +1,1 @@
+- Microsoft agent stack: Defender local-agent discovery is now generally available (Claude Code listed), what Defender adds with Agent 365, Agent 365 policy templates and Tools page, the Copilot tier labels, and a corrected M365 Maps note (plan 0023 N212).

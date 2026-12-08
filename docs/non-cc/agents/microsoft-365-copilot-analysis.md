@@ -2,7 +2,7 @@
 title: Microsoft 365 Copilot Analysis — SharePoint Skills, Copilot Studio, Work IQ, Agent 365
 purpose: First-party fact-check and practitioner how-to for the Microsoft 365 Copilot ecosystem, from SharePoint Skills and Copilot Studio to Agent 365, Cowork and Researcher.
 created: 2026-10-21
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -272,10 +272,10 @@ and a specific completion date. See
   SharePoint-type declarative agents, Agents Toolkit agents, and synced third-party agents. The
   same blog prices it: "available in Microsoft 365 E7 or standalone at USD15 per user per month"
   (read 2026-12-03) [agent365-ga-blog].
-- **Claude Code discovery was announced, not shipped, at GA.** The GA blog says local agents are
+- **Claude Code discovery: announced at GA, now listed.** The GA blog said local agents are
   discovered through Defender and Intune "starting with OpenClaw and expanding soon to other widely
-  used agents like GitHub Copilot CLI and Claude Code" [agent365-ga-blog]: on 2026-05-01 Claude
-  Code was not covered. Current status not re-checked.
+  used agents like GitHub Copilot CLI and Claude Code" [agent365-ga-blog]. Current status, with
+  Defender's other Agent 365 integrations: [Agent 365 end to end](microsoft-agent-stack-analysis.md#how-the-products-depend-on-each-other-2026-12-03).
 - **Connected platforms (registry sync):** per the connected-platforms page (ms.date 2026-11-05,
   read 2026-12-03), the registry can sync agents from Amazon Bedrock, Google Vertex AI, Salesforce
   Agentforce, Databricks Genie, Anthropic Claude Managed Agents, Oracle GenAI Agents and Snowflake
@@ -294,7 +294,8 @@ and a specific completion date. See
   action; governance is limited to ordinary SharePoint file permissions. **This is the Skills
   page's own documented silence on Agent 365, not a stated exclusion by either page** — the
   governs-agents-not-skills framing above describes what is and isn't covered, not a claim that
-  either vendor page says skills are excluded.
+  either vendor page says skills are excluded. The Agent 365 Tools page lists skills as a tool
+  type but does not mention SharePoint skills ([Agent 365 end to end](microsoft-agent-stack-analysis.md#how-the-products-depend-on-each-other-2026-12-03)).
 - The bring-your-own remote-tool-server registry — the mechanism that *does* unify Copilot
   Studio's MCP story — is itself preview, gated behind the Agent 365 licence, and **explicitly**
   excludes Azure AI Foundry and Microsoft 365 Declarative Agents as supported client surfaces
@@ -607,11 +608,8 @@ to one vendor page and one access date (2026-06-16 and 2026-11-10 respectively);
 pages directly before relying on either figure, exactly as for every other price on this list.
 The [Microsoft agent stack](microsoft-agent-stack-analysis.md) doc adds two more figures on the
 same terms, both accessed 2026-11-18: Copilot Studio computer use's credits per step and Foundry
-Agent Service's price basis. Its [Licences](microsoft-agent-stack-analysis.md#licences-2026-11-18) table quotes three more, all read 2026-12-03: Microsoft 365 E7 at a "retail
-price of $99 per user per month" from the Microsoft 365 blog of 2026-03-09 [e7-m365-blog];
-Agent 365 "standalone at USD15 per user per month" from the Agent 365 GA blog of 2026-05-01
-[agent365-ga-blog]; and E7 (No Teams) at $90.45 from the Agent 365 product page [agent365-pricing].
-None states a region; the first two are announcement prices, so check the pricing page. As of **2026-10-21** for the original pass, consult the vendor's own pricing page directly for each
+Agent Service's price basis. Its [Licences](microsoft-agent-stack-analysis.md#licences-2026-11-18) table quotes three more (Microsoft 365 E7, Agent 365 standalone, and E7 without
+Teams), all read 2026-12-03. As of **2026-10-21** for the original pass, consult the vendor's own pricing page directly for each
 surface:
 
 - [Microsoft 365 Copilot pricing (Enterprise)][m365-copilot-pricing]
