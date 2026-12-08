@@ -2,7 +2,7 @@
 title: Business API & MCP Server Integrations
 purpose: Landscape of business-oriented MCP servers for Claude Code — payments, accounting, CRM, ERP, legal/IP, and universal hubs. First-party and official sources prioritized.
 created: 2026-03-26
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-07-23
 status: research
 ---
@@ -11,7 +11,7 @@ status: research
 
 ## Summary
 
-20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations) and several manufacturing software vendors also document MCP servers on their own pages; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
+20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations) and several manufacturing software vendors also document MCP servers on their own pages; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Monitoring, infrastructure-as-code and hosting vendors are in [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting) (read 2026-12-08). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
 
 ## Payments
 
@@ -121,6 +121,31 @@ next to physical equipment, so start from the read-only setting where one exists
 | WinCC OA (SIMATIC) | SCADA | Repository in the "SIMATIC WinCC OA" GitHub organisation (LICENSE file: MIT, copyright ETM professional control GmbH; the README's License section says ISC). The README warns it "can modify your WinCC OA system configuration and runtime data" (for example `dp_set`, `alarm_set`, `archive_delete`); the `TOOLS` setting limits it to read tools, and its HTTP transport is unencrypted by default | [repo][winccoa-mcp] |
 | AVEVA | Industrial data (CONNECT, Historian, PI) | Announced only: the AVEVA World release of 2026-05-20 says "Looking ahead, AVEVA will bring Model Context Protocol (MCP) integrations", with no date or status | [AVEVA release][aveva-mcp] |
 
+## Infrastructure operations (monitoring, infrastructure as code, hosting)
+
+MCP servers for running infrastructure: monitoring, infrastructure as code (IaC), and hosting or
+hypervisors. Each was read at the vendor's own page or repository on 2026-12-08. A server counts as the
+vendor's own only where the vendor's docs carry it or the repository sits in the vendor's GitHub
+organisation; the row says which. Star counts are from the GitHub API on 2026-12-08. Most of these servers
+can change live systems, so start from the write-off setting where one exists.
+
+| Vendor and product | Track | Server | Write controls | Source |
+|---|---|---|---|---|
+| Netdata | Monitoring | Built into the Netdata Agent and Netdata Cloud; analysed in [CC-netdata-mcp-analysis.md][netdata-analysis] | See the analysis | [Netdata docs][netdata-mcp] |
+| Grafana | Monitoring | Repository in the Grafana organisation (Apache-2.0, 3,741 stars); runs over stdio, SSE or streamable HTTP | `--disable-write` removes every write tool; admin tools are off by default | [repo][grafana-mcp] |
+| Datadog | Monitoring | Hosted remote server in Datadog's docs, which say it "is under significant development"; no source repository | Calls act as the user or a service account; write tools need write permissions such as `monitors_write`, and admins can turn write tools off for the organisation | [Datadog docs][datadog-mcp] |
+| Prometheus | Monitoring | Repository in the Prometheus organisation (Apache-2.0, 154 stars); its README does not call it an official project server. Query, metadata and series tools over stdio or streamable HTTP | TSDB admin tools stay off unless `--dangerous.enable-tsdb-admin-tools` is set | [repo][prometheus-mcp] |
+| HashiCorp Terraform | IaC | Repository in the HashiCorp organisation (MPL-2.0, 1,564 stars), documented on HashiCorp's developer site; registry lookups plus HCP Terraform and Terraform Enterprise workspaces, over stdio or streamable HTTP | Workspace and run changes need `ENABLE_TF_OPERATIONS`; the README warns "Do not use the MCP server with untrusted MCP clients or LLMs" | [docs][terraform-mcp-docs] · [repo][terraform-mcp] |
+| Pulumi | IaC | Pulumi hosts the server at `https://mcp.ai.pulumi.com/mcp`; registry, stack and policy tools; no source repository found | Some tools act: `deploy-to-aws` deploys, and `neo-bridge` can create tasks and approve or reject requests | [Pulumi docs][pulumi-mcp] |
+| Red Hat Ansible Automation Platform | IaC and automation | Repository in the Ansible organisation (Apache-2.0, 36 stars): an HTTP service that turns the platform's APIs into tools, authenticated with a platform token | Write operations stay off unless `ALLOW_WRITE_OPERATIONS` is set | [repo][aap-mcp] |
+| Microsoft Azure (Bicep) | IaC | No Bicep-only server. The Azure MCP Server (`microsoft/mcp`, MIT, 3,922 stars; README: "Azure MCP Server 2.0 is now generally available") offers `bicepschema`, which looks up Bicep resource schemas. The older `Azure/azure-mcp` repository is archived | A read-only start option blocks write operations; it is off by default | [repo][azure-mcp] · [overview][azure-mcp-docs] |
+| OVHcloud | Hosting | Remote server over streamable HTTP with OAuth2, with EU, Canada and US endpoints; the OVHcloud Labs page says it "is generally available since May 1st, 2026". No source repository linked | The page does not say which tools write | [OVHcloud Labs][ovh-mcp] |
+| Hetzner | Hosting | No Hetzner server found in Hetzner's docs or the `hetznercloud` GitHub organisation. The largest Hetzner-only community server, `dkruyt/mcp-hetzner` (MIT, 158 stars), was last pushed on 2025-04-10 | Not assessed | [community repo][hetzner-community] |
+| Proxmox VE | Hypervisor | No server in the `proxmox` GitHub organisation. The largest community server, `ProxmoxMCP-Plus` (MIT, 686 stars, pushed 2026-12-08), controls VMs, containers, backups and snapshots | Not assessed | [community repo][proxmox-community] |
+
+Hetzner and OVHcloud also sell model inference; that side is covered in
+[CC-model-provider-configuration.md][model-providers].
+
 ## Productivity / Google Workspace
 
 ### Google Workspace MCP (Community, Most Complete)
@@ -190,6 +215,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | Accounting (US) | QuickBooks community MCP | Draft-mode writes, P&L/BS reports |
 | CRM | HubSpot official (read/write) or Composio Salesforce (CRUD) | Depends on vendor |
 | ERP | NetSuite or Dynamics 365 finance and operations, both official | Both vendors document their own MCP server with record reads and writes |
+| Infrastructure operations | The vendor's own server with writes off (see [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting)) | Monitoring and IaC vendors ship servers; Hetzner and Proxmox have community servers only |
 | Factory software | The vendor's own server, read-only first (see [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc)) | Coverage is patchy; several servers only answer questions about documents |
 | Multi-app | Composio Rube | about 1,900 toolkits, single setup |
 | Legal/IP | USPTO patent_mcp_server | 65 tools (42 registered by default) |
@@ -197,6 +223,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 ## Cross-References
 
 - [CC-connectors-overview.md](CC-connectors-overview.md) — Built-in connectors (Google, M365, GitHub, Slack)
+- [CC-netdata-mcp-analysis.md](../../cc-community/CC-netdata-mcp-analysis.md) — Netdata's built-in MCP server in depth
 - [CC-office-document-skills.md](CC-office-document-skills.md) — Document generation skills that consume data from these APIs
 - [CC-office-worker-workflows.md](../../cc-community/CC-office-worker-workflows.md) — End-to-end workflows combining APIs + document skills
 
@@ -237,3 +264,18 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [fusion-mcp]: https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm
 [winccoa-mcp]: https://github.com/winccoa/winccoa-ae-js-mcpserver
 [aveva-mcp]: https://www.aveva.com/en/about/news/press-releases/2026/aveva-announces-new-capabilities-to-embed-ai-across-industrial-organizations-and-data-infrastructure-at-aveva-world-2026/
+[netdata-analysis]: ../../cc-community/CC-netdata-mcp-analysis.md
+[netdata-mcp]: https://learn.netdata.cloud/docs/netdata-ai/mcp
+[grafana-mcp]: https://github.com/grafana/mcp-grafana
+[datadog-mcp]: https://docs.datadoghq.com/bits_ai/mcp_server/
+[prometheus-mcp]: https://github.com/prometheus/prometheus-mcp
+[terraform-mcp-docs]: https://developer.hashicorp.com/terraform/docs/tools/mcp-server
+[terraform-mcp]: https://github.com/hashicorp/terraform-mcp-server
+[pulumi-mcp]: https://www.pulumi.com/docs/iac/using-pulumi/mcp-server/
+[aap-mcp]: https://github.com/ansible/aap-mcp-server
+[azure-mcp]: https://github.com/microsoft/mcp
+[azure-mcp-docs]: https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/overview
+[ovh-mcp]: https://labs.ovhcloud.com/en/mcp-server/
+[hetzner-community]: https://github.com/dkruyt/mcp-hetzner
+[proxmox-community]: https://github.com/im-xiangda-li/ProxmoxMCP-Plus
+[model-providers]: ../configuration/CC-model-provider-configuration.md
