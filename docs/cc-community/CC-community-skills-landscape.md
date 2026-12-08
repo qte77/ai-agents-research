@@ -686,7 +686,7 @@ useful pattern: the CI gate does not depend on a model.
 
 **Repo**: [DeadInternetStudios/100x-engineer-skill][x100] | **Stars**: 5,572 (`gh api` read 2026-12-08) | **License**: MIT (LICENSE via `gh api` 2026-12-08) | **Version**: v0.1.7 (2026-12-07)
 
-A long-running build skill for Claude Code, Codex, Cursor, OpenCode, Pi and Grok: it splits a task into small blocks, says it formally verifies each block, has a second model review code and screenshots in rounds, and writes a closing report from saved evidence (screenshots, test output, review findings). The README warns that "A normal run takes hours" and uses a good part of a subscription plan; its benchmark headline is still an empty placeholder (README read 2026-12-08). Adoption check: created 2026-11-23, 6 contributors, no measured benefit and no named users; it passes the pruning rule on stars only.
+A long-running build skill for Claude Code, Codex, Cursor, OpenCode, Pi and Grok: it splits a task into small blocks, says it formally verifies each block, has a second model review code and screenshots in rounds, and writes a closing report from saved evidence (screenshots, test output, review findings). The README warns that "A normal run takes hours" and uses a good part of a subscription plan; its benchmark headline is still an empty placeholder (README read 2026-12-08). Adoption check: created 2026-11-23, 6 contributors, no measured benefit and no named users in the README; it passes the pruning rule on stars only.
 
 ## UI and design skills
 
@@ -738,7 +738,7 @@ An Agent Skill plus a Model Context Protocol (MCP) server that gives a coding ag
 
 ### Vincentwei1021/video-shotcraft
 
-**Repo**: [Vincentwei1021/video-shotcraft][shotcraft] | **Stars**: 25,861 (`gh api` read 2026-12-08) | **License**: Apache-2.0 (LICENSE file read 2026-12-08) | **Version**: release tag `showcase-media` (2026-09-01); last push 2026-12-05
+**Repo**: [Vincentwei1021/video-shotcraft][shotcraft] | **Stars**: 25,861 (`gh api` read 2026-12-08) | **License**: Apache-2.0 (LICENSE file read 2026-12-08) | **Version**: no versioned releases (two media-asset tags); last push 2026-12-05
 
 A skill that has the agent make a short product video: it captures the product's real pages, storyboards with a library of motion recipe cards (the README counts "124 cards / 150 shots"), animates in [Remotion](https://www.remotion.dev/), cuts to the beat, adds sound and renders an MP4. It installs as a Claude Code or Codex skill. The README says no API key is needed, but notes that Remotion carries its own licence under which "companies may need a paid license"; its sound-effect tools search and download from Freesound, whose clips carry their own credit terms (README read 2026-12-08). Adoption check: created 2026-07-19, 2,328 forks, 15 contributors; no named independent users or measured benefit in the README (searched there only).
 
@@ -750,7 +750,7 @@ The reverse direction: it analyses an existing video shot by shot, judges whethe
 
 ### lemomo-ai/lemo-opuscar
 
-**Repo**: [lemomo-ai/lemo-opuscar][lemoopuscar] | **Stars**: 27,108 (`gh api` read 2026-12-08) | **License**: mixed, per file (LICENSE file read 2026-12-08): code MIT; every Markdown file, which includes each style's `STYLE.md` and the skill's own instructions, CC BY-NC 4.0, plus a written permission to follow them for your own films, commercial ones included; demo films CC BY 4.0 | **Version**: v2.0.0 (2026-11-12)
+**Repo**: [lemomo-ai/lemo-opuscar][lemoopuscar] | **Stars**: 27,108 (`gh api` read 2026-12-08) | **License**: mixed, per file (LICENSE file read 2026-12-08): code MIT; every Markdown file, which includes each style's `STYLE.md` and the skill's own instructions, CC BY-NC 4.0, plus a written permission to follow them for your own films, commercial ones included; demo films CC BY 4.0, with exceptions listed in the file (some narration tracks, a third-party character, third-party material) | **Version**: v2.0.0 (2026-11-12)
 
 A Claude Code plugin with 99 film styles (repo description), each a `STYLE.md` the agent follows to build a short film entirely in code, with a demo film per style; the README says it is built for Claude and that other models may not reproduce the styles well. Licence note: since 2.0.0, putting the style docs into a paid product or service needs a written commercial licence; the README says the change followed the library being "repackaged and sold inside paid products" (README read 2026-12-08). Some demo narration uses online text-to-speech services. Adoption check: created 2026-09-26, 10 contributors; no named independent users in the README.
 
@@ -758,7 +758,7 @@ A Claude Code plugin with 99 film styles (repo description), each a `STYLE.md` t
 
 **Repo**: [nexu-io/opengame][opengame] | **Stars**: 6,245 (`gh api` read 2026-12-08) | **License**: Apache-2.0 (LICENSE via `gh api` 2026-12-08) | **Version**: no GitHub releases; last push 2026-12-08
 
-A game-making stack for coding agents (not the OpenGameEval benchmark in the October paper list): a skill plus a local studio app with 25 playable templates, MCP tools and a model gateway for generated art and audio, with publishing to game platforms. The README lists Claude Code, Codex, Cursor and Gemini CLI among "22 supported local agents" and works with your own model keys; the README says the local stack charges no subscription and links a hosted OpenDesign Go service as an option (README read 2026-12-08). Adoption check: created 2026-11-25, so under a month old; 951 forks, 16 contributors; no performance figures and no named users. Stars here are popularity, not proof.
+A game-making stack for coding agents (not the OpenGameEval benchmark in the October paper list): a skill plus a local studio app with 25 playable templates, MCP tools and a model gateway for generated art and audio, with publishing to game platforms. The README lists Claude Code, Codex, Cursor and Gemini CLI among "22 supported local agents" and works with your own model keys; the README says the local stack charges no subscription and links a hosted OpenDesign Go service as an option (README read 2026-12-08). Adoption check: created 2026-11-25, so under a month old; 951 forks, 16 contributors; no performance figures and no named users in the README. Stars here are popularity, not proof.
 
 ## Domain skills: LLM-serving infrastructure
 
