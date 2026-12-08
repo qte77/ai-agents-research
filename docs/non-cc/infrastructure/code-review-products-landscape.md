@@ -2,7 +2,7 @@
 title: AI PR-Review Products — Tool Landscape
 purpose: Catalog of standalone SaaS PR-review products (multi-platform GitHub/GitLab review bots), distinct from Claude Code-integrated review tooling.
 created: 2026-06-27
-updated: 2026-11-30
+updated: 2026-12-08
 validated_links_on: 2026-10-24
 status: research
 ---
@@ -116,7 +116,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Ellipsis | Criterion 3: its site names no customers and gives no measured result for review, and its home page now leads with hosted coding agents (read 2026-11-22); no first-party page found for the "free for public repos" claim | 2026-11-22 | <https://www.ellipsis.dev/> |
+| Ellipsis | Criterion 3: its site names no customers and gives no measured result for review, and its home page now leads with hosted coding agents (read 2026-11-22); no first-party page found for the "free for public repos" claim. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://www.ellipsis.dev/> |
 
 ## Sources
 

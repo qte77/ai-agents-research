@@ -4,7 +4,7 @@ source: https://deepwiki.com
 purpose: Survey of AI-powered tools that generate documentation from GitHub repositories.
 status: research
 created: 2026-04-06
-updated: 2026-11-27
+updated: 2026-12-08
 validated_links_on: 2026-09-24
 ---
 
@@ -220,7 +220,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| GitSummarize | Criterion 2: the repo's last push was 2025-04-03 and it has no releases (`gh api` 2026-11-22). Criterion 3 also fails: 466 stars, and its landing page (JS-rendered, read via polyfetch) shows no standards body, named independent users or measured benefit | 2026-11-22 | <https://github.com/antarixxx/gitsummarize> |
+| GitSummarize | Criterion 2: the repo's last push was 2025-04-03 and it has no releases (`gh api` 2026-11-22). Criterion 3 also fails: 466 stars, and its landing page (JS-rendered, read via polyfetch) shows no standards body, named independent users or measured benefit. Reassess: a commit or release in the last 12 months | 2026-11-22 | <https://github.com/antarixxx/gitsummarize> |
 
 ## Sources
 

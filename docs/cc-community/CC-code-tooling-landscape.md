@@ -536,8 +536,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Qodo open-aware | 503 stars; last push 2025-10-29, outside the 12-month window (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/qodo-ai/open-aware> |
-| Qodo agents (Commands Playbooks) | 122 stars; last commit on `main` 2025-10-06, outside the 12-month window (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/qodo-ai/agents> |
+| Qodo open-aware | 503 stars; last push 2025-10-29, outside the 12-month window (`gh api` 2026-11-21). Reassess: a commit or release in the last 12 months, plus 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/qodo-ai/open-aware> |
+| Qodo agents (Commands Playbooks) | 122 stars; last commit on `main` 2025-10-06, outside the 12-month window (`gh api` 2026-11-21). Reassess: a commit or release in the last 12 months, plus 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/qodo-ai/agents> |
 
 ## Sources
 

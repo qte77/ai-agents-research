@@ -2,7 +2,7 @@
 title: Code Forge, CI/CD and Runner Alternatives to GitHub Landscape
 purpose: Dated survey of the well-known code forges, CI/CD systems and GitHub Actions runner services that compete with or sit next to GitHub, with licence, hosting, agent surface and migration path per row.
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-08
 validated_links_on: 2026-11-27
 status: assess
 ---
@@ -134,11 +134,11 @@ or deferred (named, not yet read first-party).
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Agola | 1,632 stars; last push 2025-09-24, older than 12 months (`gh api`) | 2026-11-27 | [repo][agola] |
-| WarpBuild | Deferred: product page and docs read, but no row written in this pass | 2026-11-27 | [docs][wb-docs] |
-| TeamCity (JetBrains) | Deferred: well-known, but its licence and agent-surface pages were not read first-party in this pass (they load as of 2026-11-27) | 2026-11-27 | [docs][tc-docs] |
-| Gogs | Deferred: 48,007 stars, active MIT project (`gh api`), but its docs were not read first-party in this pass | 2026-11-27 | [repo][gogs] |
-| Octopus Deploy, Devtron, Northflank, Travis CI, AWS CodePipeline, Launchpad, SourceForge, RhodeCode | Scope: deployment, Kubernetes or hosting-platform products rather than forges or CI (Octopus Deploy, Devtron, Northflank, AWS CodePipeline); deferred, not read first-party in this pass (Travis CI, Launchpad, SourceForge, RhodeCode) | 2026-11-27 | [Spacelift lead][lead-sp], [openalternative lead][lead-oa] |
+| Agola | 1,632 stars; last push 2025-09-24, older than 12 months (`gh api`). Reassess: a commit or release in the last 12 months | 2026-11-27 | [repo][agola] |
+| WarpBuild | Deferred: product page and docs read, but no row written in this pass. Reassess: the product page and docs read first-party for a row | 2026-11-27 | [docs][wb-docs] |
+| TeamCity (JetBrains) | Deferred: well-known, but its licence and agent-surface pages were not read first-party in this pass (they load as of 2026-11-27). Reassess: its licence and agent-surface pages read first-party for a row | 2026-11-27 | [docs][tc-docs] |
+| Gogs | Deferred: 48,007 stars, active MIT project (`gh api`), but its docs were not read first-party in this pass. Reassess: its docs read first-party for a row | 2026-11-27 | [repo][gogs] |
+| Octopus Deploy, Devtron, Northflank, Travis CI, AWS CodePipeline, Launchpad, SourceForge, RhodeCode | Scope: deployment, Kubernetes or hosting-platform products rather than forges or CI (Octopus Deploy, Devtron, Northflank, AWS CodePipeline); deferred, not read first-party in this pass (Travis CI, Launchpad, SourceForge, RhodeCode). Reassess: a forge or CI product in the same vendor line | 2026-11-27 | [Spacelift lead][lead-sp], [openalternative lead][lead-oa] |
 
 ## Sources
 

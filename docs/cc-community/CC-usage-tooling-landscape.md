@@ -3,7 +3,7 @@ title: CC Usage-Observability Tooling Landscape
 purpose: Token-usage and cost observability tools for Claude Code (and sibling agents) — CodeBurn, ccusage, Claude-Code-Usage-Monitor.
 status: research
 created: 2026-06-14
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-09-24
 ---
 
@@ -203,9 +203,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| cc-costline | Criterion 3: 28 stars, no measured benefit or named independent users; also no LICENSE file (`gh api` 2026-11-22). Its optional ccclub integration (38 stars) goes with it | 2026-11-22 | <https://github.com/Ventuss-OvO/cc-costline> |
-| agentacct | Criterion 3: 758 stars, repo created 2026-07-24; the README calls it early alpha; no measured benefit or named independent users (`gh api` 2026-11-22) | 2026-11-22 | <https://github.com/mikehasa/agentacct> |
-| cachemiss | Criterion 3: 1 star, created 2026-09-26, last push 2026-09-28 (`gh api` 2026-11-25). Its rule for counting a miss is credited in [CC-prompt-caching-behavior.md](../cc-native/context-memory/CC-prompt-caching-behavior.md#one-week-of-sessions-on-one-machine-2026-11-07-to-2026-11-14) | 2026-11-25 | <https://github.com/CedricConday/cachemiss> |
+| cc-costline | Criterion 3: 28 stars, no measured benefit or named independent users; also no LICENSE file (`gh api` 2026-11-22). Its optional ccclub integration (38 stars) goes with it. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/Ventuss-OvO/cc-costline> |
+| agentacct | Criterion 3: 758 stars, repo created 2026-07-24; the README calls it early alpha; no measured benefit or named independent users (`gh api` 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/mikehasa/agentacct> |
+| cachemiss | Criterion 3: 1 star, created 2026-09-26, last push 2026-09-28 (`gh api` 2026-11-25). Its rule for counting a miss is credited in [CC-prompt-caching-behavior.md](../cc-native/context-memory/CC-prompt-caching-behavior.md#one-week-of-sessions-on-one-machine-2026-11-07-to-2026-11-14). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-25 | <https://github.com/CedricConday/cachemiss> |
 
 ## Sources
 

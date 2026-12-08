@@ -2,7 +2,7 @@
 title: Spec-Driven Frameworks — Landscape
 purpose: Comparison of spec-driven development frameworks (Spec-Kit, OpenSpec, BMAD-METHOD, Agent-OS, Kiro, Tessl), the deep-dive behind the synthesis entry in the agentic-engineering disciplines landscape.
 created: 2026-06-27
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-07-23
 status: research
 ---
@@ -49,7 +49,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| AB Method | (criterion 3) adopted or proven: 192 stars (`gh api` 2026-11-22), alive (last push 2026-11-13), but the README states no measured benefit, names no independent users and cites no standards body (checked 2026-11-22) | 2026-11-22 | <https://github.com/ayoubben18/ab-method> |
+| AB Method | (criterion 3) adopted or proven: 192 stars (`gh api` 2026-11-22), alive (last push 2026-11-13), but the README states no measured benefit, names no independent users and cites no standards body (checked 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/ayoubben18/ab-method> |
 
 ## Sources
 

@@ -3,7 +3,7 @@ title: Agentic Enterprise OS Landscape
 purpose: Survey of the "agentic enterprise OS" pattern (the operating-environment layer for AI agents) across enterprise platforms, open-source workspaces and the qte77 estate, with registry and pricing views.
 platform_scope: [salesforce-agentforce, microsoft-copilot-studio, servicenow, sap-joule, databricks-genie, glean, lyzr, claude-code]
 created: 2026-06-28
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -292,7 +292,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| HugAgentOS (ZJU-REAL) | (criterion 3) 635 stars, last push 2026-11-20 (`gh api` 2026-11-22); no paper (arXiv search for the name returns nothing), no named independent users and no measured benefit in the README | 2026-11-22 | [ZJU-REAL/HugAgentOS](https://github.com/ZJU-REAL/HugAgentOS) |
+| HugAgentOS (ZJU-REAL) | (criterion 3) 635 stars, last push 2026-11-20 (`gh api` 2026-11-22); no paper (arXiv search for the name returns nothing), no named independent users and no measured benefit in the README. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | [ZJU-REAL/HugAgentOS](https://github.com/ZJU-REAL/HugAgentOS) |
 
 ## Sources
 

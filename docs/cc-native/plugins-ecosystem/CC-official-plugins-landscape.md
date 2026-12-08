@@ -3,7 +3,7 @@ title: CC Official Plugins Landscape
 source: https://www.firecrawl.dev/blog/best-claude-code-plugins
 purpose: Catalog the official CC plugin ecosystem, assess coverage gaps in this research repo, and provide adoption guidance per plugin.
 created: 2026-03-12
-updated: 2026-12-04
+updated: 2026-12-08
 validated_links_on: 2026-10-18
 status: reference
 ---
@@ -309,7 +309,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Cuttlesoft Advanced Tips | Criterion 3: a single vendor blog post (per its URL and this list's own description), with no standards-body, named-user or measured-benefit evidence found; its content was not read, since the page returned 403 to automated fetches on 2026-11-22 | 2026-11-22 | [Cuttlesoft blog post](https://cuttlesoft.com/blog/2026/02/03/claude-code-for-advanced-users/) |
+| Cuttlesoft Advanced Tips | Criterion 3: a single vendor blog post (per its URL and this list's own description), with no standards-body, named-user or measured-benefit evidence found; its content was not read, since the page returned 403 to automated fetches on 2026-11-22. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | [Cuttlesoft blog post](https://cuttlesoft.com/blog/2026/02/03/claude-code-for-advanced-users/) |
 
 ## References
 

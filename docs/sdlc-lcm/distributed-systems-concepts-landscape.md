@@ -2,7 +2,7 @@
 title: "Distributed Systems Concepts for Agent Systems — Landscape"
 purpose: Concept map of distributed systems (fallacies, papers, borders, contracts, communication, layers, topologies, patterns) read through multi-agent systems, with first-party sources.
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-08
 validated_links_on: 2026-11-27
 status: assess
 ---
@@ -197,9 +197,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Rotem-Gal-Oz fallacies PDF as a source | Fetch timed out; the page was not read, so not quoted | 2026-11-27 | PDF URL in the fallacies section (plain text) |
-| Richards/Ford "three more fallacies" as established | Seen only on Wikipedia; stated as secondary-only | 2026-11-27 | [Wikipedia][wiki-fallacies] |
-| AlgoMaster explainer as evidence | Tutorial site with no first-party sourcing; lead only | 2026-11-27 | [AlgoMaster][algomaster] |
+| Rotem-Gal-Oz fallacies PDF as a source | Fetch timed out; the page was not read, so not quoted. Reassess: the PDF fetched and read | 2026-11-27 | PDF URL in the fallacies section (plain text) |
+| Richards/Ford "three more fallacies" as established | Seen only on Wikipedia; stated as secondary-only. Reassess: a primary source by the authors | 2026-11-27 | [Wikipedia][wiki-fallacies] |
+| AlgoMaster explainer as evidence | Tutorial site with no first-party sourcing; lead only. Reassess: a first-party source for the same point | 2026-11-27 | [AlgoMaster][algomaster] |
 
 ## Sources
 

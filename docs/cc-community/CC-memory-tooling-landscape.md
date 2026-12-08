@@ -3,7 +3,7 @@ title: CC Memory Tooling Landscape
 purpose: Persistent cross-session memory tools for Claude Code (ByteRover, Claude-Mem, MemPalace, MemSearch, Roampal Core), cross-agent and procedural memory tools, and second-brain vault tools.
 status: research
 created: 2026-06-14
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-10-06
 ---
 
@@ -518,10 +518,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Operator Memory | 523 stars; README gives no benchmark (its "Looking for benchmarks?" link goes to an issue titled "Benchmarks? Evals?") and no named independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/aerovato/operator-memory> |
-| open-second-brain | 612 stars; no measured benefit or named independent users in the README (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/itechmeat/open-second-brain> |
-| agent-second-brain | 502 stars; no measured benefit or named independent users in the README (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/smixs/agent-second-brain> |
-| claude-second-brain | 176 stars; no measured benefit or named independent users in the README (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/jessepinkman9900/claude-second-brain> |
+| Operator Memory | 523 stars; README gives no benchmark (its "Looking for benchmarks?" link goes to an issue titled "Benchmarks? Evals?") and no named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/aerovato/operator-memory> |
+| open-second-brain | 612 stars; no measured benefit or named independent users in the README (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/itechmeat/open-second-brain> |
+| agent-second-brain | 502 stars; no measured benefit or named independent users in the README (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/smixs/agent-second-brain> |
+| claude-second-brain | 176 stars; no measured benefit or named independent users in the README (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/jessepinkman9900/claude-second-brain> |
 
 ## Sources
 
