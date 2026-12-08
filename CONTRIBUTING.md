@@ -249,7 +249,9 @@ Owner rule D8 (plan 0015, approved 2026-11-21). A catalog entry in a landscape s
 A widely adopted tool that has gone stale keeps one dated line (what it is, and its last activity with an
 as-of date). An entry that fails moves to a `## Not included` section at the end of the owning landscape,
 just before `## Sources`: a table `| Name | Reason | Date | Link |`, the reason short and sourced (for example
-"55 stars; last push 2025-09-17 (`gh api` 2026-11-21)"). Remove the name's other mentions in the corpus in the
+"55 stars; last push 2025-09-17 (`gh api` 2026-11-21)"), and it ends with a reassess trigger tied to the failed
+criterion (for example "Reassess: 1,000 stars, a named independent user, or a first-party measured benefit";
+owner rule, 2026-12-08). Remove the name's other mentions in the corpus in the
 same PR. A whole doc that fails is archived (below), and only with the owner's approval.
 
 ### Archiving legacy content
