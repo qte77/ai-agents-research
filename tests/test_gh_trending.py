@@ -282,6 +282,18 @@ class MainTests(unittest.TestCase):
         self.assertEqual(len(seen), len(gt.build_queries(TODAY, gt.TOPICS, gt.KEYWORDS)))
         self.assertIn("no results for `mcp in:name,description` (new)", self.report.read_text(encoding="utf-8"))
 
+    def test_a_truncated_baseline_is_reported(self):
+        counter = iter(range(10**6))
+
+        def search(q, t):
+            return {"items": [item(f"{'o' * 39}/{'r' * 90}{next(counter)}", 5) for _ in range(100)]}
+
+        self.assertEqual(self.run_main(search), 1)
+        body = self.report.read_text(encoding="utf-8")
+        kept = len(gt.decode_state(body)["stars"])
+        self.assertLess(kept, 1800)
+        self.assertIn(f"baseline holds {kept} of 1800 repos", body)
+
     def test_empty_rising_topic_warns_about_next_baseline(self):
         code = self.run_main(lambda q, t: {"items": [] if "topic:llm " in q and "pushed" in q else [item("a/b", 10)]})
         self.assertEqual(code, 1)

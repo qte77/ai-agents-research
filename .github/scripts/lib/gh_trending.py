@@ -25,7 +25,7 @@ from datetime import date, timedelta
 
 TOPICS = ["ai-agents", "agentic-ai", "llm", "mcp-server", "claude-code"]
 # Reason: two queries per source; 9 sources = 18 searches, inside the authenticated
-# search limit of 30 a minute with room for a retry.
+# search limit of 30 a minute (the monitor does not retry; a 403/429 fails the run).
 KEYWORDS = ["agent", "llm", "mcp", "claude"]
 NEW_DAYS = 7
 RISING_CREATED_DAYS = 180

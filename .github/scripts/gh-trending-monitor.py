@@ -118,7 +118,16 @@ def main() -> int:
     base_date, base_stars = next_baseline(today, state, stars)
     if base_date != today:
         print(f"keeping the {base_date} baseline (younger than a week)")
-    args.report.write_text(report + "\n" + encode_state(base_date, base_stars, budget) + "\n", encoding="utf-8")
+    state_block = encode_state(base_date, base_stars, budget)
+    kept = len(decode_state(state_block)["stars"])
+    if kept < len(base_stars):
+        # Reason: the least-starred repos are cut first, and they are the young ones
+        # whose gains next week's report exists to show; say so rather than go quiet.
+        msg = (f"baseline holds {kept} of {len(base_stars)} repos (state size cap); "
+               "the least-starred are not compared next week")
+        print(f"::warning::{msg}")
+        report += f"\nWarning: {msg}.\n"
+    args.report.write_text(report + "\n" + state_block + "\n", encoding="utf-8")
     print(f"new={len(new_items)} tracked={len(stars)} gains={len(gains)} baseline={state['date'] if state else 'none'}")
     return 1 if (new_items or gains) else 0
 
