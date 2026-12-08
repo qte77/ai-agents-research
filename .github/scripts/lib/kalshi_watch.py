@@ -29,6 +29,7 @@ CATEGORIES = ("Science and Technology", "Companies")
 AI_TAGS = frozenset({"AI", "AI Labs", "AI Indices"})
 MOVE_THRESHOLD = Decimal("0.05")
 STATE_MAX_CHARS = 30000
+MIN_BASELINE_DAYS = 6
 TOP_N = 30
 MAX_SOURCES_SHOWN = 3
 
@@ -150,6 +151,17 @@ def decode_state(body: str) -> dict | None:
         if is_safe_ticker(ticker) and num is not None:
             prices[ticker] = num
     return {"date": when, "prices": prices}
+
+
+def baseline_too_recent(state_date: str | None, today: date, min_days: int = MIN_BASELINE_DAYS) -> bool:
+    """True when the stored baseline is under ``min_days`` old, so a run shortly after the
+    weekly one keeps it instead of overwriting it. Missing, invalid or future dates never
+    keep it, so a bad state block cannot freeze the baseline."""
+    try:
+        age = (today - date.fromisoformat(state_date)).days
+    except (TypeError, ValueError):
+        return False
+    return 0 <= age < min_days
 
 
 def compute_moves(

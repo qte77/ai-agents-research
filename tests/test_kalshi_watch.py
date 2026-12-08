@@ -201,5 +201,25 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn("KXNOSRC-27-A", traded)
 
 
+class BaselineGuardTests(unittest.TestCase):
+    def test_a_baseline_under_six_days_old_is_kept(self):
+        self.assertTrue(kw.baseline_too_recent("2026-12-14", TODAY))
+        self.assertTrue(kw.baseline_too_recent("2026-12-09", TODAY))
+
+    def test_a_weekly_or_older_baseline_is_replaced(self):
+        self.assertFalse(kw.baseline_too_recent("2026-12-08", TODAY))
+        self.assertFalse(kw.baseline_too_recent("2026-11-01", TODAY))
+
+    def test_future_missing_or_invalid_dates_never_freeze_the_baseline(self):
+        self.assertFalse(kw.baseline_too_recent("2099-01-01", TODAY))
+        self.assertFalse(kw.baseline_too_recent(None, TODAY))
+        self.assertFalse(kw.baseline_too_recent("2026-13-40", TODAY))
+
+    def test_a_kept_baseline_round_trips_unchanged(self):
+        state = kw.decode_state(kw.encode_state(date(2026, 12, 7), {"KXA-1": Decimal("0.5")}))
+        block = kw.encode_state(date.fromisoformat(state["date"]), state["prices"])
+        self.assertEqual(kw.decode_state(block), state)
+
+
 if __name__ == "__main__":
     unittest.main()
