@@ -387,7 +387,6 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 |---|---|---|---|
 | Grim Prompter (threat-modeling prompt library, Manicode Security) | Criterion 3: 658 stars, last push 2026-11-08 (`gh api` 2026-11-22); its README names no independent users, standards-body adoption or measured benefit, and no independent review of finding quality was found | 2026-11-22 | <https://github.com/jmanico/grim-prompter> |
 | VulnAgent-R2 (arXiv:2603.13384, multi-agent repository-level auditing) | Criterion 1: the paper's HTML says prompts, agent schemas, predictions and plotting code are released "in the artifact package" but gives no link, and `gh search repos` found none (2026-11-22); its 38.3% token reduction is paper-reported | 2026-11-22 | <https://arxiv.org/abs/2603.13384> |
-| Truss (finiteloop; a programming language for agent-written software with machine-checked contracts and proofs) | Criterion 3, and no packaged build: its README calls it "just a prototype" and installs from source; 878 stars, Apache-2.0, created 2026-11-30, last push 2026-12-04, no GitHub releases (`gh api` 2026-12-08); no named independent users or measured benefit read. Reassess: a tagged release plus 1,000 stars with a named independent user, or a first-party measured benefit | 2026-12-08 | <https://github.com/finiteloop/truss> |
 
 ## Sources
 
