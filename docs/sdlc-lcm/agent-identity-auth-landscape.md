@@ -2,7 +2,7 @@
 title: Agent Identity, Authentication & Personhood Landscape
 purpose: Survey of how agents get identity and authorization, and how human-vs-agent is proven — the "who may act, and how is it proven" layer, distinct from CC-local runtime permissions.
 created: 2026-07-08
-updated: 2026-12-03
+updated: 2026-12-08
 validated_links_on: 2026-10-24
 status: assess
 ---
@@ -54,7 +54,7 @@ The agent has its own identity, independent of any human.
   `agentmesh-one` bundles control plane, router and web console for single-machine setups.
   Pre-1.0 per its own README, which also says it is not an officially supported Google product.
 - **Cloud agent identities** — AWS AgentCore Identity (inbound JWT from any OIDC IdP, outbound OAuth
-  credential vault) and Google Cloud's Agent Identity (per-agent principal, GA 2026-04-22) are covered
+  credential vault; IAM Credential Broker, in preview, vaults outbound credentials for other AWS compute) and Google Cloud's Agent Identity (per-agent principal, GA 2026-04-22) are covered
   per cloud in [aws-agent-stack-analysis.md § Identity and IdP integration](../non-cc/agents/aws-agent-stack-analysis.md#identity-and-idp-integration)
   and [google-cloud-agent-stack-analysis.md § Identity and IdP integration](../non-cc/agents/google-cloud-agent-stack-analysis.md#identity-and-idp-integration).
   All six clouds side by side: [cloud-agent-platforms-landscape.md](../non-cc/infrastructure/cloud-agent-platforms-landscape.md).
