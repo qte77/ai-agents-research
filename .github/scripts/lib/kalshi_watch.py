@@ -33,6 +33,8 @@ TOP_N = 30
 MAX_SOURCES_SHOWN = 3
 
 _TICKER = re.compile(r"[A-Z0-9][A-Z0-9._-]{0,79}")
+_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+_PLAIN_NUMBER = re.compile(r"\d{1,12}(\.\d{1,8})?")
 _STATE_RE = re.compile(r"<!-- kalshi-watch-state: (\{.*?\}) -->", re.DOTALL)
 
 
@@ -48,9 +50,14 @@ def _source(entry: object) -> tuple[str, str] | None:
     host = ""
     url = entry.get("url")
     if isinstance(url, str):
-        parts = urlsplit(url.strip())
-        if parts.scheme in ("http", "https") and re.fullmatch(r"[A-Za-z0-9.-]+", parts.hostname or ""):
-            host = parts.hostname.removeprefix("www.")
+        try:
+            parts = urlsplit(url.strip())
+            hostname = parts.hostname or ""
+        except ValueError:
+            # Reason: one malformed URL (e.g. "http://[bad") must not fail the weekly run.
+            parts, hostname = None, ""
+        if parts and parts.scheme in ("http", "https") and re.fullmatch(r"[A-Za-z0-9.-]+", hostname):
+            host = hostname
     return (name, host) if (name or host) else None
 
 
@@ -72,7 +79,8 @@ def select_series(records: list[dict]) -> list[dict]:
 
 def to_decimal(value: object, upper: Decimal | None = None) -> Decimal | None:
     """Parse an API fixed-point string; ``None`` if malformed, negative or above ``upper``."""
-    if not isinstance(value, str):
+    # Reason: plain digits only; Decimal would also take exponents ("1E+70000") and underscores.
+    if not isinstance(value, str) or not _PLAIN_NUMBER.fullmatch(value):
         return None
     try:
         num = Decimal(value)
@@ -96,7 +104,7 @@ def market_row(rec: dict, series_ticker: str) -> dict | None:
         "ticker": ticker,
         "series": series_ticker,
         "label": label if isinstance(label, str) else "",
-        "close": str(rec.get("close_time") or "")[:10],
+        "close": close if _DATE.fullmatch(close := str(rec.get("close_time") or "")[:10]) else "",
         "price": price,
         "volume": volume,
     }
@@ -167,7 +175,8 @@ def _sources_cell(sources: list[tuple[str, str]]) -> str:
     cells = []
     for name, host in sources[:MAX_SOURCES_SHOWN]:
         text = clean_description(name, 40) or "unnamed"
-        cells.append(f"{text} ({host})" if host else text)
+        # Reason: a bare host such as www.example.com would autolink; a code span does not.
+        cells.append(f"{text} (`{host}`)" if host else text)
     if len(sources) > MAX_SOURCES_SHOWN:
         cells.append(f"+{len(sources) - MAX_SOURCES_SHOWN} more")
     return "; ".join(cells)
@@ -245,7 +254,11 @@ def render_report(
         lines.append(f"| {market_cells(r)} | {r['price']:.2f} | {r['volume']:.0f} |")
     if not traded:
         lines.append("| none | | | | | |")
-    listed = {r["series"] for r in traded} | {by_ticker[t]["series"] for t, _, _ in moves[:top_n]}
+    listed = (
+        {r["series"] for r in traded}
+        | {by_ticker[t]["series"] for t, _, _ in moves[:top_n]}
+        | {by_ticker[t]["series"] for t in (new if baseline_date else [])}
+    )
     lines += [
         "",
         "## Settlement sources (from each series' API record)",

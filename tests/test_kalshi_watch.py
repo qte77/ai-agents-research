@@ -64,6 +64,10 @@ class SelectSeriesTests(unittest.TestCase):
         ])])
         self.assertEqual(got[0]["sources"], [("Epoch AI", "epoch.ai"), ("Bad", "")])
 
+    def test_malformed_source_url_keeps_the_name_only(self):
+        got = kw.select_series([series("KXA", ["AI"], sources=[{"name": "Odd", "url": "http://[bad"}])])
+        self.assertEqual(got[0]["sources"], [("Odd", "")])
+
     def test_null_sources_become_an_empty_list(self):
         self.assertEqual(kw.select_series([series("KXA", ["AI"])])[0]["sources"], [])
 
@@ -84,6 +88,15 @@ class MarketRowTests(unittest.TestCase):
         self.assertIsNone(kw.market_row(market("KXA-1", last="n/a"), "KXA"))
         self.assertIsNone(kw.market_row(market("KXA-1", last="1.5"), "KXA"))
         self.assertIsNone(kw.market_row(market("<b>"), "KXA"))
+
+    def test_close_date_must_be_an_iso_date(self):
+        self.assertEqual(kw.market_row(market("KXA-1", close="@octocat |"), "KXA")["close"], "")
+        self.assertEqual(kw.market_row(market("KXA-1", close={"x": 1}), "KXA")["close"], "")
+
+    def test_exponent_and_underscore_numbers_are_rejected(self):
+        self.assertIsNone(kw.market_row(market("KXA-1", volume="1E+70000"), "KXA"))
+        self.assertIsNone(kw.market_row(market("KXA-1", last="0_5"), "KXA"))
+        self.assertIsNone(kw.market_row(market("KXA-1", last="5e-1"), "KXA"))
 
     def test_label_falls_back_to_title_when_sub_title_is_empty(self):
         row = kw.market_row(market("KXA-1", sub=""), "KXA")
@@ -148,7 +161,23 @@ class ReportTests(unittest.TestCase):
         self.assertIn("`@someone [x](https://evil)`", out)
         self.assertEqual(out.count("https://evil"), 1)
         self.assertNotIn("https://epoch.ai", out)
-        self.assertIn("`Epoch AI` (epoch.ai)", out)
+        self.assertIn("`Epoch AI` (`epoch.ai`)", out)
+
+    def test_hosts_never_render_bare(self):
+        hostile = kw.select_series([series("KXW", ["AI"], sources=[{"name": "W", "url": "https://www.www.evil.com/x"}])])
+        row = kw.market_row(market("KXW-1"), "KXW")
+        out = kw.render_report(TODAY, hostile, [row], [], [], None, [])
+        self.assertIn("(`www.www.evil.com`)", out)
+        # Reason: both "www." occurrences sit inside that one code span, so GFM cannot autolink them.
+        self.assertEqual(out.count("www."), 2)
+
+    def test_series_of_new_markets_get_their_sources_listed(self):
+        rows = self.rows + [kw.market_row(market("KXNEW-1", volume="0.00"), "KXNEW")]
+        extra = self.series + kw.select_series([series("KXNEW", ["AI"], title="New one",
+                                                       sources=[{"name": "Src", "url": "https://src.example"}])])
+        out = kw.render_report(TODAY, extra, rows, [], ["KXNEW-1"], "2026-12-07", [])
+        sources = out.split("## Settlement sources")[1]
+        self.assertIn("`KXNEW`", sources)
 
     def test_series_without_sources_is_marked(self):
         out = kw.render_report(TODAY, self.series, self.rows, [], [], None, [])

@@ -3,8 +3,8 @@
 
 Lists the series of the watched categories, keeps those with an AI tag, reads
 each series' open markets and writes a markdown report: price moves and new
-markets since the previous run, the most traded open markets, and each
-series' settlement sources from its API record. The previous run's prices are
+markets since the previous run, the most traded open markets, and the
+settlement sources (from the API record) of the series shown. The previous run's prices are
 read from the monitor's issue body and the new ones are appended to the report
 as a hidden block, so the state travels with the issue. Pure logic lives in
 lib/kalshi_watch.py. The API needs no key, so no credential is sent.
@@ -50,23 +50,29 @@ PAUSE = 0.25
 
 
 def get_json(path: str, params: dict) -> dict:
-    """GET an API path; back off on 429 (the docs give no Retry-After), fail on anything else."""
+    """GET an API path; back off and retry on 429, 5xx and network errors (the docs give no
+    Retry-After); fail on any other error or after the last retry."""
     url = f"{API}{path}?{urllib.parse.urlencode(params)}"
     for attempt in range(RETRIES + 1):
         try:
             data = json.loads(fetch_text(url, headers={"Accept": "application/json"}))
         except urllib.error.HTTPError as exc:
-            if exc.code == 429 and attempt < RETRIES:
+            if (exc.code == 429 or exc.code >= 500) and attempt < RETRIES:
                 time.sleep(2 ** (attempt + 1))
                 continue
-            fatal(f"::error::Kalshi API returned {exc.code} for {path}")
-        except (OSError, http.client.HTTPException, ValueError) as exc:
-            # Reason: URLError, timeouts and dropped connections are OSError; bad JSON is ValueError.
+            fatal(f"::error::Kalshi API returned {exc.code} for {path} after {attempt + 1} attempt(s)")
+        except (OSError, http.client.HTTPException) as exc:
+            # Reason: URLError, timeouts and dropped connections are OSError; retried like a 5xx.
+            if attempt < RETRIES:
+                time.sleep(2 ** (attempt + 1))
+                continue
             fatal(f"::error::Kalshi API request failed ({exc}) for {path}")
+        except ValueError as exc:
+            fatal(f"::error::Kalshi API sent invalid JSON ({exc}) for {path}")
         if not isinstance(data, dict):
             fatal(f"::error::unexpected Kalshi API response for {path}")
         return data
-    fatal(f"::error::Kalshi API rate limit persisted for {path}")
+    raise AssertionError("unreachable")
 
 
 def open_markets(series_ticker: str, warnings: list[str]) -> list[dict]:
@@ -97,6 +103,10 @@ def main() -> int:
     prev_body = args.prev_body.read_text(encoding="utf-8") if args.prev_body.exists() else ""
     state = decode_state(prev_body)
     warnings: list[str] = []
+    if prev_body.strip() and state is None:
+        msg = "the previous issue body has no valid state block, so this run starts a new baseline"
+        print(f"::warning::{msg}")
+        warnings.append(msg)
 
     records = []
     for category in CATEGORIES:
@@ -136,7 +146,14 @@ def main() -> int:
     budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
     if budget < 1000:
         fatal("::error::report leaves no room for the state block in the issue body")
-    args.report.write_text(report + "\n" + encode_state(today, prices, volume, budget) + "\n", encoding="utf-8")
+    block = encode_state(today, prices, volume, budget)
+    kept = len(decode_state(block)["prices"])
+    if kept < len(prices):
+        msg = (f"the state block holds {kept} of {len(prices)} markets (issue body limit); the least traded "
+               "were left out and may show as new markets next run")
+        print(f"::warning::{msg}")
+        report += f"\n- {msg}\n" if warnings else f"\n## Warnings\n\n- {msg}\n"
+    args.report.write_text(report + "\n" + block + "\n", encoding="utf-8")
     print(f"series={len(series)} markets={len(rows)} moves={len(moves)} new={len(new)} "
           f"baseline={state['date'] if state else 'none'}")
     return 1 if (moves or new) else 0
