@@ -3,7 +3,7 @@ title: Oracle Cloud Agent Stack Analysis — OCI Generative AI Agents, Enterpris
 source: https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/overview.htm
 purpose: "First-party fact-check of Oracle's two agent stacks (OCI Generative AI Agents; AI Agent Studio in Fusion Applications): roles, identity, licensing, Claude availability, MCP/A2A, regions; no prices."
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-08
 validated_links_on: 2026-11-20
 status: assess
 ---
@@ -158,6 +158,8 @@ Oracle before assigning roles (see the caution above).
 - [ag-ui-protocol-landscape.md](../protocols/ag-ui-protocol-landscape.md) — Oracle Agent Spec and its Agent-User Interaction Protocol (AG-UI) alignment (March 2026)
 - [CC-business-api-integrations.md](../../cc-native/plugins-ecosystem/CC-business-api-integrations.md#oracle-netsuite-official) — Oracle NetSuite's official MCP server for Claude Code
 - [agentic-enterprise-os-landscape.md](../frameworks/agentic-enterprise-os-landscape.md) — name clash: ServiceNow Otto also has an "AI Agent Studio"; this doc means Oracle's, for Fusion Applications
+- Vendor diagrams (navigation aid; no fact in this doc rests on it): Oracle Architecture Center [Deploy Agentic AI using Oracle Cloud Infrastructure AI Agent Platform][oci-arch-agentic],
+  one reference architecture with a downloadable diagram (read 2026-12-08).
 
 ## Sources
 
@@ -190,3 +192,4 @@ Oracle before assigning roles (see the caution above).
 [aas-a2a]: https://docs.oracle.com/en/cloud/saas/fusion-ai/26b/aiaas/components-in-a2a.html
 [aas-oct25]: https://www.oracle.com/news/announcement/ai-world-oracle-expands-ai-agent-studio-for-fusion-applications-with-new-marketplace-llms-and-vast-partner-network-2025-10-15/
 [fusion-custom-ai]: https://www.oracle.com/applications/fusion-ai/custom-ai/
+[oci-arch-agentic]: https://docs.oracle.com/en/solutions/deploy-agentic-ai-agent-platform/index.html
