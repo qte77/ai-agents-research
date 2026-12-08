@@ -571,10 +571,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | Name | Reason | Date | Link |
 |---|---|---|---|
 | Agent Zero Memory | Paper only: no code link on the abstract page (comments field: "10 pages, 3 figures"), the HTML version, the Hugging Face papers page or in a GitHub search (read 2026-12-05); self-reported 95.60% LongMemEval / 93.60% LoCoMo, unverified. Reassess: an official code release | 2026-11-21 | <https://arxiv.org/abs/2608.29606> |
-| Memorable | No public repo; its named users and the "up to 60%" benefit are vendor-reported only (npm `memorable-cli` 0.5.34, published 2026-11-12) | 2026-11-21 | <https://www.memorable.sh/> |
-| mxbai-rerank | 55 stars; last push 2025-09-17 (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/mixedbread-ai/mxbai-rerank> |
+| Memorable | No public repo; its named users and the "up to 60%" benefit are vendor-reported only (npm `memorable-cli` 0.5.34, published 2026-11-12). Reassess: a public repo, or users or a benefit stated by someone other than the vendor | 2026-11-21 | <https://www.memorable.sh/> |
+| mxbai-rerank | 55 stars; last push 2025-09-17 (`gh api` 2026-11-21). Reassess: a commit or release in the last 12 months, plus 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/mixedbread-ai/mxbai-rerank> |
 | Memento 3 | Paper only: no code link on the abstract page (checked 2026-11-21), the HTML version (partly read), the Hugging Face papers page or in a GitHub search (2026-12-05); shares one author with Memento but is a different method, not confirmed as the same project. Reassess: an official code release | 2026-11-21 | <https://arxiv.org/abs/2610.11794> |
-| Neo4j Agent Memory (neo4j-labs) | 612 stars (`gh api` 2026-11-21); community-supported Neo4j Labs project; README reports no benchmark results or named independent users, empty "Used by" | 2026-11-21 | <https://github.com/neo4j-labs/agent-memory> |
+| Neo4j Agent Memory (neo4j-labs) | 612 stars (`gh api` 2026-11-21); community-supported Neo4j Labs project; README reports no benchmark results or named independent users, empty "Used by". Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/neo4j-labs/agent-memory> |
 
 ## Sources
 

@@ -3,7 +3,7 @@ title: CC Community Reimplementations Landscape
 purpose: Survey of community reimplementations and educational deconstructions of Claude Code — cleanroom rebuilds, spec-derived ports, educational courses, and leak-derived alternatives.
 status: research
 created: 2026-04-04
-updated: 2026-12-01
+updated: 2026-12-08
 validated_links_on: 2026-10-26
 ---
 
@@ -161,7 +161,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| leaked-claude-code/leaked-claude-code | Criterion 1: no usable artifact; the repo returns 404 (`gh api` 2026-11-22). Its only role here was an excluded alleged-source mirror | 2026-11-22 | — (the repo returns 404; its former URL was `github.com/leaked-claude-code/leaked-claude-code`) |
+| leaked-claude-code/leaked-claude-code | Criterion 1: no usable artifact; the repo returns 404 (`gh api` 2026-11-22). Its only role here was an excluded alleged-source mirror. Reassess: never; kept only to record the exclusion | 2026-11-22 | — (the repo returns 404; its former URL was `github.com/leaked-claude-code/leaked-claude-code`) |
 
 ## Sources
 

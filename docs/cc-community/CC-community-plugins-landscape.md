@@ -3,7 +3,7 @@ title: CC Community Plugins Landscape
 purpose: Survey of community plugin catalogs — awesome-claude-code (curated resource list) and awesome-claude-code-plugins (installable plugin registry with marketplace format).
 status: research
 created: 2026-03-13
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-11-12
 ---
 
@@ -325,21 +325,21 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| ybouhjira/claude-code-tts | 21 stars; last push 2026-01-25; no measured benefit or named independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/ybouhjira/claude-code-tts> |
-| ~cg/claude-code-tts | Hosted on sr.ht, not GitHub; recently active, but no measured benefit or named independent users found (checked 2026-11-21) | 2026-11-21 | <https://git.sr.ht/~cg/claude-code-tts> |
-| ktaletsk/claude-code-tts | 20 stars; last push 2026-02-02; no measured benefit or named independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/ktaletsk/claude-code-tts> |
-| LAURA-agent/Claude-to-Speech | 20 stars (repo now at TwinPeaksTownie/Claude-to-Speech); last push 2026-03-31; no measured benefit or named independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/TwinPeaksTownie/Claude-to-Speech> |
-| johnmatthewtennant/mcp-voice-hooks | 130 stars; no licence; no measured benefit or named independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/johnmatthewtennant/mcp-voice-hooks> |
-| husniadil/cc-hooks | 19 stars; no measured benefit or named independent users in its README (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/husniadil/cc-hooks> |
-| shanraisshan/claude-code-hooks | 572 stars; last push 2026-06-04; no measured benefit or named independent users in its README (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/shanraisshan/claude-code-hooks> |
-| jarrodwatts/claude-stt | Archived (last push 2026-03-13), 364 stars, below the one-dated-line adoption bar; superseded by native `/voice` (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/jarrodwatts/claude-stt> |
-| Traves-Theberge/Wake-Word | 7 stars; no measured benefit or named independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/Traves-Theberge/Wake-Word> |
-| SergeyKirk/hey-claude | 1 star; no measured benefit or named independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/SergeyKirk/hey-claude> |
-| bacharyehya/talk-to-claude | No usable artifact: repo removed (404 on 2026-11-02 and on 2026-11-22, `gh api`) | 2026-11-21 | `github.com/bacharyehya/talk-to-claude` (removed) |
-| iusztinpaul/squid | 218 stars; no measured benefit or named independent users in its README (`gh api` 2026-11-21); the only adoption evidence was the author's own writeup | 2026-11-21 | <https://github.com/iusztinpaul/squid> |
-| OneWave-AI/claude-code-mods | 32 stars; no measured benefit or named independent users; self-described partner status unverified (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/OneWave-AI/claude-code-mods> |
-| whyashthakker/awesome-claude-code-mods | 124 stars; created 2026-10-03; the README reports test counts ("70 strict plugin validations and 390 native tests"), not a measured benefit, and names no independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/whyashthakker/awesome-claude-code-mods> |
-| claude-mods.com | Unofficial mod directory ("lists 293 mods"); no operator, users or usage numbers named on the site (checked 2026-11-21) | 2026-11-21 | <https://claude-mods.com/> |
+| ybouhjira/claude-code-tts | 21 stars; last push 2026-01-25; no measured benefit or named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/ybouhjira/claude-code-tts> |
+| ~cg/claude-code-tts | Hosted on sr.ht, not GitHub; recently active, but no measured benefit or named independent users found (checked 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://git.sr.ht/~cg/claude-code-tts> |
+| ktaletsk/claude-code-tts | 20 stars; last push 2026-02-02; no measured benefit or named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/ktaletsk/claude-code-tts> |
+| LAURA-agent/Claude-to-Speech | 20 stars (repo now at TwinPeaksTownie/Claude-to-Speech); last push 2026-03-31; no measured benefit or named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/TwinPeaksTownie/Claude-to-Speech> |
+| johnmatthewtennant/mcp-voice-hooks | 130 stars; no licence; no measured benefit or named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/johnmatthewtennant/mcp-voice-hooks> |
+| husniadil/cc-hooks | 19 stars; no measured benefit or named independent users in its README (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/husniadil/cc-hooks> |
+| shanraisshan/claude-code-hooks | 572 stars; last push 2026-06-04; no measured benefit or named independent users in its README (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/shanraisshan/claude-code-hooks> |
+| jarrodwatts/claude-stt | Archived (last push 2026-03-13), 364 stars, below the one-dated-line adoption bar; superseded by native `/voice` (`gh api` 2026-11-21). Reassess: un-archived with a new release, if native `/voice` leaves a gap | 2026-11-21 | <https://github.com/jarrodwatts/claude-stt> |
+| Traves-Theberge/Wake-Word | 7 stars; no measured benefit or named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/Traves-Theberge/Wake-Word> |
+| SergeyKirk/hey-claude | 1 star; no measured benefit or named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/SergeyKirk/hey-claude> |
+| bacharyehya/talk-to-claude | No usable artifact: repo removed (404 on 2026-11-02 and on 2026-11-22, `gh api`). Reassess: the repo or a successor published | 2026-11-21 | `github.com/bacharyehya/talk-to-claude` (removed) |
+| iusztinpaul/squid | 218 stars; no measured benefit or named independent users in its README (`gh api` 2026-11-21); the only adoption evidence was the author's own writeup. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/iusztinpaul/squid> |
+| OneWave-AI/claude-code-mods | 32 stars; no measured benefit or named independent users; self-described partner status unverified (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/OneWave-AI/claude-code-mods> |
+| whyashthakker/awesome-claude-code-mods | 124 stars; created 2026-10-03; the README reports test counts ("70 strict plugin validations and 390 native tests"), not a measured benefit, and names no independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/whyashthakker/awesome-claude-code-mods> |
+| claude-mods.com | Unofficial mod directory ("lists 293 mods"); no operator, users or usage numbers named on the site (checked 2026-11-21). Reassess: a named operator plus users or usage numbers | 2026-11-21 | <https://claude-mods.com/> |
 
 ## Sources
 

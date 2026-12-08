@@ -2,7 +2,7 @@
 title: CC Multi-Account & Profile Switching Landscape
 purpose: How to run multiple Claude Code subscription accounts — concurrently or switched — in one OS environment, via the native CLAUDE_CONFIG_DIR mechanism and community tools built on it.
 created: 2026-07-23
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-07-23
 status: assess
 ---
@@ -111,8 +111,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| claude-code-profiles | Criterion 3: 109 stars; last push 2026-09-18 (`gh api` 2026-11-22); no named independent users or measured benefit in its README | 2026-11-22 | <https://github.com/quinnjr/claude-code-profiles> |
-| claude-multisession | Criterion 3: 1 star; last push 2026-02-28 (`gh api` 2026-11-22); no named users | 2026-11-22 | <https://github.com/israads/claude-multisession> |
+| claude-code-profiles | Criterion 3: 109 stars; last push 2026-09-18 (`gh api` 2026-11-22); no named independent users or measured benefit in its README. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/quinnjr/claude-code-profiles> |
+| claude-multisession | Criterion 3: 1 star; last push 2026-02-28 (`gh api` 2026-11-22); no named users. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/israads/claude-multisession> |
 
 ## Sources
 

@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-05
+updated: 2026-12-08
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -212,7 +212,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| devteam | Criterion 3: 266 stars; last push 2026-05-26, no GitHub releases, no named independent users or measured benefit in its README (`gh api` 2026-11-22); its [analysis](../../archive/non-cc/orchestrators/devteam-analysis.md) is archived (owner, 2026-11-22) | 2026-11-22 | <https://github.com/agent-era/devteam> |
+| devteam | Criterion 3: 266 stars; last push 2026-05-26, no GitHub releases, no named independent users or measured benefit in its README (`gh api` 2026-11-22); its [analysis](../../archive/non-cc/orchestrators/devteam-analysis.md) is archived (owner, 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/agent-era/devteam> |
 
 ## Sources
 

@@ -2,7 +2,7 @@
 title: Agentic Database Access — MCP Servers, Text-to-SQL, Write Safety
 purpose: "How agents reach databases: vendor database MCP servers and read-only controls, text-to-SQL benchmarks, and write-safety evidence (read-only roles, branching, incidents). As of 2026-11-18."
 created: 2026-11-18
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -139,7 +139,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| DualSQL | Criterion 1: no code, weights or repo link on the arXiv abstract or HTML pages, and a GitHub repository search for the name returned nothing (2026-11-22); self-reported 68.0% (4B) / 71.1% (8B) BIRD dev execution accuracy | 2026-11-22 | <https://arxiv.org/abs/2609.18135> |
+| DualSQL | Criterion 1: no code, weights or repo link on the arXiv abstract or HTML pages, and a GitHub repository search for the name returned nothing (2026-11-22); self-reported 68.0% (4B) / 71.1% (8B) BIRD dev execution accuracy. Reassess: an official code release | 2026-11-22 | <https://arxiv.org/abs/2609.18135> |
 
 ## Sources
 

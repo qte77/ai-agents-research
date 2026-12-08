@@ -3,7 +3,7 @@ title: CC Sandbox Platforms Landscape
 source: https://github.com/opensandbox-group/OpenSandbox
 purpose: Comparison of external sandbox platforms for AI agent code execution — self-hosted and cloud options that complement or replace CC's built-in sandboxing.
 created: 2026-03-08
-updated: 2026-12-04
+updated: 2026-12-08
 validated_links_on: 2026-11-09
 status: research
 ---
@@ -286,8 +286,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 | ---- | ------ | ---- | ---- |
-| Maritime | Criterion 3: no named independent users, funding or independent measurement at the vendor's own pages; timings are self-reported (checked 2026-11-22) | 2026-11-22 | <https://maritime.sh> |
-| Ephemora Cell | Criterion 3: no stated users, stars or measured result; one PyPI maintainer (latest release 1.1.0, 2026-10-05) and the cited source repository returns 404 (`gh api` 2026-11-22) | 2026-11-22 | <https://pypi.org/project/ephemora-cell/> |
+| Maritime | Criterion 3: no named independent users, funding or independent measurement at the vendor's own pages; timings are self-reported (checked 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://maritime.sh> |
+| Ephemora Cell | Criterion 3: no stated users, stars or measured result; one PyPI maintainer (latest release 1.1.0, 2026-10-05) and the cited source repository returns 404 (`gh api` 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://pypi.org/project/ephemora-cell/> |
 
 ## References
 

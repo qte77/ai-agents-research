@@ -2,7 +2,7 @@
 title: AG-UI / A2UI / OpenGenerativeUI Landscape
 purpose: Disambiguates the agent-interoperability Protocol Triangle (AG-UI/A2UI frontend, A2A agent-to-agent, MCP model-to-tools) plus the AGNTCY stack, and tracks 2026 ecosystem adoption.
 created: 2026-04-24
-updated: 2026-12-04
+updated: 2026-12-08
 validated_links_on: 2026-10-24
 status: research
 ---
@@ -236,7 +236,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| flightdeckhq/flightdeck | Fails criterion 3 (adopted or proven): 31 stars (`gh api` 2026-11-22), though alive (last push 2026-11-19); README names no independent users, standards body or measured result | 2026-11-22 | <https://github.com/flightdeckhq/flightdeck> |
+| flightdeckhq/flightdeck | Fails criterion 3 (adopted or proven): 31 stars (`gh api` 2026-11-22), though alive (last push 2026-11-19); README names no independent users, standards body or measured result. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/flightdeckhq/flightdeck> |
 
 ## Sources
 

@@ -3,7 +3,7 @@ title: CC Remote Access Landscape
 source: https://www.omnara.com
 purpose: Comparison of remote access options for monitoring and steering Claude Code sessions (autonomous loops, teams, baselines) from mobile/web.
 created: 2026-03-07
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-10-06
 status: research
 ---
@@ -211,9 +211,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Tailnet Preview | Criterion 3: 1 star; last push 2026-09-23; no named independent users or standards body (`gh api` 2026-11-22) | 2026-11-22 | <https://github.com/elsheppo/tailnet-preview> |
-| cc-tmux-worktree-orchestration | Criterion 3: 2 stars; last push 2026-01-29; no other adoption evidence (`gh api` 2026-11-22) | 2026-11-22 | <https://github.com/zc277584121/cc-tmux-worktree-orchestration> |
-| Typeless | Criterion 3: voice-dictation app from an undisclosed company; its only adoption evidence is named testimonials the vendor publishes itself, and "4x faster than typing" is the vendor's own claim with no measurement behind it (typeless.com, fetched 2026-11-22) | 2026-11-22 | <https://www.typeless.com> |
+| Tailnet Preview | Criterion 3: 1 star; last push 2026-09-23; no named independent users or standards body (`gh api` 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/elsheppo/tailnet-preview> |
+| cc-tmux-worktree-orchestration | Criterion 3: 2 stars; last push 2026-01-29; no other adoption evidence (`gh api` 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/zc277584121/cc-tmux-worktree-orchestration> |
+| Typeless | Criterion 3: voice-dictation app from an undisclosed company; its only adoption evidence is named testimonials the vendor publishes itself, and "4x faster than typing" is the vendor's own claim with no measurement behind it (typeless.com, fetched 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://www.typeless.com> |
 
 ## References
 

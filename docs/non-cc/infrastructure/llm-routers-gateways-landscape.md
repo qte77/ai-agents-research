@@ -123,10 +123,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Lightport | Criterion 3: 25 stars, no GitHub releases; the only named user is its own maker Glama (README) (`gh api` 2026-11-22) | 2026-11-22 | <https://github.com/glama-ai/lightport> |
-| RelayPlane | Criterion 3: 211 stars (`RelayPlane/proxy`); names no customers; its savings figures are notional list-price examples, not measured results (product page, 2026-11-22) | 2026-11-22 | <https://relayplane.com/> |
-| ClawRouters | Criterion 3: no repo, no named customers; "5,000+ integrations", 70-90% savings and SOC 2 claims are unsourced on its own page (2026-11-22) | 2026-11-22 | <https://www.clawrouters.com/> |
-| ShareAI | Criterion 3: no repo; its only adoption evidence is an unattributed "Companies using ShareAI" logo list of small startups, with no case studies, usage figures or measured benefit (product page, 2026-11-22) | 2026-11-22 | <https://shareai.now/> |
+| Lightport | Criterion 3: 25 stars, no GitHub releases; the only named user is its own maker Glama (README) (`gh api` 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/glama-ai/lightport> |
+| RelayPlane | Criterion 3: 211 stars (`RelayPlane/proxy`); names no customers; its savings figures are notional list-price examples, not measured results (product page, 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://relayplane.com/> |
+| ClawRouters | Criterion 3: no repo, no named customers; "5,000+ integrations", 70-90% savings and SOC 2 claims are unsourced on its own page (2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://www.clawrouters.com/> |
+| ShareAI | Criterion 3: no repo; its only adoption evidence is an unattributed "Companies using ShareAI" logo list of small startups, with no case studies, usage figures or measured benefit (product page, 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://shareai.now/> |
 | Microsoft MCP Gateway | Criterion 3: 936 stars (`microsoft/mcp-gateway`, `gh api` 2026-12-08); no named independent users found in its README. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | <https://github.com/microsoft/mcp-gateway> |
 | Pandora's AI Model Routing Box | Criterion 1: paper only: no code link on the arXiv abstract page (v2, 2026-08-21), the HTML version (partly read), a GitHub search or a Hugging Face papers page (none exists), read 2026-12-05. Reassess: a code release | 2026-11-22 | <https://arxiv.org/abs/2608.20316> |
 

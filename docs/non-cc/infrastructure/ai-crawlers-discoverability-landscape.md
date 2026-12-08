@@ -2,7 +2,7 @@
 title: AI Crawlers and Discoverability Landscape
 purpose: Which AI crawlers and fetchers exist, what each robots.txt token controls, publisher-side controls (Cloudflare AI Crawl Control, Content Signals), and what answer engines say on appearing in answers.
 created: 2026-10-24
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-11-14
 status: research
 ---
@@ -185,9 +185,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| danishashko/geo-aeo-tracker | 334 stars (`gh api` 2026-11-22); no named independent users or measured benefit in its README (criterion 3) | 2026-11-22 | <https://github.com/danishashko/geo-aeo-tracker> |
-| yaojingang/GEOInflow | 865 stars (`gh api` 2026-11-22), repo created 2026-10-26; no named independent users or measured benefit in its README (criterion 3) | 2026-11-22 | <https://github.com/yaojingang/GEOInflow> |
-| dodopayments/dualmark | 125 stars (`gh api` 2026-11-22); its README names only its maker's own site as a user, pre-1.0 (criterion 3) | 2026-11-22 | <https://github.com/dodopayments/dualmark> |
+| danishashko/geo-aeo-tracker | 334 stars (`gh api` 2026-11-22); no named independent users or measured benefit in its README (criterion 3). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/danishashko/geo-aeo-tracker> |
+| yaojingang/GEOInflow | 865 stars (`gh api` 2026-11-22), repo created 2026-10-26; no named independent users or measured benefit in its README (criterion 3). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/yaojingang/GEOInflow> |
+| dodopayments/dualmark | 125 stars (`gh api` 2026-11-22); its README names only its maker's own site as a user, pre-1.0 (criterion 3). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/dodopayments/dualmark> |
 
 ## Sources
 
