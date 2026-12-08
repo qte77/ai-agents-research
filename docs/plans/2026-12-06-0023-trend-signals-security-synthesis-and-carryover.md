@@ -106,7 +106,8 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 - **Gate:** owner approval to build; tier-3 review (new workflow and network calls); TDD for the script.
 - **As built:** categories Science and Technology and Companies; series kept when tagged `AI`, `AI Labs` or
   `AI Indices` (read from the tags-by-category endpoint on 2026-12-08; the Politics `AI` tag is left out);
-  moves of 0.05 or more in the last price; settlement sources shown as name and host, never as links.
+  moves of 0.05 or more in the last price; settlement sources shown as name and host (in code spans), never as links; retries on 429, 5xx and
+  network errors; warns when the state block drops markets or the previous state is unreadable.
 
 ## Remaining work
 
