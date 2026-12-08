@@ -29,6 +29,7 @@ CATEGORIES = ("Science and Technology", "Companies")
 AI_TAGS = frozenset({"AI", "AI Labs", "AI Indices"})
 MOVE_THRESHOLD = Decimal("0.05")
 STATE_MAX_CHARS = 30000
+MIN_BASELINE_DAYS = 6
 TOP_N = 30
 MAX_SOURCES_SHOWN = 3
 
@@ -150,6 +151,43 @@ def decode_state(body: str) -> dict | None:
         if is_safe_ticker(ticker) and num is not None:
             prices[ticker] = num
     return {"date": when, "prices": prices}
+
+
+def baseline_too_recent(state_date: str | None, today: date, min_days: int = MIN_BASELINE_DAYS) -> bool:
+    """True when the stored baseline is under ``min_days`` old, so a run shortly after the
+    weekly one keeps it instead of overwriting it. Missing, invalid or future dates never
+    keep it, so a bad state block cannot freeze the baseline."""
+    try:
+        age = (today - date.fromisoformat(state_date)).days
+    except (TypeError, ValueError):
+        return False
+    return 0 <= age < min_days
+
+
+def keeps_baseline(state: dict | None, today: date, force: bool = False) -> bool:
+    """True when this run should store the previous baseline again instead of today's prices."""
+    return state is not None and not force and baseline_too_recent(state["date"], today)
+
+
+def next_state_block(
+    state: dict | None,
+    today: date,
+    prices: dict[str, Decimal],
+    volume: dict[str, Decimal],
+    max_chars: int,
+    force: bool = False,
+) -> tuple[str, bool, int, int]:
+    """Choose the state block to store: the stored baseline when it is too recent and
+    ``force`` is off, otherwise today's prices. Returns ``(block, kept, held, total)``,
+    where ``held`` of ``total`` markets fit the budget; both paths rank by this run's
+    volume, so a trimmed block keeps the most traded markets."""
+    keep = keeps_baseline(state, today, force)
+    if keep:
+        source, when = state["prices"], date.fromisoformat(state["date"])
+    else:
+        source, when = prices, today
+    block = encode_state(when, source, volume, max_chars)
+    return block, keep, len(decode_state(block)["prices"]), len(source)
 
 
 def compute_moves(

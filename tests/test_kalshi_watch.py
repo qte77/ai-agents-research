@@ -201,5 +201,55 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn("KXNOSRC-27-A", traded)
 
 
+class BaselineGuardTests(unittest.TestCase):
+    def test_a_baseline_under_six_days_old_is_kept(self):
+        self.assertTrue(kw.baseline_too_recent("2026-12-14", TODAY))
+        self.assertTrue(kw.baseline_too_recent("2026-12-09", TODAY))
+
+    def test_a_weekly_or_older_baseline_is_replaced(self):
+        self.assertFalse(kw.baseline_too_recent("2026-12-08", TODAY))
+        self.assertFalse(kw.baseline_too_recent("2026-11-01", TODAY))
+
+    def test_future_missing_or_invalid_dates_never_freeze_the_baseline(self):
+        self.assertFalse(kw.baseline_too_recent("2099-01-01", TODAY))
+        self.assertFalse(kw.baseline_too_recent(None, TODAY))
+        self.assertFalse(kw.baseline_too_recent("2026-13-40", TODAY))
+
+
+
+class NextStateBlockTests(unittest.TestCase):
+    def setUp(self):
+        self.old = {"date": "2026-12-12", "prices": {"KXA-1": Decimal("0.5"), "KXB-1": Decimal("0.2")}}
+        self.prices = {"KXA-1": Decimal("0.6"), "KXC-1": Decimal("0.3")}
+        self.volume = {"KXA-1": Decimal(10), "KXC-1": Decimal(5)}
+
+    def test_a_recent_baseline_is_kept_with_its_date_and_prices(self):
+        block, keep, held, total = kw.next_state_block(self.old, TODAY, self.prices, self.volume, 30000, False)
+        self.assertTrue(keep)
+        self.assertEqual(kw.decode_state(block), self.old)
+        self.assertEqual((held, total), (2, 2))
+
+    def test_force_replaces_a_recent_baseline(self):
+        block, keep, _, _ = kw.next_state_block(self.old, TODAY, self.prices, self.volume, 30000, True)
+        self.assertFalse(keep)
+        self.assertEqual(kw.decode_state(block)["date"], "2026-12-14")
+        self.assertEqual(kw.decode_state(block)["prices"], self.prices)
+
+    def test_no_state_starts_a_baseline(self):
+        _, keep, held, total = kw.next_state_block(None, TODAY, self.prices, self.volume, 30000, False)
+        self.assertFalse(keep)
+        self.assertEqual((held, total), (2, 2))
+
+    def test_a_kept_baseline_that_must_be_trimmed_reports_it_and_keeps_traded_markets(self):
+        old = {"date": "2026-12-12", "prices": {f"KXA-{i}": Decimal("0.5") for i in range(200)}}
+        volume = {f"KXA-{i}": Decimal(i) for i in range(200)}
+        block, keep, held, total = kw.next_state_block(old, TODAY, {}, volume, 1000, False)
+        self.assertTrue(keep)
+        self.assertEqual(total, 200)
+        self.assertLess(held, total)
+        # Reason: ranking by this run's volume, not ticker order, keeps the most traded markets.
+        self.assertIn("KXA-199", kw.decode_state(block)["prices"])
+
+
 if __name__ == "__main__":
     unittest.main()
