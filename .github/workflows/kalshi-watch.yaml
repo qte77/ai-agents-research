@@ -1,0 +1,90 @@
+---
+name: Kalshi AI-market watch
+
+# Weekly read of Kalshi's public market-data API (no key needed) for the open
+# markets of AI-tagged series (plan 0023 row N210): price moves and new
+# markets since the previous run, the most traded markets, and each series'
+# settlement sources from its API record. Writes one `kalshi-watch` issue,
+# edited in place while open; the prices the next run diffs against live in a
+# hidden block in that issue's body, so no state commit is needed. Closing the
+# issue is fine: the next run reads the state from the newest labelled issue,
+# open or closed, and opens a new one.
+
+on:
+  schedule:
+    - cron: '0 16 * * 1'  # Mon 16:00 UTC, free slot (other Monday monitors run 08-15)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: kalshi-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Market read + issue upsert
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Read previous state from the newest kalshi-watch issue
+        id: prev
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create kalshi-watch --color 5319E7 \
+            --description "Weekly Kalshi AI-market watch (public API)" --force
+          latest="$(gh issue list --state all --label kalshi-watch --author app/github-actions \
+            --limit 20 --json number,state,title \
+            --jq '[.[] | select(.title == "Kalshi AI-market watch (weekly)")][0] // empty | "\(.number) \(.state)"')"
+          num="" ; state=""
+          if [ -n "$latest" ]; then read -r num state <<< "$latest"; fi
+          if [ -n "$num" ]; then
+            gh issue view "$num" --json body --jq .body > /tmp/prev-body.md
+          else
+            : > /tmp/prev-body.md
+          fi
+          echo "num=$num" >> "$GITHUB_OUTPUT"
+          echo "state=$state" >> "$GITHUB_OUTPUT"
+
+      # No GH_TOKEN here: the Kalshi API needs no credential and gets none.
+      - name: Run Kalshi watch
+        run: |
+          set +e
+          python .github/scripts/kalshi-watch.py --prev-body /tmp/prev-body.md --report /tmp/report.md
+          code=$?
+          set -e
+          case "$code" in
+            0|1) ;;
+            *) echo "::error::kalshi-watch exited with code $code"; exit "$code" ;;
+          esac
+          if [ ! -s /tmp/report.md ]; then
+            echo "::error::monitor exited $code but wrote no report"
+            exit 1
+          fi
+          grep -v '^<!-- kalshi-watch-state:' /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upsert kalshi-watch issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV_NUM: ${{ steps.prev.outputs.num }}
+          PREV_STATE: ${{ steps.prev.outputs.state }}
+        run: |
+          set -euo pipefail
+          if [ -n "$PREV_NUM" ] && [ "$PREV_STATE" = "OPEN" ]; then
+            gh issue edit "$PREV_NUM" --body-file /tmp/report.md
+            echo "Updated issue #$PREV_NUM"
+          else
+            gh issue create --title "Kalshi AI-market watch (weekly)" --label kalshi-watch --body-file /tmp/report.md
+          fi
