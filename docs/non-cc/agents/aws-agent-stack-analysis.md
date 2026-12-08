@@ -89,6 +89,17 @@ bootstrap, not a production grant.
   [Identity][ac-identity]).
 - **Outbound:** credential providers hold OAuth2 tokens, API keys, client certificates or SAML assertions
   so agents never hold long-term secrets or refresh tokens ([credential providers][ac-outbound]).
+- **Outbound from other AWS compute (preview):** AWS IAM Credential Broker "obtains, refreshes, and vaults
+  the credentials that an agent or workload on AWS needs to call systems outside AWS"; it does not issue
+  them, the identity provider or SaaS platform does. The agent calls it with its own IAM credentials (SigV4
+  under its role). `GetOAuthToken` covers the client credentials, authorization code and token exchange
+  grants, and `GetApiKey` covers static keys. Client secrets and API keys stay in Secrets Manager, "so they
+  stay out of your agent", and tokens are cached for up to one hour. Flows on a user's behalf need the
+  user's identity in the IAM session (trusted identity propagation). AWS says AgentCore agents should keep
+  using AgentCore Identity; the broker is for Lambda, ECS, EKS, EC2 and other compute. Where the external
+  service accepts an AWS-issued JWT, AWS points to outbound identity federation instead, which leaves no
+  secret to store. The pages are prerelease documentation and state no pricing, region list or GA date
+  ([Credential Broker][iam-credbroker], read 2026-12-08).
 - **Quick:** console-provisioned accounts use IAM Identity Center or IAM federation ([what is Quick][quick-what]);
   the email sign-up path needs no AWS account ([setup][quick-setup]).
 
@@ -151,6 +162,7 @@ five-region count at GA has grown). Check the table for the exact region before 
 | [ac-rtauth] | [Runtime inbound and outbound auth][ac-rtauth] | SigV4 and JWT paths |
 | [ac-identity] | [AgentCore Identity][ac-identity] | Workload identities, IdPs |
 | [ac-outbound] | [Credential providers][ac-outbound] | Credential types |
+| [iam-credbroker] | [IAM Credential Broker][iam-credbroker] | Preview status, operations, Secrets Manager vaulting, AgentCore Identity boundary (read 2026-12-08) |
 | [ac-regions] | [Supported regions][ac-regions] | Region table |
 | [agents-classic] | [Bedrock Agents][agents-classic] | Classic closed to new sign-ups |
 | [agents-perm] | [Agents permissions][agents-perm] | Service role, `bedrock:InvokeAgent` |
@@ -183,6 +195,7 @@ five-region count at GA has grown). Check the table for the exact region before 
 [ac-rtauth]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-oauth.html
 [ac-identity]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html
 [ac-outbound]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html
+[iam-credbroker]: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html
 [ac-regions]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html
 [agents-classic]: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
 [agents-perm]: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-permissions.html

@@ -1,0 +1,1 @@
+- **AWS IAM Credential Broker (preview)** (N214): the AWS agent stack identity section adds the broker that vaults outbound OAuth tokens and API keys for agents on Lambda, ECS, EKS and EC2, with its boundary to AgentCore Identity and outbound identity federation; the agent identity landscape points to it.
