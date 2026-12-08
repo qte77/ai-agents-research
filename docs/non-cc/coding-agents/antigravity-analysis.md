@@ -3,7 +3,7 @@ title: Google Antigravity Analysis
 source: https://antigravity.google/
 purpose: Analysis of Google Antigravity as an agent-first IDE and agentic development platform announced at Google I/O 2026.
 created: 2026-06-16
-updated: 2026-11-26
+updated: 2026-12-08
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -82,6 +82,10 @@ iteration cap"; "Only one goal is active at a time in a conversation" ([goal com
 With no cap, set your own bound. A `Stop` hook can return `decision: "continue"` to re-enter the
 execution loop ([hooks][goal-ag-hooks]).
 
+## Community add-on: agy-fast (read 2026-12-08)
+
+[INK-Q/agy-fast][agyfast] is a local MCP plugin for Antigravity that batches searches, edits and checks into fewer tool calls and, through a `SessionStart` hook, injects a small workspace snapshot (git state, directory tree) at the start of a session; other MCP hosts such as Codex and Claude Code can mount the same server. Its README reports 33.7% fewer LLM turns per 10 actions and 31.5% less estimated billable quota, measured on the project's own sanitized transcripts over 10 days: 14 baseline main sessions (5,771 turns) against 7 agy-fast sessions (901 turns). That is a self-measured benefit on a small sample. Install runs a script piped from the repo into the shell, and a detached updater checks for releases every 4 hours (notify-only by default; an opt-in auto mode verifies checksums before replacing files) (README read 2026-12-08). Repo facts (`gh api` 2026-12-08): 4,874 stars, MIT (LICENSE), v0.3.5 (2026-12-08), created 2026-11-19, 29 contributors; no named users in the README.
+
 ## Sources
 
 | Source | Content |
@@ -90,6 +94,7 @@ execution loop ([hooks][goal-ag-hooks]).
 | [Google Codelabs — Getting Started with Antigravity][codelabs-getting-started] | Platform architecture, MCP, skills, permissions model |
 | [Wikipedia — Google Antigravity][wiki] | Version history, license, platform support, model support |
 | [Stackpick — Antigravity Pricing][stackpick] | Free tier details, parallel agent limits, paid tier ranges |
+| [INK-Q/agy-fast][agyfast] | Community MCP plugin: README benchmark, install and updater (read 2026-12-08) |
 | [FOSS Force — Gemini CLI sunset][fossforce] | Open-source context, Gemini CLI deprecation, proprietary concerns |
 | [GitHub Discussion #27274][gcli-discussion] | Maintainer announcement of the Gemini CLI replacement (2026-05-19) |
 | [Antigravity CLI docs][agy-start] | Install, auth, resume, sandbox, headless, migration (2026-11-18) |
@@ -112,3 +117,4 @@ execution loop ([hooks][goal-ag-hooks]).
 [agy-migration]: https://antigravity.google/docs/cli/gcli-migration/
 [goal-ag-goal]: https://antigravity.google/docs/commands/goal/
 [goal-ag-hooks]: https://antigravity.google/docs/hooks
+[agyfast]: https://github.com/INK-Q/agy-fast
