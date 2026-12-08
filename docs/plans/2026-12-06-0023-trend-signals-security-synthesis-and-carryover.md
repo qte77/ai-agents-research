@@ -22,7 +22,7 @@ rows and their history stay in plan 0022 and its predecessors.
   governance (N185; the owner approved the default approach on 2026-12-06).
 
 The owner dropped the history rewrite that was one of 13-O10's options (2026-12-06) and closed 13-O10 (2026-12-07). Next free row
-ID: N221.
+ID: N222.
 
 **State on 2026-12-07:** every agent row from N184 to N209 has shipped (the last were N206 in `#1318`
 and N205 with N207 in `#1319`). The same day's monitor issues were triaged in their own PRs: the
@@ -165,6 +165,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N218~~ | ~~Widen the GitHub trending monitor with name/description keyword searches (agent, llm, mcp, claude)~~ | agent | 18 searches a run; live dry run 2026-12-08 tracked 1,206 repos, state block 37,388 chars |
 | ~~N219~~ | ~~Lean FRO AI projects + teorth/analysis, onyx-robotics/onyx-agent, Bending Spoons Q3 2026 cost per PR (owner items 4 and 6)~~ | agent | three docs extended, claims falsified at source 2026-12-08 |
 | ~~N220~~ | ~~Keep the four credentials dropped on 2026-12-08 (AWS AIB-C01, Google Generative AI Leader, CNCF KAIA and CKIE) as dated status rows (owner 2026-12-08)~~ | agent | four rows with read date and status; the re-read found Google's exam guide does name agent tooling |
+| ~~N221~~ | ~~Re-falsified drops, part 1: includes (owner ask 2026-12-08)~~ | agent | Shipped in this PR: Datadog Ephyra in the test-eval landscape (upstream-linked bug list as first-party measured benefit); PLE as a metric in the evaluation-metrics landscape; Plandex and MetaMCP as dated stale lines (D8); Pax refreshed (pydantic-ai-pax 0.79.0, beta) and Apple's macOS 27 `fm` command in the frameworks landscape; Restate Harness on the owner's word in the workflow-frameworks landscape; reassess triggers on the Not-included rows of those docs |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
