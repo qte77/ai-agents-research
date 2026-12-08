@@ -22,7 +22,7 @@ rows and their history stay in plan 0022 and its predecessors.
   governance (N185; the owner approved the default approach on 2026-12-06).
 
 The owner dropped the history rewrite that was one of 13-O10's options (2026-12-06) and closed 13-O10 (2026-12-07). Next free row
-ID: N217.
+ID: N218.
 
 **State on 2026-12-07:** every agent row from N184 to N209 has shipped (the last were N206 in `#1318`
 and N205 with N207 in `#1319`). The same day's monitor issues were triaged in their own PRs: the
@@ -152,6 +152,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N214~~ | ~~AWS IAM Credential Broker (preview) for outbound credentials of agents on other AWS compute (owner screenshot lead 2026-12-08)~~ | agent | Shipped in this PR (2026-12-08): `aws-agent-stack-analysis.md` § Identity and IdP integration and a pointer in `agent-identity-auth-landscape.md`, every fact from the IAM User Guide pages |
 | ~~N215~~ | ~~Hugging Face harness adapters (a LoRA trained per agent harness) as a third harness direction (owner screenshot lead 2026-12-08)~~ | agent | Shipped in this PR (2026-12-08): `CC-agentic-harness-patterns-analysis.md` § Minimal Harness and Generated Harness Papers plus the harness hub row; quotes checked against the post |
 | ~~N216~~ | ~~Refresh codebase-memory-mcp facts from the owner's link batch (owner 2026-12-08)~~ | agent | Shipped in this PR (2026-12-08): `CC-code-tooling-landscape.md` section refreshed from the README and releases API (stars, release, grammars, sourced token claim, test selection, CBM Lens); two stale rows in `CC-community-tooling-landscape.md` corrected |
+| ~~N217~~ | ~~Concepts and tactics from the owner's GitHub link batch: vouch, BBuf serving skills, exotic-s4; drop google-ai, r3, gemini-pstack, teorth/analysis (owner 2026-12-08)~~ | agent | Shipped in this PR (2026-12-08): vouch in `github-platform-capabilities-analysis.md`, BBuf pack in `CC-community-skills-landscape.md` plus a skills hub row, exotic-s4 in `agentic-engineering-disciplines-landscape.md`; the four drops are listed with reasons in the PR |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
