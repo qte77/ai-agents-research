@@ -3,7 +3,7 @@ title: Agent Code Analysis Landscape — SCA & DCA for AI Coding Agents
 purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in both directions (of agent code, and by agents), the tooling, the CI matrix and sandboxing as an analysis boundary.
 status: assess
 created: 2026-07-23
-updated: 2026-12-07
+updated: 2026-12-08
 validated_links_on: 2026-12-07
 ---
 
@@ -235,6 +235,16 @@ See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents
   of bugs found in open-source projects. No aggregate precision/recall benchmark was found in
   the README fetch (2026-09-24); the paper's results are summarised in
   [agentic-engineering-disciplines-landscape.md](agentic-engineering-disciplines-landscape.md).
+- **[everystate][everystate]** (MIT, 1,240★/47 forks, created 2026-11-12, release v0.4.6 on
+  2026-12-01, checked 2026-12-08) — a TLA+ model checker that reads `.tla` specs and TLC `.cfg` files
+  without Java and prints TLC-format output, shipped as an npm package with prebuilt binaries and a
+  WebAssembly build. Its `skills/formal-verification` agent skill (copied into, for example,
+  `.claude/skills/`) has a coding agent model a design, run the check and report the counterexample in
+  the code's terms, the same loop Specular automates above. The README's own benchmark (4-core Linux,
+  median of 3) reports 1.2x to 11.3x faster than Java TLC with one worker and all 122 tlaplus/Examples
+  models checked correctly; that is self-reported. The stars came within four weeks of the repo's
+  creation and no independent users are named. Not supported: a fingerprint set outside memory,
+  resuming an interrupted check, and TLAPS proof checking.
 - **[OpenQodex](https://github.com/openqodex/openqodex)** (Apache-2.0, 1,572★/100
   forks, created 2026-10-02, checked 2026-12-07) — a pre-push review pipeline that
   pairs conventional scanners with agent-as-reviewer. A `scan` pass (no model) runs
@@ -371,13 +381,12 @@ Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sand
 
 ## Not included
 
-Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-22, everystate 2026-12-04).
+Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-22).
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
 | Grim Prompter (threat-modeling prompt library, Manicode Security) | Criterion 3: 658 stars, last push 2026-11-08 (`gh api` 2026-11-22); its README names no independent users, standards-body adoption or measured benefit, and no independent review of finding quality was found | 2026-11-22 | <https://github.com/jmanico/grim-prompter> |
 | VulnAgent-R2 (arXiv:2603.13384, multi-agent repository-level auditing) | Criterion 1: the paper's HTML says prompts, agent schemas, predictions and plotting code are released "in the artifact package" but gives no link, and `gh search repos` found none (2026-11-22); its 38.3% token reduction is paper-reported | 2026-11-22 | <https://arxiv.org/abs/2603.13384> |
-| everystate (TLA+ model checker, ships a formal-verification agent skill) | Criterion 3: 1,196 stars, but the repo was created 2026-11-12 (`gh api` 2026-12-04), so adoption rests on 22 days of star growth with no named independent users or measured benefit; re-check from 2026-12-12 | 2026-12-04 | <https://github.com/mattzcarey/everystate> |
 
 ## Sources
 
@@ -393,6 +402,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Google Cloud — AI-Assisted Vulnerability Management][gcloud-blueprint] | Agents-as-scanner blueprint, 2026-07-16, −7-day TTE, binary-oracle finding (first-party, single source) |
 | [Specular][specula] (`specular-org/Specular`, formerly Specula) | Agentic TLA+ formal-verification bug finder; 792★ (checked 2026-12-07), Apache-2.0 |
 | [Specula paper (arXiv:2607.25333)][specular-arxiv] (the tool is now Specular) | Method and results of the TLA+ trace and invariant checker |
+| [everystate][everystate] | TLA+ model checker and agent skill: licence, stars, release, self-reported benchmark, unsupported features (`gh api` and README, 2026-12-08) |
 | [VulnLLM-R][vulnllm] (2512.07533) · [ICLR formalization][iclr-formalize] (#10016279) | Agent-based detection papers (arXiv/ICLR-first-party; results paper-claimed) |
 | [OWASP Top 10 for Agentic Applications 2026][owasp-agentic-top10] | Ranked agentic-risk list, 2025-12-09 (distinct from MAESTRO / LLM Top 10; categories not enumerated here) |
 | [Wiz Code][wiz-code] · [AI-SPM][wiz-ai-spm] · [pricing][wiz-pricing] | Wiz product pages: Wiz Code categories, AI-SPM and AI-BOM, quote-only pricing (read 2026-12-04) |
@@ -416,6 +426,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [e2e-inc/e2e][e2e] | Agentic testing framework, license, stars, latest release, read 2026-12-03 |
 
 [iclr-formalize]: https://iclr.cc/virtual/2026/10016279
+[everystate]: https://github.com/mattzcarey/everystate
 [codeql]: https://docs.github.com/en/code-security/code-scanning/introduction-to-code-scanning/about-code-scanning-with-codeql
 [semgrep]: https://semgrep.dev/docs/
 [guardian]: https://docs.semgrep.dev/guardian
