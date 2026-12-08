@@ -3,7 +3,7 @@ title: Graph Databases & Query Languages — Agent Landscape
 source: https://opencypher.org/
 purpose: A thin dated table of graph query languages, graph databases relevant to agents, text-to-query evidence and graph MCP servers, linking the per-tool analyses. Facts as of 2026-11-19.
 created: 2026-11-19
-updated: 2026-12-04
+updated: 2026-12-08
 validated_links_on: 2026-11-27
 status: assess
 ---
@@ -147,6 +147,14 @@ branch and injection controls see [Write safety][adb-ws] in Agentic Database Acc
 - Exact ISO publication day for GQL (iso.org and the ANSI store blocked).
 - NebulaGraph's openCypher compatibility, Neptune's SPARQL support, and TigerGraph (no first-party page read).
 - TEXT2SPARQL organiser result tables (site unreachable); Neo4j Enterprise licence terms.
+
+## Not included
+
+Entries below fail the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven).
+
+| Name | Reason | Date | Link |
+|---|---|---|---|
+| Relate (relatedb; embedded in-memory Rust property-graph engine queried in Cypher, with an optional Bolt, HTTP and MCP server) | Criterion 3: 776 stars, Apache-2.0, created 2026-11-04, v1.6.0 released 2026-12-08 (`gh api` 2026-12-08); the README names no independent users and no benchmark was read. Reassess: 1,000 stars, a named independent user, or a first-party benchmark | 2026-12-08 | <https://github.com/relatedb/relate> |
 
 ## Sources
 

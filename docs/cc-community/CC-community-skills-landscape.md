@@ -821,6 +821,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | claude-howto fork (Master Claude Code in a Weekend) | 11 stars; a repackaged copy of luongnv89/claude-howto with no original content; last push 2026-03-27 (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/akolaarthurali/claude-howto-Master-Claude-Code-in-a-Weekend> |
 | coleam00/skills | 777 stars; its README states no measured benefit and names no independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/coleam00/skills> |
 | stevesolun/ctx | 593 stars; its benchmark folder documents a protocol, not a published result, and says controlled fixtures do not measure recommendation relevance; no named independent users (`gh api` 2026-11-21) | 2026-11-21 | <https://github.com/stevesolun/ctx> |
+| Ratchet (itsthecsguy; Rust linter that turns `CLAUDE.md`, `AGENTS.md` and `SKILL.md` rules into checks) | Criterion 3: 480 stars, MIT, created 2026-11-28, latest release v0.2.0 on 2026-12-08 (`gh api` 2026-12-08); the README's ~1.8 ms enforcement time is self-reported and it names no independent users. Reassess: 1,000 stars, a named independent user, or an independent measured benefit | 2026-12-08 | <https://github.com/itsthecsguy/ratchet> |
 
 ## Sources
 
