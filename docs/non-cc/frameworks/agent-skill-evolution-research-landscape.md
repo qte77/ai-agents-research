@@ -142,9 +142,10 @@ ask papers to report no-skill and initial-skill pass rates and cost. They read t
 strong models already solving most of these tasks, not as proof of it. The scale is small (four tasks, 30 held-out
 tests, one model), so it is a caution, not a ranking.
 
-What it means for the entries above (our reading): [SkillLift](#skilllift) and [CASD](#casd--coding-agent-skill-distillation-added-2026-12-03)
-report gains over an unoptimized or one-shot skill, not over running without a skill; this paper shows that on
-SkillsBench, with a strong model, the no-skill baseline can be the higher bar. SkillOpt, the validation-gated trainer
+What it means for the entries above (our reading): [SkillLift](#skilllift) reports gains over a one-shot skill, and
+[CASD](#casd--coding-agent-skill-distillation-added-2026-12-03) over an unoptimized prompt; neither abstract reports a
+run without a skill. This paper shows that on SkillsBench, with a strong model, the no-skill baseline can be the higher
+bar. SkillOpt, the validation-gated trainer
 that CASD beats on all four of its benchmarks, is here one of the two rewriters that beat every agentic optimizer
 (the paper runs it for one epoch and refines only `SKILL.md`).
 
