@@ -132,6 +132,22 @@ source. Rows marked with a read date add a fact from that page.
   necessarily apply across all products or connected components", and "Blocking a plugin doesn't
   block associated MCP servers or connectors that other plugins use" (ms.date 2026-11-06, read
   2026-12-08) [a365-tools]. It does not mention SharePoint skills.
+- **Agent Map** (premium, see above): the map groups agents by the platform or builder that made
+  them. The clusters are Microsoft Copilot Agent Builder, Copilot Studio and its legacy version, the
+  Microsoft 365 Agents Toolkit, SharePoint, Azure AI Foundry, Amazon Bedrock, Google Vertex AI,
+  Microsoft's own agents, external partners and others. Summary cards count all agents, agents at
+  risk (at least one high security risk from the security platforms), agents without owners, and
+  unmanaged agents, "created or managed outside of Agent 365, without its risk protection and
+  observability". From the map an admin can assign a new owner, block, unblock, install or pin an
+  agent, and export the list to Excel. The usage filters rest on Agent 365 observability data, and
+  the page states their size limit two ways: "tenants with below 4,000 agents" and "tenants with
+  fewer than 4,000 users". A Single Agent Map (preview) shows one agent with its top 50 users and top
+  50 tools (updated 2026-10-15, read 2026-12-09) [a365-agent-map].
+- **Graph access:** the Agent 365 Graph API page points to two calls of the Copilot package
+  management API, list packages and get package details, which "require the AI admin or Global
+  admin role" (updated 2026-08-04, read 2026-12-09) [a365-graph-api]. The service description lists
+  this Graph access as premium [a365-sd]. Endpoints and permissions are in
+  [microsoft-365-copilot-agents-analysis.md § Microsoft Graph Copilot APIs](microsoft-365-copilot-agents-analysis.md#microsoft-graph-copilot-apis-learn-read-2026-11-26).
 
 ## Microsoft agent estate (2026-12-03)
 
@@ -378,6 +394,14 @@ see the previous names in some places" and that role IDs and core permissions ar
   remediation possible"), and the only condition is Agent risk (preview). Agent users are preview
   targets and can also be granted access with "Require device to be marked as compliant"
   [entra-ca-agents].
+- **Network controls for agents:** Global Secure Access for agents sends Copilot Studio agents'
+  outbound traffic through Microsoft's globally distributed proxy, so web content filtering, threat
+  intelligence filtering and network file filtering apply to agents as they do to users. Forwarding
+  is switched on in the Power Platform admin center per environment or environment group; it covers
+  HTTP node traffic, custom connectors and the MCP Server Connector, and policies come from the
+  tenant-wide baseline profile. The page says "Extending Microsoft Entra security features to agents
+  requires Microsoft Agent 365" (updated 2026-06-15, read 2026-12-09) [gsa-agents]. It covers
+  Copilot Studio agents only.
 - **IdP:** Entra ID is the identity provider for all of this; no other IdP is documented on the pages
   read.
 - **Licences, who needs one:** Foundry needs no seat (Azure consumption, see the
@@ -562,6 +586,8 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Agent 365 connected platforms][a365-connected-platforms], [Anthropic Claude connector][a365-connected-claude], [Third-party agent observability][a365-third-party-obs] | Seven synced platforms, read-only, manual sync, key-based credentials; Claude connector preview; third-party observability a Frontier preview (read 2026-12-03) |
 | [Agent 365 registry overview][a365-registry] | Admin path, Defender/Entra/Purview risk signals, E7-or-A365 prerequisite for the risk signals (read 2026-12-03, re-read 2026-12-09) |
 | [Microsoft Agent 365 service description][a365-sd], [Use Agent Map][a365-agent-map] | Core versus premium capability per feature (Agent Map premium); the map's E7 (Agent 365) and admin-role prerequisites (read 2026-12-09) |
+| [Agent 365 Graph API][a365-graph-api] | Registry access through the package management API; admin roles (read 2026-12-09) |
+| [Secure Web and AI Gateway for Copilot Studio agents][gsa-agents] | Agent traffic forwarding, filters, traffic types, Agent 365 requirement (read 2026-12-09) |
 | [What are agent identities (Entra)][entra-agent-identities] | Copilot Studio agents get an agent identity with the creator as sponsor (read 2026-12-03) |
 | [Conditional Access for agent identities][entra-ca-agents], [Conditional Access for agents][entra-ca-agent-id] | Licence prerequisites; Block as the only grant control for agent identities, compliant device also for agent users; the agent user account's mailbox and chat (read 2026-12-03) |
 | [Microsoft 365 admin — Manage BYO MCP servers][byo-mcp] | Preview status, supported/excluded client surfaces |
@@ -619,6 +645,8 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [a365-registry]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
 [a365-sd]: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
 [a365-agent-map]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map?view=o365-worldwide
+[a365-graph-api]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/graph-api
+[gsa-agents]: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-secure-web-ai-gateway-agents
 [a365-qa]: https://learn.microsoft.com/en-us/answers/questions/6059531/clarity-on-licensing-requirements-for-agent-365
 [entra-agent-identities]: https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities
 [ignite-2026-blog]: https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/
