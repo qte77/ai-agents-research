@@ -3,7 +3,7 @@ title: Test- and Eval-Driven Development Landscape (TDD, BDD, PBT, EDD, Tripwire
 purpose: Compares the write-the-check-first practices (TDD, BDD, property-based testing, EDD) and the tripwire tests and evals that guard them, with first-party sources and how coding agents use each.
 status: assess
 created: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-09
 validated_links_on: 2026-11-27
 ---
 
@@ -123,6 +123,33 @@ stated as the company's own and explicitly "not intended to be prescriptive":
 - Mirror evals in production: its walkthrough samples 5% of live de-identified traffic daily and feeds new failure
   modes back as new evals.
 
+### Anthropic's forward deployed engineering practice (vendor article, 2026-12-07)
+
+[How Anthropic's engineers turn ideas into AI agents][anthropic-fde] (Abby Sticha, Anthropic, read 2026-12-09) describes
+the process Anthropic's forward deployed engineers use with large enterprises, in five phases: prioritize, discover and
+design, build and prove it in production, go live, sustain. The eval-relevant parts, all stated as Anthropic's own practice:
+
+- **Acceptance criteria before the build.** Accuracy targets, a short list of critical errors agreed with risk and
+  compliance, human-in-the-loop checkpoints and business metrics are agreed in writing with the teams who sign off.
+  Targets start as estimates, are adjusted after real experiments, then locked before production testing, "because a
+  bar that keeps moving is a common reason a go-live is delayed". The bar gates go-live; it is not a ceiling.
+- **Golden dataset from production.** Real cases with the inputs the agent sees and the outputs the work should produce,
+  ideally built from snapshots of live systems rather than hand-picked historical cases; each SME correction becomes a
+  new eval case.
+- **Hillclimbing loop.** Run the full set (several trials per case), have SMEs read the traces, cluster the failures
+  (the team parses trajectories with Claude Code and fixes the most common failure mode first, not the most recent
+  case), patch the primitives (system prompt, tools or skills), then rerun the full set to check for regressions. The
+  team often corrects the ground truth as well as the agent.
+- **Guards against overfitting and cost.** Keep a held-out set that hillclimbing never uses and check it before each
+  release, since repeated prompt and skill changes "can tune the agent to the eval set rather than the task"; set a
+  budget and a stop rule before starting, because every round reruns all cases and graders.
+- **Shadow mode before go-live.** The agent runs in production shadow mode next to the team that does the work today,
+  and the go/no-go decision rests on that evidence.
+
+The article's hillclimb chart is marked "illustrative" and gives no pass rates. The structure matches the LangChain and
+Airbnb practices above (criteria first, traces read by people, failures fed back as cases); what it adds is the
+sign-off side: criteria agreed with risk and compliance, and a bar locked before production testing.
+
 ### Offline versus online, and regression sets
 
 | Aspect | Offline evals | Online evals |
@@ -232,6 +259,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 | [arXiv 2411.13768v2 HTML][arxiv-html] | Process model, architecture, MLR counts |
 | [LangChain: What is EDD?][lc-edd] | Three-step practice (vendor blog) |
 | [Airbnb: EDD lessons][airbnb-edd] | Principles, calibration, production sampling (company blog) |
+| [Anthropic: How Anthropic's engineers turn ideas into AI agents][anthropic-fde] | Acceptance criteria, golden dataset, hillclimbing loop, held-out set (vendor article, 2026-12-07, read 2026-12-09) |
 | [Martin Fowler: Test Driven Development][fowler-tdd] | TDD loop and benefits (first-party practitioner page) |
 | [Dan North: Introducing BDD][north-bdd] | BDD origin |
 | [Cucumber Gherkin reference][gherkin] | Executable-specification format |
@@ -249,6 +277,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 [arxiv-html]: https://arxiv.org/html/2411.13768v2
 [lc-edd]: https://www.langchain.com/blog/what-is-eval-driven-development
 [airbnb-edd]: https://airbnb.tech/ai-ml/eval-driven-development-lessons-from-evaluating-genai-at-scale/
+[anthropic-fde]: https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
 [fowler-tdd]: https://martinfowler.com/bliki/TestDrivenDevelopment.html
 [north-bdd]: https://dannorth.net/blog/introducing-bdd/
 [gherkin]: https://cucumber.io/docs/gherkin/reference/
