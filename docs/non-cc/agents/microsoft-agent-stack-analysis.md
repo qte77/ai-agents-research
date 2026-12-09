@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-08
+updated: 2026-12-09
 validated_links_on: 2026-11-22
 status: assess
 ---
@@ -73,8 +73,23 @@ source. Rows marked with a read date add a fact from that page.
   owned by a licensed user, regardless of type, are covered", per [frontier-agent365] (read
   2026-12-03).
 - **How admins reach it:** Microsoft 365 admin center > Agents > All agents > Registry. The
-  registry shows risk signals from Defender, Entra and Purview, and its prerequisite is "Your
-  tenant must have an E7 or A365 license", per [a365-registry] (read 2026-12-03).
+  registry shows risk signals from Defender, Entra and Purview. The prerequisite "Your tenant must
+  have an E7 or A365 license" sits under the page's "Prerequisites for viewing risk signals", so it
+  gates the risk signals, not the registry list, per [a365-registry] (read 2026-12-03, re-read 2026-12-09).
+- **What comes without Agent 365:** the [service description][a365-sd] (updated 2026-11-18, read
+  2026-12-09) splits each feature into a "Core capability included with Microsoft cloud subscription"
+  and a "Premium capability". The core list includes the Agent Registry, the Tools Registry, connected
+  platforms, multi-tenant management, the admin governance actions (publish, deploy, block, delete,
+  assign owner and others), tenant-wide tool control, and usage insights for Microsoft-built agents.
+  Premium only: the Agent Map ("Visual representation of agent connections, usage, behavior and
+  relationships across the tenant"), the Graph API, usage insights for third-party agents, policy
+  templates, rule-based lifecycle automation, and most of the Purview, Entra Conditional Access and
+  Defender protections for agents. The [Agent Map page][a365-agent-map] (updated 2026-10-15, read
+  2026-12-09) agrees: the map is for Copilot administrators "with an E7 (Agent 365) license" who hold
+  the Global Administrator or AI Administrator role. Standalone Agent 365 also counts, since the
+  service description sells it for "eligible Microsoft 365 subscriptions". A [community post][a365-qa] on
+  Microsoft Q&A reports that a Global Administrator without Agent 365 could open the map page; no
+  Microsoft page documents a basic map, so treat any map shown without the licence as unlicensed.
 - **How developers reach it:** the Agent 365 SDK "connects an agent you already own and run" and
   "Doesn't build agents"; it lists the Claude Agent SDK among the frameworks it sits beside
   ([Build paths](microsoft-365-copilot-agents-analysis.md#build-paths)). Remote tool servers go through the BYO MCP registry (preview),
@@ -545,7 +560,8 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Microsoft Agent 365 — Overview][agent365-overview] | GA date, registry scope, per-user licensing model |
 | [Agent 365 GA blog (2026-05-01)][agent365-ga-blog] | GA statement, E7 or standalone USD15 price, local-agent discovery plan naming Claude Code (read 2026-12-03) |
 | [Agent 365 connected platforms][a365-connected-platforms], [Anthropic Claude connector][a365-connected-claude], [Third-party agent observability][a365-third-party-obs] | Seven synced platforms, read-only, manual sync, key-based credentials; Claude connector preview; third-party observability a Frontier preview (read 2026-12-03) |
-| [Agent 365 registry overview][a365-registry] | Admin path, Defender/Entra/Purview risk signals, E7-or-A365 prerequisite (read 2026-12-03) |
+| [Agent 365 registry overview][a365-registry] | Admin path, Defender/Entra/Purview risk signals, E7-or-A365 prerequisite for the risk signals (read 2026-12-03, re-read 2026-12-09) |
+| [Microsoft Agent 365 service description][a365-sd], [Use Agent Map][a365-agent-map] | Core versus premium capability per feature (Agent Map premium); the map's E7 (Agent 365) and admin-role prerequisites (read 2026-12-09) |
 | [What are agent identities (Entra)][entra-agent-identities] | Copilot Studio agents get an agent identity with the creator as sponsor (read 2026-12-03) |
 | [Conditional Access for agent identities][entra-ca-agents], [Conditional Access for agents][entra-ca-agent-id] | Licence prerequisites; Block as the only grant control for agent identities, compliant device also for agent users; the agent user account's mailbox and chat (read 2026-12-03) |
 | [Microsoft 365 admin — Manage BYO MCP servers][byo-mcp] | Preview status, supported/excluded client surfaces |
@@ -601,6 +617,9 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [entra-ca-agent-id]: https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id
 [a365-third-party-obs]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/third-party-agent-observability
 [a365-registry]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview
+[a365-sd]: https://learn.microsoft.com/en-us/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365
+[a365-agent-map]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map?view=o365-worldwide
+[a365-qa]: https://learn.microsoft.com/en-us/answers/questions/6059531/clarity-on-licensing-requirements-for-agent-365
 [entra-agent-identities]: https://learn.microsoft.com/en-us/entra/agent-id/what-are-agent-identities
 [ignite-2026-blog]: https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/
 [frontier-features]: https://www.microsoft.com/en-us/copilot/resources/frontier-features
