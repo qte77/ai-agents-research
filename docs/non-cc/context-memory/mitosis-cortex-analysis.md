@@ -3,7 +3,7 @@ title: Mitosis Cortex Analysis
 source: https://mitosislabs.ai/developers
 purpose: Analysis of Cortex, Mitosis Labs' hosted knowledge-graph memory system for AI agents, scored against the plan-0009 agent-substrate rubric.
 created: 2026-09-30
-updated: 2026-11-02
+updated: 2026-12-09
 validated_links_on: 2026-11-02
 status: assess
 ---
@@ -44,11 +44,17 @@ accuracy and 0.0% fabricated (as of 2026-09-29). As of 2026-09-30, `x402oracle.c
 `verginglabs.com`, a site that self-describes as an "independent" benchmark lab: "Compare independent test results
 to see where each memory system works well and where it fails... No provider pays for placement, ordering, or
 scores" ([Verging Labs][verginglabs], fetched 2026-09-30). That self-description is the site's own marketing copy,
-not verified evidence of independence — no team, affiliation, or "about" page was found to corroborate it.
+not verified evidence of independence. No team, affiliation, or "about" page was found on 2026-09-30. On 2026-12-09 an
+[About page][verginglabs-about] names one person, Matthew Overing, as builder and operator, with "no provider investors
+and no paid listings". The [Governance page][verginglabs-governance] says the lab sells vendors paid services
+(private benchmarking, monitoring) that "never touch public scores" and are disclosed on the vendor's tool page; the
+Mitosis Cortex tool page shows no such disclosure (all read 2026-12-09). These are still the lab's own statements.
 
 On 2026-09-30 the live page showed **Mitosis Cortex ranked 6th** with an Agentic Memory Index of **92.0 (86.6–95.4 CI)**
 and a **0.0% fabrication rate** in its failure-mode breakdown (`data-v-fabrication="0.00"`), at a stated cost of
-$270.05 per 1,000 questions ([Verging Labs][verginglabs], fetched 2026-09-30). The 0.0% fabrication figure matches
+$270.05 per 1,000 questions ([Verging Labs][verginglabs], fetched 2026-09-30). The live page was unreachable
+on 2026-11-02 and answers again; on 2026-12-09 it showed the same figures for Agentic Memory Index v0.2 (September
+2026): rank 6 of 12, 92.0 (86.6–95.4), 0.0% fabrication and $270.05 (read 2026-12-09). The 0.0% fabrication figure matches
 the plan's lead; the 92.0 overall index is close to, but not identical to, the plan's cited 91.7% — plausibly
 day-to-day drift on a re-run benchmark, but this cannot be confirmed because the original `x402oracle.com` page is
 no longer reachable at that URL. **Neither figure appears anywhere on Mitosis's own site.** This is a different
@@ -86,14 +92,16 @@ Scored 2026-09-30, evidence from the developer docs unless noted.
 | [OperatingSystem-1 org profile][org] | Org name, description, blog URL (via `gh api`, 2026-09-30) |
 | [Mitosis developer docs][mitosis-docs] | Architecture, ingest/query model, isolation model, adaptability mechanism (fetched via polyfetch `--show-body`, 2026-09-30) |
 | [Mitosis Labs homepage][mitosis-home] | Product framing (data sources connected, "living knowledge graph") |
-| [Verging Labs (archived 2026-10-12)][verginglabs] | Third-party "Agentic Memory Index" benchmark listing Mitosis Cortex (fetched via polyfetch `--show-body`, 2026-09-30). Live `verginglabs.com` returns 404 as of 2026-11-02; the Wayback snapshot still shows the Mitosis listing and the $270.05 cost |
+| [Verging Labs][verginglabs], [About][verginglabs-about], [Governance][verginglabs-governance] | Third-party "Agentic Memory Index" benchmark listing Mitosis Cortex (fetched via polyfetch `--show-body`, 2026-09-30). The live site returned 404 on 2026-11-02 and answered again on 2026-12-09 with the same Mitosis figures; About and Governance pages read 2026-12-09 |
 | [CC-memory-tooling-landscape.md § Benchmarks][cc-mem-benchmarks] | LongMemEval/LoCoMo comparison anchors (not the same benchmark as Verging Labs) |
 | [Plan 0009][plan] | Original lead, 91.7%/0.0% claim, x402oracle.com URL (2026-09-29) |
 
 [org]: https://github.com/OperatingSystem-1
 [mitosis-docs]: https://mitosislabs.ai/developers
 [mitosis-home]: https://mitosislabs.ai/
-[verginglabs]: https://web.archive.org/web/20261012002133/https://verginglabs.com/
+[verginglabs]: https://verginglabs.com/
+[verginglabs-about]: https://verginglabs.com/about
+[verginglabs-governance]: https://verginglabs.com/governance
 [cc-mem-benchmarks]: ../../cc-community/CC-memory-tooling-landscape.md#benchmarks
 [plan]: ../../plans/2026-09-27-0009-focus-shared-memory-context.md
 [mitosis-plugin-entry]: ../protocols/agent-plugins-standard-analysis.md#concrete-implementation-mitosis-memory-mitosis-agent-plugin

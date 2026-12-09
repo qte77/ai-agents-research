@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-08
+updated: 2026-12-09
 validated_links_on: 2026-11-25
 status: assess
 ---
@@ -304,9 +304,11 @@ Separately, Anthropic's [customer-story index][claude-customers] is vendor marke
 Many agentic workflows widen first (several angles, candidates or attempts) and then narrow (merge, verify,
 select, go deep on one). The design-process name for this is the Double Diamond: the Design Council
 describes four phases in two diamonds, Discover and Define for the problem, then Develop and Deliver
-for the solution. Develop asks for "different answers" and Deliver rejects those that do not work
-and improves the rest (page read via an archived copy of 2026-01-12, `web.archive.org/web/20260112201722/https://www.designcouncil.org.uk/our-resources/the-double-diamond/`; the live page returned a bot
-check to our fetcher) [Design Council][double-diamond]. The archived page does not use the words diverge and
+for the solution. Develop asks for "different answers" and Deliver rejects the solutions "that will
+not work" and improves the rest [Design Council][double-diamond]. The live page returns a bot check to our
+fetcher, and the archive's two December captures (2026-12-03 and 2026-12-07) hold only that check, so the page was read
+through a snapshot made on 2026-12-09 ([capture][double-diamond-capture]); the page has moved from
+`/our-resources/` to `/resources/`. The page does not use the words diverge and
 converge, so naming the broad half and the narrow half that way is our reading. A related idea in
 reinforcement learning is the exploration-exploitation trade-off ([Sutton & Barto][sutton-barto];
 the book page was read, the chapter text was not, so the link to it is unverified).
@@ -361,7 +363,7 @@ What AI and agent credentials examine across certification bodies and platform v
 
 | Source | Content |
 |---|---|
-| [Design Council — The Double Diamond][double-diamond] · [Sutton & Barto][sutton-barto] | Four-phase, two-diamond process; RL textbook page (chapter text not read) |
+| [Design Council — The Double Diamond][double-diamond] · [Sutton & Barto][sutton-barto] | Four-phase, two-diamond process (read via a capture of 2026-12-09); RL textbook page (chapter text not read) |
 | [How the agent loop works][cc-agent-loop] · [Tool use with Claude][claude-tool-use] | Anthropic docs defining a turn, the end of the loop, and client vs server tools (no page date shown; read 2026-12-03) |
 | [HarnessFlow (arXiv 2611.06254)][harnessflow] · [Meta-Harness repo][meta-harness] | Tree search over whole agent harnesses; its baseline |
 | [Shittu Olumide, four-ring diagram][rings-img] · [KDnuggets roundup][kdn-roundup] | Prompt, context, harness and loop engineering as nested rings with dates; article page not readable (HTTP 403), read 2026-11-25 |
@@ -474,7 +476,8 @@ What AI and agent credentials examine across certification bodies and platform v
 [iso-21841]: https://www.iso.org/standard/71957.html
 [mindstudio-lol]: https://www.mindstudio.ai/blog/what-is-loop-of-loops-ai-agents-recurring-work/
 [truefoundry-fleet]: https://www.truefoundry.com/de/blog/loop-engineering-fleet-runtime
-[double-diamond]: https://www.designcouncil.org.uk/our-resources/the-double-diamond/
+[double-diamond]: https://www.designcouncil.org.uk/resources/the-double-diamond/
+[double-diamond-capture]: https://web.archive.org/web/20261209200233/https://www.designcouncil.org.uk/resources/the-double-diamond/
 [sutton-barto]: http://incompleteideas.net/book/the-book-2nd.html
 [epa]: ../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#6-explore-plan-act-loop
 [forkjoin]: ../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#8-fork-join-parallelism
