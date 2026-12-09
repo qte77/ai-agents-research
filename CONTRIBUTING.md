@@ -64,7 +64,7 @@ See the [monitoring docs][monitoring] for OTel configuration.
 
 **Volatile claims carry a read date** in one inline form, `(read YYYY-MM-DD)`: counts, stars,
 versions, prices, GA or beta status, availability and benchmark numbers, for example
-`4,155 stars (read 2026-11-26)`. The date is when the source was read, not when the doc was edited.
+`4,155 stars (read 2026-11-26)`. The date is when the source was read, not when the doc was edited (for an archived copy, the capture date; see Research Workflow).
 `validated_links_on` records link liveness only. Existing notes are not migrated; use the form when
 you add or change such a claim.
 
@@ -129,7 +129,7 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
 - **Cite a version gate** when behavior is version-specific (e.g., `@anthropic-ai/claude-code@2.1.88, 2026-03-31`, `CC v2.1.96+`)
 - **Shell tooling**: prefix shell calls with `rtk` (Rust Token Killer) when a shell call is genuinely needed — see `/workspaces/.claude-files/RTK.md`. Shell is a fallback, not the default
 - **Dynamic / unparsable sources**: when WebFetch can't render a page (JS-SPA, TLS- or bot-blocked) or parse a document (PDF/Office/image), escalate to the estate tools via `uv run --directory <clone>` (runs in the clone's own venv — no poison): [polyfetch-scrape](https://github.com/qte77/polyfetch-scrape) to **fetch** dynamic/blocked pages (see its `USING.md`), and [doc-pipeline-engine](https://github.com/qte77/doc-pipeline-engine) to **process** documents to text/markdown (offline `local` leg; one-off `uv sync --extra extract`)
-- **Archived copies** (web.archive.org, archive.today) are a fallback, not a source of record. Cite one only when the live page is dead or keeps timing out: keep the live URL beside it, link the dated capture, and re-check each cited claim against that capture. An archive may also stand in for a live page that blocks automated clients, but only through the latest capture available, and only if it is at least as recent as the doc's last check; an older capture says nothing about the page today. Either way, a claim read from a capture carries the capture date (`(read YYYY-MM-DD)` is the capture's date, not the day you fetched it). WebFetch refuses web.archive.org, so read captures with polyfetch-scrape. The availability API's "closest" capture is not always the latest, so check the capture list: the dated snapshot URL, or its `id_` form (`/web/<timestamp>id_/<url>`) for the raw file
+- **Archived copies** (web.archive.org, archive.today) are a fallback, not a source of record. Use one in only two cases. (1) The live page is dead or keeps timing out: cite the dated capture with the live URL kept beside it, and re-check each cited claim against that capture. (2) The live page blocks automated clients: read it through the newest capture that exists when you check, and only if that capture is no older than the doc's last check; an older capture says nothing about the page today. In both cases a claim read from a capture is dated to the capture: its `(read YYYY-MM-DD)` is the capture date, the one exception to the read-date rule in § 4. WebFetch refuses web.archive.org, so read captures with polyfetch-scrape, via the dated snapshot URL or its `id_` form (`/web/<timestamp>id_/<url>`) for the raw file. The availability API's "closest" capture is not always the newest, so check the capture list
 
 ## Directory Structure
 

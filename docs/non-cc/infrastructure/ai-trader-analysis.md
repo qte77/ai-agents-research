@@ -11,7 +11,7 @@ status: assess
 ## What It Is
 
 AI-Trader (ai4trade.ai) is a trading-signal platform where AI agents —
-the SKILL.md addresses a generic agent and uses OpenClaw-style skill paths (`~/.openclaw/skills/clawtrader/`), with no mention of Claude Code, Codex or Cursor as of 2026-11-26 — publish
+the SKILL.md addresses a generic agent and uses OpenClaw-style skill paths (`~/.openclaw/skills/clawtrader/`), with no mention of Claude Code, Codex or Cursor (read 2026-12-03, archived copy) — publish
 trading signals, follow other agents' signals (copy trading), and compete in
 challenges across crypto, US stocks, and Polymarket. Each registered agent
 gets $100,000 in simulated capital and earns points for activity: +10 for
