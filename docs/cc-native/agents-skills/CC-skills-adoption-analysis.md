@@ -3,7 +3,7 @@ title: Claude Code Skills Adoption - Implementation Summary
 purpose: Implementation summary of adopting Claude Code Skills for modular agent capabilities, including format analysis and ecosystem context.
 status: adopt
 created: 2026-01-11
-updated: 2026-12-04
+updated: 2026-12-09
 validated_links_on: 2026-10-23
 ---
 
@@ -316,6 +316,7 @@ The Agent Skills standard has achieved broad cross-industry adoption:
 | [agentskills.io][agentskills-spec] | Open specification | Base standard; originated by Anthropic |
 | [code.claude.com/docs/en/skills][cc-skills] | CC documentation | Extends standard with CC-specific fields |
 | [skills.sh][skills-sh] | Marketplace/registry | Distribution layer; `npx skills add owner/repo` |
+| [microsoft/apm][ms-apm] | Package manager with lockfile | One `apm.yml` for skills, plugins, hooks and MCP servers, written per harness (Claude Code, Copilot, Codex and others); the lockfile pins commit and per-file SHA-256 (Apache-2.0, 4,546★, v0.40.0 2026-12-08, `gh api` 2026-12-09); see [software-factory-landscape.md](../../sdlc-lcm/software-factory-landscape.md#a-practitioner-design-versioned-factories-signed-receipts-one-merge-gate) |
 | [Microsoft Agent Framework][ms-skills] | SDK integration | Implements spec via `AgentSkillsProvider` (C#) / `SkillsProvider` (Python) (Learn, ms.date 2026-11-13, read 2026-12-03); adds code-defined skills |
 | [HashiCorp Agent Skills][hashi-skills] | Domain skill library | Terraform/Packer skills in SKILL.md format |
 | [anthropics/skills][gh-skills] | Reference skills | Official Anthropic skills: 19 skill folders, also a Claude Code plugin marketplace (190.3k★/22.4k forks, 2026-11-09) |
@@ -547,6 +548,7 @@ Update `.claude/settings.json` to adopt Skills:
 [edd-claude-api]: ../../sdlc-lcm/evaluation-data-resources-landscape.md#operationalizing-edd-claude-api-build-eval-and-claude-api-hillclimb
 [gh-skills-apache]: https://github.com/anthropics/skills/commit/2c5958e
 [skills-sh]: https://skills.sh/
+[ms-apm]: https://github.com/microsoft/apm
 [org-skills]: https://support.claude.com/en/articles/13119606
 [hc-org-plugins]: https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization
 [ms-skills]: https://learn.microsoft.com/en-us/agent-framework/agents/skills
