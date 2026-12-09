@@ -2,7 +2,7 @@
 title: Agent-Consumable Design Formats — Tool Landscape
 purpose: Catalog of agent-consumable design-system formats and tooling (the DESIGN.md corpus + Google Labs format spec/CLI; the upstream Figma/W3C token chain) — multi-agent, not Claude Code-specific.
 created: 2026-06-27
-updated: 2026-11-22
+updated: 2026-12-09
 validated_links_on: 2026-06-27
 status: research
 ---
@@ -72,6 +72,28 @@ awesome-design-md is a *corpus* of hand-authored DESIGN.md files; Google Labs `d
 
 DESIGN.md sits downstream of two adjacent pieces. **Source of truth:** the [Figma MCP server][figma-mcp] (MCP = Model Context Protocol; remote or desktop server; on 2026-11-22 Figma's guide labels writing to the canvas as beta, free during the beta and later usage-based) feeds AI coding agents structured design context — components, variables, layout — straight from Figma files (and can write frames/variables back to the canvas), supported in Claude Code, Copilot/VS Code, Cursor, and Windsurf. **Token format:** the [W3C Design Tokens (DTCG) format][dtcg] (`$value`/`$type`; first stable version [2025.10][dtcg-stable], published 2025-10-28) is the interchange standard that Amazon's [Style Dictionary][style-dictionary] (v4 onward; latest release v5.8.0, 2026-11-03) emits — the same token shape DESIGN.md's CLI exports. The chain: Figma MCP supplies live design context to the agent → DTCG/Style Dictionary standardizes the tokens → DESIGN.md packages them as agent-readable Markdown.
 
+### Related: an agent-native design file (pen.dev)
+
+[pen.dev][pendev] (High Agency Inc.; read 2026-12-09) calls itself "an agentic canvas": a desktop app, web app and
+VS Code-compatible extension where an on-canvas agent, or an external agent over MCP, edits the design. Where Figma's
+server reads Figma's own files, pen.dev stores documents in an open `.pen` format:
+
+- **Format.** A `.pen` file is JSON describing an object tree, "not unlike HTML or SVG", with a TypeScript schema as the
+  authoritative reference. The [format page][pen-format] calls it live documentation and reserves the right to
+  introduce breaking changes; a version field identifies the schema, and the page tells developers to use the app, its
+  MCP tools or the CLI rather than editing IDs and references by hand.
+- **Agent access.** The [AI integration page][pen-ai] documents an MCP server named `pencil`: the client talks to it over
+  stdio and it reaches the running app through a local socket or named pipe; the homepage names Claude Code, Codex, Cursor and others as clients, and a CLI designs headlessly.
+  Tools include reading styles and skills, app state, an `execute` tool, comments and save; saving can be switched off
+  with a flag, and spawning sub-agents is off unless enabled. The built-in agent can use a custom endpoint speaking the
+  OpenAI or Anthropic Messages API.
+- **Output and status.** Frames export as HTML and CSS/Tailwind. The extension is not open source (its Open VSX
+  licence field reads "SEE LICENSE IN LICENSE") and shows about 1.57 million downloads, version 0.6.86 published
+  2026-12-02 (Open VSX API, 2026-12-09).
+
+Relation to DESIGN.md (our reading): DESIGN.md hands an agent a design system as text; `.pen` hands it the design itself
+as a structured file, so the two can sit side by side in one repository.
+
 ## Cross-References
 
 - [CC-community-tooling-landscape.md](../../cc-community/CC-community-tooling-landscape.md) — the CC dev-tooling landscape this cluster moved out of
@@ -84,6 +106,7 @@ DESIGN.md sits downstream of two adjacent pieces. **Source of truth:** the [Figm
 | [VoltAgent/awesome-design-md][awesome-design-md] | DESIGN.md files for agent-consumable UI generation (84 files, 128.6K stars on 2026-11-22; MIT) |
 | [google-labs-code/design.md][google-design-md] | Canonical DESIGN.md format spec + `@google/design.md` CLI (lint/diff/export to Tailwind/CSS/W3C tokens); 29.0K stars on 2026-11-22, Apache-2.0, format version alpha |
 | [Figma MCP server][figma-mcp] | Feeds Figma design context to coding agents (Claude Code/Copilot/Cursor/Windsurf); write-to-canvas in beta (2026-11-22) |
+| [pen.dev][pendev] · [.pen format][pen-format] · [AI integration][pen-ai] | Agentic design canvas, open JSON `.pen` format, `pencil` MCP server and tools; Open VSX downloads, version and licence field via its API (2026-12-09) |
 | [W3C Design Tokens (DTCG)][dtcg] · [2025.10 announcement][dtcg-stable] · [Style Dictionary][style-dictionary] | Design-token interchange standard (first stable version 2025.10, 2025-10-28) + Amazon's token transformer (DTCG support from v4; latest v5.8.0, 2026-11-03) |
 
 Moved here from [CC-community-tooling-landscape.md](../../cc-community/CC-community-tooling-landscape.md) on 2026-06-27 (tracked in [#329](https://github.com/qte77/ai-agents-research/issues/329)) — agent-consumable design formats are multi-agent, not CC-specific.
@@ -91,6 +114,9 @@ Moved here from [CC-community-tooling-landscape.md](../../cc-community/CC-commun
 [awesome-design-md]: https://github.com/VoltAgent/awesome-design-md
 [google-design-md]: https://github.com/google-labs-code/design.md
 [figma-mcp]: https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server
+[pendev]: https://www.pen.dev/
+[pen-format]: https://docs.pen.dev/for-developers/the-pen-format
+[pen-ai]: https://docs.pen.dev/getting-started/ai-integration
 [dtcg]: https://www.w3.org/community/design-tokens/
 [dtcg-stable]: https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/
 [style-dictionary]: https://styledictionary.com/
