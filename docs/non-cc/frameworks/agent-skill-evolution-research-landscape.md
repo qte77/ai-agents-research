@@ -2,7 +2,7 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-12-08
+updated: 2026-12-09
 validated_links_on: 2026-11-12
 status: assess
 ---
@@ -14,7 +14,7 @@ evolved, or compiled — rather than how it is packaged or distributed (see
 [CC-community-skills-landscape.md](../../cc-community/CC-community-skills-landscape.md) and
 [CC-skills-adoption-analysis.md](../../cc-native/agents-skills/CC-skills-adoption-analysis.md) for the
 distribution side). SkillLift and Skill2Env were scored 2026-09-30 against the [agent substrate
-rubric][rubric]; Adaptive Skill Granularity (added 2026-11-12), CASD and EvolveTrade (both added 2026-12-03) are
+rubric][rubric]; Adaptive Skill Granularity (added 2026-11-12), CASD and EvolveTrade (both added 2026-12-03) and the simple-rewriting comparison (added 2026-12-09) are
 batch-triage additions, not rubric-scored. None ships a Claude Code integration; they are general agent-harness research
 (SkillLift's benchmarks, WildClawBench and SkillsBench, run on OpenClaw and OpenHands harnesses, not
 CC). Three paper-only entries were removed 2026-11-22 (see Not included).
@@ -120,6 +120,38 @@ its output therefore has no held-out gate of its own.
 
 Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
 
+## Simple rewriting versus agentic skill optimizers (added 2026-12-09)
+
+**Paper**: [arXiv:2612.08318][skillrewrite] — "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic
+Optimizers for Coding Agents" (Kasturi, Lumer, Sen, Subbiah, all PricewaterhouseCoopers U.S.; v1 2026-12-04, CC BY 4.0).
+No code yet: the paper says code, initial skills, constructed items and per-run logs "will be released on publication"
+(HTML version, read 2026-12-09).
+
+Compares two simple rewriters (SkillOpt and PromptChain) with three agentic optimizers (unguided search, teacher-guided
+OPSD, and learned edit selection) on four SkillsBench tasks, three with held-out items, in 375 runs, all with GPT-5.5.
+The authors report (self-reported, not independently replicated):
+
+- Final skills from the two simple rewriters pass 93% (28/30) and 83% (25/30) of held-out tests; final skills from each
+  agentic optimizer pass 53% (16/30).
+- The agent with no skill at all passes 97% (29/30), above every optimized skill.
+- GPT-5.5, GPT-6 Sol and GPT-6 Astra solve three of the four original tasks; GPT-5.1 passes 15% of runs.
+- OPSD takes 28.1 minutes per run against 11.1 for unguided search.
+
+The authors suggest trying the agent without a skill first, then a simple rewriter, and only then agentic search, and
+ask papers to report no-skill and initial-skill pass rates and cost. They read the no-skill result as consistent with
+strong models already solving most of these tasks, not as proof of it. The scale is small (four tasks, 30 held-out
+tests, one model), so it is a caution, not a ranking.
+
+What it means for the entries above (our reading): [SkillLift](#skilllift) and [CASD](#casd--coding-agent-skill-distillation-added-2026-12-03)
+report gains over an unoptimized or one-shot skill, not over running without a skill; this paper shows that on
+SkillsBench, with a strong model, the no-skill baseline can be the higher bar. SkillOpt, the validation-gated trainer
+that CASD beats on all four of its benchmarks, is here one of the two rewriters that beat every agentic optimizer
+(the paper runs it for one epoch and refines only `SKILL.md`).
+
+`subject: skills`
+
+Not rubric-scored: a batch-triage addition. Reassess when the code is released.
+
 ## EvolveTrade — a policy agent rewrites a tool-use prompt (added 2026-12-03)
 
 **Paper**: [arXiv:2609.17632][evolvetrade] — "EvolveTrade: Experience-Driven Policy Refinement for
@@ -219,6 +251,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Adaptive Skill Granularity (arXiv:2610.31461)][adaptive-skill] | Abstract and method summary (2026-11-12); the HTML version names the code repo (checked 2026-11-22) |
 | [Jayceon-3/Adaptive-Skill-Agent][adaptive-skill-repo] | Repo metadata (2026-11-22) |
 | [CASD (arXiv:2609.26261)][casd] | Abstract page and PDF text: method, benchmark results, cost, no code link (2026-12-03) |
+| [Simple rewriting vs agentic optimizers (arXiv:2612.08318)][skillrewrite] | Abstract page and HTML: method, held-out pass rates, no-skill baseline, timings, release statement (2026-12-09) |
 | [EvolveTrade (arXiv:2609.17632)][evolvetrade] | Abstract page and PDF text: method, results framing, no code link (2026-12-03) |
 | [ACES (arXiv:2608.20614)][aces] | Abstract page: method, paired-trial results, repo link (2026-12-04) |
 | [NVIDIA/SkillEvaluator][skilleval] | README, LICENSE (Apache-2.0), release and stars via `gh api` (2026-12-04) |
@@ -238,6 +271,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [adaptive-skill-repo]: https://github.com/Jayceon-3/Adaptive-Skill-Agent
 [casd]: https://arxiv.org/abs/2609.26261
 [evolvetrade]: https://arxiv.org/abs/2609.17632
+[skillrewrite]: https://arxiv.org/abs/2612.08318
 [aces]: https://arxiv.org/abs/2608.20614
 [skilleval]: https://github.com/NVIDIA/SkillEvaluator
 [efficientskill]: https://arxiv.org/abs/2611.19823
