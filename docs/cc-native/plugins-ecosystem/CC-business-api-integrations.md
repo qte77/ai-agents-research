@@ -2,7 +2,7 @@
 title: Business API & MCP Server Integrations
 purpose: Landscape of business-oriented MCP servers for Claude Code — payments, accounting, CRM, ERP, legal/IP, and universal hubs. First-party and official sources prioritized.
 created: 2026-03-26
-updated: 2026-12-08
+updated: 2026-12-09
 validated_links_on: 2026-07-23
 status: research
 ---
@@ -105,7 +105,7 @@ No public MCP server found (2026-03-26). Accountable is a German freelancer acco
 ## Manufacturing and industrial (PLM, MES, CMMS, PLC)
 
 Vendor-documented MCP servers for factory software, read at each vendor's own page on 2026-12-05
-(Infor, Autodesk, WinCC OA and AVEVA read 2026-12-07).
+(Infor, Autodesk, WinCC OA and AVEVA read 2026-12-07; MathWorks and Ansys read 2026-12-09).
 Read or write is stated only as the page documents it. Wiring an agent into plant systems puts it
 next to physical equipment, so start from the read-only setting where one exists.
 
@@ -120,6 +120,8 @@ next to physical equipment, so start from the read-only setting where one exists
 | Autodesk Fusion | CAD/CAM and manufacturing data | Two servers. The local Fusion MCP Server lets an agent "drive modeling, execute commands, and inspect the active document" with Fusion running and no sign-in; the cloud Fusion Data MCP Server covers "Querying and managing" hubs, projects, folders and items after an Autodesk sign-in. Tools are discovered at connection, and the page does not split read from write | [Autodesk help][fusion-mcp] |
 | WinCC OA (SIMATIC) | SCADA | Repository in the "SIMATIC WinCC OA" GitHub organisation (LICENSE file: MIT, copyright ETM professional control GmbH; the README's License section says ISC). The README warns it "can modify your WinCC OA system configuration and runtime data" (for example `dp_set`, `alarm_set`, `archive_delete`); the `TOOLS` setting limits it to read tools, and its HTTP transport is unencrypted by default | [repo][winccoa-mcp] |
 | AVEVA | Industrial data (CONNECT, Historian, PI) | Announced only: the AVEVA World release of 2026-05-20 says "Looking ahead, AVEVA will bring Model Context Protocol (MCP) integrations", with no date or status | [AVEVA release][aveva-mcp] |
+| MathWorks MATLAB MCP Server | Engineering computation and simulation | Five tools (list installed toolboxes, static code analysis, run a code string, run a script, run a test file) and two resources (coding and live-script guidelines); needs MATLAB R2021a or later, and from R2023a it can attach to a running session instead of starting one. Running code is not limited to read-only. MathWorks recommends its Agentic Toolkit Installer for Claude Code, GitHub Copilot CLI and Codex. LICENSE.md is a BSD-style MathWorks licence limited to use with MathWorks products, and the README says a server "must not be shared by multiple users" (1,940 stars, v0.16.2 on 2026-11-26, `gh api` 2026-12-09) | [README][matlab-mcp] |
+| Ansys (PyAnsys MCP servers) | Simulation (CFD, structural, electronics) | One server per product: the Ansys GitHub organisation has MCP server repositories for Fluent, Mechanical, AEDT, Lumerical, MAPDL, CFX and Geometry, each Apache-2.0 and each naming the shared base [`ansys-common-mcp`][ansys-common-mcp] in its `pyproject.toml` (repository search and `gh api`, 2026-12-09). PyFluent MCP, the most-starred (103 stars), has 20 tools to connect to or launch a Fluent session, explore the settings tree, run or pre-check Python "behind an AST sandbox", and report on setup, mesh and results; per its README, Fluent changes go "only through validated MCP tools". Needs a licensed Fluent installation | [PyFluent MCP README][pyfluent-mcp] |
 
 ## Infrastructure operations (monitoring, infrastructure as code, hosting)
 
@@ -240,7 +242,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | [USPTO patent MCP][patent] | Patent search, 65 tools (42 registered by default) |
 | [Salesforce Hosted MCP GA][sf-ga] | Salesforce's own hosted MCP server, GA April 2026 |
 | [Dynamics 365 ERP MCP][d365-mcp] | Tools, client allowlist, prerequisites, retirement of the static server (read 2026-12-05) |
-| [Windchill][windchill-mcp] · [Tulip][tulip-mcp-docs] · [Limble][limble-mcp] · [CODESYS][codesys-mcp] · [B&R][br-mcp] · [Infor][infor-mcp] · [Autodesk Fusion][fusion-mcp] · [WinCC OA][winccoa-mcp] · [AVEVA][aveva-mcp] | Manufacturing MCP servers: tools and read or write as documented (read 2026-12-05; Infor, Autodesk, WinCC OA and AVEVA 2026-12-07) |
+| [Windchill][windchill-mcp] · [Tulip][tulip-mcp-docs] · [Limble][limble-mcp] · [CODESYS][codesys-mcp] · [B&R][br-mcp] · [Infor][infor-mcp] · [Autodesk Fusion][fusion-mcp] · [WinCC OA][winccoa-mcp] · [AVEVA][aveva-mcp] · [MATLAB][matlab-mcp] · [Ansys common][ansys-common-mcp] · [PyFluent MCP][pyfluent-mcp] | Manufacturing MCP servers: tools and read or write as documented (read 2026-12-05; Infor, Autodesk, WinCC OA and AVEVA 2026-12-07; MathWorks and Ansys READMEs, LICENSE files and `gh api` 2026-12-09) |
 
 [stripe]: https://mcp.stripe.com
 [xero]: https://github.com/XeroAPI/xero-mcp-server
@@ -264,6 +266,9 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [fusion-mcp]: https://help.autodesk.com/cloudhelp/ENU/Fusion-MCP/files/FMCP-OVERVIEW.htm
 [winccoa-mcp]: https://github.com/winccoa/winccoa-ae-js-mcpserver
 [aveva-mcp]: https://www.aveva.com/en/about/news/press-releases/2026/aveva-announces-new-capabilities-to-embed-ai-across-industrial-organizations-and-data-infrastructure-at-aveva-world-2026/
+[matlab-mcp]: https://github.com/matlab/matlab-mcp-server
+[ansys-common-mcp]: https://github.com/ansys/pyansys-common-mcp
+[pyfluent-mcp]: https://github.com/ansys/pyfluent-mcp
 [netdata-analysis]: ../../cc-community/CC-netdata-mcp-analysis.md
 [netdata-mcp]: https://learn.netdata.cloud/docs/netdata-ai/mcp
 [grafana-mcp]: https://github.com/grafana/mcp-grafana
