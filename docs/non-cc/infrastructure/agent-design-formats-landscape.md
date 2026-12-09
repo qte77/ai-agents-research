@@ -76,7 +76,7 @@ DESIGN.md sits downstream of two adjacent pieces. **Source of truth:** the [Figm
 
 [pen.dev][pendev] (High Agency Inc.; read 2026-12-09) calls itself "an agentic canvas": a desktop app, web app and
 VS Code-compatible extension where an on-canvas agent, or an external agent over MCP, edits the design. Where Figma's
-server reads Figma's own files, pen.dev stores documents in an open `.pen` format:
+server reads Figma's own files, pen.dev stores documents in its own `.pen` format, which its homepage calls an "Open design format" with the schema "fully opened":
 
 - **Format.** A `.pen` file is JSON describing an object tree, "not unlike HTML or SVG", with a TypeScript schema as the
   authoritative reference. The [format page][pen-format] calls it live documentation and reserves the right to
@@ -87,9 +87,9 @@ server reads Figma's own files, pen.dev stores documents in an open `.pen` forma
   Tools include reading styles and skills, app state, an `execute` tool, comments and save; saving can be switched off
   with a flag, and spawning sub-agents is off unless enabled. The built-in agent can use a custom endpoint speaking the
   OpenAI or Anthropic Messages API.
-- **Output and status.** Frames export as HTML and CSS/Tailwind. The extension is not open source (its Open VSX
-  licence field reads "SEE LICENSE IN LICENSE") and shows about 1.57 million downloads, version 0.6.86 published
-  2026-12-02 (Open VSX API, 2026-12-09).
+- **Output and status.** Frames export as HTML and CSS/Tailwind. The app's terms are an EULA linked from the site
+  footer; the extension's Open VSX licence field reads "SEE LICENSE IN LICENSE" (licence text not checked here). Open
+  VSX shows about 1.57 million downloads and version 0.6.86 published 2026-12-02 (Open VSX API, 2026-12-09).
 
 Relation to DESIGN.md (our reading): DESIGN.md hands an agent a design system as text; `.pen` hands it the design itself
 as a structured file, so the two can sit side by side in one repository.
