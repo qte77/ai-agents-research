@@ -25,7 +25,7 @@ mechanical. Reference [CONTRIBUTING.md](../../../CONTRIBUTING.md) — don't dupl
 1. **Research first-party.** Dispatch an **Explore subagent** with the brief below (read-only). Never
    trust marketing — verify license/counts/version against the upstream README/LICENSE/releases
    (`gh api repos/<o>/<r>`). Dynamic/blocked pages → **polyfetch-scrape**; PDF/Office → **doc-pipeline-engine**
-   (both via `uv run --directory`; see CONTRIBUTING Research Workflow).
+   (both via `uv run --project <clone>` with absolute output paths; see CONTRIBUTING Research Workflow).
 2. **Place it** (decision tree):
    - Anthropic-native CC feature/internals → `docs/cc-native/<subdir>/CC-<topic>-analysis.md`
    - CC-**exclusive** community plugin/tool (CC is THE surface) → `docs/cc-community/CC-<topic>-analysis.md`
