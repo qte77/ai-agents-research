@@ -246,8 +246,8 @@ that needs an identity: "A factory is a program". His proposal, in our words:
 
 - **A contract per factory step.** One versioned file states the assignment, the role, the pinned skills and packages
   it may use, a budget (attempts and seconds), the checks fixed before the run and the deliverables. The format is
-  published as [`danielmeppiel/agent-contracts`][agent-contracts] (Apache-2.0; its own description says "Draft 0.1, an
-  invitation, not a standard"; 5 stars, created 2026-11-04, `gh api` 2026-12-09).
+  published as a draft 0.1 format repository, in its own words "an invitation, not a standard" (its adoption is in
+  [Not included](#not-included)).
 - **A receipt per run, built from existing supply-chain standards.** One in-toto bundle about the delivered files: SLSA
   provenance (which factory version, contract steps, agent and model produced it), a CycloneDX inventory of the skills
   and packages the agent was given, the contract's checks rerun with no agent, and a Sigstore signature made in CI by a
@@ -260,8 +260,8 @@ The install side is [Microsoft APM][ms-apm] (Agent Package Manager, Apache-2.0, 
 2026-12-08, `gh api` 2026-12-09), which the essay's author says he created. One `apm.yml` declares the skills, plugins,
 instructions, hooks and MCP servers a project's agents load; `apm install` writes each in every targeted harness's own
 format (Claude Code, GitHub Copilot, Codex, Cursor and others) and a lockfile records the exact commit and a SHA-256 of
-every file written (README, read 2026-12-09). The essay's experimental runner that writes the receipts (APMX, 18 stars)
-is not tracked here.
+every file written (README, read 2026-12-09). The essay's experimental runner that writes the receipts is in [Not
+included](#not-included).
 
 In a LinkedIn post (`linkedin.com/posts/danielmeppiel_when-agents-take-over-the-sdlc-humans-focus-share-7536461076423622656-PdNm`,
 plain text because LinkedIn blocks link checkers; read 2026-12-09) the same author reports more than 150 merged PRs a
@@ -324,6 +324,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | coleam00/ai-software-factory | Criterion 3: 573 stars, MIT, last push 2026-11-13 (`gh api` 2026-12-03; 582 stars on 2026-12-08); no named independent users found and no measured benefit. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | <https://github.com/coleam00/ai-software-factory> |
 | coleam00/factory-mission-control | Criterion 3: 48 stars (50 on 2026-12-08), no licence file in the repo root, last push 2026-11-15 (`gh api` 2026-12-03); no named independent users found. Reassess: 1,000 stars, a named independent user, or a licence file plus a measured benefit | 2026-12-03 | <https://github.com/coleam00/factory-mission-control> |
 | dynamous-community/archon-software-factory | Criterion 3: 20 stars (30 on 2026-12-08), MIT, last push 2026-12-08 (`gh api` 2026-12-08); no named independent users found. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | <https://github.com/dynamous-community/archon-software-factory> |
+| danielmeppiel/agent-contracts | Criterion 3: 5 stars, Apache-2.0, created and last pushed 2026-11-04; a format draft 0.1, "an invitation, not a standard" (`gh api` 2026-12-09). Cited above through its author's essay. Reassess: a named adopter outside its author, or a standards body taking it up | 2026-12-09 | <https://github.com/danielmeppiel/agent-contracts> |
+| danielmeppiel/apmx | Criterion 3: 18 stars, Apache-2.0, last push 2026-11-02 (`gh api` 2026-12-09); the essay calls it independent and experimental. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-09 | <https://github.com/danielmeppiel/apmx> |
 
 ## Sources
 
@@ -368,7 +370,6 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [YouTube: "5 Types of AI Software Factories Clearly Explained"][yt-5types] | Practitioner taxonomy (dark, fleet, PR, release, self-improving); description and chapters only; read 2026-12-03 |
 | [Adam Tornhill: "Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] | Practitioner opinion, 2026-12-03: task uncertainty sets agent autonomy; read 2026-12-06 from an owner-supplied copy (site returns 403 to fetchers) |
 | [Meppiel: Agent Contracts and Receipts][meppiel-contracts] | Practitioner essay, 2026-11-04: contract, receipt and merge-gate design (read 2026-12-09) |
-| [danielmeppiel/agent-contracts][agent-contracts] | Format draft 0.1: licence, stars, description via `gh api` (2026-12-09) |
 | [microsoft/apm][ms-apm] | README, licence, stars and latest release via `gh api` (2026-12-09) |
 
 Cross-refs: [agentic-sdlc-patterns.md](agentic-sdlc-patterns.md) (the "no review agent" gap this
@@ -424,7 +425,6 @@ HumanLayer's separate approval-gate SDK),
 [yt-5types]: https://www.youtube.com/watch?v=r5iPi8RL7A8
 [tornhill-dark]: https://adamtornhill.substack.com/p/dark-software-factories-before-you
 [meppiel-contracts]: https://theainativemind.com/blog/agent-contracts-and-receipts/
-[agent-contracts]: https://github.com/danielmeppiel/agent-contracts
 [ms-apm]: https://github.com/microsoft/apm
 [asf-repo]: https://github.com/coleam00/ai-software-factory
 [aidlc]: https://github.com/awslabs/aidlc-workflows
