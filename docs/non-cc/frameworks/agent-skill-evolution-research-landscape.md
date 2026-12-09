@@ -143,9 +143,8 @@ strong models already solving most of these tasks, not as proof of it. The scale
 tests, one model), so it is a caution, not a ranking.
 
 What it means for the entries above (our reading): [SkillLift](#skilllift) reports gains over a one-shot skill, and
-[CASD](#casd--coding-agent-skill-distillation-added-2026-12-03) over an unoptimized prompt; neither abstract reports a
-run without a skill. This paper shows that on SkillsBench, with a strong model, the no-skill baseline can be the higher
-bar. SkillOpt, the validation-gated trainer
+[CASD](#casd--coding-agent-skill-distillation-added-2026-12-03) over an unoptimized prompt, as summarised above. This
+paper adds a no-skill baseline and shows that on SkillsBench, with a strong model, it can be the higher bar. SkillOpt, the validation-gated trainer
 that CASD beats on all four of its benchmarks, is here one of the two rewriters that beat every agentic optimizer
 (the paper runs it for one epoch and refines only `SKILL.md`).
 
