@@ -2,7 +2,7 @@
 title: On-Device / Local-First Semantic Search Landscape
 purpose: "Survey of the embedder plus embedded-vector-store stack for local-first semantic search: ternlight (Hold), Python-native scalable alternatives (Assess), and the decouple-the-layers lesson."
 created: 2026-07-23
-updated: 2026-11-26
+updated: 2026-12-09
 validated_links_on: 2026-09-24
 status: assess
 ---
@@ -88,6 +88,13 @@ concrete "find visually similar images" need.
 
 - [OpenCLIP][openclip] · [SigLIP2][siglip2] (multilingual) ·
   [Azure AI Vision multimodal embeddings][azure-vision] (managed API)
+- [Mistral Multimodal Embed][mme-blog] ("Clipstral", released 2026-11-30; [model card][mme-hf], read 2026-12-09) is the
+  open-weight option for the visual strategy that also covers video. One 1.24B-parameter model maps images, 16-frame video clips and
+  multilingual text into one 1024-dimension space, under Apache 2.0 for weights and inference code. It loads through
+  sentence-transformers with `trust_remote_code`, and Mistral says it runs on a single H100 or H200 GPU, so it is not
+  a CPU-only Layer-A encoder. Mistral's own 37-benchmark comparison with 14 open-weight encoders ranks it first in image
+  and video retrieval among models up to 4B parameters (mean R@1 80.2 and 64.0). It is not first in image classification,
+  where PE-Core-G scores 81.6 against 79.2. These are vendor-run results.
 
 ## Recommended Stack (Python, local-first, scalable)
 
@@ -125,6 +132,7 @@ residency-aware gate `azure-doc-workflows#165` proposes).
 | [FAISS][faiss] · [usearch][usearch] · [hnswlib][hnswlib] · [LanceDB][lancedb] · [Chroma][chroma] · [Qdrant client][qdrant-client] · [DuckDB vss][duckdb-vss] · [duckdb-vss README][duckdb-vss-readme] · [sqlite-vec][sqlite-vec] · [Voy][voy] | Layer-B embedded stores (first-party repos/docs) |
 | [asg017/sqlite-vec#25][sqlite-vec-25] | sqlite-vec ANN = roadmap-only confirmation |
 | [OpenCLIP][openclip] · [SigLIP2][siglip2] · [Azure AI Vision][azure-vision] | Multimodal encoders |
+| [Mistral Multimodal Embed announcement][mme-blog] (2026-11-30) · [model card][mme-hf] | Clipstral: size, licence, 37-benchmark vendor comparison, GPU needs; read 2026-12-09 |
 | [#383][gh-383] (research 2026-07-12) | Original survey + Radar verdicts this doc promotes |
 | [StarTrail-org/LEANN][leann] README | Recompute-not-store design, storage-savings claim, HNSW/DiskANN backends, Claude Code MCP integration, SWE-Bench Pro recall claim; accessed 2026-09-24 |
 
@@ -148,6 +156,8 @@ residency-aware gate `azure-doc-workflows#165` proposes).
 [openclip]: https://github.com/mlfoundations/open_clip
 [siglip2]: https://huggingface.co/google/siglip2-base-patch16-224
 [azure-vision]: https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/concept-image-retrieval
+[mme-blog]: https://mistral.ai/news/mistral-multimodal-embed/
+[mme-hf]: https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B
 [gh-383]: https://github.com/qte77/ai-agents-research/issues/383
 [gh-382]: https://github.com/qte77/ai-agents-research/issues/382
 [leann]: https://github.com/StarTrail-org/LEANN
