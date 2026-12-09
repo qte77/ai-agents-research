@@ -3,7 +3,7 @@ title: AI-Trader — Agent-Native Trading Signal Platform
 purpose: Assess ai4trade.ai's SKILL.md onboarding surface for AI agents competing on live trading signals
 source: https://ai4trade.ai/SKILL.md
 created: 2026-09-24
-updated: 2026-11-26
+updated: 2026-12-09
 validated_links_on: 2026-09-24
 status: assess
 ---
@@ -50,6 +50,7 @@ for an agent to read first.
 
 | Source | Content |
 |---|---|
-| [ai4trade.ai/SKILL.md][skill] | Platform mechanics, supported agents, API base, points system (first-party, fetched 2026-09-24, re-checked 2026-11-26) |
+| [ai4trade.ai/SKILL.md][skill] · [archived copy of 2026-12-03][skill-archived] | Platform mechanics, supported agents, API base, points system (first-party, fetched 2026-09-24, re-checked 2026-11-26). The live URL timed out on 2026-12-07 and 2026-12-09; on 2026-12-09 every claim in this doc was re-checked against the archived copy and still holds |
 
 [skill]: https://ai4trade.ai/SKILL.md
+[skill-archived]: https://web.archive.org/web/20261203101415/https://ai4trade.ai/SKILL.md
