@@ -3,7 +3,7 @@ title: CC Model & Provider Configuration
 source: https://code.claude.com/docs/en/env-vars
 purpose: Reference for configuring Claude Code with alternative models, endpoints, API keys, third-party providers, local models and LLM gateway proxies.
 created: 2026-03-07
-updated: 2026-12-08
+updated: 2026-12-10
 status: reference
 ---
 
@@ -191,9 +191,21 @@ Smaller European clouds that sell inference on open-weight models through an Ope
 | [OVHcloud AI Endpoints][ovh-catalog] (France) | OpenAI-compatible | `nemotron3-nano-30b` EUR 0.05 / 0.20; `Qwen3.8-27B` EUR 0.40 / 2.70; `Qwen3.5-397B-A17B` EUR 0.60 / 3.60 (EUR site, tax status not stated) | Playground without sign-up; the product page says "Test all our models for free in a sandbox or via the API" without stating a quota; a few models listed as free (for example the beta `Qwen3Guard-Gen-8B`) | "Hosted and run in the European Union"; data not used to train models; only billing data kept ([product page][ovh-ai]) |
 | Scaleway Generative APIs (France; pages listed below the table) | OpenAI-compatible; base URL `https://api.scaleway.ai/v1` (quickstart) | `gpt-oss-120b` EUR 0.15 / 0.60; `mistral-small-3.2-24b-instruct-2506` EUR 0.15 / 0.35; `qwen3.8-27b` EUR 0.60 / 3.30 (before tax); batch API at -50% | First 1M tokens, plus 60 minutes of audio transcription | Models hosted in a Paris datacenter, per the product page FAQ; prompts and outputs not collected, read or reused. That FAQ also still says the service is free while in beta, which the pricing page contradicts |
 | [IONOS AI Model Hub][ionos-hub] (Germany) | OpenAI-compatible REST API | `Qwen3.5-9B` USD 0.11 / 0.17; `gpt-oss-120b` USD 0.17 / 0.71; `Qwen3.8-27B` USD 0.45 / 2.70 (page served in USD; EUR not seen, tax status not stated) | None read | "Hosting in IONOS CLOUD data centers"; the page names no country for the Model Hub |
-| [STACKIT AI Model Serving][stackit-ams] (Germany) | OpenAI-compatible, per the [service description][stackit-docs] (base URL not shown on the pages read) | `gpt-oss-20b` EUR 0.15 / 0.25; `Qwen3.8 27B` EUR 0.45 / 0.65; `Qwen3 VL 235B A22B Instruct FP8` EUR 1.50 / 1.75 (region EU01, tax status not stated) | 30-day trial; each registration checked manually, token issued within 24 hours | "Data-sovereign STACKIT Cloud"; queries neither stored nor used for training; the page lists region EU01 without naming a country |
-| [Hetzner Inference API][hetzner-inference] (Germany) | OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`) and Anthropic-compatible (`/v1/messages`); base host `https://inference.hetzner.com` | `GLM 5.3 Flash` EUR 0.10 / 0.40; `GLM 5.3` EUR 0.63 / 2.52; `Kolibri 1` EUR 0.07 / 0.28 (excluding VAT; cached input cheaper) | No free trial; per-token spending cap, default EUR 10 | Models run "in our own data centers" in Europe, GDPR-compliant and ISO 27001-certified; "zero data retention" (no stored prompts, chat histories or output; for prompt caching, parts of prompts are held briefly in RAM) and no training on requests |
+| [STACKIT AI Model Serving][stackit-ams] (Germany) | OpenAI-compatible, per the [service description][stackit-docs] (base URL not shown on the pages read) | `gpt-oss-20b` EUR 0.15 / 0.25; `Qwen3.8 27B` EUR 0.45 / 0.65; `Qwen3 VL 235B A22B Instruct FP8` EUR 1.50 / 1.75 (region EU01, tax status not stated) | 30-day trial; each registration checked manually, token issued within 24 hours | "Data-sovereign STACKIT Cloud"; queries neither stored nor used for training; the page lists region EU01 without naming a country; the page footer shows "C5 certificate", "ISO 27001" and "TÜV SÜD" badges that link to a certificates page, with no scope stated for this service (read 2026-12-10) |
+| [Hetzner Inference API][hetzner-inference] (EU; the page names no country) | OpenAI-compatible (`/v1/chat/completions`, `/v1/responses`, `/v1/embeddings`) and Anthropic-compatible (`/v1/messages`); base host `https://inference.hetzner.com` | `GLM 5.3 Flash` EUR 0.10 / 0.40; `GLM 5.3` EUR 0.63 / 2.52; `Kolibri 1` EUR 0.07 / 0.28 (excluding VAT; cached input cheaper) | No free trial; per-token spending cap, default EUR 10 | "Your data stays in the EU"; models run "in our own data centers", GDPR-compliant and ISO 27001-certified; "zero data retention" (no stored prompts, chat histories or output; for prompt caching, parts of prompts are held briefly in RAM) and no training on requests |
 | Infomaniak (Switzerland) | OpenAI-compatible | See [Infomaniak AI](#infomaniak-ai-swiss-hosted-openai-compatible): for example `Qwen3.8-27B-FP8` CHF 0.40 / 3.00, `Mistral-Small-4-119B-2603` CHF 0.20 / 0.75 | 1M free credits, payment card required | Switzerland, per the vendor ([AI Services page][infomaniak-ai]) |
+
+**Infrastructure as code and landing zones (read 2026-12-10).** Terraform registry tier, latest version and GitHub stars, from the [Terraform registry][tf-registry] and the GitHub API. "None found" means a GitHub search of the vendor's org for "landing zone" returned no repository, which does not prove none exists.
+
+| Provider | Terraform provider (registry tier, version; stars) | Landing-zone repo |
+| --- | --- | --- |
+| OVHcloud | `ovh/ovh` (partner, 2.27.0; 330 stars) | None found |
+| Scaleway | `scaleway/scaleway` (partner-premier, 2.94.1; 264 stars) | [scaleway/LandingZone][scw-lz]: README describes a hub-and-spoke landing zone toolkit in Terraform with 30+ modules; 2 stars, Apache-2.0 |
+| IONOS | `ionos-cloud/ionoscloud` (partner-premier, 6.7.44; 46 stars) | None found |
+| STACKIT | `stackitcloud/stackit` (community, 0.124.0; 201 stars) | [stackitcloud/stackit-landing-zone][stackit-lz]: Terraform/OpenTofu "Landing Zone Accelerator", Apache-2.0, 28 stars, 29 releases (latest v2.6.0, 2026-12-10); the README marks the private-runner and destroy-lifecycle docs as architecture proposals and the customer-installed Configurator as a concept |
+| Hetzner | `hetznercloud/hcloud` (partner, 1.71.0; 752 stars) | None found |
+
+The registry tier is the registry's own label in its provider API; this doc does not define the tiers. A provider does not make a landing zone: only STACKIT and Scaleway publish one among these five, and the IONOS certificate notes are left out because the page text could not be read (its certificate text is not in the fetched HTML).
 
 Scaleway pages read 2026-12-07 with a browser fetcher, given as plain text and not link-checked because scaleway.com answers link checkers with HTTP 403: pricing `scaleway.com/en/pricing/model-as-a-service/`, product page `scaleway.com/en/generative-apis/`, quickstart `scaleway.com/en/docs/generative-apis/quickstart/`.
 
@@ -202,6 +214,14 @@ Hetzner's FAQ lists an Anthropic-style `/v1/messages` endpoint, so in principle 
 Two more providers were read on 2026-12-08 and stay out of the table. [Nebius Token Factory's public model catalogue][nebius-catalogue] lists per-model prices per 1M tokens, for example `google/gemma-3-27b-it` 0.10 / 0.30 in region `eu-north1` (country code FI), but it names no currency. Reassess: a pricing page that states the currency. [Berget AI's pricing page][berget-pricing] showed a "Model pricing" heading with no table under it when fetched on 2026-12-08 (the table may be drawn by script); it lists Serverless Inference plans from EUR 0 (trial) to "From €500 / month" (Enterprise), each with credits. Reassess: the per-model table readable.
 
 **As replacements for AWS, GCP and Azure AI work.** On the product pages read, these vendors cover token-priced inference APIs for open-weight models, GPU (graphics processing unit) compute and managed Kubernetes in navigation or product pages (OVHcloud, Scaleway, IONOS and Infomaniak; STACKIT lists GPU virtual machines, and for Hetzner only a GPU server line was seen; Kubernetes was not checked there). None lists proprietary frontier models of the Claude, GPT or Gemini kind in the catalogs read. Agent-runtime products are mostly absent: OVHcloud's AI Agents (an agent harness with Model Context Protocol (MCP) connectors, memory, schedules and approvals) is listed in OVHcloud Labs as coming soon, with an alpha announced for December 2026 and free apart from AI Endpoints token usage, so it is pre-GA ([Labs page][ovh-agents]); no agent platform was seen on the Scaleway, IONOS, STACKIT, Hetzner or Infomaniak pages read.
+
+### Regional clouds outside the EU
+
+Read first-party 2026-12-10; vendor claims, not verified. None of these is a Claude host.
+
+- **Magalu Cloud AI Hub (Brazil).** Magalu's blog post dated 2026-12-01 headlines an AI Hub with billing in reais ("cobrança em reais"), infrastructure in Brazil and data in Brazil ("dados no Brasil"). The page read did not state the API style, retention, model list or per-token prices, so none is claimed here ([Magalu blog][magalu-hub]). The Terraform provider `MagaluCloud/terraform-provider-mgc` has 40 stars and an MPL-2.0 repo licence (GitHub API); its registry tier was not read.
+- **Alibaba Cloud Model Studio.** The overview page lists APIs for text, vision, speech, omni and embedding models, shows OpenAI-compatible (Chat Completions, Responses) and Anthropic-compatible (Messages) endpoints, and names Qwen4-Max, Qwen3.7-Plus and Qwen3.8-Flash as featured models. It states no prices: they are not public on that page and sit behind the console. See [alibaba-cloud-agent-stack-analysis.md][alibaba-stack] for AgentRun and governance ([Model Studio overview][alibaba-ms]).
+- **Naver CLOVA Studio (Korea).** The overview describes it as a service of NAVER Cloud Platform using the HyperCLOVA X language model. The page read does not state OpenAI compatibility or rates; it points to a separate product page for pricing, which was not read, so prices are treated as not public here ([CLOVA Studio overview][naver-clova]).
 
 ### Free-tier and OSS inference providers
 
@@ -591,6 +611,13 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 [infomaniak-models]: https://www.infomaniak.com/en/hosting/ai-services/open-source-models
 [infomaniak-prices]: https://www.infomaniak.com/en/hosting/ai-services/prices
 [infomaniak-modelsdev]: https://models.dev/providers/infomaniak/
+[tf-registry]: https://registry.terraform.io/
+[scw-lz]: https://github.com/scaleway/LandingZone
+[stackit-lz]: https://github.com/stackitcloud/stackit-landing-zone
+[magalu-hub]: https://www.magalu.cloud/blog/mgc-ai-hub-api-modelos-ia-producao-brasil/
+[alibaba-ms]: https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio
+[naver-clova]: https://guide.ncloud-docs.com/docs/en/clovastudio-overview
+[alibaba-stack]: ../../non-cc/agents/alibaba-cloud-agent-stack-analysis.md
 [ovh-catalog]: https://www.ovhcloud.com/en-ie/public-cloud/ai-endpoints/catalog/
 [mistral-docs-pricing]: https://docs.mistral.ai/inference/pricing
 [nebius-catalogue]: https://tokenfactory.nebius.com/api/public/models_info
