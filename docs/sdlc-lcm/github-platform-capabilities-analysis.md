@@ -2,7 +2,7 @@
 title: GitHub Platform Capabilities (Actions, Dev Environments, Rules, Org and Enterprise)
 purpose: Map of what the GitHub platform itself offers around code hosting for teams and agents, with the plan tier of each feature, from GitHub's own docs.
 created: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-10
 status: reference
 ---
 
@@ -92,6 +92,23 @@ to trivially create plausible-looking but extremely low-quality contributions", 
 submitting a change no longer filters anyone. Who may vouch, and what vouching unlocks, is left to each
 project.
 
+## Supply chain
+
+GitHub's [supply chain security overview][sc] (read 2026-12-10) groups these features; the gates
+are only those that page states. Artifact attestations are in the Actions table above; Dependabot alerts
+and the dependency graph are also in the plan table under Org, business and enterprise features.
+
+| Capability | What it does | Gate stated on the page |
+|---|---|---|
+| [Dependency graph][depgraph] | Lists a repository's upstream dependencies and its public downstream dependents; the other supply-chain features build on it; exports as an SPDX-compatible SBOM | Available for all repositories, not enabled by default |
+| [Dependency review][deprev] | Shows which dependencies a pull request adds, removes or updates, with their security impact | Private repositories: the owning organization needs Team or Enterprise Cloud and a GitHub Code Security or Advanced Security licence |
+| Dependabot alerts, malware alerts, security updates and version updates | Alerts flag vulnerable dependencies from the GitHub Advisory Database; malware alerts flag malicious packages; security updates raise the minimum fixing version after an alert; version updates follow a schedule set in a configuration file | Alerts are not enabled by default |
+| [Immutable releases][immut] | Stops a release's assets and Git tag from changing after publication, and generates an attestation for the release | None stated |
+| [Dependency submission API][depsub] | Adds dependencies that are resolved at build time to the dependency graph | None stated |
+
+The overview defines none of SLSA levels, secret scanning or code scanning; for SLSA and the wider SBOM, VEX and provenance
+stack see [software-factory-landscape.md § Release evidence stack](software-factory-landscape.md#release-evidence-stack).
+
 ## Org, business and enterprise features
 
 | Area | What it is | Gate (read 2026-11-27) |
@@ -135,6 +152,7 @@ What an agent can drive without a browser:
 | [Reusable workflows][reuse], [custom actions][custom] | Reuse limits, action types |
 | [Deployments and environments][env] | Protection rules and plan gating |
 | [OIDC][oidc], [concurrency][conc], [merge queue][mq], [artifact attestations][att] | Actions security and flow control |
+| [Supply chain security][sc], [dependency graph][depgraph], [dependency review][deprev], [immutable releases][immut], [dependency submission API][depsub] | Supply chain features and their stated gates (overview read 2026-12-10) |
 | [Codespaces][cs], [billing][csbill], [org cost management][csorg], [prebuilds][prebuild], [dev containers][dcintro], [spec repo][devcspec] | Dev environments |
 | [About rulesets][rulesets], [available rules][avail], [organization rulesets][orgrules], [protected branches][protected], [code owners][owners], [signature verification][signed], [custom properties][props] | Rules and enforcement |
 | [Enterprise Managed Users][emu], [audit log streaming][auditstream], [enterprise policies][policies], [Advanced Security][ghas], [push protection][pushprot] | Enterprise and security |
@@ -154,6 +172,11 @@ What an agent can drive without a browser:
 [conc]: https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency
 [mq]: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
 [att]: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
+[sc]: https://docs.github.com/en/code-security/concepts/supply-chain-security/supply-chain-security
+[depgraph]: https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph
+[deprev]: https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review
+[immut]: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/prevent-release-changes
+[depsub]: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/use-dependency-submission-api
 [cs]: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
 [csbill]: https://docs.github.com/en/billing/concepts/product-billing/github-codespaces
 [csorg]: https://docs.github.com/en/codespaces/managing-codespaces-for-your-organization/managing-the-cost-of-github-codespaces-in-your-organization
