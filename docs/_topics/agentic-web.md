@@ -36,6 +36,7 @@ sites identify, admit and charge agents. Pointers only; see [the hub index](READ
 | [web-scraping-extraction-landscape.md § Search APIs](../non-cc/infrastructure/web-scraping-extraction-landscape.md#search-apis) | Search APIs, re-priced 2026-11-18 | non-cc |
 | [web-scraping-extraction-landscape.md § Scrape-Quality Evidence](../non-cc/infrastructure/web-scraping-extraction-landscape.md#scrape-quality-evidence) | Measured scrape quality | non-cc |
 | [web-scraping-extraction-landscape.md § Legal and Terms Note](../non-cc/infrastructure/web-scraping-extraction-landscape.md#legal-and-terms-note) | Case law and terms, neutral note (not legal advice) | non-cc |
+| [web-scraping-extraction-landscape.md § Web archives as a fallback source](../non-cc/infrastructure/web-scraping-extraction-landscape.md#web-archives-as-a-fallback-source) | Wayback, Arquivo.pt, Common Crawl, archive.today as a fetch fallback, with limits and opt-outs | non-cc |
 | [searxng-analysis.md](../non-cc/infrastructure/searxng-analysis.md) | SearXNG: self-hosted metasearch as a web-search backend for agents | non-cc |
 
 ## Agent identity, access and payments
