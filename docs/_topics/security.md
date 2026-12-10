@@ -47,6 +47,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [llm-routers-gateways-landscape.md § MCP gateways](../non-cc/infrastructure/llm-routers-gateways-landscape.md#mcp-gateways) | Gateway-side OAuth or JWT checks, per-tool authorization and audit logs for MCP traffic | non-cc |
 | [openworker-analysis.md § Governance Design](../non-cc/agents/openworker-analysis.md#governance-design) | Desktop coworker governance as the README describes it (untested): hard floors, an earned-autonomy approval ladder with a reviewer model, audit trail, OpenShell sandbox | non-cc |
 | [microsoft-agent-stack-analysis.md § Checking agent configuration in a tenant](../non-cc/agents/microsoft-agent-stack-analysis.md#checking-agent-configuration-in-a-tenant-community-tools-2026-12-07) | Maester's Copilot Studio and agent-identity checks; Microsoft365DSC tenant configuration as code | non-cc |
+| [software-factory-landscape.md § Release evidence stack](../sdlc-lcm/software-factory-landscape.md#release-evidence-stack) | SBOM (SPDX 3.0.1, CycloneDX 1.7), VEX (OpenVEX, CSAF 2.0), provenance (SLSA 1.2, in-toto, cosign), CISA 2026 SBOM elements and the EU CRA dates, for agent-produced releases | sdlc-lcm |
 
 ## Sandboxes
 
