@@ -134,7 +134,7 @@ five-region count at GA has grown). Check the table for the exact region before 
 
 ## Name clash: AWS Control Tower and ServiceNow AI Control Tower
 
-AWS Control Tower is AWS's multi-account landing zone service. ServiceNow AI Control Tower is an AI asset inventory and governance product (see [agentic-enterprise-os-landscape.md § Agent registries compared][registries]). I found no first-party statement linking them; they share a name only, and that absence is the KB's inference (read 2026-12-10). AWS's own blog on building an agentic platform on AgentCore says its management and governance foundation (AWS Organizations, IAM Identity Center, preventive policy, audit, retention and cost policy) consists of "logical responsibilities that can map to an existing AWS Control Tower landing zone rather than requiring a duplicate account structure" ([AWS blog][ac-platform-blog], read 2026-12-10). So a Control Tower landing zone is an optional host for that account structure, not a component of AgentCore.
+AWS Control Tower is AWS's multi-account landing zone service (compared with the Azure and Google Cloud landing zones in [cloud-landing-zones-landscape.md][landing-zones]). ServiceNow AI Control Tower is an AI asset inventory and governance product (see [agentic-enterprise-os-landscape.md § Agent registries compared][registries]). I found no first-party statement linking them; they share a name only, and that absence is the KB's inference (read 2026-12-10). AWS's own blog on building an agentic platform on AgentCore says its management and governance foundation (AWS Organizations, IAM Identity Center, preventive policy, audit, retention and cost policy) consists of "logical responsibilities that can map to an existing AWS Control Tower landing zone rather than requiring a duplicate account structure" ([AWS blog][ac-platform-blog], read 2026-12-10). So a Control Tower landing zone is an optional host for that account structure, not a component of AgentCore.
 
 ## At a glance
 
@@ -207,6 +207,7 @@ AWS Control Tower is AWS's multi-account landing zone service. ServiceNow AI Con
 [quick-setup]: https://docs.aws.amazon.com/quick/latest/userguide/setting-up.html
 [quick-plans]: https://aws.amazon.com/quick/pricing/
 [qbiz]: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/what-is.html
+[landing-zones]: ../infrastructure/cloud-landing-zones-landscape.md
 [registries]: ../frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared
 [cc-bedrock]: ../../cc-native/configuration/CC-model-provider-configuration.md#aws-bedrock
 [kiro]: ../coding-agents/kiro-analysis.md
