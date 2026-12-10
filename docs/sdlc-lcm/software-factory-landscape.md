@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-09
+updated: 2026-12-10
 validated_links_on: 2026-11-18
 status: assess
 ---
@@ -272,6 +272,43 @@ Relation to this page (our reading): the design puts the [convergence](#the-conv
 machine-checkable form, and it answers the evidence section's warning that a green test run is weak evidence by making
 the checks part of a signed record rather than something the agent itself reports. It is one practitioner's draft with
 no adoption shown yet; APM, the packaging half, is the part with measurable uptake (the stars above).
+
+### A practitioner account: two humans, a Claude agent team, a harness the agents cannot edit
+
+In a LinkedIn post (`linkedin.com/posts/bastianbuch_agentic-factory-ugcPost-7536029459649458176-oY4O`, plain text
+because LinkedIn blocks link checkers; published 2026-12-08, read 2026-12-10), Bastian Buch of lab129 describes how a
+SaaS product for regulated institutions is built by two humans and a team of Claude agents. All of it is
+self-reported and single-source; the product's repository is not public, so nothing below is verified here. In our
+words:
+
+- **Output:** 238 merged PRs since late September 2026, with zero reverts.
+- **Control plane:** Linear. Each change starts as an issue that meets a Definition of Ready and ends as a PR that
+  references it; changes to business logic need the founder's sign-off in Linear before merge, and a plain-language
+  summary is posted to the issue on merge.
+- **One feature, one worktree, one session:** spec, plan (approved by a human), implementation in its own git worktree,
+  verify, review, merge. Local and remote agents run in parallel in
+  [herdr](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#herdr-herdrdev); no agent approves its own
+  work.
+- **Invariants in hooks:** AGENTS.md is a short map with 12 invariants (for example synthetic data only, and every
+  state change in an append-only log). 13 hooks block secrets, dangerous commands, real data and unfinished tests, and
+  the Stop hook keeps an agent from finishing while tests are red. Each agent mistake goes into a retro log and comes
+  back as a hook, rule or test.
+- **A harness the agents cannot edit:** agents may not change hooks, settings, skills or agent definitions; they write
+  a patch, and a human applies it. The harness has its own test suite of more than 60 test files.
+- **Reviewers without context:** 10 subagents, among them a skeptical reviewer, a security reviewer that sees only the
+  plan and the diff, a domain checker and a UX checker. A model from another vendor reviews the architecture
+  read-only, on a snapshot outside the repository.
+- **Design to code:** screens are designed in
+  [pen.dev](../non-cc/infrastructure/agent-design-formats-landscape.md#related-an-agent-native-design-file-pendev); an
+  agent turns a frame into a React component that may use only design tokens, and a guard test checks that.
+- **Compliance as a by-product:** every release ships an SBOM, VEX, signatures and provenance; a privacy agent updates
+  the data-protection documents after each merge; 40 ADRs record decisions, and open questions wait for a human
+  instead of an agent-picked default.
+
+Relation to this page (our reading): the account runs the [convergence](#the-convergence--and-why-it-matters)'s two
+human gates (plan approval and merge) with a team of two, and adds a rule this page had not stated: the agents cannot
+edit the harness that constrains them. Its release evidence uses the same supply-chain standards as Meppiel's receipts
+above, attached per release rather than per agent run.
 
 ### The convergence — and why it matters
 
