@@ -227,7 +227,7 @@ The taxonomy is a labelling convenience from one practitioner, not a standard; t
 
 ### A practitioner caution: task uncertainty sets autonomy
 
-Adam Tornhill's ["Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] (Substack, 2026-12-03; read 2026-12-06 from a copy of the page the owner supplied, because the site returns 403 to automated fetchers) takes the dark factory literally: a software process in which "no human comes near the code". It is one practitioner's opinion, with no data beyond his own observations. His argument, in our words:
+Adam Tornhill's ["Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] (Substack, 2026-12-03; first read 2026-12-06 from a copy of the page the owner supplied, because the site returns 403 to automated fetchers; re-checked 2026-12-10 against a [Wayback capture made that day][tornhill-dark-wb]) takes the dark factory literally: a software process in which "no human comes near the code". It is one practitioner's opinion, with no data beyond his own observations. His argument, in our words:
 
 - **Compilation is the one repeatable production step.** Everything before it is design and discovery. Citing Brooks (1986), he argues that removing the accidental effort of writing code leaves the essential work of understanding the problem and finding the requirements untouched.
 - **Factories suit low-uncertainty, repeatable work.** His examples are dependency upgrades driven by incoming vulnerabilities, routine bug fixes (with the agent made to show evidence for the fix and to analyse the root cause, which is fed back to tighten the factory) and framework or library migrations.
@@ -449,7 +449,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [github.com/withastro/flue][flue-repo] | Apache-2.0, ~8,400 stars (`gh api`, 2026-09-30); not yet rubric-scored here |
 | [agent-substrate-rubric.md](agent-substrate-rubric.md) | Rubric method used above |
 | [YouTube: "5 Types of AI Software Factories Clearly Explained"][yt-5types] | Practitioner taxonomy (dark, fleet, PR, release, self-improving); description and chapters only; read 2026-12-03 |
-| [Adam Tornhill: "Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] | Practitioner opinion, 2026-12-03: task uncertainty sets agent autonomy; read 2026-12-06 from an owner-supplied copy (site returns 403 to fetchers) |
+| [Adam Tornhill: "Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] | Practitioner opinion, 2026-12-03: task uncertainty sets agent autonomy; read 2026-12-06 from an owner-supplied copy (site returns 403 to fetchers), re-checked 2026-12-10 against a same-day Wayback capture |
 | [Tornhill: four earlier Substack posts][tornhill-welcome] ([2][tornhill-smells], [3][tornhill-compressed], [4][tornhill-uncertainty]) | Practitioner opinion, 2026-04-19 to 2026-08-20; read 2026-12-10 from Wayback captures made that day, because the live pages return 403 |
 | [Borg, Hagatulah, Tornhill, Söderberg: Code for Machines, Not Just Humans (arXiv 2601.02200)][tornhill-aifriendly] | CodeHealth and LLM refactoring on 5,000 Python files; abstract read 2026-12-10 |
 | [CodeScene: CodeHealth MCP server][codescene-mcp] | Commercial product page, named by Tornhill (read 2026-12-10) |
@@ -519,6 +519,7 @@ HumanLayer's separate approval-gate SDK),
 [featurearc]: https://arxiv.org/abs/2610.37434
 [yt-5types]: https://www.youtube.com/watch?v=r5iPi8RL7A8
 [tornhill-dark]: https://adamtornhill.substack.com/p/dark-software-factories-before-you
+[tornhill-dark-wb]: https://web.archive.org/web/20261210161730/https://adamtornhill.substack.com/p/dark-software-factories-before-you
 [tornhill-welcome]: https://adamtornhill.substack.com/p/welcome-to-code-for-humans-and-machines
 [tornhill-welcome-wb]: https://web.archive.org/web/20261210155551/https://adamtornhill.substack.com/p/welcome-to-code-for-humans-and-machines
 [tornhill-smells]: https://adamtornhill.substack.com/p/coding-is-dead-but-it-still-smells
