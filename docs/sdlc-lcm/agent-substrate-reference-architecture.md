@@ -3,7 +3,6 @@ title: Agent Substrate Reference Architecture — a Shared, Versioned, Traceable
 purpose: Synthesis of the plan 0009 rubric rows into one store-first reference architecture for shared, versioned, traceable agent memory and context, mapped to qte77 estate repos.
 created: 2026-09-30
 updated: 2026-11-26
-validated_links_on: 2026-09-30
 status: reference
 ---
 

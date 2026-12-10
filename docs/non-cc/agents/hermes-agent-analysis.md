@@ -4,7 +4,6 @@ source: https://github.com/nousresearch/hermes-agent
 purpose: Analysis of Hermes as a self-improving autonomous agent by Nous Research with multi-platform presence and skill creation.
 created: 2026-04-09
 updated: 2026-12-07
-validated_links_on: 2026-06-28
 status: assess
 ---
 

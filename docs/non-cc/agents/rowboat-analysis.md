@@ -4,7 +4,6 @@ source: https://github.com/rowboatlabs/rowboat
 purpose: Analysis of Rowboat as a local-first AI coworker building long-lived knowledge graphs from communications.
 created: 2026-04-09
 updated: 2026-11-26
-validated_links_on: 2026-06-22
 status: assess
 ---
 

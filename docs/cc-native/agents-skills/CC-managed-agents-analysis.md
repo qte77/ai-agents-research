@@ -3,7 +3,6 @@ title: Claude Managed Agents Analysis
 purpose: Claude Managed Agents, Anthropic's beta API for a hosted agent harness: concepts, sandbox and tools, multi-agent limits, availability and data handling.
 created: 2026-12-03
 updated: 2026-12-03
-validated_links_on: 2026-12-03
 status: assess
 ---
 

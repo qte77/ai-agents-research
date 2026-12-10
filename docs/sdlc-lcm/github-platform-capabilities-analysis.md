@@ -3,7 +3,6 @@ title: GitHub Platform Capabilities (Actions, Dev Environments, Rules, Org and E
 purpose: Map of what the GitHub platform itself offers around code hosting for teams and agents, with the plan tier of each feature, from GitHub's own docs.
 created: 2026-11-27
 updated: 2026-12-08
-validated_links_on: 2026-11-27
 status: reference
 ---
 

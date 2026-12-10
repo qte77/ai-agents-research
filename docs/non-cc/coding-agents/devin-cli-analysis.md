@@ -4,7 +4,6 @@ source: https://devin.ai/cli
 purpose: Evaluate Devin CLI as an interactive terminal coding agent, distinct from autonomous cloud Devin.
 created: 2026-06-16
 updated: 2026-11-26
-validated_links_on: 2026-06-16
 status: trial
 ---
 

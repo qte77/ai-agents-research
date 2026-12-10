@@ -3,7 +3,6 @@ title: Agent Security Across the Lifecycle
 purpose: Map of the security question each lifecycle stage of an agent answers, where this corpus covers it, which credentials name it, and what the corpus does not cover yet.
 created: 2026-12-07
 updated: 2026-12-07
-validated_links_on: 2026-12-07
 status: reference
 ---
 

@@ -4,7 +4,6 @@ source: https://github.com/opensandbox-group/OpenSandbox
 purpose: Comparison of external sandbox platforms for AI agent code execution — self-hosted and cloud options that complement or replace CC's built-in sandboxing.
 created: 2026-03-08
 updated: 2026-12-08
-validated_links_on: 2026-11-09
 status: research
 ---
 

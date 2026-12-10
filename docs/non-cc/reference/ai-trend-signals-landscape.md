@@ -3,7 +3,6 @@ title: AI Trend Signals Landscape
 purpose: "AI trend signals: prediction markets, investor requests (YC RFS, Sequoia) and GitHub Trending; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
 updated: 2026-12-08
-validated_links_on: 2026-12-06
 status: assess
 ---
 

@@ -4,7 +4,6 @@ purpose: Assess Apache Maka's event-sourced, local-first agent runtime and its A
 source: https://github.com/apache/maka
 created: 2026-09-24
 updated: 2026-11-26
-validated_links_on: 2026-09-24
 status: trial
 ---
 

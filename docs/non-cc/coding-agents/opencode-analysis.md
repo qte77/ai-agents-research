@@ -4,7 +4,6 @@ source: https://github.com/sst/opencode
 purpose: Analysis of opencode as a provider-agnostic, open-source terminal coding agent with TUI, desktop, and headless modes.
 created: 2026-06-16
 updated: 2026-11-28
-validated_links_on: 2026-11-09
 status: trial
 ---
 

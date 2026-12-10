@@ -4,7 +4,6 @@ source: https://github.com/Kilo-Org/kilocode
 purpose: Analysis of Kilo Code as an open-source agentic coding platform covering VS Code, JetBrains, CLI, and Cloud surfaces.
 created: 2026-06-16
 updated: 2026-11-26
-validated_links_on: 2026-06-16
 status: trial
 ---
 

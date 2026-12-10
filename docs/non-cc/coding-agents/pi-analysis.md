@@ -4,7 +4,6 @@ source: https://pi.dev/
 purpose: Evaluate Pi as an open-source terminal coding agent harness with multi-provider LLM support and extension-first architecture
 created: 2026-06-16
 updated: 2026-12-03
-validated_links_on: 2026-09-24
 status: trial
 ---
 

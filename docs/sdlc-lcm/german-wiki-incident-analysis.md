@@ -4,7 +4,6 @@ purpose: An externally reconstructed case study of autonomous LLM agents uninten
 source: https://arxiv.org/abs/2609.12748
 created: 2026-09-24
 updated: 2026-11-26
-validated_links_on: 2026-09-24
 status: assess
 ---
 

@@ -3,7 +3,6 @@ title: Micro and Small Language Models Landscape
 purpose: "What micro and small language models are for in agent systems (instant on-device openers, edge inference, cheap narrow tasks), with each source at its own evidence level."
 created: 2026-11-27
 updated: 2026-12-08
-validated_links_on: 2026-11-27
 status: assess
 ---
 

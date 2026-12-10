@@ -3,7 +3,6 @@ title: AI and Agent Certifications Landscape
 purpose: What certification bodies and platform vendors now test about AI agents, by credential, domain weights and dated launches, with a labelled inference on where the market is heading.
 created: 2026-11-29
 updated: 2026-12-08
-validated_links_on: 2026-11-29
 status: reference
 ---
 

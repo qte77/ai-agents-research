@@ -3,7 +3,6 @@ title: "so101-biolab-automation AGENT_LEARNINGS"
 purpose: Mirror of AGENT_LEARNINGS.md from qte77/so101-biolab-automation.
 created: 2026-03-27
 updated: 2026-11-30
-validated_links_on: 2026-11-30
 status: reference
 source: https://github.com/qte77/so101-biolab-automation/blob/main/AGENT_LEARNINGS.md
 ---
