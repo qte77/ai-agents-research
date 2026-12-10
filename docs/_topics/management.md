@@ -29,7 +29,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [agentic-enterprise-os-landscape.md § Microsoft 365 alternatives and their AI assistants](../non-cc/frameworks/agentic-enterprise-os-landscape.md#microsoft-365-alternatives-and-their-ai-assistants) | AI features in Nextcloud, OpenCloud and ownCloud, and an overlap matrix against Microsoft 365 and Copilot (Google Workspace, Zoho, Proton, Infomaniak kSuite, openDesk, La Suite): mail, office, files, chat, assistant and where its models run, agent access, self-host, entry price (read 2026-12-07) | non-cc |
-| [agentic-enterprise-os-landscape.md § Agent registries compared](../non-cc/frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared) | A2A agent cards, MCP Registry, AWS, Google Cloud, Agent 365, Agentforce: versions, ownership, retirement | non-cc |
+| [agentic-enterprise-os-landscape.md § Agent registries compared](../non-cc/frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared) | A2A agent cards, MCP Registry, AWS, Google Cloud, Agent 365, Agentforce, ServiceNow AI Control Tower, IBM watsonx.governance, Workday: versions, ownership, retirement | non-cc |
 | [microsoft-365-copilot-analysis.md § Governance: Agent 365 covers agents, not SharePoint skills](../non-cc/agents/microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills) | What Agent 365 governs and what it doesn't | non-cc |
 | [microsoft-agent-stack-analysis.md](../non-cc/agents/microsoft-agent-stack-analysis.md) | Frontier, Foundry, Copilot Studio, Agent 365 and the other names | non-cc |
 | [salesforce-agentforce-analysis.md § Agentforce Registry and MuleSoft Agent Fabric](../non-cc/agents/salesforce-agentforce-analysis.md#agentforce-registry-and-mulesoft-agent-fabric) | Agentforce Registry and MuleSoft Agent Fabric | non-cc |
@@ -40,6 +40,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [cloud-agent-platforms-landscape.md](../non-cc/infrastructure/cloud-agent-platforms-landscape.md) | Six cloud agent stacks compared in one dated table (no prices) | non-cc |
+| [cloud-landing-zones-landscape.md](../non-cc/infrastructure/cloud-landing-zones-landscape.md) | Landing zones as the IaC base under cloud agent platforms: ALZ/AVM, Control Tower, AFT, LZA, Google example foundation, Azure AI Landing Zones, Azure Copilot Deployment agent | non-cc |
 | [aws-agent-stack-analysis.md](../non-cc/agents/aws-agent-stack-analysis.md) | AWS: AgentCore, Bedrock Agents, Amazon Quick; IAM roles, identity, licences | non-cc |
 | [google-cloud-agent-stack-analysis.md](../non-cc/agents/google-cloud-agent-stack-analysis.md) | Google Cloud: Agent Platform, ADK, Gemini Enterprise; roles, identity, licences | non-cc |
 | [microsoft-agent-stack-analysis.md § Roles, identity and licences](../non-cc/agents/microsoft-agent-stack-analysis.md#roles-identity-and-licences) | Azure/Foundry: RBAC roles, managed identity, Entra agent identity, licences | non-cc |
