@@ -114,7 +114,7 @@ way to structure and govern a STACKIT organisation as code. Alibaba Cloud ships
 [alibabacloud-landing-zone][alibaba] (MIT, 174 stars, pushed 2026-11-24). The search covered more than these two:
 the GitHub repository search for "landing zone" sorted by stars, plus organisation-scoped queries for OVH, Hetzner,
 Scaleway, Oracle, IBM and UpCloud (an Open Telekom Cloud query failed and was not retried). That surfaced Oracle's
-[oci-landing-zones][oci] organisation (UPL-1.0 licence; the largest repo has 68 stars) and tiny repos from Scaleway
+[oci-landing-zones][oci] organisation (UPL-1.0 licence; its largest repo, the CIS landing-zone quickstart, has 184 stars) and tiny repos from Scaleway
 and IBM. OVH, Hetzner and UpCloud queries returned no hit; that shows only that the pattern did not match, not that
 none exists.
 

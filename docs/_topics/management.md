@@ -40,6 +40,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [cloud-agent-platforms-landscape.md](../non-cc/infrastructure/cloud-agent-platforms-landscape.md) | Six cloud agent stacks compared in one dated table (no prices) | non-cc |
+| [cloud-landing-zones-landscape.md](../non-cc/infrastructure/cloud-landing-zones-landscape.md) | Landing zones as the IaC base under cloud agent platforms: ALZ/AVM, Control Tower, AFT, LZA, Google example foundation, Azure AI Landing Zones, Azure Copilot Deployment agent | non-cc |
 | [aws-agent-stack-analysis.md](../non-cc/agents/aws-agent-stack-analysis.md) | AWS: AgentCore, Bedrock Agents, Amazon Quick; IAM roles, identity, licences | non-cc |
 | [google-cloud-agent-stack-analysis.md](../non-cc/agents/google-cloud-agent-stack-analysis.md) | Google Cloud: Agent Platform, ADK, Gemini Enterprise; roles, identity, licences | non-cc |
 | [microsoft-agent-stack-analysis.md § Roles, identity and licences](../non-cc/agents/microsoft-agent-stack-analysis.md#roles-identity-and-licences) | Azure/Foundry: RBAC roles, managed identity, Entra agent identity, licences | non-cc |
