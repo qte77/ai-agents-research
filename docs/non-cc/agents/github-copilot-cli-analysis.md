@@ -4,7 +4,6 @@ source: https://github.com/github/copilot-cli
 purpose: Analysis of GitHub Copilot CLI as a terminal coding agent sharing the agentic harness of the Copilot coding agent, distinct from its cloud surface, plus the Copilot SDK that embeds the same engine.
 created: 2026-06-11
 updated: 2026-12-04
-validated_links_on: 2026-10-24
 status: assess
 ---
 

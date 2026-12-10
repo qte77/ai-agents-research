@@ -3,7 +3,6 @@ title: User Story - ai-agents-research
 purpose: User stories for systematic AI agent research, comparison, and feature triage
 created: 2026-03-22
 updated: 2026-12-03
-validated_links_on: 2026-11-21
 status: reference
 ---
 

@@ -4,7 +4,6 @@ purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in b
 status: assess
 created: 2026-07-23
 updated: 2026-12-08
-validated_links_on: 2026-12-07
 ---
 
 ## What It Is

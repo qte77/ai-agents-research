@@ -4,7 +4,6 @@ source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: Analysis of Claude Code cloud execution for parallel baseline collection, remote task offloading, and CI-like autonomous runs.
 created: 2026-03-07
 updated: 2026-11-26
-validated_links_on: 2026-10-02
 status: assess
 ---
 

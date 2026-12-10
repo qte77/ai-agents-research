@@ -5,7 +5,6 @@ purpose: Analysis of MOSS, a self-evolving AI assistant that autonomously rewrit
 platform_scope: [claude-code, codex, deepseek-tui, opencode]
 created: 2026-07-23
 updated: 2026-11-27
-validated_links_on: 2026-07-23
 status: assess
 ---
 

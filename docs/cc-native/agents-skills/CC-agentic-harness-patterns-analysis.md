@@ -5,7 +5,6 @@ purpose: Taxonomy of reusable harness-level patterns extracted from the Claude C
 status: research
 created: 2026-04-06
 updated: 2026-12-08
-validated_links_on: 2026-11-18
 ---
 
 ## Summary

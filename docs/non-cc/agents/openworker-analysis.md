@@ -4,7 +4,6 @@ source: https://github.com/andrewyng/openworker
 purpose: Analysis of OpenWorker, a local-first desktop AI coworker with tiered approvals and an OpenShell sandbox, and its Harness SDK for building agentic apps.
 created: 2026-12-07
 updated: 2026-12-07
-validated_links_on: 2026-12-07
 status: assess
 ---
 

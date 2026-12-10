@@ -4,7 +4,6 @@ source: https://code.claude.com/docs/en/remote-control
 purpose: Analysis of Claude Code Remote Control for mobile monitoring of long-running CC sessions and cross-device session continuity.
 created: 2026-03-07
 updated: 2026-11-26
-validated_links_on: 2026-11-09
 status: assess
 ---
 

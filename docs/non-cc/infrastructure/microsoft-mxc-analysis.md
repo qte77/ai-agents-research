@@ -4,7 +4,6 @@ source: https://github.com/microsoft/mxc
 purpose: Analysis of Microsoft's MXC, a cross-platform, policy-driven sandbox SDK for running agent-generated code and tools, with a Windows-native process container.
 created: 2026-11-09
 updated: 2026-12-03
-validated_links_on: 2026-11-12
 status: assess
 ---
 

@@ -5,7 +5,6 @@ purpose: Analysis of Google's agents-cli, a CLI plus skill pack that turns a cod
 platform_scope: [claude-code, antigravity, codex]
 created: 2026-07-08
 updated: 2026-11-26
-validated_links_on: 2026-11-26
 status: assess
 ---
 

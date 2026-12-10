@@ -8,7 +8,6 @@
     "purpose",
     "created",
     "updated",
-    "validated_links_on",
     "status"
   ],
   "additionalProperties": false,
@@ -36,12 +35,6 @@
       "format": "date",
       "description": "Date of the last content edit; metadata-only edits don't change it.",
       "x-rdf": "dcterms:modified"
-    },
-    "validated_links_on": {
-      "type": "string",
-      "format": "date",
-      "description": "Date the doc's URLs were last checked. Maps only approximately to schema:lastReviewed (\"last reviewed for accuracy and/or completeness\"): a link check is part of such a review.",
-      "x-rdf": "schema:lastReviewed"
     },
     "status": {
       "enum": [
@@ -149,7 +142,8 @@
     "license": "the licence goes on the **Details:** line",
     "authority": "goes in the body",
     "category": "the filename suffix (-landscape, -analysis, -reference, …) already says it",
-    "validated_links": "renamed to validated_links_on (owner 2026-11-24)"
+    "validated_links": "renamed to validated_links_on (owner 2026-11-24), then dropped with it",
+    "validated_links_on": "dropped (owner 2026-12-10): lychee checks every link on each PR that touches Markdown and weekly in CI; a dead link follows the archived-copies rule (CONTRIBUTING)"
   },
   "x-rdf-prefixes": {
     "dcterms": "http://purl.org/dc/terms/",

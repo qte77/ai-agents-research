@@ -4,7 +4,6 @@ source: https://ai100.stanford.edu/reports/2026-report
 purpose: Analysis of the 2026 AI100 report (Stanford's One Hundred Year Study on AI), focused on its takeaways about AI agents, autonomy, work and governance.
 created: 2026-11-29
 updated: 2026-11-29
-validated_links_on: 2026-11-29
 status: reference
 ---
 

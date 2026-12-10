@@ -4,7 +4,6 @@ source: https://github.com/ai-openshell/openshell
 purpose: Analysis of OpenShell, NVIDIA's kernel-enforced, formally-verified policy runtime for autonomous AI agents.
 created: 2026-09-30
 updated: 2026-11-26
-validated_links_on: 2026-11-09
 status: assess
 ---
 

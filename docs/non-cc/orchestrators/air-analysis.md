@@ -4,7 +4,6 @@ source: https://www.jetbrains.com/air/
 purpose: Analysis of JetBrains Air as an agentic development environment for multi-agent orchestration.
 created: 2026-03-20
 updated: 2026-11-26
-validated_links_on: 2026-11-21
 status: assess
 ---
 

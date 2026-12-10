@@ -3,7 +3,6 @@ title: Privacy Law Touchpoints for Agent Systems (GDPR, UK GDPR, CCPA, PIPEDA, Q
 purpose: Map of what five privacy regimes require, and where those duties touch memory, logs, model-provider data use, transfers, automated decisions and scraping in this knowledge base.
 created: 2026-11-27
 updated: 2026-12-07
-validated_links_on: 2026-12-04
 status: assess
 ---
 

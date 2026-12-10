@@ -4,7 +4,6 @@ source: https://github.com/HKUDS/CLI-Anything
 purpose: Evaluate CLI-Anything as a framework for generating agent-native CLIs from existing software, and its fit relative to .gitmodules, bun scripts, and Makefile recipes.
 created: 2026-03-12
 updated: 2026-11-26
-validated_links_on: 2026-07-23
 status: research
 ---
 

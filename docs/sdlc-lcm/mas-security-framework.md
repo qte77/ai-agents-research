@@ -3,7 +3,6 @@ title: "Multi-Agent System Security Framework"
 purpose: Seven-layer threat model for multi-agent systems, loosely inspired by the Cloud Security Alliance MAESTRO framework, with concrete controls.
 created: 2026-02-09
 updated: 2026-11-26
-validated_links_on: 2026-09-24
 status: assess
 ---
 

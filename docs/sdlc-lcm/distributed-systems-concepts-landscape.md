@@ -3,7 +3,6 @@ title: "Distributed Systems Concepts for Agent Systems — Landscape"
 purpose: Concept map of distributed systems (fallacies, papers, contracts, communication, topologies, architecture styles, patterns, releases) read through multi-agent systems, with first-party sources.
 created: 2026-11-27
 updated: 2026-12-10
-validated_links_on: 2026-11-27
 status: assess
 ---
 
