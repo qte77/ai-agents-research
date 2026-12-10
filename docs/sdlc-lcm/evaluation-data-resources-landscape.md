@@ -71,6 +71,8 @@ Observability-first platforms with strong eval features — **LangWatch, Evident
 
 **Forward-deployed engineering**: [FDE-Gym][fdegym-paper] ("FDE-Gym: The Last Mile of AI Delivery," v1 2026-10-15) has 95 end-to-end customer-delivery tasks from 20 scenarios in 18 sectors. Agents work against simulated customers with scripted stakeholders and systems they can change, and each delivery is scored by how much it improves the customer's success metric (0 to 1), with a penalty for stakeholder interactions. Of 13 model configurations from seven providers, the best averages 0.56 and fully resolves 14 of 95 tasks in the realistic setting, where unstated constraints must be discovered; the authors name that discovery as the main bottleneck (abstract, read 2026-12-03). Code: [deeplethe/fde-gym][fdegym-gh], Apache-2.0 per its LICENSE (114 stars, last push 2026-10-29).
 
+A market forecast on the same delivery model, not evidence: a Gartner press release ([2026-09-29][gartner-fde], read 2026-12-10) predicts that by 2028, 70% of enterprises will abandon agentic AI built by vendor forward-deployed engineering, trapped by its costs and unable to evolve it themselves, and that through 2028 fewer than 20% of FDE engagements will turn recurring customer needs into capabilities of the vendor's core product. The release gives no sample or method; the full report is for Gartner clients.
+
 **Reward hacking (coding agents)**: [EvilGenie](https://arxiv.org/abs/2511.21654) (LiveCodeBench tasks where agents can hardcode tests or edit test files; detection via held-out tests, LLM judges and test-file edits; covers Claude Code, Codex, Gemini CLI). Context: [ai-security-governance-analysis.md § Reward Hacking](ai-security-governance-analysis.md#reward-hacking-and-evaluation-awareness-research).
 
 **Agents building agents**: [Singularity-Bench][singbench-paper] ("Can Agents Build Agents?", Zhou et al.; v1 2026-11-12, v2 2026-11-16) gives an agent a long task (4 to 12 hours) of building a piece of the stack used to develop stronger agents, scored against a human-built reference on the same hardware (§ 3). Its six tasks are training a small language model from scratch, mid-training for RL, a multi-turn RL system for a coding agent, an FP8 serving engine, a coding-agent harness and a serverless orchestrator for 28 models (§ 3.1, read 2026-11-29). The Singularity-Index is the mean over tasks of agent score divided by the human baseline (inverted for perplexity), so 1.0 means parity on average; a failed task counts as 0 and ratios are not capped (§ 3.2). Figures differ between the two first-party sources, so each is attributed:
@@ -278,6 +280,7 @@ Each framework, benchmark, and dataset links to its first-party page (repo / Hug
 [swesweep-gh]: https://github.com/facebookresearch/swe-sweep
 [fdegym-paper]: https://arxiv.org/abs/2610.22350
 [fdegym-gh]: https://github.com/deeplethe/fde-gym
+[gartner-fde]: https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028
 [harbor-gh]: https://github.com/harbor-framework/harbor
 [ora]: https://ora.ai
 [cf-agent-ready]: https://blog.cloudflare.com/agent-readiness/
