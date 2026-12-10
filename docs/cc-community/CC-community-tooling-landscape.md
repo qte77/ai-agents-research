@@ -4,7 +4,7 @@ purpose: Survey of community developer tools that integrate with Claude Code (co
 status: research
 platform_scope: [claude-code, cursor, codex, gemini-cli, opencode, windsurf, zed, antigravity]
 created: 2026-03-13
-updated: 2026-12-08
+updated: 2026-12-10
 ---
 
 **Details:** Also covers session-workflow enforcement (cc-sessions).
@@ -47,7 +47,7 @@ A layered approach to keeping context in Claude's ~75k-token "smart zone" via de
 | **4 — Output-style skills** | caveman and similar skills compress the model's own response verbosity (caveman 4.x also ships a separate input-shrinking proxy, see its entry) | See [CC-community-skills-landscape.md][skills-landscape] | independent: JetBrains, July 2026 — 8.5% fewer output tokens with caveman forced on (a ceiling, p = 0.82 on quality; [details][skills-caveman]) | Output-side only; does not reduce tool or shell output |
 | **5 — Context/prompt compression (library)** | Prune low-information tokens from the prompt before the model call — [LLMLingua][llmlingua] (perplexity-based; LLMLingua-2 is task-agnostic and 3–6× faster). *Adjacent mechanism:* [semantic-router][semantic-router] skips the LLM call entirely for recognized intents (routing, not compression) | [LLMLingua][llmlingua] · [semantic-router][semantic-router] | vendor claim, README "up to 20x" (LLMLingua, read 2026-11-22); not measured on a CC workload | General-purpose libraries, **not CC-native** — wire in upstream via a model gateway/proxy or PreToolUse hook |
 | **6 — Cross-session learned control** | Learns per repository which tools go unused, which facts the agent keeps rediscovering and when a turn loops, then prunes tools, injects facts or redirects | [TokenEconomizer](#tokeneconomizer-microsoft) | author-run, [paper][tokeneconomizer-paper] (read 2026-11-09), not independently replicated | Early (v0.1.0); savings figures are the authors' own; tool pruning edits `.claude/settings.local.json` |
-| **7 — Tool-output sandbox** | Keeps raw tool output out of the context: a hook sends large reads, fetches and shell results to a local sandbox and index, and only a short result or search hit reaches the model | [context-mode][context-mode] (34.5K stars, Elastic License 2.0 — source-available, not open source; `gh api` checked 2026-11-26) | author-run, bench 2026-11-01 on a 2.0.0 pre-release build: 99.4% median reduction in output *bytes* over 36 rows with 10 KB or more of raw output (bytes, not tokens or session cost) | Savings are per tool call, not per session; the licence bars offering it as a hosted service; needs Node 24.15+ |
+| **7 — Tool-output sandbox** | Keeps raw tool output out of the context: a hook sends large reads, fetches and shell results to a local sandbox and index, and only a short result or search hit reaches the model | [context-mode][context-mode] (35.8K stars, Elastic License 2.0 — source-available, not open source; `gh api` checked 2026-12-10) | author-run, bench 2026-11-01 on a 2.0.0 pre-release build: 99.4% median reduction in output *bytes* over 36 rows with 10 KB or more of raw output (bytes, not tokens or session cost) | Savings are per tool call, not per session; the licence bars offering it as a hosted service; needs Node 24.15+; the vendor sells a separate hosted Context Mode Gateway on a subscription, not covered by the bench (README, read 2026-12-10) |
 | **8 — Compression proxy** | A local proxy compresses what the agent sends to the model (repeated JSON, logs, search results); `headroom wrap claude` routes Claude Code through it | [Headroom][headroom] (80.4K stars, Apache-2.0; `gh api` 2026-11-22) | author-run, seeded benchmark (seed 20260902; README read 2026-11-22): 21–57% fewer input tokens on four agent scenarios, 90%+ on repeated JSON/log lines, little on prose | Sits between agent and provider (a proxy, not a hook); savings scale with repetitive payloads; the README labels output-token savings an estimate |
 
 Layer 1 cross-ref: [CC-changelog-feature-scan.md](../cc-native/configuration/CC-changelog-feature-scan.md) — env var inventory.
@@ -504,7 +504,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [rtk-ai/rtk#839][rtk-839] | Independent benchmark findings |
 | [GSD repository][gsd-repo] · [GSD Core][gsd-core] | Meta-prompting + context engineering framework; archived, README points to GSD Core (`gh api` 2026-11-21) |
 | [everything-claude-code][ecc] | Agent/skill/hook framework (311K stars, checked 2026-11-26) |
-| [context-mode][context-mode] | Tool-output sandbox plugin: README, LICENSE (Elastic License 2.0), v2.2.4 release (`gh api` checked 2026-11-26) |
+| [context-mode][context-mode] | Tool-output sandbox plugin: README, LICENSE (Elastic License 2.0), v2.2.12 release (`gh api` checked 2026-12-10); README bench still dated 2026-11-01 on the 2.0.0-next.23 pre-release |
 | [Headroom][headroom] | Compression proxy: README benchmark table, Apache-2.0 LICENSE, v0.45.0 release (`gh api` 2026-11-22) |
 | [TokenEconomizer][tokeneconomizer] · [paper][tokeneconomizer-paper] | Cross-session cost control plugin: README, `plugin/hooks/hooks.json`, v0.1.0 release (Apache-2.0; read 2026-11-09) |
 | [ByteRover CLI][byterover] | Portable memory layer for coding agents (MCP, context trees) |
