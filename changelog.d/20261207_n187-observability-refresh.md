@@ -1,1 +1,0 @@
-- docs(N187): observability methods doc refreshed against first-party sources (Neptune SaaS shutdown and Weave successor notes, Phoenix v22.1.0, MLflow 40+ integrations, Gemini CLI traces, Logfire self-host prerequisites, moved Helicone, LangSmith, Langfuse and Pydantic URLs; listicle-only AgentOps and LangSmith figures marked unverified).

@@ -1,1 +1,0 @@
-- **Harness adapters** (N215): the harness patterns analysis adds Hugging Face's per-harness LoRA adapters (trained in the harness's own tool loop) as a third direction next to Freehand and HyperHarness, with the authors' results and stated limits; the harness hub row names it.
