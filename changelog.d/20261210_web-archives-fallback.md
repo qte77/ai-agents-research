@@ -1,0 +1,1 @@
+- docs(scraping): the scraping landscape gets a "Web archives as a fallback source" section covering Wayback Machine (CDX, Availability, Save Page Now), Arquivo.pt, Common Crawl and archive.today, with limits, site-owner controls and what is unverified; backs polyfetch-scrape#332.
