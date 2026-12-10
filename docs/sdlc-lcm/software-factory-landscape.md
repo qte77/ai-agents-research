@@ -227,7 +227,7 @@ The taxonomy is a labelling convenience from one practitioner, not a standard; t
 
 ### A practitioner caution: task uncertainty sets autonomy
 
-Adam Tornhill's ["Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] (Substack, 2026-12-03; read 2026-12-06 from a copy of the page the owner supplied, because the site returns 403 to automated fetchers) takes the dark factory literally: a software process in which "no human comes near the code". It is one practitioner's opinion, with no data beyond his own observations. His argument, in our words:
+Adam Tornhill's ["Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] (Substack, 2026-12-03; first read 2026-12-06 from a copy of the page the owner supplied, because the site returns 403 to automated fetchers; re-checked 2026-12-10 against a [Wayback capture made that day][tornhill-dark-wb]) takes the dark factory literally: a software process in which "no human comes near the code". It is one practitioner's opinion, with no data beyond his own observations. His argument, in our words:
 
 - **Compilation is the one repeatable production step.** Everything before it is design and discovery. Citing Brooks (1986), he argues that removing the accidental effort of writing code leaves the essential work of understanding the problem and finding the requirements untouched.
 - **Factories suit low-uncertainty, repeatable work.** His examples are dependency upgrades driven by incoming vulnerabilities, routine bug fixes (with the agent made to show evidence for the fix and to analyse the root cause, which is fed back to tighten the factory) and framework or library migrations.
@@ -236,6 +236,19 @@ Adam Tornhill's ["Dark Software Factories: Before You Switch Off the Lights"][to
 - **The payoff is in unplanned work.** He reports organisations spending 40 to 50% of the work week on bug fixes and vulnerability patching (his observation, not a measured figure) and says his own organisation automates that work.
 
 Relation to this page: the convergence below is about *where* humans gate a task inside the pipeline; Tornhill's model adds a step before it, *which* tasks enter the factory at all, sorted by uncertainty. The two do not conflict, and neither is evidence for the other.
+
+#### His earlier posts on the same theme
+
+Four earlier posts on the same Substack fill in the model above. The live pages (linked in the first column) return 403 to automated fetchers, so each was read on 2026-12-10 from a Wayback Machine capture made that day (CONTRIBUTING, archived copies); a claim below is as of its capture. All four are one practitioner's opinion; none reports data of his own.
+
+| Post (published; capture read) | His claim, in our words | Evidence he gives |
+|---|---|---|
+| ["Welcome to Code for Humans and Machines!"][tornhill-welcome] (2026-04-19; [capture 2026-12-10][tornhill-welcome-wb]) | Code must now be legible and changeable by agents as well as readable by people; agentic coding is harder, not easier, so design and structure matter more | His team's paper [arXiv 2601.02200][tornhill-aifriendly] (Borg, Hagatulah, Tornhill, Söderberg, 2026-01-05): across 5,000 Python files, the CodeHealth metric is associated with whether LLM refactorings preserve behaviour |
+| ["Coding Is Dead (...But It Still Smells Funny)"][tornhill-smells] (2026-04-26; [capture 2026-12-10][tornhill-smells-wb]) | Says "roughly 95%" of a product's cost comes after the first release, so maintainability still decides cost; agentic work is more mentally effortful, and he can sustain its pace for only a couple of hours before a break | None for the 95% figure; treat it as unsourced |
+| ["Compressed Cognition: The Cost of Faster Coding"][tornhill-compressed] (2026-05-07; [capture 2026-12-10][tornhill-compressed-wb]) | Agentic coding packs more decisions into less time and removes the pacing that typing gave; verify rather than review details, run at most one background task beside one focus task, and take breaks early | METR's randomised trial ([arXiv 2507.09089][metr-rct]: 16 developers, 246 tasks, 19% slower while expecting a speed-up) and Danziger et al. on decision fatigue in judges (PNAS 2011, `doi.org/10.1073/pnas.1018033108`, plain text because the publisher returns 403 to link checkers; not re-read here) |
+| ["Controlling the Uncertainty Machine"][tornhill-uncertainty] (2026-08-20; [capture 2026-12-10][tornhill-uncertainty-wb]) | "Human attention should follow uncertainty": a bug fix needs only evidence (reproduced, fixed, tests pass), a novel feature needs closer involvement while its structure is set up, though not a read of all the code; review effort goes into the end-to-end tests, and the remaining rules are enforced by deterministic checks such as linters and scanners | His own practice; names commercial tools among them, including the [CodeHealth MCP server][codescene-mcp] from [CodeScene](../non-cc/infrastructure/code-review-products-landscape.md#static-analysis-incumbents) |
+
+The last post already states, three months earlier, the task-uncertainty model of the dark-factory post; the third is a cognitive-load argument for the review bottleneck in [agentic-engineering-disciplines-landscape.md](agentic-engineering-disciplines-landscape.md).
 
 ### A practitioner design: versioned factories, signed receipts, one merge gate
 
@@ -436,7 +449,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [github.com/withastro/flue][flue-repo] | Apache-2.0, ~8,400 stars (`gh api`, 2026-09-30); not yet rubric-scored here |
 | [agent-substrate-rubric.md](agent-substrate-rubric.md) | Rubric method used above |
 | [YouTube: "5 Types of AI Software Factories Clearly Explained"][yt-5types] | Practitioner taxonomy (dark, fleet, PR, release, self-improving); description and chapters only; read 2026-12-03 |
-| [Adam Tornhill: "Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] | Practitioner opinion, 2026-12-03: task uncertainty sets agent autonomy; read 2026-12-06 from an owner-supplied copy (site returns 403 to fetchers) |
+| [Adam Tornhill: "Dark Software Factories: Before You Switch Off the Lights"][tornhill-dark] | Practitioner opinion, 2026-12-03: task uncertainty sets agent autonomy; read 2026-12-06 from an owner-supplied copy (site returns 403 to fetchers), re-checked 2026-12-10 against a same-day Wayback capture |
+| [Tornhill: four earlier Substack posts][tornhill-welcome] ([2][tornhill-smells], [3][tornhill-compressed], [4][tornhill-uncertainty]) | Practitioner opinion, 2026-04-19 to 2026-08-20; read 2026-12-10 from Wayback captures made that day, because the live pages return 403 |
+| [Borg, Hagatulah, Tornhill, Söderberg: Code for Machines, Not Just Humans (arXiv 2601.02200)][tornhill-aifriendly] | CodeHealth and LLM refactoring on 5,000 Python files; abstract read 2026-12-10 |
+| [CodeScene: CodeHealth MCP server][codescene-mcp] | Commercial product page, named by Tornhill (read 2026-12-10) |
 | [Meppiel: Agent Contracts and Receipts][meppiel-contracts] | Practitioner essay, 2026-11-04: contract, receipt and merge-gate design (read 2026-12-09) |
 | [microsoft/apm][ms-apm] | README, licence, stars and latest release via `gh api` (2026-12-09) |
 
@@ -503,6 +519,18 @@ HumanLayer's separate approval-gate SDK),
 [featurearc]: https://arxiv.org/abs/2610.37434
 [yt-5types]: https://www.youtube.com/watch?v=r5iPi8RL7A8
 [tornhill-dark]: https://adamtornhill.substack.com/p/dark-software-factories-before-you
+[tornhill-dark-wb]: https://web.archive.org/web/20261210161730/https://adamtornhill.substack.com/p/dark-software-factories-before-you
+[tornhill-welcome]: https://adamtornhill.substack.com/p/welcome-to-code-for-humans-and-machines
+[tornhill-welcome-wb]: https://web.archive.org/web/20261210155551/https://adamtornhill.substack.com/p/welcome-to-code-for-humans-and-machines
+[tornhill-smells]: https://adamtornhill.substack.com/p/coding-is-dead-but-it-still-smells
+[tornhill-smells-wb]: https://web.archive.org/web/20261210155656/https://adamtornhill.substack.com/p/coding-is-dead-but-it-still-smells
+[tornhill-compressed]: https://adamtornhill.substack.com/p/compressed-cognition-the-hidden-cost
+[tornhill-compressed-wb]: https://web.archive.org/web/20261210155745/https://adamtornhill.substack.com/p/compressed-cognition-the-hidden-cost
+[tornhill-uncertainty]: https://adamtornhill.substack.com/p/controlling-the-uncertainty-machine
+[tornhill-uncertainty-wb]: https://web.archive.org/web/20261210161059/https://adamtornhill.substack.com/p/controlling-the-uncertainty-machine
+[tornhill-aifriendly]: https://arxiv.org/abs/2601.02200
+[metr-rct]: https://arxiv.org/abs/2507.09089
+[codescene-mcp]: https://codescene.com/product/code-health-mcp
 [meppiel-contracts]: https://theainativemind.com/blog/agent-contracts-and-receipts/
 [ms-apm]: https://github.com/microsoft/apm
 [asf-repo]: https://github.com/coleam00/ai-software-factory
