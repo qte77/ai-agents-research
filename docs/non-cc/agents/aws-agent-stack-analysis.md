@@ -2,7 +2,7 @@
 title: AWS Agent Stack Analysis — Bedrock AgentCore, Agents Classic, Quick
 purpose: First-party read of what AWS ships for business and developer agents (services, least-privilege IAM, identity, licences, regions, release status), with Claude availability; no prices.
 created: 2026-11-20
-updated: 2026-12-08
+updated: 2026-12-10
 status: assess
 ---
 
@@ -132,6 +132,10 @@ five-region count at GA has grown). Check the table for the exact region before 
 - **Fidelity.** Per-service fidelity scores are published with each release on the [releases page][awsemu-rel]; gaps are tracked under `issues/things-that-do-not-work/` (README, read 2026-12-04). Scores were not copied here because they change with each release.
 - **Scope limit.** The README says not to use it for production workloads or to test security (read 2026-12-04).
 
+## Name clash: AWS Control Tower and ServiceNow AI Control Tower
+
+AWS Control Tower is AWS's multi-account landing zone service. ServiceNow AI Control Tower is an AI asset inventory and governance product (see [agentic-enterprise-os-landscape.md § Agent registries compared][registries]). I found no first-party statement linking them; they share a name only, and that absence is the KB's inference (read 2026-12-10). AWS's own blog on building an agentic platform on AgentCore says its management and governance foundation (AWS Organizations, IAM Identity Center, preventive policy, audit, retention and cost policy) consists of "logical responsibilities that can map to an existing AWS Control Tower landing zone rather than requiring a duplicate account structure" ([AWS blog][ac-platform-blog], read 2026-12-10). So a Control Tower landing zone is an optional host for that account structure, not a component of AgentCore.
+
 ## At a glance
 
 | Dimension | AWS |
@@ -183,6 +187,7 @@ five-region count at GA has grown). Check the table for the exact region before 
 - Vendor diagrams (navigation aid; no fact in this doc rests on it): AWS Prescriptive Guidance [Agentic AI patterns and workflows on AWS][aws-pg-agentic],
   agent and workflow patterns mapped to AWS services (read 2026-12-08).
 
+[ac-platform-blog]: https://aws.amazon.com/blogs/machine-learning/building-an-agentic-ai-platform-on-amazon-bedrock-agentcore/
 [ac-overview]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
 [ac-ga]: https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-bedrock-agentcore-available/
 [registry-ga]: https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available
