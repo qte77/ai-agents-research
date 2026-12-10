@@ -1,1 +1,0 @@
-- **Drop records and reassess triggers** (N222): Ratchet, Relate, UltraTerminal and SynthCorp are recorded in their landscapes' `## Not included` tables, the Not-included rows this change touches gain reassess triggers, the WikiSkill, Skill++ and AutoTailor rows are refreshed, and the Microsoft 365 Copilot analysis notes Frontier Tuning's private-preview status (read 2026-12-08).

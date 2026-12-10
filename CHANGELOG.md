@@ -13,6 +13,148 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.35.0] - 2026-12-10
+
+- docs(N188): workflow frameworks landscape cites arXiv 2612.05071, a study of 443 LangGraph systems that finds most are fixed workflows or single-agent and many overstate their agent count.
+
+- docs(N189): agentic engineering disciplines landscape adds LangChain's late-2026 view of context engineering: standard practices and six open problems.
+
+- feat(monitors): weekly GitHub trending scan via the repository search API, new repos per AI topic and stars gained since the last run, one `gh-trending` issue (N186)
+
+- docs(learnings): route off-scope triage items to the estate repo they fit before dropping them
+
+- docs(software-factory): Tornhill on dark software factories: task uncertainty sets agent autonomy (N190)
+
+- docs(plans): plan 0023 rows N191 to N195 from the owner's LinkedIn links (Infinity runtime, policy engines, PyRIT, manufacturing MCP servers, practitioner notes); AGENT_LEARNINGS entry on mining posts that have no first-party link.
+
+- Microsoft 365 Copilot analysis: re-read the Copilot Studio model page (revised 2026-12-03; GPT-4.1 and GPT-5 Chat retirement now stated in past tense, two new scheduled retirements) and the Foundry workflow page (retirement date passed, still unconfirmed on the page) (read 2026-12-07) (drift #1320).
+
+- Microsoft 365 Copilot agents analysis: re-read the Copilot Managed Runtime admin pages flagged by drift #1320 (revised 2026-12-02): Cowork app building is now plainly "On by default", and the admin overview no longer carries the default-governance sentences quoted on 2026-11-09 (read 2026-12-07).
+
+- docs(code-analysis): add comparison of Wiz with three cloud security suites, DAST table (ZAP, Burp, Burp MCP), Joern code property graph entry; refresh stars, versions and ZAP MCP add-on status (N185a)
+
+- docs(N185b): AI security governance analysis gains an EU AI Act section (articles and application dates as amended in 2026, Digital Omnibus on AI status) and a SOC 2 section; NIST AI RMF and MITRE ATLAS IDs and names checked against their sources and corrected; ISO 42001 controls named by topic from the NIST-hosted draft crosswalk, ISO column dropped from the mapping table; MCP and Agentic AI Foundation sentence corrected; privacy-law doc points to the EU AI Act section.
+
+- docs(N185c): agent-evaluation-metrics-landscape gains an agent-security benchmark table (InjecAgent, AgentHarm, CyberSecEval; AgentDojo and Cybench link to their owner sections) and a permission-enforcement matrix for Claude Code, Codex CLI, Gemini CLI, Cursor (now Grok Build per its changelog) and Copilot CLI, all read from vendor docs 2026-12-07.
+
+- docs(N185w2): new `docs/sdlc-lcm/agent-security-lifecycle-landscape.md`, a synthesis map of agent security by lifecycle stage (build-time analysis, pre-deployment evaluation, runtime enforcement, observation and response, governance): the question each stage answers, its owner sections, a credential-to-stage table drawn from the certifications landscape, cross-cutting practices and corpus gaps; restates no figures.
+
+- docs(N187): observability methods doc refreshed against first-party sources (Neptune SaaS shutdown and Weave successor notes, Phoenix v22.1.0, MLflow 40+ integrations, Gemini CLI traces, Logfire self-host prerequisites, moved Helicone, LangSmith, Langfuse and Pydantic URLs; listicle-only AgentOps and LangSmith figures marked unverified).
+
+- docs(N191): Infinity agent runtime (Hydro, AWS and UC Berkeley) in the agent frameworks landscape, from the launch post and repository; long-running hub row.
+
+- docs(N192): policy-engines row now covers OPA, Kyverno and Conftest (language, runtime, CNCF level, licence) from first-party pages.
+
+- PyRIT (Microsoft, MIT) added next to garak in the code-analysis landscape's dynamic-analysis section (N193)
+
+- Business integrations: Infor, Autodesk Fusion and WinCC OA MCP servers added to the manufacturing table, AVEVA marked announced only (N194)
+
+- Silent-failure taxonomy: a practitioner example of a result that expired before a person signed off (N195)
+
+- Lifecycle specs name ISO/IEC 42001 controls by topic from the NIST-hosted crosswalk instead of unchecked control IDs (N197)
+
+- Observability methods: AgentOps cost-tracking figures traced to the vendor homepage, and the LangSmith overhead note names the docs pages read (N198)
+
+- Microsoft agent stack: community tools that check agent configuration in a tenant (Maester's Copilot Studio and agent-identity checks, Microsoft365DSC), with M365-Investigation-Toolkit under Not included (N200)
+
+- OpenWorker (andrewyng/openworker, MIT): new analysis of the local-first desktop coworker, its four governance tiers and its Harness SDK, with index and hub rows (N201)
+
+- Basalt (jesdga95/basalt, MIT): local MoE inference engine for NVIDIA Blackwell GPUs added to the KV-cache serving landscape's edge MoE section, with Strata, the project it forks (N202)
+
+- Workflow frameworks: durable-execution runtimes compared (license, hosting, durability model, agent frameworks named, waiting for a human, billing unit and free tier), adding Trigger.dev, Hatchet, Vercel Workflow, Cloudflare, AWS, Azure and LangGraph persistence; Restate recorded as Business Source License 1.1 from its LICENSE file; long-running hub row (N204)
+
+- Microsoft agent stack analysis: Maester Cloud review-support and evidence wording, Microsoft365DSC 2.x and its position on the Graph tenant configuration management API, and a table of broader tenant posture tools (ScubaGear, Monkey365, Prowler, CIPP) (N208).
+
+- CONTRIBUTING: rule for citing paywalled standards (catalogue page, first-party crosswalks marked with their draft numbering, controls by topic) (N209).
+
+- Kalshi AI-market watch: a run less than 6 days after the stored baseline keeps it, so a manual run no longer shortens the next weekly comparison; a `force` input on manual runs replaces it, and scheduled runs always replace it (plan 0023 N210 follow-up).
+
+- **everystate re-check** (N175): the TLA+ model checker with a formal-verification agent skill passes the pruning rule on re-check (1,240 stars, release v0.4.6 on 2026-12-01, a self-reported benchmark against Java TLC) and moves from Not included to agent-as-scanner in the code-analysis landscape.
+
+- Infrastructure operations MCP servers (plan 0023 row N203): `CC-business-api-integrations.md` gains a section on monitoring, infrastructure-as-code and hosting servers (Netdata, Grafana, Datadog, Prometheus, Terraform, Pulumi, Ansible Automation Platform, the Azure server for Bicep schemas, OVHcloud), with only community servers found for Hetzner, Proxmox and VMware vSphere; hub row in `_topics/plugins.md`.
+
+- Kalshi AI-market watch (`kalshi-watch`, plan 0023 row N210): a weekly workflow reads the open markets of AI-tagged series from Kalshi's public market-data API and keeps one `kalshi-watch` issue with price moves, new markets, the most traded markets and the settlement sources of the series shown; `issue-triage` skips those issues.
+
+- Vendor reference diagrams (plan 0023 row N211): the AWS, Google Cloud, Salesforce, IBM and Oracle agent-stack analyses each link their vendor's own agentic-AI architecture diagrams as a navigation aid.
+
+- Microsoft agent stack: Defender local-agent discovery is now generally available (Claude Code listed), what Defender adds with Agent 365, Agent 365 policy templates and Tools page, the Copilot tier labels, and corrected M365 Maps and MSPortals.io notes (plan 0023 N212).
+
+- AI certifications landscape: Linux Foundation SAIA and Salesforce Agentforce Specialist rows; AWS AI Business Strategist, Google Generative AI Leader and CNCF KAIA/CKIE read and dropped for naming no agent topic; a note on tracking catalogue changes (Microsoft Learn Catalog API, msfthub.com) (plan 0023 N213).
+
+- **AWS IAM Credential Broker (preview)** (N214): the AWS agent stack identity section adds the broker that vaults outbound OAuth tokens and API keys for agents on Lambda, ECS, EKS and EC2, with its boundary to AgentCore Identity and outbound identity federation; the agent identity landscape points to it.
+
+- **Harness adapters** (N215): the harness patterns analysis adds Hugging Face's per-harness LoRA adapters (trained in the harness's own tool loop) as a third direction next to Freehand and HyperHarness, with the authors' results and stated limits; the harness hub row names it.
+
+- **codebase-memory-mcp refresh** (N216): code tooling landscape updated from the live README (165 grammars, 12 hybrid-LSP language families, token claim now sourced to the project's preprint instead of the removed 99.2% figure, experimental change-aware test selection, CBM Lens beta); two stale rows in the community tooling landscape corrected (14 → 17 tools, 159 → 165 grammars, stars, version).
+
+- **Trust gates, domain skills, formal proof** (N217): GitHub platform analysis adds mitchellh/vouch, a community contributor trust gate motivated by low-effort AI contributions; skills landscape adds BBuf's LLM-serving skill pack and its evidence rules (no licence, link only); agentic engineering disciplines adds kim-em/exotic-s4 as a Lean blueprint DAG worked by named agents, a Level-4 verification data point.
+
+- **GitHub trending monitor widened to keywords** (N218): `gh-trending-monitor` now also searches the repo name and description for `agent`, `llm`, `mcp` and `claude`, so repos that set no topics are caught; 18 searches a run, and reports, warnings and entry bars name each source by its search qualifier.
+
+- **Lean FRO AI projects, Onyx agent, Bending Spoons cost per PR** (N219): agentic engineering disciplines adds Lean FRO's roadmap AI projects (Tau Ceti, Hex, Palomar) and teorth/analysis as a Lean formalisation whose open exercises the kernel can judge; research agents adds onyx-robotics/onyx-agent (autoresearch on hardware, distinct from onyx-dot-app); software factory economics adds Bending Spoons' Q3 2026 release (PRs per engineer more than fourfold, inference cost per PR down over 90% from the mid-year peak, open-weight models for most tasks).
+
+- **AI certifications: four credentials kept with dated status** (N220): AWS Certified AI Business Strategist (AIB-C01, beta), Google Cloud Generative AI Leader (its exam guide names agent tooling), and CNCF's announced KAIA and CKIE are now rows marked read 2026-12-08, instead of being dropped; the timeline adds CNCF's 2026-11-10 announcement and AWS's 2027-02-15 early-adopter date.
+
+- **Drop records and reassess triggers** (N222): Ratchet, Relate, UltraTerminal and SynthCorp are recorded in their landscapes' `## Not included` tables, the Not-included rows this change touches gain reassess triggers, the WikiSkill, Skill++ and AutoTailor rows are refreshed, and the Microsoft 365 Copilot analysis notes Frontier Tuning's private-preview status (read 2026-12-08).
+
+### Added
+
+- `docs/non-cc/reference/ai-trend-signals-landscape.md`: trend signals from AI prediction markets (Kalshi, with a dated snapshot read through EVDESK; Polymarket, Manifold), investor requests (Y Combinator Requests for Startups Winter 2027, Sequoia) and GitHub Trending, with what each measures and how to read them together; rows in `non-cc/README.md` and the evals-benchmarks hub
+
+- `agentic-enterprise-os-landscape.md`: new section "Microsoft 365 alternatives and their AI assistants" (N205, N207): Nextcloud, OpenCloud and ownCloud AI features read first-party, plus an overlap matrix against Microsoft 365 Copilot for Google Workspace, Zoho, Proton, Infomaniak kSuite and the self-hosted suites.
+
+- EU-hosted OpenAI-compatible inference providers table (OVHcloud, Scaleway, IONOS, STACKIT, Hetzner, Infomaniak pointer) with dated prices and vendor data-location claims, plus Infomaniak re-read and reranker, embedding and image prices, in the model provider configuration doc (N206)
+
+- Lindenberg newsletter 2026-12-05 harvest: Truss, VeriContest and vacuous-proof papers (engineering disciplines), Auryn and relore (code analysis), skill-distill (skill evolution) (NL, #1309).
+
+- Ephyra, PLE, Plandex and MetaMCP stale lines, Restate Harness, the Apple `fm` CLI and a Pax refresh, with reassess triggers on the touched Not-included rows (N221).
+
+- Trending triage (N224): four media skills (video-shotcraft, rea-video, lemo-opuscar, opengame) and 100x-engineer-skill in the skills landscape, each with an adoption check, and the agy-fast MCP plugin as a community add-on in the Antigravity analysis. sculta and Game-Anything are held as under a week old.
+
+### Changed
+
+- Cursor analysis and coding agents comparison: record the "Cursor is now Grok Build" rename, the cursor.com to docs.grok.com redirects, and what carried over (N196); Cursor content labelled pre-rename.
+
+- Weekly trending triage (#1293): refreshed stale stars and versions for XERJ, ponytail, Elephant-Goldfish, magpie and ARTEX; added the ffmpeg-skill FFmpeg skill and MCP server (skills landscape) and the nightly-labs OpenBot (source-available, same name as the CopilotKit project) to the teammate-agent table.
+
+- Every `## Not included` row now ends with a "Reassess:" trigger tied to the failed criterion (N223; 110 rows in 32 docs).
+
+- Re-read of pages that had been blocked (N226): Mistral, Nebius and Berget prices noted beside the EU inference table, the VCF Agentic AI Hub Fling in the business-API integrations doc, and Monid, a pay-per-call tool layer, as a hosted-aggregator row in the routers and gateways landscape.
+
+- Microsoft agent stack analysis: Agent 365 core versus premium capabilities from the service description (Agent Map, Graph API, policy templates and third-party usage insights are premium; the registry, tools registry and governance actions are core), and the registry page's E7-or-A365 prerequisite narrowed to its risk signals (N232).
+
+- Microsoft agent stack analysis: Agent Map details (clusters, summary cards, admin actions, export, usage limit, Single Agent Map preview), Agent 365 Graph access, and Global Secure Access network controls for Copilot Studio agents, from Microsoft Learn (read 2026-12-09).
+
+- Archive citations brought under the fallback rule: Mitosis Cortex cites the live Verging Labs page again (same figures on 2026-12-09, plus its About and Governance statements); the Design Council Double Diamond page moved to `/resources/` and is read through a 2026-12-09 snapshot beside the live URL.
+
+- CONTRIBUTING: when every polyfetch-scrape tier fails and no capture is fresh enough, create an archive snapshot (Wayback `/save/`; archive.today untested) of a public page and cite it as a capture; automation is tracked in qte77/polyfetch-scrape#332 (N230).
+
+- Archived copies are a fallback only (N228): CONTRIBUTING says when to cite one and how to read captures, and the AI-Trader doc adds the 2026-12-03 capture of its SKILL.md beside the live link, which timed out on 2026-12-07 and again on 2026-12-09.
+
+- Test- and eval-driven development landscape: Anthropic's forward deployed engineering practice (acceptance criteria locked before production testing, golden dataset, hillclimbing loop, held-out set, shadow mode), from its 2026-12-07 article (N234).
+
+- Agent skill evolution research landscape: arXiv 2612.08318, where two simple skill rewriters beat three agentic optimizers on held-out SkillsBench tests and the agent with no skill beats them all; caveats and what it means for SkillLift and CASD (N235).
+
+- Software factory landscape: Daniel Meppiel's agent contracts and signed receipts design (one merge gate reading SLSA, in-toto, CycloneDX and Sigstore evidence) and Microsoft APM as the package manager with a lockfile (also a row in the skills adoption analysis ecosystem table); the format draft and receipt runner go to Not included (low adoption); the author's throughput figures marked self-reported (N236).
+
+- Business API integrations, manufacturing and industrial table: MathWorks MATLAB MCP Server and Ansys' PyAnsys MCP servers (PyFluent MCP on the shared ansys-common-mcp base), with licences and what each lets an agent do (N237).
+
+- Agent design formats landscape: pen.dev, an agentic design canvas with a JSON .pen format its vendor calls open and a pencil MCP server, beside the Figma MCP server (N238).
+
+- Agent frameworks landscape: Pax refresh for 2026-12-09 (0.80.0, PyPI classifier Alpha, the coding agent is itself a plugin, no sandbox and no approval step by default). On-device semantic search landscape: Mistral Multimodal Embed (Clipstral) as the open-weight image, video and text encoder, with its GPU needs and vendor-run benchmarks (N231).
+
+- CONTRIBUTING and the adding-research-source skill run the estate fetch tools with `uv run --project <clone>` instead of `--directory`, so relative output paths no longer land in the tool's clone (follows qte77/polyfetch-scrape#327).
+
+- Agentic engineering disciplines: evidence on "graph engineering" as a theme, with LangChain's response post, the arXiv survey 2608.21156 and dated arXiv phrase counts for graph, loop and harness engineering (N239).
+
+- Distributed systems concepts: the six Azure architecture styles, CQRS and service discovery, and a release-strategies section (blue-green, canary, rolling) read through agent systems (N240).
+
+- Software factory landscape: a self-reported practitioner account of a regulated SaaS product built by two humans and a Claude agent team behind a harness the agents cannot edit (N241).
+
+- Plan 0023: the 2026-12-10 screenshot batch recorded as shipped, routed, covered or dropped, with reasons; row N243 (google/ax refresh) added (N242).
+
+- Agent frameworks infrastructure landscape: google/ax refreshed to v0.4.0 (Gateway resource, Postgres store, OpenTelemetry, `ax watch` removed) with current stars and the README scale claim (N243).
+
 ## [0.34.0] - 2026-12-06
 
 ### Added
