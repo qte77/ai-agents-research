@@ -288,7 +288,7 @@ no adoption shown yet; APM, the packaging half, is the part with measurable upta
 ### A practitioner account: two humans, a Claude agent team, a harness the agents cannot edit
 
 In a LinkedIn post (`linkedin.com/posts/bastianbuch_agentic-factory-ugcPost-7536029459649458176-oY4O`, plain text
-because LinkedIn blocks link checkers; published 2026-12-08, read 2026-12-10), Bastian Buch of lab129 describes how a
+because LinkedIn blocks link checkers; published 2026-12-08, read 2026-12-10), Bastian Buch describes how a
 SaaS product for regulated institutions is built by two humans and a team of Claude agents. All of it is
 self-reported and single-source; the product's repository is not public, so nothing below is verified here. In our
 words:
@@ -317,23 +317,51 @@ words:
   the data-protection documents after each merge; 40 ADRs record decisions, and open questions wait for a human
   instead of an agent-picked default.
 
-Relation to this page (our reading): the account runs the [convergence](#the-convergence--and-why-it-matters)'s two
-human gates (plan approval and merge) with a team of two, and adds a rule this page had not stated: the agents cannot
-edit the harness that constrains them. Its release evidence uses the same supply-chain standards as Meppiel's receipts
-above, attached per release rather than per agent run.
+Relation to this page (our reading): the account has a human approve the plan, requires the founder's sign-off before
+business-logic changes merge, and keeps screenshot diffs behind a human label. Merge itself is not reliably a human
+gate: the post says "I or an agent merges". It adds a rule this page had not stated: the agents cannot edit the harness
+that constrains them. Its release evidence names the same kinds of supply-chain artefact as Meppiel's receipts above
+(SBOM, VEX, signatures, provenance), attached per release rather than per agent run, but the post gives no formats,
+levels or tooling. What those artefact types are is in the next subsection.
+
+### Release evidence stack
+
+The practitioner account and Meppiel's receipts both lean on four artefact types. This table says what each is and
+which standard defines it, each read at its own site on 2026-12-10. It states what the standards are; it does not
+show that any factory above uses a given one.
+
+| Artefact | Standard and version (read 2026-12-10) | What it holds | Status caveat |
+|---|---|---|---|
+| SBOM (software bill of materials) | [SPDX][spdx] 3.0.1, with Software, Security, Build, Dataset and AI among its model sections; [CycloneDX][cdx] 1.7 (released 2025-10-21), also published as ECMA-424 (2025-12-10) | The components in a build; SPDX's AI and Dataset sections and CycloneDX's component types for "machine learning models" extend this to models and data | Two formats compete; the CycloneDX page names SBOM, VEX and other BOM uses in one format |
+| VEX (vulnerability exploitability exchange) | [OpenVEX][openvex] (draft; example uses namespace v0.2.0, latest release v0.2.0 on 2023-08-22); [CSAF][csaf] 2.0, an OASIS Standard of 2022-11-18 with a "Profile 5: VEX"; CycloneDX VEX use case; [CISA minimum requirements][cisa-vex] (2023-04-21) | Whether a known vulnerability affects this release | OpenVEX calls itself "currently a draft"; the CISA text sets minimum elements and says they may not fully conform to existing formats |
+| Provenance | [SLSA][slsa] v1.2 Build track: L1 provenance exists; L2 adds authentic provenance and a hosted build; L3 adds unforgeable provenance and an isolated build; [in-toto][intoto] attestation framework (v1.2.0, 2026-03-18); [Sigstore cosign][cosign] for signing | Who built what, from which source, on which platform | GitHub [artifact attestations][gh-att] "by itself" give SLSA v1.0 Build L2; the page names reusable workflows as a way to reach L3 by isolating the build; SBOM attestations are supported |
+| Regulation | [CISA 2026 Minimum Elements for an SBOM][cisa-sbom] (2026-07-29) updates and replaces the 2021 NTIA minimum elements, and notes AI and SaaS may need additional elements; [EU Cyber Resilience Act][cra]: in force 2024-12-10, reporting obligations from 2026-09-11, main obligations from 2027-12-11 | What a producer must be able to show | The Commission page read does not mention SBOMs. The CRA's SBOM text and CISA's new field list were not read at first-party level and are left out |
+
+Our reading for agent-produced code: the evidence is only as good as the party that makes it. Provenance that the
+build platform signs says which pipeline ran, not that the agent's work was right, so it should be signed by CI with a
+key the agent cannot reach (Meppiel's design, above) and checked against a policy the delivery cannot edit. A VEX
+statement is a human or tool judgement about exploitability and should be attributed to whoever made it. Where an agent
+writes the code, an AI-BOM entry for the model and the skills it was given is the part current SBOM practice covers
+least; SPDX's AI section and CycloneDX's model components are the places it would go.
 
 ### The convergence — and why it matters
 
-Four independent sources (CircleCI, Augment Code, freeCodeCamp, and HumanLayer's own dissent) land on the
-same design: agents build fast; humans gate at **specification** and at **merge/ship**, not in between.
-`wsff.md`'s argument for *why* — training rewards test-passing, not long-horizon maintainability — is the
-mechanism that makes the other three's gate placement load-bearing rather than merely cautious.
+Four sources overlap on where humans sit, with differences (all re-read 2026-12-10). Augment Code states the design
+outright: human gates at specification and merge ([Augment Code][augment]). freeCodeCamp gates the story, the brief and
+the PR, and says final PR approval "should always stay human" ([freeCodeCamp][fcc]; the whole article was read).
+CircleCI keeps merge, approval and deployment policies in control after CI passes but names no specification gate
+([CircleCI][circleci]). HumanLayer's `wsff.md` is the dissent from lights-off automation and keeps a human in between:
+its author reviews code after each batch of one to three slices ("For now, the judge is you"), so it does not fit
+"not in between" ([wsff.md][wsff]). The shared point is that humans stay at the ends; only Augment and freeCodeCamp
+state both a specification-side and a merge-side gate.
+`wsff.md`'s argument for *why* — "If the tests pass, we win, but there is no penalty for eroding codebase
+maintainability" — is the mechanism behind keeping humans at the ends.
 
 This independently reproduces the phase shape this repo's own unattended-execution discipline already
 encodes: front-load everything agent-runnable into one phase, batch every owner-gated decision into a
 single sitting, then let the agent resume once gates clear. Neither side cites the other, so the overlap
 is a convergence of practice, not a derivation — suggestive that the gate placement is not merely a house
-style, though four sources are not proof.
+style, though four sources that differ in detail are not proof.
 
 André Lindenberg's *From Loops to Graphs* (LinkedIn, 2026-07-25; `linkedin.com/pulse/from-loops-graphs-andré-lindenberg-m8jae`) names this same convergence from the opposite direction — "graph engineering", a weeks-old and
 contested coinage (not an established industry term; see the ladder-rung entry's own hedge) for wiring
@@ -402,6 +430,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [AIDev, arXiv 2602.09185][aidev] · [code review agents, 2604.03196][cra-study] | Agent-PR dataset (932,791 PRs); review-agent merge rates (45.20% vs 68.37%) |
 | [Post-merge fate, 2607.09902][postmerge] · [Microsoft CLI rollout, 2607.01418][ms-cli] | Corrective-maintenance gap; ~24% more merged PRs (proxy) |
 | [FlowAgent, 2610.07289][flowagent] · [SWE-CC, 2610.06193][swecc] · [FeatureArc, 2610.37434][featurearc] | Abstention-gated repair funnel; 43.1% policy violations by correct patches; 62.7% to 28.5% staged success |
+| [SPDX 3.0.1 specification][spdx] · [CycloneDX specification overview][cdx] | SBOM formats, versions and sections (read 2026-12-10) |
+| [OpenVEX spec][openvex] · [CSAF 2.0][csaf] · [CISA VEX minimum requirements][cisa-vex] | VEX formats and minimums (read 2026-12-10) |
+| [SLSA v1.2 build requirements][slsa] · [in-toto attestation][intoto] · [cosign][cosign] · [GitHub artifact attestations][gh-att] | Provenance levels, attestation and signing (read 2026-12-10) |
+| [CISA 2026 SBOM minimum elements][cisa-sbom] · [EU CRA][cra] | Regulation (read 2026-12-10) |
 | [Ramp: Introducing Inspect][inspect] | Collaborative coding agent; 74% of merged PRs (self-reported, 2026-10-27) |
 | [WorkOS: Project Horizon][horizon] | "Internal code factory"; human approval before merge (2026-05-06) |
 | [OpenAI: Symphony][symphony] · [`openai/symphony`][symphony-repo] | Board-driven agent orchestrator; +500% landed PRs on some teams (self-reported) |
@@ -444,6 +476,17 @@ HumanLayer's separate approval-gate SDK),
 [aiw-2]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-08-25-software-factory-design-patterns
 [aiw-3]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-09-01-code-mode-extensible-software
 [aiw-4]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-09-08-hands-on-software-factories
+[spdx]: https://spdx.github.io/spdx-spec/v3.0.1/
+[cdx]: https://cyclonedx.org/specification/overview/
+[openvex]: https://github.com/openvex/spec
+[csaf]: https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html
+[cisa-vex]: https://www.cisa.gov/resources-tools/resources/minimum-requirements-vulnerability-exploitability-exchange-vex
+[slsa]: https://slsa.dev/spec/v1.2/build-requirements
+[intoto]: https://github.com/in-toto/attestation
+[cosign]: https://github.com/sigstore/cosign
+[gh-att]: https://docs.github.com/en/actions/concepts/security/artifact-attestations
+[cisa-sbom]: https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom
+[cra]: https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
 [wsff]: https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md
 [cf-astro]: https://blog.cloudflare.com/astro-issue-triage/
 [triagebot-repo]: https://github.com/withastro/triagebot-action
