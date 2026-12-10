@@ -3,7 +3,7 @@ title: Agentic Enterprise OS Landscape
 purpose: Survey of the "agentic enterprise OS" pattern (the operating-environment layer for AI agents) across enterprise platforms, open-source workspaces and the qte77 estate, with registry and pricing views.
 platform_scope: [salesforce-agentforce, microsoft-copilot-studio, servicenow, sap-joule, databricks-genie, glean, lyzr, claude-code]
 created: 2026-06-28
-updated: 2026-12-08
+updated: 2026-12-10
 status: assess
 ---
 
@@ -23,7 +23,7 @@ All are proprietary SaaS; all govern **human-directed** agents (instructions, to
 |---|---|---|---|
 | **[Salesforce Agentforce 360][agentforce]** | "digital labor" platform | proprietary; Flex Credits (20 credits/standard action × $500/100k credits ≈ $0.10/action, multiplier unchanged between the 2026-08-18 and 2026-11-03 rate cards) + per-conversation (not combinable with Flex Credits in the same org) + per-user editions | Agentforce Builder (Canvas/Script views) / Agent Script (Apache-2.0 authoring toolchain, runtime excluded) / Voice on the Einstein/Atlas engine; the [LLM Open Connector spec][einstein] (Apache-2.0) is the only other OSS-adjacent piece; whether Agentforce Agents have *direct* Agent-to-Agent Protocol (A2A) support is unsettled across Salesforce's own documentation (an architecture recipe and MuleSoft's own A2A-bridge guide say no, Salesforce's own interoperability guide says yes) — MuleSoft Agent Fabric's Agent Governance layer is at least the documented MCP+A2A path either way, no Agent-User Interaction Protocol (AG-UI); see [salesforce-agentforce-analysis.md][sf-agentforce-analysis] for the full first-party fact-check (pricing, Claude-on-Bedrock trust boundary, EU Operating Zone, data-masking scope, the A2A contradiction) |
 | **[Microsoft Copilot Studio][copilot-studio]** (+ Agent 365) | "platform for building and managing agents" | proprietary; in M365 Copilot (add-on, $30.00/user/month paid yearly on the en-us pricing page, 2026-11-20) or Azure pay-as-you-go credits | declarative + autonomous (event-triggered) agents; Agent 365 is the governance control plane; A2A GA for the standard harness (April 2026), preview for the Microsoft Copilot harness (formerly the GitHub Copilot harness; the rename appears on both the [licensing FAQ][managed-runtime-licensing-faq] and Copilot Studio's [what's new][copilot-studio-whats-new] page, checked 2026-11-26) — a same-named "Copilot harness", documented separately from Microsoft Foundry's own "Copilot harness" and "managed runtime" (whether they share an implementation is not stated on either page) — see the caveat below; legacy Bot Framework (MIT) being archived |
-| **[ServiceNow Otto][servicenow]** | "the AI control tower" | proprietary, cloud-only; bundled into Foundation/Advanced/Prime tiers (Apr 2026) | AI Agent Studio / Orchestrator / Control Tower + Action Fabric (MCP); vendor-neutral ("open to Claude, Copilot, or homegrown agents") |
+| **[ServiceNow Otto][servicenow]** | Otto is the AI assistant; the press release calls ServiceNow itself "the AI control tower for business reinvention", and says Otto actions are "governed by AI Control Tower" (announced 2026-05-05) | Licence terms not read. Community posts (not an official pricing page) say the AI Control Tower is bundled into every Foundation/Advanced/Prime tier since April 2026 ([community post][sn-lic]); another ServiceNow post says monitoring external agents needs an enterprise AI SKU ([Brazil release][sn-brazil]) | Components named by community articles, not by the Otto release: AI Agent Studio, AI Agent Orchestrator, Action Fabric (MCP Server Console, A2A) ([Action Fabric][eda-sn-fabric]); Control Tower and its AI Gateway: see [§ Agent registries compared](#agent-registries-compared). Any MCP-compatible client can connect to the MCP Server Console: "Moveworks, Copilot Studio, Claude, AWS Bedrock, or a custom-built agent" ([Action Fabric][eda-sn-fabric]) |
 | **[SAP Joule Studio 2.0][sap-joule]** | "AI-first development environment" | proprietary; free design-time through 2026 (promotional), production terms TBD | NL goal → PRD + code + tests + multi-agent orchestration *at design time*; part of the SAP Business AI Platform ("the Autonomous Enterprise", Sapphire 2026) |
 | **[Databricks Genie][genie]** | "agentic data coworker" | proprietary managed; OSS lakehouse base (Spark / Delta / Iceberg) | Genie Ontology semantic graph as the persistent context "kernel"; Genie Agents as reusable autonomous workflows |
 | **[Glean Independent Agents][glean]** | "AI coworkers" | not stated in the announcement | Distinct per-agent identity + persistent memory; proactive/event-triggered action (parallel to Copilot Studio's autonomous agents) across Slack/Jira/Teams — still admin-configured, not autonomous goal origination; first instance is the OnCall Assistant (beta) |
@@ -54,7 +54,7 @@ Full three-way harness disambiguation (Copilot Studio's renamed harness, Foundry
 and Foundry hosted agents) is in
 [microsoft-365-copilot-agents-analysis.md § Three things called "harness"][m365-copilot-harness].
 
-**Read carefully.** SAP Joule's "NL goal → PRD + code + tests" is *design-time code generation*, not runtime goal attribution. ServiceNow's "AI Control Tower" is a human-facing governance/observability dashboard, not a machine-readable attribution store. These are governance and authoring surfaces layered over human-set objectives — strong on identity, audit, and control; silent on autonomous goal origination.
+**Read carefully.** SAP Joule's "NL goal → PRD + code + tests" is *design-time code generation*, not runtime goal attribution. ServiceNow's AI Control Tower keeps a CMDB-backed inventory of AI assets and enforces policy through an AI Gateway for MCP traffic ([Welcome Guide][sn-welcome]); the KB found no goal-to-agent attribution store in the pages read, which is an inference from absence, not a vendor statement. These are governance and authoring surfaces layered over human-set objectives — strong on identity, audit, and control; silent on autonomous goal origination.
 
 ## Microsoft 365 Copilot vs Salesforce Agentforce 360
 
@@ -207,7 +207,7 @@ Notion's [field guide "A new shape for work"][notion-shape] (vendor-authored, v1
 ## Agent registries compared
 
 A registry answers "which agents and tools exist, who owns them, which version is live, and how is one
-retired". Read 2026-11-20 at each source; Microsoft and Salesforce detail stays in their analyses.
+retired". Read 2026-11-20 at each source (the ServiceNow, IBM and Workday rows 2026-12-10; SAP's LeanIX AI agent hub page is JavaScript-rendered and was not readable, so it has no row); Microsoft and Salesforce detail stays in their analyses.
 
 | Registry | What it registers | Version and ownership | Retirement | Status (as read) |
 |---|---|---|---|---|
@@ -217,6 +217,11 @@ retired". Read 2026-11-20 at each source; Microsoft and Salesforce detail stays 
 | **[Google Cloud Agent Registry][gcp-agent-registry]** | Agents, MCP servers and tools, endpoints and skills in a governance project, optionally across a folder or organization; automatic registration from supported runtimes or manual; Agent Gateway checks it before routing | Not compared here | Not stated on the two pages read | GA 2026-06-18 per the [Agent Platform release notes][gcp-agent-platform-relnotes] (the overview pages carry no label); standalone skills Preview, cross-cloud registration Limited Preview |
 | **Microsoft Agent 365** | Agents built across Microsoft's tools plus synced third-party agents | Registry shows owner, usage and risk per agent; ownerless agents can be reassigned ([overview][agent365-overview]) | Approve, block, delete ([M365 analysis][m365-agent365]) | GA, commercial segment, per user |
 | **Salesforce Agentforce Registry / MuleSoft Agent Fabric** | MCP servers (allowlist with sync states) and agents | Not stated in the analysis | Not stated in the analysis | No GA label on the first-party pages ([Agentforce analysis][sf-agentforce-registry]) |
+| **[ServiceNow AI Control Tower][sn-launch]** (renamed Super Intelligence Control Tower in the Brazil release) | AI assets as configuration items in the CMDB; discovery of assets in AWS Bedrock, Azure AI Foundry, GCP Vertex AI and Copilot Studio via Store connectors ([Welcome Guide][sn-welcome], community) | Not read | Kill switch: "one-click credential revocation across identity providers, vaults and gateways" ([Brazil release][sn-brazil]) | GA since 2025-05-06; 2026 enhancements announced with GA expected August 2026 (read 2026-12-10) ([launch][sn-launch], [expansion][sn-expand]) |
+| **[IBM watsonx.governance AI Asset Discovery][ibm-discovery]** | Agents and their metadata (versions, environments, tools, MCP servers, models) found on supported platforms; the page links AWS Bedrock, Azure AI Foundry and watsonx.orchestrate | Versions are part of the discovered metadata | Not read | Announced 2026-07-09; GA or preview not stated (read 2026-12-10) |
+| **[Workday Agent System of Record][wd-asor-page]** | A directory of agents; each has its own identity ("Agent System User") | Not read | Lifecycle stated as register, configure, activate, deactivate, archive | Marketing page; no release status stated (read 2026-12-10) |
+
+**ServiceNow AI Control Tower.** ServiceNow's launch release (2025-05-06) says the product "is now generally available" ([launch][sn-launch], read 2026-12-10). The 2026-05-05 expansion release organises it into five pillars: Discover, Observe, Govern, Secure and Measure, adds an AI Gateway for MCP transactions, and says the enhancements enter an Innovation Lab in May with GA expected August 2026 ([expansion][sn-expand], read 2026-12-10). The Brazil release notes (community blog, updated 2026-11-17) list it as "Super Intelligence Control Tower (formerly AI Control Tower)" and tell readers to update governance documents, training and runbooks ([Brazil release][sn-brazil], read 2026-12-10). This doc keeps the older name where it cites pre-rename sources.
 
 **Reading the table.** Of the rows read, only AWS and Microsoft document ownership, approval and
 retirement together (Google and Salesforce state less on the pages read); the two open formats stop at self-description (A2A) or public metadata
@@ -303,7 +308,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Salesforce Agentforce (news)][agentforce] | Agentforce 360 "digital labor" platform; per-action/Flex-Credit billing |
 | [salesforce/einstein-platform][einstein] | LLM Open Connector spec (Apache-2.0) — the OSS-adjacent connector piece |
 | [Microsoft Copilot Studio overview][copilot-studio] | "Platform for building and managing agents"; declarative + autonomous agents |
-| [ServiceNow Otto (newsroom)][servicenow] | "AI control tower"; AI Agent Studio/Orchestrator + Action Fabric (MCP) |
+| [ServiceNow Otto (newsroom)][servicenow] | Otto release (2026-05-05); calls ServiceNow "the AI control tower"; names no Studio, Orchestrator or Action Fabric |
+| [ServiceNow AI Control Tower launch][sn-launch], [2026 expansion][sn-expand] (newsroom); [Brazil release notes][sn-brazil], [Welcome Guide][sn-welcome], [licensing post][sn-lic] (community, not product docs) | Control Tower GA, pillars, rename, inventory, bundling |
+| [IBM AI Asset Discovery][ibm-discovery], [Workday ASOR][wd-asor-page] | Registry rows (first-party pages) |
 | [SAP Joule Studio (news)][sap-joule] | "AI-first development environment"; design-time NL→PRD→code→tests |
 | [Databricks Genie analysis][genie] | Agentic data coworker; Genie Ontology context graph |
 | [Glean — "Introducing independent agents"][glean] | AI coworker agents; independent identity, memory, proactive action |
@@ -350,6 +357,13 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [einstein]: https://github.com/salesforce/einstein-platform
 [copilot-studio]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
 [copilot-studio-whats-new]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new
+[sn-launch]: https://newsroom.servicenow.com/press-releases/details/2025/ServiceNow-Launches-AI-Control-Tower-a-Centralized-Command-Center-to-Govern-Manage-Secure-and-Realize-Value-From-Any-AI-Agent-Model-and-Workflow/
+[sn-expand]: https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-expands-AI-Control-Tower-to-discover-observe-govern-secure-and-measure-AI-deployed-across-any-system-in-the-enterprise/
+[sn-brazil]: https://www.servicenow.com/community/upgrades-and-patching-blogs/discover-what-s-new-in-the-servicenow-brazil-release-blog-series/ba-p/3617256
+[sn-welcome]: https://www.servicenow.com/community/si-control-tower-articles/ai-control-tower-welcome-guide/ta-p/3560221
+[sn-lic]: https://www.servicenow.com/community/upgrades-and-patching-forum/servicenow-ai-native-licensing-in-2026-a-practical-guide-to/m-p/3565858
+[ibm-discovery]: https://www.ibm.com/new/announcements/ai-asset-discovery-in-watsonx-governance
+[wd-asor-page]: https://www.workday.com/en-us/ai-platform/agent-system-of-record.html
 [servicenow]: https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-Otto-creates-the-unified-AI-experience-for-the-enterprise/default.aspx
 [sap-joule]: https://news.sap.com/2026/05/new-joule-studio-enterprise-scale-agentic-development/
 [glean]: https://www.glean.com/blog/introducing-independent-agents
