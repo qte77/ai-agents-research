@@ -3,7 +3,6 @@ title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
 updated: 2026-12-09
-validated_links_on: 2026-11-12
 status: assess
 ---
 

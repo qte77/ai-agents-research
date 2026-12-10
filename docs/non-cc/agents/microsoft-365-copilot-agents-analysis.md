@@ -3,7 +3,6 @@ title: Microsoft 365 Copilot Agents Analysis — Cowork, Copilot Code, Managed R
 purpose: First-party read of the agent surfaces in Microsoft 365 Copilot (Cowork, the new Copilot, Managed Runtime, declarative agents, Researcher and Analyst) and the paths for building on them.
 created: 2026-12-03
 updated: 2026-12-07
-validated_links_on: 2026-11-22
 status: assess
 ---
 

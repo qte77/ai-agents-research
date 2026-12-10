@@ -1,1 +1,0 @@
-- feat(monitors): weekly GitHub trending scan via the repository search API, new repos per AI topic and stars gained since the last run, one `gh-trending` issue (N186)

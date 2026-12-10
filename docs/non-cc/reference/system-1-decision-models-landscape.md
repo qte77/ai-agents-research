@@ -3,7 +3,6 @@ title: System-1 Decision Models Landscape
 purpose: "Jev-style typed decision models (one forward pass, no free text) for agent routing and guardrails: use cases, the October 2026 vendor models and a third-party benchmark."
 created: 2026-09-30
 updated: 2026-12-03
-validated_links_on: 2026-11-11
 status: assess
 ---
 

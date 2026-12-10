@@ -3,7 +3,6 @@ title: Open Decision Models Landscape — Community Jev Alternatives, Training, 
 purpose: "Open-weight and research Jev alternatives, training and serving your own decision model, and tools built on Jev, scored against the agent substrate rubric."
 created: 2026-12-03
 updated: 2026-12-08
-validated_links_on: 2026-11-11
 status: assess
 ---
 

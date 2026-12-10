@@ -3,7 +3,6 @@ title: "Agent Observability Methods Analysis"
 purpose: Technical analysis of 21 observability tools in seven categories (five tracing patterns, multi-agent, lightweight) for AI agent behavior.
 created: 2025-08-24
 updated: 2026-12-07
-validated_links_on: 2026-12-07
 status: assess
 ---
 

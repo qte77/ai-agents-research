@@ -1,1 +1,0 @@
-- docs(N189): agentic engineering disciplines landscape adds LangChain's late-2026 view of context engineering: standard practices and six open problems.

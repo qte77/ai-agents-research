@@ -4,7 +4,6 @@ purpose: Survey of the "agentic enterprise OS" pattern (the operating-environmen
 platform_scope: [salesforce-agentforce, microsoft-copilot-studio, servicenow, sap-joule, databricks-genie, glean, lyzr, claude-code]
 created: 2026-06-28
 updated: 2026-12-08
-validated_links_on: 2026-11-18
 status: assess
 ---
 

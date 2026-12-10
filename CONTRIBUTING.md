@@ -14,7 +14,6 @@ title: Descriptive Title
 purpose: One-line purpose statement
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
-validated_links_on: YYYY-MM-DD
 status: assess
 ---
 ```
@@ -65,8 +64,8 @@ See the [monitoring docs][monitoring] for OTel configuration.
 **Volatile claims carry a read date** in one inline form, `(read YYYY-MM-DD)`: counts, stars,
 versions, prices, GA or beta status, availability and benchmark numbers, for example
 `4,155 stars (read 2026-11-26)`. The date is when the source was read, not when the doc was edited (for an archived copy, the capture date; see Research Workflow).
-`validated_links_on` records link liveness only. Existing notes are not migrated; use the form when
-you add or change such a claim.
+Existing notes are not migrated; use the form when you add or change such a claim. Link liveness is not
+frontmatter: lychee checks every link on each PR that touches Markdown and in the weekly link-rot monitor (see Maintenance).
 
 ### 5. Sources Section (End)
 
@@ -217,7 +216,7 @@ already says Claude Code. This prevents misreading a `cc-community` placement as
 - Duplicating content across docs — cross-reference the authoritative doc
 - Defining a term another doc already owns — link its owner from [docs/glossary.md](docs/glossary.md); expand an abbreviation on first use or link the glossary (`make check_coverage` fails if a doc never expands it and doesn't link the glossary)
 - Missing Sources section — every doc must cite its sources (a `## Sources` table, or an equivalent `## References` section)
-- Stale `validated_links_on` dates — re-check URLs when updating findings
+- Stale `(read YYYY-MM-DD)` dates on volatile claims — re-read the source when updating findings
 
 ## Auto-generated content
 
@@ -232,10 +231,9 @@ The `docs/research/rxiv-agentic-papers.md` index and its month files under `docs
 | Trigger | Required action |
 |---|---|
 | Content change | Bump `updated:` |
-| Lychee re-run on the file | Bump `validated_links_on:` |
 | Volatile claim re-read at its source (count, version, price, status, benchmark) | Update the value and its `(read YYYY-MM-DD)` ([§ 4](#4-inline-references)) |
 | Vendor releases new version affecting documented behavior | Re-fetch first-party page, update version gate, bump `updated:` |
-| External URL 404 / redirect | Replace with current canonical URL; do not add to `lychee.toml` exclude unless the host is bot-blocking (403/418) |
+| External URL 404 / redirect (lychee on a PR, or the weekly `link-rot` issue) | Replace with current canonical URL; if the page has no live successor, cite a dated archived copy beside the dead URL (Research Workflow, archived copies); do not add to `lychee.toml` exclude unless the host is bot-blocking (403/418) |
 | Vendor renames a feature | Replace in-place; add a one-line `Note:` only if the old name is widely cited externally |
 
 ### Pruning entries (well-known, performance-optimised filter)

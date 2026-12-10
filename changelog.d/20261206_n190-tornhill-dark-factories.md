@@ -1,1 +1,0 @@
-- docs(software-factory): Tornhill on dark software factories: task uncertainty sets agent autonomy (N190)

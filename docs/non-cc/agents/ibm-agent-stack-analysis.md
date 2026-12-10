@@ -3,7 +3,6 @@ title: IBM Agent Stack Analysis — watsonx Orchestrate, its Agent Development K
 purpose: First-party fact-check of IBM's agent stack (watsonx Orchestrate, ADK, MCP/A2A, models incl. Claude, identity, licences, regions) and IBM Bob, its coding agent, with list prices.
 created: 2026-11-20
 updated: 2026-12-08
-validated_links_on: 2026-11-20
 status: assess
 ---
 

@@ -4,7 +4,6 @@ source: https://code.claude.com/docs/en/channels
 purpose: Analysis of Claude Code channels for pushing external events into running sessions via MCP server plugins.
 created: 2026-03-24
 updated: 2026-11-26
-validated_links_on: 2026-10-15
 status: assess
 ---
 

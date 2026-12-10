@@ -3,7 +3,6 @@ title: "AI Security & Governance Frameworks Analysis"
 purpose: Analysis of AI security and governance frameworks (MAESTRO, MITRE ATLAS, NIST AI RMF, ISO 42001/23894) plus the EU AI Act regulation text and SOC 2 touchpoints, applicable to multi-agent systems.
 created: 2026-03-01
 updated: 2026-12-07
-validated_links_on: 2026-12-07
 status: assess
 ---
 

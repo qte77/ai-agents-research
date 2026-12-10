@@ -3,7 +3,6 @@ title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Fr
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
 updated: 2026-12-09
-validated_links_on: 2026-11-22
 status: assess
 ---
 

@@ -4,7 +4,6 @@ source: https://github.com/aaif-goose/goose
 purpose: Analysis of Goose as an AAIF-stewarded project donated by Block, with a third-party-reported MCP co-origin (unconfirmed by first-party sources) — architectural comparison with CC's MCP integration.
 created: 2026-04-05
 updated: 2026-11-26
-validated_links_on: 2026-11-09
 status: assess
 ---
 

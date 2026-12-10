@@ -4,7 +4,6 @@ source: https://github.com/NVIDIA-NeMo/labs-OO-Agents
 purpose: Evaluate NOOA's object-oriented Python paradigm for agent development against the workflow/graph frameworks already covered in this corpus
 created: 2026-09-24
 updated: 2026-11-26
-validated_links_on: 2026-09-24
 status: assess
 ---
 

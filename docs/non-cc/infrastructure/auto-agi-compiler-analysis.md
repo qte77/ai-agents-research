@@ -4,7 +4,6 @@ purpose: Assess RightNow AI's AUTO compiler and its self-published "Auto — The
 source: https://github.com/RightNow-AI/auto
 created: 2026-09-24
 updated: 2026-11-26
-validated_links_on: 2026-09-24
 status: assess
 ---
 

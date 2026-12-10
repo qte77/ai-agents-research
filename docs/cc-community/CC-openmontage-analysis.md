@@ -4,7 +4,6 @@ source: https://github.com/OpenMontageInc/OpenMontage
 purpose: Analyze OpenMontage's CLAUDE.md-as-domain-controller architecture (and the parallel Palmier pivot signal) for the agent-workspace patterns this corpus tracks
 created: 2026-06-22
 updated: 2026-11-26
-validated_links_on: 2026-06-22
 status: trial
 platform_scope: [claude-code, cursor, github-copilot, windsurf, codex]
 ---

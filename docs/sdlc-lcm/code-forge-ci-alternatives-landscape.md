@@ -3,7 +3,6 @@ title: Code Forge, CI/CD and Runner Alternatives to GitHub Landscape
 purpose: Dated survey of the well-known code forges, CI/CD systems and GitHub Actions runner services that compete with or sit next to GitHub, with licence, hosting, agent surface and migration path per row.
 created: 2026-11-27
 updated: 2026-12-08
-validated_links_on: 2026-11-27
 status: assess
 ---
 

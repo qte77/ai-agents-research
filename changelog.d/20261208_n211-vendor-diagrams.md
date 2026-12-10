@@ -1,1 +1,0 @@
-- Vendor reference diagrams (plan 0023 row N211): the AWS, Google Cloud, Salesforce, IBM and Oracle agent-stack analyses each link their vendor's own agentic-AI architecture diagrams as a navigation aid.

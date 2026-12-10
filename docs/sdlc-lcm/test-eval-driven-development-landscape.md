@@ -4,7 +4,6 @@ purpose: Compares the write-the-check-first practices (TDD, BDD, property-based 
 status: assess
 created: 2026-11-27
 updated: 2026-12-09
-validated_links_on: 2026-11-27
 ---
 
 **Details:** read from first-party pages on 2026-11-27. Vendor and company statements are labelled as their own claims.

@@ -4,7 +4,6 @@ source: https://redis.io/docs/latest/develop/ai/context-engine/
 purpose: Analysis of Redis Iris (Agent Memory, Context Retriever/Gateway), scored against the agent-substrate rubric as a lead for the Shared and Distributed cells.
 created: 2026-10-02
 updated: 2026-12-01
-validated_links_on: 2026-10-02
 status: assess
 ---
 

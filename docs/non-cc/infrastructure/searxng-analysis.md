@@ -4,7 +4,6 @@ source: https://github.com/searxng/searxng
 purpose: Analysis of SearXNG as a self-hostable privacy-respecting metasearch engine usable as a web-search backend for AI agent and deep-research workflows.
 created: 2026-06-13
 updated: 2026-11-26
-validated_links_on: 2026-06-13
 status: assess
 ---
 

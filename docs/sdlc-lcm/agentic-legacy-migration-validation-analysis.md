@@ -4,7 +4,6 @@ purpose: Validating a legacy-code migration without a human-written oracle: Amex
 source: https://arxiv.org/abs/2607.28271
 created: 2026-09-24
 updated: 2026-12-05
-validated_links_on: 2026-09-24
 status: assess
 ---
 

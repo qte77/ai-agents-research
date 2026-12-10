@@ -3,7 +3,6 @@ title: SDLC Phase Specification
 purpose: Standardized dev process phases for all repos in the qte77 ecosystem, mapped to governance frameworks.
 created: 2026-03-24
 updated: 2026-12-07
-validated_links_on: 2026-11-21
 status: reference
 ---
 

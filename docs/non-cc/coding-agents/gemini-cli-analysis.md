@@ -4,7 +4,6 @@ source: https://github.com/google-gemini/gemini-cli
 purpose: Analysis of Gemini CLI as Google's open-source terminal AI agent, now deprecated for non-enterprise users.
 created: 2026-06-16
 updated: 2026-11-28
-validated_links_on: 2026-11-18
 status: hold
 ---
 

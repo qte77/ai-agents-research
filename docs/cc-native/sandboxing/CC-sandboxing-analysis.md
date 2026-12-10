@@ -4,7 +4,6 @@ purpose: Analysis of CC sandboxing mechanics, configuration options, security mo
 source: https://code.claude.com/docs/en/sandboxing
 created: 2026-03-07
 updated: 2026-11-26
-validated_links_on: 2026-09-23
 status: research
 ---
 

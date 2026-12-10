@@ -3,7 +3,6 @@ title: CC Multi-Account & Profile Switching Landscape
 purpose: How to run multiple Claude Code subscription accounts — concurrently or switched — in one OS environment, via the native CLAUDE_CONFIG_DIR mechanism and community tools built on it.
 created: 2026-07-23
 updated: 2026-12-08
-validated_links_on: 2026-07-23
 status: assess
 ---
 
