@@ -71,7 +71,7 @@ Observability-first platforms with strong eval features — **LangWatch, Evident
 
 **Forward-deployed engineering**: [FDE-Gym][fdegym-paper] ("FDE-Gym: The Last Mile of AI Delivery," v1 2026-10-15) has 95 end-to-end customer-delivery tasks from 20 scenarios in 18 sectors. Agents work against simulated customers with scripted stakeholders and systems they can change, and each delivery is scored by how much it improves the customer's success metric (0 to 1), with a penalty for stakeholder interactions. Of 13 model configurations from seven providers, the best averages 0.56 and fully resolves 14 of 95 tasks in the realistic setting, where unstated constraints must be discovered; the authors name that discovery as the main bottleneck (abstract, read 2026-12-03). Code: [deeplethe/fde-gym][fdegym-gh], Apache-2.0 per its LICENSE (114 stars, last push 2026-10-29).
 
-A market forecast on the same delivery model, not evidence: a Gartner press release ([2026-09-29][gartner-fde], read 2026-12-10) predicts that by 2028, 70% of enterprises will abandon agentic AI built by vendor forward-deployed engineering, trapped by its costs and unable to evolve it themselves, and that through 2028 fewer than 20% of FDE engagements will turn recurring customer needs into capabilities of the vendor's core product. The release gives no sample or method; the full report is for Gartner clients.
+A market forecast on the same delivery model, not evidence: a Gartner press release (2026-09-29, `gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028`; gartner.com is bot-blocked, so plain text and not link-checked; read 2026-12-10 via polyfetch) predicts that by 2028, 70% of enterprises will abandon agentic AI built by vendor forward-deployed engineering, trapped by its costs and unable to evolve it themselves, and that through 2028 fewer than 20% of FDE engagements will turn recurring customer needs into capabilities of the vendor's core product. The release gives no sample or method; the full report is for Gartner clients.
 
 **Reward hacking (coding agents)**: [EvilGenie](https://arxiv.org/abs/2511.21654) (LiveCodeBench tasks where agents can hardcode tests or edit test files; detection via held-out tests, LLM judges and test-file edits; covers Claude Code, Codex, Gemini CLI). Context: [ai-security-governance-analysis.md § Reward Hacking](ai-security-governance-analysis.md#reward-hacking-and-evaluation-awareness-research).
 
@@ -280,7 +280,6 @@ Each framework, benchmark, and dataset links to its first-party page (repo / Hug
 [swesweep-gh]: https://github.com/facebookresearch/swe-sweep
 [fdegym-paper]: https://arxiv.org/abs/2610.22350
 [fdegym-gh]: https://github.com/deeplethe/fde-gym
-[gartner-fde]: https://www.gartner.com/en/newsroom/press-releases/2026-09-29-gartner-predicts-70-percent-of-enterprises-will-abandon-agentic-ai-built-by-vendor-forward-deployed-engineering-by-2028
 [harbor-gh]: https://github.com/harbor-framework/harbor
 [ora]: https://ora.ai
 [cf-agent-ready]: https://blog.cloudflare.com/agent-readiness/
