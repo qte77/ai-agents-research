@@ -146,7 +146,7 @@ design, build and prove it in production, go live, sustain. The eval-relevant pa
 - **Shadow mode before go-live.** The agent runs in production shadow mode next to the team that does the work today,
   and the go/no-go decision rests on that evidence.
 
-The article marks its figures, the hillclimb chart included, as "illustrative", so no rates from them are quoted here. The structure matches the LangChain and
+The hillclimb figure's caption says "Figures are illustrative", so no rates are read off the article's charts here. The structure matches the LangChain and
 Airbnb practices above (criteria first, traces read by people, failures fed back as cases); what it adds is the
 sign-off side: criteria agreed with risk and compliance, and a bar locked before production testing.
 
