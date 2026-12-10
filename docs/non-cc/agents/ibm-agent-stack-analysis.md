@@ -2,7 +2,7 @@
 title: IBM Agent Stack Analysis — watsonx Orchestrate, its Agent Development Kit and IBM Bob
 purpose: First-party fact-check of IBM's agent stack (watsonx Orchestrate, ADK, MCP/A2A, models incl. Claude, identity, licences, regions) and IBM Bob, its coding agent, with list prices.
 created: 2026-11-20
-updated: 2026-12-08
+updated: 2026-12-10
 status: assess
 ---
 
@@ -24,7 +24,7 @@ ADK docs site and the pricing page were readable.
 | Developer Edition | local, self-contained copy of Orchestrate run via a docker engine for iteration before connecting to a remote instance; needs a valid Developer Edition licence | documented ([ADK README][adk-readme], [setup][adk-setup]) |
 | watsonx.ai agents / Agent Lab | IBM's model-platform side; Orchestrate can register watsonx.ai agents as *external* agents | documented for external-agent registration ([agents overview][adk-agents]); Agent Lab itself **unverified** |
 | IBM Bob | IBM's coding and SDLC agent, separate from Orchestrate; see [IBM Bob](#ibm-bob-coding-agent) | documented (read 2026-11-27) |
-| watsonx.governance | agent inventory/lifecycle monitoring | **unverified** first-party here; the ADK docs expose a "governance-monitoring" API (agent monitoring setup), see [Governance hooks](#governance-hooks) |
+| watsonx.governance | AI Asset Discovery finds agents on supported platforms (AWS Bedrock, Azure AI Foundry, watsonx.orchestrate) and surfaces them for governance | documented as announced 2026-07-09; GA or preview not stated ([announcement][wxg-discovery], read 2026-12-10); lifecycle monitoring itself still unverified; the ADK docs expose a "governance-monitoring" API (agent monitoring setup), see [Governance hooks](#governance-hooks) |
 
 ## Build and runtime
 
@@ -188,6 +188,7 @@ customer figures quoted on the product page (testimonials, not evidence).
 [data-platforms]: ../infrastructure/data-platforms-lakehouse-landscape.md
 [registries]: ../frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared
 [adk-index]: https://developer.watson-orchestrate.ibm.com/llms.txt
+[wxg-discovery]: https://www.ibm.com/new/announcements/ai-asset-discovery-in-watsonx-governance
 [adk-agents]: https://developer.watson-orchestrate.ibm.com/agents/overview.md
 [adk-connect]: https://developer.watson-orchestrate.ibm.com/agents/connect_agent.md
 [adk-llm]: https://developer.watson-orchestrate.ibm.com/llm/managing_llm.md

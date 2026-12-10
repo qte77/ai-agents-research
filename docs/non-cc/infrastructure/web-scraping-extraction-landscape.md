@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-08
+updated: 2026-12-10
 status: reference
 ---
 
@@ -277,6 +277,42 @@ Neutral orientation only, not legal advice; law differs by jurisdiction and fact
 - **Meta v. Bright Data (N.D. Cal., 2024-01-23).** The court read Meta's terms as covering logged-in activity only, so logged-off scraping of public data did not breach them ([Farella Braun summary][fbm-meta]). On 2024-02-26 TechCrunch reported Meta dropped its remaining claim (tortious interference) and gave up its right to appeal ([TechCrunch][tc-meta-bd]); it said Bright Data reported no settlement. We did not read the filing.
 - **Google v. SerpApi (N.D. Cal.).** Filed December 2025 under DMCA section 1201 over circumvention of Google's SearchGuard. Press reports a 2026-07-20 dismissal because section 1201 needs a copyrighted work behind the protection, with 21 days to refile a narrower claim; the report says Google plans to file an amended complaint; later status unconfirmed ([TheNextWeb][tnw-serpapi]). Reports differ on whether any part survived; check the docket.
 - **Site terms and robots.txt.** Contract claims over terms of service can survive where the CFAA does not apply (hiQ's limits); robots.txt is a voluntary convention, as [Cloudflare's managed robots.txt docs](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) say. Honour both and keep personal-data rules in view.
+
+## Web archives as a fallback source
+
+When every live fetch tier fails, an existing public capture can stand in. All facts below were checked 2026-12-10 against the first-party page linked on each row, unless marked unverified. Archives hold a copy that may be stale, so label any result as archived. Reading an existing capture is not the same as asking an archive to crawl a URL: a save request publishes the URL and has side effects. [polyfetch-scrape#332](https://github.com/qte77/polyfetch-scrape/issues/332) tracks the opt-in `fetch --archive-fallback`; as implemented in [polyfetch-scrape#344](https://github.com/qte77/polyfetch-scrape/pull/344), it reads only the newest existing Wayback capture.
+
+| Archive | Per-URL lookup | Save on demand | Limits and traps (checked 2026-12-10) |
+|---|---|---|---|
+| [Internet Archive Wayback Machine](https://archive.org/help/wayback_api.php) | CDX (capture index) server API and Availability API | Save Page Now 2 (SPN2) | See below |
+| [Arquivo.pt](https://github.com/arquivo/pwa-technologies/wiki/APIs) | CDX server API, Memento API | `save/now/record` endpoint | Per-IP limits of 250 (CDX), 400 (Memento) and 4000 (save) requests per 60 s; over the limit gives HTTP 429, and the page says exceeding IPs "will be permanently blocked". The page does not say whether a key is needed |
+| [Common Crawl](https://commoncrawl.org/faq) | CDX index at index.commoncrawl.org | None (a crawl corpus) | The FAQ calls the CDX endpoint heavily rate limited; a blocked IP is told to wait 24 hours. For bulk work it points to the columnar index. Not a per-URL fallback |
+| archive.today | None official | None official | No official API found. CAPTCHA gating is reported only by a [third-party issue](https://github.com/oduwsdl/archivenow/issues/53) (unverified at source) |
+
+### Wayback Machine details
+
+- **CDX server.** The [CDX server docs](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) return the last N rows for `limit=-N` (newest last, in our reading; not stated in so many words), and a negative limit appears to use `fastLatest`, so `limit=-1` plus `filter=statuscode:200` asks for the newest successful capture. The docs warn the query may be slow, and name a server-side cap of 150000 rows per query (a config default that can differ per deployment). They state no default `limit`.
+- **Availability API.** The [Wayback APIs page](https://archive.org/help/wayback_api.php) returns a single "closest" capture, and with no `timestamp` says it returns the most recent one. A claim that `closest` is not always the newest was not confirmed on that page: unverified. The CDX lookup above is the explicit route to the newest capture.
+- **Raw bytes (`id_`).** A `/web/<timestamp>id_/<url>` form is reported to return the original bytes without the replay toolbar and rewritten links. This was observed 2026-12-09 in polyfetch-scrape#329, and we found no first-party doc for it: observed, unverified.
+- **Save Page Now 2.** The [SPN2 docs](https://docs.google.com/document/d/1Nsv52MvSjbLb2PCpHlat0gkzw0EvtSgpKHu4mk0MnrA/edit) are a Google Doc; the Wayback APIs page we fetched did not link to it. The doc says a capture needs S3-style keys or login cookies, yet it also lists limits for anonymous users: 3 captures per minute and 200 per day, against 7 per minute and 30,000 per day with keys. A single URL can be captured at most 5 times per day (stated in the doc's plain-text export, checked 2026-12-10). `if_not_archived_within` defaults to 1 hour, so a recent capture is returned instead of a new crawl. It is documented as a POST to `/save` that returns a `job_id`, polled at `/save/status/<job_id>`. The doc also shows a GET `/save/<url>` form. Anonymous `GET /save/<url>` answering 302 was observed 2026-12-09 and is not documented as an anonymous route.
+- **Verdict on anonymous saves.** Unclear, leaning supported: the doc contradicts itself on anonymous use. Treat a save as publishing the URL to a public archive and as side-effecting; keep it out of default fetch paths.
+- **Site-owner opt-out.** The [removal help page](https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/) says to email `info@archive.org` with the URLs and period, and gives no guarantee of the outcome. It does not mention robots.txt.
+
+### Site-owner controls per archive
+
+| Archive | Control | Status |
+|---|---|---|
+| Wayback Machine | Email request to `info@archive.org` (above) | Checked 2026-12-10; no guarantee |
+| Wayback Machine | robots.txt, user-agent `ia_archiver` | Whether it is honoured today: unverified |
+| Common Crawl | robots.txt token `CCBot`, honours `Crawl-delay`; opt-out registry | [FAQ](https://commoncrawl.org/faq), checked 2026-12-10 |
+| Arquivo.pt, archive.today | Not researched | Unverified |
+
+### Not verified
+
+- The Wayback Machine's terms on automated access: the [Internet Archive terms page](https://archive.org/about/terms.php) returned no usable text when fetched.
+- Whether Wayback honours robots.txt or `ia_archiver` today.
+- perma.cc and the Memento Time Travel aggregator: not researched.
+- The first-party numbers above come from a summariser reading each page; re-read the linked source before depending on an exact figure.
 
 ## Decision Flowchart
 
