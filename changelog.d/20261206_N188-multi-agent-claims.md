@@ -1,1 +1,0 @@
-- docs(N188): workflow frameworks landscape cites arXiv 2612.05071, a study of 443 LangGraph systems that finds most are fixed workflows or single-agent and many overstate their agent count.

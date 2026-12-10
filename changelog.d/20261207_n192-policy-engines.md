@@ -1,1 +1,0 @@
-- docs(N192): policy-engines row now covers OPA, Kyverno and Conftest (language, runtime, CNCF level, licence) from first-party pages.
