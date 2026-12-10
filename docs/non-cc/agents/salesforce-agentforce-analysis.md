@@ -2,7 +2,7 @@
 title: Salesforce Agentforce 360 Analysis — Claude on Bedrock, Agentforce Registry, Agent Script, Pricing
 purpose: "First-party fact-check of Salesforce Agentforce 360 against Salesforce's own docs, press releases and rate card: platform scope, Claude via Bedrock, registry, pricing, data masking, licences, roles."
 created: 2026-11-12
-updated: 2026-12-08
+updated: 2026-12-10
 status: assess
 ---
 
@@ -399,6 +399,8 @@ Testing runs through "CLI commands, your org's Agentforce Testing Center UI, or 
 orgs, but this pass found no dedicated first-party "rollback" command for agent metadata — version
 control and re-deploying an earlier committed version is the documented recovery path (see also
 [Best Practices](#best-practices-agent-development-lifecycle) on agent versioning).
+Salesforce also publishes its developer guidance as open Agent Skills for coding agents outside its
+own IDE; see [forcedotcom/sf-skills](../../cc-community/CC-community-skills-landscape.md#forcedotcomsf-skills) (read 2026-12-10).
 
 ## Pricing: Flex Credits Rate Card (as of 2026-11-03)
 

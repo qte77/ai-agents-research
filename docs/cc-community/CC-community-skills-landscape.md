@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-08
+updated: 2026-12-10
 ---
 
 ## Summary
@@ -779,6 +779,34 @@ hardware, precision, workload and revision. Historical evidence keeps its audit 
 refresh is not a GPU rerun". The pack is a domain example of the same idea the engineering-discipline
 skills below apply generally: the skill states what counts as evidence, not only what to do.
 
+## Domain skills: Salesforce platform
+
+### forcedotcom/sf-skills
+
+**Repo**: [forcedotcom/sf-skills][sf-skills] | **Stars**: 1,328 (`gh api` read 2026-12-10) | **License**: Apache-2.0 |
+**Created**: 2025-11-07 | **Version**: 1.74.0 (2026-12-09)
+
+A vendor-maintained library like [modern-web-guidance](#googlechromemodern-web-guidance): Salesforce's
+own skills, which the README says come from Salesforce and the wider community and are tuned for its
+Agentforce Vibes IDE. The `skills/` folder holds 269 Agent Skills (counted from the repo tree,
+2026-12-10), each a directory of instructions, scripts and reference material, with names that
+read as a platform area plus a verb (for example Apex, custom-object and Flow generation).
+
+- **Two ways in.** Standalone skills install with `npx skills add forcedotcom/sf-skills` for
+  OpenCode, Claude Code, Codex, Cursor and other Agent Skills clients. The Salesforce Development
+  plugin under `plugins/builder/` bundles skills with commands, hooks and MCP configuration, listed in the repo's
+  own `.claude-plugin/marketplace.json`; it is documented for Claude Code and for Codex (CLI 0.145.0 or later).
+  Agentforce Vibes installs and updates the skills by itself.
+- **Hosts differ.** The README says Claude Code agents and hooks are not available automatically in other
+  clients, so the full plugin depends on the client.
+- **Stability.** The README warns that skills and plugins may be renamed, restructured or removed
+  between releases, without the stability guarantees of Salesforce's generally available APIs (read 2026-12-10).
+
+**Why it matters here.** A second platform vendor, after the browser vendors, ships its developer
+guidance as Agent Skills for any client and as a Claude Code plugin at the same time. The README
+gives no measured uplift, unlike modern-web-guidance. The Agentforce side is in
+[salesforce-agentforce-analysis.md](../non-cc/agents/salesforce-agentforce-analysis.md#agent-script-and-agentforce-dx).
+
 ## Engineering-discipline skills
 
 Two skill sets that encode how an agent should work rather than what it should build. Read 2026-12-04.
@@ -856,6 +884,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Source | Content |
 |---|---|
+| [forcedotcom/sf-skills][sf-skills] | README, LICENSE, repo tree and latest release (`gh api` read 2026-12-10) |
 | [gstack][gstack] | Founder/engineering workflow skills |
 | [pm-skills][pm-skills] | Product management skill framework |
 | [claude-code-best-practice][ccbp] | Community knowledge base |
@@ -945,3 +974,4 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [crapper]: https://github.com/unclebob/crapper
 [dryer]: https://github.com/unclebob/dryer
 [mutator]: https://github.com/unclebob/mutator
+[sf-skills]: https://github.com/forcedotcom/sf-skills
