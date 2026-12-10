@@ -1,8 +1,8 @@
 ---
 title: "Distributed Systems Concepts for Agent Systems — Landscape"
-purpose: Concept map of distributed systems (fallacies, papers, borders, contracts, communication, layers, topologies, patterns) read through multi-agent systems, with first-party sources.
+purpose: Concept map of distributed systems (fallacies, papers, contracts, communication, topologies, architecture styles, patterns, releases) read through multi-agent systems, with first-party sources.
 created: 2026-11-27
-updated: 2026-12-08
+updated: 2026-12-10
 validated_links_on: 2026-11-27
 status: assess
 ---
@@ -174,6 +174,18 @@ verified by the agent or harness (read back the state), however reliable the tra
 | Peer-to-peer | Equal nodes, no coordinator | A2A between independent agents | [mas-design-principles](mas-design-principles.md) |
 | Mesh | Many-to-many links | Agent swarms with shared state; hardest to reason about | [workflow frameworks](../non-cc/frameworks/workflow-frameworks-landscape.md) |
 
+**Architecture styles.** The [Azure Architecture Center][az-styles] (read 2026-12-10) calls an
+architecture style "a family of architectures that share specific characteristics" and tours six.
+
+| Style | Shape, per the source | Agent-system analogue (our synthesis) |
+|---|---|---|
+| N-tier | Layers that call only the layers below them | Interface, harness, model API and tools as tiers |
+| Web-Queue-Worker | Web front end, message queue, back-end worker for long-running work | A chat front end queues long agent tasks for background workers ([cloud sessions](../cc-native/ci-remote/CC-cloud-sessions-analysis.md)) |
+| Microservices | Small autonomous services, one business capability and its own data each | One agent per bounded context, called over [A2A][a2a-spec]; inherits the style's service-discovery and consistency costs |
+| Event-driven | Producers emit events, consumers react | Agents started by webhooks, schedules or queue messages instead of a human prompt |
+| Big data | Ingest, process and analyse data too large for traditional databases, in batch and stream | Not an agent shape; an agent is at most one step (for example, extraction) in the pipeline |
+| Big compute | Many cores run parallel, often independent tasks | Fan-out of many independent subagents or eval runs |
+
 ## Patterns
 
 | Pattern | Problem | Agent-system analogue (our synthesis) | Source |
@@ -186,9 +198,22 @@ verified by the agent or harness (read back the state), however reliable the tra
 | Event sourcing | Need history and replay | Agent traces as an append-only log; Fowler: "all changes to application state are stored as a sequence of events" | [Fowler][evsrc]; see [agent traces](automata-agent-traces-analysis.md) |
 | Leader election | One node must act for a group | One orchestrator instance owns a task queue | [Raft site][raft-site] |
 | Consensus | Replicas must agree on one history | Rarely needed inside an agent; use a database or lock service that provides it | [Raft paper][raft-paper], [Paxos][paxos] |
+| CQRS (command query responsibility segregation) | One model serves both updates and reads | Agents write through narrow, validated commands; reads come from a separate view such as a search index. Fowler: "for most systems CQRS adds risky complexity" | [Fowler][cqrs], [Azure][azure-cqrs] |
+| Service discovery | Service instances come and go, so their addresses change | Agents look up tool and agent endpoints in a registry (for example A2A Agent Cards) instead of hard-coding them; client-side lookup or a router that queries the registry | [client-side][csd], [server-side][ssd] |
 
 Rule of thumb (our synthesis): prefer a managed queue, database or lock service over writing consensus,
 leader election or an outbox yourself.
+
+## Release Strategies
+
+How a new version reaches production. For an agent system the "version" is often a prompt, a model, a
+tool set or a harness configuration, not only code (our synthesis).
+
+| Strategy | How it works, per the source | Agent-system analogue (our synthesis) | Source |
+|---|---|---|---|
+| Blue-green | Two production environments kept as identical as possible; switch the router from the live one to the tested one, and switch back to roll back | Run the new prompt, model or harness configuration as a second deployment and move the endpoint or alias; the old one stays ready | [Fowler][bluegreen] (2010-03-01) |
+| Canary | Send a small subset of users to the new version first, then widen | Route a small share of tasks to the new model or prompt and compare eval scores, error rates and cost before widening ([eval gates](test-eval-driven-development-landscape.md)) | [Fowler (Danilo Sato)][canary] (2014-06-25) |
+| Rolling | Replace instances (Kubernetes Pods) one batch at a time, with zero downtime and rollback to the previous version | Update agent workers in batches; old and new versions run side by side, so shared task state must stay readable by both | [Kubernetes][k8s-rolling] |
 
 ## Not included
 
@@ -200,6 +225,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | Rotem-Gal-Oz fallacies PDF as a source | Fetch timed out; the page was not read, so not quoted. Reassess: the PDF fetched and read | 2026-11-27 | PDF URL in the fallacies section (plain text) |
 | Richards/Ford "three more fallacies" as established | Seen only on Wikipedia; stated as secondary-only. Reassess: a primary source by the authors | 2026-11-27 | [Wikipedia][wiki-fallacies] |
 | AlgoMaster explainer as evidence | Tutorial site with no first-party sourcing; lead only. Reassess: a first-party source for the same point | 2026-11-27 | [AlgoMaster][algomaster] |
+| System-design roadmap and release-strategy infographics (social posts, 2026-12) | Leads only: no first-party sourcing; the concepts are cited above from Fowler, Azure, microservices.io and Kubernetes. Reassess: never as evidence | 2026-12-10 | none |
 
 ## Sources
 
@@ -213,6 +239,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [OAS][oas], [AsyncAPI][asyncapi], [JSON Schema][jsonschema], [proto3][proto3], [Pact][pact] | Contract standards |
 | [MCP][mcp-spec], [A2A][a2a-spec] | Agent protocol specifications |
 | [Kafka design][kafka], [RFC 1122][rfc1122] | Delivery semantics; layering |
+| [Azure architecture styles][az-styles], [Fowler CQRS][cqrs], [Azure CQRS][azure-cqrs], [client-side discovery][csd], [server-side discovery][ssd] | Architecture styles; CQRS; service discovery (read 2026-12-10) |
+| [Fowler blue-green][bluegreen], [Fowler canary][canary], [Kubernetes rolling update][k8s-rolling] | Release strategies (read 2026-12-10) |
 
 [wiki-fallacies]: https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing
 [deutsch]: https://nighthacks.com/jag/res/Fallacies.html
@@ -248,3 +276,11 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [a2a-spec]: https://a2a-protocol.org/latest/specification/
 [kafka]: https://kafka.apache.org/documentation/#semantics
 [rfc1122]: https://www.rfc-editor.org/rfc/rfc1122
+[az-styles]: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/
+[cqrs]: https://martinfowler.com/bliki/CQRS.html
+[azure-cqrs]: https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs
+[csd]: https://microservices.io/patterns/client-side-discovery.html
+[ssd]: https://microservices.io/patterns/server-side-discovery.html
+[bluegreen]: https://martinfowler.com/bliki/BlueGreenDeployment.html
+[canary]: https://martinfowler.com/bliki/CanaryRelease.html
+[k8s-rolling]: https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/
