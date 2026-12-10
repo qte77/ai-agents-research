@@ -3,7 +3,7 @@ title: Trend signals, security landscape synthesis and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-06
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 Tracking issue: #1071 (kept from plan 0022). Successor to
@@ -55,7 +55,9 @@ Later on 2026-12-09 the owner's second screenshot inbox of the day was triaged a
 
 On 2026-12-10 the owner's next screenshot batch was triaged the same way. Shipped: the graph-engineering evidence (N239), system-design concepts from two infographics, written from first-party sources with the infographics kept as leads (N240), and the regulated-SaaS factory account (N241). Routed: a Gartner prediction card on vendor forward-deployed engineering went to `qte77/agentic-market-research-to-gtm#34` (release found on gartner.com by title and date, body not read), and the MATLAB and PyAnsys MCP servers went to `qte77/agentic-cax-gauge#153`. Already covered: a share of Anthropic's article on how its engineers turn ideas into agents (cited at its own URL since N234) and a post on agent evals (Anthropic's evals article is in the evaluation data landscape). Dropped: two posts pitching their authors' own courses, and vendor posts from Rubbr and LuMay (vendor claims only, fail the well-known filter). The owner also asked for a google/ax refresh (N243).
 
-**Next:** N245–N250 (owner 2026-12-10; first-party research done in parallel, then one PR each). The open rows wait on the owner or on data: N225 (held leads), N199 (copies of the posts), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
+**State at the end of 2026-12-10:** v0.35.0 is released (`#1372`). The owner's fifteen-point list shipped as N244 (`validated_links_on` dropped; link liveness is lychee's job, `#1374`), N245 (ServiceNow AI Control Tower, `#1375`), N246 (cloud landing zones, `#1377`), N247 (hosters and regional clouds, `#1376`), N248 (graph-engineering outlook, `#1379`), N249 (review-capacity lens with the Jevons evidence, `#1382`), N250 (software-factory convergence and the release evidence stack, `#1378`) and N251 (Gartner's forward-deployed engineering forecast, read with polyfetch, `#1381`). N199 shipped in `#1380` after the owner requested same-day Wayback snapshots of the Tornhill posts; the N190 post was re-checked against one too. polyfetch-scrape `#332` closed the same day as a read-only archive fallback (`fetch --archive-fallback`); creating a snapshot is still a manual step.
+
+**Next:** no agent rows are open (next free ID N252). The open rows wait on the owner or on data: N225 (held leads), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
