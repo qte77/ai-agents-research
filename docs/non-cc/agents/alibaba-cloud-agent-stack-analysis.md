@@ -2,7 +2,7 @@
 title: Alibaba Cloud Agent Stack Analysis — Model Studio, AgentRun, AgentBay, Qwen-Agent
 purpose: "First-party fact-check of Alibaba Cloud's agent stack (Model Studio, AgentRun, AgentBay, Qwen-Agent): permissions, identity, licensing, MCP/A2A and Claude availability; no prices."
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-10
 status: assess
 ---
 
@@ -143,6 +143,10 @@ read were English; **mainland-only features were not mapped**, and "AI guardrail
 | Regions | Six Model Studio regions; Token Plan Team Singapore only |
 | Release status | Agent 2.0 status unstated; AgentRun docs 2026-08-22; Qwen-Agent Apache-2.0, v0.0.26 (2025-05-29) |
 
+## Governance and landing zone
+
+Alibaba publishes an open repo for multi-account setup, [aliyun/alibabacloud-landing-zone][ali-lz]: MIT licence (LICENSE file), 174 stars, no GitHub releases, last push 2026-11-24 (GitHub API, read 2026-12-10). Its Chinese README describes Landing Zone as Alibaba Cloud's enterprise cloud-adoption framework for a secure, manageable multi-account environment, with each solution shipped as a one-page deck, a document and, where available, a Terraform script. The README's function examples cover enabling Resource Directory on the main account and creating folders and member accounts, binding control policies to a folder, creating RAM roles across member accounts, and cross-account role assumption. Its solution examples cover multi-account SSO, central audit through ActionTrail, a shared golden image and syncing configuration into an enterprise CMDB (configuration management database). The README says the team intends to productise these solutions as Alibaba's Governance Center (README statement, not a shipped-status claim). The Resource Directory help page returned a 404 on 2026-12-10, so Resource Directory is described only as the README uses it. Nothing in the repo is specific to agents; it governs the account structure that Model Studio and AgentRun would run in, which is the KB's reading.
+
 ## Cross-References
 
 - [qwenpaw-analysis.md](qwenpaw-analysis.md) — related Qwen-family agent project in this corpus
@@ -192,3 +196,4 @@ read were English; **mainland-only features were not mapped**, and "AI guardrail
 [ar-proto]: https://www.alibabacloud.com/help/en/agentrun/api-agentrun-2025-09-10-struct-protocolconfiguration
 [qa-repo]: https://github.com/QwenLM/Qwen-Agent
 [qa-readme]: https://github.com/QwenLM/Qwen-Agent/blob/main/README.md
+[ali-lz]: https://github.com/aliyun/alibabacloud-landing-zone
