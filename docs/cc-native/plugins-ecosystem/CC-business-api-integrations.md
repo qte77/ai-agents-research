@@ -2,7 +2,7 @@
 title: Business API & MCP Server Integrations
 purpose: Landscape of business-oriented MCP servers for Claude Code — payments, accounting, CRM, ERP, legal/IP, and universal hubs. First-party and official sources prioritized.
 created: 2026-03-26
-updated: 2026-12-09
+updated: 2026-12-11
 status: research
 ---
 
@@ -145,6 +145,23 @@ can change live systems; as with the factory servers above, start from the read-
 | Proxmox VE | Hypervisor | Not found in the `proxmox` GitHub organisation, the [git server][proxmox-git] project list, the [roadmap][proxmox-roadmap], Proxmox's press releases (latest 2026-12-02) or the forum's [`mcp` tag][proxmox-forum-mcp], which lists only community projects (read 2026-12-08); forum full-text search and the blog were not checked. The largest community server, `im-xiangda-li/ProxmoxMCP-Plus`, MIT, 686 stars (read 2026-12-08), last pushed 2026-12-08, controls VMs, containers, backups and snapshots | Community server; write tools not checked | [community repo][proxmox-community] |
 | VMware by Broadcom (vSphere, VCF) | Hypervisor and private cloud | No vSphere or VCF server found in the `vmware`, `vmware-tanzu`, `vmware-samples` or `broadcom` GitHub organisations (read 2026-12-08). Broadcom's [VCF 9.1 post][vcf91-blog] says VCF Operations has APIs to integrate with Model Context Protocol (MCP) frameworks, which is not a server. A later Broadcom post ([2026-11-23][vcf-fling-blog]) describes an Agentic AI Hub, "Available as a free-to-download Agentic AI Hub Fling on the Broadcom Support Portal", whose agents reach VCF components through NSX, VCF Operations for Networks, Log Insight, Python Sandbox and Script Assistant MCP servers; it asks users to "try these workflows in lab and non-production environments" and states no licence (read 2026-12-08; the portal page was not read). The largest vSphere community server found, `vmware-skills/VMware-AIops`, MIT, 92 stars (read 2026-12-08), last pushed 2026-11-19, says it is not an official VMware or Broadcom product | Community server with VM lifecycle, guest operations and file transfer tools; its Claude Desktop extension offers read-only tools until that setting is changed | [community repo][vmware-community] |
 
+**HashiCorp incident, December 2026.** HashiCorp's security bulletin [HCSEC-2026-64][hcsec-2026-64]
+(published 2026-12-07, updated 2026-12-09, read 2026-12-11) doesn't mention MCP, AI or agents.
+The points below are our reading of what it means for agents that use the Terraform server above:
+
+- **Suspended service.** HashiCorp reports unauthorized access within HCP Terraform and has suspended
+  HCP Terraform services. The server's HCP Terraform workspace tools rely on that service, so they may
+  be unavailable until it resumes; the bulletin doesn't say whether the suspension covers the API they
+  call. It says self-managed and on-premises products, Terraform included, are not affected. It doesn't
+  name Terraform Enterprise, the self-managed edition the server also targets.
+- **Release verification.** The bulletin lists the product releases it has verified as authentic
+  (Vault, Terraform, Packer, Boundary, Consul and Nomad), plus HashiCorp-maintained Terraform providers
+  and Vault plugins. It puts third-party, community and partner providers out of scope. The MCP server
+  is not on the list; the bulletin neither clears nor flags it.
+- **Upgrades.** HashiCorp advises pinning dependency lock files and, for now, not upgrading Terraform,
+  providers or other HashiCorp software automatically. We read that as covering agent or CI workflows
+  that run `terraform init -upgrade` or similar unattended.
+
 Hetzner and OVHcloud also sell model inference; that side is covered in
 [CC-model-provider-configuration.md][model-providers].
 
@@ -275,6 +292,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [prometheus-mcp]: https://github.com/prometheus/prometheus-mcp
 [terraform-mcp-docs]: https://developer.hashicorp.com/terraform/docs/tools/mcp-server
 [terraform-mcp]: https://github.com/hashicorp/terraform-mcp-server
+[hcsec-2026-64]: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844
 [pulumi-mcp]: https://www.pulumi.com/docs/ai/guides/set-up-mcp-server/
 [pulumi-mcp-tools]: https://www.pulumi.com/docs/ai/reference/mcp-server-tools/
 [aap-mcp]: https://github.com/ansible/aap-mcp-server
