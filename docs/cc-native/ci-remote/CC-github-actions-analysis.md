@@ -370,8 +370,9 @@ billing. The local `/code-review` plugin is in [CC-official-plugins-landscape.md
 ### Claude Ship: Code Review, Claude Approvals and PR Steward (read 2026-12-11)
 
 The vendor groups the managed Code Review with two newer GitHub pull-request agents under the name
-Claude Ship ([overview][cs-ship], read 2026-12-11). All three are hosted by Anthropic, unlike the action
-above, and all three are documented, not tested here.
+Claude Ship ([overview][cs-ship], read 2026-12-11). All three run through Claude GitHub Apps rather than in your own
+workflow runners, unlike the action above (PR Steward can also run in a self-hosted environment, see
+[PR Steward](#pr-steward)), and all three are documented, not tested here.
 
 | Agent | What it does on a pull request | Status (read 2026-12-11) | Turned on by |
 |---|---|---|---|
@@ -498,20 +499,18 @@ Both read the same `.claude/skills/steward/SKILL.md` ([pull requests][cs-steward
 ### Code Review: where the newer pages differ from the table above
 
 Read 2026-12-11 on [setup][cs-cr-setup], [costs][cs-cr-costs], [customization][cs-cr-custom] and
-[pull requests][cs-cr-pr]; the table above is from 2026-11-29 sources.
+[pull requests][cs-cr-pr]; the table above is from 2026-11-29 sources, and its Setup and Triggers rows carry
+the settings-page and comment-command changes.
 
-- **Settings page:** now Organization settings > Claude Ship.
 - **Review levels:** Quick, Standard (default) and Deep, set per organization or repository.
-- **Triggers:** per repository once after creation, after every push, or manual; a newly added repository
-  starts at after-every-push, the costliest option. `@claude review` runs a single review, and per the
-  pull-requests page a July 2026 update ended its earlier push subscription (`@claude review always` now
-  does that). Comment commands need write access; automatic reviews skip drafts and forks.
+- **Triggers:** a newly added repository starts at after-every-push, the costliest option, and automatic
+  reviews skip drafts and forks. The comment-command changes are in the Triggers row above.
 - **Severities:** Important, Nit and Pre-existing.
 - **Cost:** no flat per-review price is stated; cost scales with level, change size and number of pushes,
   and a monthly spend limit for the Claude Code Review service is set under Usage. None exists until one is
   set, except that, where Code Review was not already on, a Claude Approvals policy's first billed review
   sets one ([Approvals setup][cs-appr-setup]).
-- **`REVIEW.md`:** read from the base or default branch, never from the pull request's own changes. With an
+- **`REVIEW.md`** (extends the Guidance files row above): read from the base or default branch, never from the pull request's own changes. With an
   unprotected default branch only the root file is read; the files it includes and subdirectory files need
   a protected default branch (or a ruleset-protected base branch). It can include up to eight files and has
   a 150,000-byte total limit. Review result is also readable by script from the check run.
