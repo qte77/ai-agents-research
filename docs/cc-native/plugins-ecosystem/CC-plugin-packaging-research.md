@@ -347,7 +347,8 @@ here. Mods (plugins that run JavaScript inside Claude Code) have their own doc,
   (a "Not used recently" group after at least 14 days and 10 sessions unused), `/skill-doctor`, `/doctor` and
   `/usage`. For a fleet, the page lists OpenTelemetry events (`claude_code.plugin_installed`,
   `plugin_loaded`, `skill_activated`, `hook_plugin_metrics`) and, on the Enterprise plan, an Analytics API endpoint
-  with per-plugin, per-day install and invocation counts ([measure][plugin-measure]).
+  with per-plugin, per-day install and invocation counts ([measure][plugin-measure]). Claude Code's telemetry
+  setup is covered in [monitoring and telemetry](../configuration/CC-monitoring-telemetry-analysis.md).
 - **Redaction**: official-marketplace plugin names are reported as they are; other plugin names are redacted or
   omitted unless `OTEL_LOG_TOOL_DETAILS=1` is set. The Analytics API reports official and community plugins by name and
   everything else as `third-party` ([measure][plugin-measure], [security][plugin-security]).
@@ -385,7 +386,7 @@ nearly every entry to a commit SHA ([security][plugin-security]).
 - **Admin controls**: the managed-settings keys `extraKnownMarketplaces`, `enabledPlugins` (`false` blocks),
   `strictKnownMarketplaces`, `blockedMarketplaces`, `disableSideloadFlags`, `pluginTrustMessage` and
   `pluginSuggestionMarketplaces`, with a control matrix saying what each cannot do. Seed directories
-  (`CLAUDE_CODE_PLUGIN_SEED_DIR`) serve containers and CI without cloning ([org][plugin-org]). The allow and block
+  (`CLAUDE_CODE_PLUGIN_SEED_DIR`, see [env vars](../configuration/CC-env-vars-reference.md)) serve containers and CI without cloning ([org][plugin-org]). The allow and block
   list behaviour in the claude.ai admin console is already covered in
   [skills adoption](../agents-skills/CC-skills-adoption-analysis.md#organization-plugin-marketplaces-distribution-modes-and-limits),
   and the device-level channels in
