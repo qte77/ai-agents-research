@@ -4,7 +4,7 @@ source: https://generativeprogrammer.com/p/12-agentic-harness-patterns-from
 purpose: Taxonomy of reusable harness-level patterns extracted from the Claude Code source leak.
 status: research
 created: 2026-04-06
-updated: 2026-12-08
+updated: 2026-12-11
 ---
 
 ## Summary
@@ -229,6 +229,8 @@ Pattern taxonomist by trade: Kubernetes patterns -> Camel patterns -> Prompt pat
 - [Harness Engineering: A Source-Code Study of Eleven Systems (arXiv 2609.00006)][barbaste-harness] — Barbaste et al.; abs page and HTML read 2026-11-29; second edition of an April 2026 study
 - [Freehand (arXiv 2612.02442)][freehand-paper] · [code][freehand-repo], [HyperHarness (arXiv 2611.29062)][hyperharness-paper] · [code][hyperharness-repo] — minimal and per-user-generated harnesses; abs pages read 2026-12-04, HyperHarness HTML too
 - [Harness adapters (Hugging Face blog, 2026-12-07)][hf-harness-adapters] — LoRA adapters trained inside each harness's tool loop; read 2026-12-08
+- [Perdura (arXiv 2612.05288)][perdura-paper] · [code][perdura-repo] — runtime-kept task state; abs page and HTML read 2026-12-11 (HTML read to 100000 of 122887 characters)
+- ["I deleted 90% of my harness" (AI Engineer Code Summit talk page)][schmid-talk] · [Schmid's blog post][schmid-blog] — one-Bash-tool harness; both read 2026-12-11
 
 ## Security-Domain Application: Defending Code Reference Harness
 
@@ -320,10 +322,14 @@ How it relates to this doc: the 29 patterns are the authors' own catalog and wer
 
 ## Minimal Harness and Generated Harness Papers (arXiv 2612.02442, 2611.29062)
 
-Two late-2026 papers push the harness question in opposite directions from the pattern catalogs above.
+Two late-2026 papers push the harness question in opposite directions from the pattern catalogs above; a third paper (Perdura) and a conference talk on trimming the tool set follow them.
 
 - **Freehand** ([arXiv 2612.02442][freehand-paper]; Zeng et al., cs.AI, submitted 2026-12-01; abs page read 2026-12-04) argues for taking decisions out of the harness: give the model a shell, its own memory and a meter, and let it decide the rest. The authors report that it beats the first-party Codex, Claude Code and Gemini CLI harnesses in all 11 settings across five domains and three frontier model families, at about 49% lower cost, and is fastest on average; with lower-tier models the first-party harnesses win again (authors' results, not independently reproduced). Code: [microsoft/FreeHand][freehand-repo], MIT licence (LICENSE read via `gh api`, 2026-12-04), linked from the abs page. Read it against the [Empirical Study](#empirical-study-of-harness-design-components-arxiv-260920804) above, which also finds weaker models do better with predefined tools.
 - **HyperHarness** ([arXiv 2611.29062][hyperharness-paper]; Tan et al., University of Notre Dame, UC Santa Barbara and Microsoft as printed in the HTML version; cs.CL, submitted 2026-11-21; abs page and HTML read 2026-12-04) generates the harness per user instead: a trained generator reads a user's permitted history and writes executable retrieval and answer-guidance code, with no per-user search and no update to the answering model. The authors report the best aggregate score in seven of nine settings across three personal-memory benchmarks and three answering models, gains of up to 5.95 points and 90.32% fewer answer-time tokens than long-context prompting (authors' numbers). Code: [TamSiuhin/hyperharness-code][hyperharness-repo], linked from the paper's HTML header (the abs page has no code link); the repo has no LICENSE file (`gh api`, 2026-12-04), so no reuse rights are granted. Project page: [zhaoxuan.info/hyperharness][hyperharness-site].
+
+- **Perdura** ([arXiv 2612.05288][perdura-paper]; Wang et al., cs.CL, submitted 2026-12-03; abs page and HTML read 2026-12-11) splits the work the other way round from a transcript harness: the model decides, and the runtime keeps the task state. Perdura is a CodeAct harness whose runtime holds an execution ledger, a persistent namespace of values and handles, and a work lifecycle for unfinished work; each step the model sees a projection of that state instead of the transcript. The authors report that it sits on the score-cost Pareto frontier in seven of eight model-benchmark settings against Claude Code, Codex, Hermes and OpenClaw (the one miss is BEAM under GLM); that withdrawing its state mechanisms leaves a strong model's score within run-to-run variation at 11-38% higher cost; and that a runtime killed mid-task resumes from stored state, with interrupted calls reported as uncertain rather than repeated. They also state it is an early implementation and slower in task time than the best baseline in some settings, roughly 1.7-1.9x (authors' results, not independently reproduced). Code: [R0k1e/perdura-agent][perdura-repo], Apache-2.0 (LICENSE file read, 10 stars, last push 2026-12-10, all `gh api` read 2026-12-11), linked from the abs page. Read against Freehand (this doc's reading; the paper's relation to Freehand was not checked): both take decisions out of the harness, but Perdura keeps task state in the runtime rather than in the model's own memory.
+
+**Shrinking the tool set.** Philipp Schmid (Google DeepMind) argues in an AI Engineer Code Summit talk, ["I deleted 90% of my harness"][schmid-talk] (about 16 minutes; page read 2026-12-11, YouTube video not watched), that a coding harness can shrink to one Bash tool. The conference page's write-up reports a 16-tool agent from mid-2025 sending 12.4k tokens of instructions and tool definitions per request against 574 for his one-tool 2026 agent, and about 350 tasks across four harnesses (Gemini 4 Argon) with similar scores and Bash plus media viewing costing about half as much per task. The same page notes one run per task per harness, so small accuracy differences are not conclusive. These are the conference page's figures for his own evaluation set, not independently reproduced; his blog post on the same direction, [Why Agents Are Soon Only Going to Have 1 Tool][schmid-blog] (2026-11-01), argues for one `exec` tool but carries none of these figures.
 
 **A third direction: adapt the model to the harness.** A Hugging Face blog post on harness adapters
 (published 2026-12-07, read 2026-12-08) leaves the harness loop untouched. Instead it trains a LoRA on top of
@@ -352,6 +358,10 @@ harness, so every harness needs its own adapter.
 [hyperharness-repo]: https://github.com/TamSiuhin/hyperharness-code
 [hyperharness-site]: https://zhaoxuan.info/hyperharness/
 [hf-harness-adapters]: https://huggingface.co/blog/harness-adapters-for-all
+[perdura-paper]: https://arxiv.org/abs/2612.05288
+[perdura-repo]: https://github.com/R0k1e/perdura-agent
+[schmid-talk]: https://ai.engineer/talks/AnUH-wLTizU-i-deleted-90-my-harness-it-got
+[schmid-blog]: https://www.philschmid.de/code-mode
 
 ## Cross-Harness Matrix (checked 2026-11-15)
 
