@@ -545,7 +545,7 @@ The page says support is available for Team and Enterprise plans and gives no se
 
 - **Supported:** cloud sessions, Code Review, Claude Security (public beta for Enterprise), teleport, plugin
   marketplaces and GitHub Actions (manual setup, since `/install-github-app` is github.com only).
-  **Not supported:** contribution metrics and the GitHub MCP server.
+  **Not supported:** contribution metrics and the GitHub Model Context Protocol (MCP) server.
 - **Admin setup:** under Organization settings > Git providers, by a guided GitHub App manifest or manually
   with a webhook URL; a CA certificate, read-replica hostnames and a display name (20 characters at most) are
   optional. The App's permission table includes merge queues and the `merge_group` event; omit both if the
