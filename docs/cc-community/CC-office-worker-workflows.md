@@ -2,7 +2,7 @@
 title: Office Worker Workflows & Multi-Agent Orchestration
 purpose: End-to-end office workflow patterns (invoices, documents, email, financial reporting) and multi-agent orchestrators (Vibe Kanban, Conductor, tmux tools) for parallel business task execution.
 created: 2026-03-26
-updated: 2026-11-26
+updated: 2026-12-11
 status: research
 ---
 
@@ -45,7 +45,7 @@ Gmail/Outlook (read) → Categorize → Draft responses → Flag priorities
 ```
 
 - **Read**: M365 connector (Outlook) or Gmail connector for thread analysis
-- **Write status**: Built-in connectors have partial write support, not read-only. The [Gmail/Google Workspace connector](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) can draft, send, reply to and forward emails, asking for approval before each send outside Auto mode (checked 2026-11-26; an earlier version said it could not send). The [Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector) has optional write tools (send email, manage drafts/calendar events, update mailbox settings, create/update OneDrive/SharePoint files) — a mid-2026 rollout, off by default and admin-enabled. For broader write coverage, a community [Google Workspace MCP](../cc-native/plugins-ecosystem/CC-business-api-integrations.md#google-workspace-mcp-community-most-complete) (write-capable)
+- **Write status**: Built-in connectors have partial write support, not read-only. The [Gmail/Google Workspace connector](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) can draft, send, reply to and forward emails, asking for approval before each send outside Auto mode (checked 2026-11-26; an earlier version said it could not send). The [Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector) has optional write tools (send email, manage drafts/calendar events, update mailbox settings, create/update OneDrive/SharePoint files, send Teams messages). On Team and Enterprise plans a Claude organization Owner enables the connector, and each write tool is set in Organization settings to Always allow, Always ask or Blocked; read and search tools work the same either way (checked 2026-12-11). For Team and Enterprise organizations that added the connector before 2026-11-09, two limits apply until at least 2026-12-09 (the article still described them as pending when checked): if they were using the connector before the write tools or the Teams write tools launched, some write tools are blocked by default, and members can't choose Always allow for 11 tools that send email or Teams messages, create, change, delete or respond to calendar events, or set automatic replies. On or after 2026-12-09, any tool still blocked by default becomes Always ask unless the whole connector is blocked. Organizations with HIPAA enabled are outside these changes. For broader write coverage, a community [Google Workspace MCP](../cc-native/plugins-ecosystem/CC-business-api-integrations.md#google-workspace-mcp-community-most-complete) (write-capable)
 - **Pattern**: Categorize by urgency, draft responses for review, identify newsletters for unsubscription
 
 ### Financial Reporting
