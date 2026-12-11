@@ -2,7 +2,7 @@
 title: Glossary and concept owners
 purpose: Where each recurring term and abbreviation is defined in this corpus, so a doc links its owner instead of defining it again.
 created: 2026-11-21
-updated: 2026-12-07
+updated: 2026-12-11
 status: reference
 ---
 
@@ -19,6 +19,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 | A2A | Agent-to-Agent Protocol | [ag-ui-protocol-landscape.md § A2A][a2a] |
 | AG-UI | Agent-User Interaction Protocol | [ag-ui-protocol-landscape.md § AG-UI][ag-ui] |
 | MCP | Model Context Protocol | [ag-ui-protocol-landscape.md § MCP as a Protocol Spec][mcp] |
+| Copilot (brand) | GitHub Copilot (CLI, cloud agent, VS Code Copilot Chat) versus the Microsoft 365 Copilot family | [microsoft-365-copilot-analysis.md][copilot-m365] (disambiguation note at the top; also separates Microsoft Copilot Cowork from Claude Cowork); GitHub's CLI versus its cloud agent: [non-cc README § Backlog status][copilot-gh] |
 | Prompt, context, harness, loop, graph, flow and spec engineering | — | [agentic-engineering-disciplines-landscape.md § 1][disciplines-1] |
 | Agent identity, delegated authorization | — | [agent-identity-auth-landscape.md § 1][identity-1] and [§ 2][identity-2] |
 
@@ -111,6 +112,8 @@ This page cites only corpus docs; each owner section carries its own sources.
 [a2a]: non-cc/protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol
 [ag-ui]: non-cc/protocols/ag-ui-protocol-landscape.md#ag-ui-agent-user-interaction-protocol
 [mcp]: non-cc/protocols/ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec
+[copilot-m365]: non-cc/agents/microsoft-365-copilot-analysis.md
+[copilot-gh]: non-cc/README.md#backlog-status
 [identity-1]: sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal
 [identity-2]: sdlc-lcm/agent-identity-auth-landscape.md#2-authorize-the-agent-on-behalf-of-a-human-delegated-scoped-auditable
 [disciplines-1]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#1-the--engineering-ladder
