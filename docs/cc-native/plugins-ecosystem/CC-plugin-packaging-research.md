@@ -316,7 +316,7 @@ here. Mods (plugins that run JavaScript inside Claude Code) have their own doc,
 - **Graders**: six types. `regex`, `tool_used`, `tool_order` and `file_exists` are computed from the transcript and
   files at no model cost; `llm` and `baseline` call a judge model. The page states there are no custom-code graders
   ([plugin evals][plugin-evals]).
-- **Scoring**: each case runs three times by default, once more as a no-plugin baseline arm, and reports `WITH`,
+- **Scoring**: each case runs three times with the plugin and three times without it by default, and reports `WITH`,
   `W/OUT` and their difference `Δ`. A case passes at `--threshold` (default `1.0`). Graders that cannot pass without
   the plugin, such as a `tool_used: Skill` check, are shown as indicators and left out of the score in two-arm runs
   ([plugin evals][plugin-evals]). The skills doc's separate `evals/evals.json` format for single-skill iteration is
@@ -358,8 +358,8 @@ here. Mods (plugins that run JavaScript inside Claude Code) have their own doc,
   in `marketplace.json`. Signals are `cwd`, `cli`, `hosts`, `filesRead` and `manifestDeps`. Matching runs locally and
   the page says nothing is reported to Anthropic or the operator. A match yields a spinner tip, a session-start
   notice (`cwd` only) and a pin on the `/plugin` Discover tab; nothing installs automatically. Suggestions show in the
-  terminal only after an administrator lists the marketplace in managed `pluginSuggestionMarketplaces` and declares
-  its source. Frequency is capped at one suggestion per three sessions. `claude plugin validate` checks the block
+  terminal only after an administrator lists the marketplace in managed `pluginSuggestionMarketplaces`, and for any
+  marketplace other than the official one also declares its source. Frequency is capped at one suggestion per three sessions. `claude plugin validate` checks the block
   ([relevance][plugin-relevance]).
 - **CLI hint**: a CLI or SDK maintainer can print a one-line `<claude-code-hint v="1" type="plugin"
   value="name@marketplace" />` tag to stderr when `CLAUDECODE` is set; Claude Code strips it from tool output and
@@ -371,7 +371,8 @@ here. Mods (plugins that run JavaScript inside Claude Code) have their own doc,
 
 The vendor states that an installed plugin can run arbitrary code with the user's privileges. Hooks, monitors, MCP and
 LSP servers and `bin/` executables are the code paths; skills, commands and agents enter context as instructions.
-Hooks, monitors and server processes run outside the sandbox and permission rules, and auto-update can change
+Hooks, monitors, MCP and LSP servers and processes a mod starts run outside the sandbox (calls to a plugin's MCP
+tools are still tool calls under permission rules), and auto-update can change
 reviewed files on disk ([security][plugin-security]). The page's review steps: check the marketplace source
 (`claude plugin marketplace list`), read the `/plugin` details pane, read `hooks/hooks.json`, `.mcp.json` and `bin/`
 at the source, and list contents with `claude --plugin-dir <dir> plugin details <name>`. It sorts marketplace names
@@ -407,7 +408,8 @@ nearly every entry to a commit SHA ([security][plugin-security]).
 
 The Traceable cell of the rubric above says install and update events are not logged in the docs reviewed. The
 measure and security pages now document OpenTelemetry install and load events and an Enterprise-plan Analytics API
-for plugin installs, so that cell is out of date for an organization that exports telemetry; it stays accurate for a
+with per-plugin install and invocation counts, so the install half of that cell is out of date for an organization
+that exports telemetry. The pages list no update event, so that half stands, and the whole cell stays accurate for a
 solo repo with no exporter. The Tier 1 and Tier 3 recommendations below are unchanged.
 
 ## Actionable Recommendation
