@@ -140,6 +140,8 @@ Toggle metric attributes to trade granularity for storage cost. Source: [monitor
 |---|---|---|---|
 | `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN` | (unset) | Set to `1` to opt out of the fullscreen alternate-screen renderer and keep the conversation in the terminal's native scrollback. Useful for tmux, logging pipelines, or terminals that mishandle alternate-screen. (v2.1.132) | CHANGELOG v2.1.132 |
 | `CLAUDE_CODE_NO_FLICKER` | (unset) | `1` turns on fullscreen rendering (research preview) and overrides the `tui` setting, even after a failed fullscreen start; `0` keeps the classic renderer. `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1` takes precedence over both. Switch inside a session with `/tui` ([CC-tools-inventory.md](CC-tools-inventory.md#documented)) | [env-vars][env-vars] |
+| `CLAUDE_AX_SCREEN_READER` | (unset) | `1` turns on screen reader mode: plain sequential text, labels such as `you:`, `claude:` and `tool:`, numbered menus and a terminal bell when Claude needs you; `0` keeps it off even when the `axScreenReader` user setting is `true`. The `--ax-screen-reader` flag wins over the variable, which wins over the setting; Claude Code ignores the setting, and the variable under `env`, in the project's `.claude/settings.json` and `.claude/settings.local.json`. The Help Center gives v2.1.181+ for the mode (read 2026-12-11) | [accessibility][accessibility], [screen reader article][hc-screen-reader] |
+| `CLAUDE_CODE_ACCESSIBILITY` | (unset) | `1` keeps a visible terminal cursor for screen magnifiers such as macOS Zoom; separate from screen reader mode (read 2026-12-11) | [accessibility][accessibility] |
 
 ### Update & Package Management
 
@@ -422,9 +424,13 @@ Cross-ref: [CC-binary-architecture.md](CC-binary-architecture.md), [CC RE landsc
 | [CC binary architecture][binary-arch] | Binary analysis methodology |
 | [CC RE landscape][re-landscape] | Community reverse engineering tools and research |
 | [CC CHANGELOG][changelog] | v2.1.321–325 variable additions and changes (accessed 2026-11-17) |
+| [CC accessibility page][accessibility] | Screen reader mode and `CLAUDE_CODE_ACCESSIBILITY` (accessed 2026-12-11) |
+| [Help Center: screen reader mode][hc-screen-reader] | Minimum version for screen reader mode (accessed 2026-12-11) |
 | [CC Code Mode page][code-mode] | `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` (accessed 2026-11-17) |
 
 [env-vars]: https://code.claude.com/docs/en/env-vars
+[accessibility]: https://code.claude.com/docs/en/accessibility
+[hc-screen-reader]: https://support.claude.com/en/articles/15924927-use-claude-code-cli-with-a-screen-reader
 [settings]: https://code.claude.com/docs/en/settings
 [settings-precedence]: https://code.claude.com/docs/en/settings#settings-precedence
 [env-vars-precedence]: https://code.claude.com/docs/en/env-vars#precedence

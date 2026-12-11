@@ -230,6 +230,7 @@ The [statusline][statusline] receives pre-aggregated cost/usage JSON via stdin o
   - Past the 50% Fable cap: "keep using Fable models with usage credits, or switch to another Claude model."
 - **Pro, and standard Team / seat-based Enterprise seats:** Fable "aren't included in your plan's usage limits" and run on pay-as-you-go usage credits.
 - **Usage-based Enterprise and the API:** billed at standard API rates.
+- **"Separate weekly limit" wording:** the [Claude Code plan article][cc-individual-plan] (re-checked 2026-12-11) says "Max and Ultra plans also have a separate weekly limit for Fable"; it says these limits are shared across Claude and Claude Code, and that usage credits continue past the Fable limit. The Fable article above never uses "separate", so we read it as the same sub-cap on the general weekly limit, metered on its own, not an extra pool.
 - **History:** the earlier "up to 50% at no extra cost" promotion for Fable 5 ended 2026-07-19. The 2026-07-19 promotion applied to Fable 5 only; Fable 5.1 and 5.2 were never part of it. The page now says Fable 5 models "all work the same way on your plan" and qualifies this with a plan-by-plan breakdown, plus limited-time launch offers with extra Fable usage on eligible paid plans for Fable 5.2.
 - **CC version gates:** Fable 5 needs CC v2.1.170+, Fable 5.1 needs v2.1.255+, Fable 5.2 needs v2.1.321+.
 

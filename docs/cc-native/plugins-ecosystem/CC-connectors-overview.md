@@ -2,7 +2,7 @@
 title: Claude Connectors — MCP-Based Integrations
 purpose: Analysis of Claude's connector ecosystem, capabilities, limitations, and platform availability.
 created: 2026-03-19
-updated: 2026-12-04
+updated: 2026-12-11
 status: assess
 ---
 
@@ -43,6 +43,36 @@ CC version requirements: >=2.1.46 (MCP bridge), >=2.1.63 (opt-out env var), 2.1.
 | Claude Mobile | Yes | No | No | No | Yes |
 | Claude Code | Yes | Yes (plugins) | No | Yes | Yes (since v2.1.46) |
 | Claude Cowork | Yes | Yes | Yes | Yes | Yes |
+
+### File transfers through connectors (beta, read 2026-12-11)
+
+Claude can send a file to a connected app and save a file that the app offers. The Help Center
+article marks the feature as beta ([file transfers][file-transfers]):
+
+- **Plans:** rolling out on Pro, Max and Ultra, with Free to follow. On Team and Enterprise both
+  directions are off until an Owner or Primary Owner turns on uploads, downloads or both under
+  Organization settings > Connectors. Organizations that can't use it include those using HIPAA settings, zero data retention,
+  customer-managed encryption keys, Access Transparency, an IP allowlist, a default workspace that
+  keeps data outside the US, or a FERPA setup, and Claude for Teachers accounts.
+- **Surfaces:** chats in the new Claude experience on the web, Claude Desktop, iOS and Android, and Claude Code in the terminal,
+  in VS Code and on the web. Not in Incognito chats, scheduled tasks or Claude Code sessions started
+  with Remote Control.
+- **Apps:** only directory connectors whose developer added file support. Custom connectors and MCP
+  servers you add yourself don't work.
+- **Approval:** Claude asks before the first file it sends to each app, even in Auto mode or with the
+  tool set to Always allow. Saving a file follows the permission set for that connector tool.
+- **Claude Code:** on your computer, saved files go to a connector-downloads folder under `~/.claude/projects` and are
+  deleted after 30 days by default; plan mode saves nothing. Claude Code refuses most files named like
+  credentials, such as `.env` or `.pem`, unless you attached them yourself, and asks before sending a
+  file from outside the working folders unless permissions are bypassed. It needs a Claude account
+  sign-in (not an API key or a cloud provider), and setting `DISABLE_TELEMETRY`, `DO_NOT_TRACK` or
+  `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turns file transfers off.
+- **Limits:** Claude Code on your computer sends files up to 500 MB each, eight at a time; chats and
+  Claude Code on the web send up to 10 files and 500 MB in total, with attachments up to 400 MB each.
+  Saved files can be up to 500 MB each, 10 at a time. An app can set lower limits.
+- **Data path:** files pass through Anthropic's servers, which keep a temporary encrypted copy of
+  sent files, plus a temporary copy of some images and videos for safety scanning that is typically
+  deleted within two weeks. The article warns that a file from an app can contain text written to mislead Claude.
 
 ### Artifacts installed as desktop apps (beta)
 
@@ -154,6 +184,7 @@ Each entry's detail page shows its categories, maker, whether sign-in is require
 - [GitHub connector][github]
 - [Slack connector][slack]
 - [Microsoft 365 connector][ms365]
+- [Send files to connected apps and save files from them][file-transfers] (Help Center, read 2026-12-11)
 - [CC MCP docs][cc-mcp-docs]
 - [MCP specification][mcp]
 - [Connectors directory][dir], [connector verification][verif], [submission guide][submit]
@@ -168,6 +199,7 @@ Each entry's detail page shows its categories, maker, whether sign-in is require
 [github]: https://claude.com/docs/connectors/github/index
 [slack]: https://claude.com/docs/connectors/slack/index
 [ms365]: https://claude.com/docs/connectors/microsoft/365
+[file-transfers]: https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them
 [mcp]: https://modelcontextprotocol.io
 [dir]: https://claude.com/marketplace/connectors-plugins
 [verif]: https://claude.com/docs/connectors/verification
