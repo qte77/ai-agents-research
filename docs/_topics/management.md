@@ -16,6 +16,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 | [CC-memory-system-analysis.md § Organization-Wide Managed CLAUDE.md](../cc-native/context-memory/CC-memory-system-analysis.md#organization-wide-managed-claudemd) | Organization-wide managed CLAUDE.md | cc-native |
 | [CC-skills-adoption-analysis.md § Organization-Level Skill Provisioning (Claude Team and Enterprise)](../cc-native/agents-skills/CC-skills-adoption-analysis.md#organization-level-skill-provisioning-claude-team-and-enterprise) | Provisioning skills for Team and Enterprise | cc-native |
 | [CC-multi-account-switching-landscape.md](../cc-community/CC-multi-account-switching-landscape.md) | Running several Claude Code subscription accounts via `CLAUDE_CONFIG_DIR` and tools built on it | cc-community |
+| [CC-cli-reference.md § Corporate launcher](../cc-native/configuration/CC-cli-reference.md#corporate-launcher) | `CLAUDE_CODE_PROCESS_WRAPPER` and its setting: an organization's launcher that wraps each Claude Code process, the exec contract it must meet and the processes it does not cover | cc-native |
 
 ## Cost attribution
 
