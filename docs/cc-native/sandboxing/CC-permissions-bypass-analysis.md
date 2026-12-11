@@ -3,7 +3,7 @@ title: CC Permissions Bypass Analysis
 source: https://code.claude.com/docs/en/settings
 purpose: Analysis of --dangerously-skip-permissions flag, permission modes, team inheritance, and safer alternatives for headless/CI execution.
 created: 2026-03-17
-updated: 2026-11-18
+updated: 2026-12-11
 status: research
 ---
 
@@ -151,7 +151,7 @@ Sonnet 4.5, Opus 4.5, Haiku 4.5 and Claude 3 models are unsupported. All plans; 
 - Defaults to Claude Sonnet 5 with fallbacks; `CLAUDE_CODE_AUTO_MODE_MODEL` overrides it (v2.1.302+). In many sessions the review runs server-side inside the model request; `CLAUDE_CODE_AUTO_MODE_SERVER=0` forces Claude Code's own classifier calls ([env vars](../configuration/CC-env-vars-reference.md)).
 - No verdict from the server means deny, not run unreviewed.
 - Subagents: checked at start, per action, and on the final report before the parent reads it.
-- Fallback: 3 consecutive or 20 total blocks pause auto mode and resume prompting; approving the prompted action resumes it. The thresholds are not configurable. In `-p` runs without `--permission-prompt-tool`, blocked actions just do not run.
+- Fallback: 3 consecutive or 20 total blocks pause auto mode and resume prompting; approving the prompted action resumes it. The thresholds are not configurable. A `-p` run with no permission host keeps working past a threshold, and a blocked action from the main conversation runs only if a `PermissionRequest` hook allows it (details in [When auto mode blocks](#when-auto-mode-blocks-categories-and-review-read-2026-12-11)).
 - On entry, broad allow rules that grant arbitrary code execution (`Bash(*)`, `Bash(python*)`, `Bash(timeout *)`) are dropped and restored on exit; narrow rules such as `Bash(npm test)` stay.
 - Cost: classifier calls count toward token usage on Enterprise, direct API, Bedrock, Google Cloud, Foundry and Claude Platform on AWS accounts, and each check adds a round trip; server-side review avoids the separate calls.
 
@@ -160,6 +160,35 @@ Sonnet 4.5, Opus 4.5, Haiku 4.5 and Claude 3 models are unsupported. All plans; 
 **Staleness note.** The Anthropic article (launch 2026-03-24, "generally available" update 2026-07-10) names only Sonnet 4.6 and Opus 4.6 and says Team first, Enterprise and API to follow; the docs page above is newer and broader (see the table). Prefer the docs page. The setup article could not be found at claude.com/resources/articles/auto-mode-setup as of 2026-11-18 (the path was given secondhand and may not be the real URL), so no setup-article claims are made here.
 
 **Code Mode interaction.** In [Code Mode](../configuration/CC-tools-inventory.md#code-mode-v21323) the classifier reviews each piece of code, not each tool call, and cannot see run-time values; background code needs auto or `bypassPermissions` mode.
+
+### When auto mode blocks: categories and review (read 2026-12-11)
+
+From the [permission-modes page][cc-modes] and the [auto-mode configuration page][cc-auto-config] (documented):
+
+- **Policy categories.** When the [server-side classifier][cc-modes] blocks a call for a broad policy, the denial
+  names one of five categories: `[Destructive or Unwanted Actions]`, `[Sensitive Information Leakage]`,
+  `[Unauthorized Access]`, `[Undermining Oversight]` or `[Unsanctioned Communication]`. The page calls the name
+  "only a category": `claude auto-mode defaults` does not print the wording behind it. A notice reads like
+  `bash blocked by auto mode · /permissions · Auto mode: [Data Exfiltration]`; that example label is not in the list of five.
+- **Reviewing a block.** In a terminal session, `/permissions` has a **Recently blocked** tab (the desktop app
+  has none). Highlight a row to read the command or input; the page says to judge by that, not by the row's
+  description, which Claude or the tool wrote. Approving a row lets Claude retry but adds no permission rule,
+  so the retry is checked again. A `PermissionDenied` hook receives the denied input as `tool_input`, and
+  `Ctrl+O` opens the transcript viewer when a call is folded into a summary line.
+- **Fixing a category denial.** For one call, tell Claude to do it, naming the action and its target; for a
+  trusted destination, add an `autoMode.environment` entry; for a routine action, add an `autoMode.allow`
+  entry; then ask Claude to retry. Repeated denials for one destination usually mean the classifier lacks
+  context: `/auto-mode-setup` drafts environment entries and `claude auto-mode config` shows the effective rules.
+- **Blocked without a verdict.** A dim `Not run · auto mode's check had no usable answer` row, or a message such
+  as `Auto mode could not evaluate this action`, means Claude Code blocked the call without a classifier
+  verdict; such blocks get no notification or **Recently blocked** entry and do not count toward the thresholds
+  when a separate safety check refused the classifier's own request.
+- **Thresholds in detail.** The total counter lasts for the session and resets only when its own limit
+  triggers. After three blocks in a row a terminal prompt (`Claude Code will automatically block this request`)
+  waits two minutes; the arrow keys keep it waiting, and on timeout the action is blocked and Claude keeps
+  working. In terminal sessions with that countdown, blocks count as in a row even when allowed reads or
+  commands run between them. In `-p` runs, `permissions.denyInsteadOfPrompting` ends the turn after 20
+  consecutive blocked or refused calls. False positives go to `/feedback`.
 
 ## Disabling Organization-Wide
 
@@ -211,6 +240,7 @@ Bypassing permissions does not bypass the sandbox.
 | [#29064](https://github.com/anthropics/claude-code/issues/29064) | Plan mode infinite loop |
 | [CC permission modes][cc-modes] | Auto mode availability, classifier, defaults (read 2026-11-18) |
 | [Auto mode article][cc-auto-article] | Launch and GA dates, desktop admin toggle (read 2026-11-18) |
+| [CC permission modes][cc-modes], [auto-mode configuration][cc-auto-config] | Block categories, Recently blocked review, thresholds and countdown (read 2026-12-11) |
 | [CC CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | v2.1.321–325 permission entries (accessed 2026-11-17) |
 
 ## See Also
@@ -222,4 +252,5 @@ Bypassing permissions does not bypass the sandbox.
 [cc-permissions]: https://code.claude.com/docs/en/permissions
 [cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [cc-modes]: https://code.claude.com/docs/en/permission-modes
+[cc-auto-config]: https://code.claude.com/docs/en/auto-mode-config
 [cc-auto-article]: https://claude.com/resources/articles/auto-mode
