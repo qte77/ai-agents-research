@@ -65,8 +65,8 @@ Ship: Code Review changes, Claude Approvals, PR Steward, `/ship`, `#1394`) and N
 the docs' `llms.txt` with every URL cited under `docs/`; the pages still without a write-up are rows N264
 to N269.
 
-**Next:** agent rows N264 to N269 (next free ID N270). The other open rows wait on the owner or on data:
-N225 (held leads), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
+**Next:** agent rows N264 to N274 (next free ID N276). N270 to N275 come from the owner's inbox_2 batch 3 (2026-12-11); the other leads in that batch were already covered or dropped (a generic Ops infographic). The other open rows wait on the owner or on data:
+N275 (video not out yet), N225 (held leads), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
@@ -115,6 +115,11 @@ or on data; their defaults are in
 | N267 | No doc is dedicated to the Claude Agent SDK (by file name and title, 2026-12-11): sessions and checkpointing in `docs/cc-native/sessions/CC-session-lifecycle-analysis.md`, permissions in `docs/cc-native/sandboxing/CC-permissions-bypass-analysis.md`, the rest by `git grep`; a new doc only if no host fits | `code.claude.com/docs/en/agent-sdk/sessions`, `/session-storage`, `/file-checkpointing`, `/permissions`, `/user-input`, `/custom-tools`, `/tool-search`, `/observability`, `/secure-deployment` | Read the pages |
 | N268 | `docs/cc-native/ci-remote/CC-github-actions-analysis.md` § Managed Code Review; Claude Security: closest doc by `git grep` | `code.claude.com/docs/en/code-review`, the local-review, troubleshooting and GitHub Enterprise Server pages, `/claude-security` | Read the pages |
 | N269 | `docs/cc-native/plugins-ecosystem/CC-mods-function-hooks-analysis.md` | The mods subpages linked from `code.claude.com/docs/en/llms.txt` | List the subpages, then diff against the doc |
+| N270 | `docs/sdlc-lcm/software-factory-landscape.md` (beside the Uber cost bullet and source row) | Uber's PortCon deck `eng.uber.com/slides/portcon/deck.html` (November 2026) and its talk video; Anthony Alcaraz's LinkedIn post of 2026-12-11 as commentary | Read the deck slides on loops, review rules and UberBench |
+| N271 | Closest doc by `git grep` (agent teams, skills, simulation loops); a new doc only if no host fits | `openai.com/index/mazda-openai-automotive-design-astra/` (2026-12-09) | Read the page; every figure is a simulation or surrogate result |
+| N272 | `docs/cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md` (beside Freehand) | `arxiv.org/abs/2612.05288` and its code repository | Read the abstract, HTML and repository |
+| N273 | `docs/non-cc/infrastructure/cloud-landing-zones-landscape.md`, or a stated reason to route it elsewhere | HashiCorp bulletin HCSEC-2026-64 on `discuss.hashicorp.com` | Read the bulletin's dated updates |
+| N274 | `docs/cc-community/CC-community-tooling-landscape.md` | The bytesofpurpose post on keeping Claude Code session logs, and each tool's repository | `gh api` each repository for stars, license and last push |
 
 ## N185 approach (approved by the owner on 2026-12-06)
 
@@ -238,6 +243,12 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N267 | Write up the Agent SDK pages: sessions and session storage, file checkpointing, permissions and user input, custom tools and tool search, observability, secure deployment (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
 | N268 | Read the Code Review pages N261 did not (availability, local review, troubleshooting, GitHub Enterprise Server) and the Claude Security plugin (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
 | N269 | Write up the mods subpages left out of N262 (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
+| N270 | Uber's PortCon deck on its software factory: the five feedback loops, review rules that update themselves after replay (beta), UberBench, and Alcaraz's replay-gate proposal as commentary (owner inbox_2 batch 3, 2026-12-11) | agent | A section or bullets in the software factory landscape, each claim checked against the deck and labelled as Uber's own report; the commentary is labelled as such |
+| N271 | OpenAI and Mazda, Astra: agent teams and Codex skills for vehicle design (owner inbox_2 batch 3, 2026-12-11) | agent | Written up in its host doc as vendor-published simulation results, including the case where a local gain raised total drag |
+| N272 | Perdura (arXiv 2612.05288): the model decides, the runtime keeps task state (owner inbox_2 batch 3, 2026-12-11) | agent | A bullet beside Freehand with the abstract's claims at their stated level, plus the code link and license read from the repository |
+| N273 | HashiCorp HCSEC-2026-64: unauthorized access in HCP Terraform, services suspended (owner inbox_2 batch 3, 2026-12-11) | agent | A dated note citing only the bulletin's own statements, or a stated reason why it stays out of this repository |
+| N274 | Session-log tools listed in a post on keeping Claude Code session logs (owner inbox_2 batch 3, 2026-12-11) | agent | Each listed tool is added, or left out with a reason, under the pruning rule; `cleanupPeriodDays`, ccusage, `/insights` and claude-code-transcripts are already covered |
+| N275 | Dirk Molitor's engineering-with-agents video (announced for 2026-12-12) (owner inbox_2 batch 3, 2026-12-11) | data | The video is out and watched: written up beside N271, or dropped with a reason |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
