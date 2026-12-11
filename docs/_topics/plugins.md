@@ -7,6 +7,7 @@ Extension packaging: plugins, MCP servers, marketplaces across the corpus. Point
 |---|---|---|
 | [CC-official-plugins-landscape.md](../cc-native/plugins-ecosystem/CC-official-plugins-landscape.md) | Official CC plugin ecosystem catalog and adoption guidance | cc-native |
 | [CC-mods-function-hooks-analysis.md](../cc-native/plugins-ecosystem/CC-mods-function-hooks-analysis.md) | Mods (function hooks): in-process event handlers that redraw or rewrite Claude Code, shipped as plugins; the built-in AGENTS.md and `/diff` mods | cc-native |
+| [CC-mods-function-hooks-analysis.md § Event Handling, API, Interface, Testing and Debugging (read 2026-12-11)](../cc-native/plugins-ecosystem/CC-mods-function-hooks-analysis.md#event-handling-api-interface-testing-and-debugging-read-2026-12-11) | Mod events including `tool.check`, the mod API, interface features with their version floors, and testing and debugging mods | cc-native |
 | [CC-plugin-packaging-research.md](../cc-native/plugins-ecosystem/CC-plugin-packaging-research.md) | Plugin structure, manifest, packaging vs repo-local config | cc-native |
 | [CC-cowork-plugins-enterprise-analysis.md](../cc-native/plugins-ecosystem/CC-cowork-plugins-enterprise-analysis.md) | Cowork plugin architecture and enterprise distribution | cc-native |
 | [CC-office-document-skills.md § claude-for-legal (Anthropic)](../cc-native/plugins-ecosystem/CC-office-document-skills.md#claude-for-legal-anthropic) | Anthropic's 13-plugin marketplace for legal workflows | cc-native |

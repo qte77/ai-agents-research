@@ -35,5 +35,6 @@ the corpus. Pointers only; see [the hub index](README.md).
 | [CC-loop-cron-analysis.md](../cc-native/configuration/CC-loop-cron-analysis.md) | `/loop` and the cron tools for recurring tasks | cc-native |
 | [CC-print-mode-gotchas.md](../cc-native/sessions/CC-print-mode-gotchas.md) | Pitfalls of `claude -p` in headless and CI runs | cc-native |
 | [CC-session-lifecycle-analysis.md](../cc-native/sessions/CC-session-lifecycle-analysis.md) | Session creation, naming, persistence and `/resume` | cc-native |
+| [CC-session-lifecycle-analysis.md § Agent SDK Sessions, Session Storage and File Checkpointing (read 2026-12-11)](../cc-native/sessions/CC-session-lifecycle-analysis.md#agent-sdk-sessions-session-storage-and-file-checkpointing-read-2026-12-11) | Agent SDK sessions, pluggable session storage (`SessionStore` and its conformance test) and file checkpointing, which restores files only | cc-native |
 
 Related hubs: [harness.md](harness.md).
