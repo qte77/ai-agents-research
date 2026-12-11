@@ -3,7 +3,7 @@ title: CC Cowork, Plugins & Enterprise Analysis
 source: https://claude.com/blog/cowork-plugins-across-enterprise
 purpose: Analysis of Claude's Cowork enterprise platform, plugin architecture, and connector ecosystem for potential relevance to projects using Claude Code.
 created: 2026-03-07
-updated: 2026-11-29
+updated: 2026-12-11
 status: hold
 ---
 
@@ -62,9 +62,12 @@ Google Workspace (Calendar, Drive, Gmail), Docusign, Apollo, Clay, Outreach, Sim
   Anthropic's IP ranges. Only owners (or an Enterprise custom role with library access) add them to
   Team and Enterprise; authentication is OAuth, optionally with a fixed header credential that every
   user of the connector then shares ([remote MCP][remote-mcp]).
-- **Auto-connect (Enterprise-managed auth).** Admins authorize a connector once per organization via the
-  identity provider (generally available) or Claude-issued auth (beta), scoped by role; Claude checks
-  organization membership only, not SSO or MFA ([auto-connect][auto-connect], read 2026-11-29).
+- **Auto-connect (organization-managed auth).** On Team and Enterprise plans, admins authorize a connector
+  once per organization, either through the identity provider (IdP-managed, which needs SSO on Claude and the
+  connector) or with Claude-issued auto-connect (no identity provider needed), scoped by role; Claude checks
+  organization membership only, not SSO or MFA ([auto-connect][auto-connect], read 2026-12-11; the
+  2026-11-29 reading labelled the IdP path generally available and the Claude-issued path beta, and the
+  current article gives neither label).
 
 #### Microsoft 365 connector security model (documented, read 2026-11-29)
 
@@ -73,7 +76,9 @@ not cached, and a Microsoft Entra Global Administrator must consent once. Team a
 owner-enable step first. Admins can narrow it by revoking individual Graph permissions in Entra (for
 example `Mail.Read` blocks Outlook). Conditional Access group and MFA policies work; location and
 network restrictions do not, because requests come from Anthropic's IPs. It does not evaluate Purview
-data loss prevention, and sensitivity-label blocking is beta on Enterprise ([M365 security guide][m365-sec]).
+data loss prevention ([M365 security guide][m365-sec]). Sensitivity-label blocking is available on Enterprise
+plans, but not to organizations with HIPAA enabled, FERPA or zero-data-retention terms, hybrid deployments or
+government and national clouds ([label blocking][m365-labels], read 2026-12-11; an earlier reading called it beta).
 
 #### Pre-Built Plugin Templates
 
@@ -254,7 +259,7 @@ Cowork ([source][np-blog]).
 - [Expanding Claude for Nonprofits][np-blog]
 - [Use Cowork safely][cw-safe] · [Cowork on Team and Enterprise][cw-admin] · [Cowork OpenTelemetry][cw-otel]
 - [Manage Claude's tool access][tool-access] · [Custom connectors via remote MCP][remote-mcp] · [Auto-connect apps][auto-connect]
-- [Microsoft 365 connector security guide][m365-sec] · [Cowork and chat are one Claude][unified] · [Scheduled tasks][sched] · [Computer use in Cowork][cw-cu]
+- [Microsoft 365 connector security guide][m365-sec] · [Sensitivity-label blocking][m365-labels] · [Cowork and chat are one Claude][unified] · [Scheduled tasks][sched] · [Computer use in Cowork][cw-cu]
 - [CC Skills docs][cc-skills]
 - [Agent SDK Plugins docs][sdk-plugins]
 - [Agent SDK Skills docs][sdk-skills]
@@ -270,6 +275,7 @@ Cowork ([source][np-blog]).
 [remote-mcp]: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
 [auto-connect]: https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude
 [m365-sec]: https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide
+[m365-labels]: https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label
 [unified]: https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude
 [sched]: https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork
 [cw-cu]: https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork

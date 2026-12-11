@@ -175,6 +175,16 @@ From the [permission-modes page][cc-modes] and the [auto-mode configuration page
   description, which Claude or the tool wrote. Approving a row lets Claude retry but adds no permission rule,
   so the retry is checked again. A `PermissionDenied` hook receives the denied input as `tool_input`, and
   `Ctrl+O` opens the transcript viewer when a call is folded into a summary line.
+- **Answering the block prompt by key (v2.1.345+).** Per the [keybindings page][cc-keybindings], a
+  `Blocked by auto mode` prompt takes two chords in the `PermissionPrompt` context:
+  `permissionPrompt:allowBlocked` (`Ctrl+X Y`) allows the command and, when the prompt offers `always allow`
+  or `allow for this session`, chooses that option; `permissionPrompt:allowBlockedOnce` (`Ctrl+X O`) chooses
+  `allow once`. A rebind must keep Ctrl or Alt on the first key. The same context holds
+  `permissionPrompt:reportUnwanted` (`Ctrl+X R` or `Ctrl+X Ctrl+R`), which reports a prompt showing the
+  `report unwanted prompt` hint as unwanted; the prompt still waits for an answer. The [auto-mode configuration page][cc-auto-config] adds that **Always allow** on a
+  shell command can also add a permission rule for that exact command (the scope and file are not stated); no
+  page read says how long `allow once` lasts. Both keys allow a call
+  the classifier refused, so the advice above applies: read the command, not the description.
 - **Fixing a category denial.** For one call, tell Claude to do it, naming the action and its target; for a
   trusted destination, add an `autoMode.environment` entry; for a routine action, add an `autoMode.allow`
   entry; then ask Claude to retry. Repeated denials for one destination usually mean the classifier lacks
@@ -262,6 +272,7 @@ Bypassing permissions does not bypass the sandbox.
 | [CC permission modes][cc-modes] | Auto mode availability, classifier, defaults (read 2026-11-18) |
 | [Auto mode article][cc-auto-article] | Launch and GA dates, desktop admin toggle (read 2026-11-18) |
 | [CC permission modes][cc-modes], [auto-mode configuration][cc-auto-config] | Block categories, Recently blocked review, thresholds and countdown (read 2026-12-11) |
+| [CC keybindings][cc-keybindings] | `PermissionPrompt` context: `Ctrl+X Y`, `Ctrl+X O`, `Ctrl+X R` on the auto-mode block prompt; **Always allow** rule note from the auto-mode configuration page (read 2026-12-11) |
 | [CC CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | v2.1.321–325 permission entries (accessed 2026-11-17) |
 | [SDK permissions][sdk-permissions], [SDK user input][sdk-user-input] | Evaluation order, `canUseTool`, `AskUserQuestion` (read 2026-12-11) |
 
@@ -276,5 +287,6 @@ Bypassing permissions does not bypass the sandbox.
 [cc-modes]: https://code.claude.com/docs/en/permission-modes
 [cc-auto-config]: https://code.claude.com/docs/en/auto-mode-config
 [cc-auto-article]: https://claude.com/resources/articles/auto-mode
+[cc-keybindings]: https://code.claude.com/docs/en/keybindings
 [sdk-permissions]: https://code.claude.com/docs/en/agent-sdk/permissions
 [sdk-user-input]: https://code.claude.com/docs/en/agent-sdk/user-input
