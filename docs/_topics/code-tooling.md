@@ -20,5 +20,6 @@ only; see [the hub index](README.md).
 | [agent-code-analysis-landscape.md § Structural code navigation](../sdlc-lcm/agent-code-analysis-landscape.md#structural-code-navigation-and-reverse-engineering-servers) | Sonar Vortex (vendor cost claim with per-run table), the Joern code property graph platform, Hex-Rays IDA MCP for reverse engineering and the LikeC4 MCP server for querying an architecture model | sdlc-lcm |
 | [agent-code-analysis-landscape.md § e2e](../sdlc-lcm/agent-code-analysis-landscape.md#e2e-agentic-end-to-end-testing) | e2e: agentic end-to-end testing with an MCP server and a CI gate | sdlc-lcm |
 | [CC-code-tooling-landscape.md § Research: do code maps help coding agents?](../cc-community/CC-code-tooling-landscape.md#research-do-code-maps-help-coding-agents) | Code-map MCP servers with Claude Code: better localization, not better fixes (arXiv 2611.07286) | cc-community |
+| [CC-github-actions-analysis.md § Code Review: availability, check-run states and GitHub Enterprise Server](../cc-native/ci-remote/CC-github-actions-analysis.md#code-review-availability-check-run-states-and-github-enterprise-server) | Managed Code Review: its four stages, check-run states, budget skips and retriggers | cc-native |
 
 Related hubs: [rag.md](rag.md), [knowledge-graphs.md](knowledge-graphs.md).
