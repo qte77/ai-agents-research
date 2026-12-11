@@ -181,8 +181,9 @@ From the [permission-modes page][cc-modes] and the [auto-mode configuration page
   context: `/auto-mode-setup` drafts environment entries and `claude auto-mode config` shows the effective rules.
 - **Blocked without a verdict.** A dim `Not run · auto mode's check had no usable answer` row, or a message such
   as `Auto mode could not evaluate this action`, means Claude Code blocked the call without a classifier
-  verdict; such blocks get no notification or **Recently blocked** entry and do not count toward the thresholds
-  when a separate safety check refused the classifier's own request.
+  verdict. When that is because a safety check separate from auto mode refused the classifier's own request, or
+  the classifier's answer did not parse, the block gets no notification and no **Recently blocked** entry; a
+  refusal by that separate check also does not count toward the thresholds.
 - **Thresholds in detail.** The total counter lasts for the session and resets only when its own limit
   triggers. After three blocks in a row a terminal prompt (`Claude Code will automatically block this request`)
   waits two minutes; the arrow keys keep it waiting, and on timeout the action is blocked and Claude keeps
