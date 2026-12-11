@@ -55,22 +55,24 @@ Community perspectives on limits and workarounds:
 
 ## Claude Code Runtime Error Reference (First-Party)
 
-The first-party [error reference][err-ref] (read 2026-12-11) is a separate, much larger catalog than the support article above: its "Find your error" index maps each message the CLI shows to a section with cause and fix. Its full text is about 667,000 characters. The heading list of the whole page was read, and the bodies only of the sections named below, so treat the rows as pointers, not a complete mirror (unverified beyond those sections).
+The first-party [error reference][err-ref] (read 2026-12-11) is a separate, much larger catalog than the support article above: its "Find your error" index maps each message the CLI shows to a section with cause and fix. Its full text is about 667,000 characters. Its headings were read, and the bodies only of the sections named below, so treat the rows as pointers, not a complete mirror (unverified beyond those sections).
 
 | Page group | What it covers (headings read) |
 |---|---|
 | Automatic retries | Waiting banner, retry watchdog, non-streaming attempt timeouts |
 | Server errors | `API Error: 500`, repeated 529 overloaded, request timeout, auto mode safety-verdict failures, early agent termination |
 | Usage limits | Session, monthly and spend limits, `Usage credits required for 1M context`, 429 rejection, low credit balance |
-| Authentication | Not logged in, invalid API key, `apiKeyHelper` failures, disabled organization or API-key or subscription access, Remote Control login problems, OAuth and Model Context Protocol (MCP) sign-in, AWS, Google Cloud, Microsoft Foundry and Cloud gateway credentials |
-| Network and connection | Connect failures, SSL certificates, proxy refusals, cloud session and Remote Control reconnects |
-| Request and model errors | Prompt too long, image and PDF limits, tool-schema and name-length limits, unknown or restricted models, thinking and effort conflicts, usage-policy refusals |
+| Authentication errors | Not logged in, invalid API key, `apiKeyHelper` failures, disabled organization or API-key or subscription access, Remote Control login problems, OAuth and Model Context Protocol (MCP) sign-in, AWS, Google Cloud, Microsoft Foundry and Cloud gateway credentials |
+| Network and connection errors | Connect failures, SSL certificates, proxy refusals, cloud session and Remote Control reconnects |
+| Request errors | Prompt too long, image and PDF limits, tool-schema and name-length limits, unknown or restricted models, thinking and effort conflicts, usage-policy refusals |
 | Command-line errors | `--bg` with `--print`, `--agents` and `--json-schema` validation, cloud-session policy, settings and config file problems, Remote Control startup, MCP add and import, resume failures |
 | Plugin errors | Untrusted or reserved marketplace names, integrity and path-escape checks, organization-required plugins |
 | Tool errors | MCP disconnects, Read deny rules, writes outside working directories, teammate and cross-session messaging, artifact publish refusals, WebFetch host checks |
 | Background session errors | Refused commands, worktree isolation, unresponsive or orphaned sessions, `CLAUDE_CODE_PROCESS_WRAPPER` launcher errors, workspace trust |
 | Wrapper and IDE errors | Subprocess initialization timeout, CLI not found on `PATH`, ended connection |
-| Rewind and session saving | Partial restores, failing transcript writes, `CLAUDE_CODE_SKIP_PROMPT_HISTORY` and inherited `CLAUDE_CODE_CHILD_SESSION` notices |
+| Rewind warnings and errors | Code restored with files skipped, no files restored |
+| Session saving warnings | Failing transcript writes, `CLAUDE_CODE_SKIP_PROMPT_HISTORY` and inherited `CLAUDE_CODE_CHILD_SESSION` notices |
+| Configuration warnings | Exit after an interface error, agent descriptions over the token limit, unquoted hook paths, instruction files not loaded, reserved or refused skill names, untrusted workspace, network-path working directory, managed settings that fail to load, need approval or block a model, provider or MCP server, header helpers, malformed or non-matching permission rules |
 
 Entries an agent operator is most likely to hit unattended (bodies read):
 
@@ -81,7 +83,7 @@ Entries an agent operator is most likely to hit unattended (bodies read):
 | `Transcript saving is off ... CLAUDE_CODE_SKIP_PROMPT_HISTORY is set` | Intentional opt-out for ephemeral scripted sessions that can leak in from a profile or wrapper; the session will not appear in `--resume`. Unset the variable and start a new session if unintended; earlier messages are not saved retroactively |
 | `Transcript saving is off ... inherited CLAUDE_CODE_CHILD_SESSION marker` | An interactive session started inside a session with saving off (such as `claude -p --no-session-persistence`). Use `/export` to keep this conversation, or restart with `CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1` |
 
-Errors checked: the full heading list (all groups above), plus the index rows quoted in the first 100,000 characters (for example `Could not compact`, `Not logged in`, `Auto-update failed`, `Session isn't responding`) and the four sections in the table. The 100+ other sections were not read in body.
+Errors checked: every group heading on the page (the two closing groups, on lower-quality responses and on reporting an error, are left out of the table), the entry headings under each group (re-checked at source for the last five groups only), plus index rows (for example `Could not compact`, `Not logged in`, `Auto-update failed`, `Session isn't responding`) and the four sections in the table. The 100+ other sections were not read in body.
 
 ## BUDDY / Companion
 
