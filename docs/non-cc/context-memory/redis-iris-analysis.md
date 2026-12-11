@@ -32,7 +32,7 @@ On 2026-11-04 (the date the post shows; its page also shows an update on 2026-11
 | Lens | Beta per the post and the docs landing page | Traces each agent turn (what each source returned, what entered the prompt, step timings) on OpenTelemetry; Iris service calls appear with no extra code, and prompt text capture is configurable ([Lens docs][redis-iris-lens]) | No: observability |
 | Agent Mesh | Beta per the post; the docs page calls itself "this beta" | Resumable event streams on Redis, through Agent2Agent (A2A) task updates or FastAPI server-sent events, so a client that reconnects with its cursor gets missed updates; it needs Redis 8.6.2+, and the page says Cloud, Enterprise and failover recovery are unqualified for the beta ([Agent Mesh docs][redis-iris-mesh]) | No: response delivery |
 
-The post's other claims (for example that playbooks "get more thorough and accurate the more they run", or that agents are "production-ready from day one") are vendor claims; the docs pages read describe the mechanics above and publish no measurement of either.
+The post's other claims (for example that playbooks "get more thorough and accurate the more they run", or that agents are "production-ready agents from day one") are vendor claims; the docs pages read describe the mechanics above and publish no measurement of either.
 
 ## Agent Memory
 
