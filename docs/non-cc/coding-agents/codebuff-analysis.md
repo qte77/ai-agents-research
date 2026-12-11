@@ -3,7 +3,7 @@ title: Codebuff — Terminal Coding Agent Analysis
 source: https://github.com/CodebuffAI/codebuff
 purpose: Evaluate Codebuff as an open-source, terminal-based multi-agent coding assistant for potential adoption alongside or instead of Claude Code.
 created: 2026-06-16
-updated: 2026-12-01
+updated: 2026-12-11
 status: hold
 ---
 
@@ -70,7 +70,7 @@ Codebuff occupies a similar terminal-agent niche to [GitHub Copilot CLI][copilot
 
 ## Action Items
 
-- Only if Freebuff stays available after the Codebuff shutdown: run it on a representative internal codebase and compare output quality against current tooling.
+- To evaluate Freebuff, run it on a representative internal codebase and compare output quality against current tooling. Freebuff is still published after the shutdown: npm has `freebuff` 0.2.39, and `codebuff` 1.0.600 carries the notice "Codebuff has shut down. Use Freebuff" (registry read 2026-12-11; the latest `codebuff` version on npm carries no such notice). Its CLI surface is in [coding-agents-comparison-landscape.md § CLI surface by harness](coding-agents-comparison-landscape.md#cli-surface-by-harness).
 - Review the data handling of any model router before routing proprietary code through it.
 - Track whether independent third-party benchmarks corroborate the 61 % vs 53 % claim.
 
@@ -80,6 +80,7 @@ Codebuff occupies a similar terminal-agent niche to [GitHub Copilot CLI][copilot
 |---|---|
 | [Codebuff GitHub repo][github-repo] | License, stars, Freebuff, SDK — checked 2026-11-26 |
 | [Codebuff homepage][homepage] | Product description, Y Combinator backing — checked 2026-11-26 |
+| npm registry (`npm view codebuff`, `npm view freebuff`) | `freebuff` 0.2.39; `codebuff` 1.0.600 shutdown notice, read 2026-12-11 |
 | [Codebuff pricing][pricing] | $100/$200/$500 usage tiers (closed), pay-as-you-go, shutdown 2026-12-01 — checked 2026-11-26 |
 | [Codebuff releases][releases] | Newest release `v1.0.420-beta.185` (2025-10-21); newest tag v1.0.679 — checked 2026-11-26 |
 | [Codebuff README][readme-bench] | Freebuff, SDK; earlier architecture, model and benchmark claims no longer appear — checked 2026-11-26 |
