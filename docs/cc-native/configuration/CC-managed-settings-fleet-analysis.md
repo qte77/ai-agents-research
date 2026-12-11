@@ -3,7 +3,7 @@ title: CC Managed Settings and Fleet Policy
 source: https://code.claude.com/docs/en/managed-settings
 purpose: "How an organization distributes Claude Code policy to a fleet of machines and cloud sessions: delivery channels, precedence, fail-closed startup, managed-only keys, and checking a policy is in force."
 created: 2026-11-20
-updated: 2026-12-03
+updated: 2026-12-11
 status: assess
 ---
 
@@ -89,6 +89,44 @@ list is the managed-only table on [Deploy managed settings][cc-managed-only] plu
 the settings reference. An unreadable value on a single-value restrictive key, such as
 `disableAutoMode`, **fails closed** (it reads as the restrictive value until fixed), and a managed file
 that isn't valid JSON stops Claude Code from starting.
+
+## MCP access control
+
+Read 2026-12-11 on the [managed MCP page][cc-managed-mcp]. Model Context Protocol (MCP) policy is a choice
+among patterns; the page's table maps each to its keys:
+
+| Goal | Mechanism |
+|---|---|
+| No MCP at all | `managed-mcp.json` holding an empty map |
+| A fixed set, nothing else | `managed-mcp.json` with the servers |
+| Servers the admin supplies | `managedMcpServers` (v2.1.259+): remote HTTP or SSE only, `https` required, no `command`, `env` or `${VAR}` |
+| An approved catalog | `allowedMcpServers` with `allowManagedMcpServersOnly: true` |
+| Plugin servers only | `strictPluginOnlyCustomization` including `mcp` |
+| Softer or no limits | a soft allowlist, a denylist only, or nothing |
+
+- **`managed-mcp.json`:** a file in the OS managed-settings directory (Linux and WSL `/etc/claude-code/`;
+  the macOS and Windows paths are on the page). It cannot come through server-managed settings. It takes
+  exclusive control: servers from `.mcp.json`, `~/.claude.json`, plugins and `--mcp-config` stop loading, and
+  with the file present `--mcp-config` makes a workstation session exit with an error (cloud sessions skip
+  those servers with a stderr warning).
+- **What survives exclusive control:** `managedMcpServers`, in-process SDK servers, mod-added tools, Claude in
+  Chrome (only with `allowClaudeInChromeWithManagedMcp`, v2.1.282+), and `claude-code-remote` on a
+  self-hosted runner (v2.1.301+). `allowAllClaudeAiMcps: true`, read only from admin tiers, loads claude.ai
+  connectors alongside the file; a `managed-mcp.json` on a cloud-session host, such as a
+  [self-hosted runner][cloud-sh], suppresses that session's connectors regardless.
+- **Allow and deny matching:** entries match on `serverUrl` (wildcards, port rules), `serverCommand` (exact
+  array; `env` is not compared) or `serverName`. The page says the name is "not a security control", so use
+  URL or command matching for enforcement. The denylist wins over the allowlist. Allowlisted names are
+  letters, digits, hyphens and underscores only. `${VAR}` expansion runs against a pinned environment
+  (v2.1.219+).
+- **Skips the allowlist:** `managedMcpServers`, `managed-mcp.json` entries without `${VAR}` outside `env`,
+  IDE servers, Chrome, the Claude Tag Slack tools and `claude-code-remote`.
+- **Upgrade caveat:** before users move off v2.1.304 or earlier, `managed-mcp.json` servers that
+  `allowedMcpServers` blocked begin loading (from v2.1.259 for servers without expansion, from v2.1.305 for
+  env-only expansion). The page's fix is adding them to `deniedMcpServers` first.
+- **Separate lock:** `allowManagedMcpServersOnly` is distinct from `allowManagedPermissionRulesOnly`. Claude
+  Desktop has its own scope key, `desktopMcpServersListScope` (Claude Desktop v5.1231.0+). Usage monitoring
+  relies on `OTEL_LOG_TOOL_DETAILS=1`.
 
 ## Checking that a policy is in force
 
@@ -193,6 +231,7 @@ Microsoft, Salesforce, MCP Registry; MCP = Model Context Protocol), see
 | Source | Content |
 |---|---|
 | [Deploy managed settings][cc-managed] | Delivery channels, ranking, `managedSourcesBehavior`, drop-ins, `policyHelper`, `/status` and `claude doctor`, fail-closed keys, managed-only keys (read 2026-11-20) |
+| [Managed MCP][cc-managed-mcp] | Policy patterns, `managed-mcp.json`, `managedMcpServers`, allow and deny matching, upgrade caveat (read 2026-12-11) |
 | [Configure server-managed settings][cc-server-managed] | Plans and roles, group configurations, fetch and cache behavior, `forceRemoteSettingsRefresh`, limits (read 2026-11-20) |
 | [Set up Claude Code for your organization][cc-admin-setup] | Admin checklist: what to enforce, usage visibility, verification (read 2026-11-20) |
 | [Agent view][cc-agent-view] | `claude agents`, research preview, local background sessions, `disableAgentView` (read 2026-11-20) |
@@ -206,6 +245,8 @@ Microsoft, Salesforce, MCP Registry; MCP = Model Context Protocol), see
 | [anthropics/claude-code MDM examples][cc-mdm-examples] | Starter templates for Jamf, Iru, Intune and Group Policy |
 
 [cc-managed]: https://code.claude.com/docs/en/managed-settings
+[cc-managed-mcp]: https://code.claude.com/docs/en/managed-mcp
+[cloud-sh]: ../ci-remote/CC-cloud-sessions-analysis.md#self-hosted-environments-setup-and-runner-reference
 [cc-managed-where]: https://code.claude.com/docs/en/managed-settings#where-and-when-a-policy-applies
 [cc-managed-every]: https://code.claude.com/docs/en/managed-settings#keys-read-from-every-admin-source
 [cc-managed-only]: https://code.claude.com/docs/en/managed-settings#keys-only-a-managed-source-can-set

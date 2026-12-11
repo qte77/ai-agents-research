@@ -6,6 +6,7 @@ the corpus. Pointers only; see [the hub index](README.md).
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [CC-cloud-sessions-analysis.md](../cc-native/ci-remote/CC-cloud-sessions-analysis.md) | Claude Code on the Web: cloud VMs, self-hosted runners, teleport | cc-native |
+| [CC-cloud-sessions-analysis.md § Self-hosted environments: setup and runner reference](../cc-native/ci-remote/CC-cloud-sessions-analysis.md#self-hosted-environments-setup-and-runner-reference) | Self-hosted runners (public beta): prerequisites, runner flags and defaults, the orchestrator, health check and autoscaling metrics | cc-native |
 | [CC-web-scheduled-tasks-analysis.md](../cc-native/ci-remote/CC-web-scheduled-tasks-analysis.md) | Cloud scheduled tasks (formerly routines): schedule, API and GitHub triggers; permission posture in unattended runs | cc-native |
 | [CC-managed-agents-analysis.md](../cc-native/agents-skills/CC-managed-agents-analysis.md) | Claude Managed Agents: API-hosted sessions for long-running, asynchronous agent work; runtime billed per session-hour | cc-native |
 | [workflow-frameworks-landscape.md § Durable execution](../non-cc/frameworks/workflow-frameworks-landscape.md#durable-execution-the-layer-the-catalog-omits) | Durable-execution runtimes compared (Temporal, Trigger.dev, LangGraph persistence, Hatchet, Cloudflare, Inngest, Restate, Vercel Workflow, DBOS, AWS, Azure): license, hosting, agent framework integrations, waiting for a human, billing unit | non-cc |
