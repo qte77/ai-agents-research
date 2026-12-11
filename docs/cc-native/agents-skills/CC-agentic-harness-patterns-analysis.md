@@ -331,6 +331,8 @@ Two late-2026 papers push the harness question in opposite directions from the p
 
 **Shrinking the tool set.** Philipp Schmid (Google DeepMind) argues in an AI Engineer Code Summit talk, ["I deleted 90% of my harness"][schmid-talk] (about 16 minutes; page read 2026-12-11, YouTube video not watched), that a coding harness can shrink to one Bash tool. The conference page's write-up reports a 16-tool agent from mid-2025 sending 12.4k tokens of instructions and tool definitions per request against 574 for his one-tool 2026 agent, and about 350 tasks across four harnesses (Gemini 4 Argon) with similar scores and Bash plus media viewing costing about half as much per task. The same page notes one run per task per harness, so small accuracy differences are not conclusive. These are the conference page's figures for his own evaluation set, not independently reproduced; his blog post on the same direction, [Why Agents Are Soon Only Going to Have 1 Tool][schmid-blog] (2026-11-01), argues for one `exec` tool but carries none of these figures.
 
+**Teaching material.** A DeepLearning.AI short course has learners build a file-organizer agent on OpenWorker's Harness SDK by prompting a coding agent. It covers the tool loop, guardrails on tool calls and tool results, and memory. See [openworker-analysis.md § DeepLearning.AI Course on the Harness SDK](../../non-cc/agents/openworker-analysis.md#deeplearningai-course-on-the-harness-sdk).
+
 **A third direction: adapt the model to the harness.** A Hugging Face blog post on harness adapters
 (published 2026-12-07, read 2026-12-08) leaves the harness loop untouched. Instead it trains a LoRA on top of
 frozen base weights inside that loop: the harness runs a task in a sandbox, a proxy records the
