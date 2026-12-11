@@ -7,7 +7,7 @@ created: 2026-03-13
 updated: 2026-12-11
 ---
 
-**Details:** Also covers session-workflow enforcement (cc-sessions) and session transcript export (claude-code-transcripts).
+**Details:** Also covers session-workflow enforcement (cc-sessions), session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage).
 
 ## RTK (Rust Token Killer)
 
@@ -276,6 +276,27 @@ A Python CLI that turns Claude Code session files (JSON or JSONL) into paginated
 
 ---
 
+## Session-log browsers and usage dashboards
+
+Three more tools read Claude Code's on-disk session files, as [claude-code-transcripts](#claude-code-transcripts-simonw) does
+(whether each parses the current release's format was not tested), and pass the pruning rule (all figures from `gh api` and each README, read 2026-12-11). Their files come from the
+format in [CC-1x-session-schema.md](../cc-native/sessions/CC-1x-session-schema.md), which is not a documented
+interface. Retention of the source files is set by `cleanupPeriodDays`
+([CC-session-cost-analysis.md](../cc-native/sessions/CC-session-cost-analysis.md)); a viewer cannot show what was already
+deleted.
+
+| Tool | What it does (README) | Stars | Licence | Last push |
+|---|---|---|---|---|
+| [claude-code-log][cc-log] | Python CLI that converts Claude Code transcript JSONL into HTML or Markdown; has a terminal browser, watch mode, loopback archive search and date filters; run with `uvx` | 1,285 | MIT | 2026-12-06 |
+| [Omnilogue][omnilogue] | Desktop app (macOS, Windows, Linux) with an optional self-hosted web UI that browses and searches local history from Claude Code, Codex CLI, Cursor, GitHub Copilot and others; the README says it does not upload session data. Renamed from `jhlee0409/claude-code-history-viewer`; the old name resolves to this repo | 2,365 | MIT | 2026-12-11 |
+| [claude-usage][cc-usage-dash] | Local dashboard (web app and VS Code extension) over Claude Code and Codex logs: tokens, models, sessions, projects and estimated API cost. A usage tool more than a log viewer; compare [CC-usage-tooling-landscape.md](CC-usage-tooling-landscape.md) | 2,354 | MIT | 2026-12-01 |
+
+The stars are the adoption evidence under criterion 3; none of the three has a measured benefit or named
+independent users in its README, so the rule's 1,000-star route is what admits them. The same caution as for
+`--gist` above applies: a rendered log holds whatever the session saw, including tokens that appeared in output.
+
+---
+
 ## TeamAI-CLI (Tencent)
 
 **Repo**: [Tencent/teamai-cli][teamai-cli] | **Stars**: 5,942 (checked 2026-11-26) | **License**: MIT (Tencent-preambled `LICENSE`; GitHub's detector reports "Other" because of the added copyright header, but the license body is the standard MIT text) | **Version**: v0.30.0 (2026-11-11)
@@ -510,7 +531,7 @@ Cross-ref: [CC-extended-context-analysis.md](../cc-native/context-memory/CC-exte
 
 ## Not included
 
-Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-21).
+Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-21, later rows on the date in their Date column).
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
@@ -522,6 +543,17 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | fable-baton | 30 stars (`gh api` 2026-11-21); its own benchmark (n=2 per cell, one small project) shows the top model's output tokens falling 38–44% but total cost about the same, so no measured net benefit. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/realgarit/fable-baton> |
 | Selective Context | Not alive: last push 2024-02-12, last release 0.1.4 on PyPI (2023-10-28); an EMNLP 2023 paper (arXiv:2310.06201), but at 426 stars below the ~1,000 that would keep a dated line. Reassess: a commit or release in the last 12 months, plus about 1,000 stars or a named independent user | 2026-11-21 | <https://github.com/liyucheng09/Selective_Context> |
 | Tiger | Criterion 3: 109 stars (`jtaoufik/tiger`, `gh api` 2026-12-03; 108 on 2026-12-08, v0.9.0 released 2026-11-11, last push 2026-11-17); the README (read 2026-12-03) names no independent users and reports no measured benefit. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | <https://github.com/jtaoufik/tiger> |
+| es617/claude-replay | Session-log tool; 862 stars, MIT, last push 2026-12-11 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/es617/claude-replay> |
+| Arindam200/cc-lens | Session-log tool; 604 stars, MIT, last push 2026-06-27 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/Arindam200/cc-lens> |
+| Vvkmnn/claude-historian-mcp | Session-log tool; 180 stars, MIT, last push 2026-11-02 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/Vvkmnn/claude-historian-mcp> |
+| kunwar-shah/claudex | Session-log tool; 97 stars, MIT, last push 2026-06-20 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/kunwar-shah/claudex> |
+| sorafujitani/ccsession | Session-log tool; 54 stars, MIT, last push 2026-10-20 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/sorafujitani/ccsession> |
+| magarcia/cc2md | Session-log tool; 43 stars, no licence, last push 2026-11-16 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/magarcia/cc2md> |
+| chigichan24/crune | Session-log tool; 22 stars, Apache-2.0, last push 2026-11-21 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/chigichan24/crune> |
+| miskiewiczm/ccsessions | Session-log tool; 14 stars, MIT, last push 2026-11-29 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/miskiewiczm/ccsessions> |
+| ticpu/claude-conversation-search-mcp | Session-log tool; 9 stars, GPL-3.0, last push 2026-11-20 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/ticpu/claude-conversation-search-mcp> |
+| miyago9267/resesh | Session-log tool; 5 stars, MIT, last push 2026-10-14 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/miyago9267/resesh> |
+| kmizzi/claude-code-sessions | Session-log tool; 3 stars, MIT, last push 2026-11-30 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/kmizzi/claude-code-sessions> |
 
 ## Sources
 
@@ -548,6 +580,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [cc-sessions][cc-sessions] | DAIC session/workflow enforcement, npm+PyPI dual-packaged (1,536 stars, MIT, v0.3.6) |
 | [claude-code-transcripts][cc-transcripts], [launch post][cc-transcripts-post], [issue #77][cc-transcripts-77] | Session-to-HTML CLI: README, Apache-2.0 `LICENSE`, `gh api` record, releases (read 2026-12-11) |
 | [Share a cloud or Remote Control session][cc-share-sessions] | Vendor page: what recipients of a shared session can read (read 2026-12-11) |
+| [claude-code-log][cc-log], [Omnilogue][omnilogue], [claude-usage][cc-usage-dash] | Session-log browsers and a usage dashboard: READMEs, `gh api` records (read 2026-12-11) |
 | [TeamAI-CLI][teamai-cli] | Git-backed shared AI config (skills/rules/MCP/hooks) across 15+ agent harnesses (5,942 stars, MIT, v0.30.0; checked 2026-11-26) |
 | [human-review][human-review] | Visual HTML/Markdown review — comments and edits batched to the waiting agent (1,466 stars, MIT, v0.8.2) |
 | [Plannotator repository][plannotator] | README (integrations, privacy, sharing), `hooks.json`, `LICENSE-MIT`/`LICENSE-APACHE`, v0.29.5 release; `gh api` checked 2026-11-26 |
@@ -598,6 +631,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [cc-transcripts-post]: https://simonwillison.net/2025/Dec/25/claude-code-transcripts/
 [cc-transcripts-77]: https://github.com/simonw/claude-code-transcripts/issues/77
 [cc-share-sessions]: https://code.claude.com/docs/en/share-sessions
+[cc-log]: https://github.com/daaain/claude-code-log
+[omnilogue]: https://github.com/jhlee0409/omnilogue
+[cc-usage-dash]: https://github.com/phuryn/claude-usage
 [teamai-cli]: https://github.com/Tencent/teamai-cli
 [human-review]: https://github.com/petergyang/human-review
 [plannotator]: https://github.com/backnotprop/plannotator
