@@ -54,7 +54,8 @@ full before starting. The lead fills in each `<placeholder>`.
    reference-style links, give every new reference a Sources row, and cross-reference existing docs
    by heading anchor. When your task is pruning, apply CONTRIBUTING
    [§ Pruning entries](../../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter)
-   with the same reason format on every row.
+   with the same reason format on every row: the `## Not included` table it defines, each reason
+   ending with a reassess trigger tied to the failed criterion.
 5. **Paper leads.** Re-read each lead's arXiv abstract page and cite that page, never a triage
    summary. Each lead ends up either cited in the doc or dropped with a one-line reason.
    - Before calling a paper "paper only", check every source CONTRIBUTING
