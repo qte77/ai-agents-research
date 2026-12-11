@@ -83,6 +83,8 @@ Entries an agent operator is most likely to hit unattended (bodies read):
 | `Transcript saving is off ... CLAUDE_CODE_SKIP_PROMPT_HISTORY is set` | Intentional opt-out for ephemeral scripted sessions that can leak in from a profile or wrapper; the session will not appear in `--resume`. Unset the variable and start a new session if unintended; earlier messages are not saved retroactively |
 | `Transcript saving is off ... inherited CLAUDE_CODE_CHILD_SESSION marker` | An interactive session started inside a session with saving off (such as `claude -p --no-session-persistence`). Use `/export` to keep this conversation, or restart with `CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1` |
 
+The settings behind the two transcript entries (`CLAUDE_CODE_SKIP_PROMPT_HISTORY`, `--no-session-persistence`) are covered in [CC-session-lifecycle-analysis.md](CC-session-lifecycle-analysis.md).
+
 Errors checked: every group heading on the page (the two closing groups, on lower-quality responses and on reporting an error, are left out of the table), the entry headings under each group (re-checked at source for the last five groups only), plus index rows (for example `Could not compact`, `Not logged in`, `Auto-update failed`, `Session isn't responding`) and the four sections in the table. The 100+ other sections were not read in body.
 
 ## BUDDY / Companion

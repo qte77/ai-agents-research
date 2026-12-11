@@ -224,7 +224,7 @@ Vendor pages read 2026-12-11. Each row says what an agent operator needs; the pa
 
 - **Shape**: a `bindings` array of blocks, each a `context` plus a keystroke-to-action map; `null` unbinds. Actions use `namespace:action` names; `command:<name>` runs a slash command.
 - **Rules worth knowing**: chords must complete within 3 seconds; `Ctrl+C`, `Ctrl+D`, `Ctrl+M`, `Ctrl+[`, `Ctrl+I`, `Ctrl+H` and Caps Lock cannot be rebound; the default `ctrl+x` chord prefix is shared by several contexts, so reclaiming a bare `ctrl+x` means unbinding every chord in every context; a misspelled modifier drops the whole binding and an unknown action name is skipped, both reported as warnings in the debug log (start with `--debug` to see them).
-- **Version-gated defaults** (documented): `chat:queueSubmit` v2.1.247, `chat:sendNow` v2.1.275, `chat:killAgents` also turns off artifact auto-replies for the session. Bare `y` and `n` are no longer default `confirm:yes` and `confirm:no` bindings from v2.1.280.
+- **Version-gated defaults** (documented): `chat:queueSubmit` v2.1.247, `chat:sendNow` v2.1.275; bare `y` and `n` are no longer default `confirm:yes` and `confirm:no` bindings from v2.1.280. Separately, `chat:killAgents` also turns off artifact auto-replies for the session.
 
 ### Corporate launcher
 
@@ -252,7 +252,7 @@ For Windows Subsystem for Linux (WSL): the Windows Desktop Code tab can run a se
 
 ### Session artifacts
 
-An artifact is a single-page HTML or Markdown page that Claude Code publishes from a session to a private claude.ai URL and updates in place; this is separate from the chat-side visuals in [CC-inline-visuals-analysis.md](CC-inline-visuals-analysis.md). The page carries no availability label beyond the plan note (Pro, Max, Ultra, Team, Enterprise).
+An artifact is a single-page HTML or Markdown page that Claude Code publishes from a session to a private claude.ai URL and updates in place; this is separate from the chat-side visuals in [CC-inline-visuals-analysis.md § Inline Visuals vs Artifacts](CC-inline-visuals-analysis.md#inline-visuals-vs-artifacts). The page carries no availability label beyond the plan note (Pro, Max, Ultra, Team, Enterprise).
 
 - **Availability** (documented): needs a claude.ai login (not an API key, gateway token or cloud-provider credential) and the Anthropic API as provider, so not Bedrock, Google Cloud's Agent Platform or Microsoft Foundry; unavailable with customer-managed encryption keys, HIPAA or Zero Data Retention organizations; off by default in the Agent SDK, `-p` runs, the GitHub Action and when `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set. Team and Enterprise owners control it, public sharing (off by default) and a separate artifact-connectors toggle.
 - **Controls**: disable with `enableArtifact: false`, `CLAUDE_CODE_DISABLE_ARTIFACT=1`, or an `Artifact` deny rule (an off set in managed settings, a `--settings` file or the environment variable cannot be turned back on by any settings file); `CLAUDE_CODE_ARTIFACT_AUTO_OPEN=0` stops the browser opening; `CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS=0` turns off one-step updates; `/artifacts` lists, attaches, opens, copies and deletes; `Ctrl+]` reopens the latest.
