@@ -81,6 +81,7 @@ that lower them, and the tools that measure them. Pointers only; see [the hub in
 | [CC-monitoring-telemetry-analysis.md § Cost attribution](../cc-native/configuration/CC-monitoring-telemetry-analysis.md#cost-attribution) | Team and cost-centre tags, per-subagent spend from `agent_id`, per-user options by billing path | cc-native |
 | [CC-usage-tooling-landscape.md § Optimization Rules](../cc-community/CC-usage-tooling-landscape.md#optimization-rules) | CodeBurn's waste-detection rules | cc-community |
 | [CC-usage-tooling-landscape.md](../cc-community/CC-usage-tooling-landscape.md) | ccusage, Claude-Code-Usage-Monitor | cc-community |
+| [CC-community-tooling-landscape.md § Session-log browsers and usage dashboards](../cc-community/CC-community-tooling-landscape.md#session-log-browsers-and-usage-dashboards) | claude-usage, a local dashboard of tokens and estimated API cost over Claude Code and Codex logs | cc-community |
 | [CC-plugin-packaging-research.md § Measure](../cc-native/plugins-ecosystem/CC-plugin-packaging-research.md#measure-token-cost-and-usage) | A plugin's token cost and usage signals: `claude plugin details`, `/usage`, OpenTelemetry plugin events and the Enterprise Analytics API | cc-native |
 
 Related hubs: [context.md](context.md), [harness.md](harness.md), [long-running.md](long-running.md), [management.md](management.md).
