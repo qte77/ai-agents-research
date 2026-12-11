@@ -25,6 +25,7 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 | [automata-agent-traces-analysis.md](../sdlc-lcm/automata-agent-traces-analysis.md) | Finite-state machines rebuilt from agent traces to predict failures and audit behaviour | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Meta-benchmarking for indirect prompt injection](../sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection) | Turning a utility benchmark into an indirect-prompt-injection suite so a defense is scored on attack success and utility cost (MetaPI, self-reported) | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Agent-security benchmarks](../sdlc-lcm/agent-evaluation-metrics-landscape.md#agent-security-benchmarks) | InjecAgent, AgentHarm and CyberSecEval with metrics, sizes and licences; AgentDojo and Cybench linked to their owner sections | sdlc-lcm |
+| [CC-plugin-packaging-research.md § Evals](../cc-native/plugins-ecosystem/CC-plugin-packaging-research.md#evals-claude-plugin-eval) | `claude plugin eval`: eval suites for a Claude Code plugin, with-and-without-plugin runs, graders and exit codes | cc-native |
 
 ## Benchmark catalogue and validity
 

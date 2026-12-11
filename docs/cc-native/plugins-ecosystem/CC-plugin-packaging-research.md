@@ -3,7 +3,7 @@ title: CC Plugin Packaging Research
 source: https://code.claude.com/docs/en/agent-sdk/plugins
 purpose: Evaluate packaging project skills, agents, and rules as a CC Plugin — including migration from repo-local configuration to a plugin-based integration.
 created: 2026-03-07
-updated: 2026-11-26
+updated: 2026-12-11
 status: research
 ---
 
@@ -296,6 +296,123 @@ shipped):
 |---|---|---|---|---|---|
 | partial [docs][cc-plugins] (project scope shares plugin *enablement* via committed `.claude/settings.json`, but "each collaborator still installs it on their own machine" — the plugin artifact itself isn't a shared store) | no [docs][cc-plugins] (plugins install per-machine into `~/.claude/plugins/`; "a cloud session... doesn't load the plugins in your local settings" — explicitly not cross-machine) | partial [docs][plugin-marketplace-ref] (`sha`/`sha256` pinning exists but is opt-in; default `ref`/`version` alone is a mutable pointer) | yes [docs][plugin-manifest-ref] (`dependencies`, `userConfig`, swappable MCP/LSP servers) | yes [docs][plugin-marketplace-ref] (git-backed marketplace sources; `renames` map tracks plugin history) | no data [docs][plugin-manifest-ref] (install/update events aren't logged with an audit trail in the docs reviewed) |
 
+## Plugin lifecycle per the vendor docs (read 2026-12-11)
+
+The vendor docs now carry dedicated pages for testing, measuring, recommending, vetting, administering and
+publishing plugins. Everything below is documented behaviour from those pages (read 2026-12-11); none of it was run
+here. Mods (plugins that run JavaScript inside Claude Code) have their own doc,
+[CC-mods-function-hooks-analysis.md](CC-mods-function-hooks-analysis.md), and are left out.
+
+### Evals: `claude plugin eval`
+
+- **Requirements**: Claude Code v2.1.269 or later, plus git 2.31 or later if git is installed
+  ([plugin evals][plugin-evals]). Every run and every model-judged grader is a real model call on the user's
+  account, so it counts against plan usage or the API bill.
+- **Suite layout**: an `evals/` directory inside the plugin. Each case is a subdirectory with a `prompt.md`
+  (frontmatter holds run limits such as `max_turns` and `allowed_tools`; the body is the prompt a user would type)
+  and one or more graders under `graders/`, with an optional `case.yaml` for workspace seeding. `claude plugin eval init`
+  has Claude write the cases interactively; `init --bare <name>` writes a blank template and is the route in CI
+  ([plugin evals][plugin-evals]).
+- **Graders**: six types. `regex`, `tool_used`, `tool_order` and `file_exists` are computed from the transcript and
+  files at no model cost; `llm` and `baseline` call a judge model. The page states there are no custom-code graders
+  ([plugin evals][plugin-evals]).
+- **Scoring**: each case runs three times with the plugin and three times without it by default, and reports `WITH`,
+  `W/OUT` and their difference `Δ`. A case passes at `--threshold` (default `1.0`). Graders that cannot pass without
+  the plugin, such as a `tool_used: Skill` check, are shown as indicators and left out of the score in two-arm runs
+  ([plugin evals][plugin-evals]). The skills doc's separate `evals/evals.json` format for single-skill iteration is
+  covered in [skills adoption](../agents-skills/CC-skills-adoption-analysis.md#1-agent-skills-open-standard-agentskillsio).
+- **Isolation**: each run is a `claude -p` child process with a temporary home and working directory, only the
+  plugin under test loaded, and personal and project configuration files absent. The page says this limits what the
+  agent under test can reach and is not a boundary against the plugin's own code; hooks and real MCP servers run as
+  the user, so scores for a plugin someone else wrote are advisory ([plugin evals][plugin-evals]).
+- **Report and CI**: a local `report.html` and a versioned `aggregate-result.json` (`schemaVersion: 1`) under
+  `evals/results/<timestamp>/`. For CI the page shows `--trust-plugin`, `--json <path>`, `--threshold`, pinned
+  `--model` and `--judge-model`, `--no-publish` and `--max-cost-usd`. Exit code 0 means the suite passed, 1 a failed
+  case or load or start error, 2 a partial run (cost ceiling hit or credential rejected), 130 interrupted and 143
+  terminated. The baseline `Δ` is reported but never changes the exit code ([plugin evals][plugin-evals]).
+- **Publishing step**: the pre-release checklist tells authors with an eval suite to run it before each release
+  ([publish][plugin-publish]).
+
+### Measure: token cost and usage
+
+- **Cost**: `claude plugin details <plugin>` prints a component inventory and a projected always-on token figure
+  (names plus `description` and `when_to_use` of skills, agents and commands, paid in every session where the plugin is
+  enabled), plus per-component always-on and on-invoke estimates. Hooks and MCP servers get no estimate; the page
+  points to `/context` for MCP tools. Counts are estimates. To lower the figure: shorten descriptions or split a large
+  plugin; re-check triggering afterwards with an eval ([measure][plugin-measure]).
+- **Shown before install**: plugins in the official marketplace show a context cost in the `/plugin` details pane,
+  highlighted at 2,000 tokens or more of always-on cost; a plugin in a private marketplace has no such section
+  ([measure][plugin-measure]).
+- **Usage**: Claude Code does not report plugin usage back to an author. Users see their own signals in `/plugin`
+  (a "Not used recently" group after at least 14 days and 10 sessions unused), `/skill-doctor`, `/doctor` and
+  `/usage`. For a fleet, the page lists OpenTelemetry events (`claude_code.plugin_installed`,
+  `plugin_loaded`, `skill_activated`, `hook_plugin_metrics`) and, on the Enterprise plan, an Analytics API endpoint
+  with per-plugin, per-day install and invocation counts ([measure][plugin-measure]). Claude Code's telemetry
+  setup is covered in [monitoring and telemetry](../configuration/CC-monitoring-telemetry-analysis.md).
+- **Redaction**: official-marketplace plugin names are reported as they are; other plugin names are redacted or
+  omitted unless `OTEL_LOG_TOOL_DETAILS=1` is set. The Analytics API reports official and community plugins by name and
+  everything else as `third-party` ([measure][plugin-measure], [security][plugin-security]).
+
+### Relevance and CLI hints: recommending a plugin
+
+- **Relevance block**: a marketplace operator adds a `relevance` object (a `topic` and `signals`) to a plugin entry
+  in `marketplace.json`. Signals are `cwd`, `cli`, `hosts`, `filesRead` and `manifestDeps`. Matching runs locally and
+  the page says nothing is reported to Anthropic or the operator. A match yields a spinner tip, a session-start
+  notice (`cwd` only) and a pin on the `/plugin` Discover tab; nothing installs automatically. Suggestions show in the
+  terminal only after an administrator lists the marketplace in managed `pluginSuggestionMarketplaces`, and for any
+  marketplace other than the official one also declares its source. Frequency is capped at one suggestion per three sessions. `claude plugin validate` checks the block
+  ([relevance][plugin-relevance]).
+- **CLI hint**: a CLI or SDK maintainer can print a one-line `<claude-code-hint v="1" type="plugin"
+  value="name@marketplace" />` tag to stderr when `CLAUDECODE` is set; Claude Code strips it from tool output and
+  shows a one-time install prompt. It applies only to a plugin in an official-named marketplace (the community
+  marketplace does not count), only in interactive local sessions with analytics on, and is limited to one prompt per
+  session and one per plugin ever ([CLI hints][plugin-cli-hints]).
+
+### Security and trust
+
+The vendor states that an installed plugin can run arbitrary code with the user's privileges. Hooks, monitors, MCP and
+LSP servers and `bin/` executables are the code paths; skills, commands and agents enter context as instructions.
+Hooks, monitors, MCP and LSP servers and processes a mod starts run outside the sandbox (calls to a plugin's MCP
+tools are still tool calls under permission rules), and auto-update can change
+reviewed files on disk ([security][plugin-security]). The page's review steps: check the marketplace source
+(`claude plugin marketplace list`), read the `/plugin` details pane, read `hooks/hooks.json`, `.mcp.json` and `bin/`
+at the source, and list contents with `claude --plugin-dir <dir> plugin details <name>`. It sorts marketplace names
+into official, community (`claude-community`, `claude-plugins-community`, `healthcare`) and third-party tiers, refuses
+official or community names whose source is outside `github.com/anthropics/`, and says the community catalog pins
+nearly every entry to a commit SHA ([security][plugin-security]).
+
+### Organization management, publishing and marketplaces
+
+- **Admin controls**: the managed-settings keys `extraKnownMarketplaces`, `enabledPlugins` (`false` blocks),
+  `strictKnownMarketplaces`, `blockedMarketplaces`, `disableSideloadFlags`, `pluginTrustMessage` and
+  `pluginSuggestionMarketplaces`, with a control matrix saying what each cannot do. Seed directories
+  (`CLAUDE_CODE_PLUGIN_SEED_DIR`, see [env vars](../configuration/CC-env-vars-reference.md)) serve containers and CI without cloning ([org][plugin-org]). The allow and block
+  list behaviour in the claude.ai admin console is already covered in
+  [skills adoption](../agents-skills/CC-skills-adoption-analysis.md#organization-plugin-marketplaces-distribution-modes-and-limits),
+  and the device-level channels in
+  [managed settings](../configuration/CC-managed-settings-fleet-analysis.md); neither is restated here.
+- **Publishing**: three routes. Send the folder or a `.zip` (no updates); list the plugin in your own
+  `.claude-plugin/marketplace.json` (published once the file is in the repository, auto-update off by default); or
+  submit to Anthropic's directory, which needs a paid claude.ai plan, and reaches Claude Code through account sync.
+  The page warns the portal applies rules the local `claude plugin validate --strict` does not check, says the
+  official marketplace does not take submissions through the directory portal, and that renaming a plugin breaks
+  existing installs unless a `renames` entry is set ([publish][plugin-publish],
+  [create a marketplace][plugin-create-marketplace]).
+- **Anthropic's marketplaces**: `claude-plugins-official` (plugins Anthropic maintains plus partner and other
+  authors' plugins; added automatically in interactive terminal sessions unless policy blocks it) and
+  `claude-community` (third-party plugins submitted to Anthropic; added by hand from
+  `anthropics/claude-plugins-community`). The older `claude-code-plugins` marketplace is deprecated
+  ([Anthropic's marketplaces][plugin-anthropic-marketplaces]). Anthropic does not review third-party marketplaces
+  (same page).
+
+### What this changes for this repo's packaging advice
+
+The Traceable cell of the rubric above says install and update events are not logged in the docs reviewed. The
+measure and security pages now document OpenTelemetry install and load events and an Enterprise-plan Analytics API
+with per-plugin install and invocation counts, so the install half of that cell is out of date for an organization
+that exports telemetry. The pages list no update event, so that half stands, and the whole cell stays accurate for a
+solo repo with no exporter. The Tier 1 and Tier 3 recommendations below are unchanged.
+
 ## Actionable Recommendation
 
 ### Immediate (Tier 1)
@@ -333,6 +450,15 @@ This is YAGNI until a second project needs these skills.
 - [Marketplace reference][plugin-marketplace-ref] — `marketplace.json` fields, `ref`/`sha`/`sha256` source pinning
 - [Host and maintain a marketplace][host-marketplace] — how installed users receive updates
 - [Plugin commands reference][plugin-cli-ref] — `claude plugin` subcommands
+- [Test plugins with evals][plugin-evals] — `claude plugin eval` suites, graders, CI exit codes (read 2026-12-11)
+- [Measure plugin cost and usage][plugin-measure] — `claude plugin details`, usage signals, telemetry events (read 2026-12-11)
+- [Recommend plugins for your org][plugin-relevance] — `relevance` block and managed allowlisting (read 2026-12-11)
+- [Recommend your plugin from your CLI][plugin-cli-hints] — `claude-code-hint` tag (read 2026-12-11)
+- [Plugin security and trust][plugin-security] — what a plugin can run, marketplace tiers, review steps (read 2026-12-11)
+- [Manage plugins for your organization][plugin-org] — managed-settings keys and control matrix (read 2026-12-11)
+- [Publish and distribute a plugin][plugin-publish] — distribution routes and release checklist (read 2026-12-11)
+- [Create a marketplace][plugin-create-marketplace] — `marketplace.json` walkthrough (read 2026-12-11)
+- [Anthropic's marketplaces][plugin-anthropic-marketplaces] — official and community marketplaces (read 2026-12-11)
 
 [sdk-plugins]: https://code.claude.com/docs/en/agent-sdk/plugins
 [cc-plugins]: https://code.claude.com/docs/en/plugins
@@ -341,6 +467,15 @@ This is YAGNI until a second project needs these skills.
 [skill-dev]: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/plugin-dev/skills/skill-development
 [host-marketplace]: https://code.claude.com/docs/en/plugins/host-marketplace
 [plugin-cli-ref]: https://code.claude.com/docs/en/plugins/cli-reference
+[plugin-evals]: https://code.claude.com/docs/en/plugin-evals
+[plugin-measure]: https://code.claude.com/docs/en/plugins/measure
+[plugin-relevance]: https://code.claude.com/docs/en/plugins/relevance
+[plugin-cli-hints]: https://code.claude.com/docs/en/plugins/cli-hints
+[plugin-security]: https://code.claude.com/docs/en/plugins/security
+[plugin-org]: https://code.claude.com/docs/en/plugins/org
+[plugin-publish]: https://code.claude.com/docs/en/plugins/publish
+[plugin-create-marketplace]: https://code.claude.com/docs/en/plugins/create-marketplace
+[plugin-anthropic-marketplaces]: https://code.claude.com/docs/en/plugins/anthropic-marketplaces
 [cc-mem]: https://code.claude.com/docs/en/memory
 [plugin-manifest-ref]: https://code.claude.com/docs/en/plugins/manifest-reference
 [plugin-marketplace-ref]: https://code.claude.com/docs/en/plugins/marketplace-reference
