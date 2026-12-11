@@ -1,13 +1,13 @@
 ---
 title: opencode Analysis
-source: https://github.com/sst/opencode
+source: https://github.com/anomalyco/opencode
 purpose: Analysis of opencode as a provider-agnostic, open-source terminal coding agent with TUI, desktop, and headless modes.
 created: 2026-06-16
-updated: 2026-11-28
+updated: 2026-12-11
 status: trial
 ---
 
-**Details:** **License**: MIT | **Latest release**: v1.19.6 (2026-11-17) | **Stars**: ~229 k (anomalyco/opencode, checked 2026-11-26). Also runs on or integrates with: `terminal`, `desktop`, `ide`, `web`, `headless`.
+**Details:** **License**: MIT | **Latest release**: v2.5.1 (2026-12-09) | **Stars**: ~232 k (anomalyco/opencode, checked 2026-12-11). Also runs on or integrates with: `terminal`, `desktop`, `ide`, `web`, `headless`.
 
 ## What It Is
 
@@ -87,7 +87,9 @@ Configuration merges from multiple layers (project `opencode.json`, global
 `.well-known/opencode`). Key knobs: `model`, `small_model`, `tools`
 (enable/disable write/bash per agent), `permission` (approval granularity),
 `snapshot` (file-change tracking, on by default), `mcp`, `keybinds`, and
-`autoupdate`.
+`autoupdate`. These are the V1 names; the V2 docs rename several keys, for example
+`permission` became `permissions` and MCP servers moved under `mcp.servers`
+([migration guide][oc-migrate], read 2026-12-11).
 
 Project context is seeded via an `AGENTS.md` file (created on
 `opencode init`) that describes repo structure and coding conventions —
@@ -116,8 +118,8 @@ See the [Cross-Harness Matrix](../../cc-native/agents-skills/CC-agentic-harness-
 
 ## Adoption Decision
 
-**Trial** — opencode is real, active, and already at significant scale (~229 k
-stars, v1.19.6 in November 2026). The MIT license, 200+ provider support, and full
+**Trial** — opencode is real, active, and already at significant scale (~232 k
+stars, v2.5.1 in December 2026). The MIT license, 200+ provider support, and full
 headless mode make it immediately deployable without a vendor subscription.
 Two concerns prevent **Adopt** today:
 
@@ -143,25 +145,27 @@ ready to trial. Gate full adoption on desktop GA and production mileage reports.
 
 | Source | Content |
 |---|---|
-| [anomalyco/opencode GitHub repo][gh-repo] | License (MIT), star count (~229 k), v1.19.6 release date, install methods; accessed 2026-06-16 |
+| [anomalyco/opencode GitHub repo][gh-repo] | License (MIT), star count (~232 k), v2.5.1 release date, install methods; accessed 2026-06-16, star count and release rechecked 2026-12-11 |
 | [opencode.ai home][home] | Product overview, desktop status, 200+ providers claim; checked 2026-11-26 |
 | [opencode.ai/docs][docs] | TUI features, plan mode, /undo, /share, AGENTS.md, image input; accessed 2026-06-16 |
 | [opencode.ai/docs/providers][providers-doc] | Full provider list, Zen/Go tiers, /connect + /models workflow; accessed 2026-06-16 |
 | [opencode.ai/docs/config][config-doc] | Configuration layers, MCP key, tool/permission/snapshot options; accessed 2026-06-16 |
 | [opencode.ai/docs/mcp-servers][mcp-doc] | Local/remote MCP, OAuth, token budget warning; accessed 2026-06-16 |
 | [opencode.ai/docs/cli][cli-doc] | `opencode run`, `serve`, `web`, `attach`, `--format json`; accessed 2026-06-16 |
-| [GitHub release v1.19.6][release] | Latest release, 2026-11-17 |
+| [GitHub release v2.5.1][release] | Latest release, 2026-12-09 |
+| [V1 to V2 migration guide][oc-migrate] | V2 config key renames |
 | [GitHub Copilot CLI analysis][gh-copilot-cli] | Proprietary peer comparison |
 | [anomalyco/rune][rune] | README, PLAN.md, LICENSE (MIT), no releases; `gh api` 2026-11-09 |
 
-[gh-repo]: https://github.com/sst/opencode
+[gh-repo]: https://github.com/anomalyco/opencode
 [home]: https://opencode.ai/
 [docs]: https://opencode.ai/docs
 [providers-doc]: https://opencode.ai/docs/providers
 [config-doc]: https://opencode.ai/docs/config
 [mcp-doc]: https://opencode.ai/docs/mcp-servers
 [cli-doc]: https://opencode.ai/docs/cli
-[release]: https://github.com/sst/opencode/releases/tag/v1.19.6
+[release]: https://github.com/anomalyco/opencode/releases/tag/v2.5.1
+[oc-migrate]: https://opencode.ai/docs/migrate-v1/
 [models-dev]: https://models.dev
 [sst]: https://sst.dev
 [gh-copilot-cli]: ../agents/github-copilot-cli-analysis.md

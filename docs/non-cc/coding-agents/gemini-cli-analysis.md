@@ -3,7 +3,7 @@ title: Gemini CLI Analysis
 source: https://github.com/google-gemini/gemini-cli
 purpose: Analysis of Gemini CLI as Google's open-source terminal AI agent, now deprecated for non-enterprise users.
 created: 2026-06-16
-updated: 2026-11-28
+updated: 2026-12-11
 status: hold
 ---
 
@@ -39,8 +39,8 @@ other docs use the union of the three lists (free or individual, AI Pro, AI Ultr
 Google One). All three give 2026-06-18. The FAQ adds a separate deprecation schedule
 for Standard/Enterprise that the maintainer post does not mention.
 
-The Apache 2.0 repository remains public (not archived, latest release v0.71.1 on
-2026-11-24, per the GitHub API on 2026-11-26), but without Google's backend serving requests, it is not independently operable by
+The Apache 2.0 repository remains public (not archived, latest release v0.73.0 on
+2026-12-08, per the GitHub API on 2026-12-11), but without Google's backend serving requests, it is not independently operable by
 community users.
 
 ## How It Works
@@ -151,7 +151,7 @@ guarantees for paying users.
   sandbox and headless use: see [antigravity-analysis.md](antigravity-analysis.md#antigravity-cli-agy-first-party-docs-checked-2026-11-18)); no source or licence file is published in its repo
 - For Google-ecosystem organizations with Gemini Code Assist Standard/Enterprise
   licenses, Google documents continued access on a separate deprecation schedule
-  ([FAQs][gcfa-faqs]); no end date seen in the excerpt read. Latest release v0.71.1 as of 2026-11-26
+  ([FAQs][gcfa-faqs]); no end date seen in the excerpt read. Latest release v0.73.0 as of 2026-12-11
 
 ## Sources
 
