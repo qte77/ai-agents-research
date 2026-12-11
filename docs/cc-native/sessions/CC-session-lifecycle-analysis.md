@@ -2,7 +2,7 @@
 title: CC Session Lifecycle — Naming, Persistence, and /rename Bugs
 purpose: Analysis of session creation, naming, persistence, /resume discovery, and known /rename bugs with reproduction evidence.
 created: 2026-03-27
-updated: 2026-11-26
+updated: 2026-12-11
 status: research
 ---
 
@@ -160,6 +160,25 @@ claude purge --all
 
 Source: [.claude directory docs][claude-directory]; introduced in v2.1.126 (unverified), renamed in v2.1.288
 
+## Agent SDK Sessions, Session Storage and File Checkpointing (read 2026-12-11)
+
+The Agent SDK (TypeScript and Python; each page below documents both and marks the differences) uses the same JSONL transcripts as the CLI. What an SDK user needs on top of the lifecycle above:
+
+- **What a session holds.** The conversation, not the filesystem ([sdk-sessions]). Continue, resume by ID and fork all start from stored history; a fork copies history only, not files. The ID comes from the `session_id` on the result message (TypeScript also on the init system message). Transcripts sit under `~/.claude/projects/<encoded-cwd>/` (or `$CLAUDE_CONFIG_DIR/projects/`), so a resume needs the same machine and a matching working directory; v2.1.223 widened the lookup across directories on one machine. Cross-host options are a `SessionStore`, moving the file, or passing results into a fresh session.
+- **Not persisting.** `persistSession: false` is TypeScript only; in Python, `CLAUDE_CODE_SKIP_PROMPT_HISTORY` in `env` suppresses transcript writes. Resuming after `error_max_turns` or `error_max_budget_usd` with a higher limit is the documented recovery.
+- **`SessionStore` adapter** ([sdk-session-storage]). `append` and `load` are required; `listSessions`, `listSessionSummaries`, `delete` and `listSubkeys` are optional. Keys are `{ projectKey, sessionId, subpath? }`, with subagent transcripts under `subagents/agent-<id>`. `InMemorySessionStore` is for dev and test; the S3, Redis and Postgres adapters are reference examples in the SDK repos, not published packages. A conformance suite exists (`runSessionStoreConformance`, TypeScript SDK v0.3.345 or later).
+- **Store gotchas.** The subprocess writes locally first and the SDK mirrors to the store; a run resumed from the store deletes its local copy at the end, so the store becomes the only durable copy. Mirror writes are best effort (three attempts, then a `mirror_error` system message and a dropped batch), and entries dedupe by `uuid`. `persistSession: false` and file checkpointing both throw at start-up when combined with a store. A resume from the store seeds a temporary config directory: TypeScript copies credentials, `.claude.json` and user settings; Python copies only credentials and `.claude.json`, so an `apiKeyHelper` in user settings fails there. The SDK never deletes store data; local transcripts follow `cleanupPeriodDays`.
+- **File checkpointing** ([sdk-file-checkpointing]). Opt in with `enableFileCheckpointing` / `enable_file_checkpointing` plus the `replay-user-messages` extra argument to receive checkpoint UUIDs; each prompt that starts a turn is a checkpoint. `rewindFiles()` restores files only, not the conversation, and must be called from inside the loop after resuming. It tracks Write, Edit and NotebookEdit; Bash-made changes, subagent edits, directory operations and files outside the local machine are not undone. Symlink handling (`skippedLinks`) needs Claude Code v2.1.216 or later. The environment variable for the CLI route is owned by [CC-env-vars-reference.md](../configuration/CC-env-vars-reference.md).
+
+## Agent SDK Custom Tools, Tool Search, Observability and Secure Deployment (read 2026-12-11)
+
+Placed here because [CC-managed-agents-analysis.md](../agents-skills/CC-managed-agents-analysis.md) covers a hosted API, not the local SDK harness. Both languages are documented unless marked.
+
+- **Custom tools** ([sdk-custom-tools]). In-process Model Context Protocol (MCP) servers built with `tool()` (Zod) or `@tool` and passed via `mcpServers`; names are `mcp__{server}__{tool}`. Annotations (`readOnlyHint`, `destructiveHint`, ...) are metadata only, except that `readOnlyHint` permits parallel calls. `permission_policy` (`always_ask` or `always_deny`) is TypeScript only, v0.3.301 or later. `structuredContent` is TypeScript only; Python forwards only `content` and `is_error`, and drops audio and binary resources. The `tools` option controls availability and `allowedTools` controls permission.
+- **Tool search** ([sdk-tool-search]). On by default and defers SDK MCP tools; TypeScript `alwaysLoad: true` opts a tool out. `ENABLE_TOOL_SEARCH` takes true, false, `auto` or `auto:N` (the variable itself is listed in [CC-env-vars-reference.md](../configuration/CC-env-vars-reference.md)). It falls back to loading everything on models before Opus 4 / Sonnet 4, on Microsoft Foundry, and on Google Cloud Agent Platform models older than 4.5; gateways via `ANTHROPIC_BASE_URL` disabled it before v2.1.304. The page's numbers (50 tools costing 10-20K tokens, accuracy dropping past 30-50 tools, up to five tools per search, a 10,000-tool catalogue) are the vendor's own claims, not measured here.
+- **Observability** ([sdk-observability]). The SDK emits no telemetry itself; the child CLI process exports OpenTelemetry, configured through the process environment or `options.env` (TypeScript replaces the environment, so spread `process.env`; Python merges). Traces need `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1` and are labelled beta; the `console` exporter breaks the SDK's stdout channel; export failures are silent unless `CLAUDE_CODE_OTEL_DIAG_STDERR=1` (v2.1.179). Span, metric and event names, and the content opt-ins (`OTEL_LOG_USER_PROMPTS`, `OTEL_LOG_TOOL_CONTENT`, `OTEL_LOG_RAW_API_BODIES`), are owned by [CC-monitoring-telemetry-analysis.md](../configuration/CC-monitoring-telemetry-analysis.md), which also covers subagent span nesting and `TRACEPARENT` propagation; the SDK page adds the `options.env` handling and the silent-failure switch above.
+- **Secure deployment** ([sdk-secure-deployment]). Threat model is prompt injection plus model error, answered with isolation (sandbox runtime, hardened containers, gVisor, Firecracker-style VMs), a network proxy that injects credentials outside the agent's reach, and read-only mounts that exclude credential files. Platform comparison and sandbox internals are owned by [CC-sandbox-platforms-landscape.md](../sandboxing/CC-sandbox-platforms-landscape.md) and [CC-sandboxing-analysis.md](../sandboxing/CC-sandboxing-analysis.md). Page-specific points: the sandbox runtime does no TLS inspection, so traffic can potentially use domain fronting or similar techniques to get past its domain filtering; `ANTHROPIC_BASE_URL` covers sampling traffic only while `HTTP_PROXY` / `HTTPS_PROXY` cover tunnels; and Node's `fetch()` ignores proxy variables unless `NODE_USE_ENV_PROXY=1` (Node 24 or later).
+
 ## Cross-References
 
 - [CC-session-cost-analysis.md](CC-session-cost-analysis.md) — JSONL structure, usage fields, cost extraction
@@ -183,6 +202,8 @@ Source: [.claude directory docs][claude-directory]; introduced in v2.1.126 (unve
 | CC 2.1.83, session `ea0fa2d5`, Codespaces, 2026-03-27 | Slug-not-updated reproduction |
 | [CC .claude directory][claude-directory] | Application data paths and cleanup rules |
 | Opus 4.6, 2026-04-13 | `cwd` field, path migration, session index lifecycle observations |
+| [SDK sessions][sdk-sessions], [session storage][sdk-session-storage], [file checkpointing][sdk-file-checkpointing] | Resume, fork, `SessionStore`, rewind limits (read 2026-12-11) |
+| [SDK custom tools][sdk-custom-tools], [tool search][sdk-tool-search], [observability][sdk-observability], [secure deployment][sdk-secure-deployment] | In-process tools, deferral, OpenTelemetry export, isolation (read 2026-12-11) |
 
 [commands]: https://code.claude.com/docs/en/commands
 [claude-directory]: https://code.claude.com/docs/en/claude-directory#application-data
@@ -193,3 +214,10 @@ Source: [.claude directory docs][claude-directory]; introduced in v2.1.126 (unve
 [gh-37083]: https://github.com/anthropics/claude-code/issues/37083
 [gh-27195]: https://github.com/anthropics/claude-code/issues/27195
 [gh-34360]: https://github.com/anthropics/claude-code/issues/34360
+[sdk-sessions]: https://code.claude.com/docs/en/agent-sdk/sessions
+[sdk-session-storage]: https://code.claude.com/docs/en/agent-sdk/session-storage
+[sdk-file-checkpointing]: https://code.claude.com/docs/en/agent-sdk/file-checkpointing
+[sdk-custom-tools]: https://code.claude.com/docs/en/agent-sdk/custom-tools
+[sdk-tool-search]: https://code.claude.com/docs/en/agent-sdk/tool-search
+[sdk-observability]: https://code.claude.com/docs/en/agent-sdk/observability
+[sdk-secure-deployment]: https://code.claude.com/docs/en/agent-sdk/secure-deployment
