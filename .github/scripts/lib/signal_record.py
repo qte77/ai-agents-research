@@ -31,7 +31,8 @@ def _check(key: str, value: object, spec: dict) -> list[str]:
         problems.append(f"{key}: empty")
     if spec.get("format") == "date" and not _is_date(value):
         problems.append(f"{key}: not a YYYY-MM-DD date: {value!r}")
-    if "pattern" in spec and not re.search(spec["pattern"], value):
+    # Reason: Python's $ also matches before a final "\n"; ECMA-262's $, which JSON Schema uses, does not.
+    if "pattern" in spec and (value.endswith("\n") or not re.search(spec["pattern"], value)):
         problems.append(f"{key}: does not match {spec['pattern']}: {value!r}")
     return problems
 

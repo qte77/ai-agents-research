@@ -1,5 +1,6 @@
 """Signal records: one dated, sourced observation that an entity took up a concept (plan 0023 N286)."""
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -40,6 +41,17 @@ class SchemaFileTests(unittest.TestCase):
             used = set(spec) - {"description"}
             self.assertTrue(used <= sr.ENFORCED, f"{key}: {sorted(used - sr.ENFORCED)}")
 
+    def test_schema_uses_no_top_level_keyword_the_validator_ignores(self):
+        allowed = {"$schema", "$id", "title", "description", "type", "additionalProperties", "required", "properties"}
+        self.assertTrue(set(SCHEMA) <= allowed, sorted(set(SCHEMA) - allowed))
+
+    def test_typed_properties_are_strings_with_date_as_only_format(self):
+        # Reason: _check handles string values only, and "date" is the only format it knows.
+        for key, spec in SCHEMA["properties"].items():
+            with self.subTest(key=key):
+                self.assertEqual(spec.get("type", "string"), "string")
+                self.assertIn(spec.get("format", "date"), {"date"})
+
 
 class ValidateTests(unittest.TestCase):
     def test_good_record_has_no_problems(self):
@@ -77,6 +89,14 @@ class ValidateTests(unittest.TestCase):
             with self.subTest(bad=bad):
                 self.assertTrue(any("doc" in p for p in sr.validate(good() | {"doc": bad}, SCHEMA)))
 
+    def test_pattern_rejects_trailing_newline(self):
+        # Reason: Python's $ also matches before a final newline; the schema's ECMA-262 $ does not.
+        for key in ("source", "doc"):
+            with self.subTest(key=key):
+                rec = good()
+                rec[key] += "\n"
+                self.assertTrue(any(key in p for p in sr.validate(rec, SCHEMA)))
+
     def test_non_object_record(self):
         self.assertTrue(sr.validate(["not", "a", "record"], SCHEMA))
 
@@ -96,6 +116,20 @@ class ExampleTests(unittest.TestCase):
     def test_example_doc_paths_exist(self):
         for rec in EXAMPLE:
             self.assertTrue((ROOT / rec["doc"].split("#")[0]).is_file(), rec["doc"])
+
+    def test_example_doc_anchors_are_headings(self):
+        for rec in EXAMPLE:
+            path, _, anchor = rec["doc"].partition("#")
+            if not anchor:
+                continue
+            with self.subTest(doc=rec["doc"]):
+                text = (ROOT / path).read_text(encoding="utf-8")
+                slugs = {
+                    re.sub(r"[^\w\- ]", "", line.lstrip("#").strip().lower()).replace(" ", "-")
+                    for line in text.splitlines()
+                    if line.startswith("#")
+                }
+                self.assertIn(anchor, slugs)
 
 
 if __name__ == "__main__":

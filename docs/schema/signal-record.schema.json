@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Signal record",
-  "description": "One dated, sourced observation that an entity (a product, vendor or project) took up, launched or dropped a concept. Several records with one concept and distinct entities make a convergence. Checked by validate in .github/scripts/lib/signal_record.py; the worked example is signal-record.example.json. Read in plan 0023 N286 against qte77/agentic-signal-to-concept at ebbca8d: that repo takes a free-form markdown scope.md and writes markdown findings, so there is no structured input format to match; a record can seed a scope.md by hand.",
+  "description": "One dated, sourced observation that an entity (a product, vendor or project) took up, launched or dropped a concept. Several records with one concept and distinct entities make a convergence. Checked by validate in .github/scripts/lib/signal_record.py; the worked example is signal-record.example.json. Read in plan 0023 N286 against qte77/agentic-signal-to-concept at ebbca8d: that repo takes a scope.md filled in from a markdown template and writes markdown findings, so there is no structured input format to match; a record can seed a scope.md by hand.",
   "type": "object",
   "required": ["date", "source", "entity", "concept", "kind", "evidence", "doc"],
   "additionalProperties": false,
