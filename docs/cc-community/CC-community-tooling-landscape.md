@@ -278,8 +278,8 @@ A Python CLI that turns Claude Code session files (JSON or JSONL) into paginated
 
 ## Session-log browsers and usage dashboards
 
-Three more tools read the same on-disk session files as [claude-code-transcripts](#claude-code-transcripts-simonw)
-and pass the pruning rule (all figures from `gh api` and each README, read 2026-12-11). Their files come from the
+Three more tools read Claude Code's on-disk session files, as [claude-code-transcripts](#claude-code-transcripts-simonw) does
+(whether each parses the current release's format was not tested), and pass the pruning rule (all figures from `gh api` and each README, read 2026-12-11). Their files come from the
 format in [CC-1x-session-schema.md](../cc-native/sessions/CC-1x-session-schema.md), which is not a documented
 interface. Retention of the source files is set by `cleanupPeriodDays`
 ([CC-session-cost-analysis.md](../cc-native/sessions/CC-session-cost-analysis.md)); a viewer cannot show what was already
@@ -531,7 +531,7 @@ Cross-ref: [CC-extended-context-analysis.md](../cc-native/context-memory/CC-exte
 
 ## Not included
 
-Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-21).
+Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (alive, adopted or proven; checked 2026-11-21, later rows on the date in their Date column).
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
