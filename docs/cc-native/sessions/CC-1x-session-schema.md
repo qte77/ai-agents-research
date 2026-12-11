@@ -2,7 +2,7 @@
 title: CC 1.x Session Artifact Schema
 purpose: Reference for the CC 1.x session JSONL wire format -- directory layout, event type catalog, and field reference -- for downstream consumers such as polyforge learnings-sync.sh and cc-meta bigpicture.
 created: 2026-04-23
-updated: 2026-11-26
+updated: 2026-12-11
 status: research
 ---
 
@@ -312,6 +312,7 @@ Source: [CC-binary-architecture.md](../configuration/CC-binary-architecture.md).
 - [CC-session-lifecycle-analysis.md](CC-session-lifecycle-analysis.md) -- session naming, `/rename` bugs, path migration risk, `cleanupPeriodDays`
 - [CC-session-cost-analysis.md](CC-session-cost-analysis.md) -- cost extraction from `message.usage`
 - [CC-subagent-session-artifacts.md](CC-subagent-session-artifacts.md) -- subagent worktrees, `meta.json`, sidechain transcripts
+- [CC-community-tooling-landscape.md § claude-code-transcripts](../../cc-community/CC-community-tooling-landscape.md#claude-code-transcripts-simonw) -- community CLI that renders these JSONL files as HTML
 - [CC-binary-architecture.md](../configuration/CC-binary-architecture.md) -- full `~/.claude/` directory map
 
 ## Sources

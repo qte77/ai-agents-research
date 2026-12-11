@@ -2,7 +2,7 @@
 title: CC First-Party Documentation Index
 purpose: Canonical Anthropic URLs for CC, Agent SDK, Anthropic SDK, API, best practices, and the help center.
 created: 2026-03-28
-updated: 2026-11-29
+updated: 2026-12-11
 status: reference
 ---
 
@@ -41,6 +41,19 @@ status: reference
 | Chrome extension | <https://code.claude.com/docs/en/chrome> |
 | Docs map (LLM sitemap; auto-generated, not listed in `llms.txt`) | <https://code.claude.com/docs/en/claude_code_docs_map.md> |
 | LLMs.txt | <https://code.claude.com/docs/llms.txt> |
+| Claude Ship (GitHub PR agents) | <https://code.claude.com/docs/en/claude-ship>; [Claude Approvals](https://code.claude.com/docs/en/approvals), [PR Steward](https://code.claude.com/docs/en/pr-steward), [`/ship` and `/steward`](https://code.claude.com/docs/en/ship-command) |
+| Projects (coordinate ongoing work) | <https://code.claude.com/docs/en/claude-projects> |
+| Launch sessions from links | <https://code.claude.com/docs/en/deep-links> |
+| Keyboard shortcuts (keybindings) | <https://code.claude.com/docs/en/keybindings> |
+| Corporate launcher | <https://code.claude.com/docs/en/corporate-launcher> |
+| Desktop on Linux (beta per page title, read 2026-12-11) | <https://code.claude.com/docs/en/desktop-linux>; [Desktop in WSL](https://code.claude.com/docs/en/desktop-wsl) |
+| Share a cloud or Remote Control session | <https://code.claude.com/docs/en/share-sessions> |
+| Share session output as artifacts | <https://code.claude.com/docs/en/artifacts> |
+| Self-hosted environments | <https://code.claude.com/docs/en/self-hosted-environments-quickstart>; [reference](https://code.claude.com/docs/en/self-hosted-environments-reference) |
+| Managed MCP (organization access control) | <https://code.claude.com/docs/en/managed-mcp> |
+| Claude Security plugin (vulnerability scan) | <https://code.claude.com/docs/en/claude-security> |
+| Plugin lifecycle | <https://code.claude.com/docs/en/plugin-evals>; [measure](https://code.claude.com/docs/en/plugins/measure), [relevance](https://code.claude.com/docs/en/plugins/relevance), [security and trust](https://code.claude.com/docs/en/plugins/security), [organization](https://code.claude.com/docs/en/plugins/org) |
+| Error reference | <https://code.claude.com/docs/en/errors> |
 
 ## Agent SDK (code.claude.com)
 
@@ -54,6 +67,12 @@ status: reference
 | Subagents | <https://code.claude.com/docs/en/agent-sdk/subagents> |
 | Skills | <https://code.claude.com/docs/en/agent-sdk/skills> |
 | Hosting | <https://code.claude.com/docs/en/agent-sdk/hosting> |
+| Sessions | <https://code.claude.com/docs/en/agent-sdk/sessions>; [external session storage](https://code.claude.com/docs/en/agent-sdk/session-storage) |
+| File checkpointing (rewind file changes) | <https://code.claude.com/docs/en/agent-sdk/file-checkpointing> |
+| Permissions | <https://code.claude.com/docs/en/agent-sdk/permissions>; [approvals and user input](https://code.claude.com/docs/en/agent-sdk/user-input) |
+| Custom tools | <https://code.claude.com/docs/en/agent-sdk/custom-tools>; [tool search](https://code.claude.com/docs/en/agent-sdk/tool-search) |
+| Observability (OpenTelemetry) | <https://code.claude.com/docs/en/agent-sdk/observability> |
+| Secure deployment | <https://code.claude.com/docs/en/agent-sdk/secure-deployment> |
 
 ## Anthropic SDK (API client)
 
