@@ -2,7 +2,7 @@
 title: CC CLI Reference
 purpose: Single canonical reference for all claude CLI flags, subcommands, and constraints. Other docs cross-ref here for flag definitions.
 created: 2026-04-13
-updated: 2026-11-26
+updated: 2026-12-11
 status: adopt
 ---
 
@@ -202,6 +202,65 @@ Source: [cli-ref][cli-ref]; [sessions guide][sessions-doc], "What a resumed sess
 |---|---|---|---|
 | `--file` | Download file resources at startup. Format: `file_id:relative_path` | Repeatable; not in the current CLI reference flag table (checked 2026-11-26) (unverified) | [cli-ref][cli-ref] |
 
+## Launch and Customization Surfaces
+
+Vendor pages read 2026-12-11. Each row says what an agent operator needs; the page owns the detail.
+
+| Surface | What it does | Status label on the page | Source |
+|---|---|---|---|
+| Deep links | `claude-cli://open` opens a new terminal in a working directory with a prefilled prompt (not sent until Enter) | none | [deep-links][deep-links] |
+| Keybindings | `~/.claude/keybindings.json`, edited via `/keybindings`, hot-reloaded | none | [keybindings][keybindings] |
+| Corporate launcher | `CLAUDE_CODE_PROCESS_WRAPPER` or `processWrapper` routes self-spawned processes through a required launcher | none | [corporate-launcher][corporate-launcher] |
+| Projects | One coordinating conversation that starts parallel cloud sessions ("threads") sharing repositories, instructions and memory | public beta (Pro, Max, Ultra, Team, Enterprise), gradual rollout on Pro, Max, Ultra | [claude-projects][claude-projects] |
+
+### Deep links
+
+- **Parameters**: `q` (prefill, URL-encoded, at most 5,000 characters), `cwd` (absolute path; UNC and network paths, `..` segments and invisible or bidirectional control characters are rejected) and `repo` (GitHub `owner/name`, resolved to a local clone Claude Code has already seen, else the home directory). `cwd` wins when both are given. The link never changes the checked-out branch.
+- **Safety**: a launched session shows a `Prompt from an external link` warning until the prompt is sent or cleared; prompts over 1,000 characters add a character count. Permission rules, `CLAUDE.md` and trust prompts apply as in any session.
+- **Registration**: the handler is written to user-level locations only, and only after something is sent in an interactive session (starting one is not enough) or agent view starts in a trusted folder. `disableDeepLinkRegistration: "disable"` in `settings.json` prevents registration; it does not remove an already registered handler, and it covers `claude-cli://` only. Opening a link from a Linux shell needs `xdg-open` (package `xdg-utils`, often missing in containers and WSL).
+- **Gaps**: GitHub-rendered Markdown strips the scheme, so links there must go in a code block. A deep-link session starts outside any corporate launcher (see below). VS Code (`vscode://anthropic.claude-code/open`) and Desktop (`claude://`) have their own handlers (documented).
+
+### Keybindings
+
+- **Shape**: a `bindings` array of blocks, each a `context` plus a keystroke-to-action map; `null` unbinds. Actions use `namespace:action` names; `command:<name>` runs a slash command.
+- **Rules worth knowing**: chords must complete within 3 seconds; `Ctrl+C`, `Ctrl+D`, `Ctrl+M`, `Ctrl+[`, `Ctrl+I`, `Ctrl+H` and Caps Lock cannot be rebound; the default `ctrl+x` chord prefix is shared by several contexts, so reclaiming a bare `ctrl+x` means unbinding every chord in every context; a misspelled modifier drops the whole binding and an unknown action name is skipped, both reported as warnings in the debug log (start with `--debug` to see them).
+- **Version-gated defaults** (documented): `chat:queueSubmit` v2.1.247, `chat:sendNow` v2.1.275; bare `y` and `n` are no longer default `confirm:yes` and `confirm:no` bindings from v2.1.280. Separately, `chat:killAgents` also turns off artifact auto-replies for the session.
+
+### Corporate launcher
+
+- **Mechanism**: `CLAUDE_CODE_PROCESS_WRAPPER` (v2.1.208 or later) or the `processWrapper` setting (v2.1.210 or later; the variable wins) points at an absolute-path executable that ends in `exec "$@"`. It wraps the background service, every agent view session, update relaunches, Remote Control sessions and tmux or iTerm2 agent-team panes (the last two from v2.1.210).
+- **Placement**: set it in an `env` block or key in user or managed settings; managed settings override shell exports, and project or local settings are ignored with a debug-log warning. Restart with `claude daemon stop --any`; verify with `/status` (Self-exec entry) or `claude daemon status`.
+- **Not covered**: sessions started by hand in a terminal, deep-link sessions, `--worktree` with `--tmux`, the Claude in Chrome native-messaging host, and all of Windows (the variable is ignored there and processes run unwrapped).
+- **Contract**: pass inherited environment through unchanged, reach `exec` within about three seconds, print nothing before it, do not read standard input. When the launcher is unusable Claude Code refuses to start the process rather than run it unwrapped. The vendor error entries are indexed in [CC-error-messages-reference.md](../sessions/CC-error-messages-reference.md#claude-code-runtime-error-reference-first-party).
+- **Not the same as** `CLAUDE_CODE_SHELL_PREFIX`, which wraps Bash tool calls, hooks and stdio MCP servers as one quoted string.
+
+### Projects
+
+Documented as public beta (read 2026-12-11). A project is a coordinator conversation plus cloud-session threads; threads start with project instructions (up to 16,000 characters) and project memory (a `MEMORY.md` index, separate from local auto memory), plus each repository's `CLAUDE.md`, but not the repositories' `.mcp.json` servers or `.claude/settings.json` hooks, permission rules and `env`. A thread can be run on your own computer through Remote Control instead. Projects draw on plan usage faster than one session, and threads watching a pull request wake on CI failures. Code work needs github.com repositories with the Claude GitHub App installed. For the underlying cloud-session and Remote Control mechanics see [CC-remote-control-analysis.md](../ci-remote/CC-remote-control-analysis.md).
+
+## Surfaces
+
+Vendor pages read 2026-12-11.
+
+### Claude Desktop on Linux (beta)
+
+The page title says beta. It gives Chat, Cowork and Claude Code in the desktop app, on Ubuntu 22.04 or later and Debian 12 or later, x86_64 or arm64 (other Debian derivatives untested; Fedora, RHEL and Arch are unsupported, so use the CLI there). Install is the `claude-desktop` package from Anthropic's apt repository; the app does not self-update, so updates arrive with `apt upgrade`. Cowork runs tasks in a QEMU and KVM virtual machine and needs hardware virtualization, `/dev/kvm` and `/dev/vhost-vsock` access (join the `kvm` group), checked once at launch. Not yet available: Computer Use; the Quick Entry hotkey works on X11 and needs the GlobalShortcuts portal on native Wayland. Sign-in is stored in the desktop keyring, so a missing or locked keyring means signing in on every launch. Running as root is refused without `--no-sandbox`.
+
+### Claude Code Desktop in WSL
+
+For Windows Subsystem for Linux (WSL): the Windows Desktop Code tab can run a session inside a WSL 2 distribution (WSL 1 unsupported; `git` needed inside the distribution). The Claude Code process, tools and git all run in the distribution, which avoids slow network-filesystem access and broken file watching for repositories that live there. Trust is granted per distribution and folder. Documented limits: plugins are unavailable, files can be viewed but not edited in the file pane, attachments may be image-only, and the integrated terminal and connectors may be missing (the terminal stays unavailable with a third-party provider; connectors work with one from Desktop v7.37095.0). Managed devices may block WSL sessions.
+
+### Session artifacts
+
+An artifact is a single-page HTML or Markdown page that Claude Code publishes from a session to a private claude.ai URL and updates in place; this is separate from the chat-side visuals in [CC-inline-visuals-analysis.md § Inline Visuals vs Artifacts](CC-inline-visuals-analysis.md#inline-visuals-vs-artifacts). The page carries no availability label beyond the plan note (Pro, Max, Ultra, Team, Enterprise).
+
+- **Availability** (documented): needs a claude.ai login (not an API key, gateway token or cloud-provider credential) and the Anthropic API as provider, so not Bedrock, Google Cloud's Agent Platform or Microsoft Foundry; unavailable with customer-managed encryption keys, HIPAA or Zero Data Retention organizations; off by default in the Agent SDK, `-p` runs, the GitHub Action and when `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` is set. Team and Enterprise owners control it, public sharing (off by default) and a separate artifact-connectors toggle.
+- **Controls**: disable with `enableArtifact: false`, `CLAUDE_CODE_DISABLE_ARTIFACT=1`, or an `Artifact` deny rule (an off set in managed settings, a `--settings` file or the environment variable cannot be turned back on by any settings file); `CLAUDE_CODE_ARTIFACT_AUTO_OPEN=0` stops the browser opening; `CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS=0` turns off one-step updates; `/artifacts` lists, attaches, opens, copies and deletes; `Ctrl+]` reopens the latest.
+- **Permission behaviour**: a publish prompted by your own typed prompt can skip approval, but plan mode, declared runtime capabilities (connector calls, file downloads), publicly shared artifacts, scheduled-task turns and unreadable source files ask first.
+- **Page limits**: static page, no backend; a strict content security policy allows Google Fonts and six CDN hosts only; downloads need a declared capability; at most 16 MiB rendered; source must be `.html`, `.htm` or `.md` in UTF-8.
+- **Connectors and comments**: published pages call claude.ai MCP connectors under each viewer's own account (local `.mcp.json` servers cannot be called by the page); comment replies by the session need v2.1.228 or later and `Ctrl+X Ctrl+K` twice stops them.
+- **Templates and design sync**: `/design` drafts a Claude Design canvas (v2.1.265 or later), `claude.ai Claude Docs` handles documents for other readers, and `/design-sync` publishes a React design system's components (v2.1.334 or later). The page states standalone Claude Design closes by 2026-12-14.
+
 ## Sources
 
 | Source | Content |
@@ -213,6 +272,13 @@ Source: [cli-ref][cli-ref]; [sessions guide][sessions-doc], "What a resumed sess
 | [CC tools reference][tools-ref] | Built-in tool descriptions and permissions |
 | `claude --help` (Opus 4.6, 2026-04-13) | Runtime flag listing (subset of full reference) |
 | [CC advisor docs][advisor-cc] | `--advisor` flag (hidden, not in `--help`), accepted but no-op when the advisor tool is disabled |
+| [Deep links][deep-links] | `claude-cli://` scheme, parameters, handler registration (read 2026-12-11) |
+| [Keybindings][keybindings] | `keybindings.json` contexts, actions, reserved keys (read 2026-12-11) |
+| [Corporate launcher][corporate-launcher] | `CLAUDE_CODE_PROCESS_WRAPPER` / `processWrapper` contract (read 2026-12-11) |
+| [Projects][claude-projects] | Coordinator conversation and cloud threads, public beta (read 2026-12-11) |
+| [Desktop on Linux][desktop-linux] | Beta apt install, Cowork requirements (read 2026-12-11) |
+| [Desktop in WSL][desktop-wsl] | WSL 2 sessions in the Code tab (read 2026-12-11) |
+| [Artifacts][artifacts] | Session artifacts: availability, controls, limits (read 2026-12-11) |
 
 [cli-ref]: https://code.claude.com/docs/en/cli-reference
 [sessions-doc]: https://code.claude.com/docs/en/sessions
@@ -238,3 +304,10 @@ Source: [cli-ref][cli-ref]; [sessions guide][sessions-doc], "What a resumed sess
 [settings]: https://code.claude.com/docs/en/settings
 [env-vars]: https://code.claude.com/docs/en/env-vars
 [tools-ref]: https://code.claude.com/docs/en/tools-reference
+[deep-links]: https://code.claude.com/docs/en/deep-links
+[keybindings]: https://code.claude.com/docs/en/keybindings
+[corporate-launcher]: https://code.claude.com/docs/en/corporate-launcher
+[claude-projects]: https://code.claude.com/docs/en/claude-projects
+[desktop-linux]: https://code.claude.com/docs/en/desktop-linux
+[desktop-wsl]: https://code.claude.com/docs/en/desktop-wsl
+[artifacts]: https://code.claude.com/docs/en/artifacts

@@ -15,5 +15,6 @@ Visual output, agent-run visualizers and graph rendering across the corpus. Poin
 | [CC-community-skills-landscape.md § cathrynlavery/diagram-design](../cc-community/CC-community-skills-landscape.md#cathrynlaverydiagram-design) | diagram-design: editorial HTML+SVG diagram skill for Claude Code, Codex, Copilot, Droid and Pi (44 type references; its tagline says 42) | cc-community |
 | [CC-community-plugins-landscape.md § Notable Plugin Profile: lot-map](../cc-community/CC-community-plugins-landscape.md#notable-plugin-profile-lot-map-live-session-map-mod) | lot-map: a Claude Code mod drawing a live node-map pane of tool calls, hooks, subagents and skills as they happen | cc-community |
 | [agent-observability-methods-analysis.md](../non-cc/protocols/agent-observability-methods-analysis.md) | 21 observability tools in seven categories (five tracing patterns, multi-agent, lightweight) for agent behaviour; who emits OpenTelemetry, and its complements and alternatives | non-cc |
+| [CC-cli-reference.md § Session artifacts](../cc-native/configuration/CC-cli-reference.md#session-artifacts) | Pages a session publishes for viewing and sharing, `/design` and `/design-sync`: plan availability, controls and limits | cc-native |
 
 Related hubs: [knowledge-graphs.md](knowledge-graphs.md).
