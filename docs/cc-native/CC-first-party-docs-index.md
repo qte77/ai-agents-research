@@ -30,6 +30,12 @@ status: reference
 | Mods overview | <https://code.claude.com/docs/en/plugins/mods/overview> |
 | Mods admin (manage for an org) | <https://code.claude.com/docs/en/plugins/mods/admin> |
 | Mods reference | <https://code.claude.com/docs/en/plugins/mods/reference> |
+| Mods events | <https://code.claude.com/docs/en/plugins/mods/events> |
+| Mods API | <https://code.claude.com/docs/en/plugins/mods/api> |
+| Mods interface | <https://code.claude.com/docs/en/plugins/mods/interface> |
+| Mods gallery | <https://code.claude.com/docs/en/plugins/mods/gallery> |
+| Mods testing | <https://code.claude.com/docs/en/plugins/mods/test> |
+| Mods troubleshooting | <https://code.claude.com/docs/en/plugins/mods/troubleshoot> |
 | Channels | <https://code.claude.com/docs/en/channels> |
 | Channels reference (build your own) | <https://code.claude.com/docs/en/channels-reference> |
 | Commands | <https://code.claude.com/docs/en/commands> |
