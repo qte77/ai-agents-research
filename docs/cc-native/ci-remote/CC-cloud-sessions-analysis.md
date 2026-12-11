@@ -44,8 +44,8 @@ public-beta note (Team and Enterprise).
   secret and then revoking the first. The older pool-secret flag and variable still work with a deprecation
   notice.
 - **Lifecycle:** without more setup a runner exits after one session. Production runs put an orchestrator
-  (`self-hosted-runner orchestrator`, which needs a hooks directory with a `spawn-runner` hook) in front to
-  restart runners and keep spare capacity. A follow-up message goes to a running session with
+  (`self-hosted-runner orchestrator`, which needs a hooks directory with a `spawn-runner` hook) in front
+  that restarts a runner on exit and spawns runners on demand. A follow-up message goes to a running session with
   `claude -p "msg" --cloud <session-id>`.
 - **Runner flags worth knowing:** `--capacity` (concurrent sessions, default 1), `--kill-session-after-min`
   and `--release-idle-session-min` (session limits), `--lock-to-account`, `--retire-at`, and

@@ -533,8 +533,8 @@ Read 2026-12-11 on the [overview][cs-cr], [troubleshooting][cs-cr-trouble] and t
 - **Check-run states** ([troubleshooting][cs-cr-trouble]): the title tells queued, in progress, no issues
   found, skipped (no new changes), not repeated (earlier findings still open), failed, timed out, not run (no
   policy rule uses it) or declined. A skipped review from budget shows a "Code review skipped" notice with
-  three causes: the monthly cap, no extra usage available, or a balance too low to start. `@claude review` or
-  Re-run retriggers (not for forks). If no check run appears, look under Organization settings > Claude Ship;
+  three causes: the monthly cap, no extra usage available, or a balance too low to start. `@claude review`
+  retriggers (it also works on drafts and fork pull requests), as does Re-run on a pull request not from a fork. If no check run appears, look under Organization settings > Claude Ship;
   an unlisted repository needs the GitHub App installed.
 - **Setup deltas** ([setup][cs-cr-setup]): "Show tips on pull requests" comments are on by default, and
   covering a whole GitHub organization requires a monthly spend limit and github.com.
@@ -547,8 +547,8 @@ The page says support is available for Team and Enterprise plans and gives no se
   marketplaces and GitHub Actions (manual setup, since `/install-github-app` is github.com only).
   **Not supported:** contribution metrics and the GitHub Model Context Protocol (MCP) server.
 - **Admin setup:** under Organization settings > Git providers, by a guided GitHub App manifest or manually
-  with a webhook URL; a CA certificate, read-replica hostnames and a display name (20 characters at most) are
-  optional. The App's permission table includes merge queues and the `merge_group` event; omit both if the
+  with a webhook URL; it takes a display name (20 characters at most), and a CA certificate and read-replica
+  hostnames are optional. The App's permission table includes merge queues and the `merge_group` event; omit both if the
   server lacks them.
 - **Network:** the server must be reachable from Anthropic's outbound IP addresses for hosted sessions and
   pre-session flows. The source-control connector is unavailable, so a host routable only internally cannot be
