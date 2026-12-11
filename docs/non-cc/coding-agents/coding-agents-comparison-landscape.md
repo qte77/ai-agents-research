@@ -191,13 +191,16 @@ Findings from the tables:
 
 ## CLI surface by harness
 
-The commands, flags, slash commands, extension points and environment variables of five terminal agents, side
+The commands, flags, slash commands, extension points and environment variables of eight terminal agents, side
 by side. Rows are capabilities, not command names, so a row can hold different names for the same job. The
 Claude Code column links to this corpus's own Claude Code references instead of copying them. Every other cell
 comes from the vendor's own docs or its GitHub releases API, all read 2026-12-11; nothing was run. "Not
 documented on the pages read" means the pages in [Sources](#sources) don't say it, not that the feature is
-absent. The four other harnesses are a first set, chosen as terminal agents with their own CLI reference; Cursor, Cline, Aider, Amp
-and Windsurf were not read for this section. Gemini CLI's own status is in the "Gemini CLI's status" note under
+absent. The first two tables hold Claude Code and four harnesses chosen as terminal agents with their own CLI reference. The
+second pair holds the other agents that the [coding-harness-eval][cli-che] README lists: Cline CLI, Freebuff (formerly Codebuff)
+and Antigravity CLI. Cursor, Aider, Amp and Windsurf were not read for this section. Codebuff shut down on 2026-12-01
+([codebuff-analysis.md](codebuff-analysis.md)); codebuff.com/docs now redirects to the freebuff.com home page (read
+2026-12-11). Freebuff's [CLI page][cli-fb-cli] is short, so most of its cells are empty. Gemini CLI's own status is in the "Gemini CLI's status" note under
 [Managed policy, project overrides and instruction files](#managed-policy-project-overrides-and-instruction-files); the cells describe the CLI as
 its repository documents it. OpenCode's docs are now the V2 docs, which renamed several config keys
 (for example `permission` became `permissions`, and MCP servers moved under `mcp.servers`, [migration][cli-oc-migrate]); cells
@@ -230,14 +233,44 @@ elsewhere in this file read before 2026-12-11 may use the V1 names.
 | Plugins or extensions | [Plugin packaging](../../cc-native/plugins-ecosystem/CC-plugin-packaging-research.md) | Plugins bundle skills, MCP servers, browser extensions and hooks; install from a marketplace through `/plugins` ([plugins][cli-codex-plugins]); `codex plugin marketplace add\|list\|remove\|upgrade` ([commands][cli-codex-cmds]) | Extensions bundle prompts, MCP servers, commands, themes, hooks, subagents and skills; `gemini extensions install <GitHub URL or path>` ([extensions][cli-gem-ext]) | Plugins from npm, a Git repository or a local directory add tools, hooks, commands and agents; `opencode plugin add\|list\|check\|update\|remove` ([plugins][cli-oc-plugins]) | `copilot plugin install\|uninstall\|list\|update\|enable\|disable` and `copilot plugin marketplace`; plugins carry agents, commands, hooks, skills, MCP and LSP servers ([plugin reference][cli-cop-plugins]) |
 | Latest release (GitHub releases API) | See the [CLI reference](../../cc-native/configuration/CC-cli-reference.md) | `rust-v0.177.1`, 2026-12-11 ([releases][cli-codex-rel]) | `v0.73.0`, 2026-12-08 ([releases][cli-gem-rel]) | `v2.5.1`, 2026-12-09; the repository now resolves to `anomalyco/opencode` ([releases][cli-oc-rel]) | `v1.0.125`, 2026-12-11 ([releases][cli-cop-rel]) |
 
+### Running, sessions and permissions: Cline CLI, Freebuff and Antigravity CLI
+
+| Capability | Cline CLI | Freebuff (formerly Codebuff) | Antigravity CLI |
+|---|---|---|---|
+| Start interactive with a first prompt | `cline "<prompt>"`; the reference says a prompt passed this way runs in yolo mode by default; `-i` / `--tui` opens the terminal UI ([CLI reference][cli-cline-ref]) | Run `freebuff` in the project and type the task; a first-prompt argument is not documented on the pages read ([CLI][cli-fb-cli]) | `-i` / `--prompt-interactive "<prompt>"` runs a first prompt and stays interactive ([CLI reference][cli-agy-ref]) |
+| One-shot headless run | `--json`, piped stdin or redirected stdout run it without the UI, e.g. `cat README.md \| cline "<task>"`; `-t` / `--timeout` ([CLI overview][cli-cline-overview]) | Not documented on the pages read ([CLI][cli-fb-cli]); the argument parser takes no prompt argument ([arguments][cli-fb-args]) | `-p` / `--print`; `--input-format stream-json` reads JSON user events from stdin and needs `--output-format stream-json`; `--print-timeout` ([headless][cli-agy-headless]) |
+| Output for scripts | `--json` writes NDJSON events such as `agent_event`, `hook_event` and `run_result`; errors go to stderr. Schema-constrained output: not documented on the pages read ([CLI reference][cli-cline-ref]) | Not documented on the pages read | `--output-format text\|json\|stream-json`; `--json-schema` takes a schema string, a file path or a primitive type name and fills `structured_output` ([headless][cli-agy-headless]) |
+| Continue or resume a session | `--id <session-id>` resumes a session; `cline history` lists tasks ([CLI reference][cli-cline-ref]) | `freebuff --continue`, optionally with a conversation ID; `/history` opens an earlier chat ([CLI][cli-fb-cli], [arguments][cli-fb-args]) | `-c` / `--continue`, `--conversation <id>`, `/resume`; `agy conversations` lists, cleans and compacts ([CLI reference][cli-agy-ref]) |
+| Model per run | `-m` / `--model`, `-P` / `--provider`, `--thinking`; `/model`; `cline auth` sets the defaults ([CLI reference][cli-cline-ref]) | No flag: the docs say Freebuff chooses the model for each task; your own providers (Claude Code, Codex, OpenRouter or OpenAI-compatible) are set in Settings ([models][cli-fb-models]) | `--model`; `agy models` lists them; `model` and `modelProvider` in `~/.gemini/antigravity-cli/settings.json`; `--effort` ([CLI reference][cli-agy-ref]) |
+| Approval modes and the skip-all switch | `--auto-approve <boolean>`, `--plan`, `--act` ([CLI reference][cli-cline-ref]); the CLI has no allow or deny list for shell commands, and the overview points to a `PreToolUse` hook to block them ([CLI overview][cli-cline-overview]) | Not documented on the pages read | `--mode accept-edits\|auto\|plan` (the default asks); `auto` needs the sandbox; `--dangerously-skip-permissions` approves every tool permission request; deny rules apply in every mode ([CLI reference][cli-agy-ref]) |
+| Sandbox | `CLINE_SANDBOX` turns on a sandbox mode; what it isolates is not documented on the pages read ([CLI reference][cli-cline-ref]) | Not documented on the pages read; the docs list where a run happens: on the machine, in a worktree, in the cloud or on a remote host ([where it runs][cli-fb-where]) | OS-level: Linux namespaces, macOS Seatbelt, Windows AppContainer; no VM or Docker image; sandboxed commands get no network by default; the `enableTerminalSandbox` setting defaults to false, and `auto` mode turns the sandbox on ([sandbox][cli-agy-sandbox]) |
+| Extra directories | `-c` / `--cwd` sets the working directory; an extra-directory flag is not documented on the pages read ([CLI reference][cli-cline-ref]) | `--cwd <directory>` only ([arguments][cli-fb-args]) | `--add-dir` (repeatable); the `allowNonWorkspaceAccess` setting ([CLI reference][cli-agy-ref]) |
+
+### Extensions, configuration and versions: Cline CLI, Freebuff and Antigravity CLI
+
+| Capability | Cline CLI | Freebuff (formerly Codebuff) | Antigravity CLI |
+|---|---|---|---|
+| MCP servers | `cline mcp add` and `cline mcp remove`; plain `cline mcp` opens an interactive menu for the other actions; `cline mcp add <name> <url> --transport http` ([CLI reference][cli-cline-ref]) | Settings > Integrations > Custom MCP takes a server URL ([skills and integrations][cli-fb-skills]); the repository docs describe an `mcp.json` under `.agents/` ([agents and tools][cli-fb-agents]) | `agy mcp add\|remove\|list\|enable\|disable`, `/mcp`; `mcp_config.json` (global or in `.agents/`), key `mcpServers`; stdio and Streamable HTTP, not the older HTTP+SSE ([MCP][cli-agy-mcp]) |
+| Custom slash commands | A skill runs as `/skill-name`; plugins can add slash commands ([commands][cli-cline-cmds], [plugins][cli-cline-plugins]) | A skill runs as `/name` ([skills and integrations][cli-fb-skills]) | Not documented on the pages read; the Claude Code import turns `~/.claude/commands/*.md` into skills ([Claude Code migration][cli-agy-migrate]) |
+| Agent Skills (`SKILL.md`) | Yes: `.cline/skills/`, `.clinerules/skills/` or `.claude/skills/` in the project, `~/.cline/skills/` for the user ([skills][cli-cline-skills]); `cline skill add\|list\|remove` ([CLI reference][cli-cline-ref]) | Yes, in the desktop app: Settings > Skills, and `.agents/skills` in a project; the CLI's skill folders are not documented on the pages read ([skills and integrations][cli-fb-skills]) | Yes: `.agents/skills/<name>/SKILL.md`, `~/.gemini/config/skills/` for the user; `.agent/skills` is still read ([skills][cli-agy-skills]) |
+| User-defined subagents | Subagents run in the CLI and Cline Desktop, not in the IDE extensions; a user-defined format is not documented on the pages read ([subagents][cli-cline-sub]) | TypeScript or JavaScript agent modules in `.agents/` in the project and its parent folder; a repository `.agents` folder that holds an executable agent file or an `mcp.json` asks for trust first, which `--trust-agents` skips; skills load without it ([agents and tools][cli-fb-agents]) | Markdown with YAML frontmatter in `.agents/agents/` or `~/.gemini/config/agents/`; built-in `research`, `browser` and `self`; the `/agents` panel selects one ([subagents][cli-agy-sub]), and `--agent` picks the agent for a CLI session ([CLI reference][cli-agy-ref]) |
+| Hooks | Hook folders `~/.cline/hooks/` and `.cline/hooks/`, or `--hooks-dir`; `PreToolUse` is named, but no page read lists the events for these folders ([CLI reference][cli-cline-ref]) | In the desktop app only, under Settings > Hooks; the events are not documented on the pages read ([skills and integrations][cli-fb-skills]) | `hooks.json` in `.agents/` or `~/.gemini/config/`; six events: `SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`, `PostInvocation`, `Stop`; command handlers only ([hooks][cli-agy-hooks]) |
+| Built-in slash commands (selection) | `/newtask`, `/smol` (alias `/compact`), `/newrule`, `/deep-planning`, `/reportbug` ([commands][cli-cline-cmds]); `/model`, `/settings` ([CLI reference][cli-cline-ref]) | `/review`, `/new`, `/history`, `/bash`, `/help` ([CLI][cli-fb-cli]) | `/plan`, `/goal`, `/compact`, `/context`, `/resume`, `/agents`, `/diff`, `/plugin`, `/permissions`, `/usage` ([slash commands][cli-agy-slash]); `/mcp` ([MCP][cli-agy-mcp]) |
+| Environment variables | The reference lists more than a dozen, e.g. `CLINE_DIR`, `CLINE_DATA_DIR`, `CLINE_HOOKS_DIR`, `CLINE_TRUST_WORKSPACE`, `CLINE_LOG_PATH`, `CLINE_MCP_SETTINGS_PATH`; the API key goes in `-k` / `--key`; telemetry variables are not documented on the pages read ([CLI reference][cli-cline-ref]) | Not documented for users on the pages read | The reference has no environment-variable section; its settings mention `GEMINI_API_KEY` (used when `modelProvider` is `gemini`) and `EDITOR` ([CLI reference][cli-agy-ref]) |
+| Plugins or extensions | Plugins add tools, lifecycle hooks and slash commands; `cline plugin install <source>` from npm, git, a URL or a local path; `~/.cline/plugins/` and `.cline/plugins/` ([plugins][cli-cline-plugins]) | Not documented on the pages read | Plugins bundle skills, MCP servers, agents, rules and hooks with a `plugin.json`; `agy plugin install`; `agy plugin import claude` imports plugins from `~/.claude/plugins/`, and `--force` re-imports ones already imported ([plugins][cli-agy-plugins], [Claude Code migration][cli-agy-migrate]) |
+| Latest release (GitHub releases API) | `v4.1.28`, 2026-11-26 ([releases][cli-cline-rel]) | The newest GitHub release is `v1.0.420-beta.185`, 2025-10-21 ([releases][cli-fb-rel]); the current package is `freebuff` 0.2.39 on npm (registry read 2026-12-11) | `1.5.29`, 2026-12-11 ([releases][cli-agy-rel]) |
+
 ### CLI surface notes
 
-- **Same idea, different names.** All four other harnesses read Agent Skills from a `SKILL.md` folder, and
-  OpenCode and Copilot CLI also read the `.claude/skills` folder Claude Code uses. Copilot CLI also reads
+- **Same idea, different names.** All seven other harnesses read Agent Skills from a `SKILL.md` folder (Freebuff
+  in its desktop app), and OpenCode, Copilot CLI and Cline CLI also read the `.claude/skills` folder Claude Code uses. Copilot CLI also reads
   `.claude/commands/` and hooks from `.claude/settings.json`.
-- **Schema-constrained headless output.** Among the four other harnesses, only Codex CLI documents it (`--output-schema`).
+- **Schema-constrained headless output.** Among the seven other harnesses, Codex CLI (`--output-schema`) and
+  Antigravity CLI (`--json-schema`) document it.
 - **Skip-all switches differ in reach.** Codex CLI's `--yolo` drops approvals and the sandbox together; Copilot
-  CLI's `--yolo` allows all tools, paths and URLs; Gemini CLI keeps `yolo` off the settings file.
+  CLI's `--yolo` allows all tools, paths and URLs; Gemini CLI keeps `yolo` off the settings file. Antigravity CLI's
+  `--dangerously-skip-permissions` approves every tool permission request, and Cline CLI runs a prompt passed on
+  the command line in yolo mode unless told otherwise.
 - **Custom commands are moving into skills.** Codex CLI marks custom prompts deprecated in favour of skills,
   and Copilot CLI treats `.claude/commands/` files as a skill format.
 
@@ -664,7 +697,10 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [Gemini CLI repository docs: CLI reference, headless, sessions, sandbox, custom commands, skills, telemetry, commands, MCP, subagents, hooks, extensions][cli-gem-ref] | CLI surface: Gemini CLI column |
 | [OpenCode V2 docs: CLI, CLI commands, TUI, permissions, MCP servers, custom commands, skills, agents, plugins, models, V1 migration][cli-oc-cmds] | CLI surface: OpenCode column |
 | [Copilot CLI: command reference, MCP servers, skills, custom agents, hooks, plugin reference][cli-cop-ref] | CLI surface: Copilot CLI column |
-| [GitHub releases API: openai/codex, google-gemini/gemini-cli, anomalyco/opencode, github/copilot-cli][cli-codex-rel] | CLI surface: latest release row, read 2026-12-11 |
+| [Cline docs: CLI reference, CLI overview, skills; repository docs: commands, subagents, plugins][cli-cline-ref] | CLI surface: Cline CLI column, read 2026-12-11 |
+| [Freebuff docs: CLI, models, skills and integrations, where it runs; repository: CLI arguments, agents and tools][cli-fb-cli] | CLI surface: Freebuff column, read 2026-12-11; npm registry entries for `codebuff` and `freebuff` read with `npm view` |
+| [Antigravity docs: CLI reference, headless, sandbox, MCP, skills, subagents, hooks, slash commands, plugins, Claude Code migration][cli-agy-ref] | CLI surface: Antigravity CLI column, read 2026-12-11 |
+| [GitHub releases API: openai/codex, google-gemini/gemini-cli, anomalyco/opencode, github/copilot-cli, cline/cline, google-antigravity/antigravity-cli][cli-codex-rel] | CLI surface: latest release row, read 2026-12-11 |
 
 [cc-workflows]: https://code.claude.com/docs/en/common-workflows
 [cc-tools]: https://code.claude.com/docs/en/tools-reference
@@ -908,3 +944,29 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [cli-cop-hooks]: https://docs.github.com/en/copilot/reference/hooks-reference
 [cli-cop-plugins]: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference
 [cli-cop-rel]: https://github.com/github/copilot-cli/releases/tag/v1.0.125
+[cli-che]: https://github.com/qte77/coding-harness-eval
+[cli-cline-ref]: https://docs.cline.bot/cli/cli-reference
+[cli-cline-overview]: https://docs.cline.bot/cline-cli/overview
+[cli-cline-skills]: https://docs.cline.bot/customization/skills
+[cli-cline-cmds]: https://github.com/cline/cline/blob/main/docs/core-workflows/using-commands.mdx
+[cli-cline-sub]: https://github.com/cline/cline/blob/main/docs/features/subagents.mdx
+[cli-cline-plugins]: https://github.com/cline/cline/blob/main/docs/customization/plugins.mdx
+[cli-cline-rel]: https://github.com/cline/cline/releases/tag/v4.1.28
+[cli-fb-cli]: https://freebuff.com/docs/cli
+[cli-fb-models]: https://freebuff.com/docs/models
+[cli-fb-skills]: https://freebuff.com/docs/skills
+[cli-fb-where]: https://freebuff.com/docs/where-it-runs
+[cli-fb-args]: https://github.com/CodebuffAI/freebuff/blob/main/cli/src/cli-args.ts
+[cli-fb-agents]: https://github.com/CodebuffAI/freebuff/blob/main/docs/agents-and-tools.md
+[cli-fb-rel]: https://github.com/CodebuffAI/freebuff/releases/tag/v1.0.420-beta.185
+[cli-agy-ref]: https://antigravity.google/docs/cli/reference/
+[cli-agy-headless]: https://antigravity.google/docs/cli/headless/
+[cli-agy-sandbox]: https://antigravity.google/docs/sandbox/
+[cli-agy-mcp]: https://antigravity.google/docs/mcp/
+[cli-agy-skills]: https://antigravity.google/docs/skills/
+[cli-agy-sub]: https://antigravity.google/docs/subagents/
+[cli-agy-hooks]: https://antigravity.google/docs/hooks/
+[cli-agy-slash]: https://antigravity.google/docs/slash-commands/
+[cli-agy-plugins]: https://antigravity.google/docs/plugins/
+[cli-agy-migrate]: https://antigravity.google/docs/migration/claude-code/
+[cli-agy-rel]: https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.29
