@@ -361,7 +361,7 @@ harness, so every harness needs its own adapter.
 [perdura-paper]: https://arxiv.org/abs/2612.05288
 [perdura-repo]: https://github.com/R0k1e/perdura-agent
 [schmid-talk]: https://ai.engineer/talks/AnUH-wLTizU-i-deleted-90-my-harness-it-got
-[schmid-blog]: https://philschmid.de/code-mode
+[schmid-blog]: https://www.philschmid.de/code-mode
 
 ## Cross-Harness Matrix (checked 2026-11-15)
 
