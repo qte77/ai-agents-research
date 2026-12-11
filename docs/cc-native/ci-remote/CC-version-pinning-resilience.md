@@ -3,7 +3,7 @@ title: CC Version Pinning & Provider Resilience
 source: https://code.claude.com/docs/en/setup
 purpose: How to pin Claude Code versions for reproducible CI/CD, containers, self-hosted runners and cloud dev environments, and stay resilient to Anthropic API outages or discontinuation.
 created: 2026-03-12
-updated: 2026-11-26
+updated: 2026-12-11
 status: reference
 ---
 
@@ -70,6 +70,14 @@ Or pass as env var: `DISABLE_AUTOUPDATER=1 claude`
 | `stable` | ~1 week behind, skips regressions | CI/CD, containers |
 
 Configure via `/config` or settings.json: `"autoUpdatesChannel": "stable"` ([source][cc-setup]).
+
+**Channel endpoints (observed, undocumented).** On 2026-12-11,
+`https://downloads.claude.ai/claude-code-releases/latest` returned the bare version string `2.1.346` and
+`.../stable` returned `2.1.332`. The [setup page][cc-setup] documents only per-release paths under that prefix
+(`{VERSION}/manifest.json` and its signature; see [Binary Integrity Verification](#binary-integrity-verification)), not these
+two endpoints, so they may change without notice (the page's apt, rpm and apk repositories under
+`downloads.claude.ai/claude-code/` do have documented `stable` and `latest` paths). Reading one to record which version a channel points
+at before pinning it is our suggestion, not a documented use.
 
 ## Docker / Container Setup
 

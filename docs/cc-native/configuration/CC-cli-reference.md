@@ -31,7 +31,7 @@ For env vars see [CC-env-vars-reference.md](CC-env-vars-reference.md). For tools
 | `claude remote-control` | Start Remote Control server (no local session) | [remote-control][remote-control] |
 | `claude setup-token` | Generate long-lived OAuth token for CI/scripts | [auth][auth] |
 | `claude update` | Update to latest version | [cli-ref][cli-ref] |
-| `claude doctor` | Read-only installation and settings diagnostics without starting a session (install health, settings validation errors, Remote Control eligibility); in-session `/doctor` can also apply fixes | [cli-ref][cli-ref] |
+| `claude doctor` | Read-only installation and settings diagnostics without starting a session (install health, settings validation errors, Remote Control eligibility). In a session, `/doctor` (a bundled skill, alias `/checkup`) diagnoses installation, settings, extension and `CLAUDE.md` problems and proposes fixes it applies after you confirm; with the `prompt-audit` argument (`/doctor [prompt-audit [path]]`, v2.1.283+) it audits your instructions instead. The troubleshooting page says to run `claude doctor` from the shell when `claude` won't start (read 2026-12-11) | [cli-ref][cli-ref], [commands][commands], [troubleshooting][troubleshooting] |
 | `claude install [target]` | Install native build (`stable`, `latest`, or version) | [cli-ref][cli-ref] |
 
 **Analysis**: [CC-version-pinning-resilience.md](../ci-remote/CC-version-pinning-resilience.md), [CC-web-auth-setup-analysis.md](../ci-remote/CC-web-auth-setup-analysis.md)
@@ -279,6 +279,8 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 | [Desktop on Linux][desktop-linux] | Beta apt install, Cowork requirements (read 2026-12-11) |
 | [Desktop in WSL][desktop-wsl] | WSL 2 sessions in the Code tab (read 2026-12-11) |
 | [Artifacts][artifacts] | Session artifacts: availability, controls, limits (read 2026-12-11) |
+| [Commands][commands] | `/doctor` row: bundled skill, alias `/checkup`, `prompt-audit` from v2.1.283 (read 2026-12-11) |
+| [Troubleshooting][troubleshooting] | When to run `/doctor` and when `claude doctor` (read 2026-12-11) |
 
 [cli-ref]: https://code.claude.com/docs/en/cli-reference
 [sessions-doc]: https://code.claude.com/docs/en/sessions
@@ -311,3 +313,5 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 [desktop-linux]: https://code.claude.com/docs/en/desktop-linux
 [desktop-wsl]: https://code.claude.com/docs/en/desktop-wsl
 [artifacts]: https://code.claude.com/docs/en/artifacts
+[commands]: https://code.claude.com/docs/en/commands
+[troubleshooting]: https://code.claude.com/docs/en/troubleshooting
