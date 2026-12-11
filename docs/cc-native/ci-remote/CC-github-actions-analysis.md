@@ -353,8 +353,8 @@ the plan's included usage ([setup article][hc-code-review], read 2026-11-29).
 
 | Aspect | Documented behavior (read 2026-11-29) |
 |---|---|
-| Setup | An Owner or Primary Owner enables it under Organization settings > Claude Code (the vendor's docs of 2026-12-11 name the page Organization settings > Claude Ship, see [Claude Ship](#claude-ship-code-review-claude-approvals-and-pr-steward-read-2026-12-11)), installs the Claude GitHub App (read and write on contents, issues and pull requests) and picks repositories |
-| Triggers | Per repository: once after PR creation, after every push, or manual (`@claude review` as a top-level PR comment at its start, by a user with owner, member or collaborator access, on an open non-draft PR). The first manual comment also opts that PR into later push-triggered reviews (changed: the vendor's docs read 2026-12-11 say a July 2026 update stopped this, and `@claude review always` now subscribes a PR; commands need write access) |
+| Setup | An Owner or Primary Owner enables it under Organization settings > Claude Code (the vendor's docs of 2026-12-11 name the page Organization settings > Claude Ship, see [Claude Ship](#claude-ship-code-review-claude-approvals-and-pr-steward-read-2026-12-11), and name only an Owner of the Claude organization), installs the Claude GitHub App (read and write on contents, issues and pull requests; the 2026-12-11 setup page says only that the set is broader than a review uses) and picks repositories |
+| Triggers | Per repository: once after PR creation, after every push, or manual (`@claude review` as a top-level PR comment at its start, by a user with owner, member or collaborator access, on an open non-draft PR). The first manual comment also opts that PR into later push-triggered reviews (changed: the vendor's docs read 2026-12-11 say a July 2026 update stopped this, and `@claude review always` now subscribes a PR; comment commands also run on drafts and need write, maintain or admin permission on the repository) |
 | How it reviews | Several agents analyze the diff in parallel, a verification step filters false positives, findings are deduplicated and ranked, then posted as inline comments |
 | Severities | Normal (fix before merge), Nit, Pre-existing (bug not introduced by the PR). The docs read 2026-12-11 label the first one Important |
 | Stated cost and time | "20 minutes on average"; "averages $15–25", scaling with PR size and complexity; every-push triggers multiply the cost per push. The costs page read 2026-12-11 states no flat per-review price and no dollar average (cost scales with review level, change size and push count) |
@@ -508,10 +508,13 @@ Read 2026-12-11 on [setup][cs-cr-setup], [costs][cs-cr-costs], [customization][c
   does that). Comment commands need write access; automatic reviews skip drafts and forks.
 - **Severities:** Important, Nit and Pre-existing.
 - **Cost:** no flat per-review price is stated; cost scales with level, change size and number of pushes,
-  and a monthly spend limit for the Claude Code Review service is set under Usage (none exists until set).
-- **`REVIEW.md`:** the root file is read from a protected default branch (or a ruleset-protected base
-  branch), never from the pull request itself; it can include up to eight files and has a 150,000-byte total
-  limit. Review result is also readable by script from the check run.
+  and a monthly spend limit for the Claude Code Review service is set under Usage. None exists until one is
+  set, except that, where Code Review was not already on, a Claude Approvals policy's first billed review
+  sets one ([Approvals setup][cs-appr-setup]).
+- **`REVIEW.md`:** read from the base or default branch, never from the pull request's own changes. With an
+  unprotected default branch only the root file is read; the files it includes and subdirectory files need
+  a protected default branch (or a ruleset-protected base branch). It can include up to eight files and has
+  a 150,000-byte total limit. Review result is also readable by script from the check run.
 
 ## Fit Assessment
 
