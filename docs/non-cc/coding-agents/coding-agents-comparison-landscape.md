@@ -1,8 +1,8 @@
 ---
 title: Coding Agents and Harnesses Compared
-purpose: "Coding agents and harnesses compared from their own docs: input, media processing, configuration and policy, billing, compaction, app builders; each cell sourced and dated."
+purpose: "Coding agents and harnesses compared from their own docs: input, media, configuration, CLI surface, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-08
+updated: 2026-12-11
 status: assess
 ---
 
@@ -188,6 +188,58 @@ Findings from the tables:
 - **Gemini CLI's status.** Its docs site carried a banner (read 2026-11-27) saying the unpaid tier and Google One
   users moved to Antigravity CLI on 2026-06-18; the settings above describe the CLI as documented, and which
   accounts can still use it was not checked here.
+
+## CLI surface by harness
+
+The commands, flags, slash commands, extension points and environment variables of five terminal agents, side
+by side. Rows are capabilities, not command names, so a row can hold different names for the same job. The
+Claude Code column links to this corpus's own Claude Code references instead of copying them. Every other cell
+comes from the vendor's own docs or its GitHub releases API, all read 2026-12-11; nothing was run. "Not
+documented on the pages read" means the pages in [Sources](#sources) don't say it, not that the feature is
+absent. The four other harnesses are a first set, chosen as terminal agents with their own CLI reference; Cursor, Cline, Aider, Amp
+and Windsurf were not read for this section. Gemini CLI's own status is in the "Gemini CLI's status" note under
+[Managed policy, project overrides and instruction files](#managed-policy-project-overrides-and-instruction-files); the cells describe the CLI as
+its repository documents it. OpenCode's docs are now the V2 docs, which renamed several config keys
+(for example `permission` became `permissions`, and MCP servers moved under `mcp.servers`, [migration][cli-oc-migrate]); cells
+elsewhere in this file read before 2026-12-11 may use the V1 names.
+
+### Running, sessions and permissions
+
+| Capability | Claude Code | Codex CLI | Gemini CLI | OpenCode | GitHub Copilot CLI |
+|---|---|---|---|---|---|
+| Start interactive with a first prompt | [Subcommands](../../cc-native/configuration/CC-cli-reference.md#subcommands) | `codex [PROMPT]` ([commands][cli-codex-cmds]) | `gemini -i "<prompt>"` ([CLI reference][cli-gem-ref]) | Bare `opencode` opens the TUI, with no first-prompt flag documented; `opencode mini --prompt <text>` starts the minimal interface with one ([CLI][cli-oc-cli], [commands][cli-oc-cmds]) | `copilot -i PROMPT` ([CLI reference][cli-cop-ref]) |
+| One-shot headless run | [Subcommands](../../cc-native/configuration/CC-cli-reference.md#subcommands) | `codex exec "<task>"`; `codex exec -` reads the prompt from stdin ([non-interactive][cli-codex-exec]) | `gemini -p "<prompt>"`, also used when there is no TTY ([headless][cli-gem-headless]) | `opencode run [message]` ([commands][cli-oc-cmds]) | `copilot -p PROMPT`; `-s` prints only the agent's answer ([CLI reference][cli-cop-ref]) |
+| Output for scripts | [Output and format flags](../../cc-native/configuration/CC-cli-reference.md#output--format-flags) | `--json` (JSON Lines events); `--output-schema <file>` constrains the final answer to a JSON Schema; `-o` writes the last message to a file ([non-interactive][cli-codex-exec]) | `-o text\|json\|stream-json`; schema-constrained output not documented on the pages read ([headless][cli-gem-headless]) | `run --format json` (newline-delimited JSON); schema-constrained output not documented on the pages read ([commands][cli-oc-cmds]) | `--output-format text\|json` (JSON Lines); schema-constrained output not documented on the pages read ([CLI reference][cli-cop-ref]) |
+| Continue or resume a session | [Resume vs. continue vs. fork-session](../../cc-native/configuration/CC-cli-reference.md#resume-vs-continue-vs-fork-session) | `codex resume`; `codex exec resume --last` or `<SESSION_ID>`; `codex fork <SESSION_ID>`; `/resume` ([commands][cli-codex-cmds]) | `--resume` / `-r` (latest, an index or a session ID); `--list-sessions`; `/resume` ([sessions][cli-gem-sessions]) | `run --continue`, `run --session <id>`; `/sessions` ([commands][cli-oc-cmds], [TUI][cli-oc-tui]) | `--continue` (latest for this repository and branch); `--resume[=ID or name]`; `/resume` ([CLI reference][cli-cop-ref]) |
+| Model per run | [Model and execution flags](../../cc-native/configuration/CC-cli-reference.md#model--execution-flags), [environment variables](../../cc-native/configuration/CC-env-vars-reference.md) | `-m` / `--model` ([commands][cli-codex-cmds]), config key `model` ([config reference][cfg-codex-ref]); a model environment variable is not documented on the pages read | `-m` / `--model`; `GEMINI_MODEL` ([configuration][cfg-gem-ref]) | `--model provider/model` on `run`; config key `model`; `/models`; a model environment variable is not documented on the pages read ([models][cli-oc-models]) | `--model`; `COPILOT_MODEL`; `/model` ([CLI reference][cli-cop-ref]) |
+| Approval modes and the skip-all switch | [Security and permissions flags](../../cc-native/configuration/CC-cli-reference.md#security--permissions-flags), [permissions bypass](../../cc-native/sandboxing/CC-permissions-bypass-analysis.md) | `-a` / `--ask-for-approval on-request\|never`; skip all: `--dangerously-bypass-approvals-and-sandbox` (alias `--yolo`), which also drops the sandbox; `/permissions` ([approvals and security][cli-codex-sec]) | `--approval-mode default\|auto_edit\|yolo\|plan`; `yolo` can be chosen only on the command line, not in settings ([configuration][cfg-gem-ref]) | Rules with effect `allow`, `ask` or `deny` under `permissions`, default `ask`; `run --auto` approves whatever is not denied ([permissions][cli-oc-perm], [commands][cli-oc-cmds]) | `/permissions default\|assisted\|allow-all`; skip all: `--allow-all` (alias `--yolo`), which equals `--allow-all-tools --allow-all-paths --allow-all-urls` ([CLI reference][cli-cop-ref]) |
+| Sandbox | [Sandboxing](../../cc-native/sandboxing/CC-sandboxing-analysis.md) | `-s` / `--sandbox read-only\|workspace-write\|danger-full-access`; in `workspace-write`, writes stay in the workspace and temporary directories, and network is off unless enabled ([approvals and security][cli-codex-sec]) | `-s` / `--sandbox`, `GEMINI_SANDBOX` (Docker, Podman, macOS Seatbelt, gVisor, LXC); isolates shell commands and file changes; network rules depend on the method and profile ([sandbox][cli-gem-sandbox]) | A sandbox flag or setting is not documented on the pages read; the permissions page warns that shell commands run with the user's own file, process and network access ([permissions][cli-oc-perm]) | `--sandbox` / `--no-sandbox`, setting `sandbox.enabled` (default off), limiting file system and network access; `/sandbox` ([CLI reference][cli-cop-ref], [config directory][cfg-cop-dir]) |
+| Extra directories | [Session flags](../../cc-native/configuration/CC-cli-reference.md#session-flags) | `--add-dir` (repeatable) gives write access ([commands][cli-codex-cmds]) | `--include-directories` (up to 5) ([configuration][cfg-gem-ref]); `/directory` ([commands][cli-gem-slash]) | Permission action `external_directory` for paths outside the project, allowed by default; a launch flag is not documented on the pages read ([permissions][cli-oc-perm]) | `--add-dir` (repeatable); `/add-dir` ([CLI reference][cli-cop-ref]) |
+
+### Extensions, configuration and versions
+
+| Capability | Claude Code | Codex CLI | Gemini CLI | OpenCode | GitHub Copilot CLI |
+|---|---|---|---|---|---|
+| MCP servers | [Plugins and MCP flags](../../cc-native/configuration/CC-cli-reference.md#plugins--mcp-flags) | `codex mcp add\|get\|list\|login\|logout\|remove`; `[mcp_servers.<name>]` in `config.toml`; stdio and streamable HTTP ([MCP][cli-codex-mcp]) | `gemini mcp add\|list\|remove`; `mcpServers` in `settings.json`; stdio, SSE and streamable HTTP ([MCP servers][cli-gem-mcp]) | `opencode mcp add\|list\|auth\|logout`, no remove subcommand (delete the entry); `mcp.servers.<name>` in `opencode.jsonc`; local (stdio) and remote (streamable HTTP) ([MCP servers][cli-oc-mcp]) | `copilot mcp add` (stdio, or `--transport http`); `mcpServers` in `~/.copilot/mcp-config.json`, also `.mcp.json` and `.github/mcp.json` in the repository; stdio, HTTP and SSE ([add MCP servers][cli-cop-mcp]) |
+| Custom slash commands | [Skills](../../cc-native/agents-skills/CC-skills-adoption-analysis.md) | Custom prompts in `~/.codex/prompts/*.md`, run as `/prompts:<name>`; deprecated in favour of skills ([custom prompts][cli-codex-prompts]) | TOML files in `~/.gemini/commands/` or `.gemini/commands/`; `{{args}}` inserts arguments ([custom commands][cli-gem-cmds]) | Markdown files in `~/.config/opencode/commands/` or `.opencode/commands/` ([commands][cli-oc-commands]) | Markdown files in `.claude/commands/`, read as an alternative skill format ([CLI reference][cli-cop-ref]) |
+| Agent Skills (`SKILL.md`) | [Skills](../../cc-native/agents-skills/CC-skills-adoption-analysis.md) | Yes: `.agents/skills` in the repository and its parents, `~/.agents/skills`, `/etc/codex/skills` ([skills][cli-codex-skills]) | Yes: `~/.gemini/skills/` and `.gemini/skills/`, or the `.agents/skills/` aliases; `gemini skills` ([skills][cli-gem-skills]) | Yes: `.opencode/skills`, `~/.config/opencode/skills`, and for compatibility `.claude/skills`, `.agents/skills` and their counterparts under `~/` ([skills][cli-oc-skills]) | Yes: `.github/skills`, `.claude/skills`, `.agents/skills`, `~/.copilot/skills`, `~/.agents/skills`; `copilot skill` ([add skills][cli-cop-skills]) |
+| User-defined subagents | [Agent and worktree flags](../../cc-native/configuration/CC-cli-reference.md#agent--worktree-flags) | TOML files in `~/.codex/agents/` or `.codex/agents/`; built-in `default`, `worker`, `explorer` ([subagents][cli-codex-agents]) | Markdown with YAML front matter in `~/.gemini/agents/` or `.gemini/agents/`; built-in `codebase_investigator`, `cli_help`, `generalist`, plus `browser_agent`, off by default ([subagents][cli-gem-agents]) | Markdown in `~/.config/opencode/agents/` or `.opencode/agents/` with `mode: subagent`; built-in `general`, `explore` ([agents][cli-oc-agents]) | `*.agent.md` files in `.github/agents/` or `~/.copilot/agents/`, chosen with `--agent` ([custom agents][cli-cop-agents]) |
+| Hooks | [Hooks system](../../cc-native/configuration/CC-hooks-system-analysis.md) | `hooks.json` (system, `$CODEX_HOME`, trusted project `.codex/`) or `[hooks]` in `config.toml`; 14 events, among them `PreToolUse`, `PostToolUse`, `SessionStart` ([hooks][cli-codex-hooks]) | `hooks` in `settings.json`; 11 events, among them `BeforeTool`, `AfterTool`, `SessionStart` ([hooks][cli-gem-hooks]) | Through server plugins; a hook key in the settings file is not documented on the pages read; 19 hooks (some marked experimental), among them `execute.before` and `execute.after` on tools ([server plugins][cli-oc-plugsrv]) | `.github/hooks/*.json`, `~/.copilot/hooks/`, a `hooks` block in settings, and `.claude/settings.json`; events include `sessionStart`, `preToolUse`, `postToolUse` ([hooks][cli-cop-hooks]) |
+| Built-in slash commands (selection) | [Tools inventory](../../cc-native/configuration/CC-tools-inventory.md) | `/init`, `/model`, `/resume`, `/new`, `/compact`, `/mcp`, `/review`, `/status`, `/permissions`, `/skills`, `/usage` ([commands][cli-codex-cmds]) | `/init`, `/model`, `/resume`, `/clear`, `/compress`, `/help`, `/mcp`, `/memory`, `/stats`, `/plan`, `/skills`, `/hooks`; no `/review` on the commands page ([commands][cli-gem-slash]) | `/models`, `/new`, `/sessions`, `/agents`, `/undo`, `/redo`; the TUI page says the list is incomplete ([TUI][cli-oc-tui]) | `/init`, `/model`, `/resume`, `/clear`, `/compact`, `/help`, `/mcp`, `/review`, `/usage`, `/permissions`, `/context`, `/plan` ([CLI reference][cli-cop-ref]) |
+| Environment variables | [Environment variables](../../cc-native/configuration/CC-env-vars-reference.md) | `CODEX_API_KEY` for a single `codex exec` run ([non-interactive][cli-codex-exec]); `CODEX_HOME` ([commands][cli-codex-cmds]); OpenTelemetry is set by `otel` config keys, and no OpenTelemetry variables appear in the part of the [config reference][cfg-codex-ref] read | `GEMINI_API_KEY`; `GEMINI_CLI_HOME`; `GEMINI_TELEMETRY_*`, for example `GEMINI_TELEMETRY_OTLP_ENDPOINT` ([configuration][cfg-gem-ref], [telemetry][cli-gem-otel]) | Provider keys such as `ANTHROPIC_API_KEY`, and `OPENCODE_LOG_LEVEL` ([commands][cli-oc-cmds]); `XDG_CONFIG_HOME` locates `cli.json`, `OPENCODE_CLI_CONFIG_CONTENT` ([CLI config][cli-oc-cliconf]); `OPENCODE_API_KEY` for the opencode provider's paid models ([models][cli-oc-models]); OpenTelemetry not documented on the pages read | `COPILOT_GITHUB_TOKEN`, then `GH_TOKEN`, then `GITHUB_TOKEN`; `COPILOT_HOME`; OpenTelemetry turns on with `COPILOT_OTEL_ENABLED=true`, `OTEL_EXPORTER_OTLP_ENDPOINT` or `COPILOT_OTEL_FILE_EXPORTER_PATH`, any one of them ([CLI reference][cli-cop-ref]) |
+| Plugins or extensions | [Plugin packaging](../../cc-native/plugins-ecosystem/CC-plugin-packaging-research.md) | Plugins bundle skills, MCP servers, browser extensions and hooks; install from a marketplace through `/plugins` ([plugins][cli-codex-plugins]); `codex plugin marketplace add\|list\|remove\|upgrade` ([commands][cli-codex-cmds]) | Extensions bundle prompts, MCP servers, commands, themes, hooks, subagents and skills; `gemini extensions install <GitHub URL or path>` ([extensions][cli-gem-ext]) | Plugins from npm, a Git repository or a local directory add tools, hooks, commands and agents; `opencode plugin add\|list\|check\|update\|remove` ([plugins][cli-oc-plugins]) | `copilot plugin install\|uninstall\|list\|update\|enable\|disable` and `copilot plugin marketplace`; plugins carry agents, commands, hooks, skills, MCP and LSP servers ([plugin reference][cli-cop-plugins]) |
+| Latest release (GitHub releases API) | See the [CLI reference](../../cc-native/configuration/CC-cli-reference.md) | `rust-v0.177.1`, 2026-12-11 ([releases][cli-codex-rel]) | `v0.73.0`, 2026-12-08 ([releases][cli-gem-rel]) | `v2.5.1`, 2026-12-09; the repository now resolves to `anomalyco/opencode` ([releases][cli-oc-rel]) | `v1.0.125`, 2026-12-11 ([releases][cli-cop-rel]) |
+
+### CLI surface notes
+
+- **Same idea, different names.** All four other harnesses read Agent Skills from a `SKILL.md` folder, and
+  OpenCode and Copilot CLI also read the `.claude/skills` folder Claude Code uses. Copilot CLI also reads
+  `.claude/commands/` and hooks from `.claude/settings.json`.
+- **Schema-constrained headless output.** Among the four other harnesses, only Codex CLI documents it (`--output-schema`).
+- **Skip-all switches differ in reach.** Codex CLI's `--yolo` drops approvals and the sandbox together; Copilot
+  CLI's `--yolo` allows all tools, paths and URLs; Gemini CLI keeps `yolo` off the settings file.
+- **Custom commands are moving into skills.** Codex CLI marks custom prompts deprecated in favour of skills,
+  and Copilot CLI treats `.claude/commands/` files as a skill format.
 
 ## Model access and billing
 
@@ -608,6 +660,11 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [Stack Overflow Developer Survey 2023: AI][so-2023] | AI usage, Copilot, Tabnine, CodeWhisperer shares (read 2026-11-29) |
 | [Stack Overflow Developer Survey 2024: AI][so-2024] | Usage, sentiment, accuracy trust (read 2026-11-29) |
 | [Stack Overflow Developer Survey 2025: AI][so-2025] | Usage, daily use, sentiment, trust, agent-user tool shares (read 2026-11-29) |
+| [Codex: developer commands, non-interactive mode, approvals and security, MCP, skills, hooks, subagents, plugins, custom prompts][cli-codex-cmds] | CLI surface: Codex CLI column |
+| [Gemini CLI repository docs: CLI reference, headless, sessions, sandbox, custom commands, skills, telemetry, commands, MCP, subagents, hooks, extensions][cli-gem-ref] | CLI surface: Gemini CLI column |
+| [OpenCode V2 docs: CLI, CLI commands, TUI, permissions, MCP servers, custom commands, skills, agents, plugins, models, V1 migration][cli-oc-cmds] | CLI surface: OpenCode column |
+| [Copilot CLI: command reference, MCP servers, skills, custom agents, hooks, plugin reference][cli-cop-ref] | CLI surface: Copilot CLI column |
+| [GitHub releases API: openai/codex, google-gemini/gemini-cli, anomalyco/opencode, github/copilot-cli][cli-codex-rel] | CLI surface: latest release row, read 2026-12-11 |
 
 [cc-workflows]: https://code.claude.com/docs/en/common-workflows
 [cc-tools]: https://code.claude.com/docs/en/tools-reference
@@ -807,3 +864,47 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [kai-repo]: https://github.com/Omodaka9375/kai
 [plandex-repo]: https://github.com/plandex-ai/plandex
 [ota-repo]: https://github.com/yujieco/open-terminal-agent
+[cli-codex-cmds]: https://learn.chatgpt.com/docs/developer-commands?surface=cli
+[cli-codex-exec]: https://learn.chatgpt.com/docs/non-interactive-mode
+[cli-codex-sec]: https://learn.chatgpt.com/docs/agent-approvals-security
+[cli-codex-mcp]: https://learn.chatgpt.com/docs/extend/mcp?surface=cli
+[cli-codex-skills]: https://learn.chatgpt.com/docs/build-skills
+[cli-codex-hooks]: https://learn.chatgpt.com/docs/hooks
+[cli-codex-agents]: https://learn.chatgpt.com/docs/agent-configuration/subagents
+[cli-codex-plugins]: https://learn.chatgpt.com/docs/plugins
+[cli-codex-prompts]: https://learn.chatgpt.com/docs/custom-prompts
+[cli-codex-rel]: https://github.com/openai/codex/releases/tag/rust-v0.177.1
+[cli-gem-ref]: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/cli-reference.md
+[cli-gem-headless]: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/headless.md
+[cli-gem-sessions]: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/session-management.md
+[cli-gem-sandbox]: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/sandbox.md
+[cli-gem-cmds]: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/custom-commands.md
+[cli-gem-skills]: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md
+[cli-gem-otel]: https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/telemetry.md
+[cli-gem-slash]: https://github.com/google-gemini/gemini-cli/blob/main/docs/reference/commands.md
+[cli-gem-mcp]: https://github.com/google-gemini/gemini-cli/blob/main/docs/tools/mcp-server.md
+[cli-gem-agents]: https://github.com/google-gemini/gemini-cli/blob/main/docs/core/subagents.md
+[cli-gem-hooks]: https://github.com/google-gemini/gemini-cli/blob/main/docs/hooks/reference.md
+[cli-gem-ext]: https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/index.md
+[cli-gem-rel]: https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0
+[cli-oc-cli]: https://opencode.ai/docs/cli/
+[cli-oc-cmds]: https://opencode.ai/docs/cli/commands/
+[cli-oc-tui]: https://opencode.ai/docs/cli/tui/
+[cli-oc-cliconf]: https://opencode.ai/docs/cli/config/
+[cli-oc-perm]: https://opencode.ai/docs/permissions/
+[cli-oc-mcp]: https://opencode.ai/docs/mcp-servers/
+[cli-oc-commands]: https://opencode.ai/docs/commands/
+[cli-oc-skills]: https://opencode.ai/docs/skills/
+[cli-oc-agents]: https://opencode.ai/docs/agents/
+[cli-oc-plugins]: https://opencode.ai/docs/plugins/
+[cli-oc-plugsrv]: https://opencode.ai/docs/build/plugins/server/
+[cli-oc-models]: https://opencode.ai/docs/models/
+[cli-oc-migrate]: https://opencode.ai/docs/migrate-v1/
+[cli-oc-rel]: https://github.com/anomalyco/opencode/releases/tag/v2.5.1
+[cli-cop-ref]: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
+[cli-cop-mcp]: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers
+[cli-cop-skills]: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills
+[cli-cop-agents]: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli
+[cli-cop-hooks]: https://docs.github.com/en/copilot/reference/hooks-reference
+[cli-cop-plugins]: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference
+[cli-cop-rel]: https://github.com/github/copilot-cli/releases/tag/v1.0.125
