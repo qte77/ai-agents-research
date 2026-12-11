@@ -191,6 +191,26 @@ From the [permission-modes page][cc-modes] and the [auto-mode configuration page
   commands run between them. In `-p` runs, `permissions.denyInsteadOfPrompting` ends the turn after 20
   consecutive blocked or refused calls. False positives go to `/feedback`.
 
+## Agent SDK: Permission Flow and Approval Callbacks (read 2026-12-11)
+
+For SDK users (TypeScript and Python; differences marked), the vendor documents how permissions resolve and how to ask a human from code ([sdk-permissions], [sdk-user-input]).
+
+**Evaluation order.** Hooks, deny rules, ask rules, the permission mode, allow rules, then the `canUseTool` callback. Consequences: a hook `allow` does not skip deny or ask rules; a deny rule holds even in `bypassPermissions`; and ask rules still reach the callback in bypass mode. `AskUserQuestion` and MCP tools marked as needing user interaction (Claude Code v2.1.199 or later) always reach the callback, and are denied in `dontAsk`. `allowed_tools` does not constrain `bypassPermissions`, which refuses to start as root outside a recognized sandbox. A subagent's own mode is never `bypassPermissions` (v2.1.267 or later).
+
+**Traps the page names.**
+
+- `canUseTool` is shadowed under `bypassPermissions` or bare-name `allowedTools`; the SDK warns with `CLAUDE_SDK_CAN_USE_TOOL_SHADOWED`.
+- `Write(path)` and `NotebookEdit(path)` rules match nothing; use `Edit(path)`. Allow globs are accepted only after a literal `mcp__<server>__` prefix.
+- TypeScript `permissionPrompts: 'none'` (Claude Code v2.1.259 or later) skips the callback, but a `PermissionRequest` hook can still decide.
+- Plan mode still sends edits to the callback; with auto mode available, shell, web and read-only MCP calls go to the classifier unless `useAutoModeDuringPlan` is false. Switching to a model without auto-mode support drops the session to default mode (v2.1.299 or later).
+- A plugin that contains a mod can also affect decisions (see [CC-mods-function-hooks-analysis.md](../plugins-ecosystem/CC-mods-function-hooks-analysis.md)).
+
+**Callbacks and questions.**
+
+- The callback fires for tool approval and for `AskUserQuestion`. It may stay pending indefinitely; for long waits the page recommends a `PreToolUse` hook returning `defer`. Python needs a streaming prompt and a dummy `PreToolUse` hook to keep the stream open.
+- Allow with `updatedInput` (omitting it was rejected before v2.1.207) or deny with a message. To approve and remember, echo the callback's `suggestions` back as `updatedPermissions`; a `localSettings` destination writes the local settings file (Python needs `claude-agent-sdk` 0.1.80 or later).
+- `AskUserQuestion` takes 1-4 questions with 2-4 options each and a header of at most 12 characters; answers map question text to the chosen label. If `tools` is restricted, include `AskUserQuestion`; it is unavailable in subagents. `previewFormat` is TypeScript only.
+
 ## Disabling Organization-Wide
 
 Server-managed settings can force-disable bypass mode:
@@ -243,6 +263,7 @@ Bypassing permissions does not bypass the sandbox.
 | [Auto mode article][cc-auto-article] | Launch and GA dates, desktop admin toggle (read 2026-11-18) |
 | [CC permission modes][cc-modes], [auto-mode configuration][cc-auto-config] | Block categories, Recently blocked review, thresholds and countdown (read 2026-12-11) |
 | [CC CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | v2.1.321–325 permission entries (accessed 2026-11-17) |
+| [SDK permissions][sdk-permissions], [SDK user input][sdk-user-input] | Evaluation order, `canUseTool`, `AskUserQuestion` (read 2026-12-11) |
 
 ## See Also
 
@@ -255,3 +276,5 @@ Bypassing permissions does not bypass the sandbox.
 [cc-modes]: https://code.claude.com/docs/en/permission-modes
 [cc-auto-config]: https://code.claude.com/docs/en/auto-mode-config
 [cc-auto-article]: https://claude.com/resources/articles/auto-mode
+[sdk-permissions]: https://code.claude.com/docs/en/agent-sdk/permissions
+[sdk-user-input]: https://code.claude.com/docs/en/agent-sdk/user-input

@@ -3,7 +3,7 @@ title: CC Mods (Function Hooks) Analysis
 source: https://code.claude.com/docs/en/plugins/mods/overview
 purpose: Analysis of Claude Code mods, in-process JavaScript/TypeScript event handlers shipped as plugins, for extensibility, governance and the agent substrate rubric.
 created: 2026-10-02
-updated: 2026-11-26
+updated: 2026-12-11
 status: assess
 ---
 
@@ -55,6 +55,25 @@ Anthropic's own tutorial for writing a mod ([claude.dev, Addy Osmani, 2026-10-01
 
 claude.dev (tagline: "Sharing tips, tricks, and POVs from Anthropic's developers.") also runs a [mods showcase][claudedev-mods] — "Small TypeScript functions that ship inside Claude Code plugins. They hook its events, change what it does, and draw their own UI in the terminal." — listing the three samples, the built-in `/diff`, AGENTS.md and sec-default mods, and one community mod, **Next steps** by Thariq Shihipar, installed with `claude plugin install next-steps@claude-community`. The site states no owner in its footer; the tagline and its links to the `anthropics` GitHub org are the only signals. Community mod guides outside Anthropic, and the catalogs left out under the pruning rule, are covered in [CC-community-plugins-landscape.md § Community Mod Catalogs](../../cc-community/CC-community-plugins-landscape.md#community-mod-catalogs).
 
+## Event Handling, API, Interface, Testing and Debugging (read 2026-12-11)
+
+The subpages below were not covered above. Each is vendor documentation for mods, which are JavaScript modules (tests are TypeScript); the pages name no SDK language. Exact event fields and limits stay in the [reference][mods-reference].
+
+| Page | What it adds |
+|---|---|
+| [Events][mods-events] | A hook is middleware: it receives `$`, the event `e` and `next`. Calling `next(e)` observes, `next({...e})` rewrites, and returning without `next` answers the event (for example `{ deny }` on `tool.call`, `{ drop }` on `prompt.submit`). Matchers filter by value, array or regular expression; registering one event twice without a matcher fails to load. Hooks on other mods' controls need `{ plugin }`; `{ plugin: '*' }` needs v2.1.323 |
+| | `tool.check` runs after `PreToolUse` hooks and before the prompt, classifier or `PermissionRequest` hook; `e.isReadOnly` (v2.1.304) is the tool's own report, so it is not an approval signal. In plan mode a mod can tighten a non-read-only decision but not loosen it |
+| | Failure semantics: a hook that throws or times out is skipped (the next handler runs); a `.catch` handler can fail closed, testing `next.called` first. Managed-settings `PreToolUse` hooks run before any mod's `tool.call`; other settings hooks run after the last mod calls `next` |
+| | Other events: `prompt.submit` (rewrite, add Claude-only `context`, or drop), `turn.start` / `turn.step` / `turn.complete` (token usage, per-request model swap), `settings.read` (own read from v2.1.304; `env` and permission rules returned there do not take effect), and `classic.*` for settings-hook events |
+| [API][mods-api] | `$.command.register` and `$.tool.register` in `session.start` (tool full name `mcp__<plugin>__<name>`; `isDeferred: false` loads it upfront from v2.1.293). `$.model.complete` / `fork` bill to the user's credentials; prompt caching needs array blocks (v2.1.292). Timers via `$.clock`, notices via `$.ui.status/toast/log/notify`, and `$.prompt.submit` starts a turn from a background job |
+| | After a user interrupt, calls that start work are refused until the next input; with `claude -p` or the Agent SDK they are refused at `--max-turns` / `--max-budget-usd` or when input has ended. A mod that submits a prompt every turn never exits without a limit. `$.process.spawn` can be refused after the command ran, which undoes nothing. The module has no Node.js APIs or timers of its own; `$.fs`, `$.process`, `$.http` run with the user's permissions |
+| [Interface][mods-interface] | Render sites and the `ui.render` event, a pane (sidebar or above the prompt) and band, per-surface support (terminal, Desktop, VS Code), `$.state` and `$.store`, plus backdrops, Desktop colors, message styles and theme sounds (several need recent Claude Code releases, from v2.1.319 for backdrops to v2.1.337 for some features in the Desktop Code tab; version labels are on the page) |
+| [Gallery][mods-gallery] | Element catalogue: `Text`, `Markdown`, `Link`, `Code` (also unified diffs), `Box`, `Button`, `Input` (`rows` from v2.1.301), `Select`, `Raster`, `Svg`, `Image`, `Client`. `Image` draws in kitty, Ghostty and iTerm2 only (iTerm2 needs v2.1.305, tmux needs v2.1.310) and falls back to `alt` text elsewhere |
+| [Test][mods-test] | `claude plugin test` runs `*.test.ts` files against the mod with no session, sign-in or network. Tests fire events through `$`, stub Claude Code's answers with `on`, mock the clock, store, env and session, and mount a render site to press or find elements. A policy mod is tested with `tier()` and inline `plugins`. Exit status is 1 on failure, so it fits CI |
+| [Troubleshoot][mods-troubleshoot] | A broken mod looks like an idle one: failures are one line naming the mod, in the transcript only for hot-reloaded sessions, else the debug log (`--debug`, `--debug-file`) or stderr in `claude -p`. `claude plugin validate` checks files without a session; `claude plugin test` outside a mod directory reports whether mods can load (`disableAllHooks`, rollout switch). Table of refusal messages, including the guard's `allowManagedModsOnly` and `allowModsToOverrideDenyRules` |
+
+Points that matter for governance: auto mode denies a call whose input a hook changed after review, and the built-in guard can skip a `settings.read` hook in a mod a user installs. Both are described on the vendor pages; the guard itself is covered under Governance above.
+
 ## Scored on the Agent Substrate Rubric
 
 Scored 2026-10-02, from [code.claude.com/docs/en/plugins/mods/overview, /admin and /reference][mods-overview] only. Re-checked against the live overview, admin, reference, and create pages 2026-10-15; scores are unchanged, and one citation (Versionable) was re-sourced below after its original quote stopped matching the live page.
@@ -100,6 +119,7 @@ Changelog entries unless marked "documented" (the [plugin manifest reference](ht
 | [anthropics/claude-code `LICENSE.md`][gh-license] | "All rights reserved" — the `mods/` source is published, not open source |
 | [claude.dev mods showcase][claudedev-mods] | Samples, built-ins and the community "Next steps" mod (`next-steps@claude-community`) |
 | [CC CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) / [plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference) | v2.1.321–325 plugin and mod entries; `engines` (accessed 2026-11-17) |
+| [Events][mods-events], [API][mods-api], [Interface][mods-interface], [Gallery][mods-gallery], [Test][mods-test], [Troubleshoot][mods-troubleshoot] | Hook semantics, API, drawing, testing, debugging (read 2026-12-11) |
 
 [mods-overview]: https://code.claude.com/docs/en/plugins/mods/overview
 [mods-admin]: https://code.claude.com/docs/en/plugins/mods/admin
@@ -114,3 +134,9 @@ Changelog entries unless marked "documented" (the [plugin manifest reference](ht
 [packaging-pinning]: CC-plugin-packaging-research.md#5-version-pinning-for-reproducible-installs
 [gh-license]: https://github.com/anthropics/claude-code/blob/main/LICENSE.md
 [claudedev-mods]: https://claude.dev/mods/
+[mods-events]: https://code.claude.com/docs/en/plugins/mods/events
+[mods-api]: https://code.claude.com/docs/en/plugins/mods/api
+[mods-interface]: https://code.claude.com/docs/en/plugins/mods/interface
+[mods-gallery]: https://code.claude.com/docs/en/plugins/mods/gallery
+[mods-test]: https://code.claude.com/docs/en/plugins/mods/test
+[mods-troubleshoot]: https://code.claude.com/docs/en/plugins/mods/troubleshoot

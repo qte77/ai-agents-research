@@ -2,7 +2,7 @@
 title: CC Environment Variables Reference
 purpose: Consolidated reference for CLAUDE_CODE_* and related env vars relevant to autonomous agent workflows, including undocumented vars from binary string extraction.
 created: 2026-03-27
-updated: 2026-12-05
+updated: 2026-12-11
 status: adopt
 ---
 
@@ -161,6 +161,11 @@ Toggle metric attributes to trade granularity for storage cost. Source: [monitor
 | `CLAUDE_CODE_DISABLE_MCP_TASKS` | (unset) | `1` turns MCP tasks off. Changelog only (2.1.319); not in the env-vars page on 2026-11-15 | [changelog][changelog] (2.1.319) |
 | `CLAUDE_CODE_SIMPLE` | `0` | Minimal mode (set by `--bare` flag). Disables hooks, plugins, MCP, auto memory, CLAUDE.md | [env-vars][env-vars] |
 | `CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR` | (unset) | Return to the original working directory after each Bash command. `1` = reset cwd to project root after each command; unset = cwd persists across Bash calls. **Note**: `=0` behavior is undocumented — only `1` is confirmed. See [tools-reference § Bash tool behavior][tools-ref], [#9359][gh-9359], [#11067][gh-11067] | [env-vars][env-vars], [tools-ref][tools-ref] |
+| `CLAUDE_CODE_CHILD_SESSION` | Set by CC | `1` in subprocesses started by the Bash, PowerShell and Monitor tools, hook commands and status line commands; not set for stdio MCP servers (v2.1.172+). An interactive session that inherits it skips saving its transcript; see the [error reference](../sessions/CC-error-messages-reference.md#claude-code-runtime-error-reference-first-party) | [env-vars][env-vars] |
+| `CLAUDE_CODE_FORCE_SESSION_PERSISTENCE` | (unset) | `1` saves an interactive session and its prompt history as usual when it starts inside another Claude Code session | [env-vars][env-vars] |
+| `CLAUDE_CODE_SKIP_PROMPT_HISTORY` | (unset) | `1` writes no prompt history or transcript to disk; such sessions are missing from `--resume`, `--continue` and up-arrow history. Meant for short-lived scripted sessions; see [CC-session-lifecycle-analysis.md](../sessions/CC-session-lifecycle-analysis.md) | [env-vars][env-vars] |
+| `CLAUDE_CODE_SHELL_PREFIX` | (unset) | Wraps the shell commands Claude Code spawns (Bash tool calls, hook and status line commands, stdio MCP server start commands; not PowerShell or exec-form hooks). The wrapper gets the whole command as one shell-quoted string in `$1` and must re-run it through a shell, such as `exec bash -c "$1"` | [env-vars][env-vars] |
+| `CLAUDE_CODE_PROCESS_WRAPPER` | (unset) | Starts the processes Claude Code launches from its own binary (background service, agent view sessions, update relaunches) through a corporate launcher given as an argument list (v2.1.208+; the `processWrapper` setting is v2.1.210+, and the variable wins). Set it in the `env` block of user or managed settings, not a shell export; project and local settings can't set it; ignored on Windows. Not interchangeable with `CLAUDE_CODE_SHELL_PREFIX`; see [CC-cli-reference.md § Corporate launcher](CC-cli-reference.md#corporate-launcher) | [env-vars][env-vars] |
 
 Cross-ref: [CC-recursive-spawning-patterns.md](../agents-skills/CC-recursive-spawning-patterns.md), [CC-bash-mode-analysis.md](CC-bash-mode-analysis.md), [CC-multi-account-switching-landscape.md](../../cc-community/CC-multi-account-switching-landscape.md) (multi-account patterns on `CLAUDE_CONFIG_DIR`)
 
@@ -184,6 +189,16 @@ These vars are set by CC at runtime and observed via `env` inside a session. The
 | `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD` | `0` | Load CLAUDE.md from `--add-dir` directories | [env-vars][env-vars] |
 
 Cross-ref: [CC-memory-system-analysis.md](../context-memory/CC-memory-system-analysis.md)
+
+### Artifacts
+
+The artifact feature itself is described in [CC-cli-reference.md § Session artifacts](CC-cli-reference.md#session-artifacts).
+
+| Variable | Default | Purpose | Source |
+|---|---|---|---|
+| `CLAUDE_CODE_DISABLE_ARTIFACT` | (unset) | `1` turns off the Artifact tool, and no settings file can turn it back on. The settings-file switch is `enableArtifact: false` (the older `disableArtifact` key is deprecated but still works) | [env-vars][env-vars] |
+| `CLAUDE_CODE_ARTIFACT_AUTO_OPEN` | (unset) | `0` stops the browser opening on its own when a new artifact is published | [env-vars][env-vars] |
+| `CLAUDE_CODE_ARTIFACT_PUBLISH_EDITS` | (unset) | `0` stops Claude applying small changes to an artifact's local file while publishing it (v2.1.300+) | [env-vars][env-vars] |
 
 ### v2.1.321–325 Additions
 
