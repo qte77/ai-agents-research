@@ -3,7 +3,7 @@ title: CC GitHub Actions — claude-code-action & Claude GitHub App
 source: https://code.claude.com/docs/en/github-actions
 purpose: Evaluate Claude Code GitHub Actions for PR automation, code review, issue triage, and scheduled workflows — setup, capabilities, limitations, and cost.
 created: 2026-03-12
-updated: 2026-12-04
+updated: 2026-12-11
 status: research
 ---
 
@@ -82,7 +82,7 @@ Checkbox list of workflow templates to install into `.github/workflows/`:
 | Template | What it does |
 |---|---|
 | **@Claude Code** | Tag `@claude` in issues and PR comments to trigger interactive responses |
-| **Claude Code Review** | Automated review on every new PR (no mention required); a workflow in your repo, not the [managed Code Review product](#managed-code-review-separate-from-the-action) |
+| **Claude Code Review** | Automated review on every new PR (no mention required); a workflow in your repo, not the [managed Code Review product](#managed-code-review-separate-from-the-action) (see also [Claude Ship](#claude-ship-code-review-claude-approvals-and-pr-steward-read-2026-12-11)) |
 
 More templates (issue triage, CI fixes, scheduled reports) at [`claude-code-action/examples/`][gha-examples] — install manually after the wizard.
 
@@ -353,11 +353,11 @@ the plan's included usage ([setup article][hc-code-review], read 2026-11-29).
 
 | Aspect | Documented behavior (read 2026-11-29) |
 |---|---|
-| Setup | An Owner or Primary Owner enables it under Organization settings > Claude Code, installs the Claude GitHub App (read and write on contents, issues and pull requests) and picks repositories |
-| Triggers | Per repository: once after PR creation, after every push, or manual (`@claude review` as a top-level PR comment at its start, by a user with owner, member or collaborator access, on an open non-draft PR). The first manual comment also opts that PR into later push-triggered reviews |
+| Setup | An Owner or Primary Owner enables it under Organization settings > Claude Code (the vendor's docs of 2026-12-11 name the page Organization settings > Claude Ship, see [Claude Ship](#claude-ship-code-review-claude-approvals-and-pr-steward-read-2026-12-11), and name only an Owner of the Claude organization), installs the Claude GitHub App (read and write on contents, issues and pull requests; the 2026-12-11 setup page says only that the set is broader than a review uses) and picks repositories |
+| Triggers | Per repository: once after PR creation, after every push, or manual (`@claude review` as a top-level PR comment at its start, by a user with owner, member or collaborator access, on an open non-draft PR). The first manual comment also opts that PR into later push-triggered reviews (changed: the vendor's docs read 2026-12-11 say a July 2026 update stopped this, and `@claude review always` now subscribes a PR; comment commands also run on drafts and need write, maintain or admin permission on the repository) |
 | How it reviews | Several agents analyze the diff in parallel, a verification step filters false positives, findings are deduplicated and ranked, then posted as inline comments |
-| Severities | Normal (fix before merge), Nit, Pre-existing (bug not introduced by the PR) |
-| Stated cost and time | "20 minutes on average"; "averages $15–25", scaling with PR size and complexity; every-push triggers multiply the cost per push |
+| Severities | Normal (fix before merge), Nit, Pre-existing (bug not introduced by the PR). The docs read 2026-12-11 label the first one Important |
+| Stated cost and time | "20 minutes on average"; "averages $15–25", scaling with PR size and complexity; every-push triggers multiply the cost per push. The costs page read 2026-12-11 states no flat per-review price and no dollar average (cost scales with review level, change size and push count) |
 | Guidance files | `CLAUDE.md` files (new violations flagged as nits) and a `REVIEW.md` at the repository root for review-only rules; both are additive to the default correctness checks |
 | Controls | A monthly spend cap for the Code Review service under Organization settings > Usage; an analytics dashboard (PRs reviewed, weekly cost, auto-resolved comments); not grantable through a custom role |
 | Authority | Reviews don't approve or block a PR |
@@ -366,6 +366,154 @@ Evidence level: documented by the vendor; the cost and duration figures are the 
 measured here. Choosing between the two: the action is code you version and tune (prompts, models,
 `--max-turns`); the managed product trades that control for no workflow maintenance and per-review
 billing. The local `/code-review` plugin is in [CC-official-plugins-landscape.md][official-code-review].
+
+### Claude Ship: Code Review, Claude Approvals and PR Steward (read 2026-12-11)
+
+The vendor groups the managed Code Review with two newer GitHub pull-request agents under the name
+Claude Ship ([overview][cs-ship], read 2026-12-11). All three run through Claude GitHub Apps rather than in your own
+workflow runners, unlike the action above (PR Steward can also run in a self-hosted environment, see
+[PR Steward](#pr-steward)), and all three are documented, not tested here.
+
+| Agent | What it does on a pull request | Status (read 2026-12-11) | Turned on by |
+|---|---|---|---|
+| Code Review | Reads the change with surrounding code, posts inline findings ranked by severity | Generally available | An Owner, under Organization settings > Claude Ship |
+| PR Steward | Pushes commits for failing checks, merge conflicts and review feedback | Public beta | An Owner, per organization and then per repository |
+| Claude Approvals | A check that reports who still has to approve, following a policy file in the repository | Public beta | Merging a policy file into the default branch (an Owner can block this organization-wide) |
+
+- **Plans:** Team and Enterprise only. None of the agents is available with Zero Data Retention, the HIPAA
+  configuration or customer-managed encryption keys; Approvals has further limits for FERPA and Access
+  Transparency settings ([overview][cs-ship], [Approvals][cs-approvals]).
+- **Billing:** each agent bills tokens through the organization's usage credits, separately from plan usage,
+  and keeps billing if usage credits are turned off in the settings ([overview][cs-ship]). The vendor
+  documents spend limits per service under Organization settings > Usage; PR Steward has none until one
+  is set ([PR Steward setup][cs-steward-setup]).
+- **Existing Code Review users:** once a policy file is on the default branch, automatic reviews normally
+  stop on pull requests unless a matching rule names the `claude/code_review` classifier
+  ([overview][cs-ship]).
+- **Observation, not verification:** the vendor warns that the agents may miss bugs and vulnerabilities
+  ([overview][cs-ship]).
+
+### Claude Approvals
+
+Approvals adds a check named Claude Approvals to evaluated pull requests and posts a comment with its
+reasons. Where a policy allows it, Claude can post an approving review: as `claude[bot]` in github.com
+repositories, or as `claude-approvals[bot]` on pull requests that `claude[bot]` opened, which needs a second
+GitHub App ([Approvals][cs-approvals], [pull requests][cs-appr-pr]). Installing needs the Claude GitHub App
+linked to the Claude organization, repository admin to require the check, and usage credits
+([setup][cs-appr-setup]).
+
+**Policy file.** `.claude/approvals.yml` (or `.yaml`) at the repository root, read from the default branch
+only. A change to the file in an open pull request is checked for errors but none of its rules apply
+until it merges ([policy reference][cs-appr-policy]). Key fields: `version`, `mode` (`observe` or
+`enforce`, enforce being the default), and a `rules` list; each rule has `purpose`, `paths`, and a
+`verdict` holding `claude` (`approves`, `comments` or `blocks`) and `seats` (people required, 0 to 16).
+Optional keys include `if`, `override`, `advisory`, `reuse`, `findings` and `nested`. The strictest verdict
+across matching rules wins. A minimal policy, in our own words:
+
+```yaml
+version: 1
+mode: observe          # report only; delete the line to enforce
+rules:
+  - purpose: "Every change needs two people; Claude only comments"
+    paths: ["**"]
+    verdict: { claude: comments, seats: 2 }
+    advisory: [claude/code_review]   # keeps automatic Code Reviews running
+```
+
+**Branch protection and rulesets.** The check blocks a merge only where it is made a required check in
+GitHub, and not in observe mode, where it ends neutral and GitHub counts that as passing
+([setup][cs-appr-setup], [pull requests][cs-appr-pr]). The vendor advises setting the required check's source
+to the Claude app, because allowing any source lets another app report a check with the same name
+([setup][cs-appr-setup]). Files that no rule covers can also pass as neutral. GitHub can count Claude's
+approving review toward its own required-approvals rule, so the vendor suggests requiring no more than
+one approval in GitHub and expressing the rest as `seats` ([GitHub rules][cs-appr-gh]).
+
+**Custom classifiers.** `claude/code_review` (answers `pass` or `fail`) and `claude/diff` (`trivial`,
+`same_intent`, `different`) ship with Approvals. A custom classifier is a folder
+`.claude/classifiers/<name>/def.yml` holding a model, a prompt and typed outputs, referenced as
+`repo/<name>`; its run is a Claude Code cloud session with read-only GitHub access, billed per run, with a
+default cap of 10 US dollars and 600 seconds per run (documented maxima: 10 dollars, 3,600 seconds)
+([classifiers][cs-appr-class]).
+
+**Governance angle: what a policy edit can let merge without review (documented).** The vendor lists these
+paths to a merge with no human review: the check left optional, or the policy in observe mode; `seats: 0`,
+or `seats: 1` which the author can fill; a `from` list that admits bots or machine users; `claude: approves`
+rules; a `reuse` key that keeps approvals after a push; uncovered files; open pull requests still holding
+a neutral observe-mode check after enforcement starts; GitHub auto-merge or a merge queue (the queue's own
+commits are stamped as passed, not evaluated); and classifier answers that a pull request's text can steer
+([GitHub rules][cs-appr-gh], [Approvals][cs-approvals]). Policy files, `.claude/classifiers/`, `REVIEW.md`
+and `CODEOWNERS` are built-in protected files that normally need one person with write access, but that
+person can be the author. Anyone who can merge to the default branch can change the policy, and anyone who
+can push to the organization's `claude-config` repository can set organization rules or bypass repository
+rules with `nested: bypass` ([GitHub rules][cs-appr-gh], [policy reference][cs-appr-policy]). The vendor's
+countermeasure is an unconditional rule requiring one person who is not an author, with `nested: inherit`.
+Billing is also policy-driven: naming `claude/code_review` or a custom classifier starts billed runs, in
+observe mode too ([setup][cs-appr-setup]).
+
+### PR Steward
+
+**What it does.** It works on pull requests in a cloud session and pushes commits to fix failing checks
+(when the cause is in code the pull request touches), merge conflicts, a person's small review requests and
+Code Review's Important findings. It replies without pushing on large or design-level requests. It skips
+drafts (unless configured), forks, and pull requests opened by bots or by people without write access
+([PR Steward][cs-steward]). It marks pull requests with labels `claude-pr-steward-watching` and
+`claude-pr-steward-is-working`, and commits as `Claude <noreply@anthropic.com>`
+([pull requests][cs-steward-pr]). Per-repository start modes are Off, On, On (including drafts) and Manual
+(`@claude steward`); up to 256 repositories ([setup][cs-steward-setup]). Repository instructions come from
+`.claude/skills/steward/SKILL.md` on the default branch ([pull requests][cs-steward-pr]).
+
+**Identity and reach.** On github.com it acts as the Claude GitHub App (as an organization-created app on
+GitHub Enterprise Server). A session starts with the pull request's own repository, which it reads and
+writes, and can fetch public repositories. App permissions are read and write on contents, pull requests
+and issues, plus read on checks and statuses and write on Actions where granted; where granted, write on
+workflows lets it push workflow-file changes. The app token stays outside the session sandbox and requests
+go through Anthropic's service ([security][cs-steward-sec]).
+
+**Approval and merge limits.** The vendor says Steward is designed not to approve or merge. In an
+Anthropic-hosted environment the service refuses approving, changing branch protection, rulesets or
+statuses, writing check runs, deleting branches and pushing tags. It leaves merging, auto-merge,
+force-pushing, pushing to other branches and dismissing reviews to GitHub's branch rules, guarded only by
+permission rules plus a model-judged auto-mode check that the vendor says a differently written command
+can pass. The vendor's advice is to require reviews in rulesets and keep the Claude app off the bypass
+list. In a self-hosted environment these limits are not described, and a session can use any GitHub
+credential it can read ([security][cs-steward-sec], [setup][cs-steward-setup]).
+
+**Caps.** A monthly organization limit, set in usage settings, and a per-repository spend cap (a US-dollar
+figure the owner sets; spend can pass it before stopping) ([setup][cs-steward-setup]).
+
+### /ship and /steward in a CLI session
+
+Both are commands in Claude Code, run from a terminal in a local clone. `/ship` can commit uncommitted
+changes, push, open a pull request and run a local `/code-review`; `/steward` skips those steps and starts a
+watch on an open pull request of your own. A watch runs in your session for up to seven days: it pushes
+fixes, merges the base branch, re-runs failed checks and answers review comments, using your `gh` and `git`
+sign-ins, so its actions appear under your name. Claude Code blocks merging, approving, auto-merge and
+force-push commands while Claude acts unprompted, but the vendor warns the watch can still merge where your
+branch rules let you merge alone. Requirements include Claude Code v2.1.330 or later (the documented
+minimum), GitHub CLI 2.63 or later and git 2.38 or later. Usage counts against your own plan.
+Organizations can switch both off through `skillOverrides` or an environment variable in managed settings
+([command page][cs-ship-cmd]). Relationship to the hosted agents: the vendor calls `/steward` separate from
+PR Steward, and a pull request carrying a PR Steward label ends a local watch ([command page][cs-ship-cmd]).
+Both read the same `.claude/skills/steward/SKILL.md` ([pull requests][cs-steward-pr]).
+
+### Code Review: where the newer pages differ from the table above
+
+Read 2026-12-11 on [setup][cs-cr-setup], [costs][cs-cr-costs], [customization][cs-cr-custom] and
+[pull requests][cs-cr-pr]; the table above is from 2026-11-29 sources, and its Setup and Triggers rows carry
+the settings-page and comment-command changes.
+
+- **Review levels:** Quick, Standard (default) and Deep, set per organization or repository.
+- **Triggers:** a newly added repository starts at after-every-push, the costliest option, and automatic
+  reviews skip drafts and forks. The comment-command changes are in the Triggers row above.
+- **Severities:** Important, Nit and Pre-existing.
+- **Cost:** no flat per-review price is stated; cost scales with level, change size and number of pushes,
+  and a monthly spend limit for the Claude Code Review service is set under Usage. None exists until one is
+  set, except that, where Code Review was not already on, a Claude Approvals policy's first billed review
+  sets one ([Approvals setup][cs-appr-setup]).
+- **`REVIEW.md`** (extends the Guidance files row above): read from the base or default branch, never from the pull request's own changes. With an
+  unprotected default branch only the root file is read; the files it includes and subdirectory files need
+  a protected default branch (or a ruleset-protected base branch). It can include up to eight files and has
+  a 150,000-byte total limit. Review result is also readable by script from the check run.
 
 ## Fit Assessment
 
@@ -424,8 +572,27 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 ## References
 
 - [claude-code-action `action.yml`](https://github.com/anthropics/claude-code-action/blob/main/action.yml)
+- [Claude Ship overview][cs-ship], [Claude Approvals][cs-approvals] with its [setup][cs-appr-setup], [policy file][cs-appr-policy], [classifiers][cs-appr-class], [GitHub rules][cs-appr-gh] and [pull-request pages][cs-appr-pr] — vendor docs, read 2026-12-11
+- [PR Steward][cs-steward] with its [setup][cs-steward-setup], [security][cs-steward-sec] and [pull-request pages][cs-steward-pr], and the [`/ship` and `/steward` commands][cs-ship-cmd] — vendor docs, read 2026-12-11
+- Code Review [setup][cs-cr-setup], [costs][cs-cr-costs], [customization][cs-cr-custom] and [pull-request][cs-cr-pr] pages — vendor docs, read 2026-12-11
 - [Aikido wfx-loot post][aikido-wfx] — vendor-reported credential-theft campaign (2026-11-12, updated 2026-11-24)
 
+[cs-ship]: https://code.claude.com/docs/en/claude-ship
+[cs-approvals]: https://code.claude.com/docs/en/approvals
+[cs-appr-setup]: https://code.claude.com/docs/en/approvals-setup
+[cs-appr-policy]: https://code.claude.com/docs/en/approvals-policy
+[cs-appr-class]: https://code.claude.com/docs/en/approvals-classifiers
+[cs-appr-gh]: https://code.claude.com/docs/en/approvals-github-rules
+[cs-appr-pr]: https://code.claude.com/docs/en/approvals-pull-requests
+[cs-steward]: https://code.claude.com/docs/en/pr-steward
+[cs-steward-setup]: https://code.claude.com/docs/en/pr-steward-setup
+[cs-steward-sec]: https://code.claude.com/docs/en/pr-steward-security
+[cs-steward-pr]: https://code.claude.com/docs/en/pr-steward-pull-requests
+[cs-ship-cmd]: https://code.claude.com/docs/en/ship-command
+[cs-cr-setup]: https://code.claude.com/docs/en/code-review-setup
+[cs-cr-costs]: https://code.claude.com/docs/en/code-review-costs
+[cs-cr-custom]: https://code.claude.com/docs/en/code-review-customize
+[cs-cr-pr]: https://code.claude.com/docs/en/code-review-pull-requests
 [cc-gha-docs]: https://code.claude.com/docs/en/github-actions
 [aikido-wfx]: https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories
 [hc-code-review]: https://support.claude.com/en/articles/14233555-set-up-code-review-for-claude-code
