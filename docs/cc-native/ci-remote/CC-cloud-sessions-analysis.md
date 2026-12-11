@@ -56,8 +56,8 @@ public-beta note (Team and Enterprise).
   or later and v2.1.267 or later. Every flag has a `SELF_HOSTED_RUNNER_*` variable (durations in
   milliseconds).
 - **Not available:** the reference lists source-control-connector flags and says they are not available, so
-  they are left unset. A host reachable only inside a private network therefore cannot be reached by those
-  pre-session flows; the [GitHub Enterprise Server note][gha-ghes] gives the same limit for that host type.
+  they are left unset. The GitHub Enterprise Server page states the consequence for that host type: hosted
+  pre-session flows cannot reach a server routable only internally ([note][gha-ghes]).
 - **Monitoring:** `/healthz` returns 200 whenever the process is alive, so the reference points alerting at
   the last-poll-age value instead. Prometheus metrics carry the `claude_code_self_hosted_runner_*` and
   `claude_code_self_hosted_orchestrator_*` prefixes; for autoscaling the reference names the orchestrator's

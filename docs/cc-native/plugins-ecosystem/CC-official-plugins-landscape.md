@@ -162,8 +162,9 @@ product (Enterprise plan) that the same page mentions.
 - **In GitHub Actions:** needs Anthropic API access or a third-party provider (a paid-plan sign-in does not
   work), a GitHub-hosted Linux runner and trusted pushers only; pull requests from forks fail by default.
 - **Relation to the others:** the page's defense-in-depth table places it beside [Security Guidance](#security-guidance)
-  and the managed [Code Review][code-review-managed]. Availability on GitHub Enterprise Server is in the
-  [Actions analysis](../ci-remote/CC-github-actions-analysis.md#github-enterprise-server).
+  and the managed [Code Review][code-review-managed]. The GitHub Enterprise Server support list in the
+  [Actions analysis](../ci-remote/CC-github-actions-analysis.md#github-enterprise-server) covers the managed
+  product; the pages read do not say whether the plugin works there.
 
 ### Figma MCP
 

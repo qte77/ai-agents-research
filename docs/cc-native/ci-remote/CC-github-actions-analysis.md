@@ -525,17 +525,18 @@ Read 2026-12-11 on the [overview][cs-cr], [troubleshooting][cs-cr-trouble] and t
   repository access (it does not build or run code). It needs a Claude organization on a Team or Enterprise
   plan even when inference goes through Bedrock, Agent Platform or Foundry. Code hosts are GitHub, including
   GitHub Enterprise Server and GitHub Enterprise Cloud with data residency (`ghe.com`).
-- **Not available with:** Zero Data Retention, the HIPAA configuration, or customer-managed encryption keys
-  (the page says CMEK is not yet available); the page also says it is not covered by the Business Associate
+- **Not available with:** the exclusions in the Plans bullet above; this page adds that customer-managed
+  encryption keys are not yet available and that Code Review is not covered by the Business Associate
   Agreement.
 - **Output:** inline comments, a summary and a check run named Claude Code Review. By itself it neither
-  approves nor blocks. The pipeline has four stages: find, verify, rank and post.
+  approves nor blocks.
 - **Check-run states** ([troubleshooting][cs-cr-trouble]): the title tells queued, in progress, no issues
   found, skipped (no new changes), not repeated (earlier findings still open), failed, timed out, not run (no
   policy rule uses it) or declined. A skipped review from budget shows a "Code review skipped" notice with
   three causes: the monthly cap, no extra usage available, or a balance too low to start. `@claude review`
-  retriggers (it also works on drafts and fork pull requests), as does Re-run on a pull request not from a fork. If no check run appears, look under Organization settings > Claude Ship;
-  an unlisted repository needs the GitHub App installed.
+  retriggers (it also works on drafts and fork pull requests), as does Re-run on a pull request not from a
+  fork. If no check run appears, look under Organization settings > Claude Ship; an unlisted repository
+  needs the GitHub App installed.
 - **Setup deltas** ([setup][cs-cr-setup]): "Show tips on pull requests" comments are on by default, and
   covering a whole GitHub organization requires a monthly spend limit and github.com.
 
@@ -543,13 +544,13 @@ Read 2026-12-11 on the [overview][cs-cr], [troubleshooting][cs-cr-trouble] and t
 
 The page says support is available for Team and Enterprise plans and gives no server version numbers.
 
-- **Supported:** cloud sessions, Code Review, Claude Security (public beta for Enterprise), teleport, plugin
+- **Supported:** cloud sessions, Code Review, Claude Security (the managed product at claude.ai/security, public beta for Enterprise), teleport, plugin
   marketplaces and GitHub Actions (manual setup, since `/install-github-app` is github.com only).
   **Not supported:** contribution metrics and the GitHub Model Context Protocol (MCP) server.
 - **Admin setup:** under Organization settings > Git providers, by a guided GitHub App manifest or manually
   with a webhook URL; it takes a display name (20 characters at most), and a CA certificate and read-replica
-  hostnames are optional. The App's permission table includes merge queues and the `merge_group` event; omit both if the
-  server lacks them.
+  hostnames are optional. The App's permission table includes merge queues and the `merge_group` event;
+  omit both if the server lacks them.
 - **Network:** the server must be reachable from Anthropic's outbound IP addresses for hosted sessions and
   pre-session flows. The source-control connector is unavailable, so a host routable only internally cannot be
   reached by those flows (see the [self-hosted runner note][cloud-sh-gha]).
