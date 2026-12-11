@@ -2,7 +2,7 @@
 title: CC Session Cost Analysis from Transcript JSONL
 purpose: Extract per-session cost and token usage from CC transcript files using jq.
 created: 2026-03-27
-updated: 2026-11-29
+updated: 2026-12-11
 status: adopt
 ---
 
@@ -303,13 +303,32 @@ The limits apply at organization level, so one user can temporarily exceed their
 | Lower effort or thinking | Thinking tokens bill as output; lower the effort level, or turn thinking off in `/config` on models that allow it (not Opus 5.5, Sonnet 5.5, Haiku 5.5 or the Fable models). On fixed-budget models `MAX_THINKING_TOKENS` (page example: 8000) caps it; adaptive models ignore nonzero budgets | [CC-model-provider-configuration.md § Effort Levels](../configuration/CC-model-provider-configuration.md#effort-levels) |
 | Smaller model for subagents | Subagent requests count against the same usage; set `model: haiku` for simple tasks, and delegate verbose work (tests, docs, logs) so only a summary returns to the main context. The page's Sonnet-over-Opus advice also applies to subagents that inherit the session model. Forcing one model on every subagent is `CLAUDE_CODE_SUBAGENT_MODEL` plus `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` (v2.1.257+), documented on the [env vars][cc-env-vars] page rather than the costs page | See below |
 | Prompting habits | Specific prompts avoid broad scanning; plan mode, early Escape, `/rewind` and verification targets avoid re-work; test incrementally | - |
-| `/insights` | Writes an HTML report on how you work (friction, suggestions) from up to 200 unseen recent sessions on this machine; its own tokens count against plan or API usage | - |
+| `/insights` | Writes an HTML report on how you work (friction, suggestions) from up to 200 unseen recent sessions on this machine; its own tokens count against plan or API usage | [§ `/insights` report](#insights-report) |
 
 **Agent teams** (costs page, read 2026-11-22): each teammate has its own context window, so tokens scale with active teammates and runtime. The page puts teams at "approximately 7x more tokens than standard sessions" when teammates run in plan mode, and advises Sonnet for teammates, small teams, focused spawn prompts and shutting teammates down when done. See [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orchestration.md).
 
 **Background and idle token use** (costs page, read 2026-11-22): the page lists these causes of usage that climbs in a long session: the full conversation re-sent on every request (at the cached rate), the first message after a break longer than the cache lifetime missing the cache, session-scoped scheduled tasks firing while idle, cross-session messages delivered to an idle session (`crossSessionInbound` set to `hold` holds them; see [CC-cross-session-messaging-analysis.md](../agents-skills/CC-cross-session-messaging-analysis.md)), goal check-ins (at most three per goal between prompts since v2.1.246; `CLAUDE_CODE_GOAL_CHECKIN_MINUTES=0` turns them off, see [CC-goal-analysis.md](CC-goal-analysis.md)), subagent and workflow requests, active teammates, and compaction itself. Session recap and idle compaction (see [CC-prompt-caching-behavior.md § Idle compaction](../context-memory/CC-prompt-caching-behavior.md#idle-compaction-before-the-cache-expires)) and prompt suggestions (mostly cache reads) also use tokens while idle.
 
 **Which model a subagent runs on** ([subagents][cc-subagents]): the first that applies of (1) the `model` parameter Claude passes when it spawns the subagent (an alias only), (2) the `model` field in the subagent's definition, including `inherit`, (3) `CLAUDE_CODE_SUBAGENT_MODEL`, (4) the main conversation's model. Before v2.1.251 the environment variable overrode the first two ([env vars][cc-env-vars]). With nothing set, a custom subagent runs on the parent's model, so a session on an Opus or Fable model spends at that rate on those subagents too. Built-in Explore is the documented exception for Fable sessions: with a subscription, Console account or gateway it runs on the model the `opus` alias resolves to ([subagents][cc-subagents-builtin]). A subagent or teammate without its own `effort` runs at the session's effort level only on the parent's model ([model config][cc-effort-subagents]).
+
+### `/insights` report
+
+`/insights` writes an HTML report on how you work, not on how many tokens you spent: the projects
+you work in, how you use Claude Code, friction such as misunderstood requests or buggy code, and
+features to try ([costs][cc-costs], [commands][cc-commands], both read 2026-12-11). For token and
+plan figures, use `/usage`.
+
+- **Input:** up to 200 sessions on this machine that earlier runs have not analysed; very short
+  sessions are skipped. Sessions from other devices and from claude.ai are left out.
+- **Cost:** the analysis goes through the same provider and account as your sessions, and its
+  tokens count against your plan or API usage.
+- **Output:** `~/.claude/usage-data/report.html`, plus a timestamped copy for each run. Reports are
+  deleted with the rest of the session data: at startup, files older than `cleanupPeriodDays` (30
+  days by default) are removed.
+- **Where it runs:** the commands page marks it as unavailable in cloud sessions.
+- **Not documented** on the two pages read: the version that introduced it, a setting or
+  environment variable that turns it off, a time window for the sessions, and which model runs
+  the analysis.
 
 ## Message Batches API
 
@@ -352,7 +371,8 @@ The Message Batches API runs large request volumes asynchronously. This section 
 | [TypeScript Agent SDK reference][ts-sdk-ref] | `SDKResultMessage` field names and types (`total_cost_usd`, `usage`, `modelUsage`, `duration_api_ms`, `num_turns`, …) (accessed 2026-10-15) |
 | [Track cost and usage][cost-tracking] | `usage` vs `modelUsage` vs `total_cost_usd` scope, subagent accounting, cross-call accumulation since CC v2.1.277 (accessed 2026-10-15) |
 | [Headless / Agent SDK docs][headless] | `-p --output-format json` usage, `--continue`/`--resume` cost reporting (accessed 2026-10-15) |
-| [Manage costs effectively][cc-costs] | Documented cost levers, reference figures, TPM/RPM table, agent-team and background token use, `modelPricing` (read 2026-11-22) |
+| [Manage costs effectively][cc-costs] | Documented cost levers, reference figures, TPM/RPM table, agent-team and background token use, `modelPricing` (read 2026-11-22); `/insights` report scope, cost, output path and retention (read 2026-12-11) |
+| [Commands][cc-commands] | `/insights` row: what the report covers, not available in cloud sessions (read 2026-12-11) |
 | [Output styles][cc-output-styles] | Token effect of output styles (accessed 2026-11-19) |
 | [Subagents][cc-subagents] | Subagent model resolution order (accessed 2026-11-19) |
 | [Built-in subagents][cc-subagents-builtin] | Model the built-in Explore subagent runs on (accessed 2026-11-19) |
@@ -385,6 +405,7 @@ The Message Batches API runs large request volumes asynchronously. This section 
 [models-reference-pricing]: ../configuration/CC-models-reference.md#model-pricing-current-lineup
 [web-auth-batch]: ../ci-remote/CC-web-auth-setup-analysis.md#adjacent-platform-building-blocks-for-agents
 [cc-costs]: https://code.claude.com/docs/en/costs
+[cc-commands]: https://code.claude.com/docs/en/commands
 [cc-output-styles]: https://code.claude.com/docs/en/output-styles
 [cc-subagents]: https://code.claude.com/docs/en/sub-agents#choose-a-model
 [cc-env-vars]: https://code.claude.com/docs/en/env-vars
