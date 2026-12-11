@@ -7,7 +7,7 @@ created: 2026-03-13
 updated: 2026-12-11
 ---
 
-**Details:** Also covers session-workflow enforcement (cc-sessions) session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage).
+**Details:** Also covers session-workflow enforcement (cc-sessions), session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage).
 
 ## RTK (Rust Token Killer)
 
