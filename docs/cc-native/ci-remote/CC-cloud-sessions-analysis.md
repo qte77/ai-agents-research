@@ -3,7 +3,7 @@ title: CC Cloud Sessions (Claude Code on the Web) Analysis
 source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: Analysis of Claude Code cloud execution for parallel baseline collection, remote task offloading, and CI-like autonomous runs.
 created: 2026-03-07
-updated: 2026-11-26
+updated: 2026-12-11
 status: assess
 ---
 
@@ -25,6 +25,47 @@ Run Claude Code tasks on Anthropic-managed cloud VMs via `claude.ai/code` or the
 - **Self-hosted environments** (public beta, Team/Enterprise, off by default): an Owner can route cloud sessions to infrastructure the org operates instead of Anthropic-managed VMs. A named **environment** groups **runners** — long-lived processes (the self-hosted-CI-runner analogy) that poll Anthropic's control plane, claim queued sessions, clone the repo, and spawn a `claude` child process inside the org's own network. Unavailable for Zero Data Retention orgs. Model inference uses the Anthropic API by default, but a runner can be configured to send model requests to Amazon Bedrock or Google Cloud's Agent Platform (Foundry or gateway routing: no first-party statement found, unverified); session content still reaches `api.anthropic.com` in the event stream either way, and on a runner configured that way server-managed settings and organization policies from claude.ai do not reach sessions — only the repo checkout, build artifacts, and secrets stay on the org's own hosts ([source][cc-self-hosted])
 - **Diff view**: Review changes inline before creating PR, iterate with comments ([source][cc-cloud])
 - **Session sharing**: Team visibility (Enterprise/Teams) or Public (Max/Pro) ([source][cc-cloud])
+
+### Self-hosted environments: setup and runner reference
+
+Read 2026-12-11 on the [quickstart][cc-sh-quick] and the [reference][cc-sh-ref]; the bullet above holds the
+availability and data-flow facts, so only setup and operating details follow. Both pages carry the same
+public-beta note (Team and Enterprise).
+
+- **Prerequisites:** an Owner switches on self-hosted environments on the cloud environments admin page, the
+  GitHub connector is on, and each developer has connected GitHub. The runner host is Linux or macOS (host or
+  container); Windows is not supported as a runner host. It needs outbound HTTPS to `api.anthropic.com`,
+  `claude.ai` and the git host, a synced clock, git 2.24 or later, and Claude Code v2.1.224 or later (the
+  `self-hosted-runner` subcommand). Claude Tag sessions need v2.1.229 or later plus `python3`. The runner
+  clones the repository's `https://` URL.
+- **Setup:** `claude self-hosted-runner setup` is a guided path (Owner sign-in, writes a cheat sheet), or create
+  the environment by hand and start `claude self-hosted-runner` with the environment secret file and a base
+  directory. The secret is shown once and expires 365 days after creation; rotate it by creating a second
+  secret and then revoking the first. The older pool-secret flag and variable still work with a deprecation
+  notice.
+- **Lifecycle:** without more setup a runner exits after one session. Production runs put an orchestrator
+  (`self-hosted-runner orchestrator`, which needs a hooks directory with a `spawn-runner` hook) in front to
+  restart runners and keep spare capacity. A follow-up message goes to a running session with
+  `claude -p "msg" --cloud <session-id>`.
+- **Runner flags worth knowing:** `--capacity` (concurrent sessions, default 1), `--kill-session-after-min`
+  and `--release-idle-session-min` (session limits), `--lock-to-account`, `--retire-at`, and
+  `--health-port` (default 8080, serving `/healthz` and `/metrics`). `--confine-repo-settings`
+  (`warn` by default, or `enforce` or `off`) guards against repository-committed settings that reach outside
+  the workspace or override sandbox and hook settings. `--server-auto-mode-lists` (v2.1.295+) defaults to
+  `no-allow`. `--trust-workspace` is on by default. `--use-anthropic-git-proxy` needs capacity 1, git 2.32
+  or later and v2.1.267 or later. Every flag has a `SELF_HOSTED_RUNNER_*` variable (durations in
+  milliseconds).
+- **Not available:** the reference lists source-control-connector flags and says they are not available, so
+  they are left unset. A host reachable only inside a private network therefore cannot be reached by those
+  pre-session flows; the [GitHub Enterprise Server note][gha-ghes] gives the same limit for that host type.
+- **Monitoring:** `/healthz` returns 200 whenever the process is alive, so the reference points alerting at
+  the last-poll-age value instead. Prometheus metrics carry the `claude_code_self_hosted_runner_*` and
+  `claude_code_self_hosted_orchestrator_*` prefixes; for autoscaling the reference names the orchestrator's
+  pending-sessions gauge and warns that KEDA needs `ignoreNullValues: "false"` for it. Session child
+  processes send operational telemetry unless disabled, and Datadog export is an opt-in
+  (`CLAUDE_CODE_BYOC_ENABLE_DATADOG=1`).
+- **Managed MCP on a runner:** a `managed-mcp.json` on the runner host suppresses claude.ai connectors for
+  that host's sessions; see [MCP access control][mcp-fleet].
 
 ### Starting Sessions
 
@@ -152,7 +193,7 @@ ephemeral vs stateful, checkpoint/restore), see
 ## References
 
 - [CC Cloud Sessions docs][cc-cloud]
-- [CC Self-Hosted Environments docs][cc-self-hosted]
+- [CC Self-Hosted Environments docs][cc-self-hosted] — plus the [quickstart][cc-sh-quick] and [reference][cc-sh-ref] (read 2026-12-11)
 - [CC Remote Control docs][cc-rc]
 - [CC Hooks docs][cc-hooks]
 - [CC Settings docs][cc-settings]
@@ -160,6 +201,10 @@ ephemeral vs stateful, checkpoint/restore), see
 
 [cc-cloud]: https://code.claude.com/docs/en/claude-code-on-the-web
 [cc-self-hosted]: https://code.claude.com/docs/en/self-hosted-environments
+[cc-sh-quick]: https://code.claude.com/docs/en/self-hosted-environments-quickstart
+[cc-sh-ref]: https://code.claude.com/docs/en/self-hosted-environments-reference
+[gha-ghes]: CC-github-actions-analysis.md#github-enterprise-server
+[mcp-fleet]: ../configuration/CC-managed-settings-fleet-analysis.md#mcp-access-control
 [cc-rc]: https://code.claude.com/docs/en/remote-control
 [cc-hooks]: https://code.claude.com/docs/en/hooks
 [cc-settings]: https://code.claude.com/docs/en/settings

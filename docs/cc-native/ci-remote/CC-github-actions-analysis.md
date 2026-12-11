@@ -515,6 +515,47 @@ the settings-page and comment-command changes.
   a protected default branch (or a ruleset-protected base branch). It can include up to eight files and has
   a 150,000-byte total limit. Review result is also readable by script from the check run.
 
+### Code Review: availability, check-run states and GitHub Enterprise Server
+
+Read 2026-12-11 on the [overview][cs-cr], [troubleshooting][cs-cr-trouble] and the
+[GitHub Enterprise Server page][cs-ghes]. The local `/code-review` command is covered in
+[the plugins landscape][official-code-review], not here.
+
+- **Where it runs:** on Anthropic infrastructure, never in a self-hosted environment, with read-only
+  repository access (it does not build or run code). It needs a Claude organization on a Team or Enterprise
+  plan even when inference goes through Bedrock, Agent Platform or Foundry. Code hosts are GitHub, including
+  GitHub Enterprise Server and GitHub Enterprise Cloud with data residency (`ghe.com`).
+- **Not available with:** Zero Data Retention, the HIPAA configuration, or customer-managed encryption keys
+  (the page says CMEK is not yet available); the page also says it is not covered by the Business Associate
+  Agreement.
+- **Output:** inline comments, a summary and a check run named Claude Code Review. By itself it neither
+  approves nor blocks. The pipeline has four stages: find, verify, rank and post.
+- **Check-run states** ([troubleshooting][cs-cr-trouble]): the title tells queued, in progress, no issues
+  found, skipped (no new changes), not repeated (earlier findings still open), failed, timed out, not run (no
+  policy rule uses it) or declined. A skipped review from budget shows a "Code review skipped" notice with
+  three causes: the monthly cap, no extra usage available, or a balance too low to start. `@claude review` or
+  Re-run retriggers (not for forks). If no check run appears, look under Organization settings > Claude Ship;
+  an unlisted repository needs the GitHub App installed.
+- **Setup deltas** ([setup][cs-cr-setup]): "Show tips on pull requests" comments are on by default, and
+  covering a whole GitHub organization requires a monthly spend limit and github.com.
+
+#### GitHub Enterprise Server
+
+The page says support is available for Team and Enterprise plans and gives no server version numbers.
+
+- **Supported:** cloud sessions, Code Review, Claude Security (public beta for Enterprise), teleport, plugin
+  marketplaces and GitHub Actions (manual setup, since `/install-github-app` is github.com only).
+  **Not supported:** contribution metrics and the GitHub MCP server.
+- **Admin setup:** under Organization settings > Git providers, by a guided GitHub App manifest or manually
+  with a webhook URL; a CA certificate, read-replica hostnames and a display name (20 characters at most) are
+  optional. The App's permission table includes merge queues and the `merge_group` event; omit both if the
+  server lacks them.
+- **Network:** the server must be reachable from Anthropic's outbound IP addresses for hosted sessions and
+  pre-session flows. The source-control connector is unavailable, so a host routable only internally cannot be
+  reached by those flows (see the [self-hosted runner note][cloud-sh-gha]).
+- **Marketplaces:** use a full git URL, because `owner/repo` always means github.com; `strictKnownMarketplaces`
+  accepts a `hostPattern` source.
+
 ## Fit Assessment
 
 **Adopt for `@claude` interactive use.** The mention-based workflow is low-friction — install app, add secret, copy workflow, start mentioning. Ideal for PR feedback, issue triage, and ad-hoc code questions.
@@ -575,6 +616,7 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 - [Claude Ship overview][cs-ship], [Claude Approvals][cs-approvals] with its [setup][cs-appr-setup], [policy file][cs-appr-policy], [classifiers][cs-appr-class], [GitHub rules][cs-appr-gh] and [pull-request pages][cs-appr-pr] — vendor docs, read 2026-12-11
 - [PR Steward][cs-steward] with its [setup][cs-steward-setup], [security][cs-steward-sec] and [pull-request pages][cs-steward-pr], and the [`/ship` and `/steward` commands][cs-ship-cmd] — vendor docs, read 2026-12-11
 - Code Review [setup][cs-cr-setup], [costs][cs-cr-costs], [customization][cs-cr-custom] and [pull-request][cs-cr-pr] pages — vendor docs, read 2026-12-11
+- Code Review [overview][cs-cr], [troubleshooting][cs-cr-trouble] and [GitHub Enterprise Server][cs-ghes] pages — vendor docs, read 2026-12-11
 - [Aikido wfx-loot post][aikido-wfx] — vendor-reported credential-theft campaign (2026-11-12, updated 2026-11-24)
 
 [cs-ship]: https://code.claude.com/docs/en/claude-ship
@@ -589,6 +631,10 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 [cs-steward-sec]: https://code.claude.com/docs/en/pr-steward-security
 [cs-steward-pr]: https://code.claude.com/docs/en/pr-steward-pull-requests
 [cs-ship-cmd]: https://code.claude.com/docs/en/ship-command
+[cs-cr]: https://code.claude.com/docs/en/code-review
+[cs-cr-trouble]: https://code.claude.com/docs/en/code-review-troubleshooting
+[cs-ghes]: https://code.claude.com/docs/en/github-enterprise-server
+[cloud-sh-gha]: CC-cloud-sessions-analysis.md#self-hosted-environments-setup-and-runner-reference
 [cs-cr-setup]: https://code.claude.com/docs/en/code-review-setup
 [cs-cr-costs]: https://code.claude.com/docs/en/code-review-costs
 [cs-cr-custom]: https://code.claude.com/docs/en/code-review-customize
