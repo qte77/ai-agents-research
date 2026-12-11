@@ -3,7 +3,7 @@ title: Trend signals, security landscape synthesis and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-06
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 Tracking issue: #1071 (kept from plan 0022). Successor to
@@ -57,7 +57,16 @@ On 2026-12-10 the owner's next screenshot batch was triaged the same way. Shippe
 
 **State at the end of 2026-12-10:** v0.35.0 is released (`#1372`). The owner's fifteen-point list shipped as N244 (`validated_links_on` dropped; link liveness is lychee's job, `#1374`), N245 (ServiceNow AI Control Tower, `#1375`), N246 (cloud landing zones, `#1377`), N247 (hosters and regional clouds, `#1376`), N248 (graph-engineering outlook, `#1379`), N249 (review-capacity lens with the Jevons evidence, `#1382`), N250 (software-factory convergence and the release evidence stack, `#1378`) and N251 (Gartner's forward-deployed engineering forecast, read with polyfetch, `#1381`). N199 shipped in `#1380` after the owner requested same-day Wayback snapshots of the Tornhill posts; the N190 post was re-checked against one too. polyfetch-scrape `#332` closed the same day as a read-only archive fallback (`fetch --archive-fallback`); creating a snapshot is still a manual step.
 
-**Next:** no agent rows are open (next free ID N255). The open rows wait on the owner or on data: N225 (held leads), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
+**State on 2026-12-11:** the owner's requests of the day shipped as N255 (`#1387`), N256 (`#1388`), N257
+(`#1389`), N258 (`#1390`), N259 (auto mode block categories and review, `#1391`), N260
+(claude-code-transcripts, `#1392`), N263 (index rows for vendor pages no doc cited, `#1393`), N261 (Claude
+Ship: Code Review changes, Claude Approvals, PR Steward, `/ship`, `#1394`) and N262 (plugin lifecycle,
+`#1395`). N261 and N262 ran as worktree lanes with both falsifier passes. The vendor-docs refresh compared
+the docs' `llms.txt` with every URL cited under `docs/`; the pages still without a write-up are rows N264
+to N269.
+
+**Next:** agent rows N264 to N269 (next free ID N270). The other open rows wait on the owner or on data:
+N225 (held leads), N38 (the `SYNC_PAT` secret), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
 **How to run:** one worktree and branch per row from `origin/main`; strike the row in the PR that ships
 it; merges one at a time (bring the branch up to date, diff link-check failures against `main`, merge
@@ -97,10 +106,15 @@ or on data; their defaults are in
 | N38 | This repo: `triage/kb-papers/arxiv-kb.jsonl`, `.github/scripts/build-kb-papers-feed.py` | `qte77/paperverse` plan 0001 lanes D and S1 to S3, and paperverse#187 | Run it in a paperverse session from that plan's handoff |
 | 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
 | 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
-| 13-O10 | None (fixes shipped in `qte77/ldnmxx-hack` and `qte77/qte77.github.io`) | The owner's private checklist | Owner closes the checklist |
 | N126 | `docs/sdlc-lcm/ai-certifications-landscape.md` | `qte77/agentic-job-offer-to-application-kit#544` (open, deferred) | Read the fields #544 lists |
 | N127 | None yet | `qte77/agentic-job-offer-to-application-kit#544`, `#545` (open, deferred) | Wait for ajoa's aggregates |
 | N175 | `docs/sdlc-lcm/agent-code-analysis-landscape.md` § Not included (everystate row) | The everystate repo (`gh api`: stars, push date, releases) and any named users | Re-check pruning criterion 3 |
+| N264 | `docs/cc-native/configuration/CC-cli-reference.md` (deep links, keybindings, corporate launcher); `docs/cc-native/sessions/CC-error-messages-reference.md` (errors); Projects: closest doc by `git grep` | `code.claude.com/docs/en/claude-projects`, `/deep-links`, `/keybindings`, `/corporate-launcher`, `/errors` | Read each page, then `git grep` its identifiers |
+| N265 | Closest desktop doc by `git grep -il desktop -- docs/cc-native` | `code.claude.com/docs/en/desktop-linux`, `/desktop-wsl`, `/artifacts` | Read the pages, then pick the host |
+| N266 | `docs/cc-native/ci-remote/CC-cloud-sessions-analysis.md` (self-hosted environments); `docs/cc-native/configuration/CC-managed-settings-fleet-analysis.md` (managed MCP) | `code.claude.com/docs/en/self-hosted-environments-quickstart`, `/self-hosted-environments-reference`, `/managed-mcp` | Read the pages |
+| N267 | No doc is dedicated to the Claude Agent SDK (by file name and title, 2026-12-11): sessions and checkpointing in `docs/cc-native/sessions/CC-session-lifecycle-analysis.md`, permissions in `docs/cc-native/sandboxing/CC-permissions-bypass-analysis.md`, the rest by `git grep`; a new doc only if no host fits | `code.claude.com/docs/en/agent-sdk/sessions`, `/session-storage`, `/file-checkpointing`, `/permissions`, `/user-input`, `/custom-tools`, `/tool-search`, `/observability`, `/secure-deployment` | Read the pages |
+| N268 | `docs/cc-native/ci-remote/CC-github-actions-analysis.md` § Managed Code Review; Claude Security: closest doc by `git grep` | `code.claude.com/docs/en/code-review`, the local-review, troubleshooting and GitHub Enterprise Server pages, `/claude-security` | Read the pages |
+| N269 | `docs/cc-native/plugins-ecosystem/CC-mods-function-hooks-analysis.md` | The mods subpages linked from `code.claude.com/docs/en/llms.txt` | List the subpages, then diff against the doc |
 
 ## N185 approach (approved by the owner on 2026-12-06)
 
@@ -218,6 +232,12 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N226~~ | ~~Apply the 2026-12-08 re-check of pages that had been blocked: Mistral's pricing page and Nebius' public model catalogue are now readable, Broadcom's blog names a VCF Agentic AI Hub Fling with MCP servers, Monid's site is readable; Berget's per-model prices still don't render and Metaculus' terms still return 403~~ | agent | Shipped in this PR: Mistral's docs pricing table (USD with EUR switch, regional inference labelled +10%) and Nebius' catalogue (no currency named) noted beside the EU inference table, both kept out of the table (Mistral: EU processing is an option there; Nebius: no currency named); Berget recorded with a reassess trigger; the VCF Agentic AI Hub Fling (five MCP servers, lab use, no licence stated) added to the VMware row; Monid a hosted-aggregator row in the routers and gateways landscape (its connector repo `monid-ai/monid` is MIT with 6.6 k stars, so the planned drop was wrong). Metaculus' terms still 403 and are cited nowhere, so nothing to change; reassess when the terms page is readable |
 | ~~N261~~ | ~~Write up the Claude Ship family from the vendor docs: Code Review changes, Claude Approvals, PR Steward, `/ship` and `/steward` (owner 2026-12-11: refresh the CC vendor docs for missed information)~~ | agent | Shipped in this PR: a Claude Ship section in CC-github-actions-analysis.md, the Code Review rows annotated where the 2026-12-11 pages differ, both falsifier passes applied, and hub rows in dev-platforms and security |
 | ~~N262~~ | ~~Write up the plugin lifecycle pages from the vendor docs: evals, measure, relevance and CLI hints, security, org, publish and marketplaces (owner 2026-12-11: refresh the CC vendor docs for missed information)~~ | agent | Shipped in this PR: a dated plugin-lifecycle section in CC-plugin-packaging-research.md, both falsifier passes applied, and hub rows in plugins, evals-benchmarks, cost and security |
+| N264 | Write up the CLI surface pages that no doc cited before the N263 index rows: Projects, deep links, keybindings, corporate launcher and the error reference (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
+| N265 | Write up Desktop on Linux (beta per page title) and in WSL, and session artifacts (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
+| N266 | Write up self-hosted environments and managed MCP (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
+| N267 | Write up the Agent SDK pages: sessions and session storage, file checkpointing, permissions and user input, custom tools and tool search, observability, secure deployment (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
+| N268 | Read the Code Review pages N261 did not (availability, local review, troubleshooting, GitHub Enterprise Server) and the Claude Security plugin (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
+| N269 | Write up the mods subpages left out of N262 (owner 2026-12-11: refresh the CC vendor docs for missed information) | agent | Each page has a section or row in its host doc, or a stated reason it is not written up; every claim checked at the vendor page |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the `SYNC_PAT` secret (deferred 2026-12-02) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
