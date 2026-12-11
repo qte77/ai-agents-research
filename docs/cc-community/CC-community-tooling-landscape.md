@@ -4,10 +4,10 @@ purpose: Survey of community developer tools that integrate with Claude Code (co
 status: research
 platform_scope: [claude-code, cursor, codex, gemini-cli, opencode, windsurf, zed, antigravity]
 created: 2026-03-13
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
-**Details:** Also covers session-workflow enforcement (cc-sessions).
+**Details:** Also covers session-workflow enforcement (cc-sessions) and session transcript export (claude-code-transcripts).
 
 ## RTK (Rust Token Killer)
 
@@ -244,6 +244,35 @@ Opinionated session/workflow manager that gates Edit/Write/MultiEdit behind a **
 - Same opinionated-workflow niche as GSD (above) — see Comparison
 
 Cross-ref: [CC-hooks-system-analysis.md](../cc-native/configuration/CC-hooks-system-analysis.md)
+
+---
+
+## claude-code-transcripts (simonw)
+
+**Repo**: [simonw/claude-code-transcripts][cc-transcripts] | **Stars**: 1,748 | **License**: Apache-2.0 (`LICENSE` file) | **Version**: 0.6 (2026-01-25); last commit 2026-02-12 (all `gh api`, read 2026-12-11)
+
+A Python CLI that turns Claude Code session files (JSON or JSONL) into paginated HTML pages. The author's
+[launch post][cc-transcripts-post] gives the background.
+
+- **Commands**: `local` (the default) picks from the sessions under `~/.claude/projects`; `json` converts one
+  session file; `all` builds an HTML archive of every local session; `web` lists and converts Claude Code on the
+  web sessions.
+- **Output**: an `index.html` with a timeline of prompts and commits, plus `page-001.html` onward. `--json` copies
+  the source session file next to the HTML, and `--repo` sets the GitHub repository for commit links.
+- **Sharing**: `--gist` uploads the HTML through the GitHub CLI and prints a preview link on gisthost.github.io.
+- **Install**: `uv tool install claude-code-transcripts`, or run it with `uvx`.
+
+### Adoption Considerations
+
+- The `web` commands are broken: the README warning and [issue #77][cc-transcripts-77] (open since 2026-02-12)
+  say they relied on unofficial, undocumented APIs that changed. The local commands read the on-disk format in
+  [CC-1x-session-schema.md](../cc-native/sessions/CC-1x-session-schema.md), which is not a documented interface
+  either.
+- No commits since 2026-02-12, so whether it still parses the current session format is unverified here.
+- Our note, not the README's: an HTML transcript holds what the session saw. The vendor's
+  [share-sessions page][cc-share-sessions], which covers sharing cloud and Remote Control sessions, lists what a
+  recipient can read, including keys or tokens that appear in output and file contents Claude read. Check a
+  transcript the same way before `--gist`.
 
 ---
 
@@ -517,6 +546,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [FreshBrew (arXiv:2510.04852)][freshbrew] | Java-to-JDK-17 agent migration benchmark, 228 repositories (abstract fetched 2026-09-30) |
 | André Lindenberg — *Complete and Correct* (LinkedIn, 2026-09-26; `linkedin.com/pulse/complete-correct-andré-lindenberg-wukfe`) | Design lens: recovered business rules as the unit a migration rubric should check (LinkedIn — not link-checked) |
 | [cc-sessions][cc-sessions] | DAIC session/workflow enforcement, npm+PyPI dual-packaged (1,536 stars, MIT, v0.3.6) |
+| [claude-code-transcripts][cc-transcripts], [launch post][cc-transcripts-post], [issue #77][cc-transcripts-77] | Session-to-HTML CLI: README, Apache-2.0 `LICENSE`, `gh api` record, releases (read 2026-12-11) |
+| [Share a cloud or Remote Control session][cc-share-sessions] | Vendor page: what recipients of a shared session can read (read 2026-12-11) |
 | [TeamAI-CLI][teamai-cli] | Git-backed shared AI config (skills/rules/MCP/hooks) across 15+ agent harnesses (5,942 stars, MIT, v0.30.0; checked 2026-11-26) |
 | [human-review][human-review] | Visual HTML/Markdown review — comments and edits batched to the waiting agent (1,466 stars, MIT, v0.8.2) |
 | [Plannotator repository][plannotator] | README (integrations, privacy, sharing), `hooks.json`, `LICENSE-MIT`/`LICENSE-APACHE`, v0.29.5 release; `gh api` checked 2026-11-26 |
@@ -563,6 +594,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [swe-refactor-bench]: https://arxiv.org/abs/2608.23564
 [freshbrew]: https://arxiv.org/abs/2510.04852
 [cc-sessions]: https://github.com/GWUDCAP/cc-sessions
+[cc-transcripts]: https://github.com/simonw/claude-code-transcripts
+[cc-transcripts-post]: https://simonwillison.net/2025/Dec/25/claude-code-transcripts/
+[cc-transcripts-77]: https://github.com/simonw/claude-code-transcripts/issues/77
+[cc-share-sessions]: https://code.claude.com/docs/en/share-sessions
 [teamai-cli]: https://github.com/Tencent/teamai-cli
 [human-review]: https://github.com/petergyang/human-review
 [plannotator]: https://github.com/backnotprop/plannotator

@@ -1,8 +1,8 @@
 ---
 title: AI Trend Signals Landscape
-purpose: "AI trend signals: prediction markets, investor requests (YC RFS, Sequoia) and GitHub Trending; what each measures, how to read them, a dated snapshot."
+purpose: "AI trend signals: prediction markets, investor requests (YC RFS, Sequoia), GitHub Trending and the GH Archive event history; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-08
+updated: 2026-12-11
 status: assess
 ---
 
@@ -102,6 +102,16 @@ non-personal information "only if any publications resulting from that research 
 ([policies][gh-aup]). The same policies list "rank abuse, such as automated starring" as an abuse; we read that as a
 reason not to treat star gains alone as proof of quality.
 
+**Event history: GH Archive.** Trending and search show the present. For history, [GH Archive][gharchive]
+records GitHub's public event timeline as hourly gzipped JSON files from 2011-02-12, taken from the Timeline
+API until the end of 2014 and from the Events API since 2015-01-01. The whole archive is also a public
+BigQuery dataset, updated every hour; the page says the first 1 TB of data processed per month is free
+(read 2026-12-11). The [repository's README][gharchive-repo] licenses the code and documentation under MIT
+and the site's content under CC-BY-4.0. It says the event data is not in the repository and "may be subject
+to third party rights"; neither the README nor the home page names a licence for the data. The repository had
+3,112 stars and its last commit on 2025-05-25 (`gh api`, read 2026-12-11). This repo's weekly scan uses the
+search API, not the archive.
+
 **Snapshot, weekly view read 2026-12-06** (page order, which is GitHub's ranking, with stars gained that week):
 anthropics/formal-math 864; VoltAgent/awesome-design-md 4,625; p-e-w/heretic 2,158;
 mvanhorn/last30days-skill 4,425; zhouxiaoka/autoclip 4,478; stablyai/orca 14,537; thesysdev/openui 2,111;
@@ -130,6 +140,7 @@ adding any of these to the corpus, check them under the
 | [Sequoia: 2026: This is AGI][sequoia-agi], [AI Ascent 2026][sequoia-ascent] | Investor (first-party) | 2026-12-06 |
 | [GitHub Trending][gh-trending] | Platform page | 2026-12-06 |
 | [GitHub search API][gh-search-api], [searching for repositories][gh-search-repos], [Acceptable Use Policies][gh-aup] | Platform documentation | 2026-12-06 |
+| [GH Archive][gharchive], [igrigorik/gharchive.org][gharchive-repo] | Project site and repository (first-party) | 2026-12-11 |
 
 [kalshi-help]: https://help.kalshi.com/
 [kalshi-quickstart]: https://docs.kalshi.com/getting_started/quick_start_market_data
@@ -146,3 +157,5 @@ adding any of these to the corpus, check them under the
 [gh-search-api]: https://docs.github.com/en/rest/search/search
 [gh-search-repos]: https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories
 [gh-aup]: https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies
+[gharchive]: https://www.gharchive.org/
+[gharchive-repo]: https://github.com/igrigorik/gharchive.org
