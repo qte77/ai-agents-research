@@ -3,7 +3,7 @@ title: Redis Iris Analysis
 source: https://redis.io/docs/latest/develop/ai/context-engine/
 purpose: Analysis of Redis Iris (Agent Memory, Context Retriever/Gateway), scored against the agent-substrate rubric as a lead for the Shared and Distributed cells.
 created: 2026-10-02
-updated: 2026-12-01
+updated: 2026-12-11
 status: assess
 ---
 
@@ -18,6 +18,21 @@ cells. **Context Retriever** — "turns your business data into structured tools
 and reliably use" at runtime — matches this corpus's **context** subject ("what enters the context window...
 retrieval-for-context"), the same bucket as [opensrc][opensrc] (fetches dependency source into agent
 context). It is scored separately below and is the component relevant to plan 0010's L1 lead.
+
+## Capabilities and release state
+
+On 2026-11-04 (the date the post shows; its page also shows an update on 2026-11-13) Redis announced "the next chapter" of Iris in a [launch post][redis-iris-blog] that lists six capabilities and says Iris first launched in May 2026. The post labels four GA (Intent Router, Agent Playbooks, Agent Memory, Context Gateway) and two beta (Lens, Agent Mesh). The product docs ([landing page][redis-iris-docs], read 2026-12-11) mark only Lens and Agent Mesh as beta and put no GA label on the other services, so "GA" below is the vendor's announcement, not a docs statement. The docs list a seventh service, Data Integration, which the post's six do not include.
+
+| Capability | Release state (read 2026-12-11) | What the docs say it does | Scored here |
+|---|---|---|---|
+| Intent Router | GA per the post; no label in docs | Classifies a message into intents you define from example phrasings by embedding and nearest-example search, with no model call at match time, and returns the closest intents with scores and optional targets; the router does not run the target ([Intent Router docs][redis-iris-router]) | No: a routing step, not a memory or context store |
+| Agent Playbooks | GA per the post; no label in docs | A registry of curated FAQs and skills, each with a publisher-chosen version; agents find entries by semantic match, and a skill returns a preview before its full instructions ([Playbooks docs][redis-iris-playbooks]); the concepts page says connected memory stores can yield FAQ proposals that a reviewer must accept ([concepts][redis-iris-concepts]) | No: approved answers rather than recall of context |
+| Agent Memory | GA per the post; no label in docs | See [Agent Memory](#agent-memory) | Yes, below |
+| Context Gateway | GA per the post; no label in docs | See [Context Retriever](#context-retriever) (renamed) | Yes, below |
+| Lens | Beta per the post and the docs landing page | Traces each agent turn (what each source returned, what entered the prompt, step timings) on OpenTelemetry; Iris service calls appear with no extra code, and prompt text capture is configurable ([Lens docs][redis-iris-lens]) | No: observability |
+| Agent Mesh | Beta per the post; the docs page calls itself "this beta" | Resumable event streams on Redis, through Agent2Agent (A2A) task updates or FastAPI server-sent events, so a client that reconnects with its cursor gets missed updates; it needs Redis 8.6.2+, and the page says Cloud, Enterprise and failover recovery are unqualified for the beta ([Agent Mesh docs][redis-iris-mesh]) | No: response delivery |
+
+The post's other claims (for example that playbooks "get more thorough and accurate the more they run", or that agents are "production-ready from day one") are vendor claims; the docs pages read describe the mechanics above and publish no measurement of either.
 
 ## Agent Memory
 
@@ -41,6 +56,8 @@ Scored 2026-10-02, evidence from the docs/README unless noted.
 | no data [docs][redis-iris-docs] (per-agent session/long-term stores; no multi-agent concurrent-read/write semantics documented) | no data [docs][redis-iris-docs] (deployable on Redis Cloud or self-managed, but no cross-machine sync/clustering is documented specifically for Agent Memory) | no data [docs][redis-iris-docs] (long-term memory extraction is described but no pinned model/version is named) | partial [docs][redis-iris-docs] (two-tier model with configurable TTL and a documented direct-write API for bulk import, but no plugin/schema-extension point beyond that) | no data [docs][redis-iris-docs] (no snapshot/diff/rollback of memory state documented) | no data [docs][redis-iris-docs] (no citation or audit-trail mechanism documented for what a recalled memory is based on) |
 
 ## Context Retriever
+
+Naming: the docs' current service is **Context Gateway**, one Model Context Protocol (MCP) endpoint that fronts MCP servers and Context Surfaces (tools generated from a data model of records in Redis) ([Context Gateway docs][redis-iris-gateway], read 2026-12-11); the launch post lists it as GA and does not mention Context Retriever. This section keeps the older name because other pages link to its anchor and the quotes and scores below were taken under it; read it as the Context Gateway's data-model-to-tools feature.
 
 "Context Retriever turns your raw business data into structured tools that agents can reliably act on...
 You define your data model once, specifying the entities that matter... and the fields agents need.
@@ -69,11 +86,20 @@ the reference architecture itself.
 |---|---|
 | [Redis Iris context-engine docs][redis-iris-docs] | Service descriptions, architecture, Context Retriever (now Context Gateway)/Agent Memory/Data Integration quotes (fetched 2026-10-02) |
 | [`redis/agent-memory-server`][agent-memory-server] | OSS Agent Memory implementation, LICENSE file (read directly), repo metadata (`gh api`, 2026-10-02) |
+| [Redis blog: Agents Are Software][redis-iris-blog] | Launch post, shown as published 2026-11-04 (updated 2026-11-13): the six capabilities and the GA/beta labels the vendor gives them (read 2026-12-11); vendor claims not repeated as fact |
+| Redis Iris docs: [concepts][redis-iris-concepts], [Intent Router][redis-iris-router], [Agent Playbooks][redis-iris-playbooks], [Context Gateway][redis-iris-gateway], [Lens][redis-iris-lens], [Agent Mesh][redis-iris-mesh] | Per-service mechanics and the beta wording for Lens and Agent Mesh (read 2026-12-11) |
 | [Plan 0010, row L1][plan] | Lead source and open-cell framing |
 | [agent-substrate-reference-architecture.md § What stays open][open-cells] | Prior state of the context·Shared/Distributed cells this row bears on |
 
 [redis-iris-docs]: https://redis.io/docs/latest/develop/ai/context-engine/
 [agent-memory-server]: https://github.com/redis/agent-memory-server
+[redis-iris-blog]: https://redis.io/blog/agents-are-software-introducing-the-next-chapter-of-redis-iris/
+[redis-iris-concepts]: https://redis.io/docs/latest/develop/ai/context-engine/concepts
+[redis-iris-router]: https://redis.io/docs/latest/develop/ai/context-engine/intent-router
+[redis-iris-playbooks]: https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks
+[redis-iris-gateway]: https://redis.io/docs/latest/develop/ai/context-engine/context-gateway
+[redis-iris-lens]: https://redis.io/docs/latest/develop/ai/context-engine/lens
+[redis-iris-mesh]: https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh
 [opensrc]: opensrc-analysis.md
 [open-cells]: ../../sdlc-lcm/agent-substrate-reference-architecture.md#what-stays-open
 [plan]: ../../plans/2026-10-01-0010-open-substrate-cells.md
