@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-10
+updated: 2026-12-11
 status: reference
 ---
 
@@ -280,7 +280,7 @@ Neutral orientation only, not legal advice; law differs by jurisdiction and fact
 
 ## Web archives as a fallback source
 
-When every live fetch tier fails, an existing public capture can stand in. All facts below were checked 2026-12-10 against the first-party page linked on each row, unless marked unverified. Archives hold a copy that may be stale, so label any result as archived. Reading an existing capture is not the same as asking an archive to crawl a URL: a save request publishes the URL and has side effects. [polyfetch-scrape#332](https://github.com/qte77/polyfetch-scrape/issues/332) tracks the opt-in `fetch --archive-fallback`; as implemented in [polyfetch-scrape#344](https://github.com/qte77/polyfetch-scrape/pull/344), it reads only the newest existing Wayback capture.
+When every live fetch tier fails, an existing public capture can stand in. All facts below were checked 2026-12-10 against the first-party page linked on each row, unless marked unverified. Archives hold a copy that may be stale, so label any result as archived. Reading an existing capture is not the same as asking an archive to crawl a URL: a save request publishes the URL and has side effects. polyfetch-scrape's opt-in `fetch --archive-fallback` ([#332](https://github.com/qte77/polyfetch-scrape/issues/332), merged in [#344](https://github.com/qte77/polyfetch-scrape/pull/344) on 2026-12-10) reads only the newest existing Wayback capture; it does not ask the archive to save a page.
 
 | Archive | Per-URL lookup | Save on demand | Limits and traps (checked 2026-12-10) |
 |---|---|---|---|

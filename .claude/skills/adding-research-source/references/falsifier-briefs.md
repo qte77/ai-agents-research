@@ -32,7 +32,8 @@ send the pass brief with the lane's worktree path, branch and findings-note path
 > 2. **Lost facts:** content removed without being moved (author lists, prior names, caveats,
 >    sources).
 > 3. **Inconsistent rule application:** two entries in the same situation that got different
->    outcomes, and `## Not included` reasons that don't name the failing criterion.
+>    outcomes, and `## Not included` reasons that don't name the failing criterion or lack a
+>    reassess trigger.
 > 4. **Duplicate definitions:** a term defined again when `docs/glossary.md` or another doc already
 >    owns it.
 > 5. **Orphans and leftovers:** reference-style link definitions with no use, and mentions of a
