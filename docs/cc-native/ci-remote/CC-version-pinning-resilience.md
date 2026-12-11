@@ -73,7 +73,7 @@ Configure via `/config` or settings.json: `"autoUpdatesChannel": "stable"` ([sou
 
 **Channel endpoints (observed, undocumented).** On 2026-12-11,
 `https://downloads.claude.ai/claude-code-releases/latest` returned the bare version string `2.1.346` and
-`.../stable` returned `2.1.332`. The setup page documents only per-release paths under that prefix
+`.../stable` returned `2.1.332`. The [setup page][cc-setup] documents only per-release paths under that prefix
 (`{VERSION}/manifest.json` and its signature; see [Binary Integrity Verification](#binary-integrity-verification)), not these
 two endpoints, so they may change without notice (the page's apt, rpm and apk repositories under
 `downloads.claude.ai/claude-code/` do have documented `stable` and `latest` paths). Reading one to record which version a channel points
