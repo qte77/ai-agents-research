@@ -157,6 +157,7 @@ ai-agents-research/
     research/                          # Auto-generated cumulative rxiv agentic-AI paper index
     plans/                             # Plan/design docs (durable plan-mode output; backlog = GitHub Issues)
     archive/                           # Retired/superseded docs (excluded from link-checking)
+    schema/                            # JSON Schemas: content-doc frontmatter, doc-graph JSON, signal records (+ example)
   changelog.d/                         # scriv changelog fragments (collected on release)
   scripts/                             # Site-info + font-fetch helpers (stdlib-only); cc-multi-account.sh (CLAUDE_CONFIG_DIR profiles); cc_cache_usage.py (prompt-cache report for one CC transcript)
   ui/                                  # Branded gh-pages site (index.html, doc-graph.html, assets)
