@@ -6,6 +6,7 @@ the corpus. Pointers only; see [the hub index](README.md).
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [CC-cloud-sessions-analysis.md](../cc-native/ci-remote/CC-cloud-sessions-analysis.md) | Claude Code on the Web: cloud VMs, self-hosted runners, teleport | cc-native |
+| [CC-cloud-sessions-analysis.md § Self-hosted environments: setup and runner reference](../cc-native/ci-remote/CC-cloud-sessions-analysis.md#self-hosted-environments-setup-and-runner-reference) | Self-hosted runners (public beta): prerequisites, runner flags and defaults, the orchestrator, health check and autoscaling metrics | cc-native |
 | [CC-web-scheduled-tasks-analysis.md](../cc-native/ci-remote/CC-web-scheduled-tasks-analysis.md) | Cloud scheduled tasks (formerly routines): schedule, API and GitHub triggers; permission posture in unattended runs | cc-native |
 | [CC-managed-agents-analysis.md](../cc-native/agents-skills/CC-managed-agents-analysis.md) | Claude Managed Agents: API-hosted sessions for long-running, asynchronous agent work; runtime billed per session-hour | cc-native |
 | [workflow-frameworks-landscape.md § Durable execution](../non-cc/frameworks/workflow-frameworks-landscape.md#durable-execution-the-layer-the-catalog-omits) | Durable-execution runtimes compared (Temporal, Trigger.dev, LangGraph persistence, Hatchet, Cloudflare, Inngest, Restate, Vercel Workflow, DBOS, AWS, Azure): license, hosting, agent framework integrations, waiting for a human, billing unit | non-cc |
@@ -36,5 +37,7 @@ the corpus. Pointers only; see [the hub index](README.md).
 | [CC-print-mode-gotchas.md](../cc-native/sessions/CC-print-mode-gotchas.md) | Pitfalls of `claude -p` in headless and CI runs | cc-native |
 | [CC-session-lifecycle-analysis.md](../cc-native/sessions/CC-session-lifecycle-analysis.md) | Session creation, naming, persistence and `/resume` | cc-native |
 | [CC-session-lifecycle-analysis.md § Agent SDK Sessions, Session Storage and File Checkpointing (read 2026-12-11)](../cc-native/sessions/CC-session-lifecycle-analysis.md#agent-sdk-sessions-session-storage-and-file-checkpointing-read-2026-12-11) | Agent SDK sessions, pluggable session storage (`SessionStore` and its conformance test) and file checkpointing, which restores files only | cc-native |
+| [CC-cli-reference.md § Projects](../cc-native/configuration/CC-cli-reference.md#projects) | Projects (public beta): threads on github.com repositories with shared instructions and memory; a thread can run on your own computer through Remote Control, and threads watching a pull request wake on CI failures | cc-native |
+| [CC-error-messages-reference.md § Claude Code Runtime Error Reference (First-Party)](../cc-native/sessions/CC-error-messages-reference.md#claude-code-runtime-error-reference-first-party) | The vendor's error catalogue by group, with the launcher and transcript-saving entries an unattended run is likely to hit | cc-native |
 
 Related hubs: [harness.md](harness.md).

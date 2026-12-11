@@ -3,7 +3,7 @@ title: CC Official Plugins Landscape
 source: https://www.firecrawl.dev/blog/best-claude-code-plugins
 purpose: Catalog the official CC plugin ecosystem, assess coverage gaps in this research repo, and provide adoption guidance per plugin.
 created: 2026-03-12
-updated: 2026-12-08
+updated: 2026-12-11
 status: reference
 ---
 
@@ -139,6 +139,32 @@ The README names the classes covered as common web vulnerabilities: injection, X
 **Fit assessment**: **Adopt the pattern warnings; turn the LLM reviews on per repo.** Where no credentials reach the plugin, set `ENABLE_CODE_SECURITY_REVIEW=0`: the reviews can't run there, and the switch also skips the Agent SDK venv and drops the per-prompt untracked-file listing (the per-prompt baseline of tracked files still runs). Where several agents share a worktree, the README's switch is `ENABLE_STOP_REVIEW=0`, which keeps the commit and push reviews. Where the venv keeps being rebuilt on a slow disk, installing the SDK into the hooks' Python is an option (tried once, above). Where the reviews do run, they catch multi-file issues that regexes miss, at the cost of a model call when a turn ends and one review per commit or push (Opus by default; set a cheaper model to spend less). It complements, not replaces, tests and SAST (the README's own limitation). The earlier version of this section described a `PreToolUse` hook that blocked edits on 9 patterns with no cost outside edits ([Firecrawl blog][firecrawl-blog]); v2.0.21 does none of these.
 
 **Interaction with CC's bash layer**: the pattern layer covers edit tools only, not `Bash`; the `Bash` hooks start commit and push reviews and don't block commands. For blocking dangerous commands, use CC's permission model (`Bash(pattern:*)` syntax, see [CC-bash-mode-analysis.md](../configuration/CC-bash-mode-analysis.md)).
+
+### Claude Security
+
+Read 2026-12-11 on the [vendor page][cc-claude-security]. A plugin, distinct from the managed Claude Security
+product (Enterprise plan) that the same page mentions.
+
+- **What it does:** a multi-agent vulnerability scan with a verification step. Patches are written to a
+  `patches/` directory and never applied automatically. Change scans (the diff, not the whole tree) can run at
+  a higher effort with `--change-scan-effort high`.
+- **Install and prerequisites:** `/plugin install claude-security@claude-plugins-official`, plugin v0.13.1 or
+  later for the documented commands. It needs a paid plan, API access or a third-party provider, `python3`
+  3.9 or later, and git for change scans and patches. It runs on the session's model; effort is `low`,
+  `medium` (default) or `high`.
+- **Output:** a `CLAUDE-SECURITY-<timestamp>/` directory with a results Markdown file, a JSON Lines file, a
+  SARIF 2.1.0 file and a revision record. `/claude-security triage <sarif>` works through a SARIF file;
+  further commands cover threat modelling, attack-surface analysis, a hosted run and installing the shell
+  command.
+- **Shell command:** `claude-security` outside a session uses a Linux-only sandbox (kernel 5.19 or later);
+  `--no-sandbox` is the Windows route, and macOS and WSL 2 are listed as unsupported. `--provider` picks
+  Anthropic, Bedrock, Vertex or Foundry.
+- **In GitHub Actions:** needs Anthropic API access or a third-party provider (a paid-plan sign-in does not
+  work), a GitHub-hosted Linux runner and trusted pushers only; pull requests from forks fail by default.
+- **Relation to the others:** the page's defense-in-depth table places it beside [Security Guidance](#security-guidance)
+  and the managed [Code Review][code-review-managed]. The GitHub Enterprise Server support list in the
+  [Actions analysis](../ci-remote/CC-github-actions-analysis.md#github-enterprise-server) covers the managed
+  product; the pages read do not say whether the plugin works there.
 
 ### Figma MCP
 
@@ -328,6 +354,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [CC code-review (managed) docs][code-review-managed] — the separate GitHub-App PR-review service (Team/Enterprise)
 - [code-review plugin README][cr-plugin-readme] — 4-agent / confidence-scoring architecture, author, version
 - [code-review plugin.json][cr-plugin-json] — plugin manifest (name, description, author)
+- [CC Claude Security docs][cc-claude-security] — plugin install, scans, outputs, shell command, Actions job (read 2026-12-11)
 - [security-guidance plugin README][sg-readme] — three layers, credentials, switches, privacy, review cost log (v2.0.21, 2026-11-22)
 - [security-guidance hooks.json][sg-hooks] — hook events, matchers and timeouts (v2.0.21, 2026-11-22)
 - [security-guidance hook script][sg-hook-src] — `UserPromptSubmit` baseline and untracked-snapshot gating (v2.0.21, 2026-11-22)
@@ -348,6 +375,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [cc-best-practice-gh]: https://github.com/shanraisshan/claude-code-best-practice
 [everything-cc]: https://github.com/affaan-m/everything-claude-code
 [design-cowork]: https://claude.com/plugins/design
+[cc-claude-security]: https://code.claude.com/docs/en/claude-security
 [sg-readme]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/README.md
 [sg-hooks]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/hooks.json
 [sg-hook-src]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/security_reminder_hook.py
