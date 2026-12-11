@@ -3,11 +3,11 @@ title: GitHub Copilot CLI Analysis
 source: https://github.com/github/copilot-cli
 purpose: Analysis of GitHub Copilot CLI as a terminal coding agent sharing the agentic harness of the Copilot coding agent, distinct from its cloud surface, plus the Copilot SDK that embeds the same engine.
 created: 2026-06-11
-updated: 2026-12-04
+updated: 2026-12-11
 status: assess
 ---
 
-**Details:** Proprietary ([custom license][copilot-cli-license], no derivatives) | **GA**: 2026-02-25 | **Version**: v1.0.116 (2026-11-25, checked 2026-11-26) | requires active Copilot subscription. Also runs on or integrates with: `cli`, `cloud`.
+**Details:** Proprietary ([custom license][copilot-cli-license], no derivatives) | **GA**: 2026-02-25 | **Version**: v1.0.125 (2026-12-11, checked 2026-12-11) | requires active Copilot subscription. Also runs on or integrates with: `cli`, `cloud`.
 
 ## What It Is
 
@@ -30,8 +30,8 @@ cost is access control, not a new vendor.
 
 ### Agentic harness and models
 
-Default model is **Claude Sonnet 4.5**; `/model` switches across providers
-(Anthropic, OpenAI, Google) — e.g. Claude Sonnet 4, GPT-5. The harness plans,
+Default model is **`claude-sonnet-5.5`**; `/model`, `--model` or `COPILOT_MODEL` switches across providers
+(Anthropic, OpenAI, Google), for example to `gpt-5.4` or `gpt-6.2-sol` ([command reference][copilot-cli-ref], read 2026-12-11). The harness plans,
 executes multi-step workflows, and can **delegate to subagent processes**.
 
 ### Built-in agents
@@ -130,10 +130,10 @@ README and `gh api`).
 | Dimension | Assessment |
 |---|---|
 | **Use case** | Terminal coding agent; peer to Codex CLI / Gemini CLI / Claude Code (Gemini CLI: [status 2026-11-18](../coding-agents/gemini-cli-analysis.md), no longer served for free, AI Pro, AI Ultra users) |
-| **Model flexibility** | Multi-provider via `/model` (default Claude Sonnet 4.5) |
+| **Model flexibility** | Multi-provider via `/model` (default `claude-sonnet-5.5`) |
 | **Extensibility** | MCP (GitHub server default), custom agents, plugins, LSP |
 | **Permission model** | Preview-every-action → plan/autopilot → `--yolo`; local/cloud sandbox |
-| **Maturity** | GA 2026-02-25, actively released (v1.0.116, checked 2026-11-26) |
+| **Maturity** | GA 2026-02-25, actively released (v1.0.125, checked 2026-12-11) |
 | **License** | **Proprietary** (CLI) — no modification, no standalone redistribution; the SDK repository is MIT, runtime licence unclear ([SDK section](#copilot-sdk-embed-the-clis-agent-engine)) |
 | **Cost** | Copilot Pro / Pro+ / Business / Enterprise; usage billed in GitHub AI Credits. The SDK also works on the Copilot free tier (limited usage) per its README, or with your own model key |
 
@@ -191,6 +191,7 @@ the hook and ends the turn anyway" ([hooks][goal-copilot-hooks]).
 | [Copilot SDK 2.0 post][copilot-sdk-2] | v2.0 architecture changes, breaking changes, vendor benchmark (2026-11-17, read 2026-12-04) |
 
 [copilot-cli-repo]: https://github.com/github/copilot-cli
+[copilot-cli-ref]: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
 [copilot-sdk]: https://github.com/microsoft/copilot-sdk
 [copilot-sdk-2]: https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/
 [copilot-cli-license]: https://github.com/github/copilot-cli/blob/main/LICENSE.md

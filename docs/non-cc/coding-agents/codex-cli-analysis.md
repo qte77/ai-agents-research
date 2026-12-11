@@ -3,7 +3,7 @@ title: OpenAI Codex CLI (Terminal Agent)
 source: https://github.com/openai/codex
 purpose: Evaluate Codex CLI as an interactive and headless terminal coding agent, distinct from the cloud Codex environment.
 created: 2026-06-16
-updated: 2026-11-26
+updated: 2026-12-11
 status: trial
 platform_scope: [cursor, windsurf]
 ---
@@ -12,7 +12,7 @@ platform_scope: [cursor, windsurf]
 
 ## What It Is
 
-Codex CLI is OpenAI's open-source, locally-running coding agent for the terminal. It ships as a single binary (written primarily in Rust) that opens a full-screen TUI, reads and edits code in the current working directory, executes shell commands, and streams model responses — all with a two-layer safety model (sandbox + approval policy). The repository ([github.com/openai/codex][gh-codex]) reached 136.6 k GitHub stars and release rust-v0.172.0 (2026-11-24) as of 2026-11-26 (91 k stars and 0.140.0 on 2026-06-15).
+Codex CLI is OpenAI's open-source, locally-running coding agent for the terminal. It ships as a single binary (written primarily in Rust) that opens a full-screen TUI, reads and edits code in the current working directory, executes shell commands, and streams model responses — all with a two-layer safety model (sandbox + approval policy). The repository ([github.com/openai/codex][gh-codex]) reached 138.0 k GitHub stars and release rust-v0.177.1 (2026-12-11) as of 2026-12-11 (91 k stars and 0.140.0 on 2026-06-15).
 
 This doc covers the **terminal agent** only. The cloud Codex environment — a hosted, sandboxed execution layer used by the GitHub Actions integration — is a separate product and is covered in [CC-github-actions-analysis.md](../../cc-native/ci-remote/CC-github-actions-analysis.md).
 
