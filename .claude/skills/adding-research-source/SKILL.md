@@ -60,8 +60,8 @@ mechanical. Reference [CONTRIBUTING.md](../../../CONTRIBUTING.md) — don't dupl
    An exclude is only for a host that bot-blocks every client (CONTRIBUTING); propose it to the
    owner rather than adding it yourself.
 6. **Ship** per CONTRIBUTING [§ Commit & PR](../../../CONTRIBUTING.md#commit--pr): branch
-   `<type>/<slug>`; signed commits **by topic** (doc, then index/meta); strike the plan row in the same
-   PR if one exists; PR; merge once CI is green. Owner rule for the link check: a failure counts as
+   `<type>/<slug>`; signed commits **by topic** (doc, then index/meta); PR; merge once CI is green. If a
+   plan row tracks the work, strike it in the same PR. Owner rule for the link check: a failure counts as
    green only if `main` already has it or it passes when rechecked locally, and that check happens
    before the merge. Review effort follows the estate's
    [review tiers](https://github.com/qte77/claude-code-plugins/blob/main/.claude/rules/review-tiers.md)
