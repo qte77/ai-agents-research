@@ -152,8 +152,8 @@ The points below are our reading of what it means for agents that use the Terraf
 - **Suspended service.** HashiCorp reports unauthorized access within HCP Terraform and has suspended
   HCP Terraform services. The server's HCP Terraform workspace tools rely on that service, so they may
   be unavailable until it resumes; the bulletin doesn't say whether the suspension covers the API they
-  call. It says Terraform Self Hosted and Vault Self Hosted customers are not affected, but doesn't say
-  whether that includes Terraform Enterprise, which the server also targets.
+  call. It says self-managed and on-premises products, Terraform included, are not affected. It doesn't
+  name Terraform Enterprise, the self-managed edition the server also targets.
 - **Release verification.** The bulletin lists the product releases it has verified as authentic
   (Vault, Terraform, Packer, Boundary, Consul and Nomad), plus HashiCorp-maintained Terraform providers
   and Vault plugins. It puts third-party, community and partner providers out of scope. The MCP server
