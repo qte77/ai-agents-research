@@ -3,7 +3,7 @@ title: CC Error Messages Reference
 purpose: Catalog of Claude error messages with triggers, resolutions, and community workarounds
 source: https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages
 created: 2026-04-04
-updated: 2026-11-26
+updated: 2026-12-11
 status: assess
 ---
 
@@ -53,6 +53,36 @@ Community perspectives on limits and workarounds:
 |---------|------------|
 | Complete unavailability or severe degradation | Check [status.claude.com][status] for real-time incident updates |
 
+## Claude Code Runtime Error Reference (First-Party)
+
+The first-party [error reference][err-ref] (read 2026-12-11) is a separate, much larger catalog than the support article above: its "Find your error" index maps each message the CLI shows to a section with cause and fix. Its full text is about 667,000 characters. The heading list of the whole page was read, and the bodies only of the sections named below, so treat the rows as pointers, not a complete mirror (unverified beyond those sections).
+
+| Page group | What it covers (headings read) |
+|---|---|
+| Automatic retries | Waiting banner, retry watchdog, non-streaming attempt timeouts |
+| Server errors | `API Error: 500`, repeated 529 overloaded, request timeout, auto mode safety-verdict failures, early agent termination |
+| Usage limits | Session, monthly and spend limits, `Usage credits required for 1M context`, 429 rejection, low credit balance |
+| Authentication | Not logged in, invalid API key, `apiKeyHelper` failures, disabled organization or API-key or subscription access, Remote Control login problems, OAuth and MCP sign-in, AWS, Google Cloud, Microsoft Foundry and Cloud gateway credentials |
+| Network and connection | Connect failures, SSL certificates, proxy refusals, cloud session and Remote Control reconnects |
+| Request and model errors | Prompt too long, image and PDF limits, tool-schema and name-length limits, unknown or restricted models, thinking and effort conflicts, usage-policy refusals |
+| Command-line errors | `--bg` with `--print`, `--agents` and `--json-schema` validation, cloud-session policy, settings and config file problems, Remote Control startup, MCP add and import, resume failures |
+| Plugin errors | Untrusted or reserved marketplace names, integrity and path-escape checks, organization-required plugins |
+| Tool errors | MCP disconnects, Read deny rules, writes outside working directories, teammate and cross-session messaging, artifact publish refusals, WebFetch host checks |
+| Background session errors | Refused commands, worktree isolation, unresponsive or orphaned sessions, `CLAUDE_CODE_PROCESS_WRAPPER` launcher errors, workspace trust |
+| Wrapper and IDE errors | Subprocess initialization timeout, CLI not found on `PATH`, ended connection |
+| Rewind and session saving | Partial restores, failing transcript writes, `CLAUDE_CODE_SKIP_PROMPT_HISTORY` and inherited `CLAUDE_CODE_CHILD_SESSION` notices |
+
+Entries an agent operator is most likely to hit unattended (bodies read):
+
+| Message | Cause and fix (documented) |
+|---|---|
+| `Artifacts need a claude.ai login` | No usable claude.ai login, or another credential takes precedence. Run `/login` and pick the subscription account (the Console option gives no claude.ai credentials); remove a competing `ANTHROPIC_API_KEY`, `apiKeyHelper` or saved Console key the message names. Availability rules: [CC-cli-reference.md § Session artifacts](../configuration/CC-cli-reference.md#session-artifacts) |
+| `CLAUDE_CODE_PROCESS_WRAPPER: launcher ...` (for example a launcher that is not an executable regular file) | Configuration problem: Claude Code refuses to start the process. A launcher that exits without `exec` fails the agent view row with `must exec, not daemonize`; a launcher problem can also surface inside `Couldn't reach the background service (...)`. Fix the value, check `/status` or `claude daemon status`, then `claude daemon stop --any`. Contract: [CC-cli-reference.md § Corporate launcher](../configuration/CC-cli-reference.md#corporate-launcher) |
+| `Transcript saving is off ... CLAUDE_CODE_SKIP_PROMPT_HISTORY is set` | Intentional opt-out for ephemeral scripted sessions that can leak in from a profile or wrapper; the session will not appear in `--resume`. Unset the variable and start a new session if unintended; earlier messages are not saved retroactively |
+| `Transcript saving is off ... inherited CLAUDE_CODE_CHILD_SESSION marker` | An interactive session started inside a session with saving off (such as `claude -p --no-session-persistence`). Use `/export` to keep this conversation, or restart with `CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1` |
+
+Errors checked: the full heading list (all groups above), plus the index rows quoted in the first 100,000 characters (for example `Could not compact`, `Not logged in`, `Auto-update failed`, `Session isn't responding`) and the four sections in the table. The 100+ other sections were not read in body.
+
 ## BUDDY / Companion
 
 The BUDDY companion (name unverified; issue titles name Clatter and Welkin) is a Tamagotchi-style pet displayed beside the input box. Users looking to disable it:
@@ -74,6 +104,7 @@ The BUDDY companion (name unverified; issue titles name Clatter and Welkin) is a
 | Source | Content |
 |---|---|
 | [Troubleshoot Claude error messages][err-article] | Official Anthropic support article (1st-party) |
+| [Error reference][err-ref] | Claude Code runtime error catalog, code.claude.com (1st-party, read 2026-12-11) |
 | [anthropics/claude-code#42506][gh-42506] | Feature request: disable companion pets (1st-party) |
 | [anthropics/claude-code#42348][gh-42348] | Feature request: remove /buddy prefix (1st-party) |
 | [r/ClaudeAI][reddit] | Community subreddit (2nd-party) |
@@ -84,6 +115,7 @@ The BUDDY companion (name unverified; issue titles name Clatter and Welkin) is a
 | [Orbisius — disable BUDDY pet][buddy-guide] | Blog: BUDDY disable guide (2nd-party) |
 
 [err-article]: https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages
+[err-ref]: https://code.claude.com/docs/en/errors
 [gh-42348]: https://github.com/anthropics/claude-code/issues/42348
 [gh-42506]: https://github.com/anthropics/claude-code/issues/42506
 [gh-42287]: https://github.com/anthropics/claude-code/issues/42287
