@@ -3,7 +3,7 @@ title: OpenWorker Analysis
 source: https://github.com/andrewyng/openworker
 purpose: Analysis of OpenWorker, a local-first desktop AI coworker with tiered approvals and an OpenShell sandbox, and its Harness SDK for building agentic apps.
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-11
 status: assess
 ---
 
@@ -51,6 +51,28 @@ evaluations for it, and we have not tested it.
 model keys stay in the app's local secret store; the one cloud piece is a small service that brokers
 OAuth handshakes for connectors, and connectors also work with manually created credentials.
 
+## DeepLearning.AI Course on the Harness SDK
+
+DeepLearning.AI's short course *Agent Harness Engineering* (beginner level, about an hour: five
+video lessons, one code example and a graded assignment) teaches the Harness SDK.
+Its page names Andrew Ng and a co-builder of the SDK as teachers. The live page
+(`www.deeplearning.ai/courses/agent-harness-engineering`) refuses every fetcher we have, so it was read
+through a Wayback Machine capture we made on 2026-12-11 ([capture][dlai-capture]). That page:
+
+- frames a harness as the code that calls a model in a loop and lets it pick the next tool call or
+  action, and argues that agents differ mostly in instructions and tools (a coding agent and a
+  customer-support agent are the examples);
+- builds one running example, an agent that sorts a Downloads folder into subfolders. Learners first
+  build it with one prompt to a coding agent after installing the OpenWorker skill, then build it
+  themselves in a guided "Practice Build";
+- adds guardrails on both sides of a tool call: blocking reads of sensitive files, redacting API keys
+  before the model sees them, and asking before confidential files move. We read this as a small-scale
+  counterpart of the approval tiers above; the page doesn't make that link;
+- adds memory that keeps a preference after asking once, and touches on other memory designs and
+  context compaction.
+
+We read the course description only, not the videos or the code example.
+
 ## Where It Fits
 
 - Same niche as [Rowboat](rowboat-analysis.md) and [Apache Maka](apache-maka-analysis.md): a
@@ -78,7 +100,9 @@ OAuth handshakes for connectors, and connectors also work with manually created 
 | [OpenWorker README][ow-readme] | Desktop App, Harness SDK, governance tiers, models, privacy, layout (read 2026-12-07) |
 | [OpenWorker repo][ow-repo] | `LICENSE` (MIT), stars, releases via `gh api` (read 2026-12-07) |
 | [aisuite][aisuite] | The provider library the Desktop App's engine is built on |
+| [DeepLearning.AI course page, Wayback capture][dlai-capture] | Course outline, format and teachers; captured and read 2026-12-11 because the live page returns 403 to every fetcher |
 
 [ow-readme]: https://github.com/andrewyng/openworker/blob/main/README.md
 [ow-repo]: https://github.com/andrewyng/openworker
 [aisuite]: https://github.com/andrewyng/aisuite
+[dlai-capture]: https://web.archive.org/web/20261211175428/https://www.deeplearning.ai/courses/agent-harness-engineering
