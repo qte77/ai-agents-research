@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signal record",
+  "description": "One dated, sourced observation that an entity (a product, vendor or project) took up, launched or dropped a concept. Several records with one concept and distinct entities make a convergence. Checked by validate in .github/scripts/lib/signal_record.py; the worked example is signal-record.example.json. Read in plan 0023 N286 against qte77/agentic-signal-to-concept at ebbca8d: that repo takes a free-form markdown scope.md and writes markdown findings, so there is no structured input format to match; a record can seed a scope.md by hand.",
+  "type": "object",
+  "required": ["date", "source", "entity", "concept", "kind", "evidence", "doc"],
+  "additionalProperties": false,
+  "properties": {
+    "date": {
+      "description": "The date the source was read, as the corpus records it. Not the date the entity shipped or announced the change: the corpus does not hold those dates reliably.",
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "description": "First-party URL the record rests on.",
+      "type": "string",
+      "pattern": "^https://\\S+$"
+    },
+    "entity": {
+      "description": "Product, vendor or project, as the corpus names it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "concept": {
+      "description": "The idea or mechanism taken up, launched or dropped; one wording per concept so records group.",
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "description": "What happened: the entity took up an existing concept, launched a new one, or dropped or shut one down.",
+      "enum": ["adoption", "launch", "deprecation"]
+    },
+    "evidence": {
+      "description": "How far the source carries the claim; the levels the adding-research-source skill sets for corpus claims.",
+      "enum": ["documented", "announced", "shipped", "observed"]
+    },
+    "doc": {
+      "description": "Corpus doc, optionally with an anchor, where the observation is recorded.",
+      "type": "string",
+      "pattern": "^docs/\\S+\\.md(#\\S+)?$"
+    }
+  }
+}
