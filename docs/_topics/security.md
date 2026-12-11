@@ -66,7 +66,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [CC-sandbox-codespaces-friction.md](../cc-native/sandboxing/CC-sandbox-codespaces-friction.md) | Sandbox friction in Codespaces and devcontainers, with mitigations | cc-native |
 | [CC-sandbox-platforms-landscape.md § Agent Substrate](../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#agent-substrate-google-cncf-sandbox) | Google's Agent Substrate (CNCF Sandbox): stateful agent actors in gVisor or microVM sandboxes; density figures are vendor claims | cc-native |
 | [CC-sandbox-platforms-landscape.md § Pydantic Monty](../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#pydantic-monty) | Monty: an interpreter-level sandbox for short model-written Python that only calls host functions; start-up figures and isolation claims are the vendor's | cc-native |
-| [CC-session-lifecycle-analysis.md § Agent SDK Custom Tools, Tool Search, Observability and Secure Deployment (read 2026-12-11)](../cc-native/sessions/CC-session-lifecycle-analysis.md#agent-sdk-custom-tools-tool-search-observability-and-secure-deployment-read-2026-12-11) | Agent SDK secure deployment: gVisor or Firecracker isolation, no TLS inspection in the sandbox runtime, proxy settings | cc-native |
+| [CC-session-lifecycle-analysis.md § Agent SDK Custom Tools, Tool Search, Observability and Secure Deployment (read 2026-12-11)](../cc-native/sessions/CC-session-lifecycle-analysis.md#agent-sdk-custom-tools-tool-search-observability-and-secure-deployment-read-2026-12-11) | Agent SDK secure deployment: gVisor or Firecracker-style VM isolation, no TLS inspection in the sandbox runtime (a potential domain-fronting gap), proxy settings | cc-native |
 
 ## Vulnerability discovery and offensive agents
 
