@@ -23,7 +23,7 @@ The transcript path is also available in the [statusline JSON][statusline] as `t
 
 The `<project-key>` is derived from the working directory path with `/` replaced by `-` (e.g., `-workspaces-Agents-eval`).
 
-Transcript retention is controlled by `cleanupPeriodDays` (default: 30 days, minimum: 1). Setting `0` now fails with a validation error rather than disabling persistence; use `CLAUDE_CODE_SKIP_PROMPT_HISTORY` to fully disable transcript writes ([settings docs][settings]).
+Transcript retention is controlled by `cleanupPeriodDays` (default `30` days, minimum `1`); setting `0` fails validation rather than disabling persistence ([settings reference][settings], read 2026-12-11). To stop writing transcripts at all, set `CLAUDE_CODE_SKIP_PROMPT_HISTORY=1` ([environment variables][cc-env-vars]).
 
 ## Message Types
 
@@ -353,7 +353,7 @@ The Message Batches API runs large request volumes asynchronously. This section 
 | [CC monitoring docs][monitoring] | OTel metrics, events, cost tracking |
 | [Anthropic pricing][pricing] | Official per-model token pricing; fast mode, data-residency, long-context, tool-use, and Managed Agents pricing modifiers (accessed 2026-10-26) |
 | [Anthropic batch processing][batch] | Message Batches API discount, limits, unsupported parameters, caching interaction, rate limits, `output-300k-2026-03-24` beta (accessed 2026-10-26) |
-| [CC settings docs][settings] | `cleanupPeriodDays` transcript retention |
+| [CC settings reference][settings] | `cleanupPeriodDays` transcript retention: default, minimum, `0` fails validation (read 2026-12-11) |
 | CC 2.1.83 transcript inspection, Codespaces, 2026-03-27 | JSONL structure, usage object fields |
 | [How do usage and length limits work?][usage-limits] | Shared usage limit across claude.ai/Claude Code/Claude Desktop; per-plan allowances vary (no figures given) |
 | [Manage usage credits for paid Claude plans][usage-credits] | Five-hour reset timing; Settings > Usage dashboard location; usage credits cover both chat and Claude Code |
@@ -382,7 +382,7 @@ The Message Batches API runs large request volumes asynchronously. This section 
 [statusline]: https://code.claude.com/docs/en/statusline
 [monitoring]: https://code.claude.com/docs/en/monitoring-usage
 [pricing]: https://platform.claude.com/docs/en/about-claude/pricing
-[settings]: https://code.claude.com/docs/en/settings
+[settings]: https://code.claude.com/docs/en/settings-reference#cleanupperioddays
 [gh-9584]: https://github.com/anthropics/claude-code/issues/9584
 [gh-2090]: https://github.com/anthropics/claude-code/issues/2090
 [usage-limits]: https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
