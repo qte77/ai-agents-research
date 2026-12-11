@@ -62,7 +62,7 @@ The first-party [error reference][err-ref] (read 2026-12-11) is a separate, much
 | Automatic retries | Waiting banner, retry watchdog, non-streaming attempt timeouts |
 | Server errors | `API Error: 500`, repeated 529 overloaded, request timeout, auto mode safety-verdict failures, early agent termination |
 | Usage limits | Session, monthly and spend limits, `Usage credits required for 1M context`, 429 rejection, low credit balance |
-| Authentication | Not logged in, invalid API key, `apiKeyHelper` failures, disabled organization or API-key or subscription access, Remote Control login problems, OAuth and MCP sign-in, AWS, Google Cloud, Microsoft Foundry and Cloud gateway credentials |
+| Authentication | Not logged in, invalid API key, `apiKeyHelper` failures, disabled organization or API-key or subscription access, Remote Control login problems, OAuth and Model Context Protocol (MCP) sign-in, AWS, Google Cloud, Microsoft Foundry and Cloud gateway credentials |
 | Network and connection | Connect failures, SSL certificates, proxy refusals, cloud session and Remote Control reconnects |
 | Request and model errors | Prompt too long, image and PDF limits, tool-schema and name-length limits, unknown or restricted models, thinking and effort conflicts, usage-policy refusals |
 | Command-line errors | `--bg` with `--print`, `--agents` and `--json-schema` validation, cloud-session policy, settings and config file problems, Remote Control startup, MCP add and import, resume failures |
