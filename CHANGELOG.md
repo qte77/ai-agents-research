@@ -13,6 +13,58 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.36.0] - 2026-12-11
+
+- docs(scraping): the scraping landscape gets a "Web archives as a fallback source" section covering Wayback Machine (CDX, Availability, Save Page Now), Arquivo.pt, Common Crawl and archive.today, with limits, site-owner controls and what is unverified; backs polyfetch-scrape#332.
+
+### Added
+
+- Software factory landscape: Adam Tornhill's four earlier Substack posts (code for humans and machines, maintenance cost, compressed cognition, uncertainty-led review), read from same-day Wayback captures, with the evidence each gives (N199). The N190 dark-factory post, first read from an owner-supplied copy, is re-checked against a same-day capture.
+
+- Cloud landing zones landscape: what Azure, AWS and Google Cloud landing zones are, the IaC cornerstones (declarative state, idempotency, drift), per-cloud offers with repo facts, and the agentic and AI infrastructure built on them (N246).
+
+- CC model provider configuration: Terraform provider and landing-zone table for the EU inference hosters (STACKIT and Scaleway publish a landing-zone repo), STACKIT C5 badge note, Hetzner country corrected, and a short section on regional clouds outside the EU (Magalu, Alibaba Model Studio, Naver CLOVA); Alibaba stack analysis gets a governance and landing-zone section (N247).
+
+- Outlook table for the graph-engineering survey (arXiv 2608.21156, § 5 and § 6) mapped to existing KB coverage and gaps, in `agentic-engineering-disciplines-landscape.md` (N248).
+
+- Review-capacity and Jevons-paradox lens with an evidence table in `agentic-engineering-disciplines-landscape.md` (N249).
+
+- Evaluation data resources: Gartner's 2026-09-29 forecast on vendor forward-deployed engineering placed beside FDE-Gym and marked a forecast, not evidence (N251).
+
+- GitHub platform capabilities: a Supply chain section from GitHub's supply chain security overview (dependency graph and SBOM export, dependency review, Dependabot alert and update types, immutable releases, dependency submission API), with only the gates the page states (N252).
+
+- Community skills landscape: Salesforce's forcedotcom/sf-skills, a vendor-maintained Agent Skills library with a Claude Code and Codex plugin, with a pointer from the Agentforce analysis and a skills hub row (N254).
+
+- AGENT_LEARNINGS: local Workflow subagents load the user-level rules and this repo's instruction files but may see an older memory index; name rules in prompts instead of pasting them (N257).
+
+- AI trend signals landscape: GH Archive, the hourly public GitHub event history (also a public BigQuery dataset), beside GitHub Trending, with its code, site and data licence status (N258).
+
+- claude-code-transcripts, a community CLI that renders Claude Code session files as paginated HTML, in the community tooling landscape, with a cross-reference from the session schema doc (N260).
+
+### Changed
+
+- Frontmatter: `validated_links_on` dropped from the schema, CONTRIBUTING and all docs; link liveness is checked by lychee on each PR and in the weekly link-rot monitor, and dead links follow the archived-copies rule (N244).
+
+- Agentic enterprise OS landscape: corrected the ServiceNow Otto and AI Control Tower claims (tagline, component citations, tier bundling at community-post evidence level), added AI Control Tower GA, five pillars and the Brazil-release rename, and added ServiceNow, IBM watsonx.governance and Workday rows to the agent registries table; AWS stack gets a Control Tower name-clash note; IBM watsonx.governance AI Asset Discovery now cited (N245).
+
+- Review-load claims corrected against first-party sources: METR 2025 forecast, belief and measured effect plus the 2026 follow-up and its caveat, dated and correlational Faros figures with the later report, Thoughtworks Radar and Osmani citations (N249).
+
+- Software factory landscape: corrected the practitioner account (merge is not a reliable human gate; formats unstated) and the convergence section per source, and added a release-evidence-stack subsection (SBOM, VEX, provenance, regulation) (N250).
+
+- context-mode and Hindsight refreshed (N253): current stars and releases; context-mode's separate paid Gateway noted; Hindsight's move to hindsightai/hindsight and the Vectorize to Hindsight AI rename.
+
+- CONTRIBUTING: the archived-copies rule points at polyfetch-scrape's shipped `fetch --archive-fallback` and states its limits; the web-scraping landscape says the flag shipped (N255).
+
+- adding-research-source skill: the research brief and the batch workflow prompts treat fetched pages as data; SKILL.md links CONTRIBUTING for archived copies, the `**Details:**` line, read dates, changelog fragments and Commit & PR instead of restating them; the lane and falsifier briefs require a reassess trigger on `## Not included` rows (N256).
+
+- Permissions analysis: auto mode block categories (`[Undermining Oversight]` and four others), the Recently blocked review tab, `PermissionDenied` hooks, blocks without a verdict, and the repeated-block countdown, read at the vendor docs on 2026-12-11 (N259).
+
+- CC GitHub Actions analysis: the managed Code Review section now covers the Claude Ship family (PR Steward, Claude Approvals with its policy file, classifiers and merge-without-review governance, the `/ship` and `/steward` commands) at documented evidence level, and notes where newer Code Review pages differ from the earlier rows (N261).
+
+- CC plugin packaging research: new dated section on the vendor plugin lifecycle pages (evals, cost and usage measurement, relevance and CLI hints, security and trust, organization management, publishing and Anthropic's marketplaces), with a note that the Traceable rubric cell is out of date for organizations that export telemetry (N262).
+
+- First-party docs index: 19 rows for Claude Code and Agent SDK vendor pages that no doc cited, found by a 2026-12-11 scan of the vendor llms.txt (Claude Ship, Projects, deep links, keybindings, self-hosted environments, plugin lifecycle, SDK sessions and checkpointing, among others) (N263).
+
 ## [0.35.0] - 2026-12-10
 
 - docs(N188): workflow frameworks landscape cites arXiv 2612.05071, a study of 443 LangGraph systems that finds most are fixed workflows or single-agent and many overstate their agent count.
