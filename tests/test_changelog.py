@@ -290,5 +290,44 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn("released", report)
 
 
+
+class ChannelVersionTests(unittest.TestCase):
+    """Release-channel endpoints return a bare version; anything else is rejected (N298)."""
+
+    def test_accepts_bare_version_with_whitespace(self):
+        self.assertEqual(cl.parse_channel_version("2.1.346\n"), "2.1.346")
+
+    def test_rejects_anything_but_a_bare_version(self):
+        for bad in ("", "<html>Access denied</html>", "2.1.346 extra", "v2.1.346",
+                    "2.1", "2.1.346\n2.1.347", "1" * 40 + ".1.1", "2.1.346-beta"):
+            with self.subTest(bad=bad):
+                self.assertIsNone(cl.parse_channel_version(bad))
+
+    def test_report_shows_both_channels(self):
+        report, has_unc = cl.render_changelog_report(
+            [], "2.1.71", channels={"latest": "2.1.346", "stable": "2.1.332"}
+        )
+        self.assertIn("Release channels: latest **2.1.346**, stable **2.1.332**", report)
+        self.assertFalse(has_unc)
+
+    def test_report_marks_missing_channel_unavailable(self):
+        report, _ = cl.render_changelog_report(
+            [], "2.1.71", channels={"latest": "2.1.346", "stable": None}
+        )
+        self.assertIn("latest **2.1.346**, stable **unavailable**", report)
+
+    def test_channels_do_not_change_uncovered_flag(self):
+        results = cl.classify_versions([("2.2.0", ["- novel xyzzy thing"])], IDX)
+        _, with_ch = cl.render_changelog_report(
+            results, "2.1.71", channels={"latest": None, "stable": None}
+        )
+        _, without = cl.render_changelog_report(results, "2.1.71")
+        self.assertEqual(with_ch, without)
+
+    def test_no_channel_line_without_channels(self):
+        report, _ = cl.render_changelog_report([], "2.1.71")
+        self.assertNotIn("Release channels", report)
+
+
 if __name__ == "__main__":
     unittest.main()

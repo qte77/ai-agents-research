@@ -22,6 +22,7 @@ after a full, successful comparison run (never on a fatal/early exit).
 Usage:
     python changelog-compare.py --changelog PATH --scan-doc PATH --docs-dir PATH
         [--update-scan-doc] [--releases-feed PATH] [--state-file PATH]
+        [--channel-latest PATH] [--channel-stable PATH]
 
 Exit codes:
     0 = no new uncovered features
@@ -42,6 +43,7 @@ from lib.changelog import (
     extract_scanned_version,
     ledger_ids,
     parse_changelog_versions,
+    parse_channel_version,
     parse_releases_feed,
     render_changelog_report,
     select_new_versions,
@@ -77,6 +79,20 @@ def _load_releases_feed(releases_feed: Path | None) -> list[dict[str, str]]:
             file=sys.stderr,
         )
     return feed_entries
+
+
+def _read_channels(latest: Path | None, stable: Path | None) -> dict[str, str | None] | None:
+    """Read the fetched release-channel bodies (N298); None when neither path was given."""
+    if latest is None and stable is None:
+        return None
+    channels: dict[str, str | None] = {}
+    for name, path in (("latest", latest), ("stable", stable)):
+        body = path.read_text(encoding="utf-8", errors="replace") if path and path.exists() else ""
+        channels[name] = parse_channel_version(body)
+        if channels[name] is None:
+            print(f"WARNING: {name} release channel unavailable or not a bare version",
+                  file=sys.stderr)
+    return channels
 
 
 def _load_ledger_state(
@@ -166,6 +182,11 @@ def main() -> None:
                         default=Path(".github/state/native-monitor-state.json"),
                         help="Path to the shared monitor state file "
                              "(only used when --releases-feed is given)")
+    parser.add_argument("--channel-latest", type=Path, default=None,
+                        help="Path to the fetched latest-channel body (optional, N298; "
+                             "a missing file or non-version body reports as unavailable)")
+    parser.add_argument("--channel-stable", type=Path, default=None,
+                        help="Path to the fetched stable-channel body (optional, N298)")
     args = parser.parse_args()
 
     for p in (args.changelog, args.scan_doc, args.docs_dir):
@@ -197,7 +218,8 @@ def main() -> None:
 
     results = classify_versions(new_versions, keyword_index)
     report, has_uncovered = render_changelog_report(
-        results, last_scanned, updated_by_version=updated_by_version or None
+        results, last_scanned, updated_by_version=updated_by_version or None,
+        channels=_read_channels(args.channel_latest, args.channel_stable),
     )
 
     _maybe_bump_scan_doc(args.scan_doc, scan_text, new_versions, args.update_scan_doc)
