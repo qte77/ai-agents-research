@@ -3,7 +3,7 @@ title: OpenWorker Analysis
 source: https://github.com/andrewyng/openworker
 purpose: Analysis of OpenWorker, a local-first desktop AI coworker with tiered approvals and an OpenShell sandbox, and its Harness SDK for building agentic apps.
 created: 2026-12-07
-updated: 2026-12-11
+updated: 2026-12-12
 status: assess
 ---
 
@@ -56,7 +56,7 @@ OAuth handshakes for connectors, and connectors also work with manually created 
 DeepLearning.AI's short course *Agent Harness Engineering* (beginner level, about an hour: five
 video lessons, one code example and a graded assignment) teaches the Harness SDK.
 Its page names Andrew Ng and a co-builder of the SDK as teachers. The live page
-(`www.deeplearning.ai/courses/agent-harness-engineering`) refuses every fetcher we have, so it was read
+(`www.deeplearning.ai/courses/agent-harness-engineering`) returned HTTP 403 to every fetcher we tried, so it was read
 through a Wayback Machine capture we made on 2026-12-11 ([capture][dlai-capture]). That page:
 
 - frames a harness as the code that calls a model in a loop and lets it pick the next tool call or
@@ -71,7 +71,26 @@ through a Wayback Machine capture we made on 2026-12-11 ([capture][dlai-capture]
 - adds memory that keeps a preference after asking once, and touches on other memory designs and
   context compaction.
 
-We read the course description only, not the videos or the code example.
+We also read the transcript of one of the five video lessons, *Build an agent by wrapping an LLM with a
+harness*, through a Wayback Machine capture of its page made on 2026-12-11 ([capture][dlai-lesson-capture]).
+The other video lessons, the practice builds and the code example were not read. In that lesson:
+
+- the loop runs in steps: the harness sends the model a request with the instructions and the tool
+  list, runs any tool the reply asks for, and puts the result into the next request, until the model
+  writes a final message; a user can add requests along the way. This is the
+  [agent loop](../../sdlc-lcm/agentic-engineering-disciplines-landscape.md#harness-building-blocks) the
+  glossary points to; the course calls each message the code sends a request;
+- the harness is the loop code together with the tools it supplies. The lesson names file-system
+  tools and a memory that carries facts into a later session as common, with other tools varying
+  by app;
+- the course says this pattern only began to work well in 2026, once models were capable enough,
+  and calls the resulting agents capable but not always reliable. Both are the course's view, not a
+  measured result;
+- the authors argue that the harness is turning into a shared layer that a team can take off the
+  shelf, as other parts of the software stack did. This is their case for their own SDK;
+- the Practice Build is a coding-agent-style environment (the lesson compares it with Claude Code,
+  Codex and OpenCode) with a step-by-step guide on top; the learner directs the agent instead of
+  typing the code.
 
 ## Where It Fits
 
@@ -100,9 +119,11 @@ We read the course description only, not the videos or the code example.
 | [OpenWorker README][ow-readme] | Desktop App, Harness SDK, governance tiers, models, privacy, layout (read 2026-12-07) |
 | [OpenWorker repo][ow-repo] | `LICENSE` (MIT), stars, releases via `gh api` (read 2026-12-07) |
 | [aisuite][aisuite] | The provider library the Desktop App's engine is built on |
-| [DeepLearning.AI course page, Wayback capture][dlai-capture] | Course outline, format and teachers; captured and read 2026-12-11 because the live page returns 403 to every fetcher |
+| [DeepLearning.AI course page, Wayback capture][dlai-capture] | Course outline, format and teachers; captured and read 2026-12-11 because the live page returned 403 to every fetcher we tried |
+| [DeepLearning.AI lesson page, Wayback capture][dlai-lesson-capture] | Transcript of the lesson *Build an agent by wrapping an LLM with a harness*; captured 2026-12-11, read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 
 [ow-readme]: https://github.com/andrewyng/openworker/blob/main/README.md
 [ow-repo]: https://github.com/andrewyng/openworker
 [aisuite]: https://github.com/andrewyng/aisuite
 [dlai-capture]: https://web.archive.org/web/20261211175428/https://www.deeplearning.ai/courses/agent-harness-engineering
+[dlai-lesson-capture]: https://web.archive.org/web/20261211175513/https://www.deeplearning.ai/courses/agent-harness-engineering/lesson/0k7lsk/build-an-agent-by-wrapping-an-llm-with-a-harness
