@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 Catalog of agent frameworks and supporting infrastructure beyond Claude Code. Restored from `docs/archive/landscape-agent-frameworks-infrastructure.md` (archived 2026-04-23), distilled to durable facts and first-party links; project-specific integration boilerplate was dropped. Tool/version facts are a **February–March 2026 snapshot** unless noted — verify before relying. Where a tool already has a dedicated analysis in `docs/non-cc/`, it is cross-linked rather than duplicated.
@@ -527,6 +527,29 @@ code branches on directly, backed by a probability rather than free text.
 - **Self-consistency** (sample-N + semantic majority vote for output stability) and **property-based testing** (assert output *properties* — schema shape, field presence, value bounds — across prompt variations) are dependency-light techniques rather than tools.
 - For CI eval gates, [DeepEval](https://github.com/confident-ai/deepeval) (under RAG evaluation above) doubles as a faithfulness/hallucination output-quality gate.
 
+### DeepLearning.AI course: Safe and Reliable AI via Guardrails
+
+DeepLearning.AI's short course *Safe and reliable AI via guardrails* is listed as beginner level,
+1h42m, with 10 video lessons, 7 code examples and a graded assignment, which the outline shows as a
+quiz (as listed on 2026-12-12; the page shows "Updated Jul 17, 2026"). It is taught by Shreya Rajpal,
+whom the page names as co-founder and CEO of GuardrailsAI; the course draws on GuardrailsAI's hub of
+pre-built guardrails. We read the course page through a Wayback Machine capture we made on 2026-12-12
+([capture][dlai-guardrails-capture]); the lessons were not read. The page:
+
+- argues that LLM output is probabilistic, so regulated or consistency-sensitive uses need an extra
+  control layer, and treats guardrails as validation steps inside the application;
+- works on a RAG customer-service chatbot for a pizzeria, adding checks on what goes into the model
+  and what comes out, aimed at common failures such as hallucination and leaked sensitive data;
+- builds guards from scratch for sensitive topics (the example is a confidential project), answers not
+  grounded in trusted documents (checked with a Natural Language Inference model), PII in prompts and
+  replies, staying on the shop's topics, and competitor mentions (name detection by exact match or by
+  a named-entity-recognition threshold), and also uses pre-built guardrails from the hub.
+
+Our reading: we take the page's GuardrailsAI to be the vendor of the Guardrails AI project listed under
+[Guardrails / policy](#guardrails--policy), though the page names no repo. The course is a vendor-led
+tutorial and gives no measure of how well the guards catch failures; for grounding checkers see
+[Verification / fact-checking](#verification--fact-checking).
+
 ## Production Patterns & Reference Frameworks
 
 - [12-Factor Agents][12fa-blog] ([GitHub mirror][12fa-gh]) — principles for production-grade LLM agents (Dex Horthy / HumanLayer, 2025-04-03). Full treatment: [mas-design-principles.md](../../sdlc-lcm/mas-design-principles.md).
@@ -817,6 +840,12 @@ RAG and retrieval refresh (§7) — first-party pages read 2026-11-21:
 | [Elasticsearch RRF][es-rrf] · [OpenSearch hybrid search][os-hybrid] · [Qdrant hybrid queries][qdrant-hybrid] · [Weaviate hybrid search][weaviate-hybrid] · [pgvector README][pgvector-readme] | Documented hybrid fusion modes and defaults |
 | `gh api` repo, release and LICENSE reads, 2026-11-21 | Stars, versions and licenses for the §7 entries touched |
 
+DeepLearning.AI guardrails course (§8), read 2026-12-12:
+
+| Source | Content |
+|---|---|
+| [DeepLearning.AI course page, Wayback capture][dlai-guardrails-capture] | Format, instructor, vendor and syllabus of the *Safe and reliable AI via guardrails* short course; captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
+
 [rag-paper]: https://arxiv.org/abs/2005.11401
 [rrf-paper]: http://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf
 [graphrag-paper]: https://arxiv.org/abs/2404.16130
@@ -866,3 +895,4 @@ RAG and retrieval refresh (§7) — first-party pages read 2026-11-21:
 [raganything-paper]: https://arxiv.org/abs/2510.12323
 [hf-s2s]: https://github.com/huggingface/speech-to-speech
 [selfevo-paper]: https://arxiv.org/abs/2611.39847
+[dlai-guardrails-capture]: https://web.archive.org/web/20261212163325/https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails
