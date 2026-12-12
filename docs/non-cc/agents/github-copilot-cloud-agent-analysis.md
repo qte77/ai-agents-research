@@ -61,7 +61,7 @@ event in a repository" ([create automations][automations]):
   "learn from outcomes and suggest improvements to themselves", with proposals left for review. It
   still says automations are unavailable in public repositories, and it covers cloud runs (VS Code
   1.144 or later for the Agents window). The Copilot app [automations page][app-automations] (read in
-  full 2026-12-12) adds local automations, which run from the user's own environment, next to cloud
+  full 2026-12-12) says the app supports local automations, which run from the user's own environment, and cloud
   ones; its credit limits apply to cloud automations only. Shared automations ("rolling out") and
   outcome learning also have their own 2026-10-28 changelog entries ([shared][cl-auto-shared],
   [outcomes][cl-auto-learn]); the outcome-learning entry is cited by its title only, as its text was
