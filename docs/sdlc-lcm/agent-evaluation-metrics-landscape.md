@@ -2,7 +2,7 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-12-08
+updated: 2026-12-12
 status: assess
 ---
 
@@ -640,6 +640,31 @@ Caveats: Claude Code's own permissions page says deny and ask rules cover the fo
 
 [Framework implementations and practical guidance on using these metrics](evaluation-data-resources-landscape.md)
 
+## DeepLearning.AI course: Evaluating AI Agents
+
+DeepLearning.AI's short course *Evaluating AI Agents* is listed as beginner level, 2h41m, with 15
+video lessons, 6 code examples and a graded assignment, which the outline shows as a quiz (as listed
+on 2026-12-12; the page shows "Updated Nov 4, 2026"). It is built with Arize AI and taught by John
+Gilhuly (Head of Developer Relations) and Aman Khan (Director of Product). We read the course page
+through a Wayback Machine capture we made on 2026-12-12 ([capture][dlai-evals-capture]); the lessons
+were not read. The page:
+
+- says the course builds a small agent from a router, skills and memory, then adds tracing so each
+  step can be seen and debugged;
+- separates evaluating LLM-based systems from classic software testing, and has learners pick an
+  evaluator per agent component from code-based checks, LLM-as-a-judge and human annotation, with test
+  examples built from collected traces (see [Judge calibration](#judge-calibration) for how far a
+  judge score can be trusted);
+- evaluates router decisions, skills and the path taken, including a convergence score for whether the
+  agent answers in an efficient number of steps (compare [Path Convergence](#path-convergence) and
+  [trajectory grading](#trajectory-trace-and-outcome-vs-process-grading));
+- groups evals into experiments that vary the prompt, the model or the agent logic, and closes with a
+  lesson on improving the LLM-as-a-judge and one on monitoring an agent in production.
+
+Our reading: this is a walk through the component, trajectory and experiment evals this doc
+catalogues, built with Arize AI; the page doesn't frame it that way, and it gives no results or
+numbers.
+
 ## Sources
 
 Metric definitions are sourced from the research papers and tool docs cited inline throughout; the implementing frameworks, benchmarks, and datasets are catalogued in [evaluation-data-resources-landscape.md](evaluation-data-resources-landscape.md).
@@ -671,6 +696,7 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 | [ai-that-works 2026-03-31, "No Vibes Allowed March Edition"][aiw-novibes] | Practitioner talk: scenario tests with soft metrics, production-sampled cases; BAML's own framework (read 2026-11-22) |
 | [ai-that-works 2026-07-28, "Your Model is Already Obsolete"][aiw-obsolete] | Practitioner talk: relative model-swap gate, repeats, no default price; BoundaryML demo (read 2026-11-22) |
 | [ai-that-works 2026-11-17, "Emergent Behaviors" with the SlopCodeBench author][aiw-slop] | Practitioner talk: dependency re-implementation and test-pinning slop; delete-first rewrites (read 2026-11-22) |
+| [DeepLearning.AI course page, Wayback capture][dlai-evals-capture] | Format, instructors, partner and syllabus of the *Evaluating AI Agents* short course; captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 
 [trulens]: https://github.com/truera/trulens
 [trulens-org]: https://www.trulens.org/
@@ -718,6 +744,7 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [ple]: https://arxiv.org/abs/2610.30537
 [ple-repo]: https://github.com/google-research/ple
 [ple-site]: https://ple-bench.com
+[dlai-evals-capture]: https://web.archive.org/web/20261212163237/https://www.deeplearning.ai/courses/evaluating-ai-agents
 [agentdojo-sec]: https://arxiv.org/abs/2406.13352
 [agentdojo-repo]: https://github.com/ethz-spylab/agentdojo
 [injecagent]: https://arxiv.org/abs/2403.02691

@@ -3,7 +3,7 @@ title: Browser Agents Landscape
 source: https://code.claude.com/docs/en/chrome
 purpose: "Landscape of agents that use websites: agentic browsers, Claude in Chrome vs Chrome DevTools MCP vs Playwright MCP, WebMCP, hosted agent browsers, dated benchmarks, and prompt-injection safety."
 created: 2026-11-19
-updated: 2026-12-02
+updated: 2026-12-12
 status: reference
 ---
 
@@ -121,6 +121,34 @@ planned (issue 176).
 **Our reading.** WebMCP shifts effort from the agent (guess what a page does) to the site author
 (declare it), the same trade MCP made for backends. It only helps on sites that adopt it; today
 that means origin-trial pages, so general browser agents still need the pixel or DOM route.
+
+## DeepLearning.AI course: Adapting Web Applications for AI Agents
+
+DeepLearning.AI's short course *Adapting Web Applications for AI Agents* is listed as intermediate
+level, 2h14m, with 10 video lessons, 2 graded assignments and no code examples, though the outline
+includes a graded coding lab (as listed on 2026-12-12; the page shows "Updated Dec 12, 2026"). It is
+built with Ora and taught by Ora's co-founders Assaf Elovic (CEO) and Liad Yosef (CTO). The page also
+names two guest speakers: Andrew Qu (Chief of Software at Vercel, named as the creator of skills.sh)
+and Dominic Farolino (an editor of the WebMCP spec at Google). We read the course page through a
+Wayback Machine capture we made on 2026-12-12 ([capture][dlai-webapps-capture]); the lessons were not
+read. The page:
+
+- takes the site owner's side: an agent fails on a site built for humans, the site's agent readiness
+  is scored, the weak spots are fixed and the score is taken again, until the agent finishes the task
+  it first failed (the course's framing);
+- covers how agents find and pick an application through "AI catalogs", and agent skills that teach
+  an agent a product's tasks, shared through skills.sh;
+- covers [WebMCP](#webmcp) as a way to expose site actions as tools, so agents need not rely only on
+  clicks and forms;
+- covers how an application can check that an agent may act for a user, early approaches to letting
+  agents be authorised and pay, and MCP Apps for showing an interactive interface inside the agent's
+  flow when the user has to choose or approve.
+
+Our reading: this is the site-owner counterpart to the agent-side material above; the page doesn't
+frame it that way, and it names no scoring tool or numbers. The repo's agent-readiness scoring
+vendors, one of them also called Ora, are in
+[evaluation-data-resources-landscape.md § 2](../../sdlc-lcm/evaluation-data-resources-landscape.md#2-benchmarks);
+we have not checked whether it is the same Ora.
 
 ## Hosted agent browsers
 
@@ -246,6 +274,7 @@ and credential flows away from any agent-driven browser. Cross-reference:
 | [WebArena][webarena], [WebVoyager][webvoyager], [Online-Mind2Web][om-paper], [repo][om-gh], [BrowseComp][browsecomp] | Benchmarks |
 | [HAL][hal], [Steel aggregator][steel-lb] | Online-Mind2Web leaderboards |
 | [VisBrowse-Bench][visbrowse], [HyWe][hywe], [Veer][veer] | 2026 paper leads |
+| [DeepLearning.AI course page, Wayback capture][dlai-webapps-capture] | Format, instructors, partner and syllabus of the *Adapting Web Applications for AI Agents* short course; captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 
 [scrape-cat]: ../infrastructure/web-scraping-extraction-landscape.md
 [cc-chrome]: https://code.claude.com/docs/en/chrome
@@ -294,3 +323,4 @@ and credential flows away from any agent-driven browser. Cross-reference:
 [visbrowse]: https://arxiv.org/abs/2603.16289
 [hywe]: https://arxiv.org/abs/2610.16319
 [veer]: https://arxiv.org/abs/2609.34974
+[dlai-webapps-capture]: https://web.archive.org/web/20261212163349/https://www.deeplearning.ai/courses/adapting-web-applications-for-ai-agents
