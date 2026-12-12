@@ -280,7 +280,7 @@ def classify_versions(
 
 # Reason: the release-channel endpoints are undocumented (CC-version-pinning-resilience.md),
 # so their body is untrusted. Only a bare N.N.N string may reach the report or PR body.
-_CHANNEL_VERSION_RE = re.compile(r"\d{1,4}\.\d{1,4}\.\d{1,6}")
+_CHANNEL_VERSION_RE = re.compile(r"[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,6}")
 
 
 def parse_channel_version(text: str) -> str | None:

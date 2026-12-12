@@ -75,6 +75,9 @@ jobs:
 
           cat /tmp/compare-stderr.txt >&2
           grep -m1 '^Release channels: ' /tmp/report.md >> "$GITHUB_STEP_SUMMARY" || true
+          if grep -q '^Release channels: .*unavailable' /tmp/report.md; then
+            echo "::warning::a release channel is unavailable (failed fetch or not a bare version)"
+          fi
 
           if [ $EXIT_CODE -eq 1 ]; then
             echo "new_features=true" >> "$GITHUB_OUTPUT"

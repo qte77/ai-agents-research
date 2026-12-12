@@ -299,7 +299,8 @@ class ChannelVersionTests(unittest.TestCase):
 
     def test_rejects_anything_but_a_bare_version(self):
         for bad in ("", "<html>Access denied</html>", "2.1.346 extra", "v2.1.346",
-                    "2.1", "2.1.346\n2.1.347", "1" * 40 + ".1.1", "2.1.346-beta"):
+                    "2.1", "2.1.346\n2.1.347", "1" * 40 + ".1.1", "2.1.346-beta",
+                    "٢.١.٣", "２.１.３４６"):
             with self.subTest(bad=bad):
                 self.assertIsNone(cl.parse_channel_version(bad))
 

@@ -87,7 +87,12 @@ def _read_channels(latest: Path | None, stable: Path | None) -> dict[str, str | 
         return None
     channels: dict[str, str | None] = {}
     for name, path in (("latest", latest), ("stable", stable)):
-        body = path.read_text(encoding="utf-8", errors="replace") if path and path.exists() else ""
+        try:
+            body = path.read_text(encoding="utf-8", errors="replace") if path else ""
+        except OSError:
+            # Reason: an unreadable path must not crash to exit 1, which the workflow reads as
+            # "new features"; it reports as unavailable like a failed fetch.
+            body = ""
         channels[name] = parse_channel_version(body)
         if channels[name] is None:
             print(f"WARNING: {name} release channel unavailable or not a bare version",
