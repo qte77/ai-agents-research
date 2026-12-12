@@ -121,6 +121,8 @@ Context: the October 2026 changelog entries add an agentic scanner next to CodeQ
 | AI Scan for pull requests | Scans PR changes in languages and frameworks CodeQL lacks (the changelog names PHP, Shell/Bash, Terraform, Dockerfiles, JSP, Blazor); findings carry an "AI" label and may include a suggested autofix. Advisory: does not fail the check or block merges; skips fork and Dependabot PRs ([changelog][aiscan-pr]) | Generally available since 2026-10-15; same licence and AI-credit terms |
 | AI Scan for AI applications in PRs | Checks pull requests for risks in AI applications and agents, starting with indirect prompt injection (docs only) | The docs page gives no status for it, and the pull request changelog entry does not mention it (read 2026-12-12) |
 
+## Org, business and enterprise features
+
 | Area | What it is | Gate (read 2026-11-27) |
 |---|---|---|
 | [Enterprise Managed Users][emu] | Accounts provisioned and authenticated from your identity provider (SAML or OIDC, SCIM); managed accounts cannot create public content or collaborate outside the enterprise | Enterprise Cloud |
@@ -138,6 +140,8 @@ Context: the October 2026 changelog entries add an agentic scanner next to CodeQ
 |---|---|---|
 | [Issue artifacts][artdoc] | Named content attached to an issue (Markdown, Markdown implementation plans, links, self-contained HTML) with version history, for agent plans and research. Created on github.com, with `gh issue artifact`, the REST API, the GitHub MCP server or the Copilot app; HTML previews run sandboxed and may send content out, so preview trusted HTML only ([docs][artdoc]) | Generally available 2026-12-10 per the [changelog][artcl] (Free, Team and Enterprise Cloud; Enterprise Server 3.25 and data residency announced for later). The docs page still says public preview and states no plan gate |
 | [Stacked pull requests][stack] | A chain of small dependent pull requests, each reviewable alone, merged as a set; created with the `gh stack` CLI extension | Generally available 2026-10-06 on all github.com plans, per the [changelog][stackcl]; the docs index page shows no status |
+
+## Agent surfaces
 
 What an agent can drive without a browser:
 
