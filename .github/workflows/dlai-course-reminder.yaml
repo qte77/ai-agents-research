@@ -1,0 +1,54 @@
+---
+name: DeepLearning.AI course reminder
+
+# Monthly reminder to check the DeepLearning.AI course listing for new courses on AI agents, coding
+# agents and Claude Code (plan 0023 row N291). It only opens a `course-check` issue and fetches
+# nothing: the site answers automated clients with HTTP 403 and its terms of use forbid getting
+# around features that restrict use of the site, so the check stays manual, in a browser. Close the
+# issue once the check is done; if it is still open at the next run, it gets a comment instead of a
+# duplicate.
+
+on:
+  schedule:
+    - cron: '0 7 1 * *'  # 1st of each month, 07:00 UTC — free slot (newsletter-reminder runs Mon 08:00)
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: dlai-course-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Open or bump the course-check issue
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Upsert reminder issue
+        run: |
+          set -euo pipefail
+          gh label create course-check --color FBCA04 \
+            --description "Monthly manual course-listing check" --force
+          today="$(date -u +%Y-%m-%d)"
+          # Match only this workflow's own issues (bot author + title), so relabelling another
+          # issue `course-check` cannot redirect the reminder comment to it.
+          num="$(gh issue list --state open --label course-check --author app/github-actions \
+            --json number,title \
+            --jq '[.[] | select(.title | startswith("Course check due"))][0].number // empty')"
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "Reminder: still open on $today."
+            echo "Commented on open issue #$num"
+            exit 0
+          fi
+          cat > issue-body.md <<'EOF'
+          Monthly reminder from `dlai-course-reminder.yaml`. Nothing was fetched.
+
+          1. Open the DeepLearning.AI course listing in a browser, including each topic's "View all" page, and compare it with the seen-list from the last check (kept outside the repo; seeded on 2026-12-12 with the 49 courses the listing showed then).
+          2. For each new course on AI agents, coding agents or Claude Code, add a plan row for a write-up. Write-ups are summaries in our own words with a link, never reproduced transcripts or copied text: the site's terms allow personal, non-commercial use only.
+          3. Update the seen-list and close this issue.
+          EOF
+          gh issue create --title "Course check due ($today)" --label course-check --body-file issue-body.md
