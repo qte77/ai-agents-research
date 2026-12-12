@@ -65,10 +65,11 @@ Ship: Code Review changes, Claude Approvals, PR Steward, `/ship`, `#1394`) and N
 the docs' `llms.txt` with every URL cited under `docs/`; the pages still without a write-up are rows N264
 to N269.
 
-**State at the end of 2026-12-12:** v0.36.0 (`#1397`) and v0.37.0 (`#1429`) are released. Every agent
-row up to N301 has shipped except N300; the shipping PR of each is in its struck row below. N300 waits on
-the owner: creating fresh Wayback captures of the nine course pages needs the owner's go, since the live
-site refuses automated clients. Lessons stay unread either way. Next free ID: N302.
+**State at the end of 2026-12-12:** v0.36.0 (`#1397`) and v0.37.0 (`#1429`) are released. Every row
+up to N301 that needed only an agent has shipped except N300; the shipping PR of each is in its struck
+row below. N300 waits on the owner: creating fresh Wayback captures of the nine course pages needs the
+owner's go, since the live site refuses automated clients. Its lessons are read only if the owner allows
+it. Next free ID: N302.
 
 **Next:** N300 once the owner decides how its course pages may be read, and N280 after the Kalshi run due
 about 2026-12-14. The other open rows wait on the owner or on data: N287 (cross-repo token), N288 (a
