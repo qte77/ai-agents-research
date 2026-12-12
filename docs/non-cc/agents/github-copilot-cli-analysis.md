@@ -3,7 +3,7 @@ title: GitHub Copilot CLI Analysis
 source: https://github.com/github/copilot-cli
 purpose: Analysis of GitHub Copilot CLI as a terminal coding agent sharing the agentic harness of the Copilot coding agent, distinct from its cloud surface, plus the Copilot SDK that embeds the same engine.
 created: 2026-06-11
-updated: 2026-12-11
+updated: 2026-12-12
 status: assess
 ---
 
@@ -80,6 +80,9 @@ billing pages checked 2026-10-24; a [legacy request-based billing page][copilot-
 `curl -fsSL https://gh.io/copilot-install | bash` · `brew install copilot-cli` ·
 `winget install GitHub.Copilot` · `npm install -g @github/copilot`. Then run
 `copilot` (Linux/macOS/Windows).
+
+Copilot Fusion (model routing across surfaces, GA per the changelog, read 2026-12-12) is covered in
+[github-copilot-cloud-agent-analysis.md § Copilot Fusion](github-copilot-cloud-agent-analysis.md#copilot-fusion).
 
 ## Copilot SDK (embed the CLI's agent engine)
 
