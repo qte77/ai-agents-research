@@ -2,7 +2,7 @@
 title: Claude Connectors — MCP-Based Integrations
 purpose: Analysis of Claude's connector ecosystem, capabilities, limitations, and platform availability.
 created: 2026-03-19
-updated: 2026-12-11
+updated: 2026-12-12
 status: assess
 ---
 
@@ -177,6 +177,32 @@ Each entry's detail page shows its categories, maker, whether sign-in is require
 - **Business and CRM entries**: monday.com and Zoho CRM are not covered in [CC-business-api-integrations.md](CC-business-api-integrations.md) (its [CRM section](CC-business-api-integrations.md#crm) covers HubSpot and Salesforce); that doc owns the business-API comparison and this table does not repeat it.
 - **Entries in other docs**: Firecrawl's directory connector (Verified, added July 2026, read 2026-11-25) is analysed in [CC-web-scraping-plugins-analysis.md § Hosted Connector Route](CC-web-scraping-plugins-analysis.md#hosted-connector-route-chatgpt-and-claude); Checkatrade's (Verified, added July 2026, sign-in not required, read 2026-11-25) in [evaluation-data-resources-landscape.md](../../sdlc-lcm/evaluation-data-resources-landscape.md#3-datasets). Submission requirements are in [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md#2-authorize-the-agent-on-behalf-of-a-human-delegated-scoped-auditable).
 
+## DeepLearning.AI course: MCP: Build Rich-Context AI Apps with Anthropic
+
+DeepLearning.AI's short course *MCP: Build Rich-Context AI Apps with Anthropic* is listed as
+intermediate level, 1h58m, with 11 video lessons, 6 code examples and a graded quiz (as listed on
+2026-12-12; the page shows "Updated Aug 13, 2026"). It is created in partnership with Anthropic and
+taught by Elie Schoppik, Head of Technical Education at Anthropic. We read the course page through a
+Wayback Machine capture we made on 2026-12-12 ([capture][dlai-mcp-capture]); the lessons were not
+read. The page:
+
+- argues that writing a custom integration for every use case has split AI development, and presents
+  MCP (developed by Anthropic, per the page) as the common way for an application to reach outside
+  tools, data and prompts; an application can hold several MCP clients, each paired with one server,
+  and a server runs either as a local subprocess or as a remote process;
+- builds one running example: a chatbot with tools for searching academic papers is made
+  MCP-compatible, gets its own server (built with FastMCP and tested in MCP Inspector, offering tools,
+  resources and prompt templates) and a client to reach it;
+- connects the chatbot to two of the reference servers from Anthropic's MCP team (filesystem, and
+  fetch, which returns web pages as markdown), sets up Claude Desktop to use the same servers, and
+  deploys the server remotely;
+- also covers MCP's roadmap, including multi-agent setups, a registry, server
+  discovery and auth;
+- says it helps to know Python and the basics of LLM prompting and application development.
+
+Our reading: an introduction to MCP's client-server plumbing, not to the connectors this doc lists;
+the page doesn't say how far the code goes beyond one chatbot.
+
 ## References
 
 - [Connectors overview][overview]
@@ -193,6 +219,9 @@ Each entry's detail page shows its categories, maker, whether sign-in is require
 - Artifacts as apps: [changelog][artifact-app-log], [help article][artifact-app-help]
 - PandaDoc: [directory page][c-pandadoc], [help article][pandadoc-help], [developer guide][pandadoc-dev]
 - [Cowork plugins & enterprise analysis](CC-cowork-plugins-enterprise-analysis.md)
+- [DeepLearning.AI MCP course page, Wayback capture][dlai-mcp-capture] (captured and read 2026-12-12; summarised, not quoted; the site's terms allow personal, non-commercial use only)
+
+[dlai-mcp-capture]: https://web.archive.org/web/20261212163047/https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic
 
 [overview]: https://claude.com/docs/connectors/overview
 [drive]: https://claude.com/docs/connectors/google/drive

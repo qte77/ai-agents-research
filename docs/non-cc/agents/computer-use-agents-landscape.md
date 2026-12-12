@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-12-03
+updated: 2026-12-12
 status: reference
 ---
 
@@ -78,6 +78,31 @@ the dropped label is an absence on the current pages). For the Cowork product an
 
 **Pointer only:** Claude in Chrome (browser extension) is a browser agent and is covered under the
 [browser-agents topic](browser-agents-landscape.md), not here.
+
+### DeepLearning.AI course: Building toward Computer Use with Anthropic
+
+DeepLearning.AI's short course *Building toward Computer Use with Anthropic* (a third-party course,
+taught by Anthropic staff) is listed as beginner
+level, 1h47m, with 9 video lessons, 5 code examples and a graded quiz (as listed on 2026-12-12; the
+page shows "Updated Jul 17, 2026"). It is taught by Colt Steele, Anthropic's Head of Curriculum. We
+read the course page through a Wayback Machine capture we made on 2026-12-12
+([capture][dlai-cu-capture]); the lessons were not read. The page:
+
+- describes computer use as the model reading a screenshot of the interface and then driving it with
+  clicks and typing, built on image reasoning and tool use; the course calls it an innovative
+  Anthropic capability, and the documented tool is covered [above](#first-party-claude-computer-use);
+- builds up to it through the API: requests and parameters such as the system prompt, temperature
+  and max tokens; prompts that mix text and image blocks; streaming; prompt-writing technique
+  (templates, XML tags, worked examples); prompt caching to cut cost and latency; and a chatbot that
+  calls several tools;
+- also covers Anthropic's approach to research, safety, alignment and interpretability, and how its
+  models differ;
+- ends with a demo that puts these pieces together into an assistant that uses a computer, a
+  ten-minute video lesson with no code example listed.
+
+Our reading: an on-ramp to the API features computer use rests on, with computer use itself as a
+short closing demo; the page says nothing about the computer use tool's versions, limits or safety
+controls, which the section above covers.
 
 ## Other vendors
 
@@ -235,6 +260,7 @@ strongly as for screen agents.
 | [Claude Help Center release notes][claude-release-notes] | 2026-03-23 launch entry and 2026-11-20 Team and Enterprise beta entry (read 2026-11-29) |
 | [Cowork enterprise analysis][cowork-ent] | Existing corpus coverage of Cowork |
 | [Let Claude use your computer in Cowork][claude-cowork-cu] | Desktop computer use, permissions, no-sandbox statement, Team and Enterprise beta (read 2026-11-29) |
+| [DeepLearning.AI course page, Wayback capture][dlai-cu-capture] | Level, length, counts, instructor, update date and topic list of the *Building toward Computer Use with Anthropic* short course; captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 | [MCP for Blender][blender-mcp] | Socket add-on, nine tools, code-execution and socket warnings, telemetry defaults (README; GitHub API 2026-11-24) |
 | [Bonsai docs][bonsai-docs] · [IfcOpenShell][ifcopenshell] | Bonsai Studio as the IFC authoring add-on; licences from the `COPYING` files; release `bonsai-0.9.0` (GitHub API 2026-11-24) |
 | [Bonsai_mcp][bonsai-mcp] · [ifc-bonsai-mcp][ifc-bonsai-mcp] | Community IFC MCP bridges (READMEs; GitHub API 2026-11-24) |
@@ -294,3 +320,4 @@ strongly as for screen agents.
 [apple-xcode]: https://www.apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding/
 [apple-xcode-notes]: https://developer.apple.com/documentation/xcode-release-notes/xcode-26_3-release-notes
 [cua]: https://github.com/trycua/cua
+[dlai-cu-capture]: https://web.archive.org/web/20261212163131/https://www.deeplearning.ai/courses/building-toward-computer-use-with-anthropic

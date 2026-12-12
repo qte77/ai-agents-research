@@ -4,7 +4,7 @@ source: https://generativeprogrammer.com/p/12-agentic-harness-patterns-from
 purpose: Taxonomy of reusable harness-level patterns extracted from the Claude Code source leak.
 status: research
 created: 2026-04-06
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Summary
@@ -231,6 +231,7 @@ Pattern taxonomist by trade: Kubernetes patterns -> Camel patterns -> Prompt pat
 - [Harness adapters (Hugging Face blog, 2026-12-07)][hf-harness-adapters] — LoRA adapters trained inside each harness's tool loop; read 2026-12-08
 - [Perdura (arXiv 2612.05288)][perdura-paper] · [code][perdura-repo] — runtime-kept task state; abs page and HTML read 2026-12-11 (HTML read to 100000 of 122887 characters)
 - ["I deleted 90% of my harness" (AI Engineer Code Summit talk page)][schmid-talk] · [Schmid's blog post][schmid-blog] — one-Bash-tool harness; both read 2026-12-11
+- [DeepLearning.AI course page, Wayback capture][dlai-cc-capture] — level, length, lessons, instructor and topic list of the *Claude Code: A Highly Agentic Coding Assistant* short course; captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only)
 
 ## Security-Domain Application: Defending Code Reference Harness
 
@@ -364,6 +365,37 @@ harness, so every harness needs its own adapter.
 [perdura-repo]: https://github.com/R0k1e/perdura-agent
 [schmid-talk]: https://ai.engineer/talks/AnUH-wLTizU-i-deleted-90-my-harness-it-got
 [schmid-blog]: https://www.philschmid.de/code-mode
+
+## DeepLearning.AI course: Claude Code: A Highly Agentic Coding Assistant
+
+DeepLearning.AI's short course *Claude Code: A Highly Agentic Coding Assistant* is listed as
+intermediate level, 2h, with 10 video lessons and a graded quiz (as listed on 2026-12-12; the page
+shows "Updated Aug 17, 2026"). It is built in partnership with Anthropic and taught by Elie Schoppik,
+Head of Technical Education at Anthropic. We read the course page through a Wayback Machine capture
+we made on 2026-12-12 ([capture][dlai-cc-capture]); the lessons were not read. The page:
+
+- works through three projects: a RAG chatbot codebase to explore and extend, a notebook of
+  e-commerce data refactored into a dashboard, and a web app built from a Figma mockup;
+- on context, covers a `CLAUDE.md` file that carries guidance from one session to the next,
+  pointing Claude at files and screenshots, and managing the context window with the escape, clear
+  and compact commands;
+- on workflow, lists practices that resemble this doc's patterns (our reading; the page names none
+  of them): planning before coding, with a thinking mode for harder tasks
+  ([explore-plan-act loop](#6-explore-plan-act-loop)); brainstorming with subagents
+  ([context-isolated subagents](#7-context-isolated-subagents)); several Claude sessions in git
+  worktrees, one feature each, where pattern 8 describes parallel subagents instead
+  ([fork-join parallelism](#8-fork-join-parallelism)); and hooks that run code before and after a
+  tool call ([deterministic lifecycle hooks](#12-deterministic-lifecycle-hooks)); the `CLAUDE.md`
+  item above is [pattern 1](#1-persistent-instruction-file);
+- on integrations, covers Claude Code's GitHub integration, from issues through to merged pull
+  requests, and MCP servers for Figma (importing a design) and Playwright (driving a browser and
+  taking screenshots to refine a UI);
+- recommends familiarity with Python and Git.
+
+Our reading: an Anthropic-led walkthrough of workflow habits this doc tracks as patterns; the
+syllabus does not show how deep each lesson goes.
+
+[dlai-cc-capture]: https://web.archive.org/web/20261212162136/https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant
 
 ## Cross-Harness Matrix (checked 2026-11-15)
 
