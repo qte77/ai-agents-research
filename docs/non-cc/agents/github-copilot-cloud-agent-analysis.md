@@ -12,7 +12,8 @@ Copilot code review is generally available, Copilot approvals are public preview
 ([code review concepts][cr-concepts]). Every claim below was fetched first-party on 2026-10-24 and
 re-checked by an independent falsification pass (19 of 19 confirmed, none wrong); the
 [GitHub certifications](#github-certifications) rows were added and fetched first-party on
-2026-11-12. The terminal agent is covered separately in
+2026-11-12, and the 2026 Universe additions (automations, connectors, Fusion, the Copilot app and
+Agentic Workflows) were fetched on 2026-12-12 and re-checked in two falsification passes. The terminal agent is covered separately in
 [github-copilot-cli-analysis.md](github-copilot-cli-analysis.md).
 
 ## What It Is
