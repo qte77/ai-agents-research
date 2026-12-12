@@ -2,7 +2,7 @@
 title: Spec-Driven Frameworks — Landscape
 purpose: Comparison of spec-driven development frameworks (Spec-Kit, OpenSpec, BMAD-METHOD, Agent-OS, Kiro, Tessl), the deep-dive behind the synthesis entry in the agentic-engineering disciplines landscape.
 created: 2026-06-27
-updated: 2026-12-08
+updated: 2026-12-12
 status: research
 ---
 
@@ -36,6 +36,30 @@ Checked 2026-11-19. The `tesslio` GitHub org holds [`spec-driven-development-til
 
 SDD is the *what* (machine-readable spec → plan → tasks → implement); **EDD** (eval-driven development) is the *how-to-verify*. Together they bound a non-deterministic agent — SDD constrains the input, EDD constrains the output. See the disciplines landscape for the full "-engineering" / "-driven-development" stack.
 
+## DeepLearning.AI course: Spec-Driven Development with Coding Agents
+
+DeepLearning.AI's short course *Spec-Driven Development with Coding Agents* is listed as beginner
+level, 1h26m, with 15 video lessons and one graded assignment (as listed on 2026-12-12; the page shows
+"Updated Nov 13, 2026"). Its instructor is Paul Everitt, a developer advocate at JetBrains, and the page
+says it was built in partnership with JetBrains, the instructor's employer; we did not check the
+partnership. We read the course page through a Wayback Machine capture we made on 2026-12-12
+([capture][dlai-sdd-capture]); the lessons were not read. The page:
+
+- presents a markdown spec that a coding agent then implements as the disciplined alternative to
+  vibe coding, and claims specs lead to better, easier-to-maintain code (the course's claim, not
+  checked here);
+- starts with a project "constitution" written together with the agent (its mission, stack and roadmap),
+  then loops per feature through planning, building and checking with a human in the loop, and
+  replans between features until there is an MVP;
+- shows how to bring the workflow to an older codebase, with specs derived from the docs it already
+  has;
+- ends by turning the workflow into a reusable agent skill that the course says works with other
+  agents and editors, with a lesson on swapping the agent.
+
+Our reading: a hands-on version of the "SDD is the *what*" idea in [Where SDD sits](#where-sdd-sits);
+the page doesn't make that link, and its text names none of the frameworks [compared
+above](#frameworks).
+
 ## Cross-References
 
 - [agentic-engineering-disciplines-landscape.md](../../sdlc-lcm/agentic-engineering-disciplines-landscape.md) — the §3 synthesis entry this doc expands; the full disciplines + methodologies stack
@@ -57,6 +81,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [github/spec-kit][spec-kit] · [OpenSpec][openspec] · [BMAD-METHOD][bmad] · [agent-os][agent-os] · [Kiro][kiro-repo] | SDD frameworks (stars, releases via `gh api`, 2026-11-26; licenses and BMAD LICENSE file read 2026-11-19) |
 | [tesslio/spec-driven-development-tile][tessl-tile] · [tessl.io][tessl] | Tessl repo and site status (2026-11-19) |
 | [Martin Fowler — SDD tools][fowler-sdd] | Spec-driven development survey |
+| [DeepLearning.AI course page, Wayback capture][dlai-sdd-capture] | Level, length, instructor, partner and topic list of the *Spec-Driven Development with Coding Agents* short course; captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 
 [spec-kit]: https://github.com/github/spec-kit
 [openspec]: https://github.com/Fission-AI/OpenSpec
@@ -66,3 +91,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [fowler-sdd]: https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
 [tessl-tile]: https://github.com/tesslio/spec-driven-development-tile
 [tessl]: https://tessl.io/
+[dlai-sdd-capture]: https://web.archive.org/web/20261212163152/https://www.deeplearning.ai/courses/spec-driven-development-with-coding-agents

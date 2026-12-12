@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-10
+updated: 2026-12-12
 status: assess
 ---
 
@@ -57,6 +57,33 @@ background work is done, whether the main agent is still running or has finished
 Corpus coverage of the open ones: [memory hub](../_topics/memory.md),
 [goal-loops-landscape.md](../non-cc/coding-agents/goal-loops-landscape.md) and the
 [long-running hub](../_topics/long-running.md) for async work.
+
+**DeepLearning.AI course: Context Engineering.** DeepLearning.AI lists *Context Engineering* as a full
+course, not a short course: intermediate level, 19h56m, with 37 video lessons, 8 code examples and 6
+graded assignments (as listed on 2026-12-12; the page shows "Updated Nov 21, 2026"). Jeff Huber,
+co-founder and CEO of Chroma, teaches it; Drew Breunig, co-founder and CEO of CMPND, appears as a
+guest speaker, and the overview text also calls him editor of O'Reilly's Context Engineering
+Handbook. Chroma is shown beside the instructors, but the page does not describe a partnership. We
+read the course page through a Wayback Machine capture we made on 2026-12-12
+([capture][dlai-ce-capture]); the lessons were not read. The page:
+
+- has four modules: an introduction (what an agent's context consists of, how it fails, and context
+  rot, the course's term for models doing worse as context grows, which it credits Chroma with
+  naming), agentic search, context management and agentic memory;
+- claims that enlarging the window or rewriting the prompt does not help, and that fixing the
+  context does (the course's claim, not checked here);
+- on search, covers several retrieval styles, tool descriptions, and registries that load tools only
+  when needed, then chunking, code parsing and metadata, scored by precision and recall;
+- on context management, covers pruning by hooks, compaction of long histories into summaries, and
+  moving bulky documents and task state outside the window, comparing runs with and without each step;
+- on memory, covers records kept between sessions, a decision for each new memory (store, change or
+  drop it), and evals that include whether users stop having to repeat themselves;
+- has learners write their own agent harnesses in plain Python, with no framework, and read the
+  traces to check each change.
+
+Our reading: the four modules are a course-sized version of practices the vendor-view paragraph
+above lists (summarising threads, tool search) and of its open memory problem; the page does not make
+that link.
 
 **Quantified evidence for the thesis:** [The Harness Effect][harness-effect] (Sayed Ali et al., 31 authors, Jul 2026) shows the orchestration layer — not model choice — dominates agentic cost/quality: holding six foundation models constant (Claude Sonnet 4.6, Gemini 3.1, Gemini Flash 3.5, Qwen 3.6, GLM 5.1, Palmyra X6), a purpose-built "Writer Agent Harness" cut blended cost per task 41% ($0.21→$0.12), with the efficiency gain model-invariant (every model 33–61% cheaper) while quality gains correlated almost perfectly with each model's baseline strength (r=0.99) — direct quantitative support for *Agent = Model + Harness*.
 
@@ -186,6 +213,26 @@ The outlook is the authors' forecast, not evidence: none of these directions is 
 **Design lens — "pointable" work (single-source, practitioner claim; Lindenberg, *Point It at Something*, LinkedIn, 2026-11-21, `linkedin.com/pulse/point-something-which-work-agent-can-finish-alone-andré-lindenberg-sfm6e`):** a job is safe to leave an agent on alone when an original it cannot edit judges the result; checks are ranked by who could have fooled them (agent-written tests weakest, an uneditable original strongest). The one measured example is [rust-anything][rust-anything], whose README (MIT, created 2026-11-16, 8,615★ in about a week via `gh api`, 2026-11-23; adoption beyond stars not shown) reports 15,861 of 17,224 recorded Prettier runs fully in Rust, all 17,224 matching, 7.9% handed back to Prettier. Those are the project's own figures; the ladder framing itself is not independently corroborated. The article was not re-fetched in this pass (LinkedIn); its content rests on the triage read of 2026-11-23.
 
 **Design lens — three kinds of debt (Lindenberg, *Comprehension Debt: What a Codebase Map Can Pay Back*, LinkedIn, 2026-11-07, `linkedin.com/pulse/comprehension-debt-what-codebase-map-can-pay-back-andré-lindenberg-x10rf`):** split the debt into code (technical), people's shared understanding (cognitive) and unwritten goals (intent), and buy a different fix for each. The split is corroborated outside the newsletter: [Storey, arXiv:2603.22106][storey-debt] (2026-03, v4 2026-04) proposes a "Triple Debt Model" of technical, cognitive and intent debt; the Thoughtworks Radar lists [Codebase cognitive debt][tw-cognitive] (Techniques, ring Caution, published 15 April 2026, no longer on the current edition; the page states no volume number, and its PDF link name suggests Vol. 35; read 2026-12-10); [Osmani's Comprehension Debt essay][osmani-comp] (2026-03-14, his own site; read 2026-12-10) defines the term as the gap between how much code exists and how much any human understands, and is the practitioner origin cited here; whether another person coined it first was not checked. It connects to the loop risk above: unattended loops grow comprehension debt.
+
+**DeepLearning.AI course: Loop Engineering with LangChain Deep Agents.** DeepLearning.AI lists this as a
+short course: intermediate level, 1h16m, with 8 video lessons, 4 code examples and 2 graded assignments
+(as listed on 2026-12-12; the page shows "Updated Dec 10, 2026"). Its overview names Sydney Runkle,
+a LangChain product manager who maintains Deep Agents, and Esmaeil Gargari of DeepLearning.AI as
+its teachers, and LangChain is shown beside them. We read the course page through a Wayback Machine
+capture we made on 2026-12-12 ([capture][dlai-loop-capture]); the lessons were not read. The page:
+
+- teaches, as build-along lessons, the four loops the [Anatomy](#loop-engineering-in-practice)
+  paragraph above attributes to LangChain (agent, verification, event-driven, hill-climbing); in its
+  verification loop an evaluator scores the result against a rubric and returns notes for a retry,
+  and the fourth loop lesson is titled Learning loop (we take it to cover hill-climbing);
+- builds every loop on one running example, a requirements-review agent that reads software specs
+  and flags what is stated, unclear, assumed or needs asking;
+- includes a primer on Deep Agents, LangChain's agent harness (see
+  [deepagents-analysis.md](../non-cc/frameworks/deepagents-analysis.md)).
+
+Our reading: the course is the hands-on form of LangChain's four-loop split; the page does not cite
+the blog post, and its agent loop is the inner loop listed under
+[Harness building blocks](#harness-building-blocks).
 
 **Review capacity and the Jevons paradox (hypothesis lens, read 2026-12-10).** Jevons wrote in [*The Coal Question*][jevons-ch7] (1865, ch. VII) that it is "wholly a confusion of ideas to suppose that the economical use of fuel is equivalent to a diminished consumption", and that new modes of economy lead, as a rule, to more consumption. The economics literature on this "rebound effect" is more guarded: [Sorrell et al. (2009)][sorrell-direct] put the direct rebound for household energy services in the OECD generally below 30%; [Sorrell (2009)][sorrell-revisited] judged the evidence for backfire "far from conclusive" but suggestive of larger economy-wide rebounds than assumed; Gillingham et al. (2016, Review of Environmental Economics and Policy, `academic.oup.com/reep/article/10/1/68/2605677`, plain text because the publisher returns 403 to link checkers) found little support for backfire and said the macroeconomic effect is still poorly understood (abstracts read via RePEc and the publisher page). Applied to AI, the premise is that cheaper code generation raises change volume until review and comprehension, which do not get cheaper, become the constraint. The first half has support: [Epoch AI][epoch-price] (2025-03-12) finds the price for a fixed capability falling 9x to 900x a year across milestones (about 40x a year for GPT-4-level GPQA Diamond), though it says the fastest declines were recent and may not persist. No source read here measures an elasticity of code volume to generation cost.
 
@@ -452,6 +499,8 @@ What AI and agent credentials examine across certification bodies and platform v
 | [Addy Osmani — Loop Engineering][osmani-loop] | Practitioner post (2026-06-07): loop as recursive goal; blocks; maker/checker split; comprehension-debt warning; earliest dated use found |
 | [Anthropic — Getting started with loops][claude-loops] | First-party (2026-06-30): four loop types by hand-off, `/goal`, `/loop`, `/schedule`, token-budget guidance |
 | [LangChain — The Art of Loop Engineering][lc-loop] | Vendor (2026-06-16): four stacked loops; sells LangSmith |
+| [DeepLearning.AI *Loop Engineering with LangChain Deep Agents* course page, Wayback capture][dlai-loop-capture] | Format, level, length, teachers and four-loop outline (§1 Loop engineering in practice); captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
+| [DeepLearning.AI *Context Engineering* course page, Wayback capture][dlai-ce-capture] | Format, level, length, instructors and module topics (§1, after the late-2026 vendor view); captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 | [IBM Think — Loop engineering][ibm-loop] | Vendor (2026-07-17): goal/action/observation/adjustment; names IBM Bob among the agents |
 | [codecentric — Loop, harness, context engineering][cc-loop] | Consultancy (2026-07-05): layer ordering; names Osmani as coiner |
 | [Data Science Dojo — Loop engineering design patterns][dsd-loop] | Vendor (2026-06-24): ten patterns incl. circuit breaker, heartbeat; sells bootcamps |
@@ -579,6 +628,8 @@ What AI and agent credentials examine across certification bodies and platform v
 [osmani-loop]: https://addyosmani.com/blog/loop-engineering/
 [claude-loops]: https://claude.com/resources/articles/getting-started-with-loops
 [lc-loop]: https://www.langchain.com/blog/the-art-of-loop-engineering
+[dlai-loop-capture]: https://web.archive.org/web/20261212163305/https://www.deeplearning.ai/courses/loop-engineering-with-langchain-deep-agents
+[dlai-ce-capture]: https://web.archive.org/web/20261212163217/https://www.deeplearning.ai/courses/context-engineering
 [lc-graph]: https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
 [langgraph-repo]: https://github.com/langchain-ai/langgraph
 [graph-eng-survey]: https://arxiv.org/abs/2608.21156
