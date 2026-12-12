@@ -10,7 +10,7 @@ status: reference
 
 ## Overview
 
-This is a research-only repository — no code, only structured markdown documents. The "architecture" is the document hierarchy, naming conventions, and the four automated monitors that keep it current.
+This is a research-only repository — no code, only structured markdown documents. The "architecture" is the document hierarchy, naming conventions, and the scheduled GitHub Actions workflows (monitors and reminders) that keep it current.
 
 ## Document Hierarchy
 
@@ -77,7 +77,7 @@ All documents carry YAML frontmatter, including the doc's `status:` (there is no
 
 ## Automated Monitors
 
-Four GitHub Actions cron workflows maintain currency by polling external sources and opening triage PRs when new content is found:
+Four of the scheduled workflows are content monitors: they poll external sources and open triage PRs when new content is found. The others are described after the table.
 
 | Monitor | Source | Output | Schedule |
 |---|---|---|---|
@@ -110,6 +110,8 @@ A tenth — `gh-trending-monitor` (Monday 15:00 UTC, plan 0023 row N186) — is 
 An eleventh — `kalshi-watch` (Monday 16:00 UTC, plan 0023 row N210) — is also a lead scan. It reads Kalshi's public market-data API, which needs no key, so the script gets no credential: the series in the Science and Technology and Companies categories tagged `AI`, `AI Labs` or `AI Indices`, then each series' open markets. It writes one `kalshi-watch` issue with last-price moves of 0.05 or more and new markets since the previous run, the most traded open markets, and the settlement sources from the API record of each series in those tables, plus the series that list none (name and host in code spans, never links). The previous prices live in a hidden block in the issue body, as for `gh-trending`. A run less than 6 days after that baseline (say, a manual run the day after the Monday one) reports against it but keeps it, so the next weekly run still covers a week; the manual run's `force` input replaces it anyway, and scheduled runs always replace it, so an off-Monday baseline never carries into the next week. It backs off and retries on HTTP 429, 5xx and network errors, then fails the run, as it does on any other API error, on no AI series or on no open markets. `issue-triage` skips `kalshi-watch` issues too, whose bodies are third-party market titles.
 
 A twelfth — `dlai-course-reminder` (1st of each month, 07:00 UTC, also manual; plan 0023 row N291) — is a reminder like `newsletter-reminder`: it fetches nothing and opens a single `course-check` issue asking for a manual check of the DeepLearning.AI course listing for new courses on AI agents, coding agents and Claude Code, or comments on that issue if it is still open. The site answers automated clients with HTTP 403 and its terms of use forbid getting around features that restrict use of the site, so the check stays manual, in a browser; closing the issue marks it done. Write-ups of new courses are summaries in our own words with a link, never reproduced transcripts.
+
+A thirteenth — `learnings-aggregator` (Monday 11:00 UTC, also manual) — copies the `AGENT_LEARNINGS.md` files of mapped qte77 repos into `docs/learnings/per-repo/` and opens a PR when any of them changes; its state file is `.github/state/learnings-aggregator-state.json`.
 
 **On-demand refresh (session-driven, not CI):** `.claude/workflows/refresh-docs.js` is a Claude Code Workflow-tool script (companion to the `adding-research-source` skill's `batch-sources` workflow) that re-verifies a given list of docs against their first-party sources — one read-only checker agent per doc plus an adversarial verifier per proposed correction set — and returns a corrections list the session then applies. The link-rot monitor guards URL *liveness*; `refresh-docs` guards claim *currency* (version gates, counts, renamed features). First run: the 2026-07-23 stale-cohort refresh (27 docs with `validated_links: 2026-03-*`).
 

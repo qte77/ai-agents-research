@@ -2,7 +2,7 @@
 title: User Story - ai-agents-research
 purpose: User stories for systematic AI agent research, comparison, and feature triage
 created: 2026-03-22
-updated: 2026-12-03
+updated: 2026-12-12
 status: reference
 ---
 
@@ -49,7 +49,7 @@ Maintain a living knowledge base of AI agent and agent-platform capabilities, CC
 - Markdown corpus; code is limited to stdlib tooling that validates the docs and builds the doc graph (`.github/scripts/`, `scripts/`, tested with `make test`)
 - Follows existing doc hierarchy (cc-native/, non-cc/, community/, triage/)
 - Analysis format: What it is → How it works → Adoption decision → Action items
-- Four automated monitors maintain currency via GitHub Actions (CC status, CC changelog + native sources, community, ArXiv paper eval)
+- Scheduled GitHub Actions monitors and reminders keep the corpus current; [architecture.md](architecture.md) lists each one
 
 ## Out of Scope
 
