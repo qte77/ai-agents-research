@@ -217,14 +217,14 @@ The outlook is the authors' forecast, not evidence: none of these directions is 
 **DeepLearning.AI course: Loop Engineering with LangChain Deep Agents.** DeepLearning.AI lists this as a
 short course: intermediate level, 1h16m, with 8 video lessons, 4 code examples and 2 graded assignments
 (as listed on 2026-12-12; the page shows "Updated Dec 10, 2026"). Its overview names Sydney Runkle,
-Product Manager and maintainer of Deep Agents at LangChain, and Esmaeil Gargari of DeepLearning.AI as
+a LangChain product manager who maintains Deep Agents, and Esmaeil Gargari of DeepLearning.AI as
 its teachers, and LangChain is shown beside them. We read the course page through a Wayback Machine
 capture we made on 2026-12-12 ([capture][dlai-loop-capture]); the lessons were not read. The page:
 
 - teaches, as build-along lessons, the four loops the [Anatomy](#loop-engineering-in-practice)
   paragraph above attributes to LangChain (agent, verification, event-driven, hill-climbing); in its
-  verification loop a grader scores the result against a rubric and returns notes for a retry, and
-  the lesson on the hill-climbing loop is titled Learning loop;
+  verification loop an evaluator scores the result against a rubric and returns notes for a retry,
+  and the fourth loop lesson is titled Learning loop (we take it to cover hill-climbing);
 - builds every loop on one running example, a requirements-review agent that reads software specs
   and flags what is stated, unclear, assumed or needs asking;
 - includes a primer on Deep Agents, LangChain's agent harness (see

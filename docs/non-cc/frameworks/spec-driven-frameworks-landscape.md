@@ -40,7 +40,7 @@ SDD is the *what* (machine-readable spec → plan → tasks → implement); **ED
 
 DeepLearning.AI's short course *Spec-Driven Development with Coding Agents* is listed as beginner
 level, 1h26m, with 15 video lessons and one graded assignment (as listed on 2026-12-12; the page shows
-"Updated Nov 13, 2026"). It is taught by Paul Everitt, Developer Advocate at JetBrains, and the page
+"Updated Nov 13, 2026"). Its instructor is Paul Everitt, a developer advocate at JetBrains, and the page
 says it was built in partnership with JetBrains, the instructor's employer; we did not check the
 partnership. We read the course page through a Wayback Machine capture we made on 2026-12-12
 ([capture][dlai-sdd-capture]); the lessons were not read. The page:
@@ -48,7 +48,7 @@ partnership. We read the course page through a Wayback Machine capture we made o
 - presents a markdown spec that a coding agent then implements as the disciplined alternative to
   vibe coding, and claims specs lead to better, easier-to-maintain code (the course's claim, not
   checked here);
-- starts with a project "constitution" written together with the agent (its goals, stack and plan),
+- starts with a project "constitution" written together with the agent (its mission, stack and roadmap),
   then loops per feature through planning, building and checking with a human in the loop, and
   replans between features until there is an MVP;
 - shows how to bring the workflow to an older codebase, with specs derived from the docs it already
