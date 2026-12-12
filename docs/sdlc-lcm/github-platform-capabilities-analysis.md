@@ -2,7 +2,7 @@
 title: GitHub Platform Capabilities (Actions, Dev Environments, Rules, Org and Enterprise)
 purpose: Map of what the GitHub platform itself offers around code hosting for teams and agents, with the plan tier of each feature, from GitHub's own docs.
 created: 2026-11-27
-updated: 2026-12-10
+updated: 2026-12-12
 status: reference
 ---
 
@@ -103,11 +103,23 @@ and the dependency graph are also in the plan table under Org, business and ente
 | [Dependency graph][depgraph] | Lists a repository's upstream dependencies and its public downstream dependents; the other supply-chain features build on it; exports as an SPDX-compatible SBOM | Available for all repositories, not enabled by default |
 | [Dependency review][deprev] | Shows which dependencies a pull request adds, removes or updates, with their security impact | Private repositories: the owning organization needs Team or Enterprise Cloud and a GitHub Code Security or Advanced Security licence |
 | Dependabot alerts, malware alerts, security updates and version updates | Alerts flag vulnerable dependencies from the GitHub Advisory Database; malware alerts flag malicious packages; security updates raise the minimum fixing version after an alert; version updates follow a schedule set in a configuration file | Alerts are not enabled by default |
+| [Package firewall][pkgfw] | Sits between endpoints (coding agents, CI/CD hosts) or internal registries and the upstream registry, and checks metadata requests and downloads against enterprise policy at install time. Controls: known-malware advisories (default on), vulnerability severity threshold (default critical only), attestation downgrades (default on), newly added install scripts (default on), minimum version age of 1 to 365 days (default 1 day) (docs, read 2026-12-12). npm only; Artifactory as a proxy is labelled experimental on the docs page, which the changelog does not mention (read 2026-12-12) | Public preview for Enterprise Cloud; free during the preview and metered at general availability, per the [changelog][pkgfw-cl] (read 2026-12-12) |
+| [Reachability analysis for Dependabot alerts][reach] | Gives each analyzed open alert a verdict (Reachable, Potentially reachable, Unreachable or Reachability unavailable), with up to five sample call paths for reachable ones; also in the alerts REST API. JavaScript and TypeScript with npm, pnpm or Yarn lock files; needs GitHub-hosted runners; rescans every 24 hours while alerts are open. The docs advise against dismissing alerts on a verdict alone | Public preview for GitHub Enterprise Cloud, off by default; free during the preview, no billed Actions minutes ([changelog][reach-cl]; docs, read 2026-12-12) |
 | [Immutable releases][immut] | Stops a release's assets and Git tag from changing after publication, and generates an attestation for the release | None stated |
 | [Dependency submission API][depsub] | Adds dependencies that are resolved at build time to the dependency graph | None stated |
 
 The overview defines none of SLSA levels, secret scanning or code scanning; for SLSA and the wider SBOM, VEX and provenance
 stack see [software-factory-landscape.md § Release evidence stack](software-factory-landscape.md#release-evidence-stack).
+
+## AI Scan (code scanning)
+
+Context: the October 2026 changelog entries add an agentic scanner next to CodeQL. It is a separate feature set under code scanning; an enterprise "AI Scan" policy must allow it, each organization enables each feature separately, and repository admins can opt out ([docs][aiscan], read 2026-12-12).
+
+| Feature | What it does | Status and gate (read 2026-12-12) |
+|---|---|---|
+| AI Scan for repositories | Agentic scan of the default branch's latest commit within a fixed time budget, in any language, including ones CodeQL covers; skips what CodeQL already reports; findings join the code scanning alerts and do not close on their own after a fix, so a new scan is needed ([changelog][aiscan-repo]) | Public preview. Write access to code scanning starts a scan; public repositories, or private and internal ones with Code Security or Advanced Security; no Copilot licence needed; consumes Code Security AI credits |
+| AI Scan for pull requests | Scans PR changes in languages and frameworks CodeQL lacks (the changelog names PHP, Shell/Bash, Terraform, Dockerfiles, JSP, Blazor); findings carry an "AI" label and may include a suggested autofix. Advisory: does not fail the check or block merges; skips fork and Dependabot PRs ([changelog][aiscan-pr]) | Generally available since 2026-10-15; same licence and AI-credit terms |
+| AI Scan for AI applications in PRs | Checks pull requests for risks in AI applications and agents, starting with indirect prompt injection (docs only) | The docs page gives no status for it, and the pull request changelog entry does not mention it (read 2026-12-12) |
 
 ## Org, business and enterprise features
 
@@ -119,7 +131,15 @@ stack see [software-factory-landscape.md § Release evidence stack](software-fac
 | [Advanced Security products][ghas] | **Secret Protection** (secret scanning, push protection, AI-detected secrets, custom patterns, delegated bypass) and **Code Security** (code scanning, CodeQL CLI, Copilot Autofix, dependency review, security campaigns, Dependabot auto-triage rules) | Purchasable on Team or Enterprise; for private repositories you must buy the product |
 | Dependabot alerts, dependency graph | Included in all plans per the same page | All plans |
 | [Push protection][pushprot] | Blocks a push that contains a detected secret before it reaches the repository | Part of Secret Protection for private repositories; some secret scanning runs by default on public repositories |
+| [Push protection for AI-detected secrets][aipush] | A classifier that reads how a candidate is used in the surrounding code, to block secrets with no predefined format (such as passwords) in pushes, UI commits and file uploads; runs beside the pattern detectors ([changelog][aipush-cl]) | Public preview, off by default; needs Secret Protection or Advanced Security, plus AI-detected secret scanning and push protection enabled on the repository. Consumes AI credits, billed to the organization that owns the repository; post-push AI-detected alerts stay included at no extra charge (read 2026-12-12) |
 | [Copilot policies][copol] | Enterprise or organization policies set which Copilot features, agents and models users get; enable, disable or "let organizations decide"; apply to users on a Copilot Business or Enterprise licence; least restrictive wins across organizations of one enterprise, most restrictive across enterprises | Copilot Business or Copilot Enterprise; set by enterprise owners ([manage][copent]) |
+
+## Issues and pull requests for agents
+
+| Feature | What it does | Status (read 2026-12-12) |
+|---|---|---|
+| [Issue artifacts][artdoc] | Named content attached to an issue (Markdown, Markdown implementation plans, links, self-contained HTML) with version history, for agent plans and research. Created on github.com, with `gh issue artifact`, the REST API, the GitHub MCP server or the Copilot app; HTML previews run sandboxed and may send content out, so preview trusted HTML only ([docs][artdoc]) | Generally available 2026-12-10 per the [changelog][artcl] (Free, Team and Enterprise Cloud; Enterprise Server 3.25 and data residency announced for later). The docs page still says public preview and states no plan gate |
+| [Stacked pull requests][stack] | A chain of small dependent pull requests, each reviewable alone, merged as a set; created with the `gh stack` CLI extension | Generally available 2026-10-06 on all github.com plans, per the [changelog][stackcl]; the docs index page shows no status |
 
 ## Agent surfaces
 
@@ -157,6 +177,9 @@ What an agent can drive without a browser:
 | [About rulesets][rulesets], [available rules][avail], [organization rulesets][orgrules], [protected branches][protected], [code owners][owners], [signature verification][signed], [custom properties][props] | Rules and enforcement |
 | [Enterprise Managed Users][emu], [audit log streaming][auditstream], [enterprise policies][policies], [Advanced Security][ghas], [push protection][pushprot] | Enterprise and security |
 | [Copilot policies][copol], [enterprise Copilot policies][copent] | Copilot governance |
+| [AI Scan][aiscan], [repositories][aiscan-repo], [pull requests][aiscan-pr], [AI push protection][aipush], [changelog][aipush-cl] | AI Scan and AI-detected push protection (read 2026-12-12) |
+| [Package firewall][pkgfw], [changelog][pkgfw-cl], [reachability analysis][reach], [changelog][reach-cl] | Supply chain previews (read 2026-12-12) |
+| [Issue artifacts][artdoc], [changelog][artcl], [stacked pull requests][stack], [changelog][stackcl] | Issues and pull requests for agents (read 2026-12-12) |
 | [REST][rest], [GraphQL][gql], [GitHub CLI][ghcli], [github-mcp-server][mcp-repo] | Agent surfaces |
 | [mitchellh/vouch][vouch] | Community contributor trust gate: vouch list, CLI exit codes, issue and PR check actions, AI-contribution rationale (README read 2026-12-08) |
 | [Required workflows move to rules][rw-move], [requiring workflows GA][rw-ga], [repository rules REST API][rest-rules] | Required workflows history; ruleset REST endpoints |
@@ -205,3 +228,16 @@ What an agent can drive without a browser:
 [rw-move]: https://github.blog/changelog/2023-08-02-github-actions-required-workflows-will-move-to-repository-rules/
 [rw-ga]: https://github.blog/changelog/2023-10-11-requiring-workflows-with-repository-rules-is-generally-available/
 [rest-rules]: https://docs.github.com/en/rest/repos/rules
+[aiscan]: https://docs.github.com/en/code-security/concepts/code-scanning/ai-scan
+[aiscan-repo]: https://github.blog/changelog/2026-10-28-ai-scan-for-repositories-in-public-preview/
+[aiscan-pr]: https://github.blog/changelog/2026-10-15-ai-scan-for-pull-requests-generally-available/
+[aipush]: https://docs.github.com/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-ai-push-protection
+[aipush-cl]: https://github.blog/changelog/2026-10-28-push-protection-beyond-predefined-secret-patterns/
+[pkgfw]: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/protecting-endpoints-with-package-firewall
+[pkgfw-cl]: https://github.blog/changelog/2026-10-20-github-package-firewall-in-public-preview/
+[reach]: https://docs.github.com/code-security/concepts/supply-chain-security/about-reachability-analysis-for-dependabot-alerts
+[reach-cl]: https://github.blog/changelog/2026-10-28-prioritize-dependabot-alerts-with-reachability-analysis/
+[artdoc]: https://docs.github.com/issues/tracking-your-work-with-issues/using-issues/using-artifacts-with-issues
+[artcl]: https://github.blog/changelog/2026-12-10-issue-artifacts-ga/
+[stack]: https://docs.github.com/en/pull-requests/how-tos/stacked-pull-requests
+[stackcl]: https://github.blog/changelog/2026-10-06-stacked-pull-requests-generally-available/
