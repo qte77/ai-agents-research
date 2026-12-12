@@ -58,9 +58,11 @@ event in a repository" ([create automations][automations]):
   new runs; shared automations are visible to everyone with repository access, editable with write
   access, bill the repository owner and act under Copilot's identity; and groups of automations can
   "learn from outcomes and suggest improvements to themselves", with proposals left for review. It
-  still says automations are unavailable in public repositories and describes cloud runs only (VS Code
-  1.144 or later for the Agents window). I found no separate 2026-10-28 entry for shared automations,
-  outcome learning or local runs, so those rest on the docs page alone.
+  still says automations are unavailable in public repositories, and it covers cloud runs (VS Code
+  1.144 or later for the Agents window); local automations are on the Copilot app
+  [automations page][app-automations]. Shared automations ("rolling out") and outcome learning
+  also have their own 2026-10-28 changelog entries ([shared][cl-auto-shared],
+  [outcomes][cl-auto-learn]).
 
 ## MCP servers
 
@@ -80,8 +82,9 @@ Per [configure MCP servers][mcp-config]:
   [connectors docs][connectors] list the Copilot app, CLI, VS Code, Copilot in the cloud and GitHub
   Mobile as surfaces. They work in cloud sandbox sessions but are "not yet supported" in sessions
   run on GitHub Actions, such as assigning an issue to Copilot. Business and Enterprise need the
-  "Editor preview features" policy and, with an MCP allowlist, the connector's URL on it. I did not find
-  first-party entries dated 2026-11-18 or 2026-12-03 on connectors, so those leads are dropped.
+  "Editor preview features" policy and, with an MCP allowlist, the connector's URL on it. Later
+  entries added eight services on [2026-11-18][cl-conn-1118] (Supabase, Box, Calendly and others) and
+  17 on [2026-12-03][cl-conn-1203] (Azure DevOps, Trello, Cypress and others), still public preview.
 - "The repository MCP configuration is shared by Copilot cloud agent and Copilot code review."
   Code review only uses read-only tools: it "excludes tools when this [`annotations.readOnlyHint`]
   annotation is missing or set to `false`."
@@ -248,6 +251,8 @@ skills either one assesses.
 | [Changelog 2026-08-03 — comment triggers][cl-comments] | Comment-based triggers |
 | [Changelog 2026-10-28 — automations][cl-auto-1028] | API and run-completion triggers, tools, credit limits |
 | [Changelog 2026-10-28 — connectors][cl-connectors], [docs][connectors] | Public preview, surfaces, Actions-run gap |
+| Changelog connector additions [2026-11-18][cl-conn-1118], [2026-12-03][cl-conn-1203] | Eight and 17 more services |
+| Changelog 2026-10-28 — [shared automations][cl-auto-shared], [outcome learning][cl-auto-learn]; [Copilot app automations docs][app-automations] | Separate entries; local automations |
 | [Changelog 2026-10-28 — Fusion][cl-fusion], [docs][fusion], [local models][cl-fusion-local], [2026-11-17][cl-fusion-up] | Routing, tiers, billing, surfaces |
 | [Copilot app release notes][cl-app], [security extension][cl-security], [Projects docs][projects], [security alerts docs][security-alerts] | Public-preview app features |
 | [Agentic Workflows GA][cl-gh-aw] | GA status, plans, engines |
@@ -268,6 +273,11 @@ skills either one assesses.
 [cl-comments]: https://github.blog/changelog/2026-08-03-trigger-copilot-automations-with-comments/
 [cl-auto-1028]: https://github.blog/changelog/2026-10-28-new-tools-triggers-and-cost-controls-for-copilot-automations/
 [cl-connectors]: https://github.blog/changelog/2026-10-28-connect-your-tools-to-copilot-without-all-the-setup/
+[cl-conn-1118]: https://github.blog/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot/
+[cl-conn-1203]: https://github.blog/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/
+[cl-auto-shared]: https://github.blog/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations/
+[cl-auto-learn]: https://github.blog/changelog/2026-10-28-copilot-automations-now-learn-from-outcomes-and-self-improve/
+[app-automations]: https://docs.github.com/en/copilot/how-tos/github-copilot-app/using-automations
 [connectors]: https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-connectors
 [cl-fusion]: https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/
 [cl-fusion-local]: https://github.blog/changelog/2026-10-28-github-copilot-fusion-now-supports-selection-of-local-models/
