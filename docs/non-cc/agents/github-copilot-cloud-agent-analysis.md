@@ -60,10 +60,12 @@ event in a repository" ([create automations][automations]):
   access, bill the repository owner and act under Copilot's identity; and groups of automations can
   "learn from outcomes and suggest improvements to themselves", with proposals left for review. It
   still says automations are unavailable in public repositories, and it covers cloud runs (VS Code
-  1.144 or later for the Agents window); local automations are on the Copilot app
-  [automations page][app-automations]. Shared automations ("rolling out") and outcome learning
-  also have their own 2026-10-28 changelog entries ([shared][cl-auto-shared],
-  [outcomes][cl-auto-learn]).
+  1.144 or later for the Agents window). The Copilot app [automations page][app-automations] (read in
+  full 2026-12-12) adds local automations, which run from the user's own environment, next to cloud
+  ones; its credit limits apply to cloud automations only. Shared automations ("rolling out") and
+  outcome learning also have their own 2026-10-28 changelog entries ([shared][cl-auto-shared],
+  [outcomes][cl-auto-learn]); the outcome-learning entry is cited by its title only, as its text was
+  not read.
 
 ## MCP servers
 
@@ -253,7 +255,7 @@ skills either one assesses.
 | [Changelog 2026-10-28 — automations][cl-auto-1028] | API and run-completion triggers, tools, credit limits |
 | [Changelog 2026-10-28 — connectors][cl-connectors], [docs][connectors] | Public preview, surfaces, Actions-run gap |
 | Changelog connector additions [2026-11-18][cl-conn-1118], [2026-12-03][cl-conn-1203] | Eight and 17 more services |
-| Changelog 2026-10-28 — [shared automations][cl-auto-shared], [outcome learning][cl-auto-learn]; [Copilot app automations docs][app-automations] | Separate entries; local automations |
+| Changelog 2026-10-28 — [shared automations][cl-auto-shared], [outcome learning][cl-auto-learn]; [Copilot app automations docs][app-automations] | Separate entries; the outcome-learning entry cited by title only (not read). App docs read in full 2026-12-12: local and cloud automations, credit limits for cloud only |
 | [Changelog 2026-10-28 — Fusion][cl-fusion], [docs][fusion], [local models][cl-fusion-local], [2026-11-17][cl-fusion-up] | Routing, tiers, billing, surfaces |
 | [Copilot app release notes][cl-app], [security extension][cl-security], [Projects docs][projects], [security alerts docs][security-alerts] | Public-preview app features |
 | [Agentic Workflows GA][cl-gh-aw] | GA status, plans, engines |
