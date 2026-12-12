@@ -10,7 +10,7 @@ name: DeepLearning.AI course reminder
 
 on:
   schedule:
-    - cron: '0 8 1 * *'  # 1st of each month, 08:00 UTC — free slot (decision-model-eval runs 15:00)
+    - cron: '0 7 1 * *'  # 1st of each month, 07:00 UTC — free slot (newsletter-reminder runs Mon 08:00)
   workflow_dispatch:
 
 permissions:
@@ -47,8 +47,8 @@ jobs:
           cat > issue-body.md <<'EOF'
           Monthly reminder from `dlai-course-reminder.yaml`. Nothing was fetched.
 
-          1. Open the DeepLearning.AI course listing in a browser, including each topic's "View all" page, and compare it with the seen-list from the last check.
-          2. For each new course on AI agents, coding agents or Claude Code, add a plan row for a write-up. Write-ups are summaries in our own words with a link, never transcripts or copied text: the site's terms allow personal, non-commercial use only.
+          1. Open the DeepLearning.AI course listing in a browser, including each topic's "View all" page, and compare it with the seen-list from the last check (kept outside the repo; seeded on 2026-12-12 with the 49 courses the listing showed then).
+          2. For each new course on AI agents, coding agents or Claude Code, add a plan row for a write-up. Write-ups are summaries in our own words with a link, never reproduced transcripts or copied text: the site's terms allow personal, non-commercial use only.
           3. Update the seen-list and close this issue.
           EOF
           gh issue create --title "Course check due ($today)" --label course-check --body-file issue-body.md
