@@ -662,7 +662,7 @@ were not read. The page:
   lesson on improving the LLM-as-a-judge and one on monitoring an agent in production.
 
 Our reading: this is a walk through the component, trajectory and experiment evals this doc
-catalogues, using Arize's tooling; the page doesn't frame it that way, and it gives no results or
+catalogues, built with Arize AI; the page doesn't frame it that way, and it gives no results or
 numbers.
 
 ## Sources
