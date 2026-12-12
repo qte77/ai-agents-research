@@ -13,6 +13,77 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.37.0] - 2026-12-12
+
+### Added
+
+- Self-hosted environment setup and runner reference (cloud sessions), a managed MCP access-control section (fleet policy), Code Review availability, check-run states and GitHub Enterprise Server notes (GitHub Actions), and a Claude Security plugin section (official plugins) (N266, N268).
+
+- Agent SDK coverage (sessions, session storage, file checkpointing, permissions and approval callbacks, custom tools, tool search, observability, secure deployment) in the session-lifecycle and permissions docs, and the mods subpages N262 left out (events, API, interface, gallery, test, troubleshoot) in the mods doc (N267, N269).
+
+- Harness patterns doc: Perdura (runtime-kept task state, arXiv 2612.05288) and Schmid's one-Bash-tool talk beside Freehand.
+
+- CC community tooling: session-log browsers and a usage dashboard (claude-code-log, Omnilogue, claude-usage) that pass the pruning rule, and eleven session-log tools recorded in the not-included table with their star counts and reassess triggers (N274).
+
+- Coding agents compared: new section CLI surface by harness, mapping Claude Code's commands, flags, slash commands, skills, subagents, hooks, environment variables and plugins to Codex CLI, Gemini CLI, OpenCode and GitHub Copilot CLI from vendor pages read 2026-12-11 (N281); plan rows N280 (Kalshi watch fold, waits on the second run) and N282 (stale per-harness facts) added
+
+- Glossary: a "Copilot (brand)" row pointing to the notes that tell GitHub Copilot apart from the Microsoft 365 Copilot family (N283).
+
+- `CC-session-cost-analysis.md` § `/insights` report: what the report covers, which sessions it reads, its token cost, output path and retention, from Anthropic's docs (N284).
+
+- `coding-agents-comparison-landscape.md` § CLI surface by harness: a second table pair for Cline CLI, Freebuff (formerly Codebuff, which has shut down) and Antigravity CLI, the other agents the coding-harness-eval README lists (N285).
+
+- `docs/schema/signal-record.schema.json`: a signal record (read date, first-party source, entity, concept, kind, evidence level, corpus doc) for using the corpus to spot trends, with a worked example (seven harnesses that read Agent Skills from `SKILL.md` folders) and a stdlib validator with tests (N286).
+
+- `/doctor` skill (alias `/checkup`, `prompt-audit`) beside `claude doctor` in `CC-cli-reference.md`; observed release-channel endpoints `claude-code-releases/latest` and `/stable` in `CC-version-pinning-resilience.md` (N292).
+
+- `CC-permissions-bypass-analysis.md` § When auto mode blocks: the keys on the `Blocked by auto mode` prompt (`Ctrl+X Y`, `Ctrl+X O`, and `Ctrl+X R` to report an unwanted prompt), from the keybindings page, v2.1.345+ (N293).
+
+- CONTRIBUTING § Research Workflow: how to read video lessons and talks (embedded transcript or caption tracks first, then a fresh capture or r.jina.ai for blocked public pages; keep what the site terms allow) (N294).
+
+- Help Center pilot gaps (N296): connector file transfers (`CC-connectors-overview.md`), `CLAUDE_AX_SCREEN_READER` and `CLAUDE_CODE_ACCESSIBILITY` (`CC-env-vars-reference.md`), `/security-review` and its GitHub Action (`CC-github-actions-analysis.md`), the Haiku 5.5 lifecycle row (`CC-models-reference.md`) and a note on the Fable "separate weekly limit" wording (`CC-session-cost-analysis.md`); the tool-access guidance in `CC-cowork-plugins-enterprise-analysis.md` now matches the article's per-situation table.
+
+- `dlai-course-reminder.yaml`: a monthly `course-check` issue asking for a manual check of the DeepLearning.AI
+  course listing for new agent and Claude Code courses; it fetches nothing (N291).
+
+- Copilot Universe '26 updates (N297 lane A): automations (API and run-completion triggers, credit limits), connectors, Copilot Fusion, Copilot app Projects and security alerts, and GitHub Agentic Workflows GA in `github-copilot-cloud-agent-analysis.md`, with a Fusion pointer in `github-copilot-cli-analysis.md`.
+
+- GitHub Universe 2026 security and agent features (N297, lane B) in `github-platform-capabilities-analysis.md`: AI Scan (repositories preview, pull requests GA, AI-application scanning), AI-detected push protection status and credit cost, package firewall and Dependabot reachability analysis (previews), and issue artifacts and stacked pull requests (GA per the changelog).
+
+- Changelog monitor: each weekly run records the versions the `latest` and `stable` release channels
+  serve, as one line in the report and the step summary (N298).
+
+### Changed
+
+- CC CLI reference: new sections on deep links, keybindings, the corporate launcher and Projects, plus a Surfaces section (Desktop on Linux beta, Desktop in WSL, session artifacts); CC error messages reference: first-party runtime error catalog map with the artifact, launcher and transcript-saving entries.
+
+- Software factory landscape: added Uber's PortCon deck (five named feedback loops, review rules marked beta, UberBench method) beside the Uber cost bullet, as company claims read from the slides only (N270).
+
+- Redis Iris analysis: added a capabilities and release-state table for the six services in the vendor's next-chapter post (GA labels from the post, beta labels confirmed in the docs), and reconciled the Context Retriever wording with the current Context Gateway name (N276).
+
+- Environment variables reference: added eight variables named by the CLI surface and error reference pages, each checked against the vendor environment-variables page: the corporate launcher (`CLAUDE_CODE_PROCESS_WRAPPER`), the shell-command prefix, three session-saving switches and the inherited child-session marker, and a new Artifacts table with the three artifact switches (N277).
+
+- OpenWorker analysis: added the DeepLearning.AI short course that teaches the Harness SDK (tool loop, guardrails on tool calls and results, memory), read through a Wayback Machine capture made on 2026-12-11 because the live page refuses every fetcher; pointer added from the harness-patterns analysis (N278).
+
+- Business and API integrations: added a dated note on HashiCorp's HCSEC-2026-64 bulletin under the infrastructure table. HCP Terraform services are suspended (the Terraform MCP server's workspace tools depend on them), the server is not on the bulletin's verified-release list, and HashiCorp advises pausing automated upgrades. This corrects N273's "no agent angle" (N279).
+
+- Copilot CLI, OpenCode, Codex CLI and Gemini CLI analyses: current default model, releases, star counts and repository URLs; OpenCode config section notes the V2 key renames (N282).
+
+- Plan 0023: N271 (OpenAI and Mazda, Astra) and N275 (Dirk Molitor's video) now wait on `agentic-cax-gauge` issue 158, where they were routed; new rows N290 (dependency review for the `gha-*` repos, owner-gated), N291 (DeepLearning.AI course listing as a recurring source), N292 (`/doctor` and the release-channel endpoints) and N293 (auto mode's blocked-action prompt keys).
+
+- `openworker-analysis.md` § DeepLearning.AI course: summary of the lesson *Build an agent by wrapping an
+  LLM with a harness* (loop steps, what the harness includes, the course's timing claim, the case for an
+  SDK, the Practice Build), cited by Wayback capture (N299).
+
+- `github-copilot-cloud-agent-analysis.md`: the Copilot app automations page is now read in full (local and cloud
+  automations, credit limits for cloud only); the outcome-learning changelog entry is marked as cited by title only (N301).
+
+### Fixed
+
+- `CC-session-cost-analysis.md`: the `cleanupPeriodDays` default, minimum and `0` behaviour now cite the settings reference entry that states them, and `CLAUDE_CODE_SKIP_PROMPT_HISTORY` cites the environment variables page (N289).
+
+- Help Center pilot (Connectors, Claude Code; 40 articles): corrected auto-connect plans and labels and sensitivity-label blocking (`CC-cowork-plugins-enterprise-analysis.md`), Microsoft 365 write tools (`CC-office-worker-workflows.md`), and the Enterprise seat sign-in row and wrap-up allowance title (`CC-session-cost-analysis.md`) (N295).
+
 ## [0.36.0] - 2026-12-11
 
 - docs(scraping): the scraping landscape gets a "Web archives as a fallback source" section covering Wayback Machine (CDX, Availability, Save Page Now), Arquivo.pt, Common Crawl and archive.today, with limits, site-owner controls and what is unverified; backs polyfetch-scrape#332.
