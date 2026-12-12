@@ -3,7 +3,7 @@ title: CC Models Reference
 source: https://platform.claude.com/docs/en/about-claude/models/overview
 purpose: Descriptive reference for Claude Code's primary agentic model, the 5.x lifecycle and the per-model pricing table; the model facts behind CC-model-provider-configuration.md, which owns provider facts.
 created: 2026-06-14
-updated: 2026-11-26
+updated: 2026-12-11
 status: reference
 ---
 
@@ -35,15 +35,16 @@ CC-relevant caveats ([source][fable5-intro]):
 
 ## Claude 5.x lifecycle, defaults and Fable 5.2 breaking changes
 
-Documented on the per-model overview pages, the Fable 5.2 migration guide and the model-deprecations page, all read 2026-11-23 ([Fable 5.2][fable52-overview], [Opus 5.5][opus55-overview], [Sonnet 5.5][sonnet55-overview], [migration guide][fable52-migration], [deprecations][deprecations]). All three models list a 1M-token context window, 128K max output and a Jun 2026 knowledge cutoff.
+Documented on the per-model overview pages, the Fable 5.2 migration guide and the model-deprecations page, all read 2026-11-23 ([Fable 5.2][fable52-overview], [Opus 5.5][opus55-overview], [Sonnet 5.5][sonnet55-overview], [migration guide][fable52-migration], [deprecations][deprecations]). All three models list a 1M-token context window, 128K max output and a Jun 2026 knowledge cutoff. The Haiku 5.5 row comes from its [overview page][haiku55-overview] and the deprecations page, read 2026-12-11; the overview page also lists a 1M-token window and 128K max output.
 
 | Model | Released | Retirement | Default effort | Thinking | Batch output (beta) |
 | --- | --- | --- | --- | --- | --- |
 | Claude Fable 5.2 (`claude-fable-5-2`) | 2026-11-09 | not sooner than 2027-11-09 | high | adaptive, always on | not listed on its page |
 | Claude Opus 5.5 (`claude-opus-5-5`) | 2026-09-22 | not sooner than 2027-09-22 | medium | adaptive, always on | 300K tokens |
 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 2026-09-28 | not sooner than 2027-09-28 | high | adaptive; lowest setting `between_tools` (no up-front thinking), usable at high effort or below | 300K tokens |
+| Claude Haiku 5.5 (`claude-haiku-5-5`) | 2026-10-07 | not sooner than 2027-10-07 | medium | adaptive, on by default | 300K tokens |
 
-- **300K batch output** needs the `output-300k-2026-03-24` beta header on the Message Batches API; the Opus 5.5 and Sonnet 5.5 pages both state it.
+- **300K batch output** needs the `output-300k-2026-03-24` beta header on the Message Batches API; the Opus 5.5, Sonnet 5.5 and Haiku 5.5 pages state it.
 - **Cache minimum**: 512 tokens on Opus 5.5 and Sonnet 5.5 (their pages), and on Fable 5.2 and Mythos 5.2 per the [caching docs][caching-docs] (see [CC-prompt-caching-behavior.md](../context-memory/CC-prompt-caching-behavior.md#minimum-cacheable-prefix)).
 - **Fable 5.2 pricing re-read**: the overview page matches the [pricing table below](#model-pricing-current-lineup). Batch is $4 / $20 and fast mode (up to 2.5x token generation speed, per the announcement) is $16 / $80 per MTok (what's-new page, 2026-11-23). Opus 5.5 and Sonnet 5.5 rows also match their pages.
 - **Data retention**: Fable 5.2 and Mythos 5.2 require 30-day retention and are not available under zero data retention unless Anthropic expressly authorizes it; on the Claude API a request from an org or workspace without 30-day retention returns a 400. Priority Tier is not supported on either.
@@ -103,7 +104,7 @@ Moved 2026-11-23: provider facts (endpoints, auth, free tiers, which models each
 - [Anthropic — Introducing Claude Fable 5 & Mythos 5][fable5-intro]
 - [Anthropic — Introducing Claude Fable 5.2 & Mythos 5.2][fable52-intro]
 - [Anthropic — Models Overview][models-overview]
-- [Anthropic — Claude Fable 5.2 overview][fable52-overview], [Opus 5.5 overview][opus55-overview], [Sonnet 5.5 overview][sonnet55-overview], [Fable 5.2 migration guide][fable52-migration] and [Model deprecations][deprecations] (read 2026-11-23)
+- [Anthropic — Claude Fable 5.2 overview][fable52-overview], [Opus 5.5 overview][opus55-overview], [Sonnet 5.5 overview][sonnet55-overview], [Haiku 5.5 overview][haiku55-overview] (read 2026-12-11), [Fable 5.2 migration guide][fable52-migration] and [Model deprecations][deprecations] (read 2026-11-23)
 - [Anthropic — Pricing][models-pricing]
 - [Claude Code CHANGELOG.md][changelog] — `v2.1.321` adds `claude-fable-5-2` as the default Fable model
 - [Anthropic PBC — Form S-1/A (SEC EDGAR, filed 2026-11-10)][s1a] — multi-chip compute approach, fungible compute pool
@@ -115,6 +116,7 @@ Moved 2026-11-23: provider facts (endpoints, auth, free tiers, which models each
 [fable52-overview]: https://platform.claude.com/docs/en/models/fable-5-2/overview
 [opus55-overview]: https://platform.claude.com/docs/en/models/opus-5-5/overview
 [sonnet55-overview]: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
+[haiku55-overview]: https://platform.claude.com/docs/en/models/haiku-5-5/overview
 [fable52-migration]: https://platform.claude.com/docs/en/models/fable-5-2/migration-guide
 [deprecations]: https://platform.claude.com/docs/en/about-claude/model-deprecations
 [caching-docs]: https://platform.claude.com/docs/en/build-with-claude/prompt-caching

@@ -149,6 +149,28 @@ jobs:
 
 ([source][cc-gha-docs])
 
+### Security Review: `/security-review` and Its GitHub Action
+
+The Help Center (read 2026-12-11) describes two ways to run Claude's security review: the
+`/security-review` command for an on-demand check in a session, and a GitHub Action that reviews each
+new pull request, filters likely false positives and posts inline comments. It lists Pro, Max and
+Ultra plans and pay-as-you-go Console accounts ([automated security reviews][hc-security-review]).
+The Action is [anthropics/claude-code-security-review][security-review-action] (MIT; its latest commit
+on `main` is dated 2026-02-11). Its README, read 2026-12-11:
+
+- needs a `claude-api-key` input enabled for both the Claude API and Claude Code;
+- defaults `claude-model` to `claude-opus-4-1-20250805`, which the [model deprecations page][deprecations] lists as
+  retired on 2026-08-05; setting the model input yourself is our suggestion, not the README's;
+- takes `exclude-directories` (a comma-separated list) plus `false-positive-filtering-instructions`
+  and `custom-security-scan-instructions` (each a path to a text file), and outputs `findings-count` and
+  `results-file`;
+- states that the Action is not hardened against prompt injection and should review only trusted
+  PRs, and recommends requiring approval before workflows run for external contributors.
+
+To change the command itself, the README says to copy its `security-review.md` into the project's
+`.claude/commands/` and edit it. See also
+[Code Review](#managed-code-review-separate-from-the-action).
+
 ## Workflow Patterns from Community
 
 ### PR Description Generation
@@ -649,6 +671,8 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 [cc-vertex]: https://code.claude.com/docs/en/google-vertex-ai
 [cc-foundry]: https://code.claude.com/docs/en/microsoft-foundry
 [gh-discussion-578]: https://github.com/anthropics/claude-code-action/discussions/578
+[hc-security-review]: https://support.claude.com/en/articles/11932705-automated-security-reviews-in-claude-code
+[security-review-action]: https://github.com/anthropics/claude-code-security-review
 [dev-to-pr]: https://dev.to/myougatheaxo/automate-your-entire-pr-workflow-with-claude-code-description-review-tests-1i41
 [gh-larger-runners]: https://docs.github.com/en/actions/concepts/runners/larger-runners
 [gh-runner-pricing]: https://docs.github.com/en/billing/reference/actions-runner-pricing
@@ -667,3 +691,4 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 [axiotree]: https://github.com/marketplace/actions/ai-issue-resolver-ai-generated-pr-updates
 [gha-issue-triage]: https://github.com/qte77/gha-issue-triage
 [gha-biorxiv]: https://github.com/qte77/gha-biorxiv-stats-action
+[deprecations]: https://platform.claude.com/docs/en/about-claude/model-deprecations
