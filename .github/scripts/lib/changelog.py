@@ -278,22 +278,41 @@ def classify_versions(
     return results
 
 
+# Reason: the release-channel endpoints are undocumented (CC-version-pinning-resilience.md),
+# so their body is untrusted. Only a bare N.N.N string may reach the report or PR body.
+_CHANNEL_VERSION_RE = re.compile(r"[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,6}")
+
+
+def parse_channel_version(text: str) -> str | None:
+    """Return the bare version a release-channel endpoint served, or None if it is anything else."""
+    candidate = text.strip()
+    return candidate if _CHANNEL_VERSION_RE.fullmatch(candidate) else None
+
+
 def render_changelog_report(
     results: list[VersionCoverage],
     last_scanned: str,
     updated_by_version: dict[str, str] | None = None,
+    channels: dict[str, str | None] | None = None,
 ) -> tuple[str, bool]:
     """Render the markdown report; returns ``(report_text, has_uncovered)``.
 
     ``updated_by_version`` (optional) maps a version string to its releases.atom
     ``<updated>`` timestamp (issue #410) — when a version has a known date, the
     version heading is annotated with it; CHANGELOG.md has no dates of its own.
+    ``channels`` (optional, N298) maps ``latest``/``stable`` to the version each
+    release channel served on this run, or None when it was unavailable; it
+    adds one line and never affects ``has_uncovered``.
     """
     lines: list[str] = [
         "## Changelog Monitor Report", "",
         f"Last scanned version: **{last_scanned}**",
         f"New versions detected: **{len(results)}**", "",
     ]
+    if channels is not None:
+        latest = channels.get("latest") or "unavailable"
+        stable = channels.get("stable") or "unavailable"
+        lines += [f"Release channels: latest **{latest}**, stable **{stable}**", ""]
     if not results:
         lines.append("No new versions found beyond the scanned range. Nothing to review.")
         return "\n".join(lines).rstrip("\n"), False
