@@ -196,9 +196,9 @@ read. The page:
 - connects the chatbot to two of the reference servers from Anthropic's MCP team (filesystem, and
   fetch, which returns web pages as markdown), sets up Claude Desktop to use the same servers, and
   deploys the server remotely;
-- closes with a look ahead at MCP's roadmap, including multi-agent setups, a registry, server
+- also covers MCP's roadmap, including multi-agent setups, a registry, server
   discovery and auth;
-- expects Python and a basic grasp of prompting and building LLM applications.
+- says it helps to know Python and the basics of LLM prompting and application development.
 
 Our reading: an introduction to MCP's client-server plumbing, not to the connectors this doc lists;
 the page doesn't say how far the code goes beyond one chatbot.

@@ -81,7 +81,8 @@ the dropped label is an absence on the current pages). For the Cowork product an
 
 ### DeepLearning.AI course: Building toward Computer Use with Anthropic
 
-DeepLearning.AI's short course *Building toward Computer Use with Anthropic* is listed as beginner
+DeepLearning.AI's short course *Building toward Computer Use with Anthropic* (a third-party course,
+taught by Anthropic staff) is listed as beginner
 level, 1h47m, with 9 video lessons, 5 code examples and a graded quiz (as listed on 2026-12-12; the
 page shows "Updated Jul 17, 2026"). It is taught by Colt Steele, Anthropic's Head of Curriculum. We
 read the course page through a Wayback Machine capture we made on 2026-12-12

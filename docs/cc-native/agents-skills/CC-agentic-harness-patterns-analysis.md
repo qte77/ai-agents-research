@@ -390,7 +390,7 @@ we made on 2026-12-12 ([capture][dlai-cc-capture]); the lessons were not read. T
 - on integrations, covers Claude Code's GitHub integration, from issues through to merged pull
   requests, and MCP servers for Figma (importing a design) and Playwright (driving a browser and
   taking screenshots to refine a UI);
-- expects learners to know Python and Git.
+- recommends familiarity with Python and Git.
 
 Our reading: an Anthropic-led walkthrough of workflow habits this doc tracks as patterns; the
 syllabus does not show how deep each lesson goes.
