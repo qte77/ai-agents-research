@@ -54,7 +54,8 @@ Google Workspace (Calendar, Drive, Gmail), Docusign, Apollo, Clay, Outreach, Sim
   context. The article recommends a mode per situation: Always available for fewer than 10 connectors
   that are all used often, or for one connector that must work every time; Auto for 10–30 tools with
   mixed use; On demand or Auto for 30+ tools or several connectors; On demand when conversations hit
-  length limits (re-checked 2026-12-11; [tool access][tool-access]). Permissions are separate (below).
+  length limits. Its description of On demand also names libraries of 10 or more connectors
+  (re-checked 2026-12-11; [tool access][tool-access]). Permissions are separate (below).
 - **Write-tool approvals (Team and Enterprise).** An owner setting for "Always allow" on connector
   tools is off by default; while off, write-capable tools need approval per task, and read-only tools
   skip it only if the connector annotates them as read-only, which most custom connectors do not

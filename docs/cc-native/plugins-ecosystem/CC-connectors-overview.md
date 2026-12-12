@@ -53,7 +53,9 @@ article marks the feature as beta ([file transfers][file-transfers]):
   directions are off until an Owner or Primary Owner turns on uploads, downloads or both under
   Organization settings > Connectors. Organizations that can't use it include those using HIPAA settings, zero data retention,
   customer-managed encryption keys, Access Transparency, an IP allowlist, a default workspace that
-  keeps data outside the US, or a FERPA setup, and Claude for Teachers accounts.
+  keeps data outside the US, or a FERPA setup, and Claude for Teachers accounts. On Team and
+  Enterprise, using it in chats also needs Chat and Cowork unified (Organization settings > Capabilities). With the Compliance API
+  on (Enterprise), sent files usually appear in its activity feed; saved files may not.
 - **Surfaces:** chats in the new Claude experience on the web, Claude Desktop, iOS and Android, and Claude Code in the terminal,
   in VS Code and on the web. Not in Incognito chats, scheduled tasks or Claude Code sessions started
   with Remote Control.

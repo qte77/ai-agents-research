@@ -159,7 +159,7 @@ The Action is [anthropics/claude-code-security-review][security-review-action] (
 on `main` is dated 2026-02-11). Its README, read 2026-12-11:
 
 - needs a `claude-api-key` input enabled for both the Claude API and Claude Code;
-- defaults `claude-model` to `claude-opus-4-1-20250805`, which the model-deprecations page lists as
+- defaults `claude-model` to `claude-opus-4-1-20250805`, which the [model deprecations page][deprecations] lists as
   retired on 2026-08-05; setting the model input yourself is our suggestion, not the README's;
 - takes `exclude-directories` (a comma-separated list) plus `false-positive-filtering-instructions`
   and `custom-security-scan-instructions` (each a path to a text file), and outputs `findings-count` and
@@ -168,7 +168,7 @@ on `main` is dated 2026-02-11). Its README, read 2026-12-11:
   PRs, and recommends requiring approval before workflows run for external contributors.
 
 To change the command itself, the README says to copy its `security-review.md` into the project's
-`.claude/commands/` and edit it. The managed alternative is
+`.claude/commands/` and edit it. See also
 [Code Review](#managed-code-review-separate-from-the-action).
 
 ## Workflow Patterns from Community
@@ -691,3 +691,4 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 [axiotree]: https://github.com/marketplace/actions/ai-issue-resolver-ai-generated-pr-updates
 [gha-issue-triage]: https://github.com/qte77/gha-issue-triage
 [gha-biorxiv]: https://github.com/qte77/gha-biorxiv-stats-action
+[deprecations]: https://platform.claude.com/docs/en/about-claude/model-deprecations
