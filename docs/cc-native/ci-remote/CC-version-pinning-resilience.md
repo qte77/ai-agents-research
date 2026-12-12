@@ -79,8 +79,8 @@ two endpoints, so they may change without notice (the page's apt, rpm and apk re
 `downloads.claude.ai/claude-code/` do have documented `stable` and `latest` paths). Reading one to record which version a channel points
 at before pinning it is our suggestion, not a documented use. Our weekly
 [changelog monitor](../../../.github/workflows/cc-changelog-monitor.yaml) records what both endpoints
-serve on each run, as one line in its report and in the run's step summary; a body that isn't a bare
-version shows as unavailable.
+serve on each run, as one line in the run's step summary (kept as long as the run is) and in its report,
+which is only kept when the run opens a triage PR; a body that isn't a bare version shows as unavailable.
 
 ## Docker / Container Setup
 
