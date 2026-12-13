@@ -19,7 +19,7 @@ Standalone analyses of coding agents and orchestration tools beyond Claude Code.
 |---|---|---|---|
 | [goose-analysis.md](agents/goose-analysis.md) | Goose (AAIF; MCP co-creator, reference impl) | Yes | Yes (Apache-2.0) |
 | [feynman-analysis.md](agents/feynman-analysis.md) | Companion AI Feynman (research agent, multi-agent investigation) | Yes | Yes (MIT) |
-| [hermes-agent-analysis.md](agents/hermes-agent-analysis.md) | Nous Research Hermes (self-improving, multi-platform, 43K stars) | Yes | Yes (MIT) |
+| [hermes-agent-analysis.md](agents/hermes-agent-analysis.md) | Nous Research Hermes (self-improving, multi-platform, 271K stars) | Yes | Yes (MIT) |
 | [rowboat-analysis.md](agents/rowboat-analysis.md) | Rowboat (AI coworker, knowledge graph from comms) | No | Yes (Apache-2.0) |
 | [github-copilot-cli-analysis.md](agents/github-copilot-cli-analysis.md) | GitHub Copilot CLI (terminal agent, same harness as Copilot coding agent) | Yes | No (proprietary) |
 | [github-copilot-cloud-agent-analysis.md](agents/github-copilot-cloud-agent-analysis.md) | GitHub Copilot on github.com: cloud agent, automations (schedule/issue/PR triggers), MCP config (GitHub + Playwright MCP by default), AGENTS.md/CLAUDE.md instructions, automatic code review | No (hosted) | No (proprietary) |
