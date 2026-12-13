@@ -28,8 +28,8 @@ definition first; if one exists, link it, and if not, add the term here with its
 | Term | Expansion | Owner |
 |---|---|---|
 | Agent loop, turn | — | [agentic-engineering-disciplines-landscape.md § Harness building blocks][harness-blocks] |
-| Framework, harness, runtime, builder (kinds of agent product) | — | [agentic-engineering-disciplines-landscape.md § Framework, harness, runtime and builder][agent-kinds] |
 | Tool calling, tool use, function calling | — | [same section][harness-blocks] |
+| Framework, harness, runtime, builder (kinds of agent product) | — | [agentic-engineering-disciplines-landscape.md § Framework, harness, runtime and builder][agent-kinds] |
 | Context management, compaction | — | [CC-agentic-harness-patterns-analysis.md § Category 1: Memory and Context][harness-context] |
 | Checkpointing, resume | — | [workflow-frameworks-landscape.md § Checkpoint and resume matrix][checkpoint] |
 | Permission modes | — | [CC-permissions-bypass-analysis.md § The Six Permission Modes][perm-modes] (Claude Code) |
