@@ -3,7 +3,7 @@ title: Google Antigravity Analysis
 source: https://antigravity.google/
 purpose: Analysis of Google Antigravity as an agent-first IDE and agentic development platform announced at Google I/O 2026.
 created: 2026-06-16
-updated: 2026-12-08
+updated: 2026-12-13
 status: assess
 ---
 
@@ -52,6 +52,21 @@ reconciliation: [gemini-cli-analysis.md](gemini-cli-analysis.md).
 Not verified: free-tier quota amounts (the install docs list Free, Pro and Ultra plans without
 numbers) and any end date for Code Assist Standard/Enterprise Gemini CLI access.
 
+## Remote agents, Automations, `/swarm`, `/learn` and Gemini 4 Neon (first-party docs, read 2026-12-13)
+
+Documented at antigravity.google; the pages carry no dates except the blog post. Browser subagent: see [How It Works](#how-it-works).
+
+| Feature | Documented | Source |
+|---|---|---|
+| Remote agents | Sessions and tools run in a Google-managed cloud environment, so tasks keep running after the browser is closed or the laptop sleeps. Google AI Pro and Ultra subscribers on a personal Google Account only; not the free plan, Google AI Plus or Workspace/Cloud business accounts. Rolling out gradually, so eligible users may not have it yet. A built-in cloud browser agent opens pages, interacts with running apps and checks visual changes | [remote agents][ag-remote] |
+| `/swarm` | In a remote conversation, splits a task across parallel agents that work on a shared message board in the cloud environment. The Neon post shows `/swarm` scaffolding a browser-run two-player game | [remote agents][ag-remote], [Neon post][ag-neon] |
+| Automations | Recurring prompts on a schedule, run remotely while the local machine is off; managed in the Automations area, or run `/automation` and the agent proposes the schedule and prompt | [remote agents][ag-remote] |
+| `/learn` | Captures a lesson from a session (a correction, a repeated constraint, a working setup) as a rule or skill. Writes a `learning_proposal.md` artifact first and edits files only after explicit approval. Workspace scope: `.agents/skills/<name>/` for skills; global scope: `~/.gemini/config/skills/<name>/` | [learn][ag-learn] |
+| Gemini 4 Neon | Posted 2026-11-18: sits between Gemini 4 Carbon (deep, long-horizon work) and Gemini 4 Hydrogen (fast everyday execution), with four thinking levels from Low to Extra High. For paid Google AI Pro and Ultra subscribers (enterprises via Gemini for business), in the desktop app, the CLI and IDE extensions | [Neon post][ag-neon] |
+| Orchestrator (Neon) | A mode within one session: Neon plans and handles architecture and hard reasoning, Hydrogen executes routine edits, package updates and test runs, and hands the task back to Neon if it gets stuck. A two-model planner/executor pair, not a general model router | [Neon post][ag-neon] |
+
+The Gemini model names in [How It Works](#how-it-works) predate Neon and were not rechecked. The I/O blog already lists scheduled background tasks; Automations are the documented remote form. `/goal` is covered in [Goal Loop](#goal-loop).
+
 ## Adoption Decision
 
 **Assess** — Antigravity was in public preview at the last first-party check, and pricing finalisation is unverified. The multi-agent orchestration, artifact-first workflow, and Browser Subagent are meaningfully differentiated from single-agent IDEs. However, several factors warrant caution:
@@ -97,6 +112,7 @@ execution loop ([hooks][goal-ag-hooks]).
 | [FOSS Force — Gemini CLI sunset][fossforce] | Open-source context, Gemini CLI deprecation, proprietary concerns |
 | [GitHub Discussion #27274][gcli-discussion] | Maintainer announcement of the Gemini CLI replacement (2026-05-19) |
 | [Antigravity CLI docs][agy-start] | Install, auth, resume, sandbox, headless, migration (2026-11-18) |
+| [Remote agents][ag-remote], [`/learn`][ag-learn], [Gemini 4 Neon post][ag-neon] | `/swarm`, Automations, remote and cloud browser agents, `/learn`, Neon and Orchestrator (read 2026-12-13) |
 | [antigravity.google][antigravity] | Official product page (minimal content; JavaScript-rendered, 2026-06-16) |
 
 [io-2026-blog]: https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/
@@ -117,3 +133,6 @@ execution loop ([hooks][goal-ag-hooks]).
 [goal-ag-goal]: https://antigravity.google/docs/commands/goal/
 [goal-ag-hooks]: https://antigravity.google/docs/hooks
 [agyfast]: https://github.com/INK-Q/agy-fast
+[ag-remote]: https://antigravity.google/docs/remote-agents/
+[ag-learn]: https://antigravity.google/docs/commands/learn/
+[ag-neon]: https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/
