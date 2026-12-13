@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 Catalog of agent frameworks and supporting infrastructure beyond Claude Code. Restored from `docs/archive/landscape-agent-frameworks-infrastructure.md` (archived 2026-04-23), distilled to durable facts and first-party links; project-specific integration boilerplate was dropped. Tool/version facts are a **February–March 2026 snapshot** unless noted — verify before relying. Where a tool already has a dedicated analysis in `docs/non-cc/`, it is cross-linked rather than duplicated.
@@ -24,6 +24,13 @@ Catalog of agent frameworks and supporting infrastructure beyond Claude Code. Re
 - [Google ADK](https://github.com/google/adk-python) — LLM/Workflow/Custom agents with built-in eval + MCP; deploys to Vertex AI Agent Engine (Apr 2025; now Agent Runtime on Gemini Enterprise Agent Platform, renamed 2026-04-22 — see [google-cloud-agent-stack-analysis.md](../agents/google-cloud-agent-stack-analysis.md)).
 - [AWS Agent Squad](https://github.com/awslabs/agent-squad) — intent-classification query routing across agents, Python + TypeScript.
 - [Strands Agents (AWS)][strands-site] — AWS's open-source, model-driven agent SDK for Python and TypeScript (Apache-2.0, from the repo's `LICENSE.APACHE`; 9.2k★, `gh api` 2026-11-11). It runs in your own process with no hosted control plane. Its README lists "First-class support for Amazon Bedrock, Anthropic, OpenAI, and Gemini", plus more providers, and says "MCP, streaming, multi-agent patterns, and structured output are all built in". The docs also cover A2A and the agents-as-tools, swarm, graph and workflow patterns. The Python and TypeScript SDKs now share one monorepo, [`strands-agents/harness-sdk`][strands-repo]. It is the original `sdk-python` repo renamed (same 2025-05-14 creation date; references were switched in PR #2618, merged 2026-06-05), and `sdk-typescript` is archived. Latest releases are python v1.64.0 and typescript v1.24.0 (2026-11-04). Since 2026-09-21 it also ships **Strands harness**, a fully assembled general-purpose agent you run locally or deploy. Its [launch post][strands-harness-blog] claims, self-reported, that it "costs 28% less" than other harnesses with the same Claude or GPT models across six benchmarks, and that with Fable 5 it "cost 77% less than Claude Code" and scored higher on Terminal-Bench 2.1. Around the SDK: a separate [Strands Evals][strands-evals] framework; Amazon Bedrock AgentCore as one deployment target (AWS's own AgentCore page: "Build with any framework, any model"); a Strands plugin for Claude Code, Codex and Cursor; and the experimental Strands Labs org, which ships [Strands Decider](../reference/system-1-decision-models-landscape.md) among other projects. Agent-User Interaction Protocol (AG-UI) support is a community-tier, Python-only docs page (CopilotKit), not a core feature.
+- [PraisonAI][praisonai-gh] — Python multi-agent framework with sibling packages for bots, a terminal coding agent, an MCP server and
+  fine-tuning (MIT per the LICENSE file; 10,259★, v4.9.0 on 2026-12-10, `gh api` read 2026-12-13; created 2024-03-19). Documented in the
+  README: multi-agent patterns (handoffs, route, parallel, loop), memory and RAG, tools and MCP, and a bot gateway for Telegram, Discord,
+  Slack and WhatsApp. The README's headline calls it "AI agents that run on your own computers, even fully offline"; that is the vendor's
+  own positioning. The mechanism it documents is running a local model through Ollama with no API key, after which prompts and answers
+  stay on the machine; the quick start's default path uses a cloud provider key. It also says PraisonAI sends no telemetry unless turned
+  on (vendor statement, not tested here). The README's own figures (9.3K stars, 2M+ downloads) lag the API count and are not repeated.
 - [Swarms](https://github.com/kyegomez/swarms) — enterprise swarm orchestration (hierarchical/parallel/graph), Apache-2.0.
 - [Fetch.ai uAgents](https://github.com/fetchai/uAgents) — blockchain-integrated autonomous agents with on-chain payments (Agentverse).
 - [DeerFlow (ByteDance)](https://github.com/bytedance/deer-flow) — LangGraph super-agent harness with Markdown skills + sandboxed execution. Full analysis: [deerflow-analysis.md](../orchestrators/deerflow-analysis.md).
@@ -64,7 +71,7 @@ and the gateway. It is a read-only mirror of `packages/hermes-adapter` in Runtyp
 2026-09-28). Content capture is off by default (IDs, model names, token usage, timings and status only),
 and `RUNTYPE_OTEL_ENDPOINT` points it at any OTLP/HTTP traces URL. Its README states the limits: a trace
 covers one turn, not a whole session; auxiliary model calls and subagent internals are excluded; and on
-Hermes v0.21.4 (as observed at the time; latest is v0.23.4, 2026-11-24) a terminal provider error can hold a turn's trace until process exit (5-second flush
+Hermes v0.21.4 (as observed at the time; latest is v1.0.3, 2026-12-12) a terminal provider error can hold a turn's trace until process exit (5-second flush
 budget, leftovers dropped). [`persona`][runtype-persona] (249★, pushed 2026-09-28) is a VanillaJS AI chat
 widget (`@runtypelabs/persona`) with [WebMCP](../agents/browser-agents-landscape.md#webmcp) page tools, tool-call visualization and approval gates for any
 SSE backend. It is a UI layer rather than a harness, so it is not scored.
@@ -617,6 +624,7 @@ Strands Agents entry (§1) — first-party sources read 2026-11-11:
 | [`huggingface/speech-to-speech` repo][hf-s2s] | Licence, stars, release, default pipeline, OpenAI Realtime protocol claim (README, read 2026-12-04) |
 | [Self-evolving memory failure modes][selfevo-paper] | arXiv abstract page, read 2026-12-04 |
 | [Pydantic AI realtime docs][pai-rt] | Realtime speech-to-speech support: one persistent connection, same tools and dependencies as text agents; no GA or beta status read, read 2026-12-03 |
+| [MervinPraison/PraisonAI][praisonai-gh] | README (offline Ollama section, packages, multi-agent patterns, telemetry statement), LICENSE (MIT), release and stars via `gh api`; first-party, read 2026-12-13 |
 | [kagent-dev/kagent][kagent-gh] · [kagent blog][kagent-blog] | README, licence, release, CNCF Sandbox status (read 2026-12-04) |
 
 Runtype entry (§1) — first-party pages read 2026-09-24:
@@ -896,3 +904,4 @@ DeepLearning.AI guardrails course (§8), read 2026-12-12:
 [hf-s2s]: https://github.com/huggingface/speech-to-speech
 [selfevo-paper]: https://arxiv.org/abs/2611.39847
 [dlai-guardrails-capture]: https://web.archive.org/web/20261212163325/https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails
+[praisonai-gh]: https://github.com/MervinPraison/PraisonAI

@@ -2,7 +2,7 @@
 title: Glossary and concept owners
 purpose: Where each recurring term and abbreviation is defined in this corpus, so a doc links its owner instead of defining it again.
 created: 2026-11-21
-updated: 2026-12-11
+updated: 2026-12-13
 status: reference
 ---
 
@@ -29,6 +29,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 |---|---|---|
 | Agent loop, turn | — | [agentic-engineering-disciplines-landscape.md § Harness building blocks][harness-blocks] |
 | Tool calling, tool use, function calling | — | [same section][harness-blocks] |
+| Framework, harness, runtime, builder (kinds of agent product) | — | [agentic-engineering-disciplines-landscape.md § Framework, harness, runtime and builder][agent-kinds] |
 | Context management, compaction | — | [CC-agentic-harness-patterns-analysis.md § Category 1: Memory and Context][harness-context] |
 | Checkpointing, resume | — | [workflow-frameworks-landscape.md § Checkpoint and resume matrix][checkpoint] |
 | Permission modes | — | [CC-permissions-bypass-analysis.md § The Six Permission Modes][perm-modes] (Claude Code) |
@@ -138,6 +139,7 @@ This page cites only corpus docs; each owner section carries its own sources.
 [rlvr]: sdlc-lcm/agent-evaluation-metrics-landscape.md#verifiable-rewards-rlvr
 [rsi]: non-cc/reference/weco-aide-recursive-self-improvement-analysis.md
 [harness-blocks]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#harness-building-blocks
+[agent-kinds]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#framework-harness-runtime-and-builder
 [harness-context]: cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#category-1-memory-and-context-5-patterns
 [checkpoint]: non-cc/frameworks/workflow-frameworks-landscape.md#checkpoint-and-resume-matrix
 [otel]: non-cc/protocols/agent-observability-methods-analysis.md#3-opentelemetry-standard-implementation-pattern

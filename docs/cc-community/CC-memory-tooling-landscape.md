@@ -3,7 +3,7 @@ title: CC Memory Tooling Landscape
 purpose: Persistent cross-session memory tools for Claude Code (ByteRover, Claude-Mem, MemPalace, MemSearch, Roampal Core), cross-agent and procedural memory tools, and second-brain vault tools.
 status: research
 created: 2026-06-14
-updated: 2026-12-08
+updated: 2026-12-13
 ---
 
 Persistent-memory tools for Claude Code. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). For non-CC memory *infrastructure* (Mem0, Zep/Graphiti, Cognee, LangMem, A-MEM), see [agent-frameworks-infrastructure-landscape.md § Agent Memory Infrastructure](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure). CC's native memory: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md).
@@ -264,7 +264,7 @@ Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-
 
 ## deja-vu (vshulcz)
 
-**Repo**: [vshulcz/deja-vu][deja-vu] | **Stars**: 1.7K (checked 2026-11-26) | **License**: MIT | **Version**: v0.25.1 (2026-11-24)
+**Repo**: [vshulcz/deja-vu][deja-vu] | **Stars**: 1.8K (1,833; read 2026-12-13) | **License**: MIT | **Version**: v0.25.6 (2026-12-12)
 
 Local memory index built from session history already on disk — "one memory shared by Claude Code, Codex, Cursor, Copilot CLI, OpenClaw and 29 more coding agents... including months of sessions from before you installed it" ([README][deja-vu]). A single Go binary; no LLM or embeddings required for core retrieval (optional semantic recall via local Ollama or OpenAI endpoints).
 

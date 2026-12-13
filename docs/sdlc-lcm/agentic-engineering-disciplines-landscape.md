@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-12
+updated: 2026-12-13
 status: assess
 ---
 
@@ -109,6 +109,30 @@ Two terms that harness explainers use but this corpus had not defined; the other
   the call and sends the result back; with a server tool, the provider runs it
   ([Claude tool use overview][claude-tool-use], read 2026-12-03). Benchmarks are in
   [programmatic-tool-calling-analysis.md § Tool use across model kinds](../non-cc/protocols/programmatic-tool-calling-analysis.md#tool-use-across-model-kinds).
+
+### Framework, harness, runtime and builder
+
+Four kinds of agent product that are often lumped together. These are our working definitions.
+Harrison Chase's [LangChain post][lc-fhr] (2025-10-25, read 2026-12-13) separates the first three;
+the fourth is ours. Here the words name products. Elsewhere in this doc, "harness" also names the
+discipline in [§1](#1-the--engineering-ladder) and "runtime" the environment around the model.
+In this section "runtime" means hosted or durable execution.
+
+| Kind | What it is | Examples covered here |
+|---|---|---|
+| Framework | A library you write agent code with | [OpenAI Agents SDK, Google ADK, CrewAI][fw-list] |
+| Harness | The running agent loop with tools, context management and permissions that you work inside | [Codex CLI][codex-cli], [Hermes Agent][hermes], [deepagents][deepagents] |
+| Runtime | Hosted or durable execution with state, retries and scaling | [Temporal, Restate][durable], [AgentCore Runtime][agentcore], [Claude Managed Agents][cma] |
+| Builder | A no-code or low-code product for assembling agents | [Copilot Studio and Agent Builder][copilot-studio] |
+
+Where we differ: the post's runtime is about durable execution, streaming, human-in-the-loop and
+persistence; it describes its harness as "more than a framework", treats Claude Agent SDK as a step
+toward a general-purpose harness and allows that coding CLIs could count as harnesses; it has no
+builder category. It admits the lines are blurry and calls
+LangGraph "probably best described as both a runtime and a framework". Products also span kinds:
+Anthropic's [Managed Agents overview][cma] calls it a "Pre-built, configurable agent harness that
+runs in managed infrastructure" (a harness run as a runtime), and deepagents is a harness shipped as
+a library on LangGraph.
 
 ### Four rings: a simplified view
 
@@ -447,6 +471,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | Source | Content |
 |---|---|
 | [Design Council — The Double Diamond][double-diamond] · [Sutton & Barto][sutton-barto] | Four-phase, two-diamond process (read via a capture of 2026-12-09); RL textbook page (chapter text not read) |
+| [Agent Frameworks, Runtimes, and Harnesses- oh my!][lc-fhr] | LangChain's three-way split (Chase, 2025-10-25; read 2026-12-13) that the framework, harness, runtime and builder subsection compares with ours |
 | [How the agent loop works][cc-agent-loop] · [Tool use with Claude][claude-tool-use] | Anthropic docs defining a turn, the end of the loop, and client vs server tools (no page date shown; read 2026-12-03) |
 | [HarnessFlow (arXiv 2611.06254)][harnessflow] · [Meta-Harness repo][meta-harness] | Tree search over whole agent harnesses; its baseline |
 | [Shittu Olumide, four-ring diagram][rings-img] · [KDnuggets roundup][kdn-roundup] | Prompt, context, harness and loop engineering as nested rings with dates; article page not readable (HTTP 403), read 2026-11-25 |
@@ -663,3 +688,12 @@ What AI and agent credentials examine across certification bodies and platform v
 [anthropic-wwai]: https://www.anthropic.com/research/working-with-ai
 [claude-customers]: https://claude.com/customers
 [claude-zendesk-story]: https://claude.com/customers/zendesk
+[lc-fhr]: https://www.langchain.com/blog/agent-frameworks-runtimes-and-harnesses-oh-my
+[fw-list]: ../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#1-multi-agent-orchestration-frameworks
+[codex-cli]: ../non-cc/coding-agents/codex-cli-analysis.md#what-it-is
+[hermes]: ../non-cc/agents/hermes-agent-analysis.md#what-it-is
+[deepagents]: ../non-cc/frameworks/deepagents-analysis.md
+[durable]: ../non-cc/frameworks/workflow-frameworks-landscape.md#durable-execution-the-layer-the-catalog-omits
+[agentcore]: ../non-cc/agents/aws-agent-stack-analysis.md#build-and-deploy-agentcore-services
+[cma]: ../cc-native/agents-skills/CC-managed-agents-analysis.md#what-it-is
+[copilot-studio]: ../non-cc/agents/microsoft-agent-stack-analysis.md#agent-builder-copilot-studio-and-declarative-agents
