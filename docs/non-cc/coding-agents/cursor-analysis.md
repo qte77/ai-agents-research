@@ -43,13 +43,12 @@ Other `cursor.com/docs/...` links in this doc and in the
 **Cloud Agents API (documented, read 2026-12-13):** the docs page, now hosted at
 [docs.grok.com][grok-cloud-api] (`cursor.com/docs/cloud-agent/api/overview` answers 308 Permanent
 Redirect to it), says the Cloud Agents API v1 is "in public beta" and may change before general
-availability (read 2026-12-13). `POST /v1/agents` creates a Cloud Agent and enqueues its first run,
+availability. `POST /v1/agents` creates a Cloud Agent and enqueues its first run,
 returning both the agent and the run. The API accepts Basic or Bearer authentication with a user API key
 from the dashboard or a service-account key. Webhooks are on the legacy v0 API (and Project chats); v1 says they are "coming
 soon". Only the first 100,000 of the page's roughly 218,000 characters were read, so other endpoints are
 not covered here. We found no built-in ticket-status trigger on that page; a ticket-to-PR flow means
-calling `POST /v1/agents` from your own automation (our inference). The [GitHub Copilot cloud agent analysis](../agents/github-copilot-cloud-agent-analysis.md)
-documents API triggers for automations, not an agent-creation API, so it is not a like-for-like comparison.
+calling `POST /v1/agents` from your own automation (our inference).
 
 **Not confirmed:** the date of the rename; the legal vendor of Grok Build (the docs pages name none, the
 product page footer names SpaceX Super Intelligence LLC); whether Anysphere, Inc. still operates the
