@@ -3,7 +3,7 @@ title: Agent Code Analysis Landscape — SCA & DCA for AI Coding Agents
 purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in both directions (of agent code, and by agents), the tooling, the CI matrix and sandboxing as an analysis boundary.
 status: assess
 created: 2026-07-23
-updated: 2026-12-08
+updated: 2026-12-13
 ---
 
 ## What It Is
@@ -160,6 +160,17 @@ Three categories recur; each is owned by a source already here or cited below.
   report hallucinated package names in at least 5.2% of commercial-model and 21.7% of open-source-model outputs (paper-reported);
   an attacker can register such a name. garak's `packagehallucination` probe (§2) tests for it.
 - **Insecure patterns:** generated code can work yet be exploitable; see the A.S.E 2.0 findings above.
+- **Known-vulnerable dependencies (OSV.dev):** [OSV.dev][osv-dev] aggregates vulnerability databases that use the OpenSSF
+  vulnerability format and adds version analysis, so each record says which versions are affected (the project's docs site; Apache-2.0
+  per the repo's LICENSE file; 3,140 stars, read 2026-12-13). Its first-party scanner, [osv-scanner][osv-scanner] (Apache-2.0 per its
+  LICENSE file; 11,769 stars; v2.7.1 released 2026-11-09, read 2026-12-13), matches a project's dependencies against that data. The
+  [CHANGELOG][osv-changelog] lists an experimental Model Context Protocol (MCP) server, `osv-scanner experimental-mcp`, added in v2.2.4. In
+  [the source][osv-mcp-src] it registers a `scan_vulnerable_dependencies` tool (walks a directory and queries osv.dev), plus
+  `get_vulnerability_details` and `ignore_vulnerability` tools, served over stdio or a Server-Sent Events address (shipped in code,
+  labelled experimental; we did not run it). A lookup of package name and version only matches records already in the database, so
+  _our inference:_ it does not by itself flag a hallucinated package name that nobody has registered or reported; no first-party source
+  says either way. The other OSV mentions are not repeated here: SkillSpector's live OSV.dev lookup is in
+  [the vulnerability landscape][skillspector-osv], and the `scan` pass in [§ 3](#3-agents-performing-scadca-agent-as-scanner) runs osv-scanner.
 - **Hardcoded secrets and malicious packages:** the scan targets of [Semgrep Guardian][guardian-blog] in the table above.
 
 ## 2. Dynamic Analysis (DCA) — observing agent behavior at runtime
@@ -392,6 +403,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | Source | Content |
 |---|---|
 | [A.S.E 2.0 (arXiv 2611.06294)][ase2] | Repository context vs secure code; CASE-Bench |
+| [OSV.dev][osv-dev] · [osv-scanner][osv-scanner] · [CHANGELOG][osv-changelog] · [MCP source][osv-mcp-src] | Database scope and version analysis (docs site), licences (LICENSE files), stars, releases (`gh api`), `experimental-mcp` added in v2.2.4, tool names in `cmd/osv-scanner/mcp/command.go`; first-party, read 2026-12-13 |
 | [garak][garak] · [NVIDIA/garak README][garak-gh] | LLM red-team probe/detector scanner; probe families, CLI, Apache-2.0 (first-party) |
 | [microsoft/PyRIT README][pyrit] | AI red-teaming toolkit: scanner, GUI, Python framework, targets; MIT from the LICENSE file; release and archive status via the GitHub API (first-party, read 2026-12-07) |
 | [Semgrep Guardian docs][guardian] · [announcement blog][guardian-blog] | Agent-generated-code scanner; launch 2026-06-23 (first-party; rule counts unconfirmable, omitted) |
@@ -490,3 +502,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [joern-site]: https://joern.io/
 [auryn-gh]: https://github.com/FalkorDB/Auryn
 [relore-gh]: https://github.com/huggingface/relore
+[osv-dev]: https://github.com/google/osv.dev
+[osv-scanner]: https://github.com/google/osv-scanner
+[osv-changelog]: https://github.com/google/osv-scanner/blob/main/CHANGELOG.md
+[osv-mcp-src]: https://github.com/google/osv-scanner/blob/main/cmd/osv-scanner/mcp/command.go
+[skillspector-osv]: agentic-ai-vulnerability-landscape.md#nvidia-skillspector--agent-skill-security-scanner
