@@ -124,8 +124,9 @@ the fourth is ours.
 | Builder | A no-code or low-code product for assembling agents | [Copilot Studio and Agent Builder][copilot-studio] |
 
 Where we differ: the post's runtime is about durable execution, streaming, human-in-the-loop and
-persistence; it describes its harness as "more than a framework" and names Claude Agent SDK and
-coding CLIs as harnesses; it has no builder category. It admits the lines are blurry and calls
+persistence; it describes its harness as "more than a framework", treats Claude Agent SDK as a step
+toward a general-purpose harness and allows that coding CLIs could count as harnesses; it has no
+builder category. It admits the lines are blurry and calls
 LangGraph "probably best described as both a runtime and a framework". Products also span kinds:
 Anthropic's [Managed Agents overview][cma] calls it a "Pre-built, configurable agent harness that
 runs in managed infrastructure" (a harness run as a runtime), and deepagents is a harness shipped as
