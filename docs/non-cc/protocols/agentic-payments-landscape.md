@@ -2,7 +2,7 @@
 title: Agentic Payments Landscape — Machine-Native Payment Rails for Agents
 purpose: Survey of emerging agent payment protocols and rails (x402, AP2, Stripe MPP, L402, ACP, UCP, Visa and Mastercard programmes) letting agents pay for APIs or goods without a human per transaction.
 created: 2026-07-08
-updated: 2026-11-26
+updated: 2026-12-13
 status: research
 ---
 
@@ -74,6 +74,20 @@ the minimum amount is 0.50 USD") or stablecoins (USDC.e on Tempo, USDC on Solana
 x402 (USDC on Base) alongside it. The two are complementary rather than rivals in practice: the
 [mpp.dev][mpp-dev] guide says to "configure mppx directly when one route must serve native MPP and x402
 clients." This replaces this doc's earlier "not independently characterized" note.
+
+#### Example: Fly.io credit top-up (MPP over 402, approved in Link)
+
+Fly.io documents an adopter of the pattern above (changelog dated 2026-11-23, read 2026-12-13): when an org
+needs credit, an agent calls Fly's credits endpoint, Fly answers 402 with a payment request, and Stripe's
+`link-cli` turns it into a spend request that the human approves in the Link app before credit is added
+([changelog][fly-mpp], [blog][fly-door]). Amounts are fixed at $5, $10, $25, $50 or $100, the agent
+authenticates with a Fly token that can be made short-lived, and the credit is used before the card is
+charged. The settlement and approval rail is Link, Stripe's wallet; Stripe's docs
+describe [Link Agent Wallet][link-wallet] as a spend request that the customer approves, after which the agent
+gets a one-time-use credential, available to US and Canadian customers (read 2026-12-13). Fly.io's separate
+Link connector for Sprites uses the same wallet for purchases outside Fly.io: single-use virtual card capped
+at the approved amount and invalid after 12 hours, with a $500 per-request cap ([changelog][fly-link]; read 2026-12-13).
+Evidence level: documented by both vendors; no independent usage data.
 
 ### L402 (Lightning Labs)
 
@@ -231,6 +245,7 @@ above.
 | [Lightsage Agent Experience Arena — Payments][lightsage-payments] · [methodology][lightsage-payments-methodology] | Live cross-protocol payment-readiness tracker (2,369 companies on 2026-10-15; 2,370 on 2026-10-22) |
 | [AP2 v0.2.0 release][ap2-v020] | Release date and "Human Not Present" focus |
 | [Stripe: MPP][stripe-mpp] · [machine payments][stripe-machine] · [mpp.dev][mpp-dev] | MPP definition, 402 flow, payment methods, SPT minimum, MPP + x402 on one endpoint |
+| [Fly.io MPP credits][fly-mpp] · [Link wallet][fly-link] · [blog][fly-door] · [Stripe Link Agent Wallet][link-wallet] | Agent top-up over 402 approved in Link; one-time card via Sprites connector (read 2026-12-13) |
 | [L402 repo][l402-repo] · [spec][l402-spec] · [overview][l402-overview] | L402 header format, credential encoding, TLS warning, agent positioning |
 | [ucp.dev][ucp] | UCP name, licence, co-developers, built on AP2 |
 | [Shopify agent docs][shopify-agents] | UCP-compliant MCP servers, Checkout MCP, Universal Cart waitlist |
@@ -251,6 +266,10 @@ above.
 [stripe-mpp]: https://docs.stripe.com/payments/machine/mpp
 [stripe-machine]: https://docs.stripe.com/payments/machine
 [mpp-dev]: https://mpp.dev
+[fly-mpp]: https://fly.io/changelog/agents-can-buy-fly-credits-with-mpp/
+[fly-link]: https://fly.io/changelog/link-agent-wallet/
+[fly-door]: https://fly.io/blog/holding-the-door-for-agents/
+[link-wallet]: https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet
 [l402-repo]: https://github.com/lightninglabs/L402
 [l402-spec]: https://docs.lightning.engineering/the-lightning-network/l402/protocol-specification
 [l402-overview]: https://docs.lightning.engineering/the-lightning-network/l402

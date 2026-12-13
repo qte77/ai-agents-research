@@ -3,7 +3,7 @@ title: CC Sandbox Platforms Landscape
 source: https://github.com/opensandbox-group/OpenSandbox
 purpose: Comparison of external sandbox platforms for AI agent code execution — self-hosted and cloud options that complement or replace CC's built-in sandboxing.
 created: 2026-03-08
-updated: 2026-12-08
+updated: 2026-12-13
 status: research
 ---
 
@@ -30,7 +30,7 @@ environments — from self-hosted open-source to managed cloud services.
 | **SDKs** | N/A (settings config) | npm CLI | Python, JS/TS, Java/Kotlin, C#/.NET, Go | Python, JS/TS | REST API | Python, JS/TS |
 | **CC integration** | Native | npm package | Documented | Via SDK | Via API | Via SDK |
 | **License** | Proprietary (CC) | Open source | Apache 2.0 | Open source (core) | Proprietary | Closed source (legacy OSS repo archived) |
-| **Pricing** | Free (with CC) | Free | Free (self-hosted) | Per-second (BYOC available, unverified) | $0.0385/CPU-hr, $0.021875/GB-hr; warm and cold Sprites not billed for compute (checked 2026-11-26) | Usage-based |
+| **Pricing** | Free (with CC) | Free | Free (self-hosted) | Per-second (BYOC available, unverified) | $0.0385/CPU-hr, $0.021875/GB-hr; warm and cold Sprites not billed for compute (checked 2026-11-26); Free plan with 3 Sprites and $5 of usage a month (read 2026-12-13) | Usage-based |
 | **GPU support** | N/A | N/A | Via K8s | No | No (CPU-only; use Fly Machines for GPU) | Yes |
 
 ### Agent Substrate (Google, CNCF Sandbox)
@@ -129,6 +129,8 @@ maintain full filesystem state between executions:
 (awake) and cold storage $0.000027/GB-hour. The page's 4-hour Claude Code example costs
 $0.23; warm and cold Sprites are not billed for compute, and storage used is billed
 (checked 2026-11-26) ([source][sprites]).
+
+**Free plan and connectors** (Fly.io pricing page and changelog dated 2026-11-23, read 2026-12-13): the Free plan includes USD 5 of usage a month and up to 3 Machines and 3 Sprites, one user, community support, and requires a card ([pricing][sprites-pricing], [changelog][sprites-free]); the pricing page also offers USD 1 of starter credit without a card until a card is added. Once usage reaches USD 5 in a month, the org moves to Pay As You Go rather than shutting off ([changelog][sprites-free]). Sprites connectors give a Sprite access to external APIs through the Sprites API gateway, with the provider credentials kept outside the Sprite; availability varies by organization during rollout ([ecosystem][sprites-eco]). The Link connector lets an agent pay with a card the human approves in Link (described in [agentic-payments-landscape.md § Example: Fly.io credit top-up](../../non-cc/protocols/agentic-payments-landscape.md#example-flyio-credit-top-up-mpp-over-402-approved-in-link)); for it the gateway forwards only the routes for requesting and collecting a payment ([changelog][sprites-link]).
 
 **AI agent integration**: `/.sprite/llm.txt` teaches Claude how Sprites works
 (port opening, checkpoints). Pre-installed skills for self-management
@@ -322,6 +324,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [e2b-docs]: https://docs.e2b.dev/docs/sandbox
 [e2b-gh]: https://github.com/e2b-dev/E2B
 [sprites]: https://fly.io/sprites
+[sprites-pricing]: https://fly.io/pricing/
+[sprites-free]: https://fly.io/changelog/introducing-the-free-plan/
+[sprites-eco]: https://fly.io/sprites/ecosystem/
+[sprites-link]: https://fly.io/changelog/link-agent-wallet/
 [sprites-simon]: https://simonwillison.net/2026/Jan/9/sprites-dev/
 [sprites-medium]: https://lewoudar.medium.com/lets-talk-about-fly-io-sprites-aka-stateful-sandboxes-509796942fdd
 [daytona]: https://www.daytona.io
