@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## Summary
@@ -520,7 +520,7 @@ geometry are a different rendering approach from either. See
 
 ## cloudflare/security-audit-skill
 
-**Repo**: [cloudflare/security-audit-skill][cf-sec-audit] | **Stars**: 78.7K (checked 2026-11-26) | **License**: MIT |
+**Repo**: [cloudflare/security-audit-skill][cf-sec-audit] | **Stars**: 86.9K (86,949; read 2026-12-13) | **License**: MIT |
 pushed 2026-09-14
 
 A coding-agent skill that runs a structured six-phase security audit — reconnaissance, coverage-led
@@ -547,7 +547,7 @@ See also the offensive-security skill bundles [Claude-BugHunter][cbh], [pentest-
 
 ## GoogleChrome/modern-web-guidance
 
-**Repo**: [GoogleChrome/modern-web-guidance][mwg-repo] | **Stars**: 29.0K (29,019; read 2026-12-04) | **License**: Apache-2.0 |
+**Repo**: [GoogleChrome/modern-web-guidance][mwg-repo] | **Stars**: 30.5K (30,520; read 2026-12-13) | **License**: Apache-2.0 |
 created 2026-03-23, last push 2026-12-02 (`gh api`, read 2026-12-04) | **Docs**: [developer.chrome.com][mwg-docs]
 
 A vendor-maintained skill, unlike the community libraries above: the README says it is "Stewarded by the
@@ -900,7 +900,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [last30days][last30days] | Real-time social research across 14+ platforms (75K+ stars, checked 2026-11-26) |
 | [agent-native skills][builderio-skills] | Composable cross-agent meta-skills (visual plan/recap, watchdog, guardrails) |
 | [coleam00/excalidraw-diagram-skill][excalidraw-skill] | Excalidraw diagram-generation skill (5,352 stars, no license file, checked 2026-11-26) |
-| [cloudflare/security-audit-skill][cf-sec-audit] | Six-phase coding-agent security-audit skill (78.7K stars, checked 2026-11-26, MIT) |
+| [cloudflare/security-audit-skill][cf-sec-audit] | Six-phase coding-agent security-audit skill (86.9K stars, read 2026-12-13, MIT) |
 | [Claude-BugHunter][cbh] · [pentest-ai-agents][psa] · [communitytools][ct] | Offensive-security skill bundles for authorized testing (stars and details in the linked comparison, 2026-11-17; Claude-BugHunter re-read 2026-11-29) |
 | [Cloudflare: Build your own vulnerability harness][cf-blog] | Cloudflare's own account of the harness this skill seeded |
 | [cathrynlavery/diagram-design][diagram-design] | Editorial diagram-design skill for Claude Code, Codex, Copilot, Droid, Pi — 44 types by live count, README tagline says 42 (73.7K stars, MIT; `gh api` checked 2026-11-26) |

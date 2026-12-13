@@ -3,7 +3,7 @@ title: CC Community Plugins Landscape
 purpose: Survey of community plugin catalogs — awesome-claude-code (curated resource list) and awesome-claude-code-plugins (installable plugin registry with marketplace format).
 status: research
 created: 2026-03-13
-updated: 2026-12-08
+updated: 2026-12-13
 ---
 
 ## Summary
@@ -169,7 +169,7 @@ Manual install via `git clone` + `install.sh` (Unix) or `install.ps1` (Windows) 
 
 ## Notable Plugin Profile: ponytail (Code Quality — Cross-Agent)
 
-**Repo**: [DietrichGebert/ponytail][ponytail] | **License**: MIT | **Stars**: 206,470 (`gh api`, read 2026-12-07; 199,224 on 2026-11-26) | **Language**: JavaScript is largest at about 49% by bytes (JavaScript 309,843, Python 157,958, TypeScript 157,343; checked 2026-11-26)
+**Repo**: [DietrichGebert/ponytail][ponytail] | **License**: MIT | **Stars**: 211,817 (`gh api`, read 2026-12-13; 206,470 on 2026-12-07; 199,224 on 2026-11-26) | **Language**: JavaScript is largest at about 49% by bytes (JavaScript 309,843, Python 157,958, TypeScript 157,343; checked 2026-11-26)
 
 A cross-agent ruleset/plugin that enforces YAGNI-first minimalism across all major AI coding platforms. Tagline: *"Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."*
 
