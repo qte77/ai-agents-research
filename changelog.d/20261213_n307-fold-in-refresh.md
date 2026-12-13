@@ -7,3 +7,4 @@
 ### Changed
 
 - Star and version figures re-read 2026-12-13 for ARTEX, Claude-BugHunter, modern-web-guidance, security-audit-skill, Plannotator, context-mode, codebase-memory-mcp, ponytail, deja-vu and Hermes Agent; Hermes Agent is now at v1.0.3 (v1.0.0 shipped 2026-12-08), so its "pre-1.0" risk note is replaced (N307).
+- Hermes Agent star count in `docs/non-cc/README.md` (43K → 271K) and its latest-version mention in `agent-frameworks-infrastructure-landscape.md` brought up to date; hub rows added for Shannon and the threat-categories section in `_topics/security.md` and for PraisonAI in `_topics/harness.md` (N307).
