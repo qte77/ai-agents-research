@@ -114,7 +114,9 @@ Two terms that harness explainers use but this corpus had not defined; the other
 
 Four kinds of agent product that are often lumped together. These are our working definitions.
 Harrison Chase's [LangChain post][lc-fhr] (2025-10-25, read 2026-12-13) separates the first three;
-the fourth is ours.
+the fourth is ours. Here the words name products. Elsewhere in this doc, "harness" also names the
+discipline in [§1](#1-the--engineering-ladder) and "runtime" the environment around the model.
+In this section "runtime" means hosted or durable execution.
 
 | Kind | What it is | Examples covered here |
 |---|---|---|
@@ -469,7 +471,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | Source | Content |
 |---|---|
 | [Design Council — The Double Diamond][double-diamond] · [Sutton & Barto][sutton-barto] | Four-phase, two-diamond process (read via a capture of 2026-12-09); RL textbook page (chapter text not read) |
-| [Agent Frameworks, Runtimes, and Harnesses- oh my!][lc-fhr] | LangChain's three-way split (Chase, 2025-10-25; read 2026-12-13) that the table above compares with ours |
+| [Agent Frameworks, Runtimes, and Harnesses- oh my!][lc-fhr] | LangChain's three-way split (Chase, 2025-10-25; read 2026-12-13) that the framework, harness, runtime and builder subsection compares with ours |
 | [How the agent loop works][cc-agent-loop] · [Tool use with Claude][claude-tool-use] | Anthropic docs defining a turn, the end of the loop, and client vs server tools (no page date shown; read 2026-12-03) |
 | [HarnessFlow (arXiv 2611.06254)][harnessflow] · [Meta-Harness repo][meta-harness] | Tree search over whole agent harnesses; its baseline |
 | [Shittu Olumide, four-ring diagram][rings-img] · [KDnuggets roundup][kdn-roundup] | Prompt, context, harness and loop engineering as nested rings with dates; article page not readable (HTTP 403), read 2026-11-25 |
