@@ -86,7 +86,7 @@ charged. The settlement and approval rail is Link, Stripe's wallet; Stripe's doc
 describe [Link Agent Wallet][link-wallet] as a spend request that the customer approves, after which the agent
 gets a one-time-use credential, available to US and Canadian customers (read 2026-12-13). Fly.io's separate
 Link connector for Sprites uses the same wallet for purchases outside Fly.io: single-use virtual card capped
-at the approved amount and invalid after 12 hours, with a $500 per-request cap ([changelog][fly-link]).
+at the approved amount and invalid after 12 hours, with a $500 per-request cap ([changelog][fly-link]; read 2026-12-13).
 Evidence level: documented by both vendors; no independent usage data.
 
 ### L402 (Lightning Labs)

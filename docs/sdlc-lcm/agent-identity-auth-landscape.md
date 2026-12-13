@@ -159,7 +159,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Visa TAP release][visa-tap-release] · [overview][visa-tap-overview] · [repo][visa-tap-repo] | Visa's RFC 9421 signed-agent protocol (verified 2026-10-22) |
 | [Claude connector submission][claude-connector-submission] | Directory OAuth and tool-annotation requirements (checked 2026-10-24) |
 | [auth.md repo][authmd-repo] · [site][authmd-site] | WorkOS agent-registration protocol: MIT, v0.6.0 changelog (read 2026-12-13) |
-| [Fly.io auth.md changelog][authmd-fly] · [fly.io/auth.md][authmd-fly-file] · [blog][fly-door] | First adopter documented here: flow, credential lifetime, scope (read 2026-12-13) |
+| [Fly.io auth.md changelog][authmd-fly] · [fly.io/auth.md][authmd-fly-file] · [blog][fly-door] | Fly.io adoption: flow, credential lifetime, scope (read 2026-12-13) |
 | [JIT / ZSP][jit] · [CC permissions][cc-perms] | Ephemeral perms; CC local rule-gate anchor |
 
 [spiffe]: https://spiffe.io/docs/latest/spire-about/spire-concepts/
