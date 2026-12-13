@@ -154,7 +154,7 @@ All four are commercial platforms, so none is benchmarked here. Pages were read 
 
 ### Threat categories of AI-generated code
 
-Three categories recur; each is owned by a source already here or cited below.
+Four categories recur; each is owned by a source already here or cited below.
 
 - **Hallucinated packages (slopsquatting):** [Spracklen et al.][pkg-halluc] generated 576,000 code samples with 16 models and
   report hallucinated package names in at least 5.2% of commercial-model and 21.7% of open-source-model outputs (paper-reported);

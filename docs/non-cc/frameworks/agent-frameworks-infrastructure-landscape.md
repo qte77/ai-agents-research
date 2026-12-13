@@ -71,7 +71,7 @@ and the gateway. It is a read-only mirror of `packages/hermes-adapter` in Runtyp
 2026-09-28). Content capture is off by default (IDs, model names, token usage, timings and status only),
 and `RUNTYPE_OTEL_ENDPOINT` points it at any OTLP/HTTP traces URL. Its README states the limits: a trace
 covers one turn, not a whole session; auxiliary model calls and subagent internals are excluded; and on
-Hermes v0.21.4 (as observed at the time; latest is v0.23.4, 2026-11-24) a terminal provider error can hold a turn's trace until process exit (5-second flush
+Hermes v0.21.4 (as observed at the time; latest is v1.0.3, 2026-12-12) a terminal provider error can hold a turn's trace until process exit (5-second flush
 budget, leftovers dropped). [`persona`][runtype-persona] (249★, pushed 2026-09-28) is a VanillaJS AI chat
 widget (`@runtypelabs/persona`) with [WebMCP](../agents/browser-agents-landscape.md#webmcp) page tools, tool-call visualization and approval gates for any
 SSE backend. It is a UI layer rather than a harness, so it is not scored.

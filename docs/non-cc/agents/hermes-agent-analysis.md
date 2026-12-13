@@ -7,7 +7,7 @@ updated: 2026-12-13
 status: assess
 ---
 
-**Details:** Open-source (MIT), active development by [Nous Research][nous] | **Version**: v0.23.4 (2026-11-24, checked 2026-11-26). Also runs on or integrates with: `cli`, `telegram`, `discord`, `slack`, `whatsapp`, `signal`, `email`, `simplex`.
+**Details:** Open-source (MIT), active development by [Nous Research][nous] | **Version**: v1.0.3 (2026-12-12, checked 2026-12-13). Also runs on or integrates with: `cli`, `telegram`, `discord`, `slack`, `whatsapp`, `signal`, `email`, `simplex`.
 
 ## What It Is
 
@@ -68,7 +68,7 @@ Cross-platform conversation continuity — context carries across channels.
 
 > **Update (2026-06-27):** The channel roster has grown well past these seven
 > since the early v0.8.0 baseline. The current [integrations index][hermes-int] (Hermes
-> at v0.17.0 "The Reach Release", 2026-06-19; latest release now v0.23.4) lists 27+ messaging platforms —
+> at v0.17.0 "The Reach Release", 2026-06-19; latest release now v1.0.3) lists 27+ messaging platforms —
 > among them [SimpleX][simplex], Matrix, Mattermost, ntfy, and Microsoft Teams.
 > [SimpleX][simplex] is the most privacy-preserving channel of the set: a
 > decentralized messenger with **no user identifiers of any kind** and
@@ -114,7 +114,7 @@ Hermes shares a category with products that give each agent its own computer and
 | [dots][dots] | OpenAI | Hosted in ChatGPT; no source release stated; first dot included in Pro and Business Premium | Announced 2026-09-29, beginning to roll out with more users planned; Enterprise users (including Edu and Healthcare) can try the beta; own cloud computer and browser; learns preferences over time (no routines stated); reached via ChatGPT apps, Slack, Teams (vendor post) |
 | [Cue][cue] | Manus | Not stated; apps for web, macOS, Windows, iOS and Android | Each agent gets its own email, phone number, wallet and computer, plus routines; chat via Apple Messages and WhatsApp; you control which actions need approval (FAQ); memory and pricing not stated (vendor page) |
 
-Hermes differs by being self-improving (skill creation) and by larger adoption than the open-source rows (271,603 stars, `gh api` 2026-12-13, v0.23.4); the rest compete on governance, approvals and bring-your-own-agent. Newer in the hosted rows: built-in agent identity (Cue: email, phone, wallet) and reuse of the user's existing account (Duet).
+Hermes differs by being self-improving (skill creation) and by larger adoption than the open-source rows (271,603 stars, `gh api` 2026-12-13, v1.0.3); the rest compete on governance, approvals and bring-your-own-agent. Newer in the hosted rows: built-in agent identity (Cue: email, phone, wallet) and reuse of the user's existing account (Duet).
 
 ## Hermes Index (leaderboard)
 
@@ -134,7 +134,7 @@ The vLLM Semantic Router README calls its v0.4 release "Hermes"; that project is
 | **Self-improvement** | Autonomous skill creation and refinement |
 | **Platforms** | CLI + 6 messaging channels |
 | **Compute** | 6 terminal backends (local → serverless) |
-| **Maturity** | Active (271,603 stars, v0.23.4; `gh api` 2026-12-13) |
+| **Maturity** | Active (271,603 stars, v1.0.3; `gh api` 2026-12-13) |
 | **License** | MIT |
 
 **Strengths**: Largest community (271,603 stars, 2026-12-13). Self-improving skill loop (compare
@@ -143,7 +143,7 @@ The vLLM Semantic Router README calls its v0.4 release "Hermes"; that project is
 backends from local to serverless. MIT licensed. [Skills Hub][skills-hub] for
 community skill sharing.
 
-**Risks**: pre-1.0 (v0.23.4 as of 2026-11-26) — stability not guaranteed. General-purpose scope may mean shallow
+**Risks**: v1.0.0 shipped 2026-12-08, and three patch releases followed by 2026-12-12; the 1.x line is young. General-purpose scope may mean shallow
 specialization. Nous Research dependency for portal/models. Overlaps with GoClaw
 on multi-channel deployment but different architecture.
 

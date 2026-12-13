@@ -6,4 +6,4 @@
 
 ### Changed
 
-- Star and version figures re-read 2026-12-13 for ARTEX, Claude-BugHunter, modern-web-guidance, security-audit-skill, Plannotator, context-mode, codebase-memory-mcp, ponytail, deja-vu and Hermes Agent (N307).
+- Star and version figures re-read 2026-12-13 for ARTEX, Claude-BugHunter, modern-web-guidance, security-audit-skill, Plannotator, context-mode, codebase-memory-mcp, ponytail, deja-vu and Hermes Agent; Hermes Agent is now at v1.0.3 (v1.0.0 shipped 2026-12-08), so its "pre-1.0" risk note is replaced (N307).
