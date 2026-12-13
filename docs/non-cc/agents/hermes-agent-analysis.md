@@ -3,18 +3,18 @@ title: Hermes Agent Analysis
 source: https://github.com/nousresearch/hermes-agent
 purpose: Analysis of Hermes as a self-improving autonomous agent by Nous Research with multi-platform presence and skill creation.
 created: 2026-04-09
-updated: 2026-12-07
+updated: 2026-12-13
 status: assess
 ---
 
-**Details:** Open-source (MIT), active development by [Nous Research][nous] | **Version**: v0.23.4 (2026-11-24, checked 2026-11-26). Also runs on or integrates with: `cli`, `telegram`, `discord`, `slack`, `whatsapp`, `signal`, `email`, `simplex`.
+**Details:** Open-source (MIT), active development by [Nous Research][nous] | **Version**: v1.0.3 (2026-12-12, checked 2026-12-13). Also runs on or integrates with: `cli`, `telegram`, `discord`, `slack`, `whatsapp`, `signal`, `email`, `simplex`.
 
 ## What It Is
 
 Hermes is a **self-improving AI agent** by Nous Research that operates
 autonomously across multiple platforms. It features a built-in learning loop for
 autonomous skill creation, persistent user models, and cross-session conversation
-search. Largest agent project in this survey by star count (266,318 stars, `gh api` 2026-11-26).
+search. Largest agent project in this survey by star count (271,603 stars, `gh api` 2026-12-13).
 
 **Key distinction**: Unlike coding-focused agents (CC, Goose) or research agents
 (Feynman), Hermes is a **general-purpose autonomous agent** with multi-platform
@@ -68,7 +68,7 @@ Cross-platform conversation continuity — context carries across channels.
 
 > **Update (2026-06-27):** The channel roster has grown well past these seven
 > since the early v0.8.0 baseline. The current [integrations index][hermes-int] (Hermes
-> at v0.17.0 "The Reach Release", 2026-06-19; latest release now v0.23.4) lists 27+ messaging platforms —
+> at v0.17.0 "The Reach Release", 2026-06-19; latest release now v1.0.3) lists 27+ messaging platforms —
 > among them [SimpleX][simplex], Matrix, Mattermost, ntfy, and Microsoft Teams.
 > [SimpleX][simplex] is the most privacy-preserving channel of the set: a
 > decentralized messenger with **no user identifiers of any kind** and
@@ -114,7 +114,7 @@ Hermes shares a category with products that give each agent its own computer and
 | [dots][dots] | OpenAI | Hosted in ChatGPT; no source release stated; first dot included in Pro and Business Premium | Announced 2026-09-29, beginning to roll out with more users planned; Enterprise users (including Edu and Healthcare) can try the beta; own cloud computer and browser; learns preferences over time (no routines stated); reached via ChatGPT apps, Slack, Teams (vendor post) |
 | [Cue][cue] | Manus | Not stated; apps for web, macOS, Windows, iOS and Android | Each agent gets its own email, phone number, wallet and computer, plus routines; chat via Apple Messages and WhatsApp; you control which actions need approval (FAQ); memory and pricing not stated (vendor page) |
 
-Hermes differs by being self-improving (skill creation) and by larger adoption than the open-source rows (266,318 stars, `gh api` 2026-11-26, v0.23.4); the rest compete on governance, approvals and bring-your-own-agent. Newer in the hosted rows: built-in agent identity (Cue: email, phone, wallet) and reuse of the user's existing account (Duet).
+Hermes differs by being self-improving (skill creation) and by larger adoption than the open-source rows (271,603 stars, `gh api` 2026-12-13, v1.0.3); the rest compete on governance, approvals and bring-your-own-agent. Newer in the hosted rows: built-in agent identity (Cue: email, phone, wallet) and reuse of the user's existing account (Duet).
 
 ## Hermes Index (leaderboard)
 
@@ -134,16 +134,16 @@ The vLLM Semantic Router README calls its v0.4 release "Hermes"; that project is
 | **Self-improvement** | Autonomous skill creation and refinement |
 | **Platforms** | CLI + 6 messaging channels |
 | **Compute** | 6 terminal backends (local → serverless) |
-| **Maturity** | Active (266,318 stars, v0.23.4; `gh api` 2026-11-26) |
+| **Maturity** | Active (271,603 stars, v1.0.3; `gh api` 2026-12-13) |
 | **License** | MIT |
 
-**Strengths**: Largest community (266,318 stars, 2026-11-26). Self-improving skill loop (compare
+**Strengths**: Largest community (271,603 stars, 2026-12-13). Self-improving skill loop (compare
 [MOSS](moss-self-evolving-agent-analysis.md) and the
 [skill-evolution landscape](../frameworks/agent-skill-evolution-research-landscape.md)). Broadest platform coverage (7 channels). 6 compute
 backends from local to serverless. MIT licensed. [Skills Hub][skills-hub] for
 community skill sharing.
 
-**Risks**: pre-1.0 (v0.23.4 as of 2026-11-26) — stability not guaranteed. General-purpose scope may mean shallow
+**Risks**: v1.0.0 shipped 2026-12-08, and three patch releases followed by 2026-12-12; the 1.x line is young. General-purpose scope may mean shallow
 specialization. Nous Research dependency for portal/models. Overlaps with GoClaw
 on multi-channel deployment but different architecture.
 
@@ -157,7 +157,7 @@ on multi-channel deployment but different architecture.
 
 | Source | Content |
 |---|---|
-| [Hermes Agent repo][hermes] | Self-improving autonomous agent (266,318 stars, 2026-11-26) |
+| [Hermes Agent repo][hermes] | Self-improving autonomous agent (271,603 stars, 2026-12-13) |
 | [Hermes docs][hermes-docs] | CLI, config, messaging, security, tools, skills, memory |
 | [Hermes memory docs][hermes-mem] | File sizes, snapshot injection, FTS5 session search, providers, review nudges |
 | [Grok Bot][grokbot] · [Meta Muse][muse] · [Claude Duet][duet] ([announcement][duet-news]) · [OpenAI dots][dots] · [Cue][cue] | Closed always-on agent products (vendor pages, checked 2026-11-26) |
