@@ -2,7 +2,7 @@
 title: System-1 Decision Models Landscape
 purpose: "Jev-style typed decision models (one forward pass, no free text) for agent routing and guardrails: use cases, the October 2026 vendor models and a third-party benchmark."
 created: 2026-09-30
-updated: 2026-12-03
+updated: 2026-12-14
 status: assess
 ---
 
@@ -314,6 +314,11 @@ tokens][pplx-pricing], Jev $0.042 per 1M per [docs.typesafe.ai/models][typesafe-
 give 52% less at equal token counts. Because one miss zeroes every decision in a patient message,
 "643 of 669 right" is a clustered score, not per-item accuracy. Treat every number quoted above as
 the author's self-report, not an independently reproduced result.
+
+**Distribution through GitHub Copilot (2026-12-12, public preview).** GitHub's changelog lists
+`gpt-6-luna-decisions` and `microsoft-decision-1-1` among the decision models reachable from the
+Copilot SDK and the `copilot` CLI ([changelog][gh-copilot-decisions], read 2026-12-14); details in
+[github-copilot-cli-analysis.md](../agents/github-copilot-cli-analysis.md).
 
 ### OpenAI Decisions API (GPT-6 Luna)
 
@@ -1141,6 +1146,7 @@ than reconciling them into one number.
 |---|---|
 | Maziyar Panahi, LinkedIn post, 2026-10-08 (plain text, no link: `linkedin.com/posts/maziyarpanahi_someone-just-open-sourced-a-better-jev-share-7513969858003439616-8dc6`) | Trigger for this section; self-reported 24-model/669-decision clinical leaderboard, fetched verbatim via polyfetch 2026-10-09; post and its 7 comments checked for a leaderboard link (none found) |
 | Hugging Face Spaces API, `?author=MaziyarPanahi` | Author's full Space list (12), checked 2026-10-09 for a leaderboard match (none found) |
+| [GitHub changelog — Decision models in GitHub Copilot][gh-copilot-decisions] | Copilot SDK and CLI access to decision models, public preview 2026-12-12; read 2026-12-14 |
 | [OpenAI Decisions API guide][openai-decisions-guide] | Request/response shape, status ("public beta" on 2026-10-09; generally available on 2026-11-26), pricing, use cases; fetched 2026-10-09 |
 | [OpenAI Decisions API reference — `decisions.create`][openai-decisions-ref] | Worked request/response example (`model`/`input`/`questions`, `answers`/`usage`); fetched 2026-10-09 |
 | [OpenAI DevDay 2026 recap][openai-devday] | "Limited preview" status wording (differs from the guide/changelog) and the "agent's next action" use case; published 2026-10-07, fetched 2026-10-09 |
@@ -1221,6 +1227,7 @@ than reconciling them into one number.
 [typesafe]: https://docs.typesafe.ai/
 [issue-517]: https://github.com/qte77/ai-agents-research/issues/517
 [frameworks-8]: ../frameworks/agent-frameworks-infrastructure-landscape.md#8-output-validation-guardrails--verification
+[gh-copilot-decisions]: https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/
 [kev]: https://github.com/jaredpalmer/kev
 [gliner-blog]: https://fastino.ai/blog/gliner-2-5-decide-open-weight-decision-model
 [abide-home]: ../../cc-community/CC-community-tooling-landscape.md#abide-coldteadotai

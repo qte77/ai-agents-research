@@ -2,7 +2,7 @@
 title: GitHub Copilot Cloud Agent Analysis
 purpose: Analysis of Copilot on github.com (cloud agent, automations, MCP configuration, custom instructions, automatic code review, responsible-use mitigations) as the cloud counterpart to the Copilot CLI.
 created: 2026-10-24
-updated: 2026-12-12
+updated: 2026-12-14
 status: assess
 ---
 
@@ -171,6 +171,13 @@ For agent-config portability this matters: a repo that already keeps an `AGENTS.
 `CLAUDE.md`) for other agents no longer needs a separate Copilot file — see
 [multi-agent-onboarding-outlook.md](../../sdlc-lcm/multi-agent-onboarding-outlook.md).
 
+- **Office files (2026-12-09, public preview).** The app can create Word, Excel and PowerPoint files, or
+  open one from OneDrive or SharePoint, in a canvas beside the conversation, with real-time
+  collaboration. It uses the user's Microsoft account and Microsoft 365 permissions; new files are saved
+  in OneDrive, and asking Copilot to create or change files directly needs a Microsoft 365 Copilot
+  licence. It is on by default for Copilot for Individuals and off by default for Business and
+  Enterprise while in preview ([changelog][cl-office]; read 2026-12-14).
+
 ## Automatic code review
 
 - **Setup:** a branch-ruleset rule, "Automatically request Copilot code review", with "Review new
@@ -184,6 +191,16 @@ For agent-config portability this matters: a repo that already keeps an `AGENTS.
   reviews requested with an external license, without stating a default (a "by default" allowance and a setting named "Only allow Copilot code review to
   be triggered by authorized users" are unverified). An external license is one not provided by the organization that owns the repository; "Automatic reviews
   configured by repository or organization rulesets still run" ([code review concepts][cr-concepts]).
+
+- **Severity filter (2026-12-09, GA on github.com).** A repository setting (Settings, Copilot, Code
+  review; needs repository admin) chooses "Show all comments" (the default), "Show medium and high"
+  or "Show high only"; available wherever Copilot code review is, including Copilot Pro, Pro+, Max,
+  Business and Enterprise ([changelog][cl-severity]; read 2026-12-14).
+- **Dependency scans (2026-12-03, public preview).** Copilot can flag, in the pull request that adds
+  or updates a package, advisories from the GitHub Advisory Database (low severity not reported) and
+  licences outside a built-in allowed set. Both scans are off by default, add to the AI credits a
+  review uses, and the licence scan does not use the enterprise's own licence policy
+  ([changelog][cl-depscan]; read 2026-12-14).
 
 Other review products are compared in
 [code-review-products-landscape.md](../infrastructure/code-review-products-landscape.md).
@@ -286,6 +303,9 @@ skills either one assesses.
 [cl-fusion-local]: https://github.blog/changelog/2026-10-28-github-copilot-fusion-now-supports-selection-of-local-models/
 [cl-fusion-up]: https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/
 [fusion]: https://docs.github.com/en/copilot/concepts/models/copilot-fusion
+[cl-office]: https://github.blog/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/
+[cl-severity]: https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/
+[cl-depscan]: https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/
 [cl-app]: https://github.blog/changelog/2026-10-28-github-copilot-app-universe-releases/
 [cl-security]: https://github.blog/changelog/2026-10-28-security-extension-for-the-github-copilot-app/
 [projects]: https://docs.github.com/en/copilot/how-tos/github-copilot-app/working-with-projects

@@ -2,7 +2,7 @@
 title: AI Crawlers and Discoverability Landscape
 purpose: Which AI crawlers and fetchers exist, what each robots.txt token controls, publisher-side controls (Cloudflare AI Crawl Control, Content Signals), and what answer engines say on appearing in answers.
 created: 2026-10-24
-updated: 2026-12-08
+updated: 2026-12-14
 status: research
 ---
 
@@ -76,7 +76,12 @@ search, and blocking a search bot does not stop a user's assistant from fetching
   Since 2026-08-31 every site can opt out of AI Overviews and AI Mode in Search Console: "Sites that opt
   out will not receive traffic or impressions from our generative AI features", and the control "will
   not be used as a ranking signal" for ordinary results ([Google][google-ai-optout]). Search Console
-  also reports impressions in those features ([2026-06-03][google-ai-reports]).
+  also reports impressions in those features ([2026-06-03][google-ai-reports]). Since 2026-12-09 the same
+  data is available through the API: a new optional `scope` parameter on the Search Analytics API set to
+  `generativeAi` returns clicks, impressions and CTR from generative AI features (AI Overviews and AI Mode
+  in Search, and Discover) for web text-based, web multimodal and Discover search types, with history back
+  to 2026-05-18. As in the console, average position and query-level breakdowns are not included, and
+  existing integrations keep working unchanged ([Google][google-ai-api]; read 2026-12-14).
 - **Microsoft (Bing Ads blog, 2025-10-08):** "Use schema, clear headings, and modular layouts" and
   "Make answers snippable" ([post][bing-ai-answers]) — more prescriptive than Google, and the two
   disagree on whether schema helps. Microsoft Advertising's [*A Guide to GEO*][ms-geo-guide]
@@ -206,7 +211,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Cloudflare AI Crawl Control changelog][cf-acc-changelog] · [TechCrunch 2026-07-01][tc-cf-2026-07] | Pay per crawl 2026-06-16 update; Pay Per Use and mixed-use default block (secondary, 2026-11-18) |
 | [Google AI features][google-ai-features] | No special markup or files for AI Overviews / AI Mode |
 | [Microsoft Bing Ads blog][bing-ai-answers] | Schema, headings, snippable answers |
-| [Google AI optimization guide][google-ai-guide] · [AI features opt-out][google-ai-optout] · [gen-AI reports][google-ai-reports] | What to ignore; Search Console opt-out and reporting |
+| [Google AI optimization guide][google-ai-guide] · [AI features opt-out][google-ai-optout] · [gen-AI reports][google-ai-reports] · [API access][google-ai-api] | What to ignore; Search Console opt-out and reporting |
 | [Microsoft Advertising: A Guide to GEO][ms-geo-guide] · [Bing AI Performance][bing-ai-performance] | Retail GEO guide; Bing citation reporting |
 | [Peec AI MCP][peec-mcp] · [Profound MCP][profound-mcp] | Vendor MCP access to visibility data |
 | GitHub repos listed in § Tools | Licenses, stars, dates via the GitHub API, 2026-11-14 |
@@ -243,6 +248,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [ax-new-aeo]: https://arxiv.org/abs/2609.34951
 [google-ai-guide]: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 [google-ai-optout]: https://blog.google/products-and-platforms/products/search/new-controls-website-owners/
+[google-ai-api]: https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms
 [google-ai-reports]: https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports
 [ms-geo-guide]: https://about.ads.microsoft.com/en/blog/post/january-2026/from-discovery-to-influence-a-guide-to-geo
 [bing-ai-performance]: https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview

@@ -3,7 +3,7 @@ title: GitHub Copilot CLI Analysis
 source: https://github.com/github/copilot-cli
 purpose: Analysis of GitHub Copilot CLI as a terminal coding agent sharing the agentic harness of the Copilot coding agent, distinct from its cloud surface, plus the Copilot SDK that embeds the same engine.
 created: 2026-06-11
-updated: 2026-12-12
+updated: 2026-12-14
 status: assess
 ---
 
@@ -128,6 +128,31 @@ README and `gh api`).
 - Skill Recorder's GitHub description cites a "Copilot SDK"; see
   [skill-recorder-analysis.md](skill-recorder-analysis.md).
 
+### Changelog additions, December 2026
+
+All read 2026-12-14 from GitHub's changelog.
+
+- **Decision models (2026-12-12, public preview).** Fast structured yes-no, multiple-choice and scoring
+  calls that return a probability per answer in one pass, for routing and classification without a full
+  chat turn. In the SDK, `decisions.ask` takes up to 32 questions over shared context; headlessly,
+  `copilot -p --decision` reads context from standard input and prints text or JSONL. They are
+  available on all Copilot plans for programmatic use and do not appear in interactive model pickers
+  ([changelog][cl-decision]). The models it names, `gpt-6-luna-decisions` and `microsoft-decision-1-1`,
+  are covered with the pattern itself in
+  [system-1-decision-models-landscape.md](../reference/system-1-decision-models-landscape.md).
+- **Programmatic tool calling (2026-12-10, public preview, off by default).** The model writes a short
+  JavaScript program that Copilot runs through a `run_program` tool to chain dependent calls, loop and
+  filter large outputs, so fewer model round trips happen. Programs run in a restricted local
+  environment, and each tool call still goes through the normal permission prompts, hooks and sandbox
+  settings. Listed minimum versions: CLI 1.0.123, app 1.7.0, VS Code 1.150.0, SDK 2.0.11. GitHub states
+  the benefits (speed, less context noise, lower token spend) as expectations, not measurements
+  ([changelog][cl-ptc]). Benchmarks of the technique are in
+  [programmatic-tool-calling-analysis.md](../protocols/programmatic-tool-calling-analysis.md).
+- **Server-to-server authentication, GA (2026-12-03).** Services and agents built on the SDK can use
+  short-lived GitHub App installation tokens on behalf of an organization instead of a signed-in
+  user's credentials; usage is attributed and billed to the organization where the app is installed,
+  and existing model policies and budgets apply ([changelog][cl-s2s]).
+
 ## Adoption Decision
 
 | Dimension | Assessment |
@@ -191,11 +216,15 @@ the hook and ends the turn anyway" ([hooks][goal-copilot-hooks]).
 | [Copilot CLI custom instructions][copilot-cli-instructions] | Instruction files incl. AGENTS.md / CLAUDE.md / GEMINI.md (checked 2026-10-24) |
 | [Using Copilot CLI][copilot-cli-use] | AI Credits in `/usage` (checked 2026-10-24) |
 | [microsoft/copilot-sdk][copilot-sdk] | README, MIT licence, languages, auth and BYOK, rename notice, releases (2026-11-20; releases re-read 2026-12-04) |
+| [Changelog: decision models][cl-decision], [programmatic tool calling][cl-ptc], [server-to-server auth GA][cl-s2s] | December 2026 additions (read 2026-12-14) |
 | [Copilot SDK 2.0 post][copilot-sdk-2] | v2.0 architecture changes, breaking changes, vendor benchmark (2026-11-17, read 2026-12-04) |
 
 [copilot-cli-repo]: https://github.com/github/copilot-cli
 [copilot-cli-ref]: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
 [copilot-sdk]: https://github.com/microsoft/copilot-sdk
+[cl-decision]: https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/
+[cl-ptc]: https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/
+[cl-s2s]: https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/
 [copilot-sdk-2]: https://commandline.microsoft.com/microsoft-copilot-sdk-2-0-github/
 [copilot-cli-license]: https://github.com/github/copilot-cli/blob/main/LICENSE.md
 [copilot-cli-docs]: https://docs.github.com/en/copilot/how-tos/copilot-cli
