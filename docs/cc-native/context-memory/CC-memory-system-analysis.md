@@ -3,7 +3,7 @@ title: CC Memory System Analysis
 source: https://code.claude.com/docs/en/memory
 purpose: Analysis of Claude Code's dual memory system (CLAUDE.md + auto memory) for optimizing agent instructions, cross-session learning, and headless CC workflow context management.
 created: 2026-03-07
-updated: 2026-11-26
+updated: 2026-12-14
 status: adopt
 ---
 
@@ -358,7 +358,7 @@ Four references situate CC's memory system against other enterprise agent-memory
 
 **Microsoft Copilot Studio "Memory"** (rolling out to general availability, still preview in some regions; titled "Memory (Microsoft Copilot)") captures user preferences and context automatically during conversation into a per-user, Microsoft-managed folder, applies it on later turns, and exposes a self-service portal where a user can view or delete what's remembered; unused memories expire after 28 days idle ([source][ms-copilot-mem]).
 
-**Grounding Agent Memory** ([Suresh, Mak, Bhatnagar, Methani, Gutierrez Munoz — Microsoft Corporation, submitted 2026-09-10][grounding-agent-mem]) proposes environment-probing curation: a curator agent validates and refreshes stored memories using read-only tools against the live environment, requiring no model retraining. On the CLBench database-task benchmark it reports pass rate improving from 39% to 73% and pass-discounted reward from 8.60 to 22.60, average queries per question dropping from 8.8 to 4.7, and per-task agent cost falling from $3.38 to $1.68; on a second benchmark (APEX, management consulting) all 18 memory comparisons showed positive results, with tool calls down 16–75%. Results held across Claude Sonnet 4.6 and Opus 4.7. The core idea — validate a memory against ground truth before trusting it — has no direct analog in CC's memory system today, where both CLAUDE.md and auto memory are trusted without runtime verification.
+**Grounding Agent Memory** ([Suresh, Mak, Bhatnagar, Methani, Gutierrez Munoz — Microsoft Corporation, submitted 2026-09-10][grounding-agent-mem]) proposes environment-probing curation: a curator agent validates and refreshes stored memories using read-only tools against the live environment, requiring no model retraining. On the CLBench ([Continual Learning Bench][cl-bench-paper]) database-exploration task it reports pass rate improving from 39% to 73% and pass-discounted reward from 8.60 to 22.60, average queries per question dropping from 8.8 to 4.7, and per-task agent cost falling from $3.38 to $1.68; on a second benchmark (APEX, management consulting) all 18 memory comparisons showed positive results, with tool calls down 16–75%. Results held across Claude Sonnet 4.6 and Opus 4.7. The core idea — validate a memory against ground truth before trusting it — has no direct analog in CC's memory system today, where both CLAUDE.md and auto memory are trusted without runtime verification.
 
 ### Anthropic's Components of Agent Memory (2026-11-06)
 
@@ -366,7 +366,8 @@ Anthropic's engineering post [The components of agent memory][anthropic-componen
 
 Evidence (the post's own experiments, run on Claude Managed Agents; not independently reproduced, model names as in the post):
 
-- **Continual Learning Bench (CL-Bench) 1.0 database task** (the post does not say whether this is the "CLBench" cited for Grounding Agent Memory above): memory raised mean reward for every model listed, e.g. Opus 5.5 0.655 to 0.838 and Sonnet 4.6 0.330 to 0.364 (to 0.641 with a prompt telling it to read and test memory).
+- **Continual Learning Bench (CL-Bench) 1.0 database task** (both sources point to the same benchmark as the "CLBench" cited for Grounding Agent Memory above, though neither shows that the database task run is identical: the post links CL-Bench 1.0 to the benchmark's own site, continual-learning-bench.com, and the Microsoft paper's references list the [Continual Learning Bench paper][cl-bench-paper], both read 2026-12-14): memory raised mean reward for every model listed, e.g. Opus 5.5 0.655 to 0.838 and Sonnet 4.6 0.330 to 0.364 (to 0.641 with a prompt telling it to read and test memory).
+- **About the benchmark** ([Continual Learning Bench][cl-bench-paper], arXiv 2606.05661, submitted 2026-06-04; abstract read 2026-12-14): six expert-validated domains (software engineering, signal processing, disease outbreak forecasting, database querying, strategic game-playing, demand forecasting), designed so a stateful system can learn a latent structure that a stateless one cannot. The authors report that no architecture fixes continual learning: agents overfit to immediate observations or fail to reuse knowledge across instances, and naive in-context learning (ICL) outperformed dedicated memory-management systems. That abstract-level finding sits beside the Anthropic result above (a memory directory helps) and Microsoft's (probing helps); the three test different systems, so they do not contradict each other. Code and a leaderboard are in the [benchmark repo][cl-bench-repo] (Apache-2.0 per its `LICENSE`, 266 stars, read 2026-12-14). A third party also uses it: Hindsight's reply to a raw-log essay reports its own CL-Bench runs, see [the agent-frameworks landscape](../../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md) (vendor-run).
 - **Light steering**: a fixed rule such as "record only failures" reduced the memory gain for stronger models; the post recommends saying what memory is for, not how to use it.
 - **Dreaming corrects drift**: in Pokemon Red a wrong note sent Claude off a ledge until a dreaming pass fixed it.
 - **Wikis help multi-document work only**: wiki plus search 61% vs 53% for search alone on a roughly 350,000-file corpus, and 87% vs 73% on the multi-document, judgment or math items (a subset, "more than half" of the questions) of a 24-question merger test (a separate set from the Stainless corpus), with no clear gain on a single-document task and one wiki growing to 1.77x the corpus size.
@@ -539,6 +540,8 @@ The mod mechanism itself (function hooks) is scored separately in [CC-mods-funct
 [anthropic-components]: https://www.anthropic.com/research/components-of-agent-memory
 [ms-copilot-mem]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-manage-privacy
 [grounding-agent-mem]: https://arxiv.org/abs/2609.11060
+[cl-bench-paper]: https://arxiv.org/abs/2606.05661
+[cl-bench-repo]: https://github.com/pgasawa/continual-learning-bench
 [claude-md-growth]: https://arxiv.org/abs/2608.11095
 [cei]: https://github.com/coleam00/context-engineering-intro
 [trackpoint-sr]: https://www.trackpoint.ai/blogs/semantic-reasoning

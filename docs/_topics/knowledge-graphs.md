@@ -32,5 +32,7 @@ see [the hub index](README.md).
 | [semantic-layers-data-catalog-landscape.md § Ontology generation and ontology-constrained extraction](../non-cc/infrastructure/semantic-layers-data-catalog-landscape.md#ontology-generation-and-ontology-constrained-extraction) | LLM-generated ontologies and extraction constrained by an ontology (Text2KGBench and others) | non-cc |
 | [privacy-law-touchpoints-landscape.md § Worked example](../sdlc-lcm/privacy-law-touchpoints-landscape.md#worked-example-the-personal-knowledge-graph-an-os-builds) | iKnow: read-only local viewer for the personal knowledge graph macOS builds; privacy ideas for agent memory | sdlc-lcm |
 | [agentic-engineering-disciplines-landscape.md § Loop engineering in practice](../sdlc-lcm/agentic-engineering-disciplines-landscape.md#loop-engineering-in-practice) | Graph Engineering survey (arXiv 2608.21156): its outlook (ontology engineering, graph-native capability substrate, self-evolving graphs, graph-native agent OS, privacy) mapped to KB coverage and gaps | sdlc-lcm |
+| [ontology-anything-analysis.md](../non-cc/context-memory/ontology-anything-analysis.md) | Documents to an ontology-checked knowledge graph; text facts kept only when their quote is found in the source | non-cc |
+| [fluree-analysis.md](../non-cc/context-memory/fluree-analysis.md) | Versioned RDF graph database with time travel and an MCP server; BUSL-1.1, vendor-only benchmark | non-cc |
 
 Related hubs: [memory.md](memory.md), [rag.md](rag.md), [visualization.md](visualization.md), [data.md](data.md).
