@@ -180,7 +180,7 @@ Available via official CC marketplace (`/plugin install superpowers@claude-plugi
 
 ### Key Differentiator
 
-Where gstack locks cognitive *modes* and pm-skills delivers domain *frameworks*, superpowers enforces a complete **development methodology** — spec-before-code, subagent-per-task, mandatory TDD, chunked design presentation. Multi-runtime: 7 agent platforms supported. Large community: 338K stars (read 2026-12-14); star counts are popularity, not adoption evidence.
+Where gstack locks cognitive *modes* and pm-skills delivers domain *frameworks*, superpowers enforces a complete **development methodology** — spec-before-code, subagent-per-task, mandatory TDD, chunked design presentation. Multi-runtime: 7 agent platforms supported. Large community: 338K stars and 37 contributors (`gh api`, read 2026-12-14); star counts are popularity, not adoption evidence.
 
 ## agent-skills (Addy Osmani)
 
@@ -691,12 +691,12 @@ A long-running build skill for Claude Code, Codex, Cursor, OpenCode, Pi and Grok
 
 **Repo**: [RinDig/icm-architect][icmarch] | **Stars**: 12,358 (`gh api` read 2026-12-14) | **License**: MIT (LICENSE via `gh api` 2026-12-14) | **Version**: no releases or tags; last push 2026-10-24
 
-An Agent Skills `SKILL.md` that designs a process into a folder workspace, or restructures an existing folder into one. ICM, as its README defines it, is the Interpretable Context Methodology: numbered folders carry sequencing, folder hierarchy carries context scope and plain markdown files carry state, so one agent reading the right files does the work a multi-agent framework would. The README names the paper [arXiv 2603.16021][icmpaper] (Van Clief and McDermott, v2 of 2026-03-18; abstract page and HTML read 2026-12-14). Its title and HTML body call the method Interpretable Context Methodology, while the abstract still calls it Model Workspace Protocol (MWP); the abstract describes it as filesystem-structured orchestration for sequential, human-reviewed workflows. The skill has two modes (build, restructure), builds workspaces with `AGENTS.md` as the entry file, ends every step in a check (person, script or small model) and validates with a "walk test" in which an agent with no memory must orient from the files alone. The README lists install paths for Codex, Gemini CLI, Hermes Agent, Claude Code and Cursor; we did not run it. Evidence level: documented design, vendor-described benefit; the paper's abstract reports no measured comparison, and we did not assess the paper body's implementations or find any independent user. Passes the pruning rule on stars, liveness and a usable artifact; adoption is popularity only. Our reading: it is a skill-shaped version of the file-as-state pattern, relevant to this repo's own plan-and-notes conventions.
+An Agent Skills `SKILL.md` that designs a process into a folder workspace, or restructures an existing folder into one. ICM, as its README defines it, is the Interpretable Context Methodology: numbered folders carry sequencing, folder hierarchy carries context scope and plain markdown files carry state, so one agent reading the right files does the work a multi-agent framework would. The README names the paper [arXiv 2603.16021][icmpaper] (Van Clief and McDermott, v2 of 2026-03-18; abstract page and HTML read 2026-12-14). Its title and HTML body call the method Interpretable Context Methodology, while the abstract still calls it Model Workspace Protocol (MWP); the abstract describes it as filesystem-structured orchestration for sequential, human-reviewed workflows. The skill has two modes (build, restructure), builds workspaces with `AGENTS.md` as the entry file, ends every step in a check (person, script or small model) and validates with a "walk test" in which an agent with no memory must orient from the files alone. The README lists install paths for Codex, Gemini CLI, Hermes Agent, Claude Code and Cursor; we did not run it. Evidence level: documented design, vendor-described benefit; the paper's abstract reports no measured comparison, and we did not assess the paper body's implementations or find any independent user. Passes the pruning rule on stars (above the 1,000-star bar), liveness and a usable artifact; the star count shows popularity, not adoption. Our reading: it is a skill-shaped version of the file-as-state pattern, relevant to this repo's own plan-and-notes conventions.
 
 ## UI and design skills
 
 Community skills that steer a coding agent's UI output away from generic, "AI-looking" pages. All rows were
-read from the repo README, LICENSE file and `gh api` on 2026-12-04; stars are `(read 2026-12-04)`. Agent
+read from the repo README, LICENSE file and `gh api` on 2026-12-04 unless a row gives a later date; stars are `(read 2026-12-04)` unless marked otherwise. Agent
 targets are what each README states, not tested here. The established
 [Impeccable profile](CC-community-plugins-landscape.md#notable-plugin-profile-impeccable-pbakaus--design-cross-agent)
 (Apache-2.0, 19 hosts) sits in the plugins landscape and is not repeated; the
@@ -728,8 +728,6 @@ site-reported and not checked by us; repo facts come from `gh api` and the LICEN
 - [skill-sets.md][skillsets] is a directory of `SKILL.md` skills with install counts, ratings and shareable "sets" built on an open skill-set spec. It showed 530k+ installs for emil-design-eng (site-reported) and listed emil-design-eng as "no license" although the repo's LICENSE file is MIT (our reading: the directory's licence field lags the repo, so read licences at the repo).
 - [K-Dense-AI/scientific-agent-skills][kdense]: MIT, 60,553 stars, 177 skills, v2.72.0 released 2026-10-01 (`gh api` read 2026-12-14). It is a science skill library (Python packages, databases, domain workflows) and is also covered in [research-agents-landscape.md](../non-cc/knowledge-management/research-agents-landscape.md); only its structure is relevant here. The genomic-intelligence skill lists the vendor Genomic Intelligence as its skill author and is a thin client for that vendor's hosted API and MCP server (needs network access; the REST API takes a key, the MCP demo is keyless and rate-limited), so loading it sends sequences to a third party (skill file read 2026-12-14).
 - [Interfaces][interfaces] (Jakub Krehel) pairs the free skills repo above with a paid magazine; the site lists a subscription and a one-time tier and said 1,675 readers (site-reported). Treat the subscription as separate from the MIT skills.
-
-Not included: [Interface Craft][ifcraft] (Josh Puckett), a paid design library of 40+ articles, interactive videos and skill files; the site said the library is closed and reopens January 2027, and no public repo of the library's files was found (the author's separate MIT `joshpuckett/skills` repo has 9 stars), so there is no usable artifact today (see Not included below).
 
 **Left out.** [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) and
 [google-labs-code/design.md](https://github.com/google-labs-code/design.md) are `DESIGN.md` format and sample
@@ -983,7 +981,6 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [emil]: https://github.com/emilkowalski/skills
 [krehel]: https://github.com/jakubkrehel/skills
 [interfaces]: https://interfaces.dev/magazine/skills
-[ifcraft]: https://www.interfacecraft.dev/
 [skillsets]: https://skill-sets.md/skills/emilkowalski/skills/emil-design-eng/
 [kdense]: https://github.com/K-Dense-AI/scientific-agent-skills
 [icmarch]: https://github.com/RinDig/icm-architect
