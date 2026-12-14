@@ -2,7 +2,7 @@
 title: Open Decision Models Landscape — Community Jev Alternatives, Training, Serving and Tools
 purpose: "Open-weight and research Jev alternatives, training and serving your own decision model, and tools built on Jev, scored against the agent substrate rubric."
 created: 2026-12-03
-updated: 2026-12-08
+updated: 2026-12-14
 status: assess
 ---
 
@@ -611,6 +611,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
   a measured review-gate pilot
 - [micro-language-models-landscape.md](micro-language-models-landscape.md) — small models a
   harness runs next to a large one
+- [CC-community-tooling-landscape.md § Not included](../../cc-community/CC-community-tooling-landscape.md#not-included)
+  — sqwishai/ippon, a local decision model that `ippon claude` makes available to Claude Code
+  for triage (pruned under criterion 3 on 2026-12-14, with reassess thresholds)
 
 ## Serving engine: Flide
 
