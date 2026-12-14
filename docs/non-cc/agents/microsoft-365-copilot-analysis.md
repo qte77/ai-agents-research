@@ -2,7 +2,7 @@
 title: Microsoft 365 Copilot Analysis — SharePoint Skills, Copilot Studio, Work IQ, Agent 365
 purpose: First-party fact-check and practitioner how-to for the Microsoft 365 Copilot ecosystem, from SharePoint Skills and Copilot Studio to Agent 365, Cowork and Researcher.
 created: 2026-10-21
-updated: 2026-12-08
+updated: 2026-12-14
 status: assess
 ---
 
@@ -45,14 +45,13 @@ Licences table) is in [microsoft-agent-stack-analysis.md](microsoft-agent-stack-
   own Skills documentation never mentions it — no registry entry, no lifecycle action, governed
   only by ordinary file permissions. See
   [Governance](#governance-agent-365-covers-agents-not-sharepoint-skills).
-- Anthropic's models are excluded from the EU Data Boundary outright, and disabled by default for
-  customers within the EU Data Boundary and in the UK; Claude's own hosting on Microsoft Foundry
-  has no EU-region deployment type either — a gap on both sides of this integration, stated here
-  without favoring either vendor. A 2026-11-05 Microsoft blog post announces an end-of-2026 change
-  that would move Claude processing into the Boundary for EU/EFTA tenants, but it has not shipped
-  as of this update. On 2026-12-09 the EU/EFTA/UK setting changes: tenants that never chose an
-  option get Claude enabled for all users. See
-  [Residency](#residency-anthropic-excluded-from-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either).
+- Since 2026-12-09 only Claude Opus 5.5 and Sonnet 5.5 can run inside the EU Data Boundary, and
+  only when an admin picks "Models hosted within the EU"; other Claude models stay outside it, and
+  tenants that enabled Claude earlier start on "within and outside the EU". Claude's own hosting on
+  Microsoft Foundry has no EU-region deployment type — gaps on both sides of this integration,
+  stated here without favoring either vendor. The same day the "apps only" option was retired, and
+  tenants that never chose an option now have Claude enabled for all users. See
+  [Residency](#residency-only-two-claude-models-in-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either).
 - Claude's contractual relationship to this family is not one thing: three different postures
   apply depending on path (Microsoft Foundry, standard Microsoft 365 Copilot subprocessor models,
   or opt-in "Data Retention" models), and two Microsoft encryption options point in opposite
@@ -357,31 +356,39 @@ and a specific completion date. See
 does not prove absence. The vendor's product blog (Tech Community) blocks automated page fetches
 but serves the same posts through its board RSS feed.
 
-### Residency: Anthropic excluded from the EU Data Boundary; Claude-on-Foundry has no EU Data Zone either
+### Residency: only two Claude models in the EU Data Boundary; Claude-on-Foundry has no EU Data Zone either
 
-- Anthropic models deployed in Microsoft 365 Copilot, Researcher, Copilot Studio, Power Platform,
-  and Copilot in Microsoft 365 apps "are currently excluded from the EU Data Boundary," and
-  "Customers within the EU Data Boundary and customers in the UK have Claude models disabled by
-  default" [eudb-subprocessor] — two separate facts, not one: the exclusion itself is outright, not
-  a default that can be toggled from inside the boundary; the disablement is the separate,
-  opt-in-able default for in-scope customers.
+- **Since 2026-12-09, two Claude models can run inside the EU Data Boundary** (page dated
+  2026-12-11, read 2026-12-14): "As of December 9, 2026, eligible EU Data Boundary customers can
+  use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU
+  Data Boundary," and "Other Claude models aren't yet covered by the EU Data Boundary processing
+  commitment" [eudb-subprocessor]. Admins pick one of two settings. With "Models hosted within the
+  EU", users see only those two models, but inference "may occur outside the EU Data Boundary
+  during times of peak demand if flex routing is enabled"; keeping all processing inside the
+  Boundary also means turning flex routing off. With "Models hosted within and outside the EU",
+  every Claude model is available and processing may leave the Boundary. Tenants that enabled
+  Claude before 2026-12-09 start on "within and outside the EU" [eudb-subprocessor]. The same page
+  also says Claude models "are excluded from in-country processing commitments when applicable."
+- Before that date the same page said Claude models in Microsoft 365 Copilot, Researcher, Copilot
+  Studio, Power Platform and Copilot in Microsoft 365 apps "are currently excluded from the EU Data
+  Boundary," and that EU Data Boundary and UK customers had them disabled by default (read
+  2026-11-23). Neither sentence is on the 2026-12-14 read.
 - Flex Routing — the feature that can send a request outside a tenant's home region — is on by
   default for eligible tenants created after 2026-03-25; for eligible tenants that existed on or
   before that date, Microsoft's own page encourages administrators to check the setting directly
   rather than assume a default one way or the other [flex-routing]. Multi-Geo tenants are outside
   the EU Data Boundary's scope entirely, even when their primary region is listed as being in the
   EU or EFTA [flex-routing].
-- **A change to this exclusion is announced but not yet shipped.** A 2026-11-05 Microsoft Copilot
-  blog post states that "by the end of 2026, organizations in the European Union (EU) and
-  the European Free Trade Association (EFTA)" will gain a setting — "disabled by default in the EU
-  and EFTA" — that admins can turn on tenant-wide or for selected users and groups; once enabled,
-  "processing for these models will move into the EU Data Boundary automatically," and
-  organizations already using Claude under the existing opt-in "won't need to take any action" when
-  it ships. The post names Chat, Copilot in Microsoft 365 apps, Copilot Cowork, and Copilot Code as
-  the experiences Claude already powers; it does not name Researcher or Copilot Studio
-  [eudb-euboundary-blog]. As of this post, Claude models remain excluded from the Boundary today —
-  this is a stated roadmap item with no shipped date beyond "end of 2026," not a current-state
-  change to the exclusion described above.
+- **The shipped change is narrower than the announcement.** A 2026-11-05 Microsoft Copilot blog
+  post said that "by the end of 2026, organizations in the European Union (EU) and the European
+  Free Trade Association (EFTA)" would gain a setting, "disabled by default in the EU and EFTA",
+  after which "processing for these models will move into the EU Data Boundary automatically", and
+  that organizations already using Claude "won't need to take any action" [eudb-euboundary-blog].
+  The Learn page that describes the shipped setting limits the Boundary to Opus 5.5 and Sonnet 5.5,
+  and puts tenants that enabled Claude earlier on "within and outside the EU" [eudb-subprocessor].
+  It does not say processing moves automatically. The post names Chat, Copilot in Microsoft 365
+  apps, Copilot Cowork and Copilot Code as the experiences Claude powers; it does not name
+  Researcher or Copilot Studio.
 - Copilot Studio's own per-agent model dropdown lets a maker add external models from Anthropic,
   xAI, or Mistral; in the product's regional-availability table, Anthropic's rows are tagged "GA
   (cross-geo)" in the Europe column while some other vendors' rows read plain "GA" in the same
@@ -389,32 +396,23 @@ but serves the same posts through its board RSS feed.
 - Turning external models on takes two switches, not one: admins must "Turn on external models in
   Power Platform admin center for the environment or the environment group" **and** "Allow access
   to each external model provider in the Microsoft 365 admin center" [copilot-model-select].
-- Government clouds: "As of July 22, 2026, a new setting is available in the Microsoft 365 admin
+- Government clouds: "As of July 22, 2026, a setting is available in the Microsoft 365 admin
   center that allows non-federal customers in Government Community Cloud (GCC) to use Claude
   models"; Claude models "aren't available for federal customers in GCC or for any customers in
   GCC High and Department of Defense (DoD) environments" [eudb-subprocessor]. "They're also not
   available in other sovereign clouds."
-- Separately, Microsoft introduced a Microsoft 365 admin center setting on 2026-04-03 letting
-  EU/EFTA/UK tenant administrators enable Anthropic as the default model for Copilot in Microsoft
-  365 apps — an opt-in setting, off by default, with no preview label on the page documenting it
-  [eudb-subprocessor]. The setting's own page qualifies that: it "is enabled by default for tenants
-  in the EU, EFTA, and UK that were created after March 25, 2026"; older tenants are asked to check
-  theirs [eudb-apps-setting].
-- **That default changes on 2026-12-09** (Microsoft Learn, page dated 2026-11-20, read 2026-11-23)
-  [eudb-apps-setting]. The "All users for Microsoft 365 apps only" option goes away, and the
-  remaining options become "All users", "No users" and "Specific users and groups". Tenants that
-  chose the removed option, **or made no selection**, move to "All users", so Claude models
-  become enabled for them; "No users" and the other selections are kept, under the shorter names. Microsoft says the
-  change simplifies the controls "as part of Claude models from Anthropic coming into the EU Data
-  Boundary starting in December 2026", and recommends that admins check the Anthropic subprocessor
-  setting before that date. Until then, Claude processing in Excel, PowerPoint and Word "occurs
-  outside of the EU Data Boundary".
-- Outside those regions the default is the opposite: "Microsoft enables Claude models on by default
-  for most customers in commercial cloud (excluding EU/EFTA and UK)." EU, EFTA and UK
-  organizations that "previously opted in to use Claude models under Anthropic's separate
-  commercial terms and data processing agreement" now "need to opt in again"; the toggle starts
-  **Off**. The page (revised 2026-11-20) gives no date or reason for the re-opt-in
-  [eudb-subprocessor].
+- **The apps-only option is retired.** "On December 9, 2026, we retired the All users for
+  Microsoft 365 apps only option" (page dated 2026-12-11, read 2026-12-14) [eudb-apps-setting].
+  Tenants on that option, and tenants that "hadn't previously made any selection", are now set to
+  "All users", so Claude is enabled for them; any other selection, including "No users", is kept.
+  The remaining options are "All users", "No users" and "Specific users and groups". Tenants were
+  told by a Message center post of 2026-11-09. Earlier reads (2026-11-23) of the two pages
+  described this as an EU, EFTA and UK setting introduced on 2026-04-03, on by default for tenants
+  created after 2026-03-25; the 2026-12-14 reads no longer carry those dates.
+- Defaults: "Microsoft enables Claude models on by default for most customers in commercial cloud"
+  [eudb-subprocessor]. The 2026-11-23 read added "(excluding EU/EFTA and UK)" and asked EU, EFTA
+  and UK organizations to opt in again; the 2026-12-14 read has neither, and does not say on its own
+  whether those regions are now on by default.
 - **Stated here as plainly as the Microsoft-side gaps above:** Claude's own hosting on Microsoft
   Foundry has the same shape of limitation. Claude is available only in a **Global Standard** or a
   **US Data Zone Standard** deployment type on Foundry — no EU-region deployment type is listed
@@ -440,7 +438,7 @@ assessment should confirm the path actually in use per workload before relying o
    geography; for Hosted-on-Anthropic-Infrastructure, "data might be processed outside of Azure
    including outside of your selected Azure region" [claude-foundry-privacy].
 2. **Claude via Microsoft 365 Copilot, standard subprocessor models** — the same family's
-   M365-side page documents that "to enable this change, Anthropic has onboarded as a Microsoft
+   M365-side page documents that "to enable this, Anthropic has onboarded as a Microsoft
    subprocessor," with the Microsoft Product Terms and Data Protection Addendum applying "unless
    models are labeled 'Anthropic models with Data Retention'" [eudb-subprocessor]. Two of this
    family's own product application cards independently confirm the same posture for their own
@@ -519,7 +517,7 @@ in declarative agents GA" claim, which stays out of this table for exactly that 
 | 2026-10-01 (passed) | Product blog: quick access to skills; example of "a custom skill that defines company-specific terms such as 'PII.'" | blog announcement | [sp-whats-new-2026-10] |
 | March → April CY2026 (passed, per roadmap feed) | Package Management API preview → GA | mixed — list/get read GA-shaped, 4 mutation operations (update/block/unblock/reassign) still preview | [RM502875][rm-package-api] |
 | April → May CY2026 (per roadmap feed) | Roadmap feed for Copilot in SharePoint's custom-skills capability — the same Skills mechanism as the 2026-09-30 GA row above — states preview beginning April CY2026 and GA May CY2026, tagged "Launched"/"General Availability"; the same feed entry still also carries a "Preview" category tag. This is the feed's own tracked milestone for the Skills capability specifically — a separate data point from the product-wide 2026-09-30 rollout above, sourced from a different page; neither date supersedes the other here | GA per roadmap feed (feed also tags Preview) | [RM559800][rm-sp-custom-skills] |
-| 2026-04-03 (passed) | Microsoft 365 admin center setting introduced, letting EU/EFTA/UK tenant administrators enable Anthropic as the default model for Copilot in Microsoft 365 apps | GA setting (opt-in, off by default, no preview label; on by default for tenants created after 2026-03-25 per [eudb-apps-setting]) | [eudb-subprocessor] |
+| 2026-04-03 (passed; as read 2026-11-23, the date is no longer on either page as of 2026-12-14) | Microsoft 365 admin center setting introduced, letting EU/EFTA/UK tenant administrators enable Anthropic as the default model for Copilot in Microsoft 365 apps; its "apps only" option was retired on 2026-12-09 | GA setting, later retired | [eudb-subprocessor] |
 | May CY2026 (passed) | Legacy Graph beta agent-registry API begins being replaced by the Agent 365-branded registry API | superseded | [agent-registry-beta] |
 | October CY2026, per roadmap feed (month passed; re-checked 2026-11-12, the feed still reads "GA date: October CY2026" and still carries both the "General Availability" and "Preview" tags, unchanged since 2026-11-09, so GA is not confirmed) | Structured document generation reaches GA | roadmap-stated GA; 3 automation-connector actions still preview | [RM545896][rm-docgen] |
 | 2026-07-22 (passed) | Microsoft 365 admin center setting lets non-federal GCC customers use Anthropic models (not GCC federal, GCC High or DoD) | GA setting | [eudb-subprocessor] |
@@ -528,9 +526,9 @@ in declarative agents GA" claim, which stays out of this table for exactly that 
 | 2026-11-12 (passed; re-read 2026-11-17 and 2026-11-30 — the page revised on 2026-11-24 still listed GPT-4.1 and GPT-5 Chat as GA and had no past-tense retirement statement; re-read 2026-12-07 — the page revised 2026-12-03 now says "GPT 4.1 & GPT-5 Chat retired on November 12, 2026", keeps them in EU/EFTA environments with cross-region data movement off until November 30, 2026 (the page's note says access "can't be extended beyond this date" because of EU AI Act requirements, while its retirement table marks an extension as available for those rows) and in FedRAMP environments until further notice, while its availability table still lists GPT-4.1 and GPT-5 Chat as GA and GPT-5 Auto and GPT-5 Reasoning as preview) | Copilot Studio retires GPT-4.1, GPT-4.1 Mini, GPT-5 Chat, GPT-5 Auto and GPT-5 Reasoning (extension available); FedRAMP tenants and regions where cross-geo movement is restricted keep GPT-4.1 and GPT-5 | GPT-4.1 and GPT-5 Chat retirement stated in past tense; completion for the other three unconfirmed on the page | [copilot-model-select] |
 | 2026-12-23 and 2027-01-15 (upcoming; read 2026-12-07) | Copilot Studio retires "GPT Chat Latest (Oct 2026)" on 2026-12-23 (no extension; replacement "GPT Chat Latest (Nov 2026)", now the default) and Claude Sonnet 4.6 on 2027-01-15 (extension available; replacement "GPT-6 Luna Think deeper") | scheduled in the page's retirement table | [copilot-model-select] |
 | 2026-11-01 (passed; re-read 2026-11-12 — 11 days after the stated date — and the Learn page still says existing settings "continue to be honored until November 1, 2026" in future tense, so the retirement remains unconfirmed there) | Preview-era PowerShell opt-in parameters for Copilot in SharePoint stop being honored | retiring | [sp-get-started] |
-| 2026-12-01 (date passed; re-read 2026-12-07 — the page, still dated 2026-07-31, still says "Microsoft Foundry is retiring workflows on December 1, 2026" in present tense and "After December 1, 2026" for the effect, so completion is unconfirmed on the page) | Microsoft Foundry's visual workflow designer and in-portal execution retire; YAML-defined workflows keep running as hosted agents under Microsoft Agent Framework | preview feature, partial retirement | [foundry-workflow] |
-| 2026-12-09 (upcoming; page dated 2026-11-20) | EU/EFTA/UK Anthropic subprocessor setting simplified: the "Microsoft 365 apps only" option is removed, and tenants on it or with no selection move to "All users" (Claude enabled); "No users" is unchanged | announced setting change, admin check recommended | [eudb-apps-setting] |
-| end of 2026 (announced 2026-11-05; Learn now says "starting in December 2026") | EU/EFTA tenants gain a (default-off) setting to move Claude processing into the EU Data Boundary automatically; existing opted-in users need take no further action | announced, not shipped | [eudb-euboundary-blog] |
+| 2026-12-01 (date passed; re-read 2026-12-07 and 2026-12-14 — the page, still dated 2026-07-31, still says "Microsoft Foundry is retiring workflows on December 1, 2026" in present tense and "After December 1, 2026" for the effect, so completion is unconfirmed on the page) | Microsoft Foundry's visual workflow designer and in-portal execution retire; YAML-defined workflows keep running as hosted agents under Microsoft Agent Framework | preview feature, partial retirement | [foundry-workflow] |
+| 2026-12-09 (passed; page dated 2026-12-11, read 2026-12-14, past tense) | Anthropic subprocessor setting simplified: the "All users for Microsoft 365 apps only" option is retired, and tenants on it or with no selection move to "All users" (Claude enabled); "No users" and other selections are kept | shipped | [eudb-apps-setting] |
+| 2026-12-09 (passed; announced 2026-11-05 for "end of 2026"; Learn page dated 2026-12-11, read 2026-12-14) | Claude Opus 5.5 and Sonnet 5.5 can run inside the EU Data Boundary when an admin selects "Models hosted within the EU"; other Claude models are not covered; tenants that enabled Claude earlier start on "within and outside the EU" | shipped, narrower than announced | [eudb-subprocessor], [eudb-euboundary-blog] |
 | ongoing, per roadmap feed | A unified "Workflows" app for Teams + SharePoint automation menus | GA per roadmap feed | [RM491632][rm-workflows-app] |
 | 2026-03-09 (passed) | Copilot Cowork Research Preview announced; "integrated the technology behind Claude Cowork into Microsoft 365 Copilot" | Research Preview | [cowork-announce-blog] |
 | 2026-03-30 (passed) | Copilot Cowork "available via the Frontier program" | Frontier | [cowork-frontier-blog] |
@@ -766,7 +764,7 @@ coverage):
 | Use case | Deciding whether and how to build on or alongside Microsoft 365 Copilot's skills, Copilot Studio agents, Work IQ, and Agent 365 governance — not a single tool pick |
 | Skills extensibility | Copilot-in-SharePoint Skills: GA, but no admin on/off switch and no governance-registry entry; cannot call external systems or run custom code |
 | Agent governance | Agent 365: GA control plane for agents and BYO tool servers; SharePoint Skills are not represented in it at all (documented silence, not a stated exclusion), and the BYO MCP registry explicitly excludes Foundry/declarative-agent tool consumption during preview |
-| Model choice, residency & contract | Copilot Studio supports external models from Anthropic, xAI, and Mistral; Anthropic models are excluded from the EU Data Boundary outright and off by default for in-scope customers; Claude's own Foundry hosting has no EU Data Zone deployment type; Claude's contractual posture differs by path (Foundry vs. standard M365 subprocessor vs. opt-in Data Retention models) |
+| Model choice, residency & contract | Copilot Studio supports external models from Anthropic, xAI, and Mistral; only Claude Opus 5.5 and Sonnet 5.5 are covered by the EU Data Boundary (since 2026-12-09, admin-selected); Claude's own Foundry hosting has no EU Data Zone deployment type; Claude's contractual posture differs by path (Foundry vs. standard M365 subprocessor vs. opt-in Data Retention models) |
 | Licensing model | Mixed by design across surfaces — a seat-based Copilot licence, usage-based credits, and a free gated tier each apply to different parts of the family, not one rule; see [Licences](microsoft-agent-stack-analysis.md#licences-2026-11-18) for E3, E5, the E7 Frontier Suite, Business plans and billing, and [The Frontier program](microsoft-agent-stack-analysis.md#the-frontier-program) for the three Frontier gates (admin enrolment, individual opt-in, and Agent 365 Frontier, which needs one E7 licence); current prices are on the vendor pages ([Pricing](#pricing)), with dated E7 and Agent 365 exceptions |
 | Maturity | Mixed: core Skills, Agent 365, and Work IQ are GA; several adjacent automation hooks (document-generation connectors, Package Management API mutations, the BYO MCP registry) remain preview |
 
@@ -781,8 +779,8 @@ SharePoint Skills' own documentation makes no such claim — a further point of 
 similarity). SharePoint
 Skills themselves have no governance registry entry, so an organization relying on Agent 365 as its
 single control plane will not see them there. The EU residency story has gaps on both the Microsoft
-side (Anthropic excluded from the EU Data Boundary outright, and off by default for in-scope
-customers) and the Anthropic side (no EU Data Zone on Foundry) — plan around both, not just one. Customer Key and Double Key Encryption have opposite effects on Copilot
+side (only two Claude models covered by the EU Data Boundary, and only when an admin selects
+it) and the Anthropic side (no EU Data Zone on Foundry) — plan around both, not just one. Customer Key and Double Key Encryption have opposite effects on Copilot
 access — confirm which one actually protects a given workload before assuming either. Several
 cited pages carry dates that have passed or will soon (2026-10-31, 2026-11-01, 2026-11-12,
 2026-12-01); the drift monitor now flags an entry once its `due` date passes, so each one gets
@@ -805,9 +803,9 @@ re-checked even when Microsoft leaves the page unchanged.
 - Before relying on Customer Key or Double Key Encryption as a blanket encryption policy for
   content Copilot needs to read, confirm which one actually protects each workload — they have
   opposite, documented effects on Copilot's ability to access that content.
-- Track the announced end-of-2026 EU Data Boundary change for Claude models (2026-11-05 blog post,
-  no shipped date yet) and re-check whether it has actually gone live before treating the
-  Residency section's "excluded today" framing as still current past 2026-12-31.
+- Track which Claude models the EU Data Boundary covers (Opus 5.5 and Sonnet 5.5 as of
+  2026-12-14) and whether the page starts stating the EU, EFTA and UK default; re-read the
+  Residency section against the page when it is re-dated.
 
 ## Cross-References
 
@@ -865,9 +863,9 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Microsoft 365 Copilot — Package Management API overview][package-api] | GA-shaped reads vs. preview writes, licence requirement |
 | [Microsoft Graph — agentRegistry (beta) resource][agent-registry-beta] | Legacy API replacement notice |
 | [Microsoft Graph — UTCM/TCM authentication setup][utcm-setup] | Public preview, service-principal (app-only) authentication |
-| [Claude models from Anthropic in Microsoft Online Services][eudb-subprocessor] (page revised 2026-11-04, re-read 2026-11-12; dated 2026-11-20 on 2026-11-23, adds a pointer to the 2026-12-09 change) | Anthropic EU Data Boundary exclusion, subprocessor/Data-Retention postures, EU/EFTA/UK admin setting and re-opt-in, commercial-cloud default on, retention periods |
-| [Enable Claude models only for Copilot experiences in Microsoft 365 apps][eudb-apps-setting] (page dated 2026-11-20, read 2026-11-23) | The 2026-12-09 setting change for EU/EFTA/UK tenants (options, what no selection becomes) and "coming into the EU Data Boundary starting in December 2026" |
-| [Microsoft Copilot blog — Bringing Claude models in Microsoft Copilot into the EU Data Boundary (2026-11-05)][eudb-euboundary-blog] | Announced, not-yet-shipped end-of-2026 change moving Claude processing into the EU Data Boundary for EU/EFTA tenants |
+| [Claude models from Anthropic in Microsoft Online Services][eudb-subprocessor] (page revised 2026-11-04, re-read 2026-11-12; dated 2026-11-20 on 2026-11-23; dated 2026-12-11, re-read 2026-12-14) | EU Data Boundary coverage for Opus 5.5 and Sonnet 5.5 since 2026-12-09 and the within-EU model setting, subprocessor/Data-Retention postures, commercial-cloud default on, government clouds, retention periods |
+| [The "All users for Microsoft 365 apps only" option for Claude models is now retired][eudb-apps-setting] (page dated 2026-11-20, read 2026-11-23; retitled and dated 2026-12-11, read 2026-12-14) | The 2026-12-09 retirement of the apps-only option (options, what no selection becomes) |
+| [Microsoft Copilot blog — Bringing Claude models in Microsoft Copilot into the EU Data Boundary (2026-11-05)][eudb-euboundary-blog] | The end-of-2026 announcement that preceded the 2026-12-09 change |
 | [Microsoft 365 Copilot — Flex routing][flex-routing] | Default-on cutover date, older-tenant guidance, Multi-Geo scope |
 | [Claude in Microsoft Foundry][claude-foundry] | Deployment types, absence of an EU-region type |
 | [Claude in Microsoft Foundry — Data, privacy, and security][claude-foundry-privacy] | Processor role, hosting-option processing-location split |

@@ -2,7 +2,7 @@
 title: Microsoft 365 Copilot Agents Analysis — Cowork, Copilot Code, Managed Runtime, Declarative Agents
 purpose: First-party read of the agent surfaces in Microsoft 365 Copilot (Cowork, the new Copilot, Managed Runtime, declarative agents, Researcher and Analyst) and the paths for building on them.
 created: 2026-12-03
-updated: 2026-12-07
+updated: 2026-12-14
 status: assess
 ---
 
@@ -124,7 +124,7 @@ same underlying technology as GitHub Copilot" and says "frontier models like Ast
 run on" usage-based billing [new-copilot-blog]. "Fable" here is the Claude Fable family named
 explicitly elsewhere in this doc — Cowork's own what's-new log lists "Claude Fable 5 (Preview)"
 [cowork-whats-new], and the EU Data Boundary section of
-[microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md#residency-anthropic-excluded-from-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either) names "Claude Fable 5" and "Claude
+[microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md#residency-only-two-claude-models-in-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either) names "Claude Fable 5" and "Claude
 Mythos 5" [eudb-subprocessor] — so this announcement does reference an Anthropic model, just
 without saying so by vendor name. Copilot Code's own application card (below) does name Claude and
 GPT models specifically, for its own surface.
@@ -524,7 +524,7 @@ for new projects [spfx-1-24-release].
 | [Conditional Access for agent identities][entra-ca-agents], [Conditional Access for agents][entra-ca-agent-id] | Licence prerequisites; Block as the only grant control for agent identities, compliant device also for agent users; the agent user account's mailbox and chat (read 2026-12-03) |
 | [Copilot Cowork models][cowork-models] | Current model picker, regions, EU Data Boundary restriction to GPT models (read 2026-12-03) |
 | [Microsoft 365 Copilot service description][m365-copilot-service-desc] | Analyst availability by cloud and licence footnote (read 2026-12-03) |
-| [Claude models from Anthropic in Microsoft Online Services][eudb-subprocessor] (page revised 2026-11-04, re-read 2026-11-12; dated 2026-11-20 on 2026-11-23, adds a pointer to the 2026-12-09 change) | Anthropic EU Data Boundary exclusion, subprocessor/Data-Retention postures, EU/EFTA/UK admin setting and re-opt-in, commercial-cloud default on, retention periods |
+| [Claude models from Anthropic in Microsoft Online Services][eudb-subprocessor] (page revised 2026-11-04, re-read 2026-11-12; dated 2026-11-20 on 2026-11-23; dated 2026-12-11, re-read 2026-12-14) | EU Data Boundary coverage for Opus 5.5 and Sonnet 5.5 since 2026-12-09, subprocessor/Data-Retention postures, commercial-cloud default on, retention periods |
 | [Microsoft 365 Copilot — Copilot APIs overview][copilot-apis-overview] | Licensing distinct from the general-purpose Graph API |
 | [Work IQ overview][work-iq-overview] | REST/MCP/A2A surfaces, licensing model, Workspaces |
 | [Copilot Studio — Memory overview][studio-memory] | Preview, per-user-per-agent, 28-day auto-delete |

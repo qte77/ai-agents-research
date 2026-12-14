@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-09
+updated: 2026-12-14
 status: assess
 ---
 
@@ -413,13 +413,13 @@ see the previous names in some places" and that role IDs and core permissions ar
 | Dimension | Foundry Agent Service | Copilot Studio / Microsoft 365 Copilot |
 |---|---|---|
 | Runtime | Prompt, voice and hosted (container) agents [foundry-agents] | Studio-hosted agents; Managed Runtime for apps ([Managed Runtime](microsoft-365-copilot-agents-analysis.md#microsoft-copilot-managed-runtime-preview)) |
-| Claude availability | Yes, Azure-hosted or Anthropic-hosted; Anthropic-hosted is Global Standard only, and US Data Zone Standard applies only to Azure-hosted [claude-foundry] | Claude models are offered in Copilot; EU Data Boundary excludes Anthropic ([Residency](microsoft-365-copilot-analysis.md#residency-anthropic-excluded-from-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either)) |
+| Claude availability | Yes, Azure-hosted or Anthropic-hosted; Anthropic-hosted is Global Standard only, and US Data Zone Standard applies only to Azure-hosted [claude-foundry] | Claude models are offered in Copilot; the EU Data Boundary covers only Claude Opus 5.5 and Sonnet 5.5, since 2026-12-09 ([Residency](microsoft-365-copilot-analysis.md#residency-only-two-claude-models-in-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either)) |
 | MCP / A2A | MCP servers as tools; A2A v1.0 generally available, v0.3 in preview [foundry-agents] | Work IQ over A2A, MCP, REST ([work-iq-overview]); BYO MCP servers are preview ([byo-mcp]) |
 | Memory | Memory is a listed Foundry tool [foundry-agents] | Not checked in this pass (see [Three things called "harness"](microsoft-365-copilot-agents-analysis.md#three-things-called-harness)) |
 | Agent identity and IdP | Entra agent identity per agent; Entra ID | Entra; [Agent 365 registry](../frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared) |
 | Least-privilege roles | Foundry Agent Consumer (invoke), Foundry User (build) | Maker and invoke roles not checked; the tenant-admin roles are in [Licences](#licences-2026-11-18) |
 | Licences | Azure consumption; no seat | Per-user Copilot or usage-based billing; Agent 365 per user |
-| Regions | Claude: no EU Data Zone (see Residency) | EU Data Boundary excludes Anthropic |
+| Regions | Claude: no EU Data Zone (see Residency) | EU Data Boundary covers Claude Opus 5.5 and Sonnet 5.5 only |
 | Release status | Foundry Learn pages read 2026-11-20 (no status label recorded); Entra agent identity status in [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal) | See [Timeline](microsoft-365-copilot-analysis.md#timeline) |
 
 ## Checking agent configuration in a tenant (community tools, 2026-12-07)
