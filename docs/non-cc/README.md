@@ -43,6 +43,7 @@ Standalone analyses of coding agents and orchestration tools beyond Claude Code.
 | [oracle-cloud-agent-stack-analysis.md](agents/oracle-cloud-agent-stack-analysis.md) | Oracle agent stack: OCI Generative AI Agents and Enterprise AI Agents, AI Agent Studio for Fusion Applications; OCI IAM verbs and resource types, Fusion duty roles, licences (planned Custom AI Agent subscription), Claude availability, MCP/A2A, regions, dated status | Cloud | No |
 | [ibm-agent-stack-analysis.md](agents/ibm-agent-stack-analysis.md) | IBM agent stack: watsonx Orchestrate and its ADK, Claude via Bedrock (preview), MCP/A2A, identity and connections, MAU-based plans, regions, dated status | Cloud / on-prem | Partial (ADK MIT) |
 | [alibaba-cloud-agent-stack-analysis.md](agents/alibaba-cloud-agent-stack-analysis.md) | Alibaba Cloud agent stack: Model Studio (Bailian) apps, AgentRun, AgentBay / Agent Sandbox, Agent Identity, Qwen-Agent; RAM policies, licences (pay-as-you-go, Token Plan Team), Claude availability, regions, dated status | Cloud | Partial (Qwen-Agent Apache-2.0) |
+| [world-models-landscape.md](agents/world-models-landscape.md) | Landscape: world models for agents — World Labs Atlas (now AMD; hosted, MCP server, weights planned early 2027), Genie 4, Cosmos 3, V-JEPA 2-AC, Runway GWM-1, HunyuanWorld-Voyager, Matrix-Game; trajectory and estate fit | Mixed | Mixed |
 
 ## Coding Agents & IDEs
 
