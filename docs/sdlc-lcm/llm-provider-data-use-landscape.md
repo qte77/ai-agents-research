@@ -33,14 +33,14 @@ and the [Not verified](#not-verified) section lists what was read.
 |---|---|---|---|---|
 | Anthropic | Legal pages and help pages word it differently; see [part 1][ant-cc] | No; Claude Code sessions only through the opt-in Development Partner Program | See [part 1][ant-cc] | Claude Code: qualified Claude for Enterprise accounts, via sales |
 | OpenAI | Yes, opt-out | No (API since 2023-03-01) | Abuse logs up to 30 days | By prior approval; many stateful endpoints excluded |
-| Azure OpenAI / Foundry | n/a | No | Abuse store in the customer's geography; period not stated | No ZDR product; Modified Abuse Monitoring by application |
+| Azure OpenAI / Foundry | n/a | No | Abuse store in the customer's geography; period not stated | No product by that name found; Modified Abuse Monitoring by application |
 | AWS Bedrock | n/a | No | Set per Region by a retention mode | Mode `none`; some models need account approval |
 | Google | Controlled by the History setting; default not stated | Paid API and Vertex AI: no; free API: yes | Paid API: "a limited period", no number | Vertex AI, by configuration per feature |
-| OpenRouter | n/a | No (OpenRouter itself) | Metadata only, unless you opt in | Per request, per account or in guardrails |
+| OpenRouter | n/a | No (OpenRouter itself) | Metadata only, unless you opt in or content is flagged as potential CSAM | Per request, per account or in guardrails |
 | Mistral | Yes, opt-out | Free Studio: may train; pay-as-you-go: opt-out | API: 30 rolling days for abuse monitoring | Pay-as-you-go, stateless calls, by request |
 | xAI (SpaceXSI) | May train, with a user setting; default not stated | No | API: 30 days | Team-wide toggle |
-| GitHub Copilot | Free, Pro, Pro+: yes since 2026-04-24, opt-out | Business, Enterprise: no | Not stated first-party | Through GitHub's agreements with model hosts, not a customer switch |
-| Meta | Not verified | Standard tier: no; discounted tier: yes | No fixed period stated | Qualified teams, via sales |
+| GitHub Copilot | Free, Pro, Pro+: yes since 2026-04-24, opt-out | Business, Enterprise: not affected by the change | Not stated first-party | Through GitHub's agreements with model hosts; no customer switch found |
+| Meta | Not verified | Standard tier: no; discounted tier: may | No fixed period stated | Qualified teams, via sales |
 | DeepSeek | Policy lists training as a purpose; opt-out right listed | Not stated for the API | "As long as necessary" | Not stated |
 | Groq | n/a | No (services agreement) | Inference data not retained; logs up to 30 days | Console setting |
 | Together AI | n/a | No, opt-in | No fixed period when prompt storage is on | On by default for new organisations |
@@ -131,7 +131,7 @@ doc gives both wordings and claims no default.
 ### OpenRouter
 
 - **Default:** OpenRouter stores no prompts or responses unless you opt in to logging or to OpenRouter's use of
-  them (for a 1% discount); request metadata is always stored ([data collection][or-data]).
+  them (for a 1% discount), or content is flagged as potential CSAM; request metadata is always stored ([data collection][or-data]).
 - **Upstream providers:** separate settings decide whether requests may go to providers that train on data,
   for paid and for free models. "Safety Retention" lets a provider keep requests for abuse prevention; if you
   set nothing, self-serve accounts allow it and enterprise accounts use ZDR only ([ZDR][or-zdr]).
@@ -170,8 +170,8 @@ xAI's docs and legal pages now appear under the SpaceXSI name.
 - **Individual plans:** from 2026-04-24, interaction data from Copilot Free, Pro and Pro+ is used for training
   unless the user opts out; Business and Enterprise are not affected ([GitHub blog][gh-blog], 2026-03-25). The
   opt-out is the **Allow GitHub to use my data for AI model training** setting ([manage policies][gh-pol]).
-- **Model hosts:** GitHub holds ZDR agreements with some model hosts, such as OpenAI; customers get no ZDR
-  switch of their own ([model hosting][gh-host]).
+- **Model hosts:** GitHub holds ZDR agreements with some model hosts, such as OpenAI; the pages read show no
+  ZDR switch for customers ([model hosting][gh-host]).
 
 ### Meta
 
@@ -221,12 +221,15 @@ xAI's docs and legal pages now appear under the SpaceXSI name.
 ## Patterns
 
 - **Consumer opt-out, paid opt-in.** Every consumer product that states a default (OpenAI, Mistral, Copilot
-  individual plans, Perplexity) trains unless the user turns it off. Every paid business or API tier that
-  states a position does not train unless the customer turns it on. Free or discounted developer tiers can
+  individual plans, Perplexity) trains unless the user turns it off. Most paid business and API tiers do not
+  train unless the customer turns it on; Mistral pay-as-you-go and Cohere are opt-out instead, and OpenAI
+  may use some API content to train safety classifiers. Free or discounted developer tiers can
   train: the unpaid Gemini API, Mistral's free Studio mode, Meta's Discounted Services and Cohere's trial.
-- **ZDR is gated and partial.** Most providers require approval or an enterprise plan. Stateful features
+- **ZDR is often gated and always partial.** Many providers require approval or an enterprise plan; Groq,
+  Together AI, Fireworks AI, xAI, OpenRouter and Bedrock offer it as a setting. Stateful features
   (stored conversations, files, batch jobs, assistants) are excluded nearly everywhere, and CSAM screening
-  continues under ZDR at OpenAI, AWS Bedrock and OpenRouter.
+  continues under ZDR at OpenAI and OpenRouter (Bedrock likewise keeps CSAM review outside its zero operator
+  access model).
 - **Frontier models pull retention back in.** Bedrock requires retention for Claude Fable 5.x unless an account
   is approved for ZDR, and Azure has announced the end of Modified Abuse Monitoring for models released from
   2026-11-01. Our reading: abuse review for the newest models is winning over ZDR.
@@ -238,7 +241,7 @@ xAI's docs and legal pages now appear under the SpaceXSI name.
 Read on 2026-12-14; each item says what was tried.
 
 - **Meta AI app (consumer):** every cell. The English generative-AI privacy page and the Meta help page
-  returned HTTP 400 to both fetchers.
+  returned HTTP 400 to polyfetch; WebFetch got only Dutch headings and cookie-consent text.
 - **Gemini apps:** the default state of the History setting (the Privacy Hub states none).
 - **Gemini API:** the number of days paid-tier prompts are logged. The terms page is script-rendered, so these
   cells rest on a model-extracted reading of it.
