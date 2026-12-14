@@ -2,7 +2,7 @@
 title: CC Multi-Account & Profile Switching Landscape
 purpose: How to run multiple Claude Code subscription accounts — concurrently or switched — in one OS environment, via the native CLAUDE_CONFIG_DIR mechanism and community tools built on it.
 created: 2026-07-23
-updated: 2026-12-08
+updated: 2026-12-14
 status: assess
 ---
 
@@ -50,6 +50,11 @@ alias claude-personal='CLAUDE_CONFIG_DIR=$HOME/.claude-personal command claude'
 The variable is now listed in the [official env vars reference][env-vars] (checked 2026-11-26), which
 mentions running multiple accounts side by side; it is ignored in project and local settings.
 Cross-ref: [CC-env-vars-reference.md](../cc-native/configuration/CC-env-vars-reference.md).
+
+**Switching accounts under one configuration directory.** Since v2.1.339, resuming a session that
+started under another account or organization asks first, and continuing shares the
+conversation's history with the new account; see
+[CC-session-lifecycle-analysis.md § Resuming a session from another account](../cc-native/sessions/CC-session-lifecycle-analysis.md#resuming-a-session-from-another-account).
 
 ## Repo Helper: `scripts/cc-multi-account.sh`
 

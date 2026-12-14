@@ -2,7 +2,7 @@
 title: CC Print Mode Gotchas
 purpose: Document undocumented requirements and pitfalls when using claude -p for headless/CI execution.
 created: 2026-03-23
-updated: 2026-11-26
+updated: 2026-12-14
 status: reference
 ---
 
@@ -83,6 +83,15 @@ Observations from running `claude -p` as an unattended/scripted lane, distinct f
 
 **A `/goal` headless run can report `success` with an empty `result`.** A `claude -p` run driving [`/goal`](CC-goal-analysis.md) ended with `subtype: success` and an empty `result` field even after it had shipped PRs (CC 2.1.310, Codespaces, 2026-10-24). Read the PRs or the session transcript to confirm what happened — the `result` field in the `stream-json`/`json` output is not a reliable completion summary for this flow.
 
+## 5. Account Switch Stops a Resumed Print-Mode Run (v2.1.341+)
+
+Since v2.1.341 (2026-12-09, rolling out per the [changelog][cc-changelog]) `claude -p` with
+`--resume` or `--continue` stops with a "This session was started with" message when the session
+belongs to another claude.ai account or an API key. Add `--allow-account-switch` to continue on the
+current account ([CLI reference][cc-cli-ref]), or set `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1`.
+Continuing shares the conversation's history with the current account; see
+[CC-session-lifecycle-analysis.md § Resuming a session from another account](CC-session-lifecycle-analysis.md#resuming-a-session-from-another-account).
+
 ## Summary Table
 
 See [CC-cli-reference.md](../configuration/CC-cli-reference.md) for canonical flag definitions. This table covers behavioral gotchas only.
@@ -94,14 +103,18 @@ See [CC-cli-reference.md](../configuration/CC-cli-reference.md) for canonical fl
 | `--setting-sources user` | Skip project settings only | Can cause hangs (inconsistent) |
 | `--verbose` | Enable verbose output | Required for stream-json in `-p` mode |
 | `--permission-prompts none` | Skip permission prompts in `-p` mode | Pair with `--permission-mode auto` for a fully unattended run |
+| `--allow-account-switch` | Let a resumed `-p` run continue another account's session | Needed since v2.1.341; continuing shares the history with the current account |
 
 ## Sources
 
 | Source | Content |
 |---|---|
 | CC 2.1.81, empirical testing, 2026-03-23 | Original findings (§1–3): `stream-json`/`--verbose`, `--bare` auth, `--setting-sources` hangs |
+| [CC changelog][cc-changelog], [CLI reference][cc-cli-ref] | §5: v2.1.341 print-mode stop and `--allow-account-switch` (read 2026-12-14) |
 | [CC permissions docs][cc-permissions] | "Project allow rules and workspace trust" — confirms `permissions.allow` rules wait for the trust dialog, which a `claude -p` run never shows |
 | CC 2.1.310, Codespaces, 2026-10-24 | Owner observations (§4): workspace-trust warning text, stale `GH_TOKEN`/`GITHUB_TOKEN`, and `/goal` reporting an empty `result` |
 | CC 2.1.310, `claude --help`, 2026-10-24 | `--permission-prompts` and `--permission-mode auto` flag text, confirmed directly against this version |
 
 [cc-permissions]: https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust
+[cc-changelog]: https://code.claude.com/docs/en/changelog
+[cc-cli-ref]: https://code.claude.com/docs/en/cli-reference

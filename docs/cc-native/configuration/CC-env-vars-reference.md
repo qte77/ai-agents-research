@@ -2,7 +2,7 @@
 title: CC Environment Variables Reference
 purpose: Consolidated reference for CLAUDE_CODE_* and related env vars relevant to autonomous agent workflows, including undocumented vars from binary string extraction.
 created: 2026-03-27
-updated: 2026-12-11
+updated: 2026-12-14
 status: adopt
 ---
 
@@ -153,6 +153,7 @@ Toggle metric attributes to trade granularity for storage cost. Source: [monitor
 
 | Variable | Default | Purpose | Source |
 |---|---|---|---|
+| `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` | (unset) | `1` turns off the dialog shown before a session continues on another account or organization, and lets `claude -p` continue such a session (v2.1.339, v2.1.341). In the changelog, not in the env-vars table (read 2026-12-14); see [CC-session-lifecycle-analysis.md](../sessions/CC-session-lifecycle-analysis.md#resuming-a-session-from-another-account) | [changelog][cc-changelog-docs] |
 | `CLAUDECODE` | Set by CC | Session guard — set to `1` in shells CC spawns. Clear to enable recursive spawning | [env-vars][env-vars] |
 | `CLAUDE_CONFIG_DIR` | `~/.claude` | Override the configuration directory (settings, hooks, plugins, memory; on Linux/Windows also credentials → per-dir login = one account per dir, enabling concurrent multi-account sessions; macOS credentials stay in Keychain and carry over). Now listed on the official env vars page (checked 2026-11-26); ignored in project and local settings; credential storage is covered by the [authentication docs](https://code.claude.com/docs/en/authentication.md#credential-management). Earlier (2026-07-23) documented only in the [debug-config guide][debug-config] | [env-vars][env-vars] |
 | `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` | `8` | Consecutive times a `Stop`/`SubagentStop` hook may block the turn from ending before CC overrides it and ends the turn; `0` disables the cap. See [CC-hooks-system-analysis.md § Stop-hook loop cap](CC-hooks-system-analysis.md#stop-hook-loop-cap) | [env-vars][env-vars] |
@@ -437,6 +438,7 @@ Cross-ref: [CC-binary-architecture.md](CC-binary-architecture.md), [CC RE landsc
 [settings-ref-env]: https://code.claude.com/docs/en/settings-reference#env
 [settings-ref]: https://code.claude.com/docs/en/settings-reference
 [changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+[cc-changelog-docs]: https://code.claude.com/docs/en/changelog
 [code-mode]: https://code.claude.com/docs/en/code-mode
 [remote-control]: https://code.claude.com/docs/en/remote-control
 [cc-caching]: https://code.claude.com/docs/en/prompt-caching
