@@ -3,7 +3,7 @@ title: CC Mods (Function Hooks) Analysis
 source: https://code.claude.com/docs/en/plugins/mods/overview
 purpose: Analysis of Claude Code mods, in-process JavaScript/TypeScript event handlers shipped as plugins, for extensibility, governance and the agent substrate rubric.
 created: 2026-10-02
-updated: 2026-12-11
+updated: 2026-12-14
 status: assess
 ---
 
@@ -53,7 +53,7 @@ Earlier check (2026-10-15 and 2026-10-22): the directory held exactly `README.md
 
 Anthropic's own tutorial for writing a mod ([claude.dev, Addy Osmani, 2026-10-01][claudedev-mods-blog]) walks through three sample mods shared, unsupported, in the `claude-code/mods` directory of a separate `claude-code-playground` repository ([source][mods-overview]): `token-weather` (a context-window forecast band above the prompt), `blast-radius` (holds a destructive Bash command — `rm -rf`, `git reset --hard`, a force push — in a pane with Proceed/Cancel until approved), and `replay-theater` (a `/replay` command that steps through a turn's file edits as a diff). None of the three is an official product; they are worked examples, and Anthropic's own docs link the same three from [the mods overview page][mods-overview].
 
-claude.dev (tagline: "Sharing tips, tricks, and POVs from Anthropic's developers.") also runs a [mods showcase][claudedev-mods] — "Small TypeScript functions that ship inside Claude Code plugins. They hook its events, change what it does, and draw their own UI in the terminal." — listing the three samples, the built-in `/diff`, AGENTS.md and sec-default mods, and one community mod, **Next steps** by Thariq Shihipar, installed with `claude plugin install next-steps@claude-community`. The site states no owner in its footer; the tagline and its links to the `anthropics` GitHub org are the only signals. Community mod guides outside Anthropic, and the catalogs left out under the pruning rule, are covered in [CC-community-plugins-landscape.md § Community Mod Catalogs](../../cc-community/CC-community-plugins-landscape.md#community-mod-catalogs).
+claude.dev (tagline: "Sharing tips, tricks, and POVs from Anthropic's developers.") also runs a [mods showcase][claudedev-mods] — "Small TypeScript functions that ship inside Claude Code plugins. They hook its events, change what it does, and draw their own UI in the terminal." — listing the three samples, the built-in `/diff`, AGENTS.md and sec-default mods, and one community mod, **Next steps** by Thariq Shihipar, installed with `claude plugin install next-steps@claude-community`. The site states no owner in its footer, but claude.com's navigation links it as its "Developer blog" and the site's page metadata names Anthropic as publisher (both read 2026-12-14). Community mod guides outside Anthropic, and the catalogs left out under the pruning rule, are covered in [CC-community-plugins-landscape.md § Community Mod Catalogs](../../cc-community/CC-community-plugins-landscape.md#community-mod-catalogs).
 
 ## Event Handling, API, Interface, Testing and Debugging (read 2026-12-11)
 
