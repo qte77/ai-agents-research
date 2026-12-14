@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-11
+updated: 2026-12-14
 status: assess
 ---
 
@@ -327,6 +327,17 @@ that constrains them. Its release evidence names the same kinds of supply-chain 
 (SBOM, VEX, signatures, provenance), attached per release rather than per agent run, but the post gives no formats,
 levels or tooling. What those artefact types are is in the next subsection.
 
+### Factory as code: Open Factory Spec (Warp)
+
+[warpdotdev/open-factory-spec][ofs] is a vendor-led specification for describing a software factory as version-controlled files, independent of what runs it (MIT, 1,301 stars, created 2026-12-09, no GitHub releases; `gh api`, read 2026-12-14). The README and `SPEC.md` are at v0.2.0 (commit "Define portable hooks", 2026-12-14); v0.1 is kept only as a historical snapshot, so a "version 0.1" description is already out of date. The jump took five days, which says the schema is not stable.
+
+- **Layout (documented):** a required `factory.yaml` (repositories, defaults, governance, optional blueprint), `stages/*.md`, `workers/<name>/worker.md` (one worker is the "foreman" orchestrator), `runners/*.yaml` (sandboxes), `automations/`, `webhooks/`, shared `skills/`, `scorers/` (LLM-as-judge evaluators) and `benchmarks/<suite>/{suite.yaml,tasks/*.yaml}`. v0.2.0 adds portable hooks and requires a `schemaVersion` of `"0.2.0"`.
+- **Human gates (documented):** a blueprint is stages plus transitions plus gates; a gate is a checkpoint where work waits for a human's input or approval. Transitions are natural-language rules the foreman interprets, so routing is model-judged, not a state machine.
+- **Benchmarks (documented):** each benchmark task pins its starting repositories to exact Git commit SHAs, so past factory runs can be replayed against a changed factory configuration.
+- **Who runs it:** the README points to Warp Factories as the place to use it and says the project is "initially maintained by Warp", with an intention to open development later; it also invites custom runtimes. The example factories target Warp's runtime and are not validation fixtures. No second implementation was found (read 2026-12-14).
+
+**Evidence level:** documented spec from the vendor; no independent adopter and no measured benefit were found, so the factory-as-code framing (an infrastructure-as-code analogy) is the vendor's claim, not a shown result. **Trajectory:** vendors are turning the factory from prose and prompts into a versioned, benchmarkable artefact; watch for a second runtime or a non-Warp maintainer as the sign that it becomes a standard. Cross-reference: [versioned factories, signed receipts, one merge gate](#a-practitioner-design-versioned-factories-signed-receipts-one-merge-gate).
+
 ### Release evidence stack
 
 The practitioner account and Meppiel's receipts both lean on four artefact types. This table says what each is and
@@ -411,6 +422,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 
 | Source | Content |
 |---|---|
+| [warpdotdev/open-factory-spec][ofs] | README, `SPEC.md` header, MIT `LICENSE`, commit history, `gh api` stars (read 2026-12-14) |
 | [AI-DLC workflows repo][aidlc] | README, licence, stars, release (read 2026-12-04) |
 | [Entire: the git forge for agent-human collaboration][entire] | Vendor blog, 2026-10-26: components and what it says is live (read 2026-12-04) |
 | [Wikipedia: Software factory][wp-sf] | Historical lineages (a): Japanese industrial movement + Microsoft's 2004 methodology |
@@ -542,3 +554,4 @@ HumanLayer's separate approval-gate SDK),
 [asf-repo]: https://github.com/coleam00/ai-software-factory
 [aidlc]: https://github.com/awslabs/aidlc-workflows
 [entire]: https://entire.com/blog/the-git-forge-for-agent-human-collaboration
+[ofs]: https://github.com/warpdotdev/open-factory-spec

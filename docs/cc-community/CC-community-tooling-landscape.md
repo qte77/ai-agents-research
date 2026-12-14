@@ -4,7 +4,7 @@ purpose: Survey of community developer tools that integrate with Claude Code (co
 status: research
 platform_scope: [claude-code, cursor, codex, gemini-cli, opencode, windsurf, zed, antigravity]
 created: 2026-03-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 **Details:** Also covers session-workflow enforcement (cc-sessions), session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage).
@@ -484,6 +484,14 @@ runs out. The gateway listens locally and, per its README, speaks the OpenAI Cha
 protocols and translates between them; it can import providers from CC Switch. Evidence level: README-documented. Whether pooling
 a consumer plan across other agents fits each vendor's terms was not checked; verify before relying on it.
 
+## fastsh (Windows agent shell)
+
+[QwinkleTee/fastsh][fastsh] (MIT, 2,184 stars, created 2026-12-06, v1.5.0 on 2026-12-14; `gh api`, read 2026-12-14) is a single Windows executable that stays running as a persistent shell, so an agent's tool calls go to it instead of starting a new PowerShell or Git Bash process each time. It has three MCP tools (`run`, `run_batch`, `session`) and 59 built-in commands (`rg`, `fd`, `jq` and others). `run_batch` sends 10 to 15 independent commands in one call. It targets a known failure mode: a background child holding stdout or stderr open makes the agent wait out a long timeout. The README says fastsh closes those handles after 150 ms; the source (`src/runner_win.rs`) also puts children in a Windows Job Object that is killed on close. Evidence level: shipped, source-read. **Vendor claims, not independently reproduced:** the README's 22-check Windows benchmark (about 48% lower API spend with Claude Code) and its up-to-176x and larger speedups against stock PowerShell 5.1 come from the author's own runs. **Trajectory:** Windows-specific runtime fixes for agent tool loops; the saving comes from fewer shell spawns and fewer model round-trips.
+
+## sleepytoken (overnight quota use)
+
+[erkamyaman/sleepytoken][sleepytoken] (MIT, 1,466 stars, created 2026-12-08, v1.1.0 on 2026-12-14; `gh api`, read 2026-12-14) schedules coding agents to work when a subscription's usage window would otherwise go unused. It reads the user's agent sessions, notes, TODO comments and issues, picks ideas, turns each into a `SPEC.md` by questioning itself, then builds on a branch named `sleepytoken/<date>-<task>`. Per the README it never pushes: prompts forbid it, `git push`, `gh` and publishing are blocked at the tool level for Claude Code, and Codex runs with `--sandbox workspace-write`. It drives the user's own installed agents (`claude -p`, `codex exec`, `agy -p`) and hands a task to another agent when one hits its limit, returning when the window resets. Same author as rust-anything and unslop-anything. Evidence level: README-documented; not run here. **Trajectory:** unattended overnight loops keyed to usage-window resets; see [loop engineering](../sdlc-lcm/agentic-engineering-disciplines-landscape.md). Whether such use is within each plan's terms was not checked; verify before relying on it.
+
 ## Detailed Tool Landscapes
 
 Per-tool entries for three categories have moved to focused topic docs; the cross-tool comparison below still covers all of them:
@@ -554,6 +562,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | ticpu/claude-conversation-search-mcp | Session-log tool; 9 stars, GPL-3.0, last push 2026-11-20 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/ticpu/claude-conversation-search-mcp> |
 | miyago9267/resesh | Session-log tool; 5 stars, MIT, last push 2026-10-14 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/miyago9267/resesh> |
 | kmizzi/claude-code-sessions | Session-log tool; 3 stars, MIT, last push 2026-11-30 (`gh api` 2026-12-11); not checked for named independent users or a measured benefit beyond the repo metadata. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-11 | <https://github.com/kmizzi/claude-code-sessions> |
+| sqwishai/ippon | Criterion 3: 152 stars, Apache-2.0, v0.3.7 on 2026-12-11, created 2026-11-24 (`gh api` 2026-12-14); no named independent users, macOS Apple silicon only, and its speed figures (for example 4.6x) are the vendor's own. Concept kept: a local decision model returns probabilities instead of tokens, and `ippon claude` starts Claude Code with that model available for triage. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-14 | <https://github.com/sqwishai/ippon> |
+| sidharthrajaram/walle | Criterion 3: 636 stars, MIT, v0.1.6 on 2026-12-12, created 2026-12-01 (`gh api` 2026-12-14); macOS only, no named independent users. Concept kept: a disk-cleanup tool for agent leftovers (worktrees, temp clones) that deletes only what has been quiet for 24 hours and has no uncommitted or unpushed work (its `SKILL.md`). The underlying problem is real: openai/codex#35383 reports 118 temp repo copies, 202 GB in about three days (user report, open, read 2026-12-14). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-14 | <https://github.com/sidharthrajaram/walle> |
 
 ## Sources
 
@@ -561,6 +571,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 |---|---|
 | [mobile-agent-testers][mat] · [fast-anything][fast-anything] · [shrink-anything][shrink-anything] | Three new Claude Code plugins: README, licence files, `gh api` records and releases (read 2026-11-23; shrink-anything 2026-11-25; licence files re-read 2026-12-04); self-reported claims only |
 | [safe-anything][safe-anything] | Agent and code security scanner: README, MIT `LICENSE`, `gh api` record and release (read 2026-12-04); self-reported claims only |
+| [fastsh][fastsh] · [sleepytoken][sleepytoken] | READMEs, MIT licence files, `gh api` records and releases; fastsh `src/runner_win.rs` (read 2026-12-14); benchmark figures are the authors' own |
 | [RTK repository][rtk-repo] | CLI proxy, hook integration, benchmarks |
 | [rtk-ai/rtk#839][rtk-839] | Independent benchmark findings |
 | [GSD repository][gsd-repo] · [GSD Core][gsd-core] | Meta-prompting + context engineering framework; archived, README points to GSD Core (`gh api` 2026-11-21) |
@@ -658,3 +669,5 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [shrink-anything]: https://github.com/EL4CTEO/shrink-anything
 [safe-anything]: https://github.com/erkamyaman/safe-anything
 [magpie]: https://github.com/yetone/magpie
+[fastsh]: https://github.com/QwinkleTee/fastsh
+[sleepytoken]: https://github.com/erkamyaman/sleepytoken
