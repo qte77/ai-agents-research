@@ -58,6 +58,7 @@ Lifecycle management specs for the qte77 coding agent ecosystem.
 | [software-factory-landscape.md](software-factory-landscape.md) | Disambiguates historical, DevSecOps-vendor, and agentic "software factory" senses; rubric-scores Cloudflare's Astro triage GitHub Action; convergence finding on human gates at spec/merge; economics, failure and verification evidence (Stripe and Uber claims vs seven 2026 studies) |
 | [agent-substrate-reference-architecture.md](agent-substrate-reference-architecture.md) | Synthesis of the plan 0009 rubric rows: store-first reference architecture for shared, versioned, traceable memory/context (8×6 evidence matrix, layers, composed rubric row, open cells, estate mapping) |
 | [agent-security-lifecycle-landscape.md](agent-security-lifecycle-landscape.md) | Synthesis: agent security by lifecycle stage (build-time analysis, pre-deployment evaluation, runtime enforcement, observation, governance), owner sections per stage, credentials by stage, practices and corpus gaps |
+| [post-quantum-migration-analysis.md](post-quantum-migration-analysis.md) | Post-quantum cryptography migration: the 2026-12-05 Anthropic and OpenAI statement, vendor timelines, Factory's migration skill, trajectory |
 
 ## Framework Grounding
 
