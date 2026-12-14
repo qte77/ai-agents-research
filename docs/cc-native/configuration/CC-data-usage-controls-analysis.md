@@ -27,7 +27,7 @@ customer-side OpenTelemetry export (data you send to *your own* collector), see
 | Account type | Training on Claude Code sessions | Where it is set |
 |---|---|---|
 | Consumer: Free, Pro, Max, Ultra ([data-usage][cc-data-usage]) | The user chooses whether sessions may be used to improve future models | claude.ai settings, data privacy controls ("Model Improvement") |
-| Commercial: Team, Enterprise, API, third-party platforms, Claude Gov | Existing commercial terms apply: no training unless the organization opts in | The Development Partner Program (below) is the opt-in route |
+| Commercial: Team, Enterprise, API, third-party platforms, Claude Gov | Existing commercial policies apply: no training on Claude Code code or prompts unless the customer has chosen to provide its data for model improvement | The Development Partner Program (below) is that route |
 
 **Exceptions that apply even with training off (consumer).** Both the [consumer terms][consumer-terms] (§4, effective
 2025-10-08) and the [privacy policy][privacy-policy] (§2, effective 2026-12-10) name two cases:
@@ -61,6 +61,7 @@ progress, or in a model already trained, stays there. Incognito chats are never 
 | Thumbs-rating feedback (claude.ai) | Up to 5 years, de-linked from the user ID | [training article][privacy-training] |
 | Transcript shared from a quality survey | Up to 6 months | [data-usage][cc-data-usage] |
 | Development Partner Program data | Up to 2 years | [DPP article][dpp] |
+| Cloud sessions | The retention for the account type (rows above); individual sessions can be deleted at any time | [data-usage][cc-data-usage] |
 | Local transcripts in `~/.claude/projects/` | 30 days by default (`cleanupPeriodDays`) | [data-usage][cc-data-usage], [settings reference][cc-settings-ref] |
 
 ## Telemetry, error reports and feedback
@@ -86,7 +87,9 @@ progress, or in a model already trained, stays there. Incognito chats are never 
 | `/feedback` reports | On | Off |
 | Session quality surveys | On | On |
 
-Source: [data-usage § Default behaviors by API provider][cc-data-usage].
+Source: [data-usage § Default behaviors by API provider][cc-data-usage]. The same section notes an exception: when a host
+platform sets `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`, metrics default to on for the providers it lists, Claude
+Platform on AWS among them.
 
 ### Env vars that turn it off
 
@@ -99,7 +102,7 @@ Descriptions are from the [env-vars reference][cc-env-vars], read 2026-12-14.
 | `DISABLE_ERROR_REPORTING` | Opts out of error reporting; any non-empty value, as above |
 | `DISABLE_FEEDBACK_COMMAND` | `1` disables `/feedback`, `/bug` and `/share`; the older name `DISABLE_BUG_COMMAND` still works |
 | `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY` | `1` disables the quality surveys. They are also off under `DISABLE_TELEMETRY`, `DO_NOT_TRACK` or the next variable |
-| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | Disables auto-updates, telemetry, error reporting and `/feedback` together. Any non-empty value counts. Plugin-marketplace auto-install has its own switch (`CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL`). It also blocks Remote Control; see [CC-env-vars-reference.md](CC-env-vars-reference.md) |
+| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | Disables nonessential traffic in one switch: auto-updates, telemetry, error reporting and `/feedback`, plus further background checks the env-vars page lists. Any non-empty value counts. Per [data-usage][cc-data-usage] it doesn't affect the WebFetch check or official plugin-marketplace auto-install (that has its own switch, `CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL`). It also blocks Remote Control; see [CC-env-vars-reference.md](CC-env-vars-reference.md) |
 
 None of these change whether session content is used for training. That is the account setting above, or the
 organization's commercial terms.
@@ -133,7 +136,6 @@ organization's commercial terms.
 ## Not documented (as of 2026-12-14)
 
 - **The consumer toggle's starting value.** No page read states it (see above).
-- **Cloud-session retention in days.** [data-usage][cc-data-usage] says sessions can be deleted individually but gives no period.
 - **Error-report retention.** Not stated on the pages read.
 
 ## Cross-References
