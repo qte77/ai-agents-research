@@ -3,7 +3,7 @@ title: Legacy Migration Validation — Locksmith Loop and Shadow Comparison
 purpose: Validating a legacy-code migration without a human-written oracle: Amex Locksmith Loop (COBOL to Java), and shadow-comparing old and new code (Anthropic Rust migration, GitHub Scientist).
 source: https://arxiv.org/abs/2607.28271
 created: 2026-09-24
-updated: 2026-12-05
+updated: 2026-12-14
 status: assess
 ---
 
@@ -72,10 +72,21 @@ The same post frames why a verifier matters with what it calls a "generator–ve
 
 A tool in the same family for agent-assisted ports is rust-anything, which records the original's behaviour and replays recorded cases against the port; see its entry in [agent-frameworks-infrastructure-landscape.md § 3](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#3-lightweight--specialized-frameworks), including its star-velocity and self-benchmark caveats. The recorded-input replay there differs from shadowing in that it checks only what the recording covers.
 
+## Ports and Rewrites Checked Against a Frozen Original (added 2026-12-14)
+
+Two new projects apply the same "the original is the oracle" idea to agent-written replacements. Both are weeks old.
+
+- **go-anything.** [boracomet/go-anything][go-anything] (MIT, 483 stars, created 2026-12-02, v0.3.2 on 2026-12-12; `gh api`, read 2026-12-14) is a port of the rust-anything idea, aimed at Go, with a headline use case of moving a Laravel app to the Laravel Go framework route by route. It records the original's exit code, output and files written (with `--http`, status, headers and body too), then replays the cases against the port; a "gate" must pass before a unit counts as done. Its own `docs/STATUS.md` says the one-command loop has not been run with a real coding agent, and the README says no language is verified yet (read 2026-12-14). Recording runs the original's real code, so the README advises a copy and a test database; its sandbox flag is opt-in. It sits below the corpus's 1,000-star adoption bar, so it is kept here as a concept (characterization testing, side-effect capture, a strangler-style front door that sends unported requests to the old app), not as a recommended tool. The README's speed figures for Laravel Go are the author's own measurements on one machine, not independently reproduced.
+- **nanolize.** [NVlabs/nanolize][nanolize] (Apache-2.0, 1,212 stars, created 2026-12-04, no releases; `gh api`, read 2026-12-14) accompanies [arXiv:2612.10354][nanolize-paper] (submitted 2026-12-07), which uses the rewrite for a different goal: shrinking a repository. An agent rewrites a repository from a behavioral specification; tests and baseline outputs from the original are frozen first as the checks. The abstract reports 45.3% fewer code tokens across nine repositories (715 frozen checks) and 58.8% across 14 more in seven languages (603 checks), and agents using 36.5% fewer tokens on Detectron2 understanding tasks with the rewrite (abstract; authors' figures, not independently reproduced). The paper's design separates author from verifier: the author works from the spec in an empty workspace with tests blocked, and the checks are deterministic. Do not mix the 36.5% task-token figure with the README's smaller code-size figure for Detectron2; they measure different things.
+
+**Trajectory:** migration and shrinking tools are converging on the same loop (freeze behavior, let an agent rewrite, replay until nothing differs), with an explicit wall between the agent that writes and the checks that judge it. Evidence is two new repos and one preprint; no independent user report was found.
+
 ## Sources
 
 | Source | Content |
 |---|---|
+| [boracomet/go-anything][go-anything] | README, `docs/STATUS.md`, MIT licence file, `gh api` record and release (read 2026-12-14) |
+| [NVlabs/nanolize][nanolize] · [arXiv:2612.10354 abstract][nanolize-paper] | README, licence, `gh api` record; abstract figures (read 2026-12-14) |
 | [arXiv:2607.28271 abstract][paper-abs] | Title, authors (American Express), abstract, submission date |
 | [arXiv:2607.28271 HTML][paper-html] | Author affiliation confirmation (American Express, aexp.com) |
 | [Anthropic, "Migrating our Messages API to Rust"][anthropic-rust] | Shadow-verification method, loops and reported CPU / latency figures; read 2026-11-27 |
@@ -87,3 +98,6 @@ A tool in the same family for agent-assisted ports is rust-anything, which recor
 [anthropic-rust]: https://www.anthropic.com/research/migrating-api-to-rust
 [scientist-post]: https://github.blog/developer-skills/application-development/scientist/
 [scientist-repo]: https://github.com/github/scientist
+[go-anything]: https://github.com/boracomet/go-anything
+[nanolize]: https://github.com/NVlabs/nanolize
+[nanolize-paper]: https://arxiv.org/abs/2612.10354

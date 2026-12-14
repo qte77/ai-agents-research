@@ -3,7 +3,7 @@ title: CC Code-Analysis Tooling Landscape
 purpose: Code-understanding tools that integrate with Claude Code (knowledge graphs, semantic LSP, structural search, repo packers) and cross-harness evidence on grep vs. semantic search.
 status: research
 created: 2026-06-14
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 Code-analysis and code-context tools for Claude Code: knowledge-graph builders, live-LSP semantic toolkits, structural search/rewrite, and one-shot repository packers. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). They split along **precompute-a-graph** (Graphify, AxiomCode Graph, Graphicle, Code-Review-Graph, codebase-memory-mcp) vs. **live-LSP** (Serena) vs. **on-demand structural search** (ast-grep MCP) vs. **trigram-indexed text search** (tgrep) vs. **local hybrid lexical+semantic search** (zg, XERJ) vs. **embedded semantic search** (cocoindex-code) vs. **one-shot export** (Repomix, code2prompt).
@@ -428,6 +428,21 @@ A different category from the graph/LSP/search/packer tools above: Floorplan ask
 
 The project's own README distinguishes itself from two similar tools it names directly: [Archify][archify] (any of 10 diagram types, including non-code processes, for Claude Code/Codex/Cursor/OpenCode) and [Understand Anything][understand-anything] (a full code knowledge graph down to functions, for Claude Code/Codex/Cursor/Copilot/Gemini CLI) — Floorplan's own framing is "understand and check an app you own" versus "draw a diagram" (Archify) or "study a large codebase function by function" (Understand Anything); it positions itself as complementary to both rather than a replacement. **Caveat**: at two weeks old (created 2026-10-27) this is an early-stage project with no independent review found.
 
+## sem (Ataraxy Labs)
+
+**Repo**: [Ataraxy-Labs/sem][sem] | **Stars**: 3,690 (`gh api`, read 2026-12-14) | **License**: Apache-2.0 per the GitHub API; the README says "MIT OR Apache-2.0" and both licence files exist | **Version**: v0.30.1 (2026-11-10), last push 2026-11-28
+
+A command-line tool on top of Git that parses code with tree-sitter and diffs at the level of entities (functions, classes, methods) instead of lines. It also answers "who calls this" (`sem find --callers`) and "what does this change touch" (`sem impact`), and can produce a review certificate for a commit range.
+
+### CC Integration
+
+On macOS and Linux, `sem config setup` registers a Claude Code `UserPromptSubmit` hook and a tool hook around Edit, Write and MultiEdit; per the README, after an edit it tells the agent which sibling implementations it left untouched, which callers still use a changed signature and which tests reach the change, and stays silent otherwise. Setup edits `~/.claude/settings.json` and backs it up first. A separate script checks user-defined "promises" after each edit. Cloud queries are opt-in per repo (README, read 2026-12-14).
+
+### Adoption Considerations
+
+- **Evidence level:** documented and shipped; no measured benefit for agents is reported by the project, and no independent user was checked here.
+- **Overlap:** the callers and impact queries overlap with [Graphify](#graphify-safishamsi) and [Code-Review-Graph](#code-review-graph-tirth8205); the distinct part is the post-edit hook that pushes the answer to the agent unprompted. **Trajectory:** from line diffs to entity-level diffs surfaced automatically to the agent after each edit.
+
 ## Grep vs. semantic search for coding agents
 
 Canonical home in this corpus for the question "why do agent harnesses default to grep, and when does it
@@ -526,6 +541,7 @@ before native reads"). Aider's repo map and LSP tools were not tested. Code:
 [skills-cli]: https://github.com/vercel-labs/skills
 [decision-models-landscape-code]: ../non-cc/reference/open-decision-models-landscape.md#tools-built-on-jev
 [floorplan]: https://github.com/haydenschmitty/floorplan
+[sem]: https://github.com/Ataraxy-Labs/sem
 [archify]: https://github.com/tt-a1i/archify
 [understand-anything]: https://github.com/Egonex-AI/Understand-Anything
 
@@ -537,6 +553,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 |---|---|---|---|
 | Qodo open-aware | 503 stars; last push 2025-10-29, outside the 12-month window (`gh api` 2026-11-21). Reassess: a commit or release in the last 12 months, plus 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/qodo-ai/open-aware> |
 | Qodo agents (Commands Playbooks) | 122 stars; last commit on `main` 2025-10-06, outside the 12-month window (`gh api` 2026-11-21). Reassess: a commit or release in the last 12 months, plus 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/qodo-ai/agents> |
+| papapitufo/atlas | Criterion 3: 813 stars, MIT, v0.6.0 on 2026-12-12, created 2026-12-07 (`gh api` 2026-12-14); no named independent users and no measured benefit. Concept kept: an `/atlas` command has Claude group code by purpose, a builder adds facts (imports, DB tables, git history), a commit timeline highlights what changed, and hooks log each Claude turn that edits code; it publishes a private Claude artifact by default (the copy contains code), `/atlas local` avoids that (README, read 2026-12-14). Same category as [Floorplan](#floorplan-haydenschmitty). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-14 | <https://github.com/papapitufo/atlas> |
 
 ## Sources
 

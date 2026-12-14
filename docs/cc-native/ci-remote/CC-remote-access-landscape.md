@@ -3,7 +3,7 @@ title: CC Remote Access Landscape
 source: https://www.omnara.com
 purpose: Comparison of remote access options for monitoring and steering Claude Code sessions (autonomous loops, teams, baselines) from mobile/web.
 created: 2026-03-07
-updated: 2026-12-08
+updated: 2026-12-14
 status: research
 ---
 
@@ -119,10 +119,13 @@ asleep ([source][cc-rc]). Reflects CC v2.1.212+, 2026-07-23.
   (`pingdotgg/t3code`): desktop, web and phone clients over one server.
   Source is MIT per the repo's `LICENSE` file, but the name, logos and
   branding are trademarked, so forks must rebrand ([source][t3code-gh])
-- **Agents**: README lists Claude Code, Codex, Cursor, OpenCode, Grok Build,
+- **Agents**: README lists Claude Code, Codex, OpenCode, Grok Build,
   Antigravity, Kiro, Pi, Muse Code, fx and any Agent Client Protocol (ACP)
   agent; it drives agents already signed in on the host and does not resell
-  tokens ([source][t3code-gh])
+  tokens ([source][t3code-gh]). An earlier version of this entry listed
+  Cursor; the repo's `docs/user/cursor.md` now says its Cursor integration is
+  Grok Build, and the README no longer lists Cursor as a supported agent (it still names
+  Cursor Glass as an inspiration; read 2026-12-14)
 - **Remote access**: the agents run on the host machine; clients connect over
   LAN, Tailscale or "T3 Connect" (account sign-in, no router forwarding; set up with
   `t3 up`, optional per-device approval). The host must stay running
@@ -131,8 +134,15 @@ asleep ([source][cc-rc]). Reflects CC v2.1.212+, 2026-07-23.
 - **Install**: desktop app, Homebrew cask, winget/scoop, `curl` script
   (`t3`), or `npx t3@latest`; iOS and Android apps in the stores
   ([source][t3code-gh])
-- **Adoption and maturity**: about 80.6k stars, latest release v0.1.12
-  (2026-11-25), repo created 2026-02-08 (`gh api`, checked 2026-11-26).
+- **Attention routing (beta, documented)**: the thread sidebar has a "Working"
+  section, on by default, that collapses unpinned threads that are running or
+  waiting on subagents, watched PRs or monitors; a thread returns to the top of
+  Active when it finishes, fails or needs input ([source][t3code-threads],
+  read 2026-12-14). Open issues on the repo report threads that only wait
+  showing as Working ([#47837][t3code-47837]), so treat the grouping as beta
+- **Adoption and maturity**: 100,240 stars, latest release v0.1.16
+  (2026-12-12), repo created 2026-02-08 (`gh api`, read 2026-12-14); it was about
+  80.6k stars and v0.1.12 on 2026-11-26.
   README describes it as "Fast" — vendor marketing, not measured here
 - **Not verified**: voice input, push notifications and end-to-end
   encryption are not stated in the README or the remote-access page
@@ -224,6 +234,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [Omnara GitHub][omnara-gh] — open-source repo (Apache-2.0)
 - [Emdash][emdash] — multi-agent parallel orchestration
 - [T3 Code GitHub][t3code-gh] — open-source multi-agent control plane (MIT), README read 2026-11-24
+- [T3 Code thread docs][t3code-threads] — sidebar and Working section (beta), read 2026-12-14
 - [T3 Code remote-access doc][t3code-remote] — T3 Connect, LAN and Tailscale routes
 - [CloudCLI][cloudcli] — open-source cloud dev environments
 - [CloudCLI GitHub (siteboon/claudecodeui)][cloudcli-gh] — underlying open-source repo
@@ -244,6 +255,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [emdash]: https://emdash.ai/
 [t3code-gh]: https://github.com/pingdotgg/t3code
 [t3code-remote]: https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md
+[t3code-threads]: https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md
+[t3code-47837]: https://github.com/pingdotgg/t3code/issues/47837
 [cloudcli]: https://cloudcli.ai
 [cloudcli-gh]: https://github.com/siteboon/claudecodeui
 [omnara-pricing]: https://www.omnara.com/pricing

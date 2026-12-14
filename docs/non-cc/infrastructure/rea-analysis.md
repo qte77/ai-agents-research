@@ -4,7 +4,7 @@ source: https://github.com/morluto/rea
 purpose: Assess REA, an MCP server and CLI giving coding agents reverse-engineering tools for native binaries, JS/Electron apps, .NET assemblies, and websites.
 platform_scope: [claude-code, codex, cursor, gemini-cli]
 created: 2026-10-11
-updated: 2026-11-26
+updated: 2026-12-14
 status: assess
 ---
 
@@ -91,6 +91,23 @@ verify any of the showcased case studies (DX-Ball, Notion, TH04) or run REA agai
 once independent usage reports or security review of the MCP surface (a tool that drives
 reverse-engineering binaries and can launch native analysis engines) are available.
 
+## Related: zword (added 2026-12-14)
+
+[sai2fast/zword][zword] is a second reverse-engineering engine aimed at agents: Apache-2.0, 2,938
+stars, created 2026-12-07, release v0.2.2 on 2026-12-13 (`gh api`, read 2026-12-14). Its README says
+it reads executables, libraries, firmware and app packages, decompiles machine code to typed C, and
+ships a `zword` CLI plus `zword-mcp`, an MCP server several agents can share. Where REA drives
+existing engines (Hopper, Ghidra, IDA), zword is its own decompiler.
+
+The concept worth keeping is evidence labelling: each answer says what was read from the file and
+what was inferred, and each function carries a `complete` or `partial` status. That is the same
+idea as quote-checked facts in knowledge pipelines, applied to binaries. The speed and accuracy
+figures (42 times faster than Ghidra 12.2 across eight binaries; the top DecBench Union score among
+decompilers that use no LLM, scored by the vendor on 2026-12-13) are vendor claims, not checked here.
+
+Trajectory: a one-week-old repo with fast star growth, the same pattern REA showed. Reassess when
+an independent DecBench submission or a named user appears.
+
 ## Sources
 
 | Source | Content |
@@ -98,10 +115,12 @@ reverse-engineering binaries and can launch native analysis engines) are availab
 | [morluto/rea][repo] (README) | Product description, target summary, agent support list, FAQ, disclaimer (removed by 2026-11-26), star-history (accessed 2026-10-11, checked 2026-11-26) |
 | [morluto/rea][repo] (repo metadata) | Stars/forks/issues/watchers, license, created/pushed dates (accessed 2026-10-11 via GitHub API) |
 | `LICENSE` file, decoded via GitHub API, 2026-10-11 | MIT license text, copyright "morluto" |
+| [sai2fast/zword][zword] (README, repo metadata) | zword facts, evidence labels and vendor benchmark claims (read 2026-12-14) |
 | [morluto/rea][repo] (repo metadata, latest release) | Refreshed stars/forks/issues, license, push date, `rea-agents-6.9.0` (accessed 2026-11-17 via GitHub API) |
 | [bethington/ghidra-mcp][ghidra-mcp] | Nearest open reverse-engineering MCP server; Apache-2.0, 219 tools per README (accessed 2026-11-17) |
 
 [repo]: https://github.com/morluto/rea
+[zword]: https://github.com/sai2fast/zword
 [rea-install]: https://github.com/morluto/rea/blob/main/docs/getting-started/installation.md#supported-agents
 [rea-targets]: https://github.com/morluto/rea/blob/main/docs/reference/supported-targets.md
 [ghidra-mcp]: https://github.com/bethington/ghidra-mcp
