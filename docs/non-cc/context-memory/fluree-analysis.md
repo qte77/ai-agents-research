@@ -9,7 +9,7 @@ status: assess
 
 ## What It Is
 
-[Fluree DB][repo] is a Rust graph database that stores RDF 1.1/1.2 data and queries it with SPARQL,
+[Fluree DB][repo] is a Rust graph database that stores RDF 1.1 data (RDF 1.2 support is rated partial) and queries it with SPARQL,
 JSON-LD queries or openCypher, serves the Cypher surface over the Bolt protocol so official Neo4j
 drivers connect (conventional port 7687, enabled by `--bolt-listen-addr`), and adds SHACL validation,
 BM25 and HNSW vector search inside the query engine, Apache Iceberg and R2RML graph sources, and
@@ -17,7 +17,8 @@ time travel to any past transaction, timestamp or commit. Created 2020-10-19, 57
 released 2026-12-07 (`gh api`, read 2026-12-14). It is the long-lived project here, unlike the
 small embedded stores [Minigraf][minigraf], [HelixDB][helixdb] and [LatticeDB][latticedb].
 
-Abbreviations used here are expanded in the [glossary](../../glossary.md).
+Standard abbreviations used here (such as MCP, RDF, SPARQL, SHACL and JSON-LD) are expanded in the
+[glossary](../../glossary.md).
 
 ## Licence: Source-Available, Not Open Source
 
@@ -77,8 +78,9 @@ we did not check.
 
 RDF and labelled property graphs are converging through RDF 1.2, where a statement about a
 statement becomes a first-class, standard construct; Fluree's annotations and its Cypher-over-Bolt
-surface are an early implementation of that bridge. Separately, graph databases are adding MCP
-servers and agent-memory layers. For an agent knowledge base the interesting part is provenance:
+surface are an early implementation of that bridge. Separately, Fluree ships an MCP server and an
+agent-memory crate; whether graph databases broadly follow is not shown here (Minigraf has no MCP
+server, and HelixDB's MCP server serves its documentation). For an agent knowledge base the interesting part is provenance:
 `source` and `confidence` on an edge is the stored counterpart of the quote-plus-location check in
 [Ontology Anything][oa], and `fluree doc` is a competing ingestion path.
 

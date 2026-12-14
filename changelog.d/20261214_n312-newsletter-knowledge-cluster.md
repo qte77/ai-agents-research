@@ -4,4 +4,4 @@
 
 ### Changed
 
-- Basalt (Anthropic endpoint, Claude Code session-affinity slots), Hindsight (the raw-log-versus-memory thread) and CL-Bench refreshed from first-party sources; `CC-memory-system-analysis.md` now settles that the Anthropic post and the Microsoft paper cite the same Continual Learning Bench (N312).
+- Basalt (Anthropic endpoint, Claude Code session-affinity slots), Hindsight (the raw-log-versus-memory thread) and CL-Bench refreshed from first-party sources; `CC-memory-system-analysis.md` now records that the Anthropic post and the Microsoft paper both point to the same Continual Learning Bench (N312).
