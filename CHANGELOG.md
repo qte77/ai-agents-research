@@ -13,6 +13,86 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.38.0] - 2026-12-14
+
+### Added
+
+- Write-ups of three DeepLearning.AI courses, read from course-page Wayback captures made 2026-12-12 (lessons not
+  read): *Evaluating AI Agents* in `agent-evaluation-metrics-landscape.md`, *Safe and reliable AI via guardrails* in
+  `agent-frameworks-infrastructure-landscape.md` §8, *Adapting Web Applications for AI Agents* in
+  `browser-agents-landscape.md` (N300, first of three PRs).
+
+- Write-ups of three Anthropic-taught DeepLearning.AI courses, read from course-page Wayback captures made 2026-12-12
+  (lessons not read): *Claude Code: A Highly Agentic Coding Assistant* in `CC-agentic-harness-patterns-analysis.md`,
+  *MCP: Build Rich-Context AI Apps with Anthropic* in `CC-connectors-overview.md`, *Building toward Computer Use with
+  Anthropic* in `computer-use-agents-landscape.md` (N300, second of three PRs).
+
+- Write-ups of three DeepLearning.AI courses, read from course-page Wayback captures made 2026-12-12 (lessons not
+  read): *Spec-Driven Development with Coding Agents* in `spec-driven-frameworks-landscape.md`, *Context Engineering*
+  and *Loop Engineering with LangChain Deep Agents* in `agentic-engineering-disciplines-landscape.md` §1 (N300, last
+  of three PRs).
+
+- Vendor MCP servers for engineering and simulation software in `CC-business-api-integrations.md` (dSPACE MCP Hub,
+  Vector CANoe, PTC Codebeamer and Onshape FeatureScript, Siemens STAR-CCM+ and Product Cost Management 2612, SimScale,
+  COMSOL announced, SAP MCP Gateway), a per-server Autodesk status breakdown, and a not-confirmed note (N302, read
+  2026-12-13).
+
+- `antigravity-analysis.md`: remote cloud agents, `/swarm`, Automations, `/learn`, Gemini 4 Neon and Orchestrator (Neon) from the first-party docs and blog, read 2026-12-13 (N303).
+- `cursor-analysis.md`: Cloud Agents API v1 (public beta, `POST /v1/agents`), auth and webhooks still on legacy v0, read 2026-12-13 (N305).
+
+- Palantir AIP row, caveat and sources in `agentic-enterprise-os-landscape.md` Tier 1, from first-party docs read
+  2026-12-13: Ontology as tool surface, Chatbot Studio tools, AIP Logic, Claude availability, Ontology MCP and
+  Palantir MCP (N304).
+
+- `evaluation-data-resources-landscape.md`: the book *Evals for AI Engineers* (Husain, Shankar; O'Reilly), from the author's site; contents not checked (N306).
+
+- OSV.dev and osv-scanner (including its experimental `osv-scanner experimental-mcp` server, added in v2.2.4) as a known-vulnerable-dependency check in `agent-code-analysis-landscape.md`, with the inference that a version lookup does not flag a hallucinated package name (N307).
+- Shannon (Keygraph, AGPL-3.0 AI pentester for web apps and APIs) in the offensive-security section of `agentic-ai-vulnerability-landscape.md`; benchmark claims stay vendor claims (N307).
+- PraisonAI (MIT multi-agent framework, vendor-described as running offline on your own computer) in `agent-frameworks-infrastructure-landscape.md` § 1 (N307).
+
+- `agentic-engineering-disciplines-landscape.md`: a "Framework, harness, runtime and builder" subsection with our working definitions, compared with LangChain's framework/runtime/harness post (N308).
+- Glossary row (Harness) and `harness` hub row for the framework, harness, runtime and builder section.
+
+- Fly.io agent onboarding and payments, from Fly.io's own changelog, blog and pricing pages: auth.md agent sign-up (`agent-identity-auth-landscape.md`), agent credit top-up over MPP approved in Stripe Link (`agentic-payments-landscape.md`), and the Free plan and Sprites connectors (`CC-sandbox-platforms-landscape.md`) (N309).
+- Hub rows in `agentic-web` for the auth.md entry and the Fly.io top-up example.
+
+- ARTEX abuse evidence from the FBI FLASH and Countershift 01, Microsoft, AWS and the Bitrise incident report, plus refreshed ARTEX and Decepticon rows (`agentic-ai-vulnerability-landscape.md`); non-human-identity credential hygiene and detection content from GitGuardian, the FBI PSA, Bitrise and ThreatDefence (`agent-identity-auth-landscape.md`); new `post-quantum-migration-analysis.md` on the 2026-12-05 Anthropic and OpenAI statement and Factory's migrate-post-quantum skill (N310).
+
+- N311 CC tooling cluster: Open Factory Spec v0.2.0 (software-factory landscape), go-anything and nanolize (migration validation), sem (code tooling), fastsh and sleepytoken (community tooling); atlas, ippon and walle recorded as Not included with the concept kept; T3 Code refreshed (100.2k stars, v0.1.16; the Cursor integration is now Grok Build; Working section); zword added beside REA (`rea-analysis.md`); topic hub rows for sem, fastsh, sleepytoken, Open Factory Spec and zword.
+
+- New analyses of Ontology Anything (quote-verified document-to-ontology extraction) and Fluree DB (BUSL-1.1 graph database with edge annotations), both from first-party sources, with vendor benchmark claims labelled; OCRmyPDF added to the document OCR section of `web-scraping-extraction-landscape.md` (N312).
+
+- Reassess ledger (N317): `.github/state/reassess-ledger.jsonl` lists claims parked for a later
+  re-check (states hold, follow-up, resubmission, representment, each with a due date). `make
+  reassess` lists the due entries, and the weekly `reassess-ledger-reminder` workflow keeps one
+  `reassess-due` issue up to date, closing it once nothing is due. Seeded with three re-checks that
+  the docs already flag.
+
+### Changed
+
+- Star and version figures re-read 2026-12-13 for ARTEX, Claude-BugHunter, modern-web-guidance, security-audit-skill, Plannotator, context-mode, codebase-memory-mcp, ponytail, deja-vu and Hermes Agent; Hermes Agent is now at v1.0.3 (v1.0.0 shipped 2026-12-08), so its "pre-1.0" risk note is replaced (N307).
+- Hermes Agent star count in `docs/non-cc/README.md` (43K → 271K) and its latest-version mention in `agent-frameworks-infrastructure-landscape.md` brought up to date; hub rows added for Shannon and the threat-categories section in `_topics/security.md` and for PraisonAI in `_topics/harness.md` (N307).
+
+- M365 drift (#1447): Claude Opus 5.5 and Sonnet 5.5 can run inside the EU Data Boundary since
+  2026-12-09 (admin-selected; other Claude models stay outside); the "apps only" subprocessor option
+  is retired. Residency section, timeline and summary rows rewritten in the Microsoft 365 Copilot
+  analysis (heading renamed, inbound anchors updated) and in three sibling docs; the Foundry
+  workflow re-check moved to 2026-12-28.
+
+- N310 to N312 follow-up: Graphify refreshed (stars, v0.9.130, the direct CLI lookups); sem, fastsh,
+  walle, OCRmyPDF and Ontology Anything link the estate issues they were routed to
+  (qte77/claude-code-plugins#347, qte77/doc-pipeline-engine#317); ippon and sleepytoken get
+  cross-references from the decision-model and usage-tooling docs; papapitufo/atlas joins the
+  reassess ledger; plan 0023 gains rows N318 to N320.
+
+- Basalt (Anthropic endpoint, Claude Code session-affinity slots), Hindsight (the raw-log-versus-memory thread) and CL-Bench refreshed from first-party sources; `CC-memory-system-analysis.md` now records that the Anthropic post and the Microsoft paper both point to the same Continual Learning Bench (N312).
+
+- Copilot Cowork models page (N316): re-read 2026-12-14 (page last updated 2026-12-09). The "only GPT
+  models" EU Data Boundary sentence is gone; for EU users, the page now processes prompts and
+  responses within the Boundary for models hosted by Microsoft, OpenAI and Anthropic, unless the
+  organization allows flex routing. Updated in the Microsoft 365 Copilot agents analysis and the
+  Microsoft agent stack diagram.
+
 ## [0.37.0] - 2026-12-12
 
 ### Added
