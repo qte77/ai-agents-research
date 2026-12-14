@@ -19,10 +19,32 @@ The states:
 Pure parsing and selection logic; I/O lives in reassess-ledger.py.
 """
 import json
+import re
 from datetime import date
 
 STATES = ("hold", "follow-up", "resubmission", "representment")
 FIELDS = ("id", "state", "due", "claim", "where", "source")
+DUE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# Reason: field values end up inside a fenced block in the reminder issue and in the job log; a
+# newline or other control character could close the fence or start a `::` workflow command.
+CONTROL_RE = re.compile(r"[\x00-\x1f\x7f  ]")
+
+
+def _field_error(obj: dict) -> str | None:
+    """The first problem with an object's fields, or None if they are all valid."""
+    for f in FIELDS:
+        if f not in obj:
+            return f"missing field '{f}'"
+        value = obj[f]
+        if not isinstance(value, str) or not value.strip():
+            return f"field '{f}' must be a non-empty string"
+        if CONTROL_RE.search(value):
+            return f"field '{f}' contains a newline or control character"
+    if obj["state"] not in STATES:
+        return f"unknown state '{obj['state']}'"
+    if not DUE_RE.fullmatch(obj["due"]):
+        return f"bad due date '{obj['due']}'"
+    return None
 
 
 def parse_ledger(text: str) -> tuple[list[dict], list[str]]:
@@ -30,7 +52,9 @@ def parse_ledger(text: str) -> tuple[list[dict], list[str]]:
     entries: list[dict] = []
     errors: list[str] = []
     seen: set[str] = set()
-    for n, line in enumerate(text.splitlines(), start=1):
+    # Reason: split on "\n" only; str.splitlines() also splits on U+2028 and similar, which can
+    # appear raw inside a JSON string and would report a phantom line.
+    for n, line in enumerate(text.split("\n"), start=1):
         if not line.strip():
             continue
         try:
@@ -41,15 +65,12 @@ def parse_ledger(text: str) -> tuple[list[dict], list[str]]:
         if not isinstance(obj, dict):
             errors.append(f"line {n}: not a JSON object")
             continue
-        missing = [f for f in FIELDS if f not in obj]
-        if missing:
-            errors.append(f"line {n}: missing field '{missing[0]}'")
-            continue
-        if obj["state"] not in STATES:
-            errors.append(f"line {n}: unknown state '{obj['state']}'")
+        problem = _field_error(obj)
+        if problem:
+            errors.append(f"line {n}: {problem}")
             continue
         try:
-            due = date.fromisoformat(str(obj["due"]))
+            due = date.fromisoformat(obj["due"])
         except ValueError:
             errors.append(f"line {n}: bad due date '{obj['due']}'")
             continue

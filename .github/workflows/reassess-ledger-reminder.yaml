@@ -57,8 +57,12 @@ jobs:
           fi
           gh label create reassess-due --color FBCA04 \
             --description "Reassess-ledger entries due for a re-check (auto-managed by reassess-ledger-reminder)" \
-            2>/dev/null || true
-          num="$(gh issue list --state open --label reassess-due --json number --jq '.[0].number // empty')"
+            --force
+          # Match only this workflow's own issues (bot author + title), so relabelling another
+          # issue `reassess-due` cannot get its body overwritten or the issue closed.
+          num="$(gh issue list --state open --label reassess-due --author app/github-actions \
+            --json number,title \
+            --jq '[.[] | select(.title | startswith("Reassess ledger:"))][0].number // empty')"
           if [ "$EC" = "1" ]; then
             {
               echo "These entries in \`.github/state/reassess-ledger.jsonl\` are due for a re-check. Auto-generated; edited in place on each run."

@@ -33,7 +33,7 @@ def main() -> int:
 
     try:
         text = args.ledger.read_text(encoding="utf-8")
-    except OSError as e:
+    except (OSError, UnicodeDecodeError) as e:
         print(f"ERROR: cannot read {args.ledger}: {e}", file=sys.stderr)
         return 2
     entries, errors = parse_ledger(text)

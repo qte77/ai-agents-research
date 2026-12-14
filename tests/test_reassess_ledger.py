@@ -68,6 +68,28 @@ class ParseLedgerTests(unittest.TestCase):
         _, errors = rl.parse_ledger('["a list"]\n')
         self.assertEqual(len(errors), 1)
 
+    def test_fields_must_be_non_empty_single_line_strings(self):
+        # Reason: a list id crashed the parser (unhashable) and a newline in a claim could close
+        # the issue body's code fence; both must be line errors, never a crash or raw output.
+        bad = [
+            entry(id=["x"]),
+            entry(id=""),
+            entry(id="n", claim={"a": 1}),
+            entry(id="m", claim="x\n```\n@someone"),
+            entry(id="c", source="https://e.example/\r"),
+            entry(id=1),
+        ]
+        entries, errors = rl.parse_ledger("\n".join(bad))
+        self.assertEqual(entries, [])
+        self.assertEqual(len(errors), len(bad))
+        for n, err in enumerate(errors, start=1):
+            self.assertIn(f"line {n}:", err)
+
+    def test_due_must_be_a_yyyy_mm_dd_string(self):
+        for due in (20261201, "2026-W49-2", "20261201", "2026-12-1"):
+            _, errors = rl.parse_ledger(entry(due=due))
+            self.assertEqual(len(errors), 1, due)
+
 
 class DueEntriesTests(unittest.TestCase):
     def test_due_on_or_before_today_sorted_oldest_first(self):
@@ -78,6 +100,10 @@ class DueEntriesTests(unittest.TestCase):
         ]))
         due = rl.due_entries(entries, date(2027, 1, 14))
         self.assertEqual([e["id"] for e in due], ["overdue", "today"])
+
+    def test_same_due_date_sorts_by_id(self):
+        entries, _ = rl.parse_ledger("\n".join([entry(id="b", due="2027-01-01"), entry(id="a", due="2027-01-01")]))
+        self.assertEqual([e["id"] for e in rl.due_entries(entries, date(2027, 1, 14))], ["a", "b"])
 
     def test_nothing_due(self):
         entries, _ = rl.parse_ledger(entry(due="2027-02-01"))
@@ -93,6 +119,12 @@ class RenderReportTests(unittest.TestCase):
         self.assertIn("hold", report)
         self.assertIn("4 days overdue", report)
         self.assertIn("1 of 1 entries due", report)
+
+    def test_entry_due_today_says_due_today(self):
+        entries, _ = rl.parse_ledger(entry(due="2027-01-14"))
+        report = rl.render_report(rl.due_entries(entries, date(2027, 1, 14)), date(2027, 1, 14), 1)
+        self.assertIn("due today", report)
+        self.assertNotIn("overdue", report)
 
     def test_report_with_nothing_due_says_so(self):
         report = rl.render_report([], date(2027, 1, 14), 3)
