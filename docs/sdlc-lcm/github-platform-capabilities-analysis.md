@@ -62,7 +62,7 @@ December 2026 changelog entries (read 2026-12-14):
 - **Secret scanning on workflow logs, GA (2026-12-08).** After a run completes, its logs are scanned for
   supported provider patterns and alerts are raised (filter `location:actions-logs`). Alerts do not
   remove the secret from the log, so rotate it. Only runs completed after enabling are scanned; generic,
-  custom and AI-detected patterns are excluded; private repositories get at most 10 alerts per secret
+  custom and AI-detected patterns are excluded; private and internal repositories get at most 10 alerts per secret
   type per workflow ([changelog][cl-logs]).
 
 ## Dev environments
@@ -155,7 +155,7 @@ Context: the October 2026 changelog entries add an agentic scanner next to CodeQ
 | Dependabot alerts, dependency graph | Included in all plans per the same page | All plans |
 | [Push protection][pushprot] | Blocks a push that contains a detected secret before it reaches the repository | Part of Secret Protection for private repositories; some secret scanning runs by default on public repositories |
 | [Push protection for AI-detected secrets][aipush] | A classifier that reads how a candidate is used in the surrounding code, to block secrets with no predefined format (such as passwords) in pushes, UI commits and file uploads; runs beside the pattern detectors ([changelog][aipush-cl]) | Public preview, off by default; needs Secret Protection or Advanced Security, plus AI-detected secret scanning and push protection enabled on the repository. Consumes AI credits, billed to the organization that owns the repository; post-push AI-detected alerts stay included at no extra charge (read 2026-12-12) |
-| AI usage REST API | Since 2026-12-02 the enterprise and organization `ai_credit/usage` endpoints return six raw token counts per model, without pricing or discounts; no permission change; admins on Business and Enterprise and anyone on individual plans ([changelog][cl-tokens]) | Read 2026-12-14 |
+| AI usage REST API | Since 2026-12-02 the enterprise, organization and user `ai_credit/usage` endpoints return six raw token counts per model (counts generally start with usage on 2026-12-01), without pricing or discounts; no permission change; admins on Business and Enterprise and anyone on individual plans ([changelog][cl-tokens]) | Read 2026-12-14 |
 | [Copilot policies][copol] | Enterprise or organization policies set which Copilot features, agents and models users get; enable, disable or "let organizations decide"; apply to users on a Copilot Business or Enterprise licence; least restrictive wins across organizations of one enterprise, most restrictive across enterprises | Copilot Business or Copilot Enterprise; set by enterprise owners ([manage][copent]) |
 
 ## Issues and pull requests for agents

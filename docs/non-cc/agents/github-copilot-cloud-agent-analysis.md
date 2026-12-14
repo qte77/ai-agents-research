@@ -193,8 +193,9 @@ For agent-config portability this matters: a repo that already keeps an `AGENTS.
   configured by repository or organization rulesets still run" ([code review concepts][cr-concepts]).
 
 - **Severity filter (2026-12-09, GA on github.com).** A repository setting (Settings, Copilot, Code
-  review; needs repository admin) chooses "Show all comments" (the default) or "Show medium and high",
-  which drops low-severity comments ([changelog][cl-severity]; read 2026-12-14).
+  review; needs repository admin) chooses "Show all comments" (the default), "Show medium and high"
+  or "Show high only"; available wherever Copilot code review is, including Copilot Pro, Pro+, Max,
+  Business and Enterprise ([changelog][cl-severity]; read 2026-12-14).
 - **Dependency scans (2026-12-03, public preview).** Copilot can flag, in the pull request that adds
   or updates a package, advisories from the GitHub Advisory Database (low severity not reported) and
   licences outside a built-in allowed set. Both scans are off by default, add to the AI credits a
