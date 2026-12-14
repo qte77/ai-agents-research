@@ -141,7 +141,8 @@ asleep ([source][cc-rc]). Reflects CC v2.1.212+, 2026-07-23.
   read 2026-12-14). Open issues on the repo report threads that only wait
   showing as Working (#47837), so treat the grouping as beta
 - **Adoption and maturity**: 100,240 stars, latest release v0.1.16
-  (2026-12-12), repo created 2026-02-08 (`gh api`, read 2026-12-14).
+  (2026-12-12), repo created 2026-02-08 (`gh api`, read 2026-12-14); it was about
+  80.6k stars and v0.1.12 on 2026-11-26.
   README describes it as "Fast" — vendor marketing, not measured here
 - **Not verified**: voice input, push notifications and end-to-end
   encryption are not stated in the README or the remote-access page
