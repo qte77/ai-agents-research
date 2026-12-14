@@ -1,0 +1,85 @@
+---
+name: Reassess ledger reminder
+
+# Weekly check of .github/state/reassess-ledger.jsonl, the claims parked for a later re-check (states:
+# hold, follow-up, resubmission, representment; definitions in .github/scripts/lib/reassess_ledger.py).
+# Fetches nothing: it lists the entries whose due date has passed in a single `reassess-due` issue,
+# edited in place on each run, and auto-closes that issue once nothing is due. Plan 0023 row N317.
+
+on:
+  schedule:
+    - cron: '0 17 * * 1'  # Mon 17:00 UTC, free slot (other Monday monitors run 08-16)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: reassess-ledger
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Due ledger entries + issue upsert
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: List due entries
+        id: ledger
+        run: |
+          set +e
+          python3 .github/scripts/reassess-ledger.py > due.txt 2> errors.txt
+          echo "ec=$?" >> "$GITHUB_OUTPUT"
+          cat due.txt errors.txt
+
+      - name: Upsert or resolve reassess-due issue
+        env:
+          EC: ${{ steps.ledger.outputs.ec }}
+        run: |
+          set -euo pipefail
+          # Exit codes: 0 = nothing due, 1 = entries due (report lists them). Anything else, or a
+          # code without its report, is a tooling error: fail instead of filing or closing an issue.
+          case "$EC" in
+            0|1) ;;
+            *) echo "::error::reassess-ledger exited $EC (missing, unreadable or invalid ledger)"; exit 1 ;;
+          esac
+          if ! grep -q '^Ledger:' due.txt; then
+            echo "::error::reassess-ledger exited $EC without a report"
+            exit 1
+          fi
+          if [ "$EC" = "1" ] && ! grep -q '^- ' due.txt; then
+            echo "::error::reassess-ledger reported entries due but listed none"
+            exit 1
+          fi
+          gh label create reassess-due --color FBCA04 \
+            --description "Reassess-ledger entries due for a re-check (auto-managed by reassess-ledger-reminder)" \
+            2>/dev/null || true
+          num="$(gh issue list --state open --label reassess-due --json number --jq '.[0].number // empty')"
+          if [ "$EC" = "1" ]; then
+            {
+              echo "These entries in \`.github/state/reassess-ledger.jsonl\` are due for a re-check. Auto-generated; edited in place on each run."
+              echo
+              echo "**To resolve:** re-read each source and update the doc that carries the claim. Then, in the same PR, remove the entry or move its due date and state on. This issue auto-closes when nothing is due."
+              echo
+              echo '```text'
+              cat due.txt
+              echo '```'
+            } > issue-body.md
+            if [ -n "$num" ]; then
+              gh issue edit "$num" --body-file issue-body.md
+              echo "Updated existing issue #$num"
+            else
+              gh issue create --title "Reassess ledger: entries due for a re-check (weekly)" \
+                --label reassess-due --body-file issue-body.md
+            fi
+          elif [ -n "$num" ]; then
+            gh issue comment "$num" --body "Nothing in the reassess ledger is due as of $(date -u '+%Y-%m-%d %H:%M UTC'), auto-closing."
+            gh issue close "$num"
+            echo "Closed resolved issue #$num"
+          else
+            echo "Nothing due and no open reassess-due issue, so nothing to do."
+          fi

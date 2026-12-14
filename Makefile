@@ -10,7 +10,7 @@ endif
 .ONESHELL:
 .PHONY: \
 	setup_node setup_lychee setup_mdlint setup_actionlint setup_shellcheck setup_skills setup_all \
-	check_links check_links_report check_docs check_status check_coverage check_frontmatter check_actions autofix lint test \
+	check_links check_links_report check_docs check_status check_coverage check_frontmatter check_actions autofix lint test reassess \
 	graph-data census graph-fonts preview kb-papers \
 	changelog_new changelog_preview changelog_release \
 	help
@@ -284,6 +284,9 @@ test: ## Run unit tests (stdlib unittest; covers .github/scripts/lib + scripts/p
 
 reconcile: ## Check the newest plan's remaining-work rows against live PR/issue state (needs an authenticated gh)
 	$(PYTHON) .github/scripts/plan-reconcile.py
+
+reassess: ## List reassess-ledger entries due for a re-check (exit 1 when any are due)
+	$(PYTHON) .github/scripts/reassess-ledger.py
 
 
 # MARK: GRAPH
