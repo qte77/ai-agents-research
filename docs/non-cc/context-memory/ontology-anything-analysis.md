@@ -83,7 +83,8 @@ document-to-graph pipeline, and Apache-2.0 plus a Rust core make it cheap to tri
 PDFs or Office files. Against adoption: one week old, one release, two contributors, benchmark
 numbers that are the author's own and tuned on one schema, a hard dependency on two specific hosted
 models for prose, and a pass-through for non-text facts. Re-assess on a second release with an
-independent reproduction or a documented adopter.
+independent reproduction or a documented adopter. A trial as an optional structured-output
+stage is tracked in [qte77/doc-pipeline-engine#317](https://github.com/qte77/doc-pipeline-engine/issues/317).
 
 ## Sources
 

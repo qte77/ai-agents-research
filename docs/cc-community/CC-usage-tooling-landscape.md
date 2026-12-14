@@ -3,7 +3,7 @@ title: CC Usage-Observability Tooling Landscape
 purpose: Token-usage and cost observability tools for Claude Code (and sibling agents) — CodeBurn, ccusage, Claude-Code-Usage-Monitor.
 status: research
 created: 2026-06-14
-updated: 2026-12-08
+updated: 2026-12-14
 ---
 
 Tools that measure token usage and cost across coding-agent sessions. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). They divide into **retrospective** measurement (CodeBurn cross-agent; ccusage CC/Codex-deep) and **predictive** monitoring (Claude-Code-Usage-Monitor). Where RTK reduces tokens *entering* context, these observe what was actually spent — optimization needs measurement.
@@ -188,6 +188,7 @@ transcript, in [§ One week of sessions](../cc-native/context-memory/CC-prompt-c
 
 - [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) — full cross-tool comparison + the rest of the CC tooling landscape
 - [CC-session-cost-analysis.md](../cc-native/sessions/CC-session-cost-analysis.md) — CC's native session-cost extraction
+- [CC-community-tooling-landscape.md § sleepytoken](CC-community-tooling-landscape.md#sleepytoken-overnight-quota-use) — spends a subscription's otherwise unused usage window on scheduled agent work (the other side of usage tracking)
 
 [codeburn]: https://github.com/getagentseal/codeburn
 [codeburn-optimize]: https://github.com/getagentseal/codeburn/blob/main/src/optimize.ts

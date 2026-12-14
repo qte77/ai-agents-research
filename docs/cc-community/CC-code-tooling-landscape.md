@@ -10,7 +10,7 @@ Code-analysis and code-context tools for Claude Code: knowledge-graph builders, 
 
 ## Graphify (safishamsi)
 
-**Repo**: [Graphify-Labs/graphify][graphify] (formerly `safishamsi/graphify`; the old URL still resolves) | **Stars**: 153,737 | **License**: Apache-2.0 (`LICENSE` file) | **Version**: v0.9.120 (2026-11-25); stars and version checked 2026-11-26
+**Repo**: [Graphify-Labs/graphify][graphify] (formerly `safishamsi/graphify`; the old URL still resolves) | **Stars**: 160,900 | **License**: Apache-2.0 (`LICENSE` file) | **Version**: v0.9.130 (2026-12-13); stars and version checked 2026-12-14
 
 Transforms codebases, documentation, papers, and images into queryable knowledge graphs. Two-pass architecture: AST extraction via tree-sitter (local, deterministic) then LLM-powered semantic extraction (parallel subagents). Results merge into a NetworkX graph, clustered via Leiden community detection, exported as interactive HTML, JSON, and markdown reports.
 
@@ -22,6 +22,7 @@ Transforms codebases, documentation, papers, and images into queryable knowledge
 | **PreToolUse hook** | Fires before Glob/Grep to surface graph structure instead of keyword search |
 | **CLAUDE.md** | `graphify claude install` injects section directing Claude to read `GRAPH_REPORT.md` |
 | **MCP server** | `python -m graphify.serve graph.json` exposes `query_graph`, `get_node`, `get_neighbors`, `shortest_path` |
+| **Direct CLI lookups** | `graphify def`, `callers` (cross-checked against `rg`), `callees`, `chain`, `importers`, `tests` and `outline` query the built graph without a model call (README § Using the graph directly, read 2026-12-14) |
 
 ### Key Features
 
@@ -442,6 +443,7 @@ On macOS and Linux, `sem config setup` registers a Claude Code `UserPromptSubmit
 
 - **Evidence level:** documented and shipped; no measured benefit for agents is reported by the project, and no independent user was checked here.
 - **Overlap:** the callers and impact queries overlap with [Graphify](#graphify-safishamsi) and [Code-Review-Graph](#code-review-graph-tirth8205); the distinct part is the post-edit hook that pushes the answer to the agent unprompted. **Trajectory:** from line diffs to entity-level diffs surfaced automatically to the agent after each edit.
+- **Estate follow-up:** trying it in a code-review skill is tracked in [qte77/claude-code-plugins#347](https://github.com/qte77/claude-code-plugins/issues/347).
 
 ## Grep vs. semantic search for coding agents
 
