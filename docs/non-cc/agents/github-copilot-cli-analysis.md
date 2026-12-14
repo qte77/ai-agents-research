@@ -137,7 +137,9 @@ All read 2026-12-14 from GitHub's changelog.
   chat turn. In the SDK, `decisions.ask` takes up to 32 questions over shared context; headlessly,
   `copilot -p --decision` reads context from standard input and prints text or JSONL. They are
   available on all Copilot plans for programmatic use and do not appear in interactive model pickers
-  ([changelog][cl-decision]).
+  ([changelog][cl-decision]). The models it names, `gpt-6-luna-decisions` and `microsoft-decision-1-1`,
+  are covered with the pattern itself in
+  [system-1-decision-models-landscape.md](../reference/system-1-decision-models-landscape.md).
 - **Programmatic tool calling (2026-12-10, public preview, off by default).** The model writes a short
   JavaScript program that Copilot runs through a `run_program` tool to chain dependent calls, loop and
   filter large outputs, so fewer model round trips happen. Programs run in a restricted local
