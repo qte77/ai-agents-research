@@ -50,8 +50,8 @@ README says the same of the government statement (below). We do not link these f
 research post, because the statement does not.
 
 Provenance: we read the statement on Anthropic's site. We did not find an OpenAI-hosted copy of the
-2026-12-05 statement (the guessed URL `openai.com/index/joint-statement-cryptography/` returned 404 on
-2026-12-14), so the OpenAI side rests on Anthropic's page describing it as joint. OpenAI's page for the
+2026-12-05 statement (one guessed URL returned 404 on 2026-12-14; OpenAI's news index was not
+searched), so the OpenAI side rests on Anthropic's page describing it as joint. OpenAI's page for the
 2026-12-02 statement does exist (above).
 
 ## Factory's migrate-post-quantum skill
