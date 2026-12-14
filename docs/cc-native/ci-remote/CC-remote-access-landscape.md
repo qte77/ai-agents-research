@@ -139,7 +139,7 @@ asleep ([source][cc-rc]). Reflects CC v2.1.212+, 2026-07-23.
   waiting on subagents, watched PRs or monitors; a thread returns to the top of
   Active when it finishes, fails or needs input ([source][t3code-threads],
   read 2026-12-14). Open issues on the repo report threads that only wait
-  showing as Working (#47837), so treat the grouping as beta
+  showing as Working ([#47837][t3code-47837]), so treat the grouping as beta
 - **Adoption and maturity**: 100,240 stars, latest release v0.1.16
   (2026-12-12), repo created 2026-02-08 (`gh api`, read 2026-12-14); it was about
   80.6k stars and v0.1.12 on 2026-11-26.
@@ -256,6 +256,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [t3code-gh]: https://github.com/pingdotgg/t3code
 [t3code-remote]: https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md
 [t3code-threads]: https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md
+[t3code-47837]: https://github.com/pingdotgg/t3code/issues/47837
 [cloudcli]: https://cloudcli.ai
 [cloudcli-gh]: https://github.com/siteboon/claudecodeui
 [omnara-pricing]: https://www.omnara.com/pricing
