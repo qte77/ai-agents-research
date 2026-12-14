@@ -36,6 +36,7 @@ Maintain a living knowledge base of AI agent and agent-platform capabilities, CC
 - As a maintainer, I want a monitored vendor page flagged once a dated event it announces has passed, even if the page itself is unchanged, so that retirements and GA dates get re-checked.
 - As a maintainer, I want the decision models re-run monthly on the gold sets and compared with a committed baseline, so that a model or endpoint change that degrades the paper filter is flagged before it skews the weekly triage.
 - As a maintainer, I want a monitor source that didn't run (missing credentials, failed fetch) named in its report, so that a green run never hides a dead source.
+- As a maintainer, I want claims I parked for a later re-check (unconfirmed, waiting on an outside event, dropped for now, or corrected upstream) listed with a due date and raised in one issue when due, so that none is forgotten (`make reassess`).
 
 ## Success Criteria
 
