@@ -278,6 +278,7 @@ make test        # unit tests for src/ + .github/scripts/lib/ modules (stdlib un
 make graph-data  # doc graph for the site (docs with their topic hubs, one edge per linked pair) into ui/doc-graph.json — no LLM
 make census      # rubric evidence matrix from every scored row's subject: tag (8 subjects × 6 properties) — no LLM
 make reconcile   # newest plan's remaining-work rows vs live PR/issue state (needs an authenticated gh)
+make reassess    # reassess-ledger entries due on or before today (exit 1 when any are due)
 make help        # list all recipes grouped by section
 ```
 
