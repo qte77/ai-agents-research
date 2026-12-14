@@ -1,0 +1,97 @@
+---
+title: Ontology Anything Analysis
+source: https://github.com/gogoymh/ontology-anything
+purpose: Analysis of Ontology Anything, a stateless Rust service that turns documents and media into a schema-grounded ontology whose text facts are kept only when their quote is found in the source.
+created: 2026-12-14
+updated: 2026-12-14
+status: assess
+---
+
+## What It Is
+
+[Ontology Anything][repo] is a stateless Rust command-line tool and HTTP/gRPC engine that reads text,
+PDF, Office files, Hancom HWP/HWPX, e-mail, archives, code, images, audio and video and writes a
+schema-grounded ontology (entities and relations) in which every fact carries its source location.
+The README lists page, slide, sheet, cell range, line, timestamp and bounding box as provenance
+fields, and output formats `property_graph` JSON, JSON-LD, Turtle, Neo4j CSV, GraphML and Mermaid.
+It ships an [Agent Skills][agentskills] `SKILL.md` and an optional Claude Code plugin. Apache-2.0
+(the `LICENSE` file is the unmodified Apache 2.0 text), 616 stars, created 2026-12-06, one release
+v0.1.0 (2026-12-13), two contributors (`gh api`, read 2026-12-14). It is about a week old and
+unproven outside its own benchmarks.
+
+## The Idea: Verify Then Keep
+
+The design claim worth recording is the evidence check. A model proposes entities, relations and the
+quote that supports each; ordinary code then tests whether the quote is in the source. With the
+default `--verifier exact`, a fact is kept only when its quote is found; anything that fails
+evidence, agreement, confidence or schema checks goes to a `held` list with a structured reason
+(`evidence_not_found`, `type_conflict`, `low_agreement`, `inferred_only`, `escalation_cap`,
+`schema_violation`), so nothing is dropped silently (README, read 2026-12-14). `fuzzy` forgives
+case, spacing and Unicode forms, `off` marks facts unchecked, and a script of your own can replace
+the check.
+
+Limits stated in the README itself: facts read from images, audio and video are not text quotes, so
+the verifier passes them through unchanged; media is instead confirmed by a second model hearing or
+a consensus step. So "every fact is quote-verified" holds for text facts only. The check also proves
+the quote exists, not that the model read it correctly.
+
+A second design point is the cheapest-path-first ladder: tables and plain declarative sentences are
+parsed by deterministic code with zero model calls (`--offline`), prose goes to a model, and only
+what the cheaper paths cannot settle escalates.
+
+## Dependencies and Cost
+
+The default strategy keeps a fixed backbone of `google/gemini-3-flash-preview` for text, vision and
+audio plus TypeSafe's `typesafe/jev-1.14` decision model (called through the OpenRouter Decisions
+API) for calibrated classification and relation verification; both are configurable through a
+`ModelProvider` trait. The structured-input path and its tests run offline with mock providers, but
+extraction from prose needs a model key. The README reports a mean cost of `$0.007389` per document
+on its public benchmark (vendor claim).
+
+## Benchmarks (Self-Reported)
+
+All numbers are the project's own (README, read 2026-12-14):
+
+- 200 human-annotated documents from Re-DocRED, KLUE-NER, CrossRE and RED-FM across seven
+  languages: mean F1 0.7131 and 0 unsupported facts out of 2,757 on the benchmark schema. The
+  tuned regimes were calibrated on that one schema (`Person`, `Organization`, `Location` and nine
+  relations).
+- On 200 held-out documents no version was tuned on: mean F1 0.644.
+- With a schema of your own, relation F1 falls to 0.25-0.30 and 0.5-1.6% of facts are unsupported.
+  Read the first figure as the best case and this one as the case you will meet.
+
+No independent reproduction was found.
+
+## Concept and Trajectory
+
+Extraction is moving from "the model says so" to "the model says so and code checks the
+evidence span", the same discipline this repository applies to its own claims (a first-party quote
+for every number). Neighbours: Graphify marks edges as extracted or inferred
+([Graphify][graphify]), Docling Graph builds typed graphs from documents
+([Document OCR pipelines][ocr-section]), and [Fluree][fluree] stores `source` and `confidence` on an
+edge. Ontology Anything is chapter I of a self-described "Ontology Trilogy" by the same author:
+extract (this repo), check mappings between ontologies with Lean as the judge
+([Meta Ontology Lean][mol]), and serve the result to assistants over MCP (`auto_ontology_mcp`
+records, contract version 1.3); we did not read the other two repositories.
+
+## Adoption Decision
+
+**Assess.** The verify-then-keep pattern and the `held` quarantine are well worth borrowing for any
+document-to-graph pipeline, and Apache-2.0 plus a Rust core make it cheap to trial on a pile of
+PDFs or Office files. Against adoption: one week old, one release, two contributors, benchmark
+numbers that are the author's own and tuned on one schema, a hard dependency on two specific hosted
+models for prose, and a pass-through for non-text facts. Re-assess on a second release with an
+independent reproduction or a documented adopter.
+
+## Sources
+
+| Source | Content |
+|---|---|
+| [gogoymh/ontology-anything][repo] README, `LICENSE`, release v0.1.0, `gh api` (read 2026-12-14) | Features, verifier behaviour, `held` reasons, pipeline, benchmarks, trilogy, licence, stars, dates |
+
+[repo]: https://github.com/gogoymh/ontology-anything
+[agentskills]: https://agentskills.io
+[mol]: https://github.com/gogoymh/meta-ontology-lean
+[fluree]: fluree-analysis.md
+[graphify]: ../../cc-community/CC-code-tooling-landscape.md#graphify-safishamsi
+[ocr-section]: ../infrastructure/web-scraping-extraction-landscape.md#document-ocr-pipelines
