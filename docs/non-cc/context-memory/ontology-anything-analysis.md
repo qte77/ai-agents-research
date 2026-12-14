@@ -44,7 +44,7 @@ what the cheaper paths cannot settle escalates.
 ## Dependencies and Cost
 
 The default strategy keeps a fixed backbone of `google/gemini-3-flash-preview` for text, vision and
-audio plus TypeSafe's `typesafe/jev-1.14` decision model (called through the OpenRouter Decisions
+audio plus TypeSafe's `typesafe/jev-1.14` decision model ([JEV analysis](../infrastructure/jev-analysis.md)) (called through the OpenRouter Decisions
 API) for calibrated classification and relation verification; both are configurable through a
 `ModelProvider` trait. The structured-input path and its tests run offline with mock providers, but
 extraction from prose needs a model key. The README reports a mean cost of `$0.007389` per document

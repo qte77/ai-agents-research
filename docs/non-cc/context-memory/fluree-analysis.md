@@ -86,7 +86,7 @@ server, and HelixDB's MCP server serves its documentation). For an agent knowled
 
 ## Adoption Decision
 
-**Assess.** A mature, fast-moving engine with real standards coverage and an unusual
+**Assess.** A fast-moving engine with real standards coverage and an unusual
 annotation-plus-Cypher bridge, worth a trial where RDF provenance and time travel matter and the
 use stays inside the licence grant. Against: BUSL-1.1 rules out offering it as a hosted database
 and is not open source; the performance story is the vendor's own; the agent-memory and MCP crates
