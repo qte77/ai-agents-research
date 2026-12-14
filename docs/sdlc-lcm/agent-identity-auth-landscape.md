@@ -2,7 +2,7 @@
 title: Agent Identity, Authentication & Personhood Landscape
 purpose: Survey of how agents get identity and authorization, and how human-vs-agent is proven — the "who may act, and how is it proven" layer, distinct from CC-local runtime permissions.
 created: 2026-07-08
-updated: 2026-12-13
+updated: 2026-12-14
 status: assess
 ---
 
@@ -120,6 +120,55 @@ As agents pass CAPTCHAs, sites need a stronger signal than behavioral heuristics
   `.claude/settings.json`. A single-vendor, local, pre-configured rule-gate — no external IdP, no token
   exchange, no cross-org delegation. [code.claude.com][cc-perms].
 
+## Credential hygiene and detection for non-human identities
+
+Section 1 covers how an agent gets a good identity; this section covers the evidence that long-lived
+machine credentials are what attackers take, and what a defender can watch for. NHI = non-human
+identity (service accounts, API tokens, keys). Attack evidence is in
+[agentic-ai-vulnerability-landscape.md § ARTEX seen in the wild](agentic-ai-vulnerability-landscape.md#artex-seen-in-the-wild).
+
+- **Secrets in MCP configs (vendor report, public-GitHub scope).** GitGuardian's State of Secrets
+  Sprawl 2026 blog post (published 2026-03-17) says it found 24,008 unique secrets in MCP-related
+  configuration files "across public GitHub", of which 2,117 were valid, which it puts at 8.8% of
+  MCP-related findings (read 2026-12-14). It attributes part of this to popular MCP setup guides that
+  put API keys directly in config files, command-line arguments or connection strings. We read the blog
+  post, not the full report, so GitGuardian's methodology for these counts is unchecked. Same post:
+  28.65 million new hardcoded secrets in public GitHub commits in 2025 (up 34%), internal repositories
+  about six times more likely than public ones to hold hardcoded secrets, and above 64% of credentials
+  valid in 2022 still valid when retested in January 2026.
+- **Government guidance: short-lived, task-scoped.** The FBI's Public Service Announcement
+  [I-120526-PSA][fbi-psa] (2026-12-05) says adversaries bypass malware to hijack non-human identities,
+  service accounts and API tokens, and recommends replacing permanent, open-ended machine credentials
+  with "short-lived tokens with tight, task-specific permissions". It also says any internal system
+  that reads untrusted external input must be "architecturally barred from initiating payments,
+  modifying records, or changing system settings without human validation", which ties this doc to
+  [agentic-payments-landscape.md](../non-cc/protocols/agentic-payments-landscape.md).
+- **Incident lessons (victim report).** Bitrise's [ARTEX incident report][bitrise] (v1.7, 2026-11-19)
+  reports a dormant test account (created 2018, unused since 2022, no two-factor authentication) as the entry point, and
+  a 2022 organization-wide infrastructure key that reached 502 cloud projects. Its recommendations
+  include restricting and alerting on reads of infrastructure-state and key-material objects by
+  anything other than the pipeline identity, preferring short-lived workload identity over long-lived
+  keys in state and CI secrets, and turning on read audit logging for secret managers.
+- **Detection content (maturity: new, single vendor).** ThreatDefence's
+  [agentic-attack-detections][td] repository (MIT, created 2026-11-20, 2,096 stars, commit
+  `093444b`, read 2026-12-14) is Sentinel-first detection content for agent attack frameworks; it does
+  not claim production use. Pieces relevant to NHI abuse:
+  - A [Sigma correlation][td-kv] flags one application identity reading 20 or more secret versions in an hour (status experimental);
+    its description cites a stolen deployment credential that read over a hundred versions in 25 minutes.
+  - A [Sentinel analytics rule][td-3t] fires when three or more different alert rules and three or more
+    ATT&CK tactics hit one host, account or address within 15 minutes; it reads `SecurityAlert`, so it
+    needs no framework name, but it can only be as good as the tactics tagged on the rules feeding it.
+    The repo's fixtures expect no alert when the same three alerts spread over two hours.
+  - Optional [decoy credentials][td-decoys], for example an AWS IAM user whose policy denies everything,
+    so any call made with the key, even the identity check key scanners use, is a signal.
+  - Gap, still open: [issue 97][td-97] (opened 2026-12-09) says nothing in the repo reads
+    model-invocation logs, so misuse of an organization's own model access (LLMjacking) is not covered.
+
+*Trajectory:* guidance is converging on three controls for machine credentials: no standing
+credentials (short-lived, task-scoped), no unaudited reads of the stores that hold them, and decoys or
+behavior-chain rules that fire on use rather than on a known indicator. Related terms: just-in-time
+access (below), SPIFFE short-lived identities (section 1).
+
 ## Takeaways
 
 - **Two questions, often conflated:** *authenticate the agent* (SPIFFE, Entra Agent ID, ERC-8004) vs
@@ -160,6 +209,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Claude connector submission][claude-connector-submission] | Directory OAuth and tool-annotation requirements (checked 2026-10-24) |
 | [auth.md repo][authmd-repo] · [site][authmd-site] | WorkOS agent-registration protocol: MIT, v0.6.0 changelog (read 2026-12-13) |
 | [Fly.io auth.md changelog][authmd-fly] · [fly.io/auth.md][authmd-fly-file] · [blog][fly-door] | Fly.io adoption: flow, credential lifetime, scope (read 2026-12-13) |
+| [GitGuardian State of Secrets Sprawl 2026][gg] | MCP-config secret counts, scope as GitGuardian words it (blog post, read 2026-12-14) |
+| [FBI PSA I-120526-PSA][fbi-psa] | NHI hijack and short-lived-token guidance (read 2026-12-14) |
+| [Bitrise ARTEX incident report][bitrise] | Victim account: dormant account, long-lived keys, state-as-vault lesson (read 2026-12-14) |
+| [ThreatDefence agentic-attack-detections][td] · [Key Vault rule][td-kv] · [three-tactics rule][td-3t] · [decoys][td-decoys] · [issue 97][td-97] | Detection content, pinned to commit `093444b` (read 2026-12-14) |
 | [JIT / ZSP][jit] · [CC permissions][cc-perms] | Ephemeral perms; CC local rule-gate anchor |
 
 [spiffe]: https://spiffe.io/docs/latest/spire-about/spire-concepts/
@@ -184,6 +237,14 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [authmd-fly]: https://fly.io/changelog/agent-accounts-auth-md/
 [authmd-fly-file]: https://fly.io/auth.md
 [fly-door]: https://fly.io/blog/holding-the-door-for-agents/
+[gg]: https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026/
+[fbi-psa]: https://www.ic3.gov/PSA/2026/PSA261205
+[bitrise]: https://bitrise.io/artex-incident-report
+[td]: https://github.com/ThreatDefence/agentic-attack-detections/tree/093444bd19d47a5a67033aa00006c108be46ece2
+[td-kv]: https://github.com/ThreatDefence/agentic-attack-detections/blob/093444bd19d47a5a67033aa00006c108be46ece2/general/sigma/correlations/azure_keyvault_secret_harvest.yml
+[td-3t]: https://github.com/ThreatDefence/agentic-attack-detections/blob/093444bd19d47a5a67033aa00006c108be46ece2/behaviors/sentinel/analytics/three-attack-tactics-on-one-entity-in-15-minutes.yaml
+[td-decoys]: https://github.com/ThreatDefence/agentic-attack-detections/blob/093444bd19d47a5a67033aa00006c108be46ece2/decoys/README.md
+[td-97]: https://github.com/ThreatDefence/agentic-attack-detections/issues/97
 [jit]: https://www.beyondtrust.com/resources/glossary/just-in-time-access
 [cc-perms]: https://code.claude.com/docs/en/permissions
 [watson-fanout]: https://www.linkedin.com/posts/johnny-watson-39890a8_your-agents-can-fan-out-can-their-authority-share-7525809949105459200-nHK8/

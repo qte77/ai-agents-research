@@ -14,6 +14,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [agent-security-lifecycle-landscape.md](../sdlc-lcm/agent-security-lifecycle-landscape.md) | Agent security by lifecycle stage: the question each stage answers, its owner sections, credentials by stage, recurring practices and what the corpus does not cover yet; a synthesis that restates no figures | sdlc-lcm |
 | [agentic-ai-vulnerability-landscape.md § 1. Scoring & classification standards](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#1-scoring--classification-standards) | OWASP AIVSS, MITRE ATLAS as a knowledge base, MITRE AI incident sharing | sdlc-lcm |
 | [ai100-report-analysis.md](../non-cc/reference/ai100-report-analysis.md) | AI100 2026 panel report: agent-run cyberattacks, sandbox escapes and fragmented governance, as the panel reads them | non-cc |
+| [post-quantum-migration-analysis.md](../sdlc-lcm/post-quantum-migration-analysis.md) | Weaknesses in current cryptography found during AI model testing (2026-12-05 statement), vendors' post-quantum migration timeline, a migration agent skill | sdlc-lcm |
 
 ## Attacks and defenses
 
@@ -54,6 +55,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [github-platform-capabilities-analysis.md § AI Scan (code scanning)](../sdlc-lcm/github-platform-capabilities-analysis.md#ai-scan-code-scanning) | GitHub's agentic scanner next to CodeQL for repositories, pull requests and AI applications, with documented status | sdlc-lcm |
 | [CC-github-actions-analysis.md § Claude Approvals](../cc-native/ci-remote/CC-github-actions-analysis.md#claude-approvals) | Claude Approvals: a policy file that lets a Claude app approve pull requests, its classifiers, and the documented ways a change can merge without human review | cc-native |
 | [CC-plugin-packaging-research.md § Security and trust](../cc-native/plugins-ecosystem/CC-plugin-packaging-research.md#security-and-trust) | Plugin trust tiers, what runs outside the sandbox, and the vendor's review steps before installing a plugin | cc-native |
+| [agent-identity-auth-landscape.md § Credential hygiene](../sdlc-lcm/agent-identity-auth-landscape.md#credential-hygiene-and-detection-for-non-human-identities) | Secrets leaked by non-human identities (MCP configs, CI), detection rules and the FBI advisory | sdlc-lcm |
 
 ## Sandboxes
 
@@ -83,5 +85,6 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [rea-analysis.md](../non-cc/infrastructure/rea-analysis.md) | REA: reverse-engineering tools for native binaries, JS/Electron apps, .NET assemblies and websites | non-cc |
 | [kv-cache-serving-landscape.md § Cache timing, isolation and local reuse](../non-cc/infrastructure/kv-cache-serving-landscape.md#cache-timing-isolation-and-local-reuse) | Prompt-cache timing side channels, prompt reconstruction from KV caches and their defences, vendor cache isolation; covert channels between sandboxed models sharing one inference server (forum post, author-run, setups the authors call contrived) | non-cc |
 | [CC-official-plugins-landscape.md § Claude Security](../cc-native/plugins-ecosystem/CC-official-plugins-landscape.md#claude-security) | Claude Security plugin: scans and change scans at three effort levels, SARIF output, patches never applied automatically, Linux-only sandbox | cc-native |
+| [agentic-ai-vulnerability-landscape.md § ARTEX seen in the wild](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#artex-seen-in-the-wild) | Government, vendor and incident-report evidence of the ARTEX offensive agent used in real attacks | sdlc-lcm |
 
 Related hubs: [harness.md](harness.md), [management.md](management.md), [agentic-web.md](agentic-web.md), [evals-benchmarks.md](evals-benchmarks.md), [plugins.md](plugins.md).
