@@ -3,7 +3,7 @@ title: Hermes Agent Analysis
 source: https://github.com/nousresearch/hermes-agent
 purpose: Analysis of Hermes as a self-improving autonomous agent by Nous Research with multi-platform presence and skill creation.
 created: 2026-04-09
-updated: 2026-12-13
+updated: 2026-12-14
 status: assess
 ---
 
@@ -110,7 +110,7 @@ Hermes shares a category with products that give each agent its own computer and
 | [Tucano][tucano] | eduwxyz | Apache-2.0, 467 stars | Desktop team of agents over installed harnesses (incl. Hermes, Claude Code); user-approvable memory, Model Context Protocol (MCP) gateway with approvals (README) |
 | [OpenBot][openbot] | CopilotKit | MIT (memory service separately licensed), 14,535 stars; the earlier OpenFuse repo (`CopilotKit/openfuse`) says in its README that it is no longer maintained and was merged into OpenBot (read 2026-12-03) | See [AG-UI landscape](../protocols/ag-ui-protocol-landscape.md#openbot-copilotkit-governed-ai-coworker-template) (Agent-User Interaction Protocol) |
 | [OpenBot (nightly-labs)][openbot-nl] | nightly-labs | Source-available: PolyForm Noncommercial 1.0.0 (LICENSE file read 2026-12-07), so not open source and no commercial use; 15,031 stars; **a different project from the CopilotKit OpenBot above** (same name) | Local-first desktop workspace of persistent agents over installed Codex, Claude Code, Grok and other CLIs (via ACP, the Agent Client Protocol); per-agent workspaces, queues and an embedded browser; the README warns that agents run with full access and no per-action approval (README, `gh api` 2026-12-07; created 2026-08-12, about 9,000 open issues and pull requests, v0.85.0 on 2026-12-05, so treat the star count as popularity only) |
-| [Claude Duet][duet] | Anthropic | Hosted; no source release stated; research preview, waitlist for Pro/Max/Ultra in the US, India, Indonesia, Brazil and Japan (not Team or Enterprise) | Own cloud VM with browser; iOS and Android apps and claude.ai; reuses your Claude account memory, skills and connectors; morning brief; approvals before sending or paying (vendor page; [announcement][duet-news], announced 2026-10-21) |
+| [Claude Duet][duet] | Anthropic | Hosted; no source release stated; out of research preview since 2026-12-10, no waitlist (announcement update note); included in Pro, Max, Ultra and Team plans on your plan's usage limits, Enterprise by private-beta request through sales; iOS, Android, Mac desktop and web; "more than 150 countries" (product page, read 2026-12-14), but not yet in the EEA, the UK or Switzerland (announcement, read 2026-12-14); research preview with a waitlist opened 2026-10-21 | Own cloud VM with browser; iOS and Android apps and claude.ai; reuses your Claude account memory, skills and connectors; morning brief; approvals before sending or paying (vendor page; [announcement][duet-news], announced 2026-10-21) |
 | [dots][dots] | OpenAI | Hosted in ChatGPT; no source release stated; first dot included in Pro and Business Premium | Announced 2026-09-29, beginning to roll out with more users planned; Enterprise users (including Edu and Healthcare) can try the beta; own cloud computer and browser; learns preferences over time (no routines stated); reached via ChatGPT apps, Slack, Teams (vendor post) |
 | [Cue][cue] | Manus | Not stated; apps for web, macOS, Windows, iOS and Android | Each agent gets its own email, phone number, wallet and computer, plus routines; chat via Apple Messages and WhatsApp; you control which actions need approval (FAQ); memory and pricing not stated (vendor page) |
 
@@ -160,7 +160,7 @@ on multi-channel deployment but different architecture.
 | [Hermes Agent repo][hermes] | Self-improving autonomous agent (271,603 stars, 2026-12-13) |
 | [Hermes docs][hermes-docs] | CLI, config, messaging, security, tools, skills, memory |
 | [Hermes memory docs][hermes-mem] | File sizes, snapshot injection, FTS5 session search, providers, review nudges |
-| [Grok Bot][grokbot] · [Meta Muse][muse] · [Claude Duet][duet] ([announcement][duet-news]) · [OpenAI dots][dots] · [Cue][cue] | Closed always-on agent products (vendor pages, checked 2026-11-26) |
+| [Grok Bot][grokbot] · [Meta Muse][muse] · [Claude Duet][duet] ([announcement][duet-news]) · [OpenAI dots][dots] · [Cue][cue] | Closed always-on agent products (vendor pages, checked 2026-11-26; Claude Duet pages re-read 2026-12-14) |
 | [Rakazo][rakazo] · [OpenMausBot][openmaus] · [Tucano][tucano] · [OpenBot][openbot] | Open-source teammate-agent projects (READMEs, `gh api` 2026-11-26) |
 | [OpenBot (nightly-labs)][openbot-nl] | Source-available desktop teammate workspace (README, LICENSE and `gh api` read 2026-12-07) |
 | [Hermes integrations index][hermes-int] | Full channel roster (27+ platforms incl. SimpleX) |
