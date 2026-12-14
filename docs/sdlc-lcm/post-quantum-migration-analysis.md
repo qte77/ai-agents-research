@@ -7,7 +7,7 @@ status: assess
 ---
 
 Two things happened in the first week of December 2026: a US government statement and a joint vendor
-statement said AI models had found weaknesses in some cryptography in use, and AI vendors moved their
+statement said weaknesses in some cryptography in use had been found during AI model testing, and AI vendors moved their
 own migration to post-quantum cryptography (PQC, algorithms meant to resist quantum computers) forward.
 An agent skill for the migration work appeared the same week. This doc records what the
 first-party pages say, what they leave out, and where the timeline is heading. It is a landscape note,
@@ -81,7 +81,7 @@ Evidence-based, with inference marked:
   first half of 2027, with critical systems earlier, down from "several years out" (announced
   2026-12-05). A nine-company statement backs the NIST standards without dates (2026-12-02).
 - **The driver changed.** The 2026-12-02 government statement and the 2026-12-05 Anthropic and OpenAI
-  statement link acceleration to AI-found weaknesses, not only to future quantum computers; the
+  statement link acceleration to weaknesses found during AI model testing, not only to future quantum computers; the
   nine-company statement of 2026-12-02 does not mention weaknesses. The vendor statement itself says the weaknesses
   are separate from the post-quantum standards. *Inference:* planning that waited for a quantum
   milestone now has an AI-capability trigger, and that one is already running.
