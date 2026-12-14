@@ -3,7 +3,7 @@ title: AIDE² — Weco AI's Recursive Self-Improvement Experiment
 source: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
 purpose: Analysis of Weco AI's AIDE2 experiment, where an outer-loop agent rewrote the inner AIDE research agent's code over 100 iterations, with related recursive self-improvement papers as comparison points.
 created: 2026-09-24
-updated: 2026-12-05
+updated: 2026-12-14
 status: assess
 ---
 
@@ -569,7 +569,8 @@ it passes compatibility checks. Author-reported: code-repair success rises from 
 planning scores from 21.80% to 46.01% across five policy versions, and reaction optimisation reaches a 96.15%
 yield against 82.16% for Bayesian optimisation. Code: [Gen-Verse/RSI-Anything][rsi-anything-gh] (Apache-2.0
 per its LICENSE; 1,227 stars, last push 2026-10-13, read 2026-12-03). What improves between rounds is the
-policy and its world model, not the harness.
+policy and its world model, not the harness. For the generative and predictive world models themselves
+(Atlas, Genie, Cosmos, V-JEPA 2-AC), see [world-models-landscape.md](../agents/world-models-landscape.md).
 
 ## 801-30B — "No Second Run": RSI at pre-training scale (added 2026-12-04)
 
