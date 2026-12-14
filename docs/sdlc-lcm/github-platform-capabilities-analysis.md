@@ -2,7 +2,7 @@
 title: GitHub Platform Capabilities (Actions, Dev Environments, Rules, Org and Enterprise)
 purpose: Map of what the GitHub platform itself offers around code hosting for teams and agents, with the plan tier of each feature, from GitHub's own docs.
 created: 2026-11-27
-updated: 2026-12-12
+updated: 2026-12-14
 status: reference
 ---
 
@@ -51,6 +51,19 @@ Plans, per [GitHub's plans][plans] (read 2026-11-27):
 | [Concurrency][conc] | `concurrency` groups; by default one pending run per group, newer pending runs cancel older; queuing is opt-in | No plan gate stated on the page read |
 | [Merge queue][mq] | Tests each pull request against the latest base plus queued changes; workflows must also trigger on `merge_group`; cannot be combined with wildcard branch patterns | Public repositories owned by an organization, and private repositories owned by organizations on Enterprise Cloud |
 | [Artifact attestations][att] | Signed build provenance (SLSA v1.0 Build Level 2 on their own), verified with `gh attestation verify`; uses Sigstore | Public repositories on Free, Pro, Team; private and internal need Enterprise Cloud |
+
+December 2026 changelog entries (read 2026-12-14):
+
+- **`pull_request_target` blocked by default (enforcement began 2026-12-02).** In affected public
+  repositories on Free, Team and Enterprise Cloud, workflows on that event are blocked unless a GitHub
+  Actions event policy explicitly allows them; private and internal repositories are not affected, and
+  an existing policy still applies. The event runs in the base repository's context with access to its
+  secrets, which is the risk with fork code ([changelog][cl-prt]).
+- **Secret scanning on workflow logs, GA (2026-12-08).** After a run completes, its logs are scanned for
+  supported provider patterns and alerts are raised (filter `location:actions-logs`). Alerts do not
+  remove the secret from the log, so rotate it. Only runs completed after enabling are scanned; generic,
+  custom and AI-detected patterns are excluded; private repositories get at most 10 alerts per secret
+  type per workflow ([changelog][cl-logs]).
 
 ## Dev environments
 
@@ -108,6 +121,16 @@ and the dependency graph are also in the plan table under Org, business and ente
 | [Immutable releases][immut] | Stops a release's assets and Git tag from changing after publication, and generates an attestation for the release | None stated |
 | [Dependency submission API][depsub] | Adds dependencies that are resolved at build time to the dependency graph | None stated |
 
+December 2026 changelog entries (read 2026-12-14):
+
+- **Package firewall supports PyPI (2026-12-14, public preview).** Extends the firewall from npm to
+  Python packages for GitHub Enterprise Cloud, including data residency, free during the preview; the
+  Python package manager is pointed at the enterprise's firewall endpoint ([changelog][cl-pypi]).
+- **npm ends direct publishing with bypass-2FA tokens (targeted 2027-02-28).** npm will expire granular
+  access tokens that bypass 2FA and can publish directly; alternatives are trusted publishing from CI or
+  a bypass-2FA token for staged publishing, where a maintainer approves each release with 2FA. The date
+  is a target, not a firm commitment ([changelog][cl-npm2fa]).
+
 The overview defines none of SLSA levels, secret scanning or code scanning; for SLSA and the wider SBOM, VEX and provenance
 stack see [software-factory-landscape.md § Release evidence stack](software-factory-landscape.md#release-evidence-stack).
 
@@ -132,6 +155,7 @@ Context: the October 2026 changelog entries add an agentic scanner next to CodeQ
 | Dependabot alerts, dependency graph | Included in all plans per the same page | All plans |
 | [Push protection][pushprot] | Blocks a push that contains a detected secret before it reaches the repository | Part of Secret Protection for private repositories; some secret scanning runs by default on public repositories |
 | [Push protection for AI-detected secrets][aipush] | A classifier that reads how a candidate is used in the surrounding code, to block secrets with no predefined format (such as passwords) in pushes, UI commits and file uploads; runs beside the pattern detectors ([changelog][aipush-cl]) | Public preview, off by default; needs Secret Protection or Advanced Security, plus AI-detected secret scanning and push protection enabled on the repository. Consumes AI credits, billed to the organization that owns the repository; post-push AI-detected alerts stay included at no extra charge (read 2026-12-12) |
+| AI usage REST API | Since 2026-12-02 the enterprise and organization `ai_credit/usage` endpoints return six raw token counts per model, without pricing or discounts; no permission change; admins on Business and Enterprise and anyone on individual plans ([changelog][cl-tokens]) | Read 2026-12-14 |
 | [Copilot policies][copol] | Enterprise or organization policies set which Copilot features, agents and models users get; enable, disable or "let organizations decide"; apply to users on a Copilot Business or Enterprise licence; least restrictive wins across organizations of one enterprise, most restrictive across enterprises | Copilot Business or Copilot Enterprise; set by enterprise owners ([manage][copent]) |
 
 ## Issues and pull requests for agents
@@ -176,6 +200,7 @@ What an agent can drive without a browser:
 | [Codespaces][cs], [billing][csbill], [org cost management][csorg], [prebuilds][prebuild], [dev containers][dcintro], [spec repo][devcspec] | Dev environments |
 | [About rulesets][rulesets], [available rules][avail], [organization rulesets][orgrules], [protected branches][protected], [code owners][owners], [signature verification][signed], [custom properties][props] | Rules and enforcement |
 | [Enterprise Managed Users][emu], [audit log streaming][auditstream], [enterprise policies][policies], [Advanced Security][ghas], [push protection][pushprot] | Enterprise and security |
+| [Changelog: pull_request_target][cl-prt], [workflow-log secret scanning][cl-logs], [PyPI firewall][cl-pypi], [npm 2FA bypass][cl-npm2fa], [AI usage tokens][cl-tokens] | December 2026 entries (read 2026-12-14) |
 | [Copilot policies][copol], [enterprise Copilot policies][copent] | Copilot governance |
 | [AI Scan][aiscan], [repositories][aiscan-repo], [pull requests][aiscan-pr], [AI push protection][aipush], [changelog][aipush-cl] | AI Scan and AI-detected push protection (read 2026-12-12) |
 | [Package firewall][pkgfw], [changelog][pkgfw-cl], [reachability analysis][reach], [changelog][reach-cl] | Supply chain previews (read 2026-12-12) |
@@ -233,6 +258,11 @@ What an agent can drive without a browser:
 [aiscan-pr]: https://github.blog/changelog/2026-10-15-ai-scan-for-pull-requests-generally-available/
 [aipush]: https://docs.github.com/code-security/how-tos/secure-your-secrets/prevent-future-leaks/enable-ai-push-protection
 [aipush-cl]: https://github.blog/changelog/2026-10-28-push-protection-beyond-predefined-secret-patterns/
+[cl-prt]: https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/
+[cl-logs]: https://github.blog/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/
+[cl-pypi]: https://github.blog/changelog/2026-12-14-package-firewall-now-supports-pypi-packages/
+[cl-npm2fa]: https://github.blog/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/
+[cl-tokens]: https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/
 [pkgfw]: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/protecting-endpoints-with-package-firewall
 [pkgfw-cl]: https://github.blog/changelog/2026-10-20-github-package-firewall-in-public-preview/
 [reach]: https://docs.github.com/code-security/concepts/supply-chain-security/about-reachability-analysis-for-dependabot-alerts
