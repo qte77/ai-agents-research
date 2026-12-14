@@ -145,6 +145,7 @@ organization's commercial terms.
 - [CC-remote-control-analysis.md § Environment variable blockers](../ci-remote/CC-remote-control-analysis.md#environment-variable-blockers): which of the variables above block Remote Control.
 - [CC-session-lifecycle-analysis.md § Resuming a session from another account](../sessions/CC-session-lifecycle-analysis.md#resuming-a-session-from-another-account): what moves when a session continues on another account.
 - [privacy-law-touchpoints-landscape.md § KB touchpoints](../../sdlc-lcm/privacy-law-touchpoints-landscape.md#kb-touchpoints): the legal duties these settings relate to.
+- [llm-provider-data-use-landscape.md](../../sdlc-lcm/llm-provider-data-use-landscape.md): the same questions for 16 other model providers.
 
 ## Sources
 
