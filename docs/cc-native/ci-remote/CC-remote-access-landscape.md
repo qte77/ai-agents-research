@@ -124,7 +124,8 @@ asleep ([source][cc-rc]). Reflects CC v2.1.212+, 2026-07-23.
   agent; it drives agents already signed in on the host and does not resell
   tokens ([source][t3code-gh]). An earlier version of this entry listed
   Cursor; the repo's `docs/user/cursor.md` now says its Cursor integration is
-  Grok Build, and the README no longer names Cursor (read 2026-12-14)
+  Grok Build, and the README no longer lists Cursor as a supported agent (it still names
+  Cursor Glass as an inspiration; read 2026-12-14)
 - **Remote access**: the agents run on the host machine; clients connect over
   LAN, Tailscale or "T3 Connect" (account sign-in, no router forwarding; set up with
   `t3 up`, optional per-device approval). The host must stay running
