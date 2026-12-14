@@ -78,7 +78,7 @@ Cross-ref: [CC-prompt-caching-behavior.md][cc-caching-behavior]
 
 | Variable | Default | Purpose | Source |
 |---|---|---|---|
-| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | `0` | Equivalent of `DISABLE_AUTOUPDATER` + `DISABLE_FEEDBACK_COMMAND` + `DISABLE_ERROR_REPORTING` + `DISABLE_TELEMETRY`. **Blocks Remote Control** — eligibility check uses this path. Use individual flags instead if Remote Control is needed. See [CC-remote-control-analysis.md](../ci-remote/CC-remote-control-analysis.md#environment-variable-blockers) | [env-vars][env-vars] |
+| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | `0` | Equivalent of `DISABLE_AUTOUPDATER` + `DISABLE_FEEDBACK_COMMAND` + `DISABLE_ERROR_REPORTING` + `DISABLE_TELEMETRY`. **Blocks Remote Control** — eligibility check uses this path. Use individual flags instead if Remote Control is needed. See [CC-remote-control-analysis.md](../ci-remote/CC-remote-control-analysis.md#environment-variable-blockers); for what each opt-out covers, see [CC-data-usage-controls-analysis.md](CC-data-usage-controls-analysis.md#env-vars-that-turn-it-off) | [env-vars][env-vars] |
 | `CLAUDE_CODE_ENABLE_TELEMETRY` | `0` | Enable OTel metrics/logs export (prerequisite for all `OTEL_*` vars below) | [env-vars][env-vars], [monitoring][monitoring] |
 | `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA` | `0` | Enable distributed tracing (beta) in addition to metrics/logs; `ENABLE_ENHANCED_TELEMETRY_BETA` is also accepted (read 2026-12-05) | [monitoring][monitoring] |
 | `CLAUDE_CODE_PROPAGATE_TRACEPARENT` | (unset) | `1` sends `traceparent` and the subprocess `TRACEPARENT` when `ANTHROPIC_BASE_URL` points at a custom proxy; without it they are sent only for the Anthropic API (read 2026-12-05) | [monitoring][monitoring] |

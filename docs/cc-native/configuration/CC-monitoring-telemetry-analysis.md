@@ -2,7 +2,7 @@
 title: CC Monitoring & Telemetry (First-Party OTel)
 purpose: Claude Code's first-party OpenTelemetry integration — span hierarchy, distributed-trace propagation, privacy-default gates, and metric cardinality controls for monitoring CC agent behavior.
 created: 2026-06-27
-updated: 2026-12-05
+updated: 2026-12-14
 status: assess
 ---
 
@@ -105,6 +105,7 @@ Toggle metric attributes to trade granularity for storage cost:
 
 ## Cross-References
 
+- [CC-data-usage-controls-analysis.md](CC-data-usage-controls-analysis.md): Anthropic's own telemetry, error reports and feedback, as opposed to the export to your collector described here
 - [CC-env-vars-reference.md § OpenTelemetry Exporter Configuration](CC-env-vars-reference.md#opentelemetry-exporter-configuration) — the full OTel exporter env-var surface
 - [CC-managed-settings-fleet-analysis.md][fleet] — deploying telemetry settings fleet-wide through managed settings
 - [agent-observability-methods-analysis.md](../../non-cc/protocols/agent-observability-methods-analysis.md) — third-party observability platforms that ingest CC's OTel output (Logfire's "zero-config CC" path is CC→Logfire-as-MCP-server, not Logfire parsing CC's OTel)
