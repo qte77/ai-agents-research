@@ -2,7 +2,7 @@
 title: Agent-Consumable Design Formats — Tool Landscape
 purpose: Catalog of agent-consumable design-system formats and tooling (the DESIGN.md corpus + Google Labs format spec/CLI; the upstream Figma/W3C token chain) — multi-agent, not Claude Code-specific.
 created: 2026-06-27
-updated: 2026-12-09
+updated: 2026-12-14
 status: research
 ---
 
@@ -93,6 +93,10 @@ server reads Figma's own files, pen.dev stores documents in its own `.pen` forma
 Relation to DESIGN.md (our reading): DESIGN.md hands an agent a design system as text; `.pen` hands it the design itself
 as a structured file, so the two can sit side by side in one repository.
 
+### Related: a hosted DESIGN.md library (Refero Styles)
+
+[Refero Styles][refero-styles] is a hosted, browsable library of website styles, each with a `DESIGN.md` for agents (page read 2026-12-14). Its page says it holds 2,000+ design systems from product websites, shows colours, typography, spacing and components per style, and offers a DESIGN.md "you can use" in Cursor, Claude Code, Codex, v0 or Lovable; the page labels it Beta and says styles are added weekly. Those counts and host names are the site's own claims, not checked by us; we read no licence or pricing for the styles, and the site is a JavaScript app we could read only as served HTML. A community MCP wrapper ([fidgetcoding/refero-design-mcp][refero-mcp-community], 22 stars, MIT, `gh api` 2026-12-14) exists but is not Refero's. Our reading: it is the hosted counterpart of the hand-curated awesome-design-md corpus above, which also qualifies the "no public tooling" gap noted there: extraction is done by a vendor service, though how it extracts is not documented on the page we read.
+
 ## Cross-References
 
 - [CC-community-tooling-landscape.md](../../cc-community/CC-community-tooling-landscape.md) — the CC dev-tooling landscape this cluster moved out of
@@ -106,11 +110,14 @@ as a structured file, so the two can sit side by side in one repository.
 | [google-labs-code/design.md][google-design-md] | Canonical DESIGN.md format spec + `@google/design.md` CLI (lint/diff/export to Tailwind/CSS/W3C tokens); 29.0K stars on 2026-11-22, Apache-2.0, format version alpha |
 | [Figma MCP server][figma-mcp] | Feeds Figma design context to coding agents (Claude Code/Copilot/Cursor/Windsurf); write-to-canvas in beta (2026-11-22) |
 | [pen.dev][pendev] · [.pen format][pen-format] · [AI integration][pen-ai] | Agentic design canvas, open JSON `.pen` format, `pencil` MCP server and tools; Open VSX downloads, version and licence field via its API (2026-12-09) |
+| [Refero Styles][refero-styles] | Hosted DESIGN.md style library (Beta; 2,000+ styles per the site; page read 2026-12-14); community MCP wrapper repo metadata via `gh api` 2026-12-14 |
 | [W3C Design Tokens (DTCG)][dtcg] · [2025.10 announcement][dtcg-stable] · [Style Dictionary][style-dictionary] | Design-token interchange standard (first stable version 2025.10, 2025-10-28) + Amazon's token transformer (DTCG support from v4; latest v5.8.0, 2026-11-03) |
 
 Moved here from [CC-community-tooling-landscape.md](../../cc-community/CC-community-tooling-landscape.md) on 2026-06-27 (tracked in [#329](https://github.com/qte77/ai-agents-research/issues/329)) — agent-consumable design formats are multi-agent, not CC-specific.
 
 [awesome-design-md]: https://github.com/VoltAgent/awesome-design-md
+[refero-styles]: https://styles.refero.design
+[refero-mcp-community]: https://github.com/fidgetcoding/refero-design-mcp
 [google-design-md]: https://github.com/google-labs-code/design.md
 [figma-mcp]: https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server
 [pendev]: https://www.pen.dev/

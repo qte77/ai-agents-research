@@ -3,12 +3,12 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 ## Summary
 
-Nine community skill libraries demonstrate distinct models for packaging CC capabilities: gstack enforces cognitive mode-switching through role-locked skills, pm-skills delivers professional frameworks as installable plugins, claude-code-best-practice curates a knowledge index of CC patterns and open questions, claude-howto delivers example-driven learning with production-ready templates, superpowers enforces a complete TDD-driven development methodology with subagent orchestration, agent-skills encodes Google engineering practices across the full SDLC, caveman compresses agent output via telegraphic-speech intensity levels, and last30days fans out real-time social research across 14+ platforms with engagement-scored synthesis, and agent-native packages composable cross-agent meta-skills installed à la carte via the `@agent-native/skills` CLI. Two later additions (2026-09-30, scored against the [agent substrate rubric][rubric]): coleam00/excalidraw-diagram-skill (a single diagram-generation skill with no license file) and cloudflare/security-audit-skill (a six-phase audit skill with adversarial validation and a JSON-schema-verified findings trail — the strongest `Traceable` score in this set). A third addition (2026-10-06, not rubric-scored — every skills·* cell is already filled in the census, so a new row would not move one): cathrynlavery/diagram-design, an editorial diagram-generation skill (44 diagram types by live file count; the README tagline says 42) spanning five hosts (Claude Code, Codex, GitHub Copilot, Factory Droid, Pi). A fourth addition (2026-10-11, also not rubric-scored — a new diagram/illustration row does not move a filled skills census cell): wheresryan22/anatomy, a Claude Code Agent Skill that turns a technical idea into an audited, interactive isometric SVG/WebGL/3D figure of a real machine. A fifth (2026-11-14, not rubric-scored): GoogleChrome/modern-web-guidance, a browser-vendor skill that retrieves current web-platform guides on demand through a bundled CLI, packaged as plugins for Claude Code and other hosts. A sixth (2026-11-25, not rubric-scored): scottduncanai/pid-to-knowledge-graph, a single-domain skill that turns piping and instrumentation diagram (P&ID) PDFs into a process knowledge graph. A seventh (2026-11-29, not rubric-scored): erkamyaman/unslop-anything, a rule-based detector for AI-looking UI and UX in app code. An eighth (2026-12-04, not rubric-scored): a UI and design skills cluster (ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, hallmark, gsap-skills, reanimate and others) and two engineering-discipline skill sets, mattpocock/skills and unclebob/ub-mode.
+Nine community skill libraries demonstrate distinct models for packaging CC capabilities: gstack enforces cognitive mode-switching through role-locked skills, pm-skills delivers professional frameworks as installable plugins, claude-code-best-practice curates a knowledge index of CC patterns and open questions, claude-howto delivers example-driven learning with production-ready templates, superpowers enforces a complete TDD-driven development methodology with subagent orchestration, agent-skills encodes Google engineering practices across the full SDLC, caveman compresses agent output via telegraphic-speech intensity levels, and last30days fans out real-time social research across 14+ platforms with engagement-scored synthesis, and agent-native packages composable cross-agent meta-skills installed à la carte via the `@agent-native/skills` CLI. Two later additions (2026-09-30, scored against the [agent substrate rubric][rubric]): coleam00/excalidraw-diagram-skill (a single diagram-generation skill with no license file) and cloudflare/security-audit-skill (a six-phase audit skill with adversarial validation and a JSON-schema-verified findings trail — the strongest `Traceable` score in this set). A third addition (2026-10-06, not rubric-scored — every skills·* cell is already filled in the census, so a new row would not move one): cathrynlavery/diagram-design, an editorial diagram-generation skill (44 diagram types by live file count; the README tagline says 42) spanning five hosts (Claude Code, Codex, GitHub Copilot, Factory Droid, Pi). A fourth addition (2026-10-11, also not rubric-scored — a new diagram/illustration row does not move a filled skills census cell): wheresryan22/anatomy, a Claude Code Agent Skill that turns a technical idea into an audited, interactive isometric SVG/WebGL/3D figure of a real machine. A fifth (2026-11-14, not rubric-scored): GoogleChrome/modern-web-guidance, a browser-vendor skill that retrieves current web-platform guides on demand through a bundled CLI, packaged as plugins for Claude Code and other hosts. A sixth (2026-11-25, not rubric-scored): scottduncanai/pid-to-knowledge-graph, a single-domain skill that turns piping and instrumentation diagram (P&ID) PDFs into a process knowledge graph. A seventh (2026-11-29, not rubric-scored): erkamyaman/unslop-anything, a rule-based detector for AI-looking UI and UX in app code. An eighth (2026-12-04, not rubric-scored): a UI and design skills cluster (ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, jakubkrehel/skills, hallmark, gsap-skills, reanimate and others) and two engineering-discipline skill sets, mattpocock/skills and unclebob/ub-mode.
 
 ## gstack (Garry Tan)
 
@@ -107,7 +107,7 @@ All CC features categorized under three primary tags:
 | Concepts Table | 12 | Subagents, Commands, Skills, Workflows, Hooks, MCP Servers, Plugins, Settings, Status Line, Memory, Checkpointing, CLI Startup Flags |
 | Hot Features | 8+ | Power-ups, Ultraplan (since removed), CC Web, No Flicker, Computer Use, Auto Mode, Channels, Slack, Code Review, GHA, Chrome Extension, Scheduled Tasks, Voice, Simplify & Batch, Agent Teams, Remote Control, Worktrees, Ralph |
 | Orchestration Workflow | 1 | Visual diagram: Command -> Agent -> Skill architecture |
-| Development Workflows | 9+ | everything-claude-code (now `affaan-m/ECC`, 311K stars, checked 2026-11-26), Superpowers (327K stars, checked 2026-11-26), Spec Kit (see [spec-driven-frameworks-landscape.md](../non-cc/frameworks/spec-driven-frameworks-landscape.md)), gstack, GSD, BMAD-METHOD, OpenSpec, oh-my-claudecode, Compound Engineering, HumanLayer — with uniqueness badges and component breakdowns |
+| Development Workflows | 9+ | everything-claude-code (now `affaan-m/ECC`, 311K stars, checked 2026-11-26), Superpowers (338K stars, read 2026-12-14), Spec Kit (see [spec-driven-frameworks-landscape.md](../non-cc/frameworks/spec-driven-frameworks-landscape.md)), gstack, GSD, BMAD-METHOD, OpenSpec, oh-my-claudecode, Compound Engineering, HumanLayer — with uniqueness badges and component breakdowns |
 | Tips and Tricks | 38+ | Across 7 categories (prompting, planning, workflows, debugging, utilities, daily) |
 | Startup Comparison | 5 | CC features vs commercial tool equivalents |
 | Open Research Questions | 13 | Across 4 domains |
@@ -147,7 +147,7 @@ Learning resource with production-ready templates, not a plugin. Where claude-co
 
 ## Superpowers (obra / Jesse Vincent)
 
-**Repo**: [obra/superpowers][superpowers] | **Stars**: 327K (checked 2026-11-26) | **License**: MIT | **Version**: v7.0.2 (2026-11-03)
+**Repo**: [obra/superpowers][superpowers] | **Stars**: 338K (read 2026-12-14) | **License**: MIT | **Version**: v7.1.0 (2026-12-12; read 2026-12-14)
 
 *"An agentic skills framework & software development methodology that works."* Composable skills and initial instructions that enable coding agents to execute structured development workflows autonomously.
 
@@ -180,7 +180,7 @@ Available via official CC marketplace (`/plugin install superpowers@claude-plugi
 
 ### Key Differentiator
 
-Where gstack locks cognitive *modes* and pm-skills delivers domain *frameworks*, superpowers enforces a complete **development methodology** — spec-before-code, subagent-per-task, mandatory TDD, chunked design presentation. Multi-runtime: 7 agent platforms supported. Largest community in the CC skills space (135K stars, 28 contributors).
+Where gstack locks cognitive *modes* and pm-skills delivers domain *frameworks*, superpowers enforces a complete **development methodology** — spec-before-code, subagent-per-task, mandatory TDD, chunked design presentation. Multi-runtime: 7 agent platforms supported. Large community: 338K stars (read 2026-12-14); star counts are popularity, not adoption evidence.
 
 ## agent-skills (Addy Osmani)
 
@@ -687,6 +687,12 @@ useful pattern: the CI gate does not depend on a model.
 
 A long-running build skill for Claude Code, Codex, Cursor, OpenCode, Pi and Grok: it splits a task into small blocks, says it formally verifies each block, has a second model review code and screenshots in rounds, and writes a closing report from saved evidence (screenshots, test output, review findings). The README warns that "A normal run takes hours" and uses a good part of a subscription plan; its benchmark headline is still an empty placeholder (README read 2026-12-08). Adoption check: created 2026-11-23, 6 contributors, no measured benefit and no named users in the README; it passes the pruning rule on stars only.
 
+## RinDig/icm-architect (Interpretable Context Methodology)
+
+**Repo**: [RinDig/icm-architect][icmarch] | **Stars**: 12,358 (`gh api` read 2026-12-14) | **License**: MIT (LICENSE via `gh api` 2026-12-14) | **Version**: no releases or tags; last push 2026-10-24
+
+An Agent Skills `SKILL.md` that designs a process into a folder workspace, or restructures an existing folder into one. ICM, as its README defines it, is the Interpretable Context Methodology: numbered folders carry sequencing, folder hierarchy carries context scope and plain markdown files carry state, so one agent reading the right files does the work a multi-agent framework would. The README names the paper [arXiv 2603.16021][icmpaper] (Van Clief and McDermott; abstract page read 2026-12-14), whose abstract names the method Model Workspace Protocol and describes it as filesystem-structured orchestration for sequential, human-reviewed workflows. The skill has two modes (build, restructure), builds workspaces with `AGENTS.md` as the entry file, ends every step in a check (person, script or small model) and validates with a "walk test" in which an agent with no memory must orient from the files alone. The README lists install paths for Codex, Gemini CLI, Hermes Agent, Claude Code and Cursor; we did not run it. Evidence level: documented design, vendor-described benefit; the paper's abstract reports no measured comparison, and we read neither the paper body nor any independent user. Passes the pruning rule on stars, liveness and a usable artifact; adoption is popularity only. Our reading: it is a skill-shaped version of the file-as-state pattern, relevant to this repo's own plan-and-notes conventions.
+
 ## UI and design skills
 
 Community skills that steer a coding agent's UI output away from generic, "AI-looking" pages. All rows were
@@ -702,7 +708,8 @@ counterpart.
 | [ui-ux-pro-max-skill][uupm] | MIT | 158,500 | Design-intelligence skill whose generator proposes a design system (page pattern, style, palette, type) from the project brief; README badges cite 194 reasoning rules and 80 searchable styles | Claude Code plugin, plus an `uipro` CLI that installs for Cursor, Windsurf, Copilot, Codex CLI, Gemini CLI, OpenCode and about 20 more |
 | [taste-skill][taste] | MIT | 125,391 | One skill (v2.5.1 per README) that drives art direction, reference imagery and a browser check so builds avoid a generic landing page; needs Node 22+ and a Chromium-family browser | Claude Code plugin, Codex plugin, `npx skills add` |
 | [open-design][od] | Apache-2.0 | 110,972 | Not a single skill: a local-first collaborative design workspace (prototypes, slides, images, motion video) that exposes skills, templates, design systems and plugins to an agent | Claude Code, Codex CLI, Cursor, Copilot, OpenCode, Cline and others via `od mcp install <agent>` |
-| [emilkowalski/skills][emil] | MIT | 62,611 | Animation and interaction craft from a named practitioner: skills to build, review, audit, remove and choreograph UI motion, plus gestures, Expo and library-choice skills | Claude Code plugin (`/emil:*`), `npx skills add` |
+| [emilkowalski/skills][emil] | MIT | 65,364 (read 2026-12-14) | Animation and interaction craft from a named practitioner: skills to build, review, audit, remove and choreograph UI motion, plus gestures, Expo and library-choice skills | Claude Code plugin (`/emil:*`), `npx skills add` |
+| [jakubkrehel/skills][krehel] | MIT | 14,141 (read 2026-12-14) | 19 skills per the site (read 2026-12-14) for interface review: type, colour, accessibility, layout, UI copy, motion, plus component state and stress-test helpers and an "afk" skill that works on a local branch while you are away; the author also runs the paid Interfaces magazine, and the skills repo is separate and free | `npx skills add jakubkrehel/skills`; the README names no other agents |
 | [hallmark][hallmark] | MIT | 66,560 | Anti-AI-slop page builder: deals three themes from a catalogue of fifty, builds around the page's job, then lints in a real browser against tiered gates; has `redesign` and `audit` modes | Claude Code, Codex, Cursor, OpenCode (README table) |
 | [gsap-skills][gsap] | MIT | 19,522 | Official GSAP skills teaching correct timeline, ScrollTrigger and plugin usage; vendor-authored, so its "recommend GSAP" line is a vendor preference | Claude Code, Cursor, Codex, Copilot, Windsurf, Antigravity via `npx skills add` |
 | [reanimate][reanimate] | MIT | 3,194 | Rebuilds an animation from a live URL, screen recording, mp4, GIF or Lottie file, then films the copy the same way and compares timing and pixels over repeated rounds (README: usually 2 to 5) | Claude Code (the only agent the README says it was tested with); other `SKILL.md` readers may work |
@@ -714,6 +721,15 @@ reanimate README's per-clone "frames identical" table and the star counts are un
 these repos run far higher than on most skills in this doc and none has independent measured-benefit
 evidence, so treat adoption as popularity, not proof of effect. No repo here has a named independent
 evaluation (searched the READMEs only; no wider search).
+
+**Directories, domain libraries and paid libraries (read 2026-12-14).** Install counts on these sites are
+site-reported and not checked by us; repo facts come from `gh api` and the LICENSE files.
+
+- [skill-sets.md][skillsets] is a directory of `SKILL.md` skills with install counts, ratings and shareable "sets" built on an open skill-set spec. It showed 530k+ installs for emil-design-eng and "1k+" for K-Dense's genomic-intelligence skill, and listed emil-design-eng as "no license" although the repo's LICENSE file is MIT (our reading: the directory's licence field lags the repo, so read licences at the repo).
+- [K-Dense-AI/scientific-agent-skills][kdense]: MIT, 60,553 stars, 177 skills, v2.72.0 released 2026-10-01 (`gh api` read 2026-12-14). It is a science skill library (Python packages, databases, domain workflows) and is also covered in [research-agents-landscape.md](../non-cc/knowledge-management/research-agents-landscape.md); only its structure is relevant here. The genomic-intelligence skill lists the vendor Genomic Intelligence as its skill author and is a thin client for that vendor's hosted API and MCP server (needs network access; the REST API takes a key, the MCP demo is keyless and rate-limited), so loading it sends sequences to a third party (skill file read 2026-12-14).
+- [Interfaces][interfaces] (Jakub Krehel) pairs the free skills repo above with a paid magazine; the site lists a subscription and a one-time tier and said 1,675 readers (site-reported). Treat the subscription as separate from the MIT skills.
+
+Not included: [Interface Craft][ifcraft] (Josh Puckett), a paid design library of 40+ articles, interactive videos and skill files; the site said the library is closed and reopens January 2027, and no repository was found, so there is no usable artifact today (see Not included below).
 
 **Left out.** [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) and
 [google-labs-code/design.md](https://github.com/google-labs-code/design.md) are `DESIGN.md` format and sample
@@ -878,6 +894,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | claude-howto fork (Master Claude Code in a Weekend) | 11 stars; a repackaged copy of luongnv89/claude-howto with no original content; last push 2026-03-27 (`gh api` 2026-11-21). Reassess: original content beyond the upstream copy | 2026-11-21 | <https://github.com/akolaarthurali/claude-howto-Master-Claude-Code-in-a-Weekend> |
 | coleam00/skills | 777 stars; its README states no measured benefit and names no independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/coleam00/skills> |
 | stevesolun/ctx | 593 stars; its benchmark folder documents a protocol, not a published result, and says controlled fixtures do not measure recommendation relevance; no named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/stevesolun/ctx> |
+| Interface Craft (Josh Puckett; interfacecraft.dev) | (criterion 1) Paid design library with skill files among 40+ items; the site said (read 2026-12-14) it is closed for renovation and reopens January 2027, with a waitlist and 3 free lessons; no repository found by name search on GitHub. Reassess: the library reopens or ships a public skills repo with a licence | 2026-12-14 | <https://www.interfacecraft.dev/> |
 | Ratchet (itsthecsguy; Rust linter that turns `CLAUDE.md`, `AGENTS.md` and `SKILL.md` rules into checks) | Criterion 3: 480 stars, MIT, created 2026-11-28, latest release v0.2.0 on 2026-12-08 (`gh api` 2026-12-08); the README's ~1.8 ms enforcement time is self-reported and it names no independent users. Reassess: 1,000 stars, a named independent user, or an independent measured benefit | 2026-12-08 | <https://github.com/itsthecsguy/ratchet> |
 
 ## Sources
@@ -889,7 +906,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [pm-skills][pm-skills] | Product management skill framework |
 | [claude-code-best-practice][ccbp] | Community knowledge base |
 | [claude-howto][claude-howto] | Example-driven CC learning guide (10 modules, templates) |
-| [superpowers][superpowers] | Agentic skills framework & dev methodology (327K stars, checked 2026-11-26) |
+| [superpowers][superpowers] | Agentic skills framework & dev methodology (338K stars, read 2026-12-14) |
 | [agent-skills][agent-skills] | Google SDLC engineering skill pack (120.6K stars, checked 2026-11-26) |
 | [modern-web-guidance][mwg-repo] · [docs][mwg-docs] · [eval dashboard][mwg-evals] | Browser-vendor web-platform skill, CLI, plugin manifests, eval loop |
 | [caveman][caveman] | Output-voice skill plus local token-saving proxy and CLI (~123K stars, Apache-2.0, v4.2.0, 2026-11-22) |
@@ -910,7 +927,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Vincentwei1021/video-shotcraft][shotcraft] · [JuneYaooo/rea-video][reavideo] · [lemomo-ai/lemo-opuscar][lemoopuscar] · [nexu-io/opengame][opengame] | Video, film-style and game-making skills (stars, licences, READMEs; `gh api` and LICENSE files read 2026-12-08) |
 | [DeadInternetStudios/100x-engineer-skill][x100] | Long-running build-and-review skill (5,572 stars, MIT; README read 2026-12-08) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
-| [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
+| [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, jakubkrehel/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
 | [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
 | [scottduncanai/pid-to-knowledge-graph][pidkg-repo] | P&ID-to-knowledge-graph Claude skill (431 stars, MIT, created and last pushed 2026-11-08; `gh api` checked 2026-11-26) |
 | [BBuf/AI-Infra-Auto-Driven-SKILLS][bbuf-skills] | LLM-serving performance skills and evidence rules (1,224 stars, no licence, read 2026-12-08) |
@@ -964,6 +981,13 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [opengame]: https://github.com/nexu-io/opengame
 [x100]: https://github.com/DeadInternetStudios/100x-engineer-skill
 [emil]: https://github.com/emilkowalski/skills
+[krehel]: https://github.com/jakubkrehel/skills
+[interfaces]: https://interfaces.dev/magazine/skills
+[ifcraft]: https://www.interfacecraft.dev/
+[skillsets]: https://skill-sets.md/skills/emilkowalski/skills/emil-design-eng/
+[kdense]: https://github.com/K-Dense-AI/scientific-agent-skills
+[icmarch]: https://github.com/RinDig/icm-architect
+[icmpaper]: https://arxiv.org/abs/2603.16021
 [hallmark]: https://github.com/Nutlope/hallmark
 [gsap]: https://github.com/greensock/gsap-skills
 [reanimate]: https://github.com/NiazMorshed2007/reanimate
