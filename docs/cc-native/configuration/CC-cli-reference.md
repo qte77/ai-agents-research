@@ -2,7 +2,7 @@
 title: CC CLI Reference
 purpose: Single canonical reference for all claude CLI flags, subcommands, and constraints. Other docs cross-ref here for flag definitions.
 created: 2026-04-13
-updated: 2026-12-11
+updated: 2026-12-14
 status: adopt
 ---
 
@@ -43,6 +43,7 @@ For env vars see [CC-env-vars-reference.md](CC-env-vars-reference.md). For tools
 | `-c`, `--continue` | Resume most recent conversation in current directory | — | [cli-ref][cli-ref] |
 | `-r`, `--resume` | Resume session by ID or name, or show picker | — | [cli-ref][cli-ref] |
 | `--fork-session` | Create new session ID when resuming | With `--resume` or `--continue` | [cli-ref][cli-ref] |
+| `--allow-account-switch` | Let `claude -p` continue a session started with another claude.ai account or an API key | With `-p` and `--resume` or `--continue`; v2.1.341 or later | [cli-ref][cli-ref] |
 | `-n`, `--name` | Set display name (shown in `/resume`, terminal title) | — | [cli-ref][cli-ref] |
 | `--from-pr` | Resume sessions linked to a GitHub PR by number or URL | — | [cli-ref][cli-ref] |
 | `--session-id` | Use a specific UUID for the session | Must be valid UUID | [cli-ref][cli-ref] |

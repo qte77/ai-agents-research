@@ -2,7 +2,7 @@
 title: CC Session Lifecycle — Naming, Persistence, and /rename Bugs
 purpose: Analysis of session creation, naming, persistence, /resume discovery, and known /rename bugs with reproduction evidence.
 created: 2026-03-27
-updated: 2026-12-11
+updated: 2026-12-14
 status: research
 ---
 
@@ -83,6 +83,34 @@ From the [commands reference][commands]:
 CLI equivalent: `claude --resume [value]` or `claude --continue` (most recent).
 
 Discovery mechanism: scans `~/.claude/projects/<key>/` for `.jsonl` files. Sessions without a project JSONL are not discoverable.
+
+### Resuming a session from another account
+
+Since v2.1.339 (2026-12-07, [changelog][cc-changelog]) Claude Code asks before a conversation
+continues on a different account or organization than the one it started on. The choices are to
+exit, change login, or continue in a copy. The "This session belongs to another account" dialog
+gained a "don't ask again" choice, and `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1` turns the dialog off.
+
+- **What continuing shares.** The prompt in the CLI says: "Continuing this conversation in a new
+  account shares its history, including the files that Claude read, with that account." After the
+  owner chose to continue, the CLI confirmed it would not ask again about sessions started as the
+  first account while logged in as the second (owner observation, CC 2.1.346, 2026-12-14).
+- **Copy instead of continue.** [`--fork-session`](../configuration/CC-cli-reference.md#resume-vs-continue-vs-fork-session)
+  continues in a copy with a new session ID on the current sign-in; the original stays as it was.
+- **Print mode.** Since v2.1.341 (2026-12-09, rolling out) `claude -p` stops before continuing
+  another account's or API key's session; [`--allow-account-switch`][cli] (v2.1.341 or later) or the
+  same variable lets it continue (see [CC-print-mode-gotchas.md § 5](CC-print-mode-gotchas.md#5-account-switch-stops-a-resumed-print-mode-run-v21341)).
+- **Nearby login changes.** v2.1.340: an expired Team or Enterprise login usually stops Claude Code
+  instead of falling back to a saved Console sign-in, and Remote Control stops when the computer
+  signs in to a different account. v2.1.345: `claude login` and `claude logout` now point to
+  `claude auth login` and `claude auth logout`.
+- **Not documented** (changelog, CLI reference and env-vars page read 2026-12-14): what else moves to
+  the new account's organization, where the "don't ask again" choice is stored and how to undo it,
+  and how continuing interacts with zero data retention or retention periods.
+  `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` is in the changelog but not in the env-vars table.
+
+For running several accounts side by side, see
+[CC-multi-account-switching-landscape.md](../../cc-community/CC-multi-account-switching-landscape.md).
 
 ## Known Bugs
 
@@ -192,7 +220,9 @@ Placed here because [CC-managed-agents-analysis.md](../agents-skills/CC-managed-
 | Source | Content |
 |---|---|
 | [CC commands reference][commands] | `/rename`, `/resume`, `/clear` behavior |
-| [CC CLI reference][cli] | `--name`, `--resume`, `--continue`, `--no-session-persistence` flags |
+| [CC CLI reference][cli] | `--name`, `--resume`, `--continue`, `--no-session-persistence` flags; `--allow-account-switch` (read 2026-12-14) |
+| [CC changelog][cc-changelog] | v2.1.339 to v2.1.345 account-switch prompt, `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG`, print-mode stop, login changes (read 2026-12-14) |
+| CC 2.1.346, owner observation, 2026-12-14 | The prompt text on continuing in another account |
 | [CC .claude directory docs][settings] | `cleanupPeriodDays` retention control |
 | [#25090][gh-25090] | Name disappears after second exit |
 | [#33898][gh-33898] | Name reverts after compaction |
@@ -208,6 +238,7 @@ Placed here because [CC-managed-agents-analysis.md](../agents-skills/CC-managed-
 [commands]: https://code.claude.com/docs/en/commands
 [claude-directory]: https://code.claude.com/docs/en/claude-directory#application-data
 [cli]: https://code.claude.com/docs/en/cli-reference
+[cc-changelog]: https://code.claude.com/docs/en/changelog
 [settings]: https://code.claude.com/docs/en/claude-directory#cleaned-up-automatically
 [gh-25090]: https://github.com/anthropics/claude-code/issues/25090
 [gh-33898]: https://github.com/anthropics/claude-code/issues/33898
