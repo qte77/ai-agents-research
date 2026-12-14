@@ -80,8 +80,9 @@ Evidence-based, with inference marked:
 - **Dated commitments now exist for AI vendors.** Anthropic and OpenAI put their own migration at the
   first half of 2027, with critical systems earlier, down from "several years out" (announced
   2026-12-05). A nine-company statement backs the NIST standards without dates (2026-12-02).
-- **The driver changed.** The government statement and the vendors link acceleration to AI-found
-  weaknesses, not only to future quantum computers. The vendor statement itself says the weaknesses
+- **The driver changed.** The 2026-12-02 government statement and the 2026-12-05 Anthropic and OpenAI
+  statement link acceleration to AI-found weaknesses, not only to future quantum computers; the
+  nine-company statement of 2026-12-02 does not mention weaknesses. The vendor statement itself says the weaknesses
   are separate from the post-quantum standards. *Inference:* planning that waited for a quantum
   milestone now has an AI-capability trigger, and that one is already running.
 - **Tooling is moving to inventory-first.** Factory's skill starts with a cryptographic inventory
