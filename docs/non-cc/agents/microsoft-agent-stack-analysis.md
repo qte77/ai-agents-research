@@ -204,7 +204,8 @@ stack: no Microsoft page this corpus read ties it to Agent 365.
   Copilot Chat (all M365 users, web-grounded)
   With the Copilot licence: Researcher/Analyst · Copilot Search ·
   SharePoint skills
-  Copilot Cowork (own model picker; EU Data Boundary = GPT models only)
+  Copilot Cowork (own model picker; the EU Data Boundary also covers
+  Claude Opus/Sonnet 5.5 since 2026-12-09, unless flex routing is on)
          │ agents
  BUILD ──┼─────────────────────────────────────────────────────────────────────
   Copilot Studio (low-code) │ Foundry (Azure, pro-code) │ Agent 365 SDK (BYO)
