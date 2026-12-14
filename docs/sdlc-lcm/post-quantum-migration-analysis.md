@@ -9,7 +9,7 @@ status: assess
 Two things happened in the first week of December 2026: a US government statement and a joint vendor
 statement said AI models had found weaknesses in some cryptography in use, and AI vendors moved their
 own migration to post-quantum cryptography (PQC, algorithms meant to resist quantum computers) forward.
-A first agent-skill tool for the migration work appeared the same week. This doc records what the
+An agent skill for the migration work appeared the same week. This doc records what the
 first-party pages say, what they leave out, and where the timeline is heading. It is a landscape note,
 not a migration guide.
 
@@ -70,8 +70,8 @@ format. Facts below are from its README and repository metadata (read 2026-12-14
 | Maturity | MIT (repository license field), 125 stars, 24 forks, created 2026-12-03, last push 2026-12-11, no GitHub release (read 2026-12-14) |
 
 Treat the measured numbers as the vendor's own and small-sample. The design choices worth noting for
-agent builders are shared with other skills here: a human-owned merge and rotation gate, a read-only
-audit phase, and a stated rule to treat what the agent reads as evidence, not instructions.
+agent builders are shared with other skills here: a human-owned merge and rotation gate, live observation of
+running systems that is read-only and off by default, and a stated rule to treat what the agent reads as evidence, not instructions.
 
 ## Trajectory
 
