@@ -12,6 +12,7 @@ CC configuration features: hooks, model routing, execution modes.
 | [CC-loop-cron-analysis.md](CC-loop-cron-analysis.md) | Loop and cron scheduling patterns |
 | [CC-env-vars-reference.md](CC-env-vars-reference.md) | Consolidated CLAUDE_CODE_* env vars reference |
 | [CC-monitoring-telemetry-analysis.md](CC-monitoring-telemetry-analysis.md) | First-party OTel telemetry: span hierarchy, trace propagation, privacy gates, cardinality controls, cost attribution |
+| [CC-data-usage-controls-analysis.md](CC-data-usage-controls-analysis.md) | What Claude Code sends to Anthropic: training choice by account type, retention, telemetry, error reports, feedback, provider defaults, opt-out env vars, DPP and ZDR |
 | [CC-managed-settings-fleet-analysis.md](CC-managed-settings-fleet-analysis.md) | Fleet policy: managed-settings delivery channels, ranking, Enterprise group configs, fail-closed startup, managed-only keys, verification |
 | [CC-tools-inventory.md](CC-tools-inventory.md) | 28 public tools (CC 2.1.83) + internal/gated tools appendix, feature flags |
 | [CC-models-reference.md](CC-models-reference.md) | Newest Claude model (Fable 5.2), 5.x lifecycle and per-model pricing; provider facts live in the provider-configuration doc |
