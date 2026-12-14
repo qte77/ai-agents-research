@@ -160,7 +160,7 @@ on multi-channel deployment but different architecture.
 | [Hermes Agent repo][hermes] | Self-improving autonomous agent (271,603 stars, 2026-12-13) |
 | [Hermes docs][hermes-docs] | CLI, config, messaging, security, tools, skills, memory |
 | [Hermes memory docs][hermes-mem] | File sizes, snapshot injection, FTS5 session search, providers, review nudges |
-| [Grok Bot][grokbot] · [Meta Muse][muse] · [Claude Duet][duet] ([announcement][duet-news]) · [OpenAI dots][dots] · [Cue][cue] | Closed always-on agent products (vendor pages, checked 2026-11-26) |
+| [Grok Bot][grokbot] · [Meta Muse][muse] · [Claude Duet][duet] ([announcement][duet-news]) · [OpenAI dots][dots] · [Cue][cue] | Closed always-on agent products (vendor pages, checked 2026-11-26; Claude Duet pages re-read 2026-12-14) |
 | [Rakazo][rakazo] · [OpenMausBot][openmaus] · [Tucano][tucano] · [OpenBot][openbot] | Open-source teammate-agent projects (READMEs, `gh api` 2026-11-26) |
 | [OpenBot (nightly-labs)][openbot-nl] | Source-available desktop teammate workspace (README, LICENSE and `gh api` read 2026-12-07) |
 | [Hermes integrations index][hermes-int] | Full channel roster (27+ platforms incl. SimpleX) |
