@@ -65,8 +65,7 @@ and 3D depth maps, with video handled as image sequences.
   75% (MiniMax H3) to 94% (Seedance 2.5) ([Atlas post][wl-atlas]; the chart labels are partly garbled).
 - **3D reconstruction:** given ground-truth camera poses, the paper post reports an absolute relative depth error
   (AbsRel), averaged over seven depth benchmarks, of 25.5 × 10⁻³, against 29.1 × 10⁻³ for the next best method
-  ([paper post][wl-atlas-paper]). The announcement post's chart uses a different metric
-  (pointmap error) and its page text is garbled, so its figures are not used here.
+  ([paper post][wl-atlas-paper]).
 
 **Marble**, World Labs' earlier product, has been generally available since 2025-11-12. It builds 3D worlds and exports
 them as Gaussian splats, meshes or video ([blog][wl-marble]).
@@ -75,7 +74,7 @@ them as Gaussian splats, meshes or video ([blog][wl-marble]).
 
 | Model | Maker | Access and licence | What it does | Agent angle |
 |---|---|---|---|---|
-| [Genie 4][genie] | Google DeepMind | Hosted preview: Project Genie (first for eligible Google AI Ultra subscribers), Gemini API, Google AI Studio | Real-time worlds changed by natural-language prompts, with generated audio; builds on Gemini family capabilities | DeepMind names it as a place where agents such as SIMA could learn skills, and shows experiments with Gemini Robotics |
+| [Genie 4][genie] | Google DeepMind | Hosted preview: Project Genie (starting with eligible Google AI Ultra subscribers), Gemini API, Google AI Studio | Real-time worlds changed by natural-language prompts, with generated audio; builds on Gemini family capabilities | DeepMind names it as a place where agents such as SIMA could learn skills, and shows experiments with Gemini Robotics |
 | [Cosmos 3][cosmos] | NVIDIA | Open: code and models under OpenMDW-1.1 (per README); 12,614 stars | One model family that "sees, reasons, simulates, and acts". Super 64B and Nano 16B (May 2026), Edge 4B for on-device use on Jetson or RTX Pro 6000 (July 2026), plus driving variants post-trained from Nano | Recipes the README calls agent-runnable; synthetic data and simulation, with driving variants |
 | [V-JEPA 2 / 2-AC][vjepa2] | Meta | Open: mostly MIT, some files Apache-2.0; 4,987 stars | Self-supervised video encoder. V-JEPA 2-AC is a latent world model conditioned on actions; V-JEPA 2.1 released 2026-03-16 | Robot planning from image goals, without generating pixels |
 | [GWM-1][runway-gwm] | Runway | Hosted | Real-time, autoregressive model built on Gen-4.5 (2025-12-11), in three variants: Worlds, Avatars, Robotics. The page lists video up to 2 minutes and 720p as separate features | Runway says it is working toward one base model across domains and action spaces |
@@ -99,13 +98,18 @@ Star counts and licence fields are from `gh api` on 2026-12-14. Genie 4 has no r
 
 ## Fit for this estate
 
+Checked 2026-12-14: the descriptions of all 178 qte77 repos, matched on 3D, simulation, vision, CAD, render,
+digital twin, robot, spatial, scene and world; the READMEs of the matches were then read.
+
 - **[so101-biolab-automation](https://github.com/qte77/so101-biolab-automation)** trains SO-101 arms with LeRobot. It
   would fit: action-conditioned planning (V-JEPA 2-AC), synthetic data (Cosmos) and Real-to-Sim (Atlas). The repo is
   archived (`gh api` 2026-12-14, last push 2026-11-24), so no issue was opened there.
-- **[agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge)** checks exported CAD meshes. No fit: world models
-  output scenes, not toleranced part geometry.
+- **[agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge)** checks exported CAD meshes. No fit identified: world
+  models output scenes and depth, not toleranced part geometry. Reconstructing a printed part from photos to
+  compare against its CAD model is a possible lead, not tested here.
 - **[paperverse](https://github.com/qte77/paperverse)** renders a 3D point cloud of papers in the browser. No fit
-  beyond a shared interest in 3D rendering.
+  identified beyond a shared interest in 3D rendering. The other matches (lab vision, a MuJoCo protocol
+  visualiser, a lab-protocol-to-robot-code benchmark, pipetting) showed no clear fit either.
 
 ## Name clashes
 
