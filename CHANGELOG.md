@@ -13,6 +13,36 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.39.0] - 2026-12-14
+
+### Added
+
+- World models landscape (`docs/non-cc/agents/world-models-landscape.md`): World Labs Atlas in depth (MCP server, agent skills, AMD acquisition, weights planned for early 2027), Genie 4, Cosmos 3, V-JEPA 2-AC, Runway GWM-1, HunyuanWorld-Voyager and Matrix-Game, with trajectory and estate fit (N318)
+
+- Account switching (N319): `CC-session-lifecycle-analysis.md` gains a section on resuming a session
+  that started under another account (the v2.1.339 prompt, what continuing shares, the copy option,
+  the v2.1.341 print-mode stop), with a print-mode gotcha, the `--allow-account-switch` CLI row, the
+  `CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG` env-var row, a pointer from the multi-account landscape and a
+  long-running hub row.
+
+- `CC-data-usage-controls-analysis.md`: what Claude Code sends to Anthropic and the controls on it, read 2026-12-14
+  from first-party pages. Covers the training choice by account type and its two exceptions, retention, telemetry,
+  error reports, feedback and surveys, defaults per API provider, the opt-out env vars, the Development Partner
+  Program and zero data retention, plus what the pages leave unstated (N320, first of two PRs).
+
+- `llm-provider-data-use-landscape.md`: how 17 model providers handle prompts and outputs, read 2026-12-14 from their own pages. Covers
+  consumer and commercial training defaults and the settings that control them, retention, how zero data retention
+  is obtained and what it excludes, and residency, plus the cells the pages leave unstated (N320, second of two PRs).
+
+### Changed
+
+- Disciplines landscape, GitHub Copilot CLI, cloud agent and platform docs, and the AI discoverability landscape: re-read the loop and harness sources (codecentric date, Lindenberg ladder, and swyx's Loopcraft and Sarthak Rastogi's layer stack read from dated Wayback captures because the live pages return 404 and 403), added the Anthropic "Unhobbling agent harnesses" cost figures (vendor-reported), the arXiv 2609.00006 source-code study of eleven coding harnesses and the Analytics Vidhya graph-engineering framing, and added the December 2026 GitHub changelog entries and the Search Console API generative AI scope, read 2026-12-14 (N314, lane 1).
+- System-1 decision models landscape and Copilot CLI doc: cross-linked GitHub Copilot's decision models (public preview 2026-12-12), which expose `gpt-6-luna-decisions` and `microsoft-decision-1-1`. Mods doc: claude.dev provenance now cites claude.com's "Developer blog" link and the site's publisher metadata.
+
+- Frameworks, Hermes and CC-models docs: Docker Agent providers and Claude access paths, Pax refresh, LangBot and openai-cookbook entries, Claude Duet out of research preview, Kaplan pretraining-loss note with vendor-reported GPT-6.3 Astra benchmarks (N314 lane 2).
+
+- Skills, vulnerability, design-formats and business-integration landscapes: refreshed Shannon, Claude-BugHunter and Superpowers facts; added icm-architect, jakubkrehel/skills, a skill-directory note, Refero Styles and the Designcenter press release; Hacker Bob and Interface Craft pruned (N314 lane 3)
+
 ## [0.38.0] - 2026-12-14
 
 ### Added
