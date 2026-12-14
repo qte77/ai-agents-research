@@ -100,8 +100,8 @@ Star counts and licence fields are from `gh api` on 2026-12-14. Genie 4 has no r
 ## Fit for this estate
 
 - **[so101-biolab-automation](https://github.com/qte77/so101-biolab-automation)** trains SO-101 arms with LeRobot. It
-  has a direct fit: action-conditioned planning (V-JEPA 2-AC), synthetic robot data (Cosmos) and Real-to-Sim (Atlas).
-  It is tracked in an estate issue.
+  would fit: action-conditioned planning (V-JEPA 2-AC), synthetic data (Cosmos) and Real-to-Sim (Atlas). The repo is
+  archived (`gh api` 2026-12-14, last push 2026-11-24), so no issue was opened there.
 - **[agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge)** checks exported CAD meshes. No fit: world models
   output scenes, not toleranced part geometry.
 - **[paperverse](https://github.com/qte77/paperverse)** renders a 3D point cloud of papers in the browser. No fit
