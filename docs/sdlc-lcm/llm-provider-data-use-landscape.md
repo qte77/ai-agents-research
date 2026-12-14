@@ -74,8 +74,8 @@ doc gives both wordings and claims no default.
   30 days; the Responses API keeps application state 30 days by default ([your data][oai-data]).
 - **ZDR and Modified Abuse Monitoring:** both need OpenAI's prior approval, then are set per organisation or
   per project. Not eligible: Conversations, ChatKit threads, Agents, Assistants, Threads, Vector stores,
-  voices, Files, fine-tuning, Evals and Batches. Image and file inputs are still scanned for child sexual abuse
-  material (CSAM), and a flagged image is kept for review even under ZDR ([your data][oai-data]).
+  voices, Files, fine-tuning, Evals and Batches. Image and file inputs are still scanned for CSAM,
+  and a flagged image is kept for review even under ZDR ([your data][oai-data]).
 - **Residency:** API projects can pick a region (among them US, EU, Australia, India and Japan); the choice is fixed at
   project creation, and where a region lacks regional processing, data may be processed outside it
   ([data residency][oai-res]).
