@@ -125,6 +125,8 @@ Terminal/CLI agents and agentic IDEs beyond Claude Code — the former "Planned"
 | [hyperspell-analysis.md](context-memory/hyperspell-analysis.md) | Hyperspell (hosted company-data memory platform; ingests Slack/email/drive/CRM into a per-company knowledge model) | Yes | No (hosted; MIT client SDKs only) |
 | [redis-iris-analysis.md](context-memory/redis-iris-analysis.md) | Redis Iris (AI context-engine suite: Intent Router, Agent Playbooks, Agent Memory, Context Gateway, Lens, Agent Mesh and Data Integration) | Yes | Partial (self-managed option; Agent Memory's OSS impl `redis/agent-memory-server` is Apache-2.0) |
 | [minigraf-analysis.md](context-memory/minigraf-analysis.md) | Minigraf (embedded bi-temporal Datalog graph database; Rust/Python/WASM/mobile; pitched as agent memory) | Yes | Yes (dual MIT/Apache-2.0) |
+| [ontology-anything-analysis.md](context-memory/ontology-anything-analysis.md) | Ontology Anything (agent pipeline that turns documents into an ontology-checked knowledge graph, keeping only quote-verified facts) | Yes | Yes (Apache-2.0) |
+| [fluree-analysis.md](context-memory/fluree-analysis.md) | Fluree (versioned graph database: RDF/SPARQL, time travel, MCP server) | Yes | No (BUSL-1.1, source-available) |
 
 ## Infrastructure
 

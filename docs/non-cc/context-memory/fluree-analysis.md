@@ -17,6 +17,8 @@ time travel to any past transaction, timestamp or commit. Created 2020-10-19, 57
 released 2026-12-07 (`gh api`, read 2026-12-14). It is the long-lived project here, unlike the
 small embedded stores [Minigraf][minigraf], [HelixDB][helixdb] and [LatticeDB][latticedb].
 
+Abbreviations used here are expanded in the [glossary](../../glossary.md).
+
 ## Licence: Source-Available, Not Open Source
 
 The `LICENSE` file is the **Business Source License 1.1** (licensor Fluree, PBC; GitHub's API

@@ -19,6 +19,8 @@ It ships an [Agent Skills][agentskills] `SKILL.md` and an optional Claude Code p
 v0.1.0 (2026-12-13), two contributors (`gh api`, read 2026-12-14). It is about a week old and
 unproven outside its own benchmarks.
 
+Abbreviations used here are expanded in the [glossary](../../glossary.md).
+
 ## The Idea: Verify Then Keep
 
 The design claim worth recording is the evidence check. A model proposes entities, relations and the
