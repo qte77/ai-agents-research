@@ -217,6 +217,9 @@ See also the [QA and exploratory-testing agents](../non-cc/agents/browser-agents
 
 ## 3. Agents _Performing_ SCA/DCA (agent-as-scanner)
 
+For a benchmark of how many planted flaws such agents find in a repository, see
+[CyberPlayground](agentic-ai-vulnerability-landscape.md#cyberplayground--how-much-of-a-repositorys-flaws-an-agent-finds-added-2026-12-15).
+
 - **Google Cloud — [A Blueprint for AI-Assisted Vulnerability Management][gcloud-blueprint]**
   (2026-07-16, first-party). A two-track strategy whose Track 2 puts **LLM agents finding
   vulnerabilities in first-party code** via IDE tools + CI/CD runners. Cites **CodeMender**
