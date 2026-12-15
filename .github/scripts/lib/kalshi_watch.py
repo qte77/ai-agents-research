@@ -1,7 +1,7 @@
 """Pure logic for the weekly Kalshi AI-market watch (plan 0023 row N210).
 
 Kalshi's market data is public (no API key). The monitor lists the series in
-``CATEGORIES``, keeps those carrying a tag in ``AI_TAGS``, reads each series'
+``CATEGORIES``, keeps those carrying a tag in ``AI_TAGS`` minus ``EXCLUDED_SERIES``, reads each series'
 open markets, and reports the most traded ones, new markets and price moves
 since the previous run. The previous prices are kept as a JSON state block in
 the monitor's own issue body, so no bot commit is needed between runs.
@@ -27,6 +27,9 @@ from lib.gh_trending import clean_description
 # out: its "AI" series are bills and rules, which the trend-signals doc does not track.
 CATEGORIES = ("Science and Technology", "Companies")
 AI_TAGS = frozenset({"AI", "AI Labs", "AI Indices"})
+# Reason: these robotaxi and humanoid-robot series carry the "AI" tag next to the same
+# company and launch tags real AI series use, so no tag rule separates them (plan 0023 N280).
+EXCLUDED_SERIES = frozenset({"KXROBOTAXIAREA", "KXTESLAOPTIMUS", "KXWAYMOCITY"})
 MOVE_THRESHOLD = Decimal("0.05")
 STATE_MAX_CHARS = 30000
 MIN_BASELINE_DAYS = 6
@@ -63,12 +66,13 @@ def _source(entry: object) -> tuple[str, str] | None:
 
 
 def select_series(records: list[dict]) -> list[dict]:
-    """Keep series that carry a tag in ``AI_TAGS``, first occurrence per ticker."""
+    """Keep series that carry a tag in ``AI_TAGS`` and are not in ``EXCLUDED_SERIES``,
+    first occurrence per ticker."""
     seen: dict[str, dict] = {}
     for rec in records:
         ticker = rec.get("ticker")
         tags = rec.get("tags")
-        if not is_safe_ticker(ticker) or ticker in seen or not isinstance(tags, list):
+        if not is_safe_ticker(ticker) or ticker in seen or ticker in EXCLUDED_SERIES or not isinstance(tags, list):
             continue
         if not AI_TAGS.intersection(t for t in tags if isinstance(t, str)):
             continue
@@ -248,7 +252,8 @@ def render_report(
         (
             f"Weekly read of Kalshi's public market-data API, run {today.isoformat()}: open markets in the "
             f"series of the categories {', '.join(f'`{c}`' for c in CATEGORIES)} tagged "
-            f"{', '.join(f'`{t}`' for t in sorted(AI_TAGS))}. Prices are the last traded price in dollars "
+            f"{', '.join(f'`{t}`' for t in sorted(AI_TAGS))}, except the off-topic series "
+            f"{', '.join(f'`{t}`' for t in sorted(EXCLUDED_SERIES))}. Prices are the last traded price in dollars "
             "for a 1-dollar contract. Market prices are signals, not forecasts or advice; read a series' "
             "rules on Kalshi before citing it."
         ),
