@@ -6,7 +6,7 @@ updated: 2026-12-15
 status: assess
 ---
 
-**Details:** Every fact below was read at a first-party page or repo on 2026-12-14 (see [Sources](#sources)). Quality
+**Details:** Every fact below was read at a first-party page or repo on 2026-12-14, and on 2026-12-15 for the contact-audio section (see [Sources](#sources)). Quality
 and benchmark figures are vendor claims; none was reproduced here.
 
 ## What It Is
@@ -117,8 +117,9 @@ Not a world model. This section sits here because this doc carries the KB's robo
 (Real-to-Sim, synthetic data, the SO-101 fit above); owner 2026-12-15. All sources read 2026-12-15.
 
 **Concept.** A contact microphone or piezo element on the gripper records the vibrations of contact
-rather than room sound. A manipulation policy can then use it to notice touch, slip and collisions
-that a camera misses or shows ambiguously. The lead for this section, a practitioner's post, argues
+rather than room sound. A manipulation policy can then use that signal for contact events and object
+properties a camera misses or shows ambiguously; the works below test it on contact-rich tasks and
+object perception. The lead for this section, a practitioner's post, argues
 that these sensors are much cheaper and sturdier than force and tactile sensors, and so scale better
 for data collection; those cost figures are the post's own and were not checked here.
 
@@ -138,8 +139,8 @@ a direction, not of adoption: the open repos are small and have not been pushed 
 2026 and from Fraunhofer IPA per its About page) sells HandOS, software between an industrial arm, a
 multi-finger hand and the part, with policies trained in simulation on a digital twin. Its tech and
 HandOS pages name vision, force, motion and contact feedback. None of the five pages read (home,
-tech, HandOS, About, imprint) mentions audio, vibration or piezo sensing. The post argues for contact audio; the company's pages do not say it
-ships it.
+tech, HandOS, About, imprint) mentions audio, vibration or piezo sensing. The post argues for
+contact audio; the company's pages do not say it ships it.
 
 ## Name clashes
 
