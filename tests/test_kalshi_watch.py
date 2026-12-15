@@ -153,6 +153,17 @@ class MovesTests(unittest.TestCase):
         )
         self.assertEqual(moves, [("KXB-1", Decimal("0.35"), Decimal("0.20")), ("KXA-1", Decimal("0.50"), Decimal("0.60"))])
 
+    def test_a_rise_from_zero_is_a_first_trade_not_a_move(self):
+        current = {"KXA-1": Decimal("0.93"), "KXB-1": Decimal("0.02"), "KXC-1": Decimal("0"), "KXD-1": Decimal("0.6")}
+        previous = {"KXA-1": Decimal("0"), "KXB-1": Decimal("0"), "KXC-1": Decimal("0"), "KXD-1": Decimal("0.5")}
+        self.assertEqual(kw.compute_moves(current, previous), [("KXD-1", Decimal("0.5"), Decimal("0.6"))])
+        # Reason: no threshold here; a first trade at 0.02 is as much news as one at 0.93.
+        self.assertEqual(kw.first_trades(current, previous), ["KXA-1", "KXB-1"])
+
+    def test_first_trades_need_a_baseline_and_skip_new_markets(self):
+        self.assertEqual(kw.first_trades({"KXA-1": Decimal("0.5")}, None), [])
+        self.assertEqual(kw.first_trades({"KXA-1": Decimal("0.5")}, {}), [])
+
     def test_new_markets_need_a_baseline(self):
         self.assertEqual(kw.new_markets({"KXA-1": 1, "KXB-1": 1}, None), [])
         self.assertEqual(kw.new_markets({"KXA-1": 1, "KXB-1": 1}, {"KXA-1": Decimal("0.5")}), ["KXB-1"])
@@ -210,6 +221,17 @@ class ReportTests(unittest.TestCase):
         self.assertIn("since 2026-12-07", out)
         self.assertIn("- w1", out)
         self.assertIn("## New markets", out)
+
+    def test_first_trades_get_their_own_table_and_their_sources(self):
+        # Reason: KXNOSRC would be listed for having no sources, so use a series that has one.
+        rows = self.rows + [kw.market_row(market("KXNEW-1", last="0.9300", volume="0.00"), "KXNEW")]
+        extra = self.series + kw.select_series([series("KXNEW", ["AI"], sources=[{"name": "Src", "url": ""}])])
+        out = kw.render_report(TODAY, extra, rows, [], [], "2026-12-07", [], first=["KXNEW-1"])
+        section = out.split("## Probable first trades")[1].split("\n## ")[0]
+        self.assertIn("`KXNEW-1`", section)
+        self.assertIn("| 0.93 |", section)
+        self.assertNotIn("`KXNEW-1`", out.split("## Price moves")[1].split("\n## ")[0])
+        self.assertIn("`KXNEW`", out.split("## Settlement sources")[1])
 
     def test_quiet_markets_are_left_out_of_the_traded_table(self):
         out = kw.render_report(TODAY, self.series, self.rows, [], [], None, [])
