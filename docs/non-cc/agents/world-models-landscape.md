@@ -1,12 +1,12 @@
 ---
 title: World Models Landscape
-purpose: World models agents can use as simulators or planners. World Labs Atlas (with its MCP server) in depth, six comparable models, trajectory and name clashes.
+purpose: World models as agent simulators or planners. World Labs Atlas (MCP server) in depth, six comparable models, trajectory, name clashes and a contact-audio robot-sensing note.
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 status: assess
 ---
 
-**Details:** Every fact below was read at a first-party page or repo on 2026-12-14 (see [Sources](#sources)). Quality
+**Details:** Every fact below was read at a first-party page or repo on 2026-12-14, and on 2026-12-15 for the contact-audio section (see [Sources](#sources)). Quality
 and benchmark figures are vendor claims; none was reproduced here.
 
 ## What It Is
@@ -111,6 +111,37 @@ digital twin, robot, spatial, scene and world; the READMEs of the matches were t
   identified beyond a shared interest in 3D rendering. The other matches (lab vision, a MuJoCo protocol
   visualiser, a lab-protocol-to-robot-code benchmark, pipetting) showed no clear fit either.
 
+## Adjacent: contact audio for robot learning
+
+Not a world model. This section sits here because this doc carries the KB's robot-learning thread
+(Real-to-Sim, synthetic data, the SO-101 fit above); owner 2026-12-15. All sources read 2026-12-15.
+
+**Concept.** A contact microphone or piezo element on the gripper records the vibrations of contact
+rather than room sound. A manipulation policy can then use that signal for contact events and object
+properties a camera misses or shows ambiguously; the works below test it on contact-rich tasks and
+object perception. The lead for this section, a practitioner's post, argues
+that these sensors are much cheaper and sturdier than force and tactile sensors, and so scale better
+for data collection; those cost figures are the post's own and were not checked here.
+
+| Work | Venue, date | Setup | What it reports |
+|---|---|---|---|
+| [See, Hear, and Feel][shf] | CoRL 2022 (arXiv 2022-12-07) | Camera, contact microphone and a vision-based tactile sensor, fused with self-attention | Dense packing and pouring |
+| [Hearing Touch][hearing-touch] | ICRA 2024 (arXiv 2024-05-14) | Contact microphones as an alternative tactile sensor, so large-scale audio-visual pretraining can be reused | The authors call it, "to the best of our knowledge", the first use of large-scale multisensory pretraining for robot manipulation |
+| [ManiWAV][maniwav] | CoRL 2024 (arXiv v2 2024-11-04) | An "ear-in-hand" handheld device records in-the-wild human demonstrations with synchronised audio and vision; a policy learns from them | Four contact-rich tasks (wiping a whiteboard, flipping a bagel, pouring, taping wires with velcro); [code][maniwav-repo] MIT, 68 stars, last push 2024-07-14 |
+| [SonicSense][sonicsense] | arXiv v2 2024-10-03; the repo description says CoRL 2024 | In-hand acoustic vibration sensing for object perception | Container inventory, material, 3D shape and re-identification over 83 real objects; [repo][sonicsense-repo] Apache-2.0, 18 stars, last push 2025-03-01 |
+
+**Trajectory.** From a contact microphone fused with vision and touch (2022), to reusing audio-visual
+pretraining (2024), to scalable in-the-wild human demonstrations (ManiWAV, 2024). That is evidence of
+a direction, not of adoption: the open repos are small and have not been pushed to since 2024
+(ManiWAV) and early 2025 (SonicSense).
+
+**Company named in the lead.** [Prehensio GmbH][prehensio] (Heilbronn per its imprint; founded January
+2026 and from Fraunhofer IPA per its About page) sells HandOS, software between an industrial arm, a
+multi-finger hand and the part, with policies trained in simulation on a digital twin. Its tech and
+HandOS pages name vision, force, motion and contact feedback. None of the five pages read (home,
+tech, HandOS, About, imprint) mentions audio, vibration or piezo sensing. The post argues for
+contact audio; the company's pages do not say it ships it.
+
 ## Name clashes
 
 - **[Atlas-World-Model/atlas](https://github.com/Atlas-World-Model/atlas)** is unrelated to World Labs.
@@ -140,6 +171,8 @@ digital twin, robot, spatial, scene and world; the READMEs of the matches were t
 | [Runway: GWM-1][runway-gwm] | GWM-1 announcement, 2025-12-11 |
 | [Tencent-Hunyuan/HunyuanWorld-Voyager][voyager] | README and LICENSE |
 | [SkyworkAI/Matrix-Game][matrix-game] | README and licence notes |
+| [See, Hear, and Feel][shf] · [Hearing Touch][hearing-touch] · [ManiWAV][maniwav] ([repo][maniwav-repo]) · [SonicSense][sonicsense] ([repo][sonicsense-repo]) | arXiv abstract pages: authors, venues, dates, setups, tasks; repos via `gh api`: licence, stars, last push (read 2026-12-15) |
+| [Prehensio][prehensio] | Home, tech, HandOS, About and imprint pages: product, training, named sensing, founding (read 2026-12-15) |
 
 [wl-atlas]: https://worldlabs.ai/blog/atlas
 [wl-atlas-paper]: https://worldlabs.ai/blog/atlas-paper
@@ -157,3 +190,10 @@ digital twin, robot, spatial, scene and world; the READMEs of the matches were t
 [runway-gwm]: https://runway.com/research/introducing-runway-gwm-1
 [voyager]: https://github.com/Tencent-Hunyuan/HunyuanWorld-Voyager
 [matrix-game]: https://github.com/SkyworkAI/Matrix-Game
+[shf]: https://arxiv.org/abs/2212.03858
+[hearing-touch]: https://arxiv.org/abs/2405.08576
+[maniwav]: https://arxiv.org/abs/2406.19464
+[maniwav-repo]: https://github.com/real-stanford/maniwav
+[sonicsense]: https://arxiv.org/abs/2406.17932
+[sonicsense-repo]: https://github.com/generalroboticslab/SonicSense
+[prehensio]: https://www.prehensio.ai/
