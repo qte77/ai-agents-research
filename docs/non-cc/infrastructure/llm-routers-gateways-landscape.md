@@ -31,11 +31,11 @@ A survey of provider-agnostic LLM routers, API gateways, and model aggregators â
 | [Kong AI Gateway](https://konghq.com/products/kong-ai-gateway) | Apache 2.0 (OSS core); enterprise: commercial | OSS free; enterprise: contact sales | OpenAI, Anthropic, Azure AI, GCP Gemini, Bedrock, Databricks, Mistral, HuggingFace (8+ named) | Lua (89.2%); 44.4 k stars (github.com/Kong/kong); v3.9.5 (2026-11-19) (checked 2026-11-26); AI features embedded in Kong Gateway; semantic caching/routing, PII sanitization, MCP traffic governance, Agent-to-Agent Protocol (A2A) observability |
 | [free-claude-code][fcc] | AGPL-3.0-only per the LICENSE file (the GitHub API reports NOASSERTION) | Free, runs locally; the providers' own prices or free tiers apply | 61 providers per the README (free, paid, subscription and local), reached through four APIs: Anthropic Messages, OpenAI Chat Completions, OpenAI Responses and Gemini | A local proxy that points coding-agent harnesses at other models: the README lists 12, Claude Code, Codex, OpenCode and Cline among them. Model and provider fallback, an Admin UI and optional bearer-token auth for the proxy; subscription providers such as ChatGPT and GitHub Copilot connect through the user's own account. 80.0 k stars, v6.19.80 (2026-12-14) (checked 2026-12-15). The README says it is not affiliated with Anthropic, and Claude Code's [gateway page][cc-llm-gateway] says Anthropic doesn't support routing Claude Code to non-Claude models through any gateway, so pointing Claude Code at a non-Claude model through this proxy is a setup that page says Anthropic doesn't support |
 
-**Pattern:** free-claude-code is a harness-agnostic model-substitution proxy. The harness and the
-model it calls are becoming separate choices: one local endpoint fronts many harnesses and many
-providers, with free tiers as the selling point. Harness vendors respond by stating where their
-support ends, as Claude Code's gateway page does. The README's "1.3B+ free tokens per month" is the
-project's own figure, not checked here.
+free-claude-code is a harness-agnostic model-substitution proxy: one local endpoint between many
+harnesses and many providers, offered on the strength of free tiers. Its 80 k stars in under a year
+(created 2026-01-28) suggest demand for picking the harness and the model separately; that is one
+project, not a measured trend. The README's "1.3B+ free tokens per month" is the project's own
+figure, not checked here.
 
 ---
 
@@ -111,7 +111,7 @@ runs as a TUI, a CLI with JSON output, an HTTP API or a web dashboard. `llmfit b
 second against a running provider such as Ollama. Cluster mode reads a Kubernetes cluster, a Ray
 dashboard or a `cluster.toml` and plans replicas before vLLM starts; the README says it never
 launches or schedules anything. Its speed and memory figures are estimates until `bench` measures
-them, so the cost cases above remain the evidence on what self-hosting saves.
+them on the user's own hardware.
 
 ## When to Use What
 
