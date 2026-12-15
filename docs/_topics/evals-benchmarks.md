@@ -7,7 +7,7 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
-| [agent-evaluation-metrics-landscape.md § Judge Calibration, Trace Evals and Eval Statistics](../sdlc-lcm/agent-evaluation-metrics-landscape.md#judge-calibration-trace-evals-and-eval-statistics) | Judge bias and drift, trace and process grading, error bars, pass@k vs pass^k, Inspect AI | sdlc-lcm |
+| [agent-evaluation-metrics-landscape.md § Judge Calibration, Trace Evals and Eval Statistics](../sdlc-lcm/agent-evaluation-metrics-landscape.md#judge-calibration-trace-evals-and-eval-statistics) | Judge bias and drift, judging a change before running it, trace and process grading, error bars, pass@k vs pass^k, frozen snapshots and private held-out grading, Inspect AI | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Verifiable rewards (RLVR)](../sdlc-lcm/agent-evaluation-metrics-landscape.md#verifiable-rewards-rlvr) | Where RLVR comes from (Tulu 3), the training papers built on it, and the eval-side lesson that needs no training: grade with a deterministic check where one exists | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Update-regression gate](../sdlc-lcm/agent-evaluation-metrics-landscape.md#update-regression-gate) | Adopt a self-edit to an agent's instructions only if replayed cases show no safety regression (Safe Personal RSI); TRUST, a statistical variant for self-edited harnesses | sdlc-lcm |
 | [agent-evaluation-metrics-landscape.md § Long-Horizon Task Persistence](../sdlc-lcm/agent-evaluation-metrics-landscape.md#long-horizon-task-persistence-long-transduction) | Long-Transduction diagnostic: accuracy across context length (4K to 128K), input format and task complexity on synthetic tasks (arXiv 2609.38712) | sdlc-lcm |
@@ -62,7 +62,8 @@ and maintaining a benchmark, and domain benchmarks. Pointers only; see [the hub 
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
-| [weco-aide-recursive-self-improvement-analysis.md § Harness search results](../non-cc/reference/weco-aide-recursive-self-improvement-analysis.md#harness-search-results) | Harness-search methods (HarnessFlow, Harness², AIDE², RRSI, Self-HPO, Meta-Harness): what is searched, reported result | non-cc |
+| [weco-aide-recursive-self-improvement-analysis.md § RSI-Exam, RSI-Compass, SearchEvo](../non-cc/reference/weco-aide-recursive-self-improvement-analysis.md#rsi-exam-rsi-compass-searchevo--measuring-whether-self-improvement-holds-up-added-2026-12-15) | Benchmarks for self-improvement: visible versus hidden inputs, and transfer to related tasks | non-cc |
+| [weco-aide-recursive-self-improvement-analysis.md § Harness search results](../non-cc/reference/weco-aide-recursive-self-improvement-analysis.md#harness-search-results) | Harness-search methods (HarnessFlow, Harness², AIDE², RRSI, Self-HPO, SearchEvo, Meta-Harness): what is searched, reported result | non-cc |
 | [CC-agent-teams-orchestration.md § Benchmarking a MAS vs CC-Style Baselines](../cc-native/agents-skills/CC-agent-teams-orchestration.md#benchmarking-a-mas-vs-cc-style-baselines) | Comparing a multi-agent system against Claude Code-style baselines | cc-native |
 | [llm-routers-gateways-landscape.md § When to Use What](../non-cc/infrastructure/llm-routers-gateways-landscape.md#when-to-use-what) | LiteLLM `agent_eval` (preview): pass rate, cost and duration per harness | non-cc |
 | [llm-routers-gateways-landscape.md § Open / Self-Hostable Gateways](../non-cc/infrastructure/llm-routers-gateways-landscape.md#open--self-hostable-gateways) | LiteLLM Lens (early access): trace service plus a private-preview CLI comparing pass rate and cost across harness × model pairs | non-cc |

@@ -3,7 +3,7 @@ title: AIDE² — Weco AI's Recursive Self-Improvement Experiment
 source: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
 purpose: Analysis of Weco AI's AIDE2 experiment, where an outer-loop agent rewrote the inner AIDE research agent's code over 100 iterations, with related recursive self-improvement papers as comparison points.
 created: 2026-09-24
-updated: 2026-12-14
+updated: 2026-12-15
 status: assess
 ---
 
@@ -598,6 +598,32 @@ Three more papers on where the harness gets rewritten; all figures author-report
 
 Not rubric-scored: Exo and BoxBox edit the harness during a run, whereas RRSI and Harness² above optimise it between runs.
 
+## RSI-Exam, RSI-Compass, SearchEvo — Measuring Whether Self-Improvement Holds Up (added 2026-12-15)
+
+Two benchmarks and one method, all from December 2026. Figures are author-reported, from the abstract and
+HTML versions; licences and stars via `gh api` (read 2026-12-15).
+
+- [RSI-Exam 1.0][rsi-exam] (Ye et al.; arXiv 2612.12838, v1 2026-12-08) gives an agent a working method
+  and up to 12 hours to improve it against visible inputs; a separate verifier then runs the result once
+  on hidden ones. It has 80 tasks in six domains, 35 public and 45 private, on a scale where the starter
+  scores 0 and a measured reference solution 60. The best of 19 model-harness systems, GPT-6.2 Astra with
+  Codex, averages 48.7. Every system lost 8.1% to 20.4% of its score on the hidden inputs, the three
+  Claude models least. [Code][rsi-exam-gh]: MIT, 273 stars.
+- [RSI-Compass][rsi-compass] (Gu et al.; arXiv 2612.18769, v1 2026-12-11) tests whether gains carry over
+  to related tasks. Across six research systems no single one led everywhere. Letting a mid-tier agent
+  evolve its skills or harness between runs often lifted it past stronger static systems, but aggressive
+  updates backfired when the target model grew, and harness gains shrank in other environments. The
+  authors leave three things open: the step that would show recursive improvement over several rounds,
+  compute-matched controls without evolution, and stronger starting models. So v0.1 supports
+  "self-improvement helps", not "it compounds" (our reading). [Code][rsi-compass-gh]: Apache-2.0, 24 stars.
+- [SearchEvo][searchevo] (Liu et al.; arXiv 2612.15230, v1 2026-12-09) evolves a web-search agent's
+  harness around a frozen model. Sandbox, uncached retrieval and judge stay locked, so the loop cannot
+  improve its score by changing the test; it edits one layer at a time, on practice tasks only. Results
+  are in [§ Harness search results](#harness-search-results).
+
+Our reading: RSI-Exam puts a number on why a gain on visible inputs is not yet an improvement, and the
+locked layers in SearchEvo are one way to keep the loop honest. Not rubric-scored.
+
 ## Meta-levels: what is being optimized (added 2026-11-27)
 
 The per-method sections here and in [moss-self-evolving-agent-analysis.md][moss] sit at the top of a
@@ -640,7 +666,7 @@ own benchmarks, and not comparable across rows.
 
 ## Harness search results
 
-As of 2026-11-18, one home for the harness-search comparison. The entries in
+As of 2026-11-18 (SearchEvo added 2026-12-15), one home for the harness-search comparison. The entries in
 [agent-frameworks-infrastructure-landscape.md](../frameworks/agent-frameworks-infrastructure-landscape.md)
 and [agentic-engineering-disciplines-landscape.md](../../sdlc-lcm/agentic-engineering-disciplines-landscape.md)
 point here; the per-method sections above (AIDE², RRSI, Self-HPO, Harness²) hold the detail and are not
@@ -654,6 +680,7 @@ rows are **not comparable with each other**; read each row against its own basel
 | Harness² (repo under the google-research GitHub org, arXiv 2610.14224) | Per-task harness via a verifier-free Propose-Probe-Compose step, plus a cross-task distilled harness | Not stated on the abstract page; our reading: the base model of each run | A single task-level step improves GLM-5 and Gemini 3.5 Flash over their base harnesses, by up to 11.5 (WorkBuddy-Bench), 4.5 (JobBench) and 11.8 points (LAB); the abstract page does not assign figures to models | Apache-2.0 repo |
 | Self-HPO (arXiv 2610.22791) | Alternates harness revision (H-step) and RL on the policy (P-step) | Base policy Qwen3.5-35B-A3B (abstract); a stronger external proposer is a separate variant | Average resolve rate 57.8% to 64.8% over three coding benchmarks | MIT repo |
 | HarnessFlow (arXiv 2611.06254, submitted 2026-11-04) | Whole executable harness; MCTS over a refinement tree, a coding agent proposes each edit | Executor model GPT-5.4-mini at medium reasoning effort (§4.1), 15 refinement attempts per search (§4.1, App. C.4) | Mean over six benchmarks 69.48 vs 65.53 for Meta-Harness, 61.71 for Claude Code 2.1.272 and 58.59 for the initial harness (Table 1) | Announced ("will be released"), not out |
+| SearchEvo (arXiv 2612.15230, v1 2026-12-09) | Four layers of a search agent's harness: retrieval tools, evidence memory, loop control, research planning; one layer per edit | Model weights; sandbox, uncached retrieval and judge | Up to 10.1 points over the strongest of six external harnesses on DRACO, up to 6.9 times fewer tool calls and up to 57% lower cost; three frozen backbones (maxima, not averages) | Not checked |
 | Meta-Harness (Stanford IRIS Lab) | Whole harnesses by outer-loop search | n/a | Appears only as HarnessFlow's baseline above; not assessed separately | [Repo][meta-harness] (MIT per `gh api`, 2026-11-18) |
 
 **Reading it.**
@@ -668,7 +695,7 @@ rows are **not comparable with each other**; read each row against its own basel
   refiner's temperature and the parent-sampling seeds are not stated. Read the 3.95-point gap to
   Meta-Harness against the standard deviations in Table 1, which this note does not reproduce. Read
   2026-11-18 from the paper's HTML version.
-- **Evidence levels.** AIDE², RRSI, Harness², Self-HPO and HarnessFlow results are paper- or
+- **Evidence levels.** AIDE², RRSI, Harness², Self-HPO, HarnessFlow and SearchEvo results are paper- or
   blog-reported and were not re-run here. Code: public for RRSI, Harness² and Self-HPO (and the
   Meta-Harness repo that serves as HarnessFlow's baseline); AIDE² none found; HarnessFlow announced only.
 - **Method for benchmarking harnesses themselves** (what to hold fixed, variance): see
@@ -692,6 +719,7 @@ rows are **not comparable with each other**; read each row against its own basel
 | [Weco AI blog — "First evidence of recursive self-improvement"][blog] | Method, AIDE0/AIDE² description, all quoted quantitative claims, authors' own stated limitations — published 2026-07-14, accessed 2026-09-24 |
 | [arXiv 2611.10719 — 801-30B][801] · [repo][801-gh] | Abstract page (RSI claim, model and training figures); repo license, stars via `gh api` (2026-12-04) |
 | [arXiv 2609.26457 — "Recursive self-improvement of AI research agents"][paper] | Title, authors (Dhruv Srikanth, Bingchen Zhao, Dixing Xu, Yuxiang Wu, Zhengyao Jiang), submission date (2026-09-22), abstract — accessed 2026-09-24 |
+| [RSI-Exam 1.0][rsi-exam] · [repo][rsi-exam-gh], [RSI-Compass][rsi-compass] · [repo][rsi-compass-gh], [SearchEvo][searchevo] | Abstract and HTML versions; repo licences and stars via `gh api` — accessed 2026-12-15 |
 | [WecoAI/aideml repo][aideml] | Confirms the original AIDE is open-source (MIT); AIDE² itself has no linked repo |
 | [google-research/rrsi README][rrsi-repo] | RRSI method, architecture, git-worktree/audit-log mechanisms, pinned-model config — accessed 2026-09-30 |
 | `gh api repos/google-research/rrsi`, 2026-09-30 | License (Apache-2.0), stars (977), forks (80), created/pushed dates |
@@ -805,6 +833,11 @@ rows are **not comparable with each other**; read each row against its own basel
 [801]: https://arxiv.org/abs/2611.10719
 [801-gh]: https://github.com/GAIR-NLP/801-30B
 [exo]: https://arxiv.org/abs/2611.00463
+[rsi-exam]: https://arxiv.org/abs/2612.12838
+[rsi-exam-gh]: https://github.com/aiming-lab/RSI-Exam
+[rsi-compass]: https://arxiv.org/abs/2612.18769
+[rsi-compass-gh]: https://github.com/hypervolve-ai/rsi-compass
+[searchevo]: https://arxiv.org/abs/2612.15230
 [boxbox]: https://arxiv.org/abs/2611.09218
 [roboarchitect]: https://arxiv.org/abs/2610.42141
 [roboarchitect-repo]: https://github.com/roboarchitect-ai/RoboArchitect
