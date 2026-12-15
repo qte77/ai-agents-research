@@ -2,7 +2,7 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-12-12
+updated: 2026-12-15
 status: assess
 ---
 
@@ -111,6 +111,7 @@ which this section does not repeat.
 - **Pairwise vs pointwise**: the paper treats both. Pairwise comparison discriminates subtle differences but the number of pairs grows quadratically; single-answer (pointwise) grading avoids that but, in the paper's words, absolute scores "are likely to fluctuate more than relative pairwise results if the judge model changes". Our reading (inference, not a paper result): pointwise for tracking one system over time with a pinned judge, pairwise for ranking a few candidates.
 - **Prompt sensitivity**: [Prompt Lottery][promptlottery] (v1 2026-10-27, revised 2026-11-05) finds that meaning-preserving rephrasings of the judge prompt change verdicts and in some settings reverse model rankings; in a 10-annotator study judges lost 6 to 9 times more agreement under rephrasing than humans did. The authors recommend aggregating over several prompt variants instead of a single judge prompt (paper result, authors' own setup).
 - **Drift**: [Chen, Zaharia and Zou][llmdrift] show that the "same" hosted model can change behaviour within months (GPT-4 prime-number accuracy with a step-by-step prompt, 84% in March 2023 and 51% in June, on 1,000 numbers; paper result). A judge behind a hosted alias drifts the same way, so pin the judge version where the API allows it, keep a frozen human-labelled sample, and re-score it whenever the judge changes. Judge-side manipulation is covered under [LLM Evaluator Vulnerability](#llm-evaluator-vulnerability); judge-agreement scoring under [Evaluator Alignment](#evaluator-alignment).
+- **Judging a change before running it**: [PreMortem][premortem] (v1 2026-12-13) asks twelve LLM judges whether a proposed code change will pay off, on 448 agent-made changes across 62 optimisation tasks. Given the plan, eleven beat chance (within-task AUROC 0.602 to 0.728; the chance of ranking a change that paid off above one that did not, 0.5 being a coin flip), and the two best beat the agent's own in-loop reviewer (0.609) only because they saw more than it did. All twelve favoured changes built on earlier accepted ones, even when the earlier change was better; showing measured task history reduced that in the three judges tested. Higher reasoning effort, web search and unweighted judge ensembles gave no significant gain, and ranking five candidates did not cut the time per successful improvement (paper result, authors' own benchmark). Our reading: such a judge can filter cheap ideas, but does not replace the run.
 
 #### Trajectory, trace and outcome-vs-process grading
 
@@ -119,6 +120,7 @@ which this section does not repeat.
 - **Agent-as-a-Judge**: [Zhuge et al.][agentjudge] use an agentic system to grade agentic systems with intermediate feedback, on DevAI (55 tasks, 365 hierarchical requirements). The abstract says it "dramatically outperforms" LLM-as-a-Judge; in the body its alignment with the human consensus is about 90%, against roughly 60–71% for LLM-as-a-Judge and 85–89% for individual human judges (paper result, one benchmark, authors' own).
 - **Auditing trace detectors**: [Adeniji et al.][tracedetect] (v1 2026-10-21) audit three trace-level detectors on six production models, built on GSM8K with 30 problems per model. Human review of 90 traces agreed with the automated labels on final correctness (67/67), fault impact (19/19) and fault relevance (18/18) but only 67/81 on verification, so a detector's labels need their own check (paper result, small and synthetic, abstract-level).
 - **Cached traces to cut eval cost**: [Johnson and Helm][cachedtraces] (v1 2026-11-04) summarise reference systems' traces with an LLM, embed them, and predict a new system's score from where it lands. Given one random executed task, augmenting an item-response model with this prediction cut mean absolute error on SWE-bench Verified from 0.13 to 0.08 and on Terminal-Bench 2.0 from 0.14 to 0.12 (paper result, authors' method and benchmarks, abstract-level; the abstract's baseline wording names the item-response model for the first pair, and we assume it applies to both).
+- **Reference-free trajectory metrics**: [Nath et al.][failurecentric] (v1 2026-12-07) pair a taxonomy of execution failures with three scores that need no reference answer: Tool Usage Entropy (how varied the tool use is), Plan Distribution Divergence (how stable the plan stays) and Reasoning-Action Correlation (whether actions follow the stated reasoning). On GAIA and WebVoyager, agents with the same success rate failed in different ways; the scores correlate with three experts' ratings of 50 GAIA trajectories (Pearson r of 0.82 for Reasoning-Action Correlation, -0.76 for Plan Distribution Divergence and 0.65 for Tool Usage Entropy). The weights of its reasoning-quality score were also tuned on 50 human-annotated trajectories, and we did not establish whether they are the same ones. The method needs detailed execution logs, so closed systems that hide intermediate steps limit it (paper result, authors' own metrics).
 - Vendor trace judges (TruLens Agent GPA, Arize Phoenix, LangChain AgentEvals) are listed under [Observability Tool Integration](#observability-tool-integration) and in the [frameworks table](evaluation-data-resources-landscape.md).
 
 #### Eval statistics
@@ -126,6 +128,8 @@ which this section does not repeat.
 - **Error bars**: [Miller][errorbars] treats an eval as an experiment on questions drawn from a super-population: standard errors of the mean, clustered standard errors when questions come in related groups, resampling answers to cut variance, paired differences (not two unpaired summaries) when comparing models, and power analysis before running. Report an interval with every headline score, and an interval on the paired difference when claiming one system beats another.
 - **pass@k vs pass^k**: with n trials per task and c successes, the [τ-bench paper][taubench] defines pass^k as the chance that all k i.i.d. trials succeed, averaged over tasks, and pass@k (from [Codex][codex], at least one of k succeeds) as its optimistic counterpart; both have unbiased estimators from n and c. Use pass@k when one good attempt is enough (a human picks the best), pass^k when every run must work (unattended agents). τ-bench's own result for GPT-4o with function calling: about 61% pass^1 in retail and 35% in airline, with pass^8 below 25% in retail (paper result, 2024 model).
 - **Run-to-run variance**: report the number of runs and the spread, not one run. Resampling within a task is one of Miller's variance-reduction levers. For a practitioner model-swap gate that defaults to repeated runs, see [Update-regression gate](#update-regression-gate).
+- **Live services as a hidden variable**: [EvidenceQuest][evidencequest] (v1 2026-12-10), 120 web-agent tasks in Brazilian Portuguese, serves every tool from a frozen offline snapshot and grades numeric answers with a typed deterministic checker (99.0% agreement with human review on 300 answers). Live and offline scores correlate at r = 0.99 across ten models, yet live search was degraded in five of ten runs and cost one model up to 15 points; the whole average gap came from those five runs. Thirteen models without tools solved 2.7% of attempts, a check that the tasks measure tool use and not recall (paper result, authors' own benchmark; [repo][evidencequest-repo], Apache-2.0 per `gh api`, read 2026-12-15). Log the health of each live endpoint next to the score.
+- **Private held-out grading**: [Search-Engine Bench][searchenginebench] (v1 2026-12-10) has coding agents build search systems in 47 tasks, developing on public validation data and scored once on private queries. The best of 14 agent configurations, Claude Fable 5.2 with Claude Code, scored 52.7 out of 100, most others stayed below 30, and the systems tended to overfit the public set (paper result, authors' own benchmark; [repo][searchenginebench-repo], Apache-2.0 per `gh api`, read 2026-12-15). [RSI-Exam](../non-cc/reference/weco-aide-recursive-self-improvement-analysis.md#rsi-exam-rsi-compass-searchevo--measuring-whether-self-improvement-holds-up-added-2026-12-15) finds the same drop from visible to hidden inputs.
 
 #### Practitioner eval design (single-source talks)
 
@@ -756,6 +760,12 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [purplellama]: https://github.com/meta-llama/PurpleLlama
 [cybench-sec]: https://arxiv.org/abs/2408.08926
 [cybench-repo]: https://github.com/andyzorigin/cybench
+[premortem]: https://arxiv.org/abs/2612.21234
+[failurecentric]: https://arxiv.org/abs/2612.10794
+[evidencequest]: https://arxiv.org/abs/2612.16826
+[evidencequest-repo]: https://github.com/Polygl0t/EvidenceQuest
+[searchenginebench]: https://arxiv.org/abs/2612.16984
+[searchenginebench-repo]: https://github.com/VectorSpaceLab/Search-Engine-Bench
 [cc-perm]: https://code.claude.com/docs/en/permissions
 [cc-sandbox]: https://code.claude.com/docs/en/sandboxing
 [codex-sec-sec]: https://learn.chatgpt.com/docs/agent-approvals-security

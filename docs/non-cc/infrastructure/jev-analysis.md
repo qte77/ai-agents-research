@@ -2,7 +2,7 @@
 title: Jev (TypeSafe AI) — System-One Decision Model
 purpose: What Jev is (question types, pricing, limits) and the qte77/feelings measured pilot using it as a pre-CI code-review gate.
 created: 2026-09-30
-updated: 2026-11-26
+updated: 2026-12-15
 status: trial
 ---
 
@@ -87,6 +87,19 @@ pilot's four independent per-change checks. It doesn't fit generating text, or a
 that needs context outside what's in the `state` — the single-use-abstraction lesson above
 is the same failure mode TypeSafe's own fit guidance warns about.
 
+### A paper using Jev as the gate in front of a larger model (added 2026-12-15)
+
+[Typed Plans, Lightweight Judges][typed-plans] (arXiv 2612.17231, v1 2026-12-10) has a 4B planner write a
+typed plan; Jev screens the plan and each step's output, and a 27B editor or judge runs only on a flag. A
+plan is flagged when Jev puts the chance of an error at 0.5 or more. On BFCL Non-Live the system scored
+91.2 for relevance against 91.8 for a GPT-4o agent with an o3-mini reviewer, with 0.14 instead of 1.33
+large-model calls per task, and a harm rate (correct results the review broke) of 0.6% against 11.7%
+(paper result). Three limits: the GPT-4o figures come from that system's own paper and were not re-run;
+most runs are single trials; and the benchmarks are short, so long dependent plans and dangerous steps
+are rare. The higher 94.9 in the abstract comes from a fine-tuned planner with OpenJev, an open model, in
+place of Jev. The pattern matches the pilot's: a cheap typed decision on every step, with the expensive
+model only on a flag.
+
 ## Build for When It's Wrong
 
 Run it non-blocking: an uncertain ("maybe") answer should pass, never reject. TypeSafe's
@@ -150,11 +163,13 @@ leaderboard claiming both outscore Jev 1.13 (the default has been 1.14.0 since 2
 | `site/data/results.json`, `site/data/ytdlp.json`, qte77/feelings@main (no URL — read via `gh api repos/qte77/feelings/contents/...`) | Raw pilot numbers cited above |
 | [qte77/feelings pilot plan][feelings-plan] | Reword-lesson and WAF-block measurements |
 | [BoundaryML/feelings][feelings-upstream] | Upstream repo the pilot forked |
+| [Typed Plans, Lightweight Judges (arXiv 2612.17231)][typed-plans] | Jev as a plan and step gate; HTML version read 2026-12-15 |
 | [Agent substrate rubric][rubric] | Six-property scoring rubric applied above |
 | [system-1-decision-models-landscape.md § OpenAI Decisions API][s1-openai] / [§ Perplexity pplx-decider][s1-pplx] | Major-vendor Jev-style competitors (Oct 2026); Decision Index benchmark and the self-reported Panahi leaderboard, cross-referenced not repeated |
 | [system-1-decision-models-landscape.md § Paper: JevSpawn][s1-jevspawn] | Measured Jev-as-scorer latency/quality comparison from an independent research paper (arXiv:2610.00437), cross-referenced not repeated |
 
 [typesafe-home]: https://docs.typesafe.ai/
+[typed-plans]: https://arxiv.org/abs/2612.17231
 [typesafe-api]: https://docs.typesafe.ai/api
 [typesafe-models]: https://docs.typesafe.ai/models
 [feelings-fork]: https://github.com/qte77/feelings
