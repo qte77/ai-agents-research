@@ -59,8 +59,8 @@ Three cautions when reading them:
   about the market as a whole.
 - **A last price of 0 probably means no trade yet.** In the market records sampled on 2026-12-15
   (`KXAIPARETO` and the first 40 of `KXBESTLLM`), a last price of 0 came with zero volume; the API reference
-  defines the field only as the last traded price and doesn't say what an untraded market shows. So read a
-  jump from 0 in the weekly report as a likely first trade, not a change of view.
+  defines the field only as the last traded price and doesn't say what an untraded market shows. So the
+  weekly report lists a rise from 0 as a probable first trade, not as a price move.
 
 Prices are not copied here, because they go stale within a week; the monitor's issue carries the current
 ones. They show what traders paid, and are not forecasts or advice. Read a contract's rules before citing it.

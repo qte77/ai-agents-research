@@ -2,8 +2,8 @@
 
 Kalshi's market data is public (no API key). The monitor lists the series in
 ``CATEGORIES``, keeps those carrying a tag in ``AI_TAGS`` minus ``EXCLUDED_SERIES``, reads each series'
-open markets, and reports the most traded ones, new markets and price moves
-since the previous run. The previous prices are kept as a JSON state block in
+open markets, and reports the most traded ones, new markets, price moves and
+probable first trades since the previous run. The previous prices are kept as a JSON state block in
 the monitor's own issue body, so no bot commit is needed between runs.
 
 Every string from the API ends up in an issue body, so tickers are validated,
@@ -198,10 +198,17 @@ def compute_moves(
     current: dict[str, Decimal], previous: dict[str, Decimal], threshold: Decimal = MOVE_THRESHOLD
 ) -> list[tuple[str, Decimal, Decimal]]:
     """``(ticker, before, now)`` for markets in both runs whose last price moved by at
-    least ``threshold``, largest move first."""
-    moves = [(t, previous[t], now) for t, now in current.items() if t in previous]
+    least ``threshold``, largest move first. A rise from 0 is left to :func:`first_trades`."""
+    moves = [(t, previous[t], now) for t, now in current.items() if previous.get(t)]
     moves = [m for m in moves if abs(m[2] - m[1]) >= threshold]
     return sorted(moves, key=lambda m: (-abs(m[2] - m[1]), m[0]))
+
+
+def first_trades(current: dict[str, Decimal], previous: dict[str, Decimal] | None) -> list[str]:
+    """Tickers whose stored last price was 0 and now is not; empty without a baseline."""
+    # Reason: a last price of 0 probably means no trade yet (plan 0023 N324), so the rise
+    # is a first price, not a change of view, and would otherwise top the moves table.
+    return sorted(t for t, now in current.items() if now and t in (previous or {}) and not previous[t])
 
 
 def new_markets(current: dict, previous: dict | None) -> list[str]:
@@ -237,9 +244,11 @@ def render_report(
     baseline_date: str | None,
     warnings: list[str],
     top_n: int = TOP_N,
+    first: list[str] | None = None,
 ) -> str:
     """Render the weekly markdown report (without the state block)."""
     by_ticker = {r["ticker"]: r for r in rows}
+    shown_first = sorted(first or [], key=lambda t: (-by_ticker[t]["volume"], t))[:top_n]
     titles = {s["ticker"]: s["title"] for s in series}
 
     def market_cells(r: dict) -> str:
@@ -264,7 +273,7 @@ def render_report(
         "",
     ]
     if baseline_date is None:
-        lines.append("No baseline yet: this run stores prices, and the next run reports moves and new markets.")
+        lines.append("No baseline yet: this run stores prices, and the next run reports moves, first trades and new markets.")
     else:
         lines += [
             f"Last price now against the previous stored run, since {baseline_date}.",
@@ -277,6 +286,20 @@ def render_report(
             lines.append(f"| {market_cells(r)} | {before:.2f} | {now:.2f} | {_signed(now - before)} |")
         if not moves:
             lines.append("| none | | | | | | |")
+        lines += [
+            "",
+            "## Probable first trades",
+            "",
+            "Markets whose last price was 0 in the previous stored run, which probably means no trade yet.",
+            "",
+            "| Market | Series | Outcome | Closes | Price | Volume |",
+            "|---|---|---|---|---|---|",
+        ]
+        for ticker in shown_first:
+            r = by_ticker[ticker]
+            lines.append(f"| {market_cells(r)} | {r['price']:.2f} | {r['volume']:.0f} |")
+        if not shown_first:
+            lines.append("| none | | | | | |")
         lines += ["", "## New markets", ""]
         ranked_new = sorted(new, key=lambda t: (-by_ticker[t]["volume"], t))[:top_n]
         lines += ["| Market | Series | Outcome | Closes | Price | Volume |", "|---|---|---|---|---|---|"]
@@ -300,6 +323,7 @@ def render_report(
     listed = (
         {r["series"] for r in traded}
         | {by_ticker[t]["series"] for t, _, _ in moves[:top_n]}
+        | {by_ticker[t]["series"] for t in shown_first}
         | {by_ticker[t]["series"] for t in (new if baseline_date else [])}
     )
     lines += [

@@ -2,8 +2,8 @@
 """Weekly Kalshi AI-market watch over the public market-data API (plan 0023 N210).
 
 Lists the series of the watched categories, keeps those with an AI tag, reads
-each series' open markets and writes a markdown report: price moves and new
-markets since the previous run, the most traded open markets, and the
+each series' open markets and writes a markdown report: price moves, probable
+first trades and new markets since the previous run, the most traded open markets, and the
 settlement sources (from the API record) of the series shown. The previous run's prices are
 read from the monitor's issue body and the new ones are appended to the report
 as a hidden block, so the state travels with the issue. Pure logic lives in
@@ -18,9 +18,9 @@ Usage:
     python kalshi-watch.py --prev-body PATH --report PATH [--force]
 
 Exit codes:
-    0 = report written; no price moves and no new markets (or first run)
-    1 = report written with price moves and/or new markets (a run that keeps the
-        baseline repeats them, and exits 1 again)
+    0 = report written; no price moves, first trades or new markets (or first run)
+    1 = report written with price moves, first trades and/or new markets (a run that
+        keeps the baseline repeats them, and exits 1 again)
     2 = API error, rate limit after retries, no AI series or no open markets
         (fails the run)
 """
@@ -41,6 +41,7 @@ from lib.kalshi_watch import (
     MIN_BASELINE_DAYS,
     STATE_MAX_CHARS,
     compute_moves,
+    first_trades,
     decode_state,
     keeps_baseline,
     market_row,
@@ -150,6 +151,7 @@ def main() -> int:
     volume = {r["ticker"]: r["volume"] for r in rows}
     previous = state["prices"] if state else None
     moves = compute_moves(prices, previous) if previous is not None else []
+    first = first_trades(prices, previous)
     new = new_markets(prices, previous)
     keep = keeps_baseline(state, today, args.force)
     if keep:
@@ -158,7 +160,8 @@ def main() -> int:
         print(f"::notice::{msg}")
         warnings.append(msg)
 
-    report = render_report(today, series, rows, moves, new, state["date"] if state else None, warnings)
+    report = render_report(today, series, rows, moves, new, state["date"] if state else None, warnings,
+                           first=first)
     budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
     if budget < 1000:
         fatal("::error::report leaves no room for the state block in the issue body")
@@ -169,9 +172,9 @@ def main() -> int:
         print(f"::warning::{msg}")
         report += f"\n- {msg}\n" if warnings else f"\n## Warnings\n\n- {msg}\n"
     args.report.write_text(report + "\n" + block + "\n", encoding="utf-8")
-    print(f"series={len(series)} markets={len(rows)} moves={len(moves)} new={len(new)} "
+    print(f"series={len(series)} markets={len(rows)} moves={len(moves)} first={len(first)} new={len(new)} "
           f"baseline={state['date'] if state else 'none'} kept={keep}")
-    return 1 if (moves or new) else 0
+    return 1 if (moves or first or new) else 0
 
 
 def run() -> int:
