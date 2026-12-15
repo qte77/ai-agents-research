@@ -49,6 +49,22 @@ class SelectSeriesTests(unittest.TestCase):
         ])
         self.assertEqual([s["ticker"] for s in got], ["KXBESTLLM", "KXXAIADOPT"])
 
+    def test_drops_off_topic_series_that_carry_an_ai_tag(self):
+        # Tags as the API returned them on 2026-12-15: robotaxi and humanoid-robot series
+        # carry "AI" alongside the same company and launch tags real AI series use.
+        got = kw.select_series([
+            series("KXWAYMOCITY", ["Big Tech & Business", "Company news", "Google", "AI"]),
+            series("KXTESLAOPTIMUS", ["Tesla", "Big Tech & Business", "Product launches", "AI", "Companies"]),
+            series("KXROBOTAXIAREA", ["AI"]),
+            series("KXCLAUDE", ["Product launches", "AI"]),
+        ])
+        self.assertEqual([s["ticker"] for s in got], ["KXCLAUDE"])
+
+    def test_report_header_names_the_excluded_series(self):
+        out = kw.render_report(TODAY, [], [], [], [], None, [])
+        for ticker in sorted(kw.EXCLUDED_SERIES):
+            self.assertIn(f"`{ticker}`", out.split("\n\n", 1)[0])
+
     def test_drops_unsafe_tickers_and_null_tags(self):
         got = kw.select_series([
             series("KX](x)", ["AI"]),
