@@ -55,7 +55,7 @@ class SelectSeriesTests(unittest.TestCase):
         got = kw.select_series([
             series("KXWAYMOCITY", ["Big Tech & Business", "Company news", "Google", "AI"]),
             series("KXTESLAOPTIMUS", ["Tesla", "Big Tech & Business", "Product launches", "AI", "Companies"]),
-            series("KXROBOTAXIAREA", ["AI"]),
+            series("KXROBOTAXIAREA", ["Tesla", "Big Tech & Business", "Company news", "AI"]),
             series("KXCLAUDE", ["Product launches", "AI"]),
         ])
         self.assertEqual([s["ticker"] for s in got], ["KXCLAUDE"])
