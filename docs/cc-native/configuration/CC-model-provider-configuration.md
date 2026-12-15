@@ -3,7 +3,7 @@ title: CC Model & Provider Configuration
 source: https://code.claude.com/docs/en/env-vars
 purpose: Reference for configuring Claude Code with alternative models, endpoints, API keys, third-party providers, local models and LLM gateway proxies.
 created: 2026-03-07
-updated: 2026-12-10
+updated: 2026-12-15
 status: reference
 ---
 
@@ -339,6 +339,8 @@ claude
 ### LLM Gateway / Proxy Configuration
 
 For enterprise or multi-provider setups, an LLM gateway sits between CC and the provider, translating API formats and adding features like auth, rate limiting, and audit logging.
+
+Pointing CC at a non-Claude model through such a gateway, as free-claude-code does, is outside what Anthropic supports: its [gateway page](https://code.claude.com/docs/en/llm-gateway) says so. The free-claude-code entry and llmfit, a tool for sizing local models to the hardware, are in [llm-routers-gateways-landscape.md](../../non-cc/infrastructure/llm-routers-gateways-landscape.md) (2026-12-15).
 
 #### LiteLLM
 

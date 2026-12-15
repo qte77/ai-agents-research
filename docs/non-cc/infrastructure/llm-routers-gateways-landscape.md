@@ -3,7 +3,7 @@ title: LLM Routers & Gateways Landscape
 source: https://openrouter.ai/
 purpose: Provider-agnostic model routers, hosted aggregators, self-hostable gateways, and model-fusion/ensemble routing tools — a reference catalog verified 2026-06-16.
 created: 2026-06-16
-updated: 2026-12-08
+updated: 2026-12-15
 status: reference
 ---
 
@@ -29,6 +29,13 @@ A survey of provider-agnostic LLM routers, API gateways, and model aggregators �
 | [LLM Gateway (llmgateway.io)](https://llmgateway.io/) | AGPLv3 (core); enterprise dir: commercial | Freemium hosted (BYOK free); enterprise custom | 400+ models across 40+ providers (OpenAI, Anthropic, Google, Groq, Mistral) | TypeScript (95.1%); 1.76 k stars; v1.27.0 (2026-11-23) (checked 2026-11-26); real-time cost/latency analytics, LLM guardrails (prompt-injection, PII), model cost calculator |
 | [RouteLLM](https://github.com/lm-sys/RouteLLM) | Apache 2.0 | Free OSS; users supply own API keys | Any LiteLLM-supported endpoint (OpenAI, Anthropic, Gemini, Bedrock, Together AI, Ollama) | Stale but widely adopted academic router from the lm-sys team (5.7 k stars); last push 2024-08-10, PyPI 0.2.0 2024-07-08 (`gh api` 2026-11-22) |
 | [Kong AI Gateway](https://konghq.com/products/kong-ai-gateway) | Apache 2.0 (OSS core); enterprise: commercial | OSS free; enterprise: contact sales | OpenAI, Anthropic, Azure AI, GCP Gemini, Bedrock, Databricks, Mistral, HuggingFace (8+ named) | Lua (89.2%); 44.4 k stars (github.com/Kong/kong); v3.9.5 (2026-11-19) (checked 2026-11-26); AI features embedded in Kong Gateway; semantic caching/routing, PII sanitization, MCP traffic governance, Agent-to-Agent Protocol (A2A) observability |
+| [free-claude-code][fcc] | AGPL-3.0-only per the LICENSE file (the GitHub API reports NOASSERTION) | Free, runs locally; the providers' own prices or free tiers apply | 61 providers per the README (free, paid, subscription and local), reached through four APIs: Anthropic Messages, OpenAI Chat Completions, OpenAI Responses and Gemini | A local proxy that points coding-agent harnesses at other models: the README lists 12, Claude Code, Codex, OpenCode and Cline among them. Model and provider fallback, an Admin UI and optional bearer-token auth for the proxy; subscription providers such as ChatGPT and GitHub Copilot connect through the user's own account. 80.0 k stars, v6.19.80 (2026-12-14) (checked 2026-12-15). The README says it is not affiliated with Anthropic, and Claude Code's [gateway page][cc-llm-gateway] says Anthropic doesn't support routing Claude Code to non-Claude models through any gateway, so pointing Claude Code at a non-Claude model through this proxy is a setup that page says Anthropic doesn't support |
+
+free-claude-code is a harness-agnostic model-substitution proxy: one local endpoint between many
+harnesses and many providers, offered on the strength of free tiers. Its 80 k stars in under a year
+(created 2026-01-28) suggest demand for picking the harness and the model separately; that is one
+project, not a measured trend. The README's "1.3B+ free tokens per month" is the project's own
+figure, not checked here.
 
 ---
 
@@ -92,6 +99,19 @@ compared with each other or turned into a price for any other deployment (read 2
 | Parity ([blog][cost-parity], 2026-09-23) | Trial of DeepSeek V4 Flash on rented GPUs, vLLM serving the model and LiteLLM in front of the developer tools | More than 144,000 requests and almost 12.9 billion tokens from 25 engineers between 16 August and 12 September; about $0.10 per million tokens over the first three days | GPU compute only, with no comparison to hosted-API prices; the GPUs sat idle about 55% of the time |
 | Atlassian ([blog][cost-atlassian], 2025-07-22) | Its own self-hosted inference service, the Atlassian Inference Engine | More than 60% lower cost for LLM workloads, more than 80% for non-LLM workloads | Compared with hosting the same workloads at a third party; published 2025, measurement period not stated |
 | Prosus ([article][cost-prosus], 2026-08-26) | Model routing, smaller requests, distilled specialist models and GPU load balancing | Token use grew 52x in a year, to 8.2 trillion tokens a month, while AI costs fell 90% | Prosus attributes about half the saving to routing and about a tenth to GPU utilisation, so it is mostly a routing case rather than a self-hosting one |
+
+### Sizing hardware before self-hosting: llmfit
+
+Before a self-hosted model can sit behind one of the gateways above, someone has to pick a model
+that fits the hardware. [llmfit][llmfit] (MIT, 40.7 k stars, v1.1.26 on 2026-12-14, checked
+2026-12-15) does that from the command line. It reads the CPU, RAM, GPUs and VRAM, then estimates
+memory and tokens per second for each model from its parameter count, context length and
+quantization (GGUF, AWQ, GPTQ, EXL2), and ranks the models on quality, speed, fit and context. It
+runs as a TUI, a CLI with JSON output, an HTTP API or a web dashboard. `llmfit bench` measures real tokens per
+second against a running provider such as Ollama. Cluster mode reads a Kubernetes cluster, a Ray
+dashboard or a `cluster.toml` and plans replicas before vLLM starts; the README says it never
+launches or schedules anything. Its speed and memory figures are estimates until `bench` measures
+them on the user's own hardware.
 
 ## When to Use What
 
@@ -173,6 +193,8 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | [metatool-ai/metamcp](https://github.com/metatool-ai/metamcp) · [microsoft/mcp-gateway](https://github.com/microsoft/mcp-gateway) | Pruned entries: stars, archived flag (2026-12-08); MetaMCP is the stale line in [MCP gateways](#mcp-gateways) |
 | [vllm-project/semantic-router][vllm-sr] | Description, license, stars, v0.5.0 release contents, read 2026-12-03 |
 | [Revolut talk][cost-revolut] · [Parity][cost-parity] · [Atlassian][cost-atlassian] · [Prosus][cost-prosus] | Self-hosted inference and routing cost cases: setup, reported figures, baselines, read 2026-12-05 |
+| [Alishahryar1/free-claude-code][fcc] · [Claude Code: Other LLM gateways][cc-llm-gateway] | LICENSE file, stars, release, README harness, API and provider counts, non-affiliation line; Anthropic's statement on non-Claude models (read 2026-12-15) |
+| [AlexsJones/llmfit][llmfit] | LICENSE file, stars, release, README hardware detection, estimates, `bench` and cluster mode (read 2026-12-15) |
 
 Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md) — OpenRouter and LiteLLM appear there as Claude Code integration targets, and the hosted CC-integrated gateways here (Portkey, Martian, Vercel AI Gateway, Zuplo) are back-ported there with their Claude Code `ANTHROPIC_BASE_URL` config. This landscape stays the authoritative catalog (license/pricing/breadth); the CC doc holds only the CC-specific setup.
 
@@ -200,3 +222,6 @@ Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC
 [cost-parity]: https://www.parity.io/blog/self-hosted-ai-software-engineering
 [cost-atlassian]: https://www.atlassian.com/blog/atlassian-engineering/inference-engine
 [cost-prosus]: https://www.prosus.com/news-insights/2026/how-we-cut-our-ai-costs-by-90-while-growing-exponentially
+[fcc]: https://github.com/Alishahryar1/free-claude-code
+[cc-llm-gateway]: https://code.claude.com/docs/en/llm-gateway
+[llmfit]: https://github.com/AlexsJones/llmfit
