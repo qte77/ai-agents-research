@@ -273,7 +273,7 @@ def render_report(
         "",
     ]
     if baseline_date is None:
-        lines.append("No baseline yet: this run stores prices, and the next run reports moves and new markets.")
+        lines.append("No baseline yet: this run stores prices, and the next run reports moves, first trades and new markets.")
     else:
         lines += [
             f"Last price now against the previous stored run, since {baseline_date}.",

@@ -2,7 +2,7 @@
 name: Kalshi AI-market watch
 
 # Weekly read of Kalshi's public market-data API (no key needed) for the open
-# markets of AI-tagged series (plan 0023 row N210): price moves and new
+# markets of AI-tagged series (plan 0023 row N210): price moves, probable first trades and new
 # markets since the previous run, the most traded markets, and the settlement
 # sources (from the API record) of the series shown. Writes one `kalshi-watch` issue,
 # edited in place while open; the prices the next run diffs against live in a

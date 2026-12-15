@@ -160,6 +160,12 @@ class MovesTests(unittest.TestCase):
         # Reason: no threshold here; a first trade at 0.02 is as much news as one at 0.93.
         self.assertEqual(kw.first_trades(current, previous), ["KXA-1", "KXB-1"])
 
+    def test_a_fall_to_zero_is_still_a_move(self):
+        self.assertEqual(
+            kw.compute_moves({"KXA-1": Decimal("0")}, {"KXA-1": Decimal("0.4")}),
+            [("KXA-1", Decimal("0.4"), Decimal("0"))],
+        )
+
     def test_first_trades_need_a_baseline_and_skip_new_markets(self):
         self.assertEqual(kw.first_trades({"KXA-1": Decimal("0.5")}, None), [])
         self.assertEqual(kw.first_trades({"KXA-1": Decimal("0.5")}, {}), [])
@@ -232,6 +238,14 @@ class ReportTests(unittest.TestCase):
         self.assertIn("| 0.93 |", section)
         self.assertNotIn("`KXNEW-1`", out.split("## Price moves")[1].split("\n## ")[0])
         self.assertIn("`KXNEW`", out.split("## Settlement sources")[1])
+
+    def test_first_trades_show_the_most_traded_up_to_the_cap(self):
+        rows = [kw.market_row(market(f"KXNOSRC-{i}", volume=f"{i}.00"), "KXNOSRC") for i in range(1, 4)]
+        out = kw.render_report(TODAY, self.series, rows, [], [], "2026-12-07", [], top_n=2,
+                               first=["KXNOSRC-1", "KXNOSRC-2", "KXNOSRC-3"])
+        section = out.split("## Probable first trades")[1].split("\n## ")[0]
+        self.assertNotIn("`KXNOSRC-1`", section)
+        self.assertLess(section.index("`KXNOSRC-3`"), section.index("`KXNOSRC-2`"))
 
     def test_quiet_markets_are_left_out_of_the_traded_table(self):
         out = kw.render_report(TODAY, self.series, self.rows, [], [], None, [])
