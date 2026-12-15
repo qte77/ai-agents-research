@@ -89,15 +89,16 @@ is the same failure mode TypeSafe's own fit guidance warns about.
 
 ### A paper using Jev as the gate in front of a larger model (added 2026-12-15)
 
-[Typed Plans, Lightweight Judges][typed-plans] (arXiv 2612.17231, v1 2026-12-10) has a 4B planner write
-a typed plan; Jev screens the plan and each step's output, and a 27B editor or judge runs only when Jev
-puts the chance of an error at 0.5 or more. On BFCL Non-Live it scored 91.2 for relevance against 91.8
-for a GPT-4o agent with an o3-mini reviewer, with 0.14 instead of 1.33 large-model calls per task, and
-its review did harm on 0.6% of tasks against 11.7% (paper result). Three limits: the GPT-4o figures come from
-that system's own paper and were not re-run; most runs are single trials; and the benchmarks are short,
-so long dependent plans and dangerous steps are rare. The higher 94.9 in the abstract comes from a
-fine-tuned planner with OpenJev, an open model, in place of Jev. The pattern matches the pilot's: a
-cheap typed decision on every step, with the expensive model only on a flag.
+[Typed Plans, Lightweight Judges][typed-plans] (arXiv 2612.17231, v1 2026-12-10) has a 4B planner write a
+typed plan; Jev screens the plan and each step's output, and a 27B editor or judge runs only on a flag. A
+plan is flagged when Jev puts the chance of an error at 0.5 or more. On BFCL Non-Live the system scored
+91.2 for relevance against 91.8 for a GPT-4o agent with an o3-mini reviewer, with 0.14 instead of 1.33
+large-model calls per task, and a harm rate (correct results the review broke) of 0.6% against 11.7%
+(paper result). Three limits: the GPT-4o figures come from that system's own paper and were not re-run;
+most runs are single trials; and the benchmarks are short, so long dependent plans and dangerous steps
+are rare. The higher 94.9 in the abstract comes from a fine-tuned planner with OpenJev, an open model, in
+place of Jev. The pattern matches the pilot's: a cheap typed decision on every step, with the expensive
+model only on a flag.
 
 ## Build for When It's Wrong
 
