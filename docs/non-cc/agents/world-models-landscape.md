@@ -127,18 +127,18 @@ for data collection; those cost figures are the post's own and were not checked 
 | [See, Hear, and Feel][shf] | CoRL 2022 (arXiv 2022-12-07) | Camera, contact microphone and a vision-based tactile sensor, fused with self-attention | Dense packing and pouring |
 | [Hearing Touch][hearing-touch] | ICRA 2024 (arXiv 2024-05-14) | Contact microphones as an alternative tactile sensor, so large-scale audio-visual pretraining can be reused | The authors call it, "to the best of our knowledge", the first use of large-scale multisensory pretraining for robot manipulation |
 | [ManiWAV][maniwav] | CoRL 2024 (arXiv v2 2024-11-04) | An "ear-in-hand" handheld device records in-the-wild human demonstrations with synchronised audio and vision; a policy learns from them | Four contact-rich tasks (wiping a whiteboard, flipping a bagel, pouring, taping wires with velcro); [code][maniwav-repo] MIT, 68 stars, last push 2024-07-14 |
-| [SonicSense][sonicsense] | arXiv v2 2024-10-03; the repo says CoRL 2024 | In-hand acoustic vibration sensing for object perception | Container inventory, material, 3D shape and re-identification over 83 real objects; [repo][sonicsense-repo] Apache-2.0, 18 stars, last push 2025-03-01 |
+| [SonicSense][sonicsense] | arXiv v2 2024-10-03; the repo description says CoRL 2024 | In-hand acoustic vibration sensing for object perception | Container inventory, material, 3D shape and re-identification over 83 real objects; [repo][sonicsense-repo] Apache-2.0, 18 stars, last push 2025-03-01 |
 
 **Trajectory.** From a contact microphone fused with vision and touch (2022), to reusing audio-visual
 pretraining (2024), to scalable in-the-wild human demonstrations (ManiWAV, 2024). That is evidence of
 a direction, not of adoption: the open repos are small and have not been pushed to since 2024
 (ManiWAV) and early 2025 (SonicSense).
 
-**Company named in the lead.** [Prehensio GmbH][prehensio] (Heilbronn, founded January 2026, from
-Fraunhofer IPA per its About page) sells HandOS, software between an industrial arm, a multi-finger
-hand and the part, with policies trained in simulation on a digital twin. Its home, tech, HandOS,
-About and imprint pages name vision, force, motion and contact feedback, and none mentions audio,
-vibration or piezo sensing. The post argues for contact audio; the company's pages do not say it
+**Company named in the lead.** [Prehensio GmbH][prehensio] (Heilbronn per its imprint; founded January
+2026 and from Fraunhofer IPA per its About page) sells HandOS, software between an industrial arm, a
+multi-finger hand and the part, with policies trained in simulation on a digital twin. Its tech and
+HandOS pages name vision, force, motion and contact feedback. None of the five pages read (home,
+tech, HandOS, About, imprint) mentions audio, vibration or piezo sensing. The post argues for contact audio; the company's pages do not say it
 ships it.
 
 ## Name clashes
