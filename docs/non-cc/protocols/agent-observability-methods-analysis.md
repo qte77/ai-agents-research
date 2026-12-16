@@ -600,6 +600,11 @@ This emerging pattern addresses the specific challenges of distributed multi-age
 - [AgentCanvas GitHub Repository](https://github.com/vstorm-co/agentcanvas)
 - [AgentCanvas on PyPI](https://pypi.org/project/agentcanvas/)
 
+## Related: Debugging Agents and Trace Storage
+
+- **Sentry Seer Agent.** Sentry's [GA post](https://blog.sentry.io/babysitting-the-software-factory-with-sentry/) of 2026-12-08 says "Seer Agent is officially generally available (GA) today" (read 2026-12-16). It investigates errors, latency changes, session replays and connected third-party data (connectors listed: Linear, Supabase, Grafana, Datadog, Google Cloud), and it can act: resolve or assign issues, tune alerts, create dashboards and monitors. Sentry says each action gets a short-lived, organization-scoped token, and that it asks first for broader access and waits for approval on cleanup work. GA moves it to usage billing: a Seer Wallet, with $5 of free credit a month on every paid plan. The post does not say it reads traces specifically. Mismatch, still present when read: the [Seer docs page](https://docs.sentry.io/product/ai-in-sentry/seer/) says "currently in open beta". All of this is vendor-stated, not tested here. Concept: a debugging agent that works from the telemetry a team already collects, with write access gated by approval. Trajectory: Autofix, then Seer (GA 2025-06 per Sentry), then an agent that acts (open beta 2026-04, GA 2026-12); next steps unknown.
+- **Traces in plain Postgres (TimescaleDB Enterprise).** Tiger Data announced a commercially licensed, self-managed TimescaleDB Enterprise on 2026-04-20; the [release](https://www.tigerdata.com/newsroom/tiger-data-launches-timescaledb-enterprise-a-self-managed-time-series-database-built-for-on-premises-and-edge-deployment) mentions neither agents nor traces, so keeping agent traces in Postgres this way is an idea from commentary, not a vendor claim. Status in the release: waitlist, with general availability "planned for later this year"; the product page I read (read 2026-12-16) shows a request form and states no availability status.
+
 ## Local Development Deployment Comparison
 
 Setup complexity for local MAS tracing (most relevant to development workflows):
