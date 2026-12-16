@@ -2,7 +2,7 @@
 title: CC CLI Reference
 purpose: Single canonical reference for all claude CLI flags, subcommands, and constraints. Other docs cross-ref here for flag definitions.
 created: 2026-04-13
-updated: 2026-12-14
+updated: 2026-12-16
 status: adopt
 ---
 
@@ -260,7 +260,8 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 - **Permission behaviour**: a publish prompted by your own typed prompt can skip approval, but plan mode, declared runtime capabilities (connector calls, file downloads), publicly shared artifacts, scheduled-task turns and unreadable source files ask first.
 - **Page limits**: static page, no backend; a strict content security policy allows Google Fonts and six CDN hosts only; downloads need a declared capability; at most 16 MiB rendered; source must be `.html`, `.htm` or `.md` in UTF-8.
 - **Connectors and comments**: published pages call claude.ai MCP connectors under each viewer's own account (local `.mcp.json` servers cannot be called by the page); comment replies by the session need v2.1.228 or later and `Ctrl+X Ctrl+K` twice stops them.
-- **Templates and design sync**: `/design` drafts a Claude Design canvas (v2.1.265 or later), `claude.ai Claude Docs` handles documents for other readers, and `/design-sync` publishes a React design system's components (v2.1.334 or later). The page states standalone Claude Design closes by 2026-12-14.
+- **Templates and design sync**: `/design` drafts a Claude Design canvas (v2.1.265 or later), `claude.ai Claude Docs` handles documents for other readers, and `/design-sync` publishes a React design system's components (v2.1.334 or later). Standalone Claude Design has closed, and since v2.1.349 `/design-sync` publishes only to Design System artifacts ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-16).
+- **Review evaluation**: `/eval-builder` (beta, Claude subscription sign-in) tests `/code-review` or a Claude Approvals classifier on a repository's history and shows whether a `REVIEW.md` change helps ([commands](https://code.claude.com/docs/en/commands), read 2026-12-16; the docs name v2.1.346, the changelog v2.1.347). From v2.1.348, `/code-review` on Opus 5.5 and Fable hides minor findings and older bugs below max effort; `--include-nits` and `--include-pre-existing` show them.
 
 ## Sources
 

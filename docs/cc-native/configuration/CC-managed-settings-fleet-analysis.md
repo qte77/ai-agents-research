@@ -3,7 +3,7 @@ title: CC Managed Settings and Fleet Policy
 source: https://code.claude.com/docs/en/managed-settings
 purpose: "How an organization distributes Claude Code policy to a fleet of machines and cloud sessions: delivery channels, precedence, fail-closed startup, managed-only keys, and checking a policy is in force."
 created: 2026-11-20
-updated: 2026-12-11
+updated: 2026-12-16
 status: assess
 ---
 
@@ -89,6 +89,15 @@ list is the managed-only table on [Deploy managed settings][cc-managed-only] plu
 the settings reference. An unreadable value on a single-value restrictive key, such as
 `disableAutoMode`, **fails closed** (it reads as the restrictive value until fixed), and a managed file
 that isn't valid JSON stops Claude Code from starting.
+
+**Added in v2.1.347 (read 2026-12-16):** `inferenceIdpOidc`, together with `ANTHROPIC_BASE_URL`, lets people sign in to your LLM
+gateway with their company accounts. It is read only from a source on the machine (`managed-settings.json`, the macOS plist or
+the Windows HKLM registry), not from server-managed settings, and is ignored when a cloud provider such as Bedrock is
+selected ([settings](https://code.claude.com/docs/en/settings-reference#inferenceidpoidc)). Also in v2.1.347 (breaking), TLS refuses a root or
+intermediate certificate that isn't marked as a certificate authority or is limited to another use. Reissue such
+certificates and remove the old copies; a company proxy's are worth checking before you update. `disableDirectMcpSkills` set to `false` turns on
+skills from MCP servers for sessions on a cloud provider, though not in `claude -p`
+([MCP docs](https://code.claude.com/docs/en/mcp#mcp-skills-on-cloud-providers), [changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)).
 
 ## MCP access control
 

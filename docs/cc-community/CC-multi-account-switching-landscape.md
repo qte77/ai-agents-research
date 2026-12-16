@@ -2,7 +2,7 @@
 title: CC Multi-Account & Profile Switching Landscape
 purpose: How to run multiple Claude Code subscription accounts — concurrently or switched — in one OS environment, via the native CLAUDE_CONFIG_DIR mechanism and community tools built on it.
 created: 2026-07-23
-updated: 2026-12-14
+updated: 2026-12-16
 status: assess
 ---
 
@@ -46,6 +46,15 @@ account, one terminal each, N independent sessions:
 alias claude-work='CLAUDE_CONFIG_DIR=$HOME/.claude-work command claude'
 alias claude-personal='CLAUDE_CONFIG_DIR=$HOME/.claude-personal command claude'
 ```
+
+**Breaking change in v2.1.347 (read 2026-12-16):** with `CLAUDE_CONFIG_DIR` set, the instructions in `~/.claude` no longer load,
+so a profile that relied on them loses your personal `CLAUDE.md` and rules. Since v2.1.349 the VS Code extension
+shows a one-time notice about it. To share them again, put the line
+`@~/.claude/CLAUDE.md` in the profile's own `CLAUDE.md` and make the profile's `rules` folder a symlink to
+`~/.claude/rules` ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), [memory docs](https://code.claude.com/docs/en/memory)). `/context all` lists the files that did load.
+
+Since v2.1.348, VS Code and `claude -p` stop before a chat from a Claude plan continues on a Console API key. Use
+`/fork` in VS Code, or `--fork-session` or `--allow-account-switch` with `claude -p` ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-16).
 
 The variable is now listed in the [official env vars reference][env-vars] (checked 2026-11-26), which
 mentions running multiple accounts side by side; it is ignored in project and local settings.

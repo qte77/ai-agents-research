@@ -3,7 +3,7 @@ title: CC Remote Control Analysis
 source: https://code.claude.com/docs/en/remote-control
 purpose: Analysis of Claude Code Remote Control for mobile monitoring of long-running CC sessions and cross-device session continuity.
 created: 2026-03-07
-updated: 2026-11-26
+updated: 2026-12-16
 status: assess
 ---
 
@@ -37,6 +37,9 @@ claude --remote-control "My Project"
 # From an existing session (carries over conversation history)
 /remote-control                  # alias: /rc
 ```
+
+Since v2.1.347, text after the command is sent to Claude as a message instead of naming the session (use `/rename` for that), and
+`/remote-control off` turns Remote Control off ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-16; the docs page still showed the name form).
 
 In the [VS Code extension](https://code.claude.com/docs/en/vs-code), use `/remote-control` or `/rc` (requires CC v2.1.79+; no name arg or QR code).
 

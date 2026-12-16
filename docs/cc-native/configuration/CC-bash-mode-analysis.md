@@ -3,7 +3,7 @@ title: CC Bash Mode — CLI `!` Prefix and Dynamic Context Injection in Skills/R
 source: https://code.claude.com/docs/en/interactive-mode
 purpose: Document bash mode usage in CLI interactive sessions and dynamic shell execution within skills and rules files.
 created: 2026-03-12
-updated: 2026-11-26
+updated: 2026-12-16
 status: adopt
 ---
 
@@ -120,7 +120,7 @@ Skills support these built-in variables alongside bash injection ([source][cc-sk
 | Variable | Description |
 |---|---|
 | `$ARGUMENTS` | All arguments passed when invoking the skill |
-| `$ARGUMENTS[N]` or `$N` | Specific argument by 0-based index |
+| `$ARGUMENTS[N]` or `$N` | Specific argument by 0-based index. Since v2.1.347 `$N` is a single digit, so write `$ARGUMENTS[10]` for later ones, and a `$N` right after one or two capitals, such as `ID$1`, stays as written ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-16) |
 | `$name` | Named argument declared via the frontmatter `arguments` field |
 | `${CLAUDE_SESSION_ID}` | Current session ID |
 | `${CLAUDE_SKILL_DIR}` | Directory containing the skill's `SKILL.md` |

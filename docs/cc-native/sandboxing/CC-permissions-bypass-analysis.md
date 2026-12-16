@@ -107,6 +107,33 @@ CHANGELOG entries, stated as fixed bugs (the behaviour before the listed version
 - WebFetch did not recheck organization policy and `CLAUDE_CODE_DISABLE_WEB_FETCH` at each call (v2.1.323).
 - Token counting on Amazon Bedrock sent the conversation to Bedrock even when the `allowedProviders` managed setting did not allow it (v2.1.325).
 
+### Permission behaviour changes in v2.1.347–349
+
+[Changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) entries read 2026-12-16 unless marked.
+
+- **`xargs` (v2.1.347, breaking).** An allow rule such as `Bash(rm *)` or `Bash(sed *)` no longer covers the command when
+  `xargs` runs it: it asks, or is refused in `claude -p`. Since v2.1.348, Claude runs the allowed program directly in
+  `claude -p` and `dontAsk` instead of giving up. The [permissions page](https://code.claude.com/docs/en/permissions#wrappers) still said on
+  2026-12-16 that `Bash(grep *)` matches `xargs grep` without flags, so test a rule that an unattended job depends on.
+- **`rm` check (v2.1.347).** On macOS, Linux and WSL, removing your home folder, the whole disk or a top-level system
+  folder is refused, even from a script. It doesn't apply on self-hosted runners or with a temporary config folder.
+  On Windows, v2.1.348 refuses only an `rm` of your home folder typed directly in a Git Bash command.
+- **Blocked actions (v2.1.347).** When Claude stops without an action that auto mode blocked, a prompt offers to allow
+  it. In the terminal, `Ctrl+X O` allows it once and `Ctrl+X Y` always. Since v2.1.349, when Claude Code connects to
+  Anthropic directly, it also covers a command blocked in a subagent, after that subagent has finished.
+- **Agent SDK and GitHub Actions (v2.1.347, breaking).** A read-only Bash command with shell syntax, such as `$` or
+  brackets, now needs the app's permission or a `Bash` allow rule. An unattended job that ran such commands can stop
+  working after the update.
+- **Git reads (v2.1.349).** Outside auto mode, Claude's `git status`, `git diff` and `git log` ask first when you trust only a
+  folder inside the repository. Trust the repository's top folder to stop that.
+- **Sandbox network (v2.1.349).** A sandboxed command that contacts a site you haven't allowed fails at once and a card asks
+  after the turn: `Ctrl+X O` allows the site for the session, `Ctrl+X Y` always, and Claude tries again. A run no
+  longer waits in the middle of a command.
+- **Sandbox and shell startup files (v2.1.349, macOS and Linux).** They now run in an empty folder, so aliases
+  and functions meant for one project don't load. In Claude Desktop, variables don't load either: set them under `env` in
+  the settings. If your shell reads a startup file such as `.zshenv` for every command, a Bash command that sets a
+  variable asks before it runs outside the sandbox, and is refused in `claude -p`.
+
 ## Auto Mode Hard-Deny Rules (v2.1.136)
 
 `settings.autoMode.hard_deny` accepts the same rule syntax as `permissions.deny` but for the auto mode classifier specifically. Rules listed here block unconditionally regardless of user intent or allow exceptions — they cannot be overridden by an `allow` entry or a user confirmation.

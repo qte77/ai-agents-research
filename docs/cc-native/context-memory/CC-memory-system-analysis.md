@@ -246,6 +246,7 @@ A controlled ablation complicates the adherence-optimization advice above. [Khat
 
 - `<project>` derived from git repo — all worktrees and subdirectories within the same repo share one auto memory directory. Outside a git repo, the project root is used instead ([source][cc-mem])
 - **MEMORY.md**: First 200 lines (or 25 KB, whichever comes first) loaded at session start. Content beyond that threshold is not loaded. Claude keeps it concise by moving detailed notes into topic files ([source][cc-mem])
+- **Not a rulebook (v2.1.348)**: `MEMORY.md` is no longer presented to Claude as instructions it must follow exactly; a rule that must hold belongs in `CLAUDE.md` ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-16)
 - **Topic files** (e.g., `debugging.md`, `patterns.md`): Not loaded at startup. Claude reads them on demand using file tools when needed ([source][cc-mem])
 - Machine-local; not shared across machines or cloud environments
 - Claude reads/writes during session; "Writing memory" / "Recalled memory" indicators shown
