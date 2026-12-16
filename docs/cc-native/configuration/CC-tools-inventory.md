@@ -2,7 +2,7 @@
 title: CC Tools Inventory
 purpose: Point-in-time snapshot of all CC built-in tools, slash commands, and configuration surfaces with permission requirements and categories.
 created: 2026-03-27
-updated: 2026-11-26
+updated: 2026-12-16
 status: adopt
 ---
 
@@ -100,8 +100,31 @@ Observed status codes (`CC 2.1.185, Codespaces, 2026-06-22`):
 
 | Tool | Permission | Purpose |
 |---|---|---|
-| `AskUserQuestion` | No | Multiple-choice questions for requirements |
+| `AskUserQuestion` | No | Multiple-choice questions for requirements; waits without limit unless [a timeout is set](#question-auto-continue-timeout-read-2026-12-16) |
 | `Skill` | Some skills (those setting `allowed-tools`, `disallowed-tools` or hooks can prompt) | Execute a skill in main conversation. Since v2.1.325 scheduled tasks and `/loop` ask before running a skill that declares `allowed-tools` or hooks; add `Skill(name)` to `permissions.allow` to run it unattended (changelog) |
+
+### Question auto-continue timeout (read 2026-12-16)
+
+A question from `AskUserQuestion` waits until someone answers it, so one open dialog can stall an unattended
+session for hours. An opt-in time limit closes it instead ([tools reference][tools-q], [settings
+reference][settings-q]):
+
+- **Setting.** `askUserQuestionTimeout`: `"60s"`, `"5m"`, `"10m"` or `"never"`, the default. It is read from user or
+  managed settings, not project settings. `/config` shows it as **Question auto-continue timeout** and writes it to user settings.
+  Before v2.1.200 dialogs continued on their own by default ([changelog][changelog]).
+- **What happens at the limit.** The dialog closes, submits any options already selected and tells Claude that
+  the user may be away; Claude then goes on by its own judgment and can ask again. A half-filled dialog
+  therefore does send an answer. If silence must never count as consent, say so in the session's
+  instructions, because the setting does not guarantee it.
+- **When the timer doesn't run.** While the terminal reports that its window has focus (you are taken to be present), in background sessions, in
+  screen reader mode and while Remote Control is connected. A countdown shows for the last 20 seconds, and any key
+  restarts the timer.
+- **What it doesn't cover.** Only these multiple-choice questions, not permission prompts. The auto-mode
+  block prompt has its own two-minute limit that ends in a refusal
+  ([thresholds](../sandboxing/CC-permissions-bypass-analysis.md#when-auto-mode-blocks-categories-and-review-read-2026-12-11)).
+
+How other coding agents handle an unanswered prompt:
+[coding-agents-comparison-landscape.md](../../non-cc/coding-agents/coding-agents-comparison-landscape.md#unanswered-prompts-and-automatic-approval).
 
 ### Code Mode (v2.1.323)
 
@@ -330,6 +353,7 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
 |---|---|
 | [CC tools reference][tools-ref] | Authoritative tool list, descriptions, permission requirements |
 | [CC CLI reference][cli-ref] | Official slash command documentation |
+| [Question auto-continue timeout][tools-q], [`askUserQuestionTimeout`][settings-q] | Time limit for unanswered questions (read 2026-12-16) |
 | [CC settings — permissions][permissions] | Permission rule syntax and tool-specific patterns |
 | [CC VS Code docs][vs-code] | Extension settings (`claudeCode.*`) |
 | CC 2.1.83, Codespaces, 2026-03-27 | Tool inventory snapshot version |
@@ -349,6 +373,8 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
 
 [advisor-cc]: https://code.claude.com/docs/en/advisor
 [tools-ref]: https://code.claude.com/docs/en/tools-reference
+[tools-q]: https://code.claude.com/docs/en/tools-reference#question-auto-continue-timeout
+[settings-q]: https://code.claude.com/docs/en/settings-reference#askuserquestiontimeout
 [changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [code-mode-page]: https://code.claude.com/docs/en/code-mode
 [ptc-pointer]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling

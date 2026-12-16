@@ -3,7 +3,7 @@ title: OpenAI Codex CLI (Terminal Agent)
 source: https://github.com/openai/codex
 purpose: Evaluate Codex CLI as an interactive and headless terminal coding agent, distinct from the cloud Codex environment.
 created: 2026-06-16
-updated: 2026-12-11
+updated: 2026-12-16
 status: trial
 platform_scope: [cursor, windsurf]
 ---
@@ -46,6 +46,9 @@ Protected paths (`.git`, `.agents`, `.codex`, `.aws`) are read-only even in `wor
 | `never` | Disables prompts entirely; for hardened environments |
 
 **Correction 2026-11-15:** the vendor's [approvals page][approvals] now lists `untrusted` as a retired policy (the setting can stop the client starting), and `auto_review` is a separate `approvals_reviewer` setting, not an approval policy; `granular` is a documented policy that the 2026-06 table omitted. The table above reflects the 2026-06 page.
+
+**When the reviewer fails (read 2026-12-16, version 0.178.0):** a review that errors or runs past its time limit, 90 seconds
+by default, counts as a denial, with one exception for very large requests. Compared with other agents in [unanswered prompts and automatic approval](coding-agents-comparison-landscape.md#unanswered-prompts-and-automatic-approval).
 
 Codex detects the folder context automatically: version-controlled projects get `workspace-write + on-request`; non-VCS folders default to read-only.
 

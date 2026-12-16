@@ -3,7 +3,7 @@ title: CC Hooks System Analysis
 source: https://code.claude.com/docs/en/hooks
 purpose: Analysis of Claude Code hooks system for automation, quality gates, and headless CC workflow integration.
 created: 2026-03-07
-updated: 2026-11-26
+updated: 2026-12-16
 status: adopt
 ---
 
@@ -82,9 +82,32 @@ This table covers 11 events. The [hooks reference](https://code.claude.com/docs/
 Hooks can return JSON to influence CC behavior:
 
 - **`additionalContext`**: Inject context into the agent's next turn (PreToolUse, v2.1.9)
-- **`updatedInput`**: Modify tool input with ask decision (PreToolUse, v2.1.0)
+- **`updatedInput`**: Modify tool input (PreToolUse, v2.1.0); alone, or with an allow or ask decision. In auto mode, see [below](#updatedinput-in-auto-mode-read-2026-12-16)
 - **Approval/denial**: PermissionRequest hooks can auto-approve or auto-deny (v2.0.45)
   - Community example: [Plannotator](../../cc-community/CC-community-tooling-landscape.md#plannotator-backnotprop) hooks `PermissionRequest` on `ExitPlanMode` to open the plan for human review in the browser before Claude may leave plan mode
+
+### `updatedInput` in auto mode (read 2026-12-16)
+
+With server-side review, auto mode judges the input Claude wrote. A hook that then rewrites the call leaves that
+review covering something else, so Claude Code can refuse the call without a verdict ([hooks
+reference](https://code.claude.com/docs/en/hooks#pretooluse-updatedinput-in-auto-mode), [error
+reference](https://code.claude.com/docs/en/errors#hook-changed-input-after-review)). The details matter for command-rewriting hooks such as
+token-saving proxies:
+
+- **The rewritten call itself usually passes.** In terminal and VS Code sessions connected directly to the
+  Anthropic API, a `command` hook in settings or a plugin may change Bash, PowerShell, Monitor, Edit, Write and NotebookEdit
+  calls without this refusal. v2.1.340 fixed many wrong refusals of changed calls ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)).
+- **Later calls in the same response can still be refused.** Their denial says that another call in the response
+  was changed after the review, or could not be confirmed unchanged. It is not a judgment that the call is unsafe.
+- **Recovery.** Claude can issue each refused call again and it is reviewed afresh. If Claude repeats a changed
+  input exactly, the hook still runs and can deny it, but a further rewrite is dropped, so what runs is what was reviewed.
+- **Avoiding it.** Our advice, not the vendor's: send calls that change something one at a time while a
+  rewriting hook is active. The vendor's remedies are to turn the hook off or to approve the call in Manual mode.
+- **Counting.** These refusals don't count toward the ten responses without a verdict after which auto mode stops the turn.
+- **Observed here.** Our own transcripts for 2026-12-01 to 2026-12-16 (v2.1.335 to v2.1.348, with a hook that
+  rewrites shell commands) hold 681 refusals without a verdict. In 656 the reason given was a
+  change by a hook to an earlier call in the same response, and only 17 of the 681
+  were the only call in their response. One setup, not a benchmark.
 
 ### Stop-hook loop cap
 
@@ -173,7 +196,8 @@ durable approach rather than deferring pending an upstream fix.
 
 ## References
 
-- [CC Hooks docs](https://code.claude.com/docs/en/hooks)
+- [CC Hooks docs](https://code.claude.com/docs/en/hooks) (auto-mode section read 2026-12-16)
+- [CC error reference](https://code.claude.com/docs/en/errors) (hook-changed input, read 2026-12-16)
 - [CC CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (version gates for hook events/fields)
 - [CC Settings docs](https://code.claude.com/docs/en/settings)
 - [CC Agent Teams docs](https://code.claude.com/docs/en/agent-teams) (TeammateIdle, TaskCompleted hooks)
