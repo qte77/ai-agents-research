@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-12-14
+updated: 2026-12-16
 status: reference
 ---
 
@@ -223,6 +223,66 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 - **FreeToken** ([repo][freetoken] · [arXiv 2608.16157][freetoken-paper], Apache-2.0 per its `LICENSE`, 17,895 stars, pushed 2026-12-04, `gh api`, read 2026-12-04) — a Mixture-of-Experts (MoE) serving engine for personal machines. Per the paper abstract it coordinates weight layout and loading, expert placement, CPU-GPU execution, agent state reuse and memory management, adapting to each machine's resources; the README adds an expert cache and checkpoints that let KV or recurrent state be reused when an agent edits its context, and Anthropic- and OpenAI-compatible APIs. The abstract reports model-size reach (a 35B model on a laptop, a 284B model on a gaming desktop, GLM-5.2 at 753B on one workstation GPU) and gives no throughput or latency figures; the README gives none either. The abstract's author list and the README name no institution, so none is stated here. **Project-reported, early**: releases up to v0.2.3 (2026-11-23, read 2026-12-04); not benchmarked by us.
 - **Basalt** ([repo][basalt], MIT per its `LICENSE`, 7,024 stars, created 2026-10-06, 20 releases from v0.1.0 (2026-10-29) to v0.7.3 (2026-12-11), `gh api`, read 2026-12-14) — a C++/CUDA local inference engine for NVIDIA Blackwell GPUs (compute capability 12.0 on Linux x86-64 with AVX2 and Windows x64; the GB10 in DGX Spark on Arm64; Windows-on-Arm laptops with an integrated Blackwell GPU when built from source). Per the README it keeps what does not fit in VRAM, the experts of an MoE model, in system RAM, can spread a model over several GPUs, and serves the OpenAI and Anthropic APIs on 127.0.0.1 (its API doc lists `/v1/messages` and `/v1/messages/count_tokens`, read 2026-12-14). For agent clients, docs/running.md describes session affinity: with several slots, a request that carries a session id (Claude Code's `x-claude-code-session-id` header is one of those it reads) goes to the slot holding that conversation's K/V, and a session may hold several slots so its parallel subagents share one id; concurrency is off by default (one request at a time unless `--max-running N` is set, read 2026-12-14). The sampling doc says tool calls are decoded under the grammar of the `--grammar` flag; we did not find a statement that every tool call is held to its JSON schema. It runs one model per `.basalt` pack from Hugging Face across ten listed models (Qwen, DeepSeek, Gemma, GLM, ERNIE and others, with listed contexts of 262K to 1M) and turns a speculative drafter on by default for most of them. The README credits it as a fork of [Strata][strata] (MIT, 63,272 stars, `gh api` read 2026-12-14) with kernels adapted from Infernix, ggml/llama.cpp and NInfer. **Project-reported, early**; not benchmarked by us.
 
+## Which bottleneck each paper removes
+
+Papers the sections above do not cite, set against the bottleneck each one targets (read from the abstract pages, 2026-12-16).
+Numbers are the authors' own and use different baselines, so they are not comparable across rows. Four related papers
+already have entries: GQA and MLA under [Architectural](#architectural-small-by-construction) (less KV to store),
+PagedAttention under [Memory management / paging](#memory-management--paging) (KV fragmentation), SGLang under
+[Cross-request reuse](#cross-request-reuse-prefix-caching) (repeated prefixes) and DistServe under
+[Offload & disaggregation](#offload--disaggregation) (prefill and decode competing for one GPU).
+
+| Paper (arXiv, first version) | Bottleneck it targets | Authors' headline number |
+| ---------------------------- | --------------------- | ------------------------ |
+| [Attention Is All You Need][transformer] (1706.03762, 2017-06) | Replaces recurrent and convolutional layers with attention alone, so training is faster and more parallel (the abstract says it trains faster) | 28.4 BLEU on WMT 2014 English-German |
+| [FlashAttention][flashattn] (2205.14135, 2022-05) | Memory traffic between GPU high-bandwidth memory and on-chip SRAM, for exact attention | 3x on GPT-2 at length 1K |
+| [FlashAttention-2][flashattn2] (2307.08691, 2023-07) | Low GPU utilisation: non-matrix-multiply work, single-head parallelism, shared-memory traffic | about 2x over FlashAttention; 50-73% of peak FLOPs/s on A100 |
+| [GPTQ][gptq] (2210.17323, 2022-10) | Weight size, by one-shot 3 or 4-bit weight quantization | about 3.25x faster than FP16 on A100 (175B-class models) |
+| [SmoothQuant][smoothquant] (2211.10438, 2022-11) | Cost of 8-bit weight-and-activation quantization, by moving activation outliers into the weights | up to 1.56x speedup, 2x less memory |
+| [Speculative decoding][specdec] (2211.17192, 2022-11) | One forward pass per token: a small draft model proposes tokens, the large model checks them in parallel, output distribution unchanged | 2x to 3x on T5-XXL |
+| [Medusa][medusa] (2401.10774, 2024-01) | The same sequential decoding, with extra decoding heads instead of a separate draft model | over 2.2x (Medusa-1); 2.3x to 3.6x (Medusa-2) |
+| [Sarathi-Serve][sarathi] (2403.02310, 2024-03) | Prefill and decode interfering in one scheduler: chunked prefills let new requests join without stalling decodes | 2.6x to 5.6x serving capacity over vLLM, under tail-latency limits |
+
+Concept: each row names what the system is actually waiting on (data movement, bytes of weights, one token per pass,
+scheduling interference) rather than raw speed, so a new method can be placed by the wait it removes.
+
+Trajectory: by date the set drifts from model structure (2017, which this table treats as the compute-side starting point) through memory traffic and size (2022 to 2023) to
+scheduling (2024: DistServe 2024-01, Sarathi-Serve 2024-03), but the order is loose, not strict: speculative
+decoding (2022-11), FlashAttention-2 (2023-07) and Medusa (2024-01) interleave with it, and Sarathi-Serve's own
+baseline is vLLM, which already had paging. Where it goes next: unknown.
+
+### Worked sizing note: KV cache and the compute-to-memory ridge
+
+Computed here, not taken from a source. Inputs: the Llama 3.1 70B configuration ([config mirror][llama-config]; the
+official repository is gated, so we did not check the mirror against Meta's copy) lists 80 layers, 64 attention heads, 8
+KV heads, hidden size 8192, bfloat16 and 131,072 positions. Head size is 8192 / 64 = 128 (derived; the file has no
+`head_dim`).
+
+```text
+KV bytes per token = 2 (K and V) x layers x KV heads x head size x bytes per value
+                   = 2 x 80 x 8 x 128 x 2 = 327,680 B  (320 KiB; 327.7 KB)
+KV for 131,072 tokens = 327,680 x 131,072 = 42,949,672,960 B  (40 GiB; 42.9 GB)
+```
+
+That is one sequence at batch 1 with a bfloat16 KV cache; it is 54% of an H100's 80 GB (decimal: 80 x 10^9 B, about 74.5
+GiB), before any weights. For comparison, with 64 KV heads (no GQA) the same formula gives 8 times as much, which is the
+saving the [GQA entry](#architectural-small-by-construction) describes.
+
+Ridge point, from [NVIDIA's H100 page][h100] (H100 SXM): BF16 Tensor Core 1,979 teraFLOPS, marked "with sparsity"; memory
+bandwidth 3.35 TB/s. The page's footnote marks 1,979 as the with-sparsity figure; the dense figure here, 989.5
+teraFLOPS, is derived by halving it, not read from the page.
+
+```text
+ridge = dense FLOPs/s / bytes/s = 989.5e12 / 3.35e12 = about 295 FLOPs per byte
+        (591 if the with-sparsity figure is used instead)
+```
+
+An operation that does fewer FLOPs per byte moved than the ridge is limited by memory bandwidth, not by compute, in this
+simple roofline model. Decode attention reads the whole KV cache for each new token while doing a few operations per byte
+(our reading), so it sits far below the ridge; reading 40 GiB once at 3.35 TB/s takes about 12.8 ms, a floor on one
+decode step for that sequence on one GPU. Prefill batches many tokens through the same weights, so it sits nearer the
+compute side (our reading). Check it against your own model, precision and hardware.
+
 ## Current state of the art (2026)
 
 - **Production table stakes:** PagedAttention block memory + exact-prefix caching (vLLM APC / SGLang
@@ -251,6 +311,8 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 | [Execution-State Capsules][capsules] · [FlashRT][flashrt] | Checkpoint/restore, physical-AI/robotics serving |
 | [FreeToken][freetoken] · [paper][freetoken-paper] | Edge MoE serving with agent-state reuse; repo metadata via `gh api` and abstract page, read 2026-12-04 |
 | [Basalt][basalt] · [Strata][strata] | Local MoE inference engine for Blackwell GPUs and the project it forks; README, `LICENSE`, `docs/running.md`, `docs/api.md`, `docs/configuration/sampling.md` and `gh api`, read 2026-12-14 |
+| [Transformer][transformer] · [FlashAttention][flashattn] · [FlashAttention-2][flashattn2] · [GPTQ][gptq] · [SmoothQuant][smoothquant] · [Speculative decoding][specdec] · [Medusa][medusa] · [Sarathi-Serve][sarathi] | Bottleneck table (arXiv abstract pages, read 2026-12-16) |
+| [NVIDIA H100][h100] · [Llama 3.1 70B config mirror][llama-config] | Ridge-point and KV sizing inputs (read 2026-12-16) |
 | [Gu et al. audit][gu-audit] · [PromptPeek][promptpeek] · [InputSnatch][inputsnatch] · [Early Bird][earlybird] | Cache-timing attacks and audits |
 | [KV-Cloak][kvcloak] · [SafeKV][safekv] | KV-cache reconstruction defences |
 | [Deshpande and Africa][lw-sidechannel] · [code][lw-sidechannel-repo] | Covert channels between sandboxed models via a shared server (forum post, not peer-reviewed) |
@@ -260,6 +322,16 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 [openai-caching]: https://developers.openai.com/api/docs/guides/prompt-caching
 [gemini-caching]: https://aistudio.google.com/docs/caching
 [paged]: https://arxiv.org/abs/2309.06180
+[transformer]: https://arxiv.org/abs/1706.03762
+[flashattn]: https://arxiv.org/abs/2205.14135
+[flashattn2]: https://arxiv.org/abs/2307.08691
+[gptq]: https://arxiv.org/abs/2210.17323
+[smoothquant]: https://arxiv.org/abs/2211.10438
+[specdec]: https://arxiv.org/abs/2211.17192
+[medusa]: https://arxiv.org/abs/2401.10774
+[sarathi]: https://arxiv.org/abs/2403.02310
+[h100]: https://www.nvidia.com/en-us/data-center/h100/
+[llama-config]: https://huggingface.co/unsloth/Meta-Llama-3.1-70B/raw/main/config.json
 [vllm]: https://github.com/vllm-project/vllm
 [vattention]: https://arxiv.org/abs/2405.04437
 [kvcached-site]: https://kvcached.org
