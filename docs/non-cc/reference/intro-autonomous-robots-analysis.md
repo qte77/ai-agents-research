@@ -74,8 +74,9 @@ datasets; we did not check the licence of each checkpoint or dataset.
 
 - **Concept:** distil a frontier model's short traces into a small local model, then use RL to close the gap, and read a
   headline number by asking whether it is a training curve or a held-out test.
-- **Trajectory:** builds on an earlier robot-use agent (PEAR) that relied on a frontier model; the README shows new
-  checkpoints within days of release. Beyond that, unknown.
+- **Trajectory:** follows PEAR, an earlier method that also trains open-weight models for robot use with reinforcement
+  learning; per this paper a full PEAR run needs an estimated 30,000 H100-equivalent GPU-hours and its answers take
+  several seconds. The README shows new checkpoints within days of release. Beyond that, unknown.
 
 ## Sources
 
