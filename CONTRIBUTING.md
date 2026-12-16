@@ -272,7 +272,7 @@ Doc linting is wired into the top-level `Makefile`. All tools install user-local
 
 ```bash
 make setup_all   # install lychee, Node.js (user-local), markdownlint-cli2
-make lint        # run lychee + markdownlint-cli2 over the full repo
+make lint        # run all linters: markdown, status, coverage, frontmatter, actions, then links
 make autofix     # mechanical markdownlint --fix pass
 make test        # unit tests for src/ + .github/scripts/lib/ modules (stdlib unittest)
 make graph-data  # doc graph for the site (docs with their topic hubs, one edge per linked pair) into ui/doc-graph.json — no LLM
