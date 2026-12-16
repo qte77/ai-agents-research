@@ -2,7 +2,7 @@
 title: Multi-Agent Onboarding Outlook
 purpose: How multiple coding agents (CC, Kiro, Antigravity, Cursor, etc.) integrate with SDLC/LCM lifecycle management.
 created: 2026-03-24
-updated: 2026-11-26
+updated: 2026-12-16
 status: assess
 ---
 
@@ -37,11 +37,11 @@ They go out of sync when one is updated and the rest forgotten.
 
 - Adopted by Linux Foundation's **Agentic AI Foundation** (AAIF) alongside Model Context Protocol (MCP, contributed by Anthropic) and Goose (contributed by Block — see [goose-analysis](../non-cc/agents/goose-analysis.md))
 - 60,000+ repos (agents.md: "over 60k open-source projects"), supported by Codex, Cursor, Windsurf, Zed, Jules, Gemini CLI and many others
-- **Claude Code**: reads CLAUDE.md first; since v2.1.277 it falls back to AGENTS.md when no CLAUDE.md exists (default `/config` Project instructions mode `claude-md-or-agents-md`; [memory docs](https://code.claude.com/docs/en/memory#agents-md); long-running request [#6235](https://github.com/anthropics/claude-code/issues/6235), now closed, 5,197 thumbs-up, checked 2026-11-26)
+- **Claude Code**: reads CLAUDE.md first; since v2.1.277 it falls back to AGENTS.md when no CLAUDE.md exists (since v2.1.281 also on Amazon Bedrock, Google Vertex AI, Microsoft Foundry, LLM gateways and with telemetry disabled; default `/config` Project instructions mode `claude-md-or-agents-md`; [memory docs](https://code.claude.com/docs/en/memory#agents-md); long-running request [#6235](https://github.com/anthropics/claude-code/issues/6235), now closed, 5,197 thumbs-up, checked 2026-11-26)
 - MCP Dev Summit North America was held 2026-04-02 to 04-03 in New York
 
 **Implication for qte77**: current `AGENTS.md` + `CLAUDE.md` dual approach covers
-both CC-specific and standard agent contexts. CC now reads AGENTS.md as a fallback (v2.1.277+), so the open choice is
+both CC-specific and standard agent contexts. CC now reads AGENTS.md as a fallback (v2.1.277+; every provider since v2.1.281), so the open choice is
 whether to consolidate (a CLAUDE.md that imports `@AGENTS.md`, or AGENTS.md alone).
 
 ## Agent-Agnostic Artifact Design

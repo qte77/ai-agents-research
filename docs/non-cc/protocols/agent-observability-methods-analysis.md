@@ -2,7 +2,7 @@
 title: "Agent Observability Methods Analysis"
 purpose: Technical analysis of 21 observability tools in seven categories (five tracing patterns, multi-agent, lightweight) for AI agent behavior.
 created: 2025-08-24
-updated: 2026-12-07
+updated: 2026-12-16
 status: assess
 ---
 
@@ -59,13 +59,13 @@ The OpenTelemetry community maintains semantic conventions for generative AI and
 
 - **Status**: every GenAI convention page read carries Status: Development (README, agent spans, invoke agent, execute tool, MCP, Agent-to-Agent Protocol (A2A); read 2026-12-05). OpenTelemetry's [status levels][otel-status] run from Development through Alpha, Beta and Release Candidate to Stable.
 - **Hosting**: the conventions moved out of the core `semantic-conventions` repo into [`semantic-conventions-genai`][semconv-genai] (the old pages in the core repo now hold only a moved notice). Its first standalone release, v0.1.0 (2026-11-21), lists changes since core v1.41.0, the last core release before the move, and depends on core v1.45.0. v0.1.0 has breaking changes, for example the workflow span was merged into the internal invoke-agent span.
-- **Agent spans**: [agent and framework spans][otel-agent-spans] define create agent, invoke agent (client span for remote agents, internal span for in-process agents), plan and execute tool spans. Both invoke-agent spans are named `{gen_ai.operation.name} {gen_ai.agent.name}` when the agent name is known, else `{gen_ai.operation.name}`, with operation `invoke_agent`. MCP and A2A have their own convention pages.
+- **Agent spans**: the conventions define spans for creating an agent ([create agent][otel-create-agent]), invoking one (a [client span][otel-client-agent] for remote agents, an [internal span][otel-agent-spans] for in-process agents), [planning][otel-plan] and [executing a tool][otel-tool]. Since 2026-12-16 each operation has its own page; before that, one page held them all ([change][otel-split]). Both invoke-agent spans are named `{gen_ai.operation.name} {gen_ai.agent.name}` when the agent name is known, else `{gen_ai.operation.name}`, with operation `invoke_agent`. MCP and A2A have their own convention pages.
 - **Open work**: the umbrella issue [#2664][otel-2664] on agentic-systems conventions is open (read 2026-12-05).
 
 **Primary Sources**:
 
 - [OpenTelemetry AI Agent Observability Blog][otel-blog]
-- [Semantic Conventions for GenAI Agent Spans][otel-agent-spans]
+- [OpenTelemetry GenAI semantic conventions, index page][otel-genai-index]
 - [GenAI Semantic Conventions Issue #2664][otel-2664]
 
 ## Who emits OpenTelemetry for agents
@@ -83,7 +83,7 @@ What each agent product or framework documents emitting, as read in its own docs
 | Microsoft Agent Framework | traces, logs, metrics | GenAI conventions (`invoke_agent`, `chat`, `execute_tool` spans) | documented (page dated 2026-11-10) | [docs][maf-obs] |
 | Google ADK | traces over OTLP in the Kotlin quick start; page also lists logs and metrics | none named on the page | documented | [docs][adk-obs] |
 | LiteLLM proxy | operational spans; opt-in metrics and events | default spans are infrastructure spans; opt-in variable switches to the latest GenAI conventions | documented | [docs][litellm-otel] |
-| MCP | convention page only (not a product) | GenAI conventions `mcp.md` | Development | [spec page][otel-mcp] |
+| MCP | convention page only (not a product) | own page in the GenAI conventions repo | Development | [spec page][otel-mcp] |
 
 Checked and left out: GitHub Copilot (the Copilot CLI docs page read had no OpenTelemetry text), CrewAI (its observability overview names OpenLIT as OTel-native, no own export documented there).
 
@@ -690,8 +690,14 @@ OpenTelemetry and usage sources (all read 2026-12-05):
 [aiw-obs]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-07-07-agent-observability
 [otel-sensitive]: https://opentelemetry.io/docs/security/handling-sensitive-data/
 [otel-common]: https://opentelemetry.io/docs/specs/otel/common/
-[otel-agent-spans]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md
-[otel-mcp]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/mcp.md
+[otel-genai-index]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/README.md
+[otel-agent-spans]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md
+[otel-client-agent]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-invoke-agent.md
+[otel-create-agent]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/client-create-agent.md
+[otel-plan]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/plan.md
+[otel-tool]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/execute-tool.md
+[otel-split]: https://github.com/open-telemetry/semantic-conventions-genai/pull/797
+[otel-mcp]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/mcp/README.md
 [lf-mcp-docs]: https://pydantic.dev/docs/logfire/guides/mcp-server/
 [lf-mcp-repo]: https://github.com/pydantic/logfire-mcp
 [lf-harness]: https://pydantic.dev/articles/coding-harness-tracing
