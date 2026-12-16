@@ -2,7 +2,7 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-12-15
+updated: 2026-12-16
 status: assess
 ---
 
@@ -140,6 +140,7 @@ which this section does not repeat.
 
 - **What it is**: Reinforcement Learning with Verifiable Rewards (RLVR) is a post-training stage that, in the words of [Tulu 3][tulu3] (arXiv 2411.15124, v1 2024-11-22), "trains the model on verifiable rewards instead of a reward model, as is common for traditional RLHF training", on tasks with checkable outcomes such as maths problems and precise instruction following. Tulu 3 introduced and named it ("a novel method we call Reinforcement Learning with Verifiable Rewards (RLVR)").
 - **Later work, all training**: [RLVR-World][rlvr-world] (arXiv 2505.13934) applies it to world models, rewarding prediction metrics directly; [strategy switching for RLVR exploration][rlvr-explore] (arXiv 2609.33085, v1 2026-09-27) splits a fixed rollout budget so hard problems don't produce groups of all-wrong rollouts. Modal lists open models it recommends for RLVR with code-execution rewards (the Qwen3-Coder family, QwQ-32B, ReTool-Qwen-32B); its benchmark figures are not checked here ([Modal article][modal-rlvr]; a vendor's own page, read 2026-11-22).
+- **Habit (Retriever AI), human corrections as training data**: an open-source [repo][habit-repo] (Apache-2.0 per its LICENSE file; created 2026-12-14, 2 stars; `gh api`, read 2026-12-16) that turns coding sessions, production traces and human steering into sandboxed RL environments with verifiers. Its [guide][habit-guide] reports one run on 12 browser tasks: a Qwen3.5-9B model went from 0/12 to 2/12 after fine-tuning, then 3/12 after one RL round; a 397B Qwen also passed 3/12 but on a different mix. Evaluating the trained model cost $0.13 against $2.92 for the larger one (about 22x, computed here; training cost excluded). The company's [DeepWork paper][deepwork] (arXiv 2612.08483, 2026-12-05) states 19x on a different comparison (Frontier L2). The paper is by the same company, not independent, and all numbers are the vendor's. Three passes out of twelve tasks prove little. Concept: compile a failed run and the human-steered fix into a sandboxed task with its own verifier, so a correction becomes training and regression data. Trajectory: benchmark paper, then the repo within nine days; next unknown.
 - **Eval-side lesson, no training needed**: where a deterministic check exists (tests, a schema, an exact match), grade with it and keep an LLM judge for what has no check; see [Judge calibration](#judge-calibration) above. RLVR training itself needs GPUs and an RL stack.
 
 #### Harness: Inspect AI
@@ -686,6 +687,7 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 | [Trial by Trace][tracetrial] / [Doc2Harness][doc2harness] / [Strong Harness][legal-xml] | Harness-reliability benchmark, harness-building benchmark, single-domain controlled ablation (abstract pages, read 2026-11-18) |
 | [Infrastructure noise][infra-noise] / [HAL][hal] | Container-resource effect on agentic coding scores; standardized evaluation harness and log review (read 2026-11-18) |
 | [Tulu 3][tulu3] / [RLVR-World][rlvr-world] / [RLVR exploration][rlvr-explore] / [Modal (vendor)][modal-rlvr] | RLVR named and defined; two training papers that apply it; a vendor's list of open models for code-execution rewards |
+| [Habit repo][habit-repo] / [guide][habit-guide] / [DeepWork paper][deepwork] (read 2026-12-16) | Traces and corrections to RL environments; 12-task result and cost figures (vendor numbers) |
 | [SlopCodeBench][slopcodebench] / [repo][slopcodebench-repo] | Checkpoint-based benchmark of code erosion and verbosity under iterative spec changes; paper v2 and repo metadata read 2026-11-22 |
 | [PLE][ple] / [repo][ple-repo] / [site][ple-site] | Engineering-deliverable benchmark: abstract, repo, rules doc and leaderboard read 2026-12-08 |
 | [Long-Transduction][longtransduction] | Axis-wise long-horizon reliability diagnostic; abstract page and PDF text read 2026-12-03 |
@@ -717,6 +719,9 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [tulu3]: https://arxiv.org/abs/2411.15124
 [rlvr-world]: https://arxiv.org/abs/2505.13934
 [rlvr-explore]: https://arxiv.org/abs/2609.33085
+[habit-repo]: https://github.com/rtrvr-ai/habit
+[habit-guide]: https://rtrvr.ai/train-ai-agents
+[deepwork]: https://arxiv.org/abs/2612.08483
 [modal-rlvr]: https://modal.com/resources/best-open-source-models-rlvr-code-execution-rewards
 [safe-rsi]: https://arxiv.org/abs/2611.23651
 [inspect-opts]: https://inspect.aisi.org.uk/options.html
