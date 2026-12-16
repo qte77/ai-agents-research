@@ -64,7 +64,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [agent-identity-auth-landscape.md § 1. Authenticate the agent (agent as a first-class principal)](../sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal) | The agent as a first-class principal | sdlc-lcm |
-| [agent-identity-auth-landscape.md § 2. Authorize the agent on behalf of a human (delegated, scoped, auditable)](../sdlc-lcm/agent-identity-auth-landscape.md#2-authorize-the-agent-on-behalf-of-a-human-delegated-scoped-auditable) | Delegated, scoped, auditable authorization | sdlc-lcm |
+| [agent-identity-auth-landscape.md § 2. Authorize the agent on behalf of a human (delegated, scoped, auditable)](../sdlc-lcm/agent-identity-auth-landscape.md#2-authorize-the-agent-on-behalf-of-a-human-delegated-scoped-auditable) | Delegated, scoped, auditable authorization; WorkOS Agent Auth blueprints | sdlc-lcm |
 | [salesforce-agentforce-analysis.md § Licences and roles for Agentforce agents](../non-cc/agents/salesforce-agentforce-analysis.md#licences-and-roles-for-agentforce-agents) | Licences and roles for Agentforce agents | non-cc |
 | [salesforce-agentforce-analysis.md § Best Practices: Agent Development Lifecycle](../non-cc/agents/salesforce-agentforce-analysis.md#best-practices-agent-development-lifecycle) | Agent development lifecycle practices | non-cc |
 | [agentic-sdlc-patterns.md § 1. ADLC (Agentic Development Lifecycle)](../sdlc-lcm/agentic-sdlc-patterns.md#1-adlc-agentic-development-lifecycle) | ADLC: lifecycle for LLM-centred products | sdlc-lcm |

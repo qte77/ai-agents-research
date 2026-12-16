@@ -8,6 +8,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [ai-security-governance-analysis.md](../sdlc-lcm/ai-security-governance-analysis.md) | CSA MAESTRO, MITRE ATLAS, NIST AI RMF, ISO/IEC 42001 and 23894, the EU AI Act (dates as amended in 2026, Article 50 transparency, high-risk duties) and what a SOC 2 examination would probe on an agent deployment | sdlc-lcm |
+| [ai-security-governance-analysis.md § Outside the EU](../sdlc-lcm/ai-security-governance-analysis.md#outside-the-eu-us-bank-model-risk-sr-26-2-and-a-uk-transparency-register) | US bank model-risk guidance that leaves agentic AI out of scope, and one enforcement case under the UK algorithm register | sdlc-lcm |
 | [mas-security-framework.md](../sdlc-lcm/mas-security-framework.md) | MAESTRO layers with threats, mitigations and a security checklist | sdlc-lcm |
 | [privacy-law-touchpoints-landscape.md](../sdlc-lcm/privacy-law-touchpoints-landscape.md) | GDPR (EU), UK GDPR, CCPA/CPRA and PIPEDA duties mapped to agent memory, logs, transfers and automated decisions; not legal advice | sdlc-lcm |
 | [CC-data-usage-controls-analysis.md](../cc-native/configuration/CC-data-usage-controls-analysis.md) | Claude Code data sent to Anthropic: training choice, retention, telemetry and feedback opt-outs, DPP, ZDR | cc-native |
