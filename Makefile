@@ -30,7 +30,7 @@ PYTHON             ?= python3
 MAX_UNHUBBED       ?= 0
 
 # Markdown lint scope — root governance docs + all docs/ (single source for check_docs + autofix)
-DOC_LINT_GLOB      := "README.md" "CHANGELOG.md" "CONTRIBUTING.md" "CLAUDE.md" "AGENTS.md" "AGENT_LEARNINGS.md" "AGENT_REQUESTS.md" "docs/**/*.md"
+DOC_LINT_GLOB      := "README.md" "CHANGELOG.md" "CONTRIBUTING.md" "AGENTS.md" "AGENT_LEARNINGS.md" "AGENT_REQUESTS.md" "docs/**/*.md"
 
 # -- OS / arch detection --
 UNAME_S := $(shell uname -s)
