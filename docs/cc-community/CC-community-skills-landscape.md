@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 ## Summary
@@ -773,6 +773,24 @@ A Claude Code plugin with 99 film styles (repo description), each a `STYLE.md` t
 
 A game-making stack for coding agents (not the OpenGameEval benchmark in the October paper list): a skill plus a local studio app with 25 playable templates, MCP tools and a model gateway for generated art and audio, with publishing to game platforms. The README lists Claude Code, Codex, Cursor and Gemini CLI among "22 supported local agents" and works with your own model keys; the README says the local stack charges no subscription and links a hosted OpenDesign Go service as an option (README read 2026-12-08). Adoption check: created 2026-11-25, so under a month old; 951 forks, 16 contributors; no performance figures and no named users in the README. Stars here are popularity, not proof.
 
+### wrong-nebula/sculta
+
+**Repo**: [wrong-nebula/sculta][sculta] | **Stars**: 29,836 (`gh api` read 2026-12-16) | **License**: GPL-3.0 (LICENSE file read 2026-12-16) | **Version**: v0.4.7 (2026-12-14)
+
+A 3D modelling engine made for agents: one Rust program with a command line, a WebAssembly build and an MCP server with four tools. Instead of scripting Blender, the agent writes a short chain of steps and picks edges by name (`top_rim`), not by number. By default an operation that could only be solved approximately is undone and reported, so the agent doesn't build on a wrong shape (README read 2026-12-16).
+
+**Benchmark (the author's own):** on six modelling tasks with 12 models, 67 paired trials, 95.5% were solved within three attempts against 79.1% with headless Blender 5.3, using 3.49 times fewer completion tokens. Six small parts are a narrow test, and we know of no independent repeat.
+
+**Idea to reuse:** give an agent a small language with named targets and a strict default, then measure attempts and tokens per task. Adoption check: created 2026-12-02, so two weeks old; 2,282 forks, 45 contributors. It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity, not on proven benefit.
+
+### HKUDS/Game-Anything
+
+**Repo**: [HKUDS/Game-Anything][gameanything] | **Stars**: 8,022 (`gh api` read 2026-12-16) | **License**: MIT (LICENSE file read 2026-12-16) | **Version**: v0.1.3 (2026-12-14)
+
+A harness (`ga`) and a set of skills with which a coding agent turns a topic into a browser game for learning it; 22 games are on its community hub. It installs into Claude Code, Codex, Cursor, Gemini CLI and others. Before any template is used, a separate reviewer scores the design concepts (automated in Claude Code, Codex and Gemini CLI, but not in Cursor, OpenCode or GitHub Copilot), and `ga verify` checks that the game runs, that newcomers understand it and that its rules are right.
+
+**Idea to reuse:** the same games are also environments for training and testing agents (`ga env`, `ga arena`). Since 2026-12-11 the test tasks differ from the training ones, so an agent that only memorised an opening no longer passes (README read 2026-12-16). Adoption check: created 2026-12-06; 764 forks, 23 contributors, with outside contributors credited by pull request; no user study, and no named users in the README.
+
 ## Domain skills: LLM-serving infrastructure
 
 ### BBuf/AI-Infra-Auto-Driven-SKILLS
@@ -923,6 +941,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [wheresryan22/anatomy][anatomy] | Isometric interactive figure-generation Agent Skill, audited geometry + screenshot verification loop (29.3K stars, MIT; `gh api` checked 2026-11-26) |
 | [kajisho5/ffmpeg-skill][ffmpegskill] | FFmpeg video-editing skill and MCP server (14,951 stars, MIT, v4.40.11; README, LICENSE and `gh api` read 2026-12-07) |
 | [Vincentwei1021/video-shotcraft][shotcraft] · [JuneYaooo/rea-video][reavideo] · [lemomo-ai/lemo-opuscar][lemoopuscar] · [nexu-io/opengame][opengame] | Video, film-style and game-making skills (stars, licences, READMEs; `gh api` and LICENSE files read 2026-12-08) |
+| [wrong-nebula/sculta][sculta] · [HKUDS/Game-Anything][gameanything] | 3D modelling engine and learning-game harness (READMEs, LICENSE files and `gh api` read 2026-12-16) |
 | [DeadInternetStudios/100x-engineer-skill][x100] | Long-running build-and-review skill (5,572 stars, MIT; README read 2026-12-08) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
 | [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, jakubkrehel/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
@@ -977,6 +996,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [reavideo]: https://github.com/JuneYaooo/rea-video
 [lemoopuscar]: https://github.com/lemomo-ai/lemo-opuscar
 [opengame]: https://github.com/nexu-io/opengame
+[sculta]: https://github.com/wrong-nebula/sculta
+[gameanything]: https://github.com/HKUDS/Game-Anything
 [x100]: https://github.com/DeadInternetStudios/100x-engineer-skill
 [emil]: https://github.com/emilkowalski/skills
 [krehel]: https://github.com/jakubkrehel/skills

@@ -4,7 +4,7 @@ purpose: Survey of community developer tools that integrate with Claude Code (co
 status: research
 platform_scope: [claude-code, cursor, codex, gemini-cli, opencode, windsurf, zed, antigravity]
 created: 2026-03-13
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 **Details:** Also covers session-workflow enforcement (cc-sessions), session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage).
@@ -484,6 +484,18 @@ runs out. The gateway listens locally and, per its README, speaks the OpenAI Cha
 protocols and translates between them; it can import providers from CC Switch. Evidence level: README-documented. Whether pooling
 a consumer plan across other agents fits each vendor's terms was not checked; verify before relying on it.
 
+## GenOffice (Office files for agents)
+
+[genspark-ai/genoffice][genoffice] (Apache-2.0, 15,138 stars, created 2026-07-31, v0.14.953 on 2026-12-15; `gh api`, read 2026-12-16) is
+Genspark's desktop office suite. It edits real `.docx`, `.xlsx` and `.pptx` files and rewrites only the parts that change. Every
+turn of its own AI can be rolled back, and in documents its edits arrive as tracked changes when that setting is on. A coding agent can use the same engine without opening the
+app, through the `genoffice` command, a skill, or an MCP server with 29 tools. Files stay on your machine, but what the AI works on goes to the model
+provider you choose.
+
+**Limit stated in the README:** text you hide from the AI is hidden only from the app's own AI. The command line and the MCP tools still
+read the whole file, so don't rely on it to keep something from a coding agent. Evidence level: README-documented; nothing was
+installed, and no benchmark or named user was found there.
+
 ## fastsh (Windows agent shell)
 
 [QwinkleTee/fastsh][fastsh] (MIT, 2,184 stars, created 2026-12-06, v1.5.0 on 2026-12-14; `gh api`, read 2026-12-14) is a single Windows executable that stays running as a persistent shell, so an agent's tool calls go to it instead of starting a new PowerShell or Git Bash process each time. It has three MCP tools (`run`, `run_batch`, `session`) and 59 built-in commands (`rg`, `fd`, `jq` and others). `run_batch` sends 10 to 15 independent commands in one call. It targets a known failure mode: a background child holding stdout or stderr open makes the agent wait out a long timeout. The README says fastsh closes those handles after 150 ms; the source (`src/runner_win.rs`) also puts children in a Windows Job Object that is killed on close. Evidence level: shipped, source-read. **Vendor claims, not independently reproduced:** the README's 22-check Windows benchmark (about 48% lower API spend with Claude Code) and its up-to-176x and larger speedups against stock PowerShell 5.1 come from the author's own runs. **Trajectory:** Windows-specific runtime fixes for agent tool loops; the saving comes from fewer shell spawns and fewer model round-trips. Estate follow-up: parked in [qte77/claude-code-plugins#347](https://github.com/qte77/claude-code-plugins/issues/347) until a Windows user of the plugins appears.
@@ -571,6 +583,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 |---|---|
 | [mobile-agent-testers][mat] · [fast-anything][fast-anything] · [shrink-anything][shrink-anything] | Three new Claude Code plugins: README, licence files, `gh api` records and releases (read 2026-11-23; shrink-anything 2026-11-25; licence files re-read 2026-12-04); self-reported claims only |
 | [safe-anything][safe-anything] | Agent and code security scanner: README, MIT `LICENSE`, `gh api` record and release (read 2026-12-04); self-reported claims only |
+| [genspark-ai/genoffice][genoffice] | README, LICENSE file and `gh api` record (read 2026-12-16) |
 | [fastsh][fastsh] · [sleepytoken][sleepytoken] | READMEs, MIT licence files, `gh api` records and releases; fastsh `src/runner_win.rs` (read 2026-12-14); benchmark figures are the authors' own |
 | [RTK repository][rtk-repo] | CLI proxy, hook integration, benchmarks |
 | [rtk-ai/rtk#839][rtk-839] | Independent benchmark findings |
@@ -670,4 +683,5 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [safe-anything]: https://github.com/erkamyaman/safe-anything
 [magpie]: https://github.com/yetone/magpie
 [fastsh]: https://github.com/QwinkleTee/fastsh
+[genoffice]: https://github.com/genspark-ai/genoffice
 [sleepytoken]: https://github.com/erkamyaman/sleepytoken
