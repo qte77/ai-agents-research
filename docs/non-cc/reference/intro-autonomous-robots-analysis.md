@@ -2,7 +2,7 @@
 title: "Introduction to Autonomous Robots (Open Textbook)"
 purpose: Background reading on embodied autonomous agents — mechanics, sensing, planning, and coordination
 created: 2026-06-13
-updated: 2026-06-13
+updated: 2026-12-16
 status: assess
 ---
 
@@ -57,12 +57,37 @@ This is **adjacent / background reading**, not a tool or framework. The connecti
 
 **Verdict:** Useful as a conceptual reference for researchers bridging the robotics and software-agent traditions, or when designing multi-agent coordination schemes that benefit from formal treatment. Not applicable to day-to-day Claude Code or LLM-agent implementation work.
 
+## LLM-driven robot use: Fast-RUA (read 2026-12-16)
+
+The textbook predates LLM agents, so this entry covers one recent paper where the agent loop above is run by a language model.
+[Fast-RUA][fastrua-paper] (arXiv 2612.06021, v1 2026-12-03, v3 2026-12-09) post-trains an open-weight model (Qwen3.8-27B) as a
+"robot-use agent": it writes Python that calls 3D perception tools, so the model skips camera-geometry arithmetic, and it
+answers in short reasoning, with a per-turn decision under one second (authors' claim). The recipe is supervised fine-tuning on
+33,932 decision steps (2,793 trajectories) of concise expert traces from a frontier model (GPT-6 Astra), then reinforcement
+learning (GRPO, binary reward) on LIBERO. The authors report 50.8% zero-shot success on the 120 held-out RoboLab tasks, up from
+20.0% for the base model with the harness (42.1% after fine-tuning alone), and 70% (35 of 50) against 18% (9 of 50) on five
+real Franka tasks with 10 trials each. The paper's 88.76% on LIBERO is a training success rate during RL, not a held-out
+result; keep it apart from the 50.8%. The real-robot checkpoint also saw extra RoboLab trajectories in fine-tuning
+(paper, section 4.4), so "zero-shot" there is weaker than on the simulated test. All numbers are the authors' own, from one lab.
+The [repo][fastrua-repo] is Apache-2.0 (GitHub API, read 2026-12-16) and its README lists released code, checkpoints and
+datasets; the licence of each checkpoint or dataset was not checked.
+
+- **Concept:** distil a frontier model's short traces into a small local model, then use RL to close the gap, and read a
+  headline number by asking whether it is a training curve or a held-out test.
+- **Trajectory:** follows PEAR, an earlier method that also trains open-weight models for robot use with reinforcement
+  learning; per this paper a full PEAR run needs an estimated 30,000 H100-equivalent GPU-hours and its answers take
+  several seconds. The README shows new checkpoints within days of release. Beyond that, unknown.
+
 ## Sources
 
 | Source | Notes |
 |---|---|
 | [GitHub repo — Introduction-to-Autonomous-Robots][gh-repo] | LaTeX source, licence text, README with citation, chapter file list |
 | [Project website — introduction-to-autonomous-robots.github.io][web-book] | Author list, publisher, edition, licensing statement |
+| [Fast-RUA paper (arXiv abs and HTML)][fastrua-paper] | Method, numbers, section 4.4 caveat (read 2026-12-16) |
+| [Fast-RUA repo][fastrua-repo] | Licence and stars via GitHub API, README release list (read 2026-12-16) |
 
 [gh-repo]: https://github.com/Introduction-to-Autonomous-Robots/Introduction-to-Autonomous-Robots
 [web-book]: https://introduction-to-autonomous-robots.github.io/
+[fastrua-paper]: https://arxiv.org/abs/2612.06021
+[fastrua-repo]: https://github.com/roboterax/Fast-RUA
