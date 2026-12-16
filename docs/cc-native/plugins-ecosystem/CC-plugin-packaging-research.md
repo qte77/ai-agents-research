@@ -3,7 +3,7 @@ title: CC Plugin Packaging Research
 source: https://code.claude.com/docs/en/agent-sdk/plugins
 purpose: Evaluate packaging project skills, agents, and rules as a CC Plugin — including migration from repo-local configuration to a plugin-based integration.
 created: 2026-03-07
-updated: 2026-12-11
+updated: 2026-12-16
 status: research
 ---
 
@@ -383,6 +383,9 @@ nearly every entry to a commit SHA ([security][plugin-security]).
 
 ### Organization management, publishing and marketplaces
 
+- **Project plugins need installing (v2.1.349)**: when a project sets up `extraKnownMarketplaces`, an interactive session no longer
+  loads the plugins in its `enabledPlugins` that aren't installed. Install them, or run `/reload-plugins`
+  ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-16).
 - **Admin controls**: the managed-settings keys `extraKnownMarketplaces`, `enabledPlugins` (`false` blocks),
   `strictKnownMarketplaces`, `blockedMarketplaces`, `disableSideloadFlags`, `pluginTrustMessage` and
   `pluginSuggestionMarketplaces`, with a control matrix saying what each cannot do. Seed directories

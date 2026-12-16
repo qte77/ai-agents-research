@@ -3,7 +3,7 @@ title: CC Cloud Sessions (Claude Code on the Web) Analysis
 source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: Analysis of Claude Code cloud execution for parallel baseline collection, remote task offloading, and CI-like autonomous runs.
 created: 2026-03-07
-updated: 2026-12-11
+updated: 2026-12-16
 status: assess
 ---
 
@@ -17,7 +17,7 @@ Run Claude Code tasks on Anthropic-managed cloud VMs via `claude.ai/code` or the
 
 ### Key Mechanics
 
-- **GitHub not required**: `/web-setup` (syncing your local `gh` CLI token) starts a cloud session without installing the Claude GitHub App — the App is needed only for Auto-fix PR monitoring. Non-GitHub repos aren't a hard blocker either: `claude --cloud` auto-bundles and uploads a local repo (any non-GitHub or GitHub-disconnected git repo) when GitHub access isn't configured (force with `CCR_FORCE_BUNDLE=1`), though a bundled session can't push results back without GitHub auth ([source][cc-cloud])
+- **GitHub not required**: `/web-setup` (syncing your local `gh` CLI token; [not an expiring one](CC-web-auth-setup-analysis.md) since v2.1.349) starts a cloud session without installing the Claude GitHub App — the App is needed only for Auto-fix PR monitoring. Non-GitHub repos aren't a hard blocker either: `claude --cloud` auto-bundles and uploads a local repo (any non-GitHub or GitHub-disconnected git repo) when GitHub access isn't configured (force with `CCR_FORCE_BUNDLE=1`), though a bundled session can't push results back without GitHub auth ([source][cc-cloud])
 - **Isolated VMs**: Each session runs in its own Anthropic-managed VM ([source][cc-cloud])
 - **Default image**: Pre-installed Python, Node.js, Ruby, PHP, Java, Go, Rust, C++, PostgreSQL 16, Redis 7.0 ([source][cc-cloud])
 - **Setup scripts**: Bash scripts run before Claude Code launches (install deps, configure tools) ([source][cc-cloud])

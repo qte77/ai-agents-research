@@ -99,7 +99,7 @@ topic PRs, merged one at a time. All nine shipped, and so did N335 (OpenSSF), ad
 v0.40.0 was released the same day, and the owner then added N336 to N339: CNCF, the projects around Jev, sites
 where agents hire people, and a later batch of decision models. N340 to N342 followed the same day. Next free ID: N343.
 
-**Next:** N342, then N339. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
+**Next:** N339. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
 (the GitHub App setup), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
@@ -170,7 +170,7 @@ or on data; their defaults are in
 | N339 | `docs/non-cc/reference/open-decision-models-landscape.md` | Model cards and repositories, found through the community catalogues | Ready |
 | N340 | `docs/cc-native/configuration/`, `docs/cc-native/sandboxing/`; `docs/non-cc/coding-agents/coding-agents-comparison-landscape.md` | <https://code.claude.com/docs/en/hooks>; each agent's docs or source at a release tag | Shipped |
 | N341 | `docs/non-cc/reference/ai-trend-signals-landscape.md` | <https://info.arxiv.org/help/api/user-manual.html> | Shipped |
-| N342 | `docs/cc-native/` | <https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md>; the docs page for each change | Ready |
+| N342 | `docs/cc-native/` | <https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md>; the docs page for each change | Shipped |
 | N273 | `docs/non-cc/infrastructure/cloud-landing-zones-landscape.md`, or a stated reason to route it elsewhere | HashiCorp bulletin HCSEC-2026-64 on `discuss.hashicorp.com` | Read the bulletin's dated updates |
 | N274 | `docs/cc-community/CC-community-tooling-landscape.md` | The bytesofpurpose post on keeping Claude Code session logs, and each tool's repository | `gh api` each repository for stars, license and last push |
 | N276 | `docs/non-cc/context-memory/redis-iris-analysis.md` | Redis blog "Agents Are Software: Introducing the Next Chapter of Redis Iris" (2026-11-03) and the Redis Iris docs | Diff the six capabilities against the doc's sections; product facts from the docs, not the blog |
@@ -369,7 +369,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | N339 | About 31 decision models that the community catalogues list and the corpus lacks (owner 2026-12-16: add as a row). Done when each has an entry or a reason under the pruning rule | agent | Ready |
 | ~~N340~~ | ~~Claude Code settings that decide an unattended run: the question time limit and calls refused after a hook changed one; the same for other coding agents (owner 2026-12-16)~~ | agent | Shipped 2026-12-16 in this PR: entries in the tools, hooks and permissions docs, and a comparison of eight agents |
 | ~~N341~~ | ~~Trend trial: share of new arXiv papers per term, with rules fixed before the count (owner 2026-12-16: run it, must be worth its cost)~~ | agent | Shipped 2026-12-16 in this PR: the trial passed its rules; new section in the trend signals doc, to be rerun by hand once a quarter |
-| N342 | Claude Code 2.1.347 to 2.1.349: changes to behaviour first, then new settings (owner 2026-12-16) | agent | Ready |
+| ~~N342~~ | ~~Claude Code 2.1.347 to 2.1.349: changes to behaviour first, then new settings (owner 2026-12-16)~~ | agent | Shipped 2026-12-16 in this PR |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the GitHub App token (decided 2026-12-13 over `SYNC_PAT`; the workflow change, paperverse#202, merged 2026-12-14; the owner deferred the App setup on 2026-12-14 and again on 2026-12-15, and merges the weekly sync PR by hand until then) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |

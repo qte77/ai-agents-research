@@ -2,7 +2,7 @@
 title: CC Environment Variables Reference
 purpose: Consolidated reference for CLAUDE_CODE_* and related env vars relevant to autonomous agent workflows, including undocumented vars from binary string extraction.
 created: 2026-03-27
-updated: 2026-12-14
+updated: 2026-12-16
 status: adopt
 ---
 
@@ -221,6 +221,19 @@ Changelog entries unless marked "documented" (the [env-vars page][env-vars] on 2
 | `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` (hosted) | (see above) | v2.1.323 changelog: in Anthropic-hosted cloud sessions it stops applying to auto-memory extraction and, in some sessions, to `/btw`; the main conversation still follows it | [changelog][changelog] (2.1.323) |
 | `MCP_SDK_GENERATION` | v2 | Pins the MCP client runtime (`v1` or `v2`; documented). v2.1.323: `v1` now runs the v2 client in a compatibility mode (earlier handshake, relaxed OAuth sign-in checks) because the v1 client is removed | [env-vars][env-vars], [changelog][changelog] (2.1.323) |
 | `ALL_PROXY` | (unset) | v2.1.323: organization settings and policy requests no longer use a proxy set only by `ALL_PROXY` (set `HTTPS_PROXY`). v2.1.325: plugin marketplace and plugin downloads use a CONNECT tunnel when it is the only proxy, so a proxy refusing CONNECT now fails them | [changelog][changelog] (2.1.323, 2.1.325) |
+
+### v2.1.347–349 Additions
+
+Read 2026-12-16.
+
+| Variable | Default | Purpose | Source |
+|---|---|---|---|
+| `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | 64, or 32 with 4 GB of memory or less (changelog, v2.1.349; 20 before). The docs say "at least 20" | How many subagents can run at once in a session before the Agent tool refuses another. Takes a positive whole number, so it can't switch the limit off; sessions with ultracode active are exempt. Available since v2.1.217 | [env-vars][env-vars] |
+| `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` | (unset) | `1` lets `claude -p` restore a damaged `~/.claude.json` from a backup and carry on, where it would otherwise exit with code 1. Changes since that backup are lost. Ignored in a settings file's `env` block. Requires v2.1.348+ | [env-vars][env-vars] |
+| `CLAUDE_CODE_WEB_SEARCH_MODEL` | (unset) | Model that runs web searches and summarizes the results in local sessions: an alias, a full model ID, or `inherit`. A model that `availableModels` blocks is ignored. Requires v2.1.349+ | [env-vars][env-vars] |
+
+`CLAUDE_CONFIG_DIR` changed in v2.1.347: user instructions in `~/.claude` stop loading when it is set. Fix:
+[CC-multi-account-switching-landscape.md](../../cc-community/CC-multi-account-switching-landscape.md#first-party-mechanism-claude_config_dir).
 
 ## Configuration Methods
 

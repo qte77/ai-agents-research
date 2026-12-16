@@ -3,7 +3,7 @@ title: CC Web Setup, Authentication & API Key Usage
 source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: How to set up Claude Code on the web, connect GitHub, authenticate with API keys for non-interactive use, connect remote sessions, and the Claude Console admin surface an org API key touches.
 created: 2026-03-24
-updated: 2026-11-29
+updated: 2026-12-16
 status: assess
 ---
 
@@ -53,7 +53,7 @@ The GitHub App is installed per-repository or org-wide. You choose which repos t
 GitHub can be connected two ways ([source][cc-web]):
 
 1. **Claude GitHub App via OAuth** — browser-based onboarding at `claude.ai/code`, described above.
-2. **`/web-setup`** — run from the terminal. Its first step is authenticating with the GitHub CLI, `gh auth login`, so it can sync your local `gh` token to your Claude account ([source][cc-web-quickstart]).
+2. **`/web-setup`** — run from the terminal. Its first step is authenticating with the GitHub CLI, `gh auth login`, so it can sync your local `gh` token to your Claude account ([source][cc-web-quickstart]). Since v2.1.349 a token that expires, which a cloud session couldn't renew, is no longer uploaded: the command opens the web page for connecting GitHub instead ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-16).
 
 The terminal-initiated cloud-session flow:
 

@@ -142,6 +142,16 @@ CHANGELOG entries ([source](https://github.com/anthropics/claude-code/blob/main/
 - In Cowork cloud sessions a `PostToolUse` hook can no longer replace the answer to `AskUserQuestion` or the plan in `ExitPlanMode`'s result; Claude reads the originals (v2.1.321).
 - A `PreToolUse` "allow" followed by a failing permission check is decided as if no hook had answered (v2.1.323); see [CC-permissions-bypass-analysis](../sandboxing/CC-permissions-bypass-analysis.md).
 
+## Changes in v2.1.347–349
+
+[Changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) entries, read 2026-12-16:
+
+- **`attachments` in `UserPromptSubmit` input (v2.1.348).** The images and documents sent with the prompt, with a file path
+  for each image, so a hook can check what is being sent and not only the text.
+- **Less output after a long `sleep` (v2.1.349).** A command with a long `sleep` now runs, on every provider, and moves to the background
+  at its timeout or when you send a message. A `PostToolUse` hook then gets little or no output from it. `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` avoids
+  that but turns off all background tasks.
+
 ## Applicability
 
 | Use Case | Fit | Rationale |
