@@ -149,7 +149,7 @@ The hillclimb figure's caption says "Figures are illustrative", so no rates are 
 Airbnb practices above (criteria first, traces read by people, failures fed back as cases); what it adds is the
 sign-off side: criteria agreed with risk and compliance, and a bar locked before production testing.
 
-Anthropic also publishes a self-paced [Claude Forward Deployed Engineer learning path][anthropic-fde-path] for builders who work with client teams. The path page lists 11 numbered courses and about 9.5 hours, ending in a pilot plan for a customer use case, and says nine of the courses are shared with its Developer path (read 2026-12-16). Which of these courses, if any, cover evals was not checked.
+Anthropic also publishes a self-paced [Claude Forward Deployed Engineer learning path][anthropic-fde-path] for builders who work with client teams. The path page lists 11 numbered courses and about 9.5 hours, ending in a pilot plan for a customer use case, and says nine of the courses are shared with its Developer path (read 2026-12-16). Which of these courses, if any, cover evals was not checked. Concept: the customer-facing engineering role taught as a course path that ends in a pilot plan. Trajectory: unknown.
 
 ### Offline versus online, and regression sets
 
