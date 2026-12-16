@@ -2,7 +2,7 @@
 title: Agent Identity, Authentication & Personhood Landscape
 purpose: Survey of how agents get identity and authorization, and how human-vs-agent is proven — the "who may act, and how is it proven" layer, distinct from CC-local runtime permissions.
 created: 2026-07-08
-updated: 2026-12-14
+updated: 2026-12-16
 status: assess
 ---
 
@@ -80,6 +80,8 @@ The agent has its own identity, independent of any human.
   [AP2 repo][ap2].
 
 - **auth.md (WorkOS) — agent-initiated sign-up** — an open protocol (MIT-licensed repo `workos/auth.md`, created 2026-05-20, changelog at v0.6.0 dated 2026-06-10; not an IETF standard) in which a service hosts a Markdown file, typically at `/auth.md`, telling agents how to register on a user's behalf. Its `service_auth` path has the agent submit the user's email, after which the service confirms the human out of band with a claim ceremony that borrows its shape from RFC 8628 device authorization (link plus user code), and then issues the agent its own credentials; where an agent provider supports ID-JAG assertions (the grant Okta XAA above builds on), the service can accept those instead ([repo][authmd-repo], [site][authmd-site]; read 2026-12-13). Fly.io documents adopting it (changelog dated 2026-11-23): the agent registers with the user's email, the human confirms and enters a code, and the agent gets its own Fly.io and Sprites credentials that last 24 hours and renew for up to 30 days, scoped to the personal organization without member or billing changes; confirming creates an account if none exists ([Fly.io changelog][authmd-fly], [fly.io/auth.md][authmd-fly-file]; read 2026-12-13). The Fly.io blog gives only the 24-hour figure ([blog][fly-door]). Evidence level: spec and vendor adoption documented; other adopters not checked.
+
+  WorkOS pairs the protocol with a hosted product, **Agent Auth** (AuthKit): an *agent blueprint* sets what an agent may do (who may invoke it, which permissions and connectors, how long access lasts), an *agent instance* is a blueprint made anonymous or bound to an organization or user, and an *agent session* is the revocable unit that issues refresh and short-lived access tokens. For a user-delegated agent the effective permissions are the overlap of the user's and the blueprint's. Availability per the docs (read 2026-12-16): Agent Blueprints (the harness-tools flow, for first-party agents) are early access; the auth.md free-form-chat flow (third-party agents) and the MCP connector flow are generally available. The changelog (dated 2026-09-02) says sessions can be revoked instantly, which is a vendor claim. This page does not describe audit logging, and its link list shows no logging page, but the docs navigation was not browsed in full ([docs][workos-agent-auth], [changelog][workos-agent-auth-cl]). Concept: the template is the permission ceiling and the session is the unit you revoke. Trajectory: the sign-up protocol (May to June 2026) came first, the identity product followed in September 2026; direction beyond that is unknown.
 
 **Design lens: authorization when agents fan out.** A practitioner post by Johnny Watson (LinkedIn, 2026-11-10; opinion, no product named) argues that gateway-style governance (policy proxies, MCP gateways) assumes linear chains. Once a step fans out into parallel branches that act (update records, send messages, move money), every branch waits on one central service. The post names four costs: shared fate when that service slows or fails, bursts that size it for everyone's peak, tail latency at the join, and organisation or cloud boundaries with no shared gateway. Its example: if 1 in 100 governed calls times out, a run with 100 of them hits at least one 63% of the time (1 − 0.99¹⁰⁰ ≈ 0.63, which checks out). The proposed inversion: define policy centrally, let bounded authority travel with each branch and be verified locally at the consequential boundary, send evidence back off the critical path, and keep a central stop. It also names the costs this incurs: revocation within a bounded window, global limits such as a spend cap split across branches, and staged policy rollouts ([post][watson-fanout]). This is an argument, not a measured result; it fits the token-binding direction of the specs above (MCP's per-server tokens, Okta XAA's revocable delegation, AP2's signed mandates), which make authority portable and checkable at the edge.
 
@@ -207,6 +209,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Cloudflare Web Bot Auth][webbotauth] · [pay-per-crawl][paypercrawl] | Signed agents; 402+auth fusion |
 | [Visa TAP release][visa-tap-release] · [overview][visa-tap-overview] · [repo][visa-tap-repo] | Visa's RFC 9421 signed-agent protocol (verified 2026-10-22) |
 | [Claude connector submission][claude-connector-submission] | Directory OAuth and tool-annotation requirements (checked 2026-10-24) |
+| [WorkOS Agent Auth docs][workos-agent-auth] · [changelog][workos-agent-auth-cl] | Agent blueprints, instances, revocable sessions; blueprints early access (read 2026-12-16) |
 | [auth.md repo][authmd-repo] · [site][authmd-site] | WorkOS agent-registration protocol: MIT, v0.6.0 changelog (read 2026-12-13) |
 | [Fly.io auth.md changelog][authmd-fly] · [fly.io/auth.md][authmd-fly-file] · [blog][fly-door] | Fly.io adoption: flow, credential lifetime, scope (read 2026-12-13) |
 | [GitGuardian State of Secrets Sprawl 2026][gg] | MCP-config secret counts, scope as GitGuardian words it (blog post, read 2026-12-14) |
@@ -234,6 +237,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [paypercrawl]: https://blog.cloudflare.com/introducing-pay-per-crawl/
 [authmd-repo]: https://github.com/workos/auth.md
 [authmd-site]: https://workos.com/auth-md
+[workos-agent-auth]: https://workos.com/docs/agent-auth
+[workos-agent-auth-cl]: https://workos.com/changelog/agent-auth
 [authmd-fly]: https://fly.io/changelog/agent-accounts-auth-md/
 [authmd-fly-file]: https://fly.io/auth.md
 [fly-door]: https://fly.io/blog/holding-the-door-for-agents/
