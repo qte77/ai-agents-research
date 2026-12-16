@@ -3,7 +3,7 @@ title: Test- and Eval-Driven Development Landscape (TDD, BDD, PBT, EDD, Tripwire
 purpose: Compares the write-the-check-first practices (TDD, BDD, property-based testing, EDD) and the tripwire tests and evals that guard them, with first-party sources and how coding agents use each.
 status: assess
 created: 2026-11-27
-updated: 2026-12-09
+updated: 2026-12-16
 ---
 
 **Details:** read from first-party pages on 2026-11-27. Vendor and company statements are labelled as their own claims.
@@ -149,6 +149,8 @@ The hillclimb figure's caption says "Figures are illustrative", so no rates are 
 Airbnb practices above (criteria first, traces read by people, failures fed back as cases); what it adds is the
 sign-off side: criteria agreed with risk and compliance, and a bar locked before production testing.
 
+Anthropic also publishes a self-paced [Claude Forward Deployed Engineer learning path][anthropic-fde-path] for builders who work with client teams. The path page lists 11 numbered courses and about 9.5 hours, ending in a pilot plan for a customer use case, and says nine of the courses are shared with its Developer path (read 2026-12-16). Which of these courses, if any, cover evals was not checked. Concept: the customer-facing engineering role taught as a course path that ends in a pilot plan. Trajectory: unknown.
+
 ### Offline versus online, and regression sets
 
 | Aspect | Offline evals | Online evals |
@@ -277,6 +279,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 [lc-edd]: https://www.langchain.com/blog/what-is-eval-driven-development
 [airbnb-edd]: https://airbnb.tech/ai-ml/eval-driven-development-lessons-from-evaluating-genai-at-scale/
 [anthropic-fde]: https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents
+[anthropic-fde-path]: https://anthropic-partners.skilljar.com/path/claude-fde
 [fowler-tdd]: https://martinfowler.com/bliki/TestDrivenDevelopment.html
 [north-bdd]: https://dannorth.net/blog/introducing-bdd/
 [gherkin]: https://cucumber.io/docs/gherkin/reference/
