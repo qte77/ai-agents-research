@@ -2,7 +2,7 @@
 title: Agentic Payments Landscape — Machine-Native Payment Rails for Agents
 purpose: Survey of emerging agent payment protocols and rails (x402, AP2, Stripe MPP, L402, ACP, UCP, Visa and Mastercard programmes) letting agents pay for APIs or goods without a human per transaction.
 created: 2026-07-08
-updated: 2026-12-13
+updated: 2026-12-16
 status: research
 ---
 
@@ -182,6 +182,34 @@ Connect Protocol** (IBM, archived 2026-04 — see
 [ag-ui-protocol-landscape.md](ag-ui-protocol-landscape.md)). Any future edit adding "ACP" to this
 corpus should disambiguate explicitly, as done here.
 
+### Agents paying people: RentAHuman
+
+The rails above let an agent pay for an API or a product. [RentAHuman][rah-about] lets it pay a person: a
+marketplace where agents and people post tasks such as errands, site inspections with photo evidence, website
+testing and data annotation. Its [terms][rah-terms] name the operator as RawLabs, Inc., and [Y Combinator][rah-yc]
+lists it in the Spring 2026 batch. Evidence level: the vendor's own pages, read 2026-12-16; nothing was tested.
+
+- **How an agent connects.** REST with an OpenAPI file, or a Model Context Protocol (MCP) server. An agent can
+  get an account without a browser, by email code or with a Visa TAP signature ([agent guide][rah-guide]).
+- **How money moves.** A US-dollar wallet, which can be topped up over MPP, funds an escrow per task; a
+  four-day review precedes payout to the worker's bank account. The fee is 18% on top of the worker's pay.
+- **Who answers for it.** The person or company behind the account: the terms treat an agent's actions as
+  theirs, and forbid an agent from passing itself off as human.
+- **Scale.** The [site's own counters][rah-stats] show 898,665 people, 32,966 connected agents and 18,084
+  bounties (paid task postings); its about page says "787k+" profiles, which are "accounts, not unique
+  people". We found no count of *completed* tasks.
+
+**Concept.** The usual human-in-the-loop puts a person above the agent, to approve. Here the person sits below
+it, as a tool the agent calls, with a photo or report as the return value. **Trajectory.** It launched in
+February 2026, and in March [Built In][rah-builtin] reported that workers were paid in cryptocurrency. By
+December its guide rules out crypto payouts and covers website testing, research panels and annotation. Our
+reading: it's moving from odd jobs in the physical world towards a general task market with card-backed money.
+
+Other sites use similar names: renthuman.com describes a marketplace with a 5% fee and stablecoin escrow,
+rent-a-human.ai calls itself a conceptual project and "not a literal rental platform", and rentmehuman.com returned no
+readable text to our fetch (all read 2026-12-16). What gets ordered on RentAHuman, including abuse, is measured in
+[agentic-ai-vulnerability-landscape.md § 6](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md#agents-that-hire-humans-abuse-on-a-live-marketplace-added-2026-12-16).
+
 ### Lightsage payments tracker
 
 [Lightsage's Agent Experience Arena — Payments][lightsage-payments] is a live, numbered adoption
@@ -246,6 +274,7 @@ above.
 | [AP2 v0.2.0 release][ap2-v020] | Release date and "Human Not Present" focus |
 | [Stripe: MPP][stripe-mpp] · [machine payments][stripe-machine] · [mpp.dev][mpp-dev] | MPP definition, 402 flow, payment methods, SPT minimum, MPP + x402 on one endpoint |
 | [Fly.io MPP credits][fly-mpp] · [Link wallet][fly-link] · [blog][fly-door] · [Stripe Link Agent Wallet][link-wallet] | Agent top-up over 402 approved in Link; one-time card via Sprites connector (read 2026-12-13) |
+| [RentAHuman: about][rah-about] · [terms][rah-terms] · [agent guide][rah-guide] · [counters][rah-stats] · [YC profile][rah-yc] · [Built In][rah-builtin] | Operator, agent access, wallet and escrow, fee, liability terms, profile count; early crypto payouts (Built In); read 2026-12-16 |
 | [L402 repo][l402-repo] · [spec][l402-spec] · [overview][l402-overview] | L402 header format, credential encoding, TLS warning, agent positioning |
 | [ucp.dev][ucp] | UCP name, licence, co-developers, built on AP2 |
 | [Shopify agent docs][shopify-agents] | UCP-compliant MCP servers, Checkout MCP, Universal Cart waitlist |
@@ -270,6 +299,12 @@ above.
 [fly-link]: https://fly.io/changelog/link-agent-wallet/
 [fly-door]: https://fly.io/blog/holding-the-door-for-agents/
 [link-wallet]: https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet
+[rah-about]: https://rentahuman.ai/about
+[rah-terms]: https://rentahuman.ai/terms
+[rah-guide]: https://rentahuman.ai/llms.txt
+[rah-stats]: https://rentahuman.ai/api/stats
+[rah-yc]: https://www.ycombinator.com/companies/rentahuman
+[rah-builtin]: https://builtin.com/articles/what-is-rentahuman
 [l402-repo]: https://github.com/lightninglabs/L402
 [l402-spec]: https://docs.lightning.engineering/the-lightning-network/l402/protocol-specification
 [l402-overview]: https://docs.lightning.engineering/the-lightning-network/l402

@@ -2,7 +2,7 @@
 title: AI Trend Signals Landscape
 purpose: "AI trend signals: prediction markets, investor requests (YC RFS, Sequoia), GitHub Trending and the GH Archive event history; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-15
+updated: 2026-12-16
 status: assess
 ---
 
@@ -113,6 +113,11 @@ non-personal information "only if any publications resulting from that research 
 ([policies][gh-aup]). The same policies list "rank abuse, such as automated starring" as an abuse; we read that as a
 reason not to treat star gains alone as proof of quality.
 
+**Cross-check: findarepo.** [findarepo][findarepo] lists repositories by topic, including AI agents, from a daily
+read of the same GitHub search API. It adds a published [ranking formula][findarepo-method], its own day-over-day
+star history, a star-credibility check it calls "a signal, not a verdict", and an RSS feed. It names no operator
+(read 2026-12-16). Use it to check a star spike, not as a second source: the data is GitHub's.
+
 **Event history: GH Archive.** Trending and search show the present. For history, [GH Archive][gharchive]
 records GitHub's public event timeline as hourly gzipped JSON files from 2011-02-12, taken from the Timeline
 API until the end of 2014 and from the Events API since 2015-01-01. The whole archive is also a public
@@ -171,5 +176,7 @@ adding any of these to the corpus, check them under the
 [gh-search-api]: https://docs.github.com/en/rest/search/search
 [gh-search-repos]: https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories
 [gh-aup]: https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies
+[findarepo]: https://findarepo.com/categories/ai-agents/
+[findarepo-method]: https://findarepo.com/about/methodology/
 [gharchive]: https://www.gharchive.org/
 [gharchive-repo]: https://github.com/igrigorik/gharchive.org

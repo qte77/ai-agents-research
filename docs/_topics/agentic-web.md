@@ -49,6 +49,7 @@ sites identify, admit and charge agents. Pointers only; see [the hub index](READ
 | [ai-crawlers-discoverability-landscape.md § Publisher-side controls (Cloudflare)](../non-cc/infrastructure/ai-crawlers-discoverability-landscape.md#publisher-side-controls-cloudflare) | Publisher-side crawler controls | non-cc |
 | [agentic-payments-landscape.md § The standards](../non-cc/protocols/agentic-payments-landscape.md#the-standards) | x402, AP2, MPP, L402, UCP, card networks, merchant feeds | non-cc |
 | [agentic-payments-landscape.md § Example: Fly.io credit top-up (MPP over 402, approved in Link)](../non-cc/protocols/agentic-payments-landscape.md#example-flyio-credit-top-up-mpp-over-402-approved-in-link) | An agent tops up cloud credit over MPP and HTTP 402, the human approving in Link; Sprites' Link connector | non-cc |
+| [agentic-payments-landscape.md § Agents paying people: RentAHuman](../non-cc/protocols/agentic-payments-landscape.md#agents-paying-people-rentahuman) | A person as a tool an agent calls: escrow, fee, who is liable, trajectory | non-cc |
 | [CC-llms-txt-analysis.md § Specification (llmstxt.org)](../cc-native/context-memory/CC-llms-txt-analysis.md#specification-llmstxtorg) | The llms.txt spec | cc-native |
 | [corsair-analysis.md](../non-cc/infrastructure/corsair-analysis.md) | Corsair: managed OAuth and a unified API layer for agents | non-cc |
 
