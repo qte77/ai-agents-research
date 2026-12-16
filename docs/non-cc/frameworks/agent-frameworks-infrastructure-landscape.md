@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 Catalog of agent frameworks and supporting infrastructure beyond Claude Code. Restored from `docs/archive/landscape-agent-frameworks-infrastructure.md` (archived 2026-04-23), distilled to durable facts and first-party links; project-specific integration boilerplate was dropped. Tool/version facts are a **February–March 2026 snapshot** unless noted — verify before relying. Where a tool already has a dedicated analysis in `docs/non-cc/`, it is cross-linked rather than duplicated.
@@ -368,6 +368,17 @@ Six patterns, roughly cheapest to costliest. They stack: a common production sha
 | GraphRAG | An LLM derives an entity knowledge graph (KG) from the documents and pregenerates summaries of closely related entity groups ("communities"); at query time each summary yields a partial answer and the partials are merged. | Corpus-wide "global" questions; the authors report gains in answer comprehensiveness and diversity over a conventional RAG baseline on datasets around 1M tokens (authors' claim) | LLM-driven index build (compute-heavy); evidence against vector RAG is mixed, see [GraphRAG vs vector RAG](#graphrag-vs-vector-rag-and-kg-construction-evidence) | [Edge et al. 2024][graphrag-paper] |
 | HybridRAG | Knowledge-graph retrieval combined with vector retrieval: context comes from both a vector database and a knowledge graph. Not the same as hybrid search above, which fuses lexical (BM25) and vector lists over one corpus. | Documents with domain terminology and complex formats; the authors tested financial earnings-call transcripts (authors' claim) | Builds and maintains a graph beside the vector index (inference); one domain and dataset tested, no independent reproduction named in the abstract (read 2026-11-27) | [Sarmah et al. 2024][hybridrag-paper] |
 | Agentic / iterative retrieval | An agent decides when and what to retrieve, reflects on the hits and retries. Self-RAG, for one, trains a model to decide when to retrieve and to critique passages with reflection tokens. | Multi-hop or ambiguous questions where one retrieval round fails (inference) | Several LLM calls and more latency per question; harder to evaluate (inference) | [Singh et al. 2025][agentic-rag-survey]; [Self-RAG][self-rag] |
+
+### Chunking before indexing
+
+Plain RAG and hybrid search both start from chunks, so the splitter is a choice worth testing. The four common families, with what the cited sources say (read 2026-12-16):
+
+- **Fixed size** (by characters or tokens, optional overlap): simplest and cheapest; LangChain lists [token and character splitters][lc-split] as its length-based type.
+- **Recursive**: tries paragraph, then sentence, then word boundaries until a piece fits ([LangChain docs][lc-split]). In the [Chroma report][chroma-chunk] (July 2024), the recursive splitter beat the token splitter at 400 tokens or fewer with no overlap.
+- **Structure-aware**: follows Markdown headers, JSON, HTML or code syntax ([LangChain][lc-split]; [LlamaIndex node parsers][li-parsers], which also offer a hierarchical parser with parent links). No comparison study of these was looked for beyond the two below.
+- **Semantic**: breaks where embedding similarity between neighbouring sentences changes ([LlamaIndex][li-parsers]). [Qu et al. 2024][qu-chunk] test it against fixed-size chunking on three retrieval tasks and conclude its extra compute is not justified by consistent gains. Chroma's own results were mixed: its LLM-based chunker had the best recall, at a runtime it did not measure.
+
+What to judge by: retrieval metrics (recall, precision) and answer quality on questions from your own corpus, plus indexing cost, with the embedding model held fixed, because Chroma saw results shift with it. Neither study names a universal winner. Chroma's caveats: about 470 synthetic queries over five corpora. Where code is the corpus, see the AST-aware chunking noted in [on-device semantic search](../context-memory/on-device-semantic-search-landscape.md), and [Cline's argument against chunked indexes](../../cc-community/CC-code-tooling-landscape.md).
 
 ### Document parsing for ingestion
 
@@ -924,3 +935,7 @@ DeepLearning.AI guardrails course (§8), read 2026-12-12:
 [selfevo-paper]: https://arxiv.org/abs/2611.39847
 [dlai-guardrails-capture]: https://web.archive.org/web/20261212163325/https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails
 [praisonai-gh]: https://github.com/MervinPraison/PraisonAI
+[lc-split]: https://docs.langchain.com/oss/python/integrations/splitters/index
+[li-parsers]: https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/modules/
+[chroma-chunk]: https://www.trychroma.com/research/evaluating-chunking
+[qu-chunk]: https://arxiv.org/abs/2410.13070
