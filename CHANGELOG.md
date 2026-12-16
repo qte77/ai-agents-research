@@ -13,6 +13,60 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.40.0] - 2026-12-16
+
+### Added
+
+- LLM routers and gateways landscape: free-claude-code (a local proxy that points coding-agent harnesses at other providers, with Anthropic's support statement beside it) and llmfit (sizing self-hosted models to the hardware); pointer from CC model and provider configuration (N321).
+
+- World models landscape: adjacent section on contact-audio sensing for robot learning (See, Hear, and Feel; Hearing Touch; ManiWAV; SonicSense), with concept, trajectory and a note on the company named in the lead (N323).
+
+- **Twelve papers from the week-50 arXiv triage**: ToolHammer, Collusion Is a Game, TOAST and
+  CyberPlayground in the agentic-AI vulnerability landscape; PreMortem, failure-centric trajectory
+  metrics, EvidenceQuest and Search-Engine Bench in the evaluation-metrics landscape; RSI-Exam,
+  RSI-Compass and SearchEvo in the recursive self-improvement doc; a Jev-gated planner in the Jev
+  analysis (N325).
+
+- **Computer-use landscape and robots doc**: OpenAI Skydive (vendor-labelled speed and limit figures), a one-row DeepSeek V4.1-Flash-1214 entry, and the Fast-RUA robot-use paper, with its 50.8% held-out and 88.76% training numbers kept apart. (N327)
+
+- **Identity and governance**: WorkOS Agent Auth (blueprints, instances, revocable sessions; early access per its changelog, with two connection flows already generally available) in the identity landscape; Federal Reserve SR 26-2 (agentic AI out of scope) and one UK ATRS enforcement case in the governance analysis.
+
+- **KV-cache serving landscape**: a table of which bottleneck eight more papers each remove, and a worked KV-size and compute-to-memory ridge note (computed here). (N329)
+
+- **Multi-agent cost**: CAMEL framework paper (authors' own GAIA results and its limitations) in the orchestrators landscape; Anthropic's 3-10x token-cost statement in the workflow-frameworks landscape, cross-linked.
+
+- **Microsoft agent stack**: the Foundry plugin in the GitHub Copilot app (GA, with its preview parts) and two Azure architecture sources (one author's blog post and an Architecture Center guide) on agent autonomy versus authority and the gateway as the only route. (N331)
+
+- **Knowledge, memory and retrieval additions**: Neo4j's knowledge layer and ontology spec in the Ontology Anything analysis, a Yugabyte Meko entry in the memory-tooling landscape, a chunking subsection in the RAG section, and Apify Server Actors in the scraping landscape (N332).
+
+- **Agents that act on or learn from traces**: Sentry Seer Agent (GA per its launch post; its docs page still says open beta) and a note on TimescaleDB Enterprise in the observability analysis, and Habit (human corrections as RL training data) in the evaluation-metrics landscape (N333).
+
+- **Small entries**: Gemini Spark line (Antigravity analysis), Anthropic Forward Deployed Engineer learning path line (test and eval landscape), and a full Archify entry in the code-tooling landscape.
+
+- **OpenSSF** in the agent code-analysis landscape: Scorecard and its experimental MCP server, two AI guides, SAFE-MCP, OSS-CRS, model signing and two survey results; the release evidence stack in the software-factory landscape now names the successors of the two archived SLSA tools (N335).
+
+### Changed
+
+- `kalshi-watch` no longer reads three off-topic series that carry the `AI` tag: Waymo new city, a robotaxi-area series and Tesla Optimus sale. The report header names them (N280).
+
+- AI trend signals: a table of Kalshi series families and what each settles on replaces the 2026-12-04 price snapshot, with cautions on reading the weekly report (N280).
+
+- `kalshi-watch` lists a market whose stored price was 0 and now has a value under "Probable first trades", no longer as a price move (N324).
+
+- `AGENTS.md` is the only agent instruction file: the `CLAUDE.md` file that imported it is removed. Claude Code
+  loads `AGENTS.md` by itself from 2.1.277 on, and from 2.1.281 on in sessions with telemetry off
+
+### Fixed
+
+- **Computer-use landscape**: the Apple job listing link is dead, so it now points to a dated archive
+  copy. The copy confirms the listing's wording at source; the role was withdrawn the same day,
+  2026-11-20. (#865)
+
+- **Corrections**: Claude Code reads `AGENTS.md` on Bedrock, Vertex AI, Foundry, LLM gateways and with
+  telemetry disabled only since v2.1.281, not v2.1.277; Fast-RUA's 50.8% is a RoboLab zero-shot result and its
+  88.76% a LIBERO training figure; the OpenTelemetry agent-span and MCP links follow the upstream page split
+  (N326).
+
 ## [0.39.0] - 2026-12-14
 
 ### Added
