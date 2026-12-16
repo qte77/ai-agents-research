@@ -393,14 +393,14 @@ stage, the first of OpenSSF's stages. Everything below was read on 2026-12-16; s
 | [Scorecard][scorecard] | Scores a repository's security practices. Each check gives 0 to 10, and the aggregate weights them by risk (critical 10, high 7.5, medium 5, low 2.5). Runs as a CLI, a GitHub Action or a REST API over a weekly scan that the README puts at more than 1.3 million repositories | Apache-2.0, 5,931 stars, v5.7.0 (2026-11-19). The README says its checks are heuristics with false positives and negatives, and that the aggregate says nothing about individual behaviours. None of its probes looks at agent files, MCP servers or AI-written commits (probe folder listing) |
 | [Scorecard MCP server][scorecard-mcp] | `scorecard mcp` gives an assistant five read-only tools: a repository's score, one check's result, a comparison, the check list and an explanation | Experimental, new in v5.7.0. Reads published results only and cannot start a scan; weekly-scan results leave out some checks |
 | [Guide for AI code assistant instructions][ossf-instr] | What to put in instruction files (Claude, Copilot, Cline, Cursor, Kiro) so that assistants write safer code | Dated 2025-08-01; calls its advice expert opinion plus literature. It reports experiments in which "act as a security expert" prompts did not help. Its text mentions neither agents, skills nor MCP |
-| [Guide to finding and fixing vulnerabilities with AI][ossf-find] | Separate finding from validating, run the model more than once, sandbox it behind a human gate, and never merge its patch without tests and review | Announced 2026-10-20; also a free course, LFD126 |
-| [SAFE-MCP][safe-mcp] | Catalogue of attack techniques against agents and MCP, aligned with MITRE ATT&CK | Its README counts 78 active techniques under 14 tactics; the working group's "80+" fits only the 86 registered IDs, 8 of them deprecated. 370 stars, hosted outside the OpenSSF organisation, last push 2026-09-03 |
+| [Guide to finding and fixing vulnerabilities with AI][ossf-find] | Separate finding from validating, run the model more than once, sandbox it behind a human gate, and never merge its patch without tests and review | Announced 2026-10-20; a [free course, LFD126][lfd126], followed on 2026-11-24 |
+| [SAFE-MCP][safe-mcp] (repo now `saf-mcp`) | Catalogue of attack techniques against agents and MCP, linked to MITRE ATT&CK where its authors find that defensible; the README says the mappings do not establish compliance | Its README counts 78 active techniques under 14 tactics; the working group's "80+" fits only the 86 registered IDs, 8 of them deprecated. 370 stars, last push 2026-09-03; an OpenSSF interest group whose repo sits in its own GitHub organisation |
 | [OSS-CRS][oss-crs] | Runs LLM-based bug-finding and bug-fixing systems, alone or together, with a CPU and LLM budget for each | MIT, 238 stars; targets must be in OSS-Fuzz format |
 | [Model signing (OMS)][oms] | Specification for a detached signature file shipped with a model, using bare keys, certificates or Sigstore | Specification and test files only; the repo points to [sigstore/model-transparency][model-transparency] as an example implementation. A valid signature shows who signed and that nothing changed, not that the model is safe |
 
 **What its surveys add.** Two Linux Foundation reports that OpenSSF supported put numbers on the review gap. In the
 [security survey][ossf-sec-survey] (308 respondents, summer 2026), 60% said AI coding tools had increased their external
-dependencies, and 58% said they ship code faster than security review can keep up. In the [open-source survey][ossf-slop],
+dependencies, and 58% said they ship code faster than security review can keep up. In the [open-source survey][ossf-slop] (main sponsor Red Hat),
 respondents estimated that 25% of incoming pull requests are low-quality "AI slop" (31% in large projects), while 35% of
 projects have a formal policy permitting generative AI. These are self-reported answers, read here in OpenSSF's summaries and not in
 the full reports; the security summary was written by the CEO of one of its sponsors, ActiveState.
@@ -482,7 +482,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [scorecard-570]: https://github.com/ossf/scorecard/releases/tag/v5.7.0
 [ossf-instr]: https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions.html
 [ossf-find]: https://openssf.org/blog/2026/10/20/new-openssf-guide-finding-and-fixing-vulnerabilities-using-ai/
-[safe-mcp]: https://github.com/safe-agentic-framework/safe-mcp
+[lfd126]: https://openssf.org/blog/2026/11/24/just-launched-finding-and-fixing-vulnerabilities-using-ai-lfd126/
+[safe-mcp]: https://github.com/secure-agentic-framework/saf-mcp
 [oss-crs]: https://github.com/ossf/oss-crs
 [oms]: https://github.com/ossf/model-signing-spec
 [model-transparency]: https://github.com/sigstore/model-transparency
