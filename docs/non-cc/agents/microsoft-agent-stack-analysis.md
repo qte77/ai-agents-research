@@ -369,7 +369,7 @@ Workflow agents are not among the listed types (the preview workflow designer is
 Two Microsoft pages, an engineer's blog post and an Azure Architecture Center guide, advise on agent systems; neither
 is a shipped product.
 
-- **"Swap the agent, keep the decision"** ([Azure Architecture Blog][swap-agent], published 2026-11-29, one Microsoft
+- **"Swap the agent, keep the decision"** ([Azure Architecture Blog][swap-agent], published 2026-11-30, one Microsoft
   author's proposal): the contract for a business capability, not the agent, is the unit of design and replacement.
   The agent decides how to do the task; the business side decides what may happen and executes the transaction. A
   policy decision point answers allow, escalate or deny on each consequential action, so what an agent may propose
