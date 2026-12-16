@@ -3,7 +3,7 @@ title: Google Antigravity Analysis
 source: https://antigravity.google/
 purpose: Analysis of Google Antigravity as an agent-first IDE and agentic development platform announced at Google I/O 2026.
 created: 2026-06-16
-updated: 2026-12-13
+updated: 2026-12-16
 status: assess
 ---
 
@@ -67,6 +67,8 @@ Documented at antigravity.google; the pages carry no dates except the blog post.
 
 The Gemini model names in [How It Works](#how-it-works) predate Neon and were not rechecked. The I/O blog already lists scheduled background tasks; Automations are the documented remote form. `/goal` is covered in [Goal Loop](#goal-loop).
 
+**Gemini Spark (consumer, announced 2026-05-19).** Google's I/O post describes Gemini Spark as a 24/7 cloud-hosted personal agent in the Gemini app that runs on Gemini 3.5 and the Antigravity harness ([Gemini app post][gemini-spark-blog]; read 2026-12-16). It is a consumer product, not a developer tool or part of the Google Cloud agent platform, and this page does not check its later rollout, naming or availability.
+
 ## Adoption Decision
 
 **Assess** — Antigravity was in public preview at the last first-party check, and pricing finalisation is unverified. The multi-agent orchestration, artifact-first workflow, and Browser Subagent are meaningfully differentiated from single-agent IDEs. However, several factors warrant caution:
@@ -104,6 +106,7 @@ execution loop ([hooks][goal-ag-hooks]).
 
 | Source | Content |
 |---|---|
+| [Gemini app post (Spark)][gemini-spark-blog] | Spark announcement, runs on the Antigravity harness (read 2026-12-16) |
 | [Google I/O 2026 developer highlights][io-2026-blog] | Official announcement, feature list, SDK and CLI details |
 | [Google Codelabs — Getting Started with Antigravity][codelabs-getting-started] | Platform architecture, MCP, skills, permissions model |
 | [Wikipedia — Google Antigravity][wiki] | Version history, license, platform support, model support |
@@ -115,6 +118,7 @@ execution loop ([hooks][goal-ag-hooks]).
 | [Remote agents][ag-remote], [`/learn`][ag-learn], [Gemini 4 Neon post][ag-neon] | `/swarm`, Automations, remote and cloud browser agents, `/learn`, Neon and Orchestrator (read 2026-12-13) |
 | [antigravity.google][antigravity] | Official product page (minimal content; JavaScript-rendered, 2026-06-16) |
 
+[gemini-spark-blog]: https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/
 [io-2026-blog]: https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/
 [codelabs-getting-started]: https://codelabs.developers.google.com/getting-started-google-antigravity
 [wiki]: https://en.wikipedia.org/wiki/Google_Antigravity

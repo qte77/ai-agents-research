@@ -3,7 +3,7 @@ title: CC Code-Analysis Tooling Landscape
 purpose: Code-understanding tools that integrate with Claude Code (knowledge graphs, semantic LSP, structural search, repo packers) and cross-harness evidence on grep vs. semantic search.
 status: research
 created: 2026-06-14
-updated: 2026-12-14
+updated: 2026-12-16
 ---
 
 Code-analysis and code-context tools for Claude Code: knowledge-graph builders, live-LSP semantic toolkits, structural search/rewrite, and one-shot repository packers. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). They split along **precompute-a-graph** (Graphify, AxiomCode Graph, Graphicle, Code-Review-Graph, codebase-memory-mcp) vs. **live-LSP** (Serena) vs. **on-demand structural search** (ast-grep MCP) vs. **trigram-indexed text search** (tgrep) vs. **local hybrid lexical+semantic search** (zg, XERJ) vs. **embedded semantic search** (cocoindex-code) vs. **one-shot export** (Repomix, code2prompt).
@@ -427,7 +427,17 @@ Rust CLI that renders a codebase into a single prompt with a source tree, Handle
 
 A different category from the graph/LSP/search/packer tools above: Floorplan asks Claude Code or Codex to read a codebase and draw an **interactive, zoomable visual map** — parts, files and web requests, each given a plain-English name, with every connection shown, including requests that cross from a frontend repo to a backend repo. It runs locally, updates incrementally (re-reading only what changed), and exports a map as one self-contained HTML file. Two features go beyond mapping: a **Health check** that flags classic AI-assisted-app mistakes (secrets committed to code, open Supabase tables, permissive Firebase rules, fakeable Stripe webhooks, sign-in-less endpoints) with a ready-to-paste fix per finding, and a **Recent work** view that highlights exactly which map nodes the agent's last changes touched and why. It can also draw a **blueprint** — the same map shape, dashed to mark it as a plan — from a PRD or spec for work not yet built.
 
-The project's own README distinguishes itself from two similar tools it names directly: [Archify][archify] (any of 10 diagram types, including non-code processes, for Claude Code/Codex/Cursor/OpenCode) and [Understand Anything][understand-anything] (a full code knowledge graph down to functions, for Claude Code/Codex/Cursor/Copilot/Gemini CLI) — Floorplan's own framing is "understand and check an app you own" versus "draw a diagram" (Archify) or "study a large codebase function by function" (Understand Anything); it positions itself as complementary to both rather than a replacement. **Caveat**: at two weeks old (created 2026-10-27) this is an early-stage project with no independent review found.
+The project's own README distinguishes itself from two similar tools it names directly: [Archify](#archify-tt-a1i) (any of 10 diagram types, including non-code processes, for Claude Code/Codex/Cursor/OpenCode) and [Understand Anything][understand-anything] (a full code knowledge graph down to functions, for Claude Code/Codex/Cursor/Copilot/Gemini CLI) — Floorplan's own framing is "understand and check an app you own" versus "draw a diagram" (Archify) or "study a large codebase function by function" (Understand Anything); it positions itself as complementary to both rather than a replacement. **Caveat**: at two weeks old (created 2026-10-27) this is an early-stage project with no independent review found.
+
+## Archify (tt-a1i)
+
+**Repo**: [tt-a1i/archify][archify] | **Stars**: 111,346★/7,648 forks (`gh api`, read 2026-12-16) | **License**: Apache-2.0, with a historical MIT file (see below) | **Version**: v3.3.5 (2026-12-06); created 2026-04-15, last push 2026-12-16
+
+The repo describes itself as turning an idea, plan or codebase into an interactive diagram or a one-page answer, with 10 diagram types, an Architecture Diagnosis, a story video and PR walkthroughs, shipped as an Agent Skill for Claude Code, Codex, Cursor and others (the project's own description). It is the diagram sibling of [Floorplan](#floorplan-haydenschmitty).
+
+- **Licence files.** `LICENSE` is the Apache License 2.0. `LICENSE-MIT` is an MIT notice with two copyright lines, tt-a1i (2026) and Cocoon AI (2025). `NOTICE` says the project is Apache-2.0 apart from files that say otherwise, that a separately versioned DeepSeek Harness adapter stays MIT, and that code received under MIT up to an earlier commit stays available under its original terms. It also says Archify originated from Cocoon-AI/architecture-diagram-generator, so the MIT file is kept for that history (all three files read through `gh api`, 2026-12-16).
+- **Caveat.** The star count is large for a project eight months old. The reasons for the growth were not examined, so read it as reach, not as measured quality. No benefit for agents is measured by the project that was seen here.
+- **Concept and trajectory.** Concept: let the agent draw its own architecture and review diagrams as a skill, instead of describing them in prose. Trajectory: forked from an earlier diagram generator, relicensed from MIT to Apache-2.0 for new work, and still shipping releases; the direction after that is unknown.
 
 ## sem (Ataraxy Labs)
 
