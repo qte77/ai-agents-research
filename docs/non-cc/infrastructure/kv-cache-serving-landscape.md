@@ -226,7 +226,7 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 ## Which bottleneck each paper removes
 
 Papers the sections above do not cite, set against the bottleneck each one targets (read from the abstract pages, 2026-12-16).
-Numbers are the authors' own and use different baselines, so they are not comparable across rows. Four related papers
+Numbers are the authors' own and use different baselines, so they are not comparable across rows. Five related methods
 already have entries: GQA and MLA under [Architectural](#architectural-small-by-construction) (less KV to store),
 PagedAttention under [Memory management / paging](#memory-management--paging) (KV fragmentation), SGLang under
 [Cross-request reuse](#cross-request-reuse-prefix-caching) (repeated prefixes) and DistServe under
@@ -241,7 +241,7 @@ PagedAttention under [Memory management / paging](#memory-management--paging) (K
 | [SmoothQuant][smoothquant] (2211.10438, 2022-11) | Cost of 8-bit weight-and-activation quantization, by moving activation outliers into the weights | up to 1.56x speedup, 2x less memory |
 | [Speculative decoding][specdec] (2211.17192, 2022-11) | One forward pass per token: a small draft model proposes tokens, the large model checks them in parallel, output distribution unchanged | 2x to 3x on T5-XXL |
 | [Medusa][medusa] (2401.10774, 2024-01) | The same sequential decoding, with extra decoding heads instead of a separate draft model | over 2.2x (Medusa-1); 2.3x to 3.6x (Medusa-2) |
-| [Sarathi-Serve][sarathi] (2403.02310, 2024-03) | Prefill and decode interfering in one scheduler: chunked prefills let new requests join without stalling decodes | 2.6x to 5.6x serving capacity over vLLM, under tail-latency limits |
+| [Sarathi-Serve][sarathi] (2403.02310, 2024-03) | Prefill and decode interfering in one scheduler: chunked prefills let new requests join without stalling decodes | Serving capacity under tail-latency limits: 2.6x (Mistral-7B, one A100) and up to 3.7x (Yi-34B, two A100s) over vLLM; up to 5.6x on Falcon-180B with pipeline parallelism (the abstract names no baseline for this one) |
 
 Concept: each row names what the system is actually waiting on (data movement, bytes of weights, one token per pass,
 scheduling interference) rather than raw speed, so a new method can be placed by the wait it removes.
