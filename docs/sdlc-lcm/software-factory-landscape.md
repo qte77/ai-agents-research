@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-14
+updated: 2026-12-16
 status: assess
 ---
 
@@ -348,7 +348,7 @@ show that any factory above uses a given one.
 |---|---|---|---|
 | SBOM (software bill of materials) | [SPDX][spdx] 3.0.1, with Software, Security, Build, Dataset and AI among its model sections; [CycloneDX][cdx] 1.7 (released 2025-10-21), also published as ECMA-424 (2025-12-10) | The components in a build; SPDX's AI and Dataset sections and CycloneDX's component types for "machine learning models" extend this to models and data | Two formats compete; the CycloneDX page names SBOM, VEX and other BOM uses in one format |
 | VEX (vulnerability exploitability exchange) | [OpenVEX][openvex] (draft; example uses namespace v0.2.0, latest release v0.2.0 on 2023-08-22); [CSAF][csaf] 2.0, an OASIS Standard of 2022-11-18 with a "Profile 5: VEX"; CycloneDX VEX use case; [CISA minimum requirements][cisa-vex] (2023-04-21) | Whether a known vulnerability affects this release | OpenVEX calls itself "currently a draft"; the CISA text sets minimum elements and says they may not fully conform to existing formats |
-| Provenance | [SLSA][slsa] v1.2 Build track: L1 provenance exists; L2 adds authentic provenance and a hosted build; L3 adds unforgeable provenance and an isolated build; [in-toto][intoto] attestation framework (v1.2.0, 2026-03-18); [Sigstore cosign][cosign] for signing | Who built what, from which source, on which platform | GitHub [artifact attestations][gh-att] "by itself" give SLSA v1.0 Build L2; the page names reusable workflows as a way to reach L3 by isolating the build; SBOM attestations are supported |
+| Provenance | [SLSA][slsa] v1.2 Build track: L1 provenance exists; L2 adds authentic provenance and a hosted build; L3 adds unforgeable provenance and an isolated build; [in-toto][intoto] attestation framework (v1.2.0, 2026-03-18); [Sigstore cosign][cosign] for signing. Tooling (read 2026-12-16): `slsa-github-generator` and `slsa-verifier` are archived; [their successors][slsa-next] are the [attester][slsa-attester], the [verifier][slsa-verifier-new] (both v0.1.3) and reusable [actions][slsa-actions]. Existing provenance stays valid | Who built what, from which source, on which platform | GitHub [artifact attestations][gh-att] "by itself" give SLSA v1.0 Build L2; the page names reusable workflows as a way to reach L3 by isolating the build; SBOM attestations are supported |
 | Regulation | [CISA 2026 Minimum Elements for an SBOM][cisa-sbom] (2026-07-29) updates and replaces the 2021 NTIA minimum elements, and notes AI and SaaS may need additional elements; [EU Cyber Resilience Act][cra]: in force 2024-12-10, reporting obligations from 2026-09-11, main obligations from 2027-12-11 | What a producer must be able to show | The Commission page read does not mention SBOMs. The CRA's SBOM text and CISA's new field list were not read at first-party level and are left out |
 
 Our reading for agent-produced code: the evidence is only as good as the party that makes it. Provenance that the
@@ -498,6 +498,10 @@ HumanLayer's separate approval-gate SDK),
 [csaf]: https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html
 [cisa-vex]: https://www.cisa.gov/resources-tools/resources/minimum-requirements-vulnerability-exploitability-exchange-vex
 [slsa]: https://slsa.dev/spec/v1.2/build-requirements
+[slsa-next]: https://openssf.org/blog/2026/12/09/the-next-chapter-what-comes-after-slsa-github-generator-and-slsa-verifier/
+[slsa-attester]: https://github.com/slsa-framework/attester
+[slsa-verifier-new]: https://github.com/slsa-framework/verifier
+[slsa-actions]: https://github.com/slsa-framework/actions
 [intoto]: https://github.com/in-toto/attestation
 [cosign]: https://github.com/sigstore/cosign
 [gh-att]: https://docs.github.com/en/actions/concepts/security/artifact-attestations
