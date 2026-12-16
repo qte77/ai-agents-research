@@ -2,7 +2,7 @@
 title: Agentic Workflow Frameworks — Landscape
 purpose: The workflows-vs-agents distinction (Anthropic's 5 patterns), agentic-workflow frameworks, durable-execution engines and production anti-patterns, beyond Claude Code's own workflow tool.
 created: 2026-06-27
-updated: 2026-12-08
+updated: 2026-12-16
 status: research
 ---
 
@@ -31,6 +31,10 @@ systems that make architectural claims overstate how many agents they run. A rep
 [Zenodo][zenodo-multiagent]. It covers one framework and open-source code only, so it is not a rate for all agent
 systems. Our reading: the finding suggests checking a project's control flow, not its README, before
 calling it multi-agent.
+
+### Token cost of multi-agent systems
+
+Anthropic's guide [Building multi-agent systems: when and how to use them][anthropic-mas-guide] (dated 2026-01-23, read 2026-12-16) says that "in our testing, multi-agent implementations typically use 3-10x more tokens than single-agent approaches for equivalent tasks", and puts it down to duplicated context, coordination messages and summaries passed between agents. Its advice is to start with a single agent. The vendor gives no test set. A separate Anthropic engineering post uses a different baseline: about 4x the tokens of a chat for agents and about 15x for multi-agent systems ([How we built our multi-agent research system][anthropic-mars], 2025-06-13; read 2026-12-16), so the two ratios are not comparable. Concept: start at the lowest level that works. The orchestrators landscape's [CAMEL framework paper](../orchestrators/orchestrators-landscape.md#camel-framework-paper) is the other side: authors report accuracy gains from more agents, and neither source prices the gain against the cost.
 
 ## Framework landscape
 
@@ -164,6 +168,7 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 | Source | Content |
 |---|---|
 | [Anthropic — Building Effective Agents][anthropic-bea] | Workflows-vs-agents; the 5 composable patterns |
+| [Anthropic multi-agent guide][anthropic-mas-guide] · [research system post][anthropic-mars] | Token-cost ratios for multi-agent systems, vendor numbers (read 2026-12-16) |
 | [arXiv 2612.05071][arx-multiagent] · [replication package][zenodo-multiagent] | Empirical study of 443 LangGraph systems: workflows vs agents and overstated agent counts (abstract page, 2026-12-06) |
 | [Temporal][temporal] · [Inngest][inngest] · [Restate][restate] | Durable-execution engines |
 | [restatedev/harness][restate-harness] | README, LICENSE, releases, stars (read 2026-12-08) |
@@ -176,6 +181,8 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 | [LangGraph][langgraph] · [CrewAI][crewai] · [Langflow][langflow] · [Mastra][mastra] · [Burr][burr] · [Conductor (OSS)][conductor] | Workflow / orchestration frameworks (stars via `gh api`, 2026-11-26) |
 
 [anthropic-bea]: https://www.anthropic.com/research/building-effective-agents
+[anthropic-mas-guide]: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+[anthropic-mars]: https://www.anthropic.com/engineering/multi-agent-research-system
 [arx-multiagent]: https://arxiv.org/abs/2612.05071
 [zenodo-multiagent]: https://doi.org/10.5281/zenodo.24770819
 [temporal]: https://github.com/temporalio/temporal
