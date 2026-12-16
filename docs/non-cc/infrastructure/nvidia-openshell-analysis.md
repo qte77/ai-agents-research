@@ -3,14 +3,14 @@ title: NVIDIA OpenShell Analysis
 source: https://github.com/ai-openshell/openshell
 purpose: Analysis of OpenShell, NVIDIA's kernel-enforced, formally-verified policy runtime for autonomous AI agents.
 created: 2026-09-30
-updated: 2026-11-26
+updated: 2026-12-16
 status: assess
 ---
 
 ## What It Is
 
 [OpenShell][repo] is "the safe, private runtime for autonomous AI agents" (GitHub repo description; the NVIDIA/OpenShell README intro still says "fleets of autonomous AI agents"),
-initially published under the **NVIDIA** GitHub org and now part of the CNCF, with development moved to `ai-openshell/openshell` per the NVIDIA/OpenShell README (**Apache-2.0**, confirmed by
+initially published under the **NVIDIA** GitHub org and now part of the CNCF at its entry level, Sandbox ([vote passed 2026-09-26](../frameworks/agent-frameworks-infrastructure-landscape.md#9-cncf-hosted-projects-and-programs-for-agents)), with development moved to `ai-openshell/openshell` per the NVIDIA/OpenShell README (**Apache-2.0**, confirmed by
 `gh api`, checked 2026-11-26: about 21,960 stars, 2,156 forks, pushed 2026-11-26, created 2026-02-24). It targets the problem this
 corpus's harness research keeps surfacing: an agent is useful only once it can read files, install
 packages, call APIs and use credentials, but each of those is also how an agent (or a prompt-injected

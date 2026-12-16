@@ -3,7 +3,7 @@ title: CC Sandbox Platforms Landscape
 source: https://github.com/opensandbox-group/OpenSandbox
 purpose: Comparison of external sandbox platforms for AI agent code execution — self-hosted and cloud options that complement or replace CC's built-in sandboxing.
 created: 2026-03-08
-updated: 2026-12-13
+updated: 2026-12-16
 status: research
 ---
 
@@ -37,7 +37,7 @@ environments — from self-hosted open-source to managed cloud services.
 
 Not to be confused with this corpus's [Agent Substrate Rubric](../../sdlc-lcm/agent-substrate-rubric.md), which scores memory, context and harness artifacts.
 
-Not a column above because its model differs (stateful "actors" on Kubernetes, not per-session sandboxes). [agent-substrate/substrate][substrate-gh]: Apache-2.0 (repo licence field), 8,768★, v1.0.1 on 2026-11-20 (`gh api`, read 2026-12-04). The [Google Open Source blog][substrate-blog] (2026-11-05) says Google Cloud is donating Agent Substrate and gVisor to the CNCF in Sandbox status.
+Not a column above because its model differs (stateful "actors" on Kubernetes, not per-session sandboxes). [agent-substrate/substrate][substrate-gh]: Apache-2.0 (repo licence field), 8,768★, v1.0.1 on 2026-11-20 (`gh api`, read 2026-12-04). The [Google Open Source blog][substrate-blog] (2026-11-05) says Google Cloud is donating Agent Substrate and gVisor to the CNCF in Sandbox status. The vote passed on 2026-09-28 ([CNCF section](../../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#9-cncf-hosted-projects-and-programs-for-agents), read 2026-12-16).
 
 - **Isolation (README, documented).** Every actor runs in a gVisor (`runsc`) or Cloud Hypervisor microVM sandbox; plain Linux containers are not supported. Default-deny networking, a per-actor SPIFFE X.509 identity, and an egress gateway that injects credentials so the sandbox holds none; the gateway is replaceable with your own policy engine (read 2026-12-04).
 - **Statefulness.** Many stateful actors are multiplexed onto a pool of warm workers, and idle actors are snapshotted (README, read 2026-12-04).
