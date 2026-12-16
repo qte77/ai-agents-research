@@ -732,7 +732,7 @@ No rubric row: a serving engine over existing decision models, not a new archite
 [awesome-dm]: https://github.com/AnotiaWang/awesome-decision-models
 [oaj]: https://github.com/ikermoel/open-alternative-jev
 [choosekit]: https://github.com/NotXf1le/choosekit
-[choosekit-bench]: https://github.com/NotXf1le/choosekit/blob/main/benchmarks/README.md
+[choosekit-bench]: https://github.com/NotXf1le/choosekit/blob/master/benchmarks/README.md
 [jev-cli]: https://github.com/Nasrallah-AL/jev-cli
 [patdown]: https://github.com/tyler-dot-earth/patdown
 [osi-pgl]: https://opensource.org/license/postgresql
