@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-14
+updated: 2026-12-16
 status: assess
 ---
 
@@ -351,6 +351,10 @@ show that any factory above uses a given one.
 | Provenance | [SLSA][slsa] v1.2 Build track: L1 provenance exists; L2 adds authentic provenance and a hosted build; L3 adds unforgeable provenance and an isolated build; [in-toto][intoto] attestation framework (v1.2.0, 2026-03-18); [Sigstore cosign][cosign] for signing | Who built what, from which source, on which platform | GitHub [artifact attestations][gh-att] "by itself" give SLSA v1.0 Build L2; the page names reusable workflows as a way to reach L3 by isolating the build; SBOM attestations are supported |
 | Regulation | [CISA 2026 Minimum Elements for an SBOM][cisa-sbom] (2026-07-29) updates and replaces the 2021 NTIA minimum elements, and notes AI and SaaS may need additional elements; [EU Cyber Resilience Act][cra]: in force 2024-12-10, reporting obligations from 2026-09-11, main obligations from 2027-12-11 | What a producer must be able to show | The Commission page read does not mention SBOMs. The CRA's SBOM text and CISA's new field list were not read at first-party level and are left out |
 
+SLSA's own tooling has changed (read 2026-12-16): the [`slsa-github-generator`][slsa-old-gen] and
+[`slsa-verifier`][slsa-old-ver] repos are archived, and [their successors][slsa-next] are the [attester][slsa-attester],
+the [verifier][slsa-verifier-new] (both v0.1.3) and reusable [actions][slsa-actions]. Existing provenance stays valid.
+
 Our reading for agent-produced code: the evidence is only as good as the party that makes it. Provenance that the
 build platform signs says which pipeline ran, not that the agent's work was right, so it should be signed by CI with a
 key the agent cannot reach (Meppiel's design, above) and checked against a policy the delivery cannot edit. A VEX
@@ -498,6 +502,12 @@ HumanLayer's separate approval-gate SDK),
 [csaf]: https://docs.oasis-open.org/csaf/csaf/v2.0/os/csaf-v2.0-os.html
 [cisa-vex]: https://www.cisa.gov/resources-tools/resources/minimum-requirements-vulnerability-exploitability-exchange-vex
 [slsa]: https://slsa.dev/spec/v1.2/build-requirements
+[slsa-next]: https://openssf.org/blog/2026/12/09/the-next-chapter-what-comes-after-slsa-github-generator-and-slsa-verifier/
+[slsa-old-gen]: https://github.com/slsa-framework/slsa-github-generator
+[slsa-old-ver]: https://github.com/slsa-framework/slsa-verifier
+[slsa-attester]: https://github.com/slsa-framework/attester
+[slsa-verifier-new]: https://github.com/slsa-framework/verifier
+[slsa-actions]: https://github.com/slsa-framework/actions
 [intoto]: https://github.com/in-toto/attestation
 [cosign]: https://github.com/sigstore/cosign
 [gh-att]: https://docs.github.com/en/actions/concepts/security/artifact-attestations
