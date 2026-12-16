@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-12-12
+updated: 2026-12-16
 status: reference
 ---
 
@@ -111,7 +111,7 @@ controls, which the section above covers.
 | OpenAI | [Computer use guide][openai-cu]: a `computer` tool in the Responses API; model returns a `computer_call` with an ordered action list, your code executes and returns a screenshot via `computer_call_output`. For its newest model the page recommends code execution instead and keeps the computer tool "as an alternative". No benchmark numbers on the page | documented |
 | Google | [Gemini computer use][gemini-cu]: browser, mobile and desktop action sets; coordinates normalised so you do not send display size; each step can carry a `safety_decision` (allowed, require confirmation, blocked); prompt-injection screening is opt-in | documented |
 | Microsoft | Researcher's Computer Use, Copilot Studio computer use and the Foundry computer-use tool are already compared in [Microsoft 365 Copilot analysis, Computer-using agents][ms-cua]; not repeated here | documented (see that doc) |
-| Apple | Nothing documented. [9to5Mac][apple-9to5] (2026-11-19), relaying a Bloomberg report we could not read (paywall), quotes an Apple listing, "Senior Engineering Manager, Agentic AI – Proactive", for an agent that can "use a computer the way a capable person does" across apps, browsers, command lines, code and APIs. The [listing][apple-job] now says the role "does not exist or is no longer available" (2026-11-30), so the quotes are unchecked at source. The timing ("as soon as next year") is Mark Gurman's forecast; Apple has confirmed no timeline. [TechTimes][apple-techtimes] credits "a new analyst report" but names no analyst, and a Yahoo Finance item adds a late-2027 launch with no named source (not used). What Apple has shipped is narrower: [Xcode 26.3][apple-xcode] (announced 2026-02-03 as a release candidate) runs third-party coding agents, Anthropic's Claude Agent and OpenAI's Codex, and makes Xcode's capabilities available through MCP to "any compatible agent or tool"; its [release notes][apple-xcode-notes] list this agentic coding as a new feature (both read 2026-11-30) | reported (unconfirmed) |
+| Apple | No product documented, but an Apple job listing says a team is building such agents. "Senior Engineering Manager, Agentic AI - Proactive", posted 2026-11-17 ([capture of 2026-11-20][apple-job-capture]), is for "general-purpose computer-use agents" that work "across apps, browsers, command lines, code, and APIs" and can coordinate sub-agents. It asks for efficient models on devices, simulated apps and websites for training and testing, and permission models and sandboxing. The role was already withdrawn in a [capture six hours later][apple-job-gone]. [9to5Mac][apple-9to5] (2026-11-19) relayed it from a Bloomberg report we could not read (paywall). The timing ("as soon as next year") is Mark Gurman's forecast; Apple has confirmed no timeline. [TechTimes][apple-techtimes] credits "a new analyst report" but names no analyst, and a Yahoo Finance item adds a late-2027 launch with no named source (not used). What Apple has shipped is narrower: [Xcode 26.3][apple-xcode] (announced 2026-02-03 as a release candidate) runs third-party coding agents, Anthropic's Claude Agent and OpenAI's Codex, and makes Xcode's capabilities available through MCP to "any compatible agent or tool"; its [release notes][apple-xcode-notes] list this agentic coding as a new feature (both read 2026-11-30) | listing: first-party (archived); timing: reported (unconfirmed) |
 | Open models | See next section | mixed |
 
 The OpenAI page does not state a deprecation date for the older `computer-use-preview` model and
@@ -268,7 +268,8 @@ strongly as for screen agents.
 | [OpenAI computer use guide][openai-cu] | Loop, safety guidance |
 | [Gemini computer use][gemini-cu] | Actions, safety decisions |
 | [9to5Mac on Apple's agent listing][apple-9to5] · [TechTimes][apple-techtimes] | Secondary reports of an Apple agentic-AI job listing and Gurman's timing (read 2026-11-30) |
-| [Apple job listing 200695488-0836][apple-job] · [Xcode 26.3 newsroom post][apple-xcode] · [Xcode 26.3 release notes][apple-xcode-notes] | Listing withdrawn by 2026-11-30; Xcode agent hosting and MCP (first-party, read 2026-11-30) |
+| [Apple job listing 200695488-0836, archived 2026-11-20 00:26 UTC][apple-job-capture] · [same address, 06:36 UTC][apple-job-gone] | Listing text, which sits in the capture's page data and may not display; then the withdrawal notice. The live page, `jobs.apple.com/en-us/details/200695488-0836`, returns 404 (read 2026-12-16) |
+| [Xcode 26.3 newsroom post][apple-xcode] · [Xcode 26.3 release notes][apple-xcode-notes] | Xcode agent hosting and MCP (first-party, read 2026-11-30) |
 | [OSWorld paper][osworld-paper], [HTML][osworld-html] | Original benchmark, observation-type results |
 | [OSWorld site][osworld-site], [Verified workbook][osworld-verified-xlsx], [OSWorld 2.0][osworld2], [2.0 results file][osworld2-json] | Verified announcement and results, 2.0 results |
 | [OpenCUA][opencucode], [paper][opencua-paper] | Open models, 45.0% claim |
@@ -316,7 +317,8 @@ strongly as for screen agents.
 [cli-anything]: ../../cc-native/agents-skills/CC-cli-anything-analysis.md
 [apple-9to5]: https://9to5mac.com/2026/11/19/report-apple-job-listings-detail-plans-for-autonomous-ai-agents/
 [apple-techtimes]: https://www.techtimes.com/articles/331158/20261120/apples-autonomous-ai-agents-coming-mac-2027-based-job-listings-says-analyst.htm
-[apple-job]: https://jobs.apple.com/en-us/details/200695488-0836/senior-engineering-manager-agentic-ai-proactive?team=SFTWR
+[apple-job-capture]: https://web.archive.org/web/20261120002619/https://jobs.apple.com/en-us/details/200695488-0836/senior-engineering-manager-agentic-ai-proactive
+[apple-job-gone]: https://web.archive.org/web/20261120063645/https://jobs.apple.com/en-us/details/200695488-0836/senior-engineering-manager-agentic-ai-proactive
 [apple-xcode]: https://www.apple.com/newsroom/2026/02/xcode-26-point-3-unlocks-the-power-of-agentic-coding/
 [apple-xcode-notes]: https://developer.apple.com/documentation/xcode-release-notes/xcode-26_3-release-notes
 [cua]: https://github.com/trycua/cua
