@@ -381,16 +381,17 @@ Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sand
 - MITRE ATLAS + OWASP AIVSS — the scoring/taxonomy layer, in
   [agentic-ai-vulnerability-landscape.md](agentic-ai-vulnerability-landscape.md).
 
-### OpenSSF: AI guides, Scorecard and agent security projects
+## 7. OpenSSF: AI guides, Scorecard and agent security projects
 
 The [Open Source Security Foundation][ossf] (OpenSSF) is a Linux Foundation effort [announced on 2020-08-03][ossf-2020],
-which brought together the Core Infrastructure Initiative (set up after the 2014 Heartbleed bug) and GitHub's Open Source Security
-Coalition. Its work on AI runs mostly through the [AI/ML Security working group][ossf-aiwg], which is at the sandbox
-stage, the first of OpenSSF's stages. Everything below was read on 2026-12-16; star counts come from `gh api`.
+which brought together the Core Infrastructure Initiative (set up after the 2014 Heartbleed bug) and GitHub's Open
+Source Security Coalition. Its work on AI runs mostly through the [AI/ML Security working group][ossf-aiwg], which is
+at the sandbox stage, the first of OpenSSF's stages. Everything below was read on 2026-12-16; star counts come from
+`gh api`.
 
 | Item | What it is | Status and limits |
 |---|---|---|
-| [Scorecard][scorecard] | Scores a repository's security practices. Each check gives 0 to 10, and the aggregate weights them by risk (critical 10, high 7.5, medium 5, low 2.5). Runs as a CLI, a GitHub Action or a REST API over a weekly scan that the README puts at more than 1.3 million repositories | Apache-2.0, 5,931 stars, v5.7.0 (2026-11-19). The README says its checks are heuristics with false positives and negatives, and that the aggregate says nothing about individual behaviours. None of its probes looks at agent files, MCP servers or AI-written commits (probe folder listing) |
+| [Scorecard][scorecard] | Scores a repository's security practices; runs as a CLI, a GitHub Action or a REST API | Apache-2.0, 5,931 stars, v5.7.0 (2026-11-19). None of its probes looks at agent files, MCP servers or AI-written commits (probe folder listing) |
 | [Scorecard MCP server][scorecard-mcp] | `scorecard mcp` gives an assistant five read-only tools: a repository's score, one check's result, a comparison, the check list and an explanation | Experimental, new in v5.7.0. Reads published results only and cannot start a scan; weekly-scan results leave out some checks |
 | [Guide for AI code assistant instructions][ossf-instr] | What to put in instruction files (Claude, Copilot, Cline, Cursor, Kiro) so that assistants write safer code | Dated 2025-08-01; calls its advice expert opinion plus literature. It reports experiments in which "act as a security expert" prompts did not help. Its text mentions neither agents, skills nor MCP |
 | [Guide to finding and fixing vulnerabilities with AI][ossf-find] | Separate finding from validating, run the model more than once, sandbox it behind a human gate, and never merge its patch without tests and review | Announced 2026-10-20; a [free course, LFD126][lfd126], followed on 2026-11-24 |
@@ -398,18 +399,24 @@ stage, the first of OpenSSF's stages. Everything below was read on 2026-12-16; s
 | [OSS-CRS][oss-crs] | Runs LLM-based bug-finding and bug-fixing systems, alone or together, with a CPU and LLM budget for each | MIT, 238 stars; targets must be in OSS-Fuzz format |
 | [Model signing (OMS)][oms] | Specification for a detached signature file shipped with a model, using bare keys, certificates or Sigstore | Specification and test files only; the repo points to [sigstore/model-transparency][model-transparency] as an example implementation. A valid signature shows who signed and that nothing changed, not that the model is safe |
 
-**What its surveys add.** Two Linux Foundation reports that OpenSSF supported put numbers on the review gap. In the
-[security survey][ossf-sec-survey] (308 respondents, summer 2026), 60% said AI coding tools had increased their external
-dependencies, and 58% said they ship code faster than security review can keep up. In the [open-source survey][ossf-slop] (main sponsor Red Hat),
-respondents estimated that 25% of incoming pull requests are low-quality "AI slop" (31% in large projects), while 35% of
-projects have a formal policy permitting generative AI. These are self-reported answers, read here in OpenSSF's summaries and not in
-the full reports; the security summary was written by the CEO of one of its sponsors, ActiveState.
+**How to read a Scorecard result.** Each check gives 0 to 10, and the aggregate weights them by risk (critical 10, high
+7.5, medium 5, low 2.5). The README says the checks are heuristics with false positives and negatives, and that the
+aggregate says nothing about individual behaviours. The REST API serves a weekly scan that the README puts at more than
+1.3 million repositories.
+
+**What its surveys add.** Two Linux Foundation reports that OpenSSF supported give self-reported views on two separate
+strains. On security review, the [security survey][ossf-sec-survey] (308 respondents, summer 2026) has 60% saying that AI
+coding tools increased their external dependencies, and 58% that they ship code faster than security review can keep
+up. On maintainers' load, respondents to the [open-source survey][ossf-slop] (main sponsor Red Hat) estimated that 25% of
+incoming pull requests are low-quality "AI slop" (31% in large projects), while 35% of projects have a formal policy
+permitting generative AI. Both were read in OpenSSF's summaries, not in the full reports; the security summary was
+written by the CEO of one of its sponsors, ActiveState.
 
 Concept: machine-readable evidence about a project's practices that a person or an agent can query before trusting a
 dependency. Trajectory: Scorecard's [roadmap][scorecard-roadmap] moves it from a score to an "evidence engine", and v5.7.0
-ships a first experimental report against the OSPS Baseline, covering two branch-protection requirements. For our use, a
-score is a reason to look closer at a dependency an agent proposes, not a reason to accept it. SLSA and Sigstore, the
-provenance side, are in [Release evidence stack](software-factory-landscape.md#release-evidence-stack).
+ships a first experimental report against the [OSPS Baseline][osps], OpenSSF's set of minimum security controls for a
+project by maturity level; it covers two branch-protection requirements. For our use, a score is a reason to look
+closer at a dependency an agent proposes, not a reason to accept it. SLSA and Sigstore, the provenance side, are in [Release evidence stack](software-factory-landscape.md#release-evidence-stack).
 
 ## Adoption & Licensing Notes
 
@@ -469,7 +476,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [BitMiracle-AI/Dormice][dormice] | Self-hosted sandbox platform, E2B compatibility, early-development status, read 2026-12-03 |
 | [e2e-inc/e2e][e2e] | Agentic testing framework, license, stars, latest release, read 2026-12-03 |
 | OpenSSF: [about][ossf], [2020 announcement][ossf-2020], [AI/ML working group][ossf-aiwg], [instruction guide][ossf-instr], [AI vulnerability guide][ossf-find] | History, stage, AI guidance (read 2026-12-16) |
-| Scorecard: [README][scorecard], [MCP doc][scorecard-mcp], [roadmap][scorecard-roadmap], [v5.7.0 notes][scorecard-570] | Scoring, limits, MCP tools, next steps (read 2026-12-16) |
+| Scorecard: [README][scorecard], [MCP doc][scorecard-mcp], [roadmap][scorecard-roadmap], [v5.7.0 notes][scorecard-570]; [OSPS Baseline][osps] | Scoring, limits, MCP tools, next steps, what the baseline is (read 2026-12-16) |
 | [SAFE-MCP][safe-mcp], [OSS-CRS][oss-crs], [OMS][oms] READMEs | Technique counts, scope, licences (read 2026-12-16) |
 | Linux Foundation surveys as summarised by OpenSSF: [security][ossf-sec-survey], [open source][ossf-slop] | Self-reported shares (read 2026-12-16) |
 
@@ -480,6 +487,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [scorecard-mcp]: https://github.com/ossf/scorecard/blob/main/docs/mcp.md
 [scorecard-roadmap]: https://github.com/ossf/scorecard/blob/main/docs/ROADMAP.md
 [scorecard-570]: https://github.com/ossf/scorecard/releases/tag/v5.7.0
+[osps]: https://baseline.openssf.org/
 [ossf-instr]: https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions.html
 [ossf-find]: https://openssf.org/blog/2026/10/20/new-openssf-guide-finding-and-fixing-vulnerabilities-using-ai/
 [lfd126]: https://openssf.org/blog/2026/11/24/just-launched-finding-and-fixing-vulnerabilities-using-ai-lfd126/
