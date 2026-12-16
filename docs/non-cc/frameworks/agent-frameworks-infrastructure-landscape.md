@@ -1,6 +1,6 @@
 ---
 title: Agent Frameworks & Infrastructure Landscape
-purpose: Catalog of multi-agent orchestration frameworks, LLM routing tools, agent memory infrastructure, agent-oriented foundation models and specialist models agents call as tools, beyond Claude Code.
+purpose: Catalog of multi-agent orchestration frameworks, LLM routing, agent memory infrastructure, agent models and CNCF projects for agents, beyond Claude Code.
 status: research
 created: 2026-06-14
 updated: 2026-12-16
@@ -16,7 +16,7 @@ Catalog of agent frameworks and supporting infrastructure beyond Claude Code. Re
 - [PydanticAI](https://github.com/pydantic/pydantic-ai) — type-safe agents on Pydantic v2 with durable execution + Model Context Protocol (MCP)/Agent-to-Agent Protocol (A2A); the framework this repo's evaluation work builds on. Its [capabilities system][pai-caps] (Jun 2026) bundles instructions + tools + model settings into composable units that support **on-demand / deferred loading** (`defer_loading=True`) — a capability's context is injected only when the agent requests it, trimming per-run tokens (PydanticAI's progressive-disclosure / "skills" answer); capability-scoped hooks fire only on load. Companion managed services: the Pydantic AI Gateway (routing) and [Logfire](../protocols/agent-observability-methods-analysis.md) observability. A community **full-stack starter** ([Vstorm template](https://pydantic.dev/articles/full-stack-ai-agent-template-pydantic-ai), Jun 2026) scaffolds a production PydanticAI app — Next.js 15 + FastAPI + Postgres/Mongo + Redis, WebSocket streaming, JWT auth, Alembic migrations, Logfire/OpenTelemetry tracing, Docker deploy (LangChain swappable for PydanticAI). A separate capability library, [`pydantic-ai-harness`](https://github.com/pydantic/pydantic-ai/tree/main/src/pydantic_ai_harness) ("batteries for your agent", MIT; developed and released from the `pydantic/pydantic-ai` repository, docs at [pydantic.dev](https://pydantic.dev/docs/ai/harness/); the old `pydantic/pydantic-ai-harness` repo is archived at v0.36.0 with a frozen 954★, `gh api` 2026-11-26), ships ready agent capabilities — a sandboxed **CodeMode** (Python via the Monty sandbox), filesystem + shell tools (path-traversal guards / allowlists / timeouts), provider-adaptive web search, and, as of its **ToolCallJudge** capability ([docs][toolcalljudge-docs], 2026-11), a tool-call gate: a second model answers one risk question per selected tool call (`yes`/`no`/`unsure`), runs after arguments validate and before the tool function executes, and an `unsure` or failed judgement blocks by default via `on_uncertain` — on a *fall-up* model (a local implementation works with any model, auto-switching to provider-native when available); 30+ capabilities are on the roadmap, and Pydantic's 2026-11-25 post counts "more than 100 capabilities" in the harness (vendor statement, read 2026-12-14). It is the product face of Pydantic's "harness > model" thesis (see [agentic-engineering-disciplines-landscape.md](../../sdlc-lcm/agentic-engineering-disciplines-landscape.md)). ToolCallJudge is a tool-call-gating guardrail in the same shape as the "tool-call gating" use case tracked in [system-1-decision-models-landscape.md § Use cases](../reference/system-1-decision-models-landscape.md), but it is a harness-level feature of a general multi-provider framework rather than a benchmarked decision model, so it is recorded here rather than in that catalog.
   - **Coding agents on the harness (read 2026-11-27).** The harness docs describe [`Coder`][pai-coder] as a combined capability (file system, shell, repo context, sub-agents, context management) that turns a Pydantic AI agent into a coding agent, while the harness stays on 0.x releases with a possibly changing API. [Pax][pax-article] (`pydantic-ai-pax`) is the terminal coding agent in front of `Coder()`; Pydantic's 2026-11-25 post calls it a **beta**, with harness 1.0 expected "in about a month" (vendor statement). Its source sits in the MIT-licensed `pydantic/pydantic-ai` repository (`src/pydantic_ai_pax`; `gh api` 2026-11-27) and `--agent` swaps in any Pydantic AI agent. The post's Harness-Bench SWE81 comparison (Pax 58.5 average vs OpenCode 58.2; single runs, vendor-run, full methodology deferred to 1.0) is a vendor claim, not an independent result. **Refresh (read 2026-12-08):** PyPI lists `pydantic-ai-pax` 0.79.0 (wheel uploaded 2026-12-04; 0.78.0 on 2026-12-02), Python 3.11 or newer, licence expression MIT; the package directory in the repo carries its own MIT LICENSE file. The Pax docs page still calls Pax beta (Pax Web alpha) and describes a terminal UI on `Coder` for coding or for any Pydantic AI agent, installed with `uv tool install pydantic-ai-pax` (or tried with `uvx pydantic-ai-pax`), with plugins for tools and commands, a `/sandbox` command for micro-VM or hosted sandboxes, model switching and fallback chains, and `--resume-claude` / `--resume-codex` to resume sessions from those tools. The announcement says that on macOS the `pax` name can start the unrelated system archiver, so use `pydantic-ai-pax` there. The 1.0 date was not re-stated by any page read today. **Refresh (read 2026-12-09):** PyPI lists 0.80.0, released 2026-12-09, with the trove classifier "Development Status :: 3 - Alpha", which is more cautious than the post's "beta". The harness has not reached 1.0. The PyPI description says "Everything in Pax is a plugin, the coding agent included": the coding tools are one plugin, sandboxes and workspaces are plugins too, and `/plugins` lists and adds them (from a Git URL, a harness capability's import path, or a file in `~/.config/pydantic-ai-pax/plugins/`). The same page warns that plugins "are Python code that runs as you, so only install ones you trust", and that by default "Pax runs commands and edits files as you, with no sandbox and no approval step"; an approval step comes from the Permissions capability, and a per-repository folder-trust prompt (`/trust`) decides whether the repo's instruction files and skills reach the model as yours. **Refresh (read 2026-12-14):** the [announcement][pax-article] is unchanged (dated 2026/11/25; still "in about a month" for 1.0, a vendor statement), and PyPI now lists 0.81.0 (uploaded 2026-12-11), MIT, Python 3.11 or newer, classifier still "Development Status :: 3 - Alpha", so 1.0 has not shipped. The post adds details not recorded above: code mode is on by default (the model writes a short Python snippet run in the Monty sandbox instead of chaining tool calls); `/sandbox` accepts e2b, boxd, daytona, opensandbox, modal, render, sprites and kubernetes, or a local smol or BoxLite micro-VM; computer use is described as coming in the next release; and the benchmark note says its four-harness comparison covers eight models, with Pax 58.5, OpenCode 58.2, deepagents-code 57.6 and pi 57.3 on average (vendor-run, single runs from November, relaxed rescore for the Sol and Opus models, full methodology promised with 1.0). The post's cost comparison against native harnesses (Pax $9.21 vs Codex $21.05 on GPT-6.2 Sol; $24.61 vs Claude Code $25.10 on Claude Opus 5.5) is likewise vendor-reported. A practitioner write-up, [Ben O'Mahony (Thoughtworks), "Building your own CLI Coding Agent with Pydantic-AI"][fowler-pai] (martinfowler.com, 2025-08-27), builds a coding agent from plain Pydantic AI plus MCP servers, predating the harness.
 - [LlamaIndex Agents](https://github.com/run-llama/llama_index) — RAG-optimized agents over 100+ data sources.
-- [kagent][kagent-gh] — Kubernetes-native framework for building and running AI agents: agents are Kubernetes resources, a "Harness" selects the runtime (its own Go and Python ADKs, Codex, Claude or a custom one), and it ships MCP tool servers for cluster tooling and OpenTelemetry tracing (Apache-2.0 per the repo licence field, 4,627★, v1.0.1 on 2026-11-12, `gh api` read 2026-12-04). A CNCF **Sandbox** project (the README calls it a CNCF project; the [kagent blog][kagent-blog] says "kagent and Agent Substrate are CNCF Sandbox projects", read 2026-12-04), not Incubating. The README architecture hands agent lifecycle (suspension, resumption, snapshots) to [Agent Substrate](../../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#agent-substrate-google-cncf-sandbox); no first-party wording on isolation granularity was found, so none is claimed.
+- [kagent][kagent-gh] — Kubernetes-native framework for building and running AI agents: agents are Kubernetes resources, a "Harness" selects the runtime (its own Go and Python ADKs, Codex, Claude or a custom one), and it ships MCP tool servers for cluster tooling and OpenTelemetry tracing (Apache-2.0 per the repo licence field, 4,627★, v1.0.1 on 2026-11-12, `gh api` read 2026-12-04). A CNCF **Sandbox** project (the README calls it a CNCF project; the [kagent blog][kagent-blog] says "kagent and Agent Substrate are CNCF Sandbox projects", read 2026-12-04), not Incubating ([§ 9](#9-cncf-hosted-projects-and-programs-for-agents) explains the levels). The README architecture hands agent lifecycle (suspension, resumption, snapshots) to [Agent Substrate](../../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#agent-substrate-google-cncf-sandbox); no first-party wording on isolation granularity was found, so none is claimed.
 - [Letta](https://github.com/letta-ai/letta) — stateful agents with hierarchical self-editing memory, by the [MemGPT](https://arxiv.org/abs/2310.08560) authors (Apache-2.0).
 - [Agno](https://github.com/agno-agi/agno) — high-performance multi-agent runtime with built-in memory/session, FastAPI app, strong MCP support; pitches itself as a "self-driving agent platform" built on the **AgentOS** runtime ([agno.com](https://agno.com)) — one database for sessions/memory/knowledge/traces and one control plane, deployable via REST, MCP (ChatGPT/Claude), Slack, Discord (Apache-2.0; 42.3k★, `gh api` 2026-09-24).
 - [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) — unifies Semantic Kernel + AutoGen (MIT); public preview from Oct 2025, 1.0 since 2026-04-02 (python-1.0.0 and dotnet-1.0.0 GitHub releases, read 2026-12-03; the Semantic Kernel README calls it "the enterprise‑ready successor to Semantic Kernel"); dual agent/workflow orchestration, A2A + MCP, .NET + Python. Semantic Kernel is not archived: Microsoft's Oct 2025 post commits to support it "for a least one year after Microsoft Agent Framework leaves Preview and is Generally Available" ([devblog](https://devblogs.microsoft.com/agent-framework/semantic-kernel-and-microsoft-agent-framework/), read 2026-12-03).
@@ -573,6 +573,51 @@ Our reading: we take the page's GuardrailsAI to be the vendor of the Guardrails 
 tutorial and gives no measure of how well the guards catch failures; for grounding checkers see
 [Verification / fact-checking](#verification--fact-checking).
 
+## 9. CNCF: hosted projects and programs for agents
+
+The [Cloud Native Computing Foundation][cncf] (CNCF) is the part of the Linux Foundation that hosts Kubernetes. It is a
+sibling of OpenSSF ([our section](../../sdlc-lcm/agent-code-analysis-landscape.md#7-openssf-ai-guides-scorecard-and-agent-security-projects))
+and of the Agentic AI Foundation ([AAIF](../agents/goose-analysis.md#agentic-ai-foundation-aaif-governance-and-hosted-projects)), which holds MCP. Everything below
+was read on 2026-12-16; star counts come from `gh api`.
+
+**What a level means.** A technical committee votes projects into one of [three levels][cncf-levels]: Sandbox (early and
+experimental, breaking changes expected), Incubating (adopters checked and interviewed) and Graduated (production use;
+the [application checklist][cncf-grad] asks for maintainers from at least two organisations and a security assessment). CNCF's project data lists 162 Sandbox, 38 Incubating
+and 41 Graduated projects, plus 28 archived ones. A Sandbox place says that a vote passed, not that the project is ready for production.
+
+| Job | Project | Level and date | Notes |
+|---|---|---|---|
+| Run agents as Kubernetes resources | [kagent][kagent-gh] | Sandbox, 2025-05-22 | 4,746 stars; entry in [§ 1](#1-multi-agent-orchestration-frameworks) |
+| Isolate agents and keep their state | [Agent Substrate](../../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#agent-substrate-google-cncf-sandbox) | Sandbox, [2026-09-28][cncf-v523] | 9,092 stars |
+| Isolate agents and keep their state | [OpenShell](../infrastructure/nvidia-openshell-analysis.md) | Sandbox, [2026-09-26][cncf-v522] | 22,504 stars |
+| Isolate agents and keep their state | [gVisor][gvisor-gh] | Sandbox, [2026-09-28][cncf-v521] | Application kernel for containers that Agent Substrate can run its actors in; 20,330 stars, Apache-2.0 |
+| Serve and schedule models | [KServe][kserve-gh] | [Incubating, 2025-09-29][cncf-kserve] | Inference platform for generative and predictive models; 6,324 stars, Apache-2.0 |
+| Serve and schedule models | [llm-d][llmd-gh] | Sandbox, 2026-03-12 | Distributed LLM inference; 5,482 stars, Apache-2.0 |
+| Serve and schedule models | [Kubeflow][kubeflow-gh] | [Graduated, 2026-07-24][cncf-kubeflow] | Toolkit for training and serving on Kubernetes; 16,000 stars, Apache-2.0 |
+| Identity, policy and tracing | SPIFFE and SPIRE, [OPA and Kyverno](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md), OpenTelemetry | Graduated: 2022-08, 2021-01-29, [2026-03-16][cncf-kyverno], [2026-05-11][cncf-otel] | General tools that agent platforms reuse; none was built for agents |
+
+Dates without a link come from CNCF's [landscape data][cncf-data]. For a Sandbox project it is the date of the vote. The project
+becomes official only once its contribution agreement is signed, which for Agent Substrate took about three more weeks.
+CAIPE, an agent platform, and AI Runway, a model deployment layer, were also voted into the Sandbox on 2026-09-28; with 460 and
+109 stars they stay out of the table. HAMi, KAI Scheduler and Volcano share or schedule the GPUs underneath.
+
+**Programs.**
+
+- **[Kubernetes AI Conformance][cncf-conf]** (launched [2025-11-11][cncf-conf-launch]) certifies that a Kubernetes platform can run AI workloads.
+  The [checklist for v1.37][cncf-conf-137] has 15 requirements, 8 binding and 7 recommended, on topics such as GPU sharing, inference
+  routing and gang scheduling. One names agents: `workload_sandboxing`, a sandbox strongly isolated from the host kernel for untrusted code.
+  It is new in v1.37 and only recommended there, so a v1.37 certificate does not show that a platform isolates agents. The
+  [v1.38 list][cncf-conf-138] in the Kubernetes repository that defines the requirements makes it binding since 2026-10-26; CNCF's own
+  repository had no v1.38 checklist yet, and Kubernetes v1.38.0 came out on 2026-12-16.
+- **[Annual survey][cncf-survey]** (September 2025, 628 answers): of the 213 respondents whose organisation hosts AI workloads, 66% use
+  Kubernetes for some or all of their inference. The figures are self-reported.
+
+Concept: a maturity level as a claim with public criteria and a public vote, which a vendor cannot award itself. Trajectory:
+Kubeflow (2023) and KAITO (2024) train and serve models, kagent (2025) runs agents, and in September 2026 three projects that
+isolate agents were voted in within three days. The conformance checklist moves the same way, from no mention of agents in v1.36 to
+a binding sandbox requirement for v1.38. Our reading: so far, CNCF's
+agent-specific entries are mostly about running and isolating agents, and AAIF's about the protocols and tools they use.
+
 ## Production Patterns & Reference Frameworks
 
 - [12-Factor Agents][12fa-blog] ([GitHub mirror][12fa-gh]) — principles for production-grade LLM agents (Dex Horthy / HumanLayer, 2025-04-03). Full treatment: [mas-design-principles.md](../../sdlc-lcm/mas-design-principles.md).
@@ -642,6 +687,9 @@ Strands Agents entry (§1) — first-party sources read 2026-11-11:
 | [Pydantic AI realtime docs][pai-rt] | Realtime speech-to-speech support: one persistent connection, same tools and dependencies as text agents; no GA or beta status read, read 2026-12-03 |
 | [MervinPraison/PraisonAI][praisonai-gh] | README (offline Ollama section, packages, multi-agent patterns, telemetry statement), LICENSE (MIT), release and stars via `gh api`; first-party, read 2026-12-13 |
 | [kagent-dev/kagent][kagent-gh] · [kagent blog][kagent-blog] | README, licence, release, CNCF Sandbox status (read 2026-12-04) |
+| CNCF: [home page][cncf], [levels][cncf-levels], [graduation checklist][cncf-grad], [landscape data][cncf-data], votes [#521][cncf-v521], [#522][cncf-v522], [#523][cncf-v523] | Levels, counts, dates and votes (read 2026-12-16) |
+| CNCF project pages: [KServe][cncf-kserve], [Kubeflow][cncf-kubeflow], [Kyverno][cncf-kyverno], [OpenTelemetry][cncf-otel] | Level and date of each (read 2026-12-16) |
+| Kubernetes AI Conformance: [README][cncf-conf], [v1.37 checklist][cncf-conf-137], [v1.38 list][cncf-conf-138], [launch][cncf-conf-launch]; [CNCF survey report][cncf-survey] | Requirements and their level; sample sizes (read 2026-12-16) |
 
 Runtype entry (§1) — first-party pages read 2026-09-24:
 
@@ -927,6 +975,26 @@ DeepLearning.AI guardrails course (§8), read 2026-12-12:
 [pai-rt]: https://pydantic.dev/docs/ai/realtime/
 [kagent-gh]: https://github.com/kagent-dev/kagent
 [kagent-blog]: https://kagent.dev/blog/the-future-of-kagent
+[cncf]: https://www.cncf.io/
+[cncf-levels]: https://github.com/cncf/toc/blob/main/process/README.md
+[cncf-grad]: https://github.com/cncf/toc/blob/main/.github/ISSUE_TEMPLATE/template-graduation-application.md
+[cncf-data]: https://landscape.cncf.io/data/full.json
+[cncf-v521]: https://github.com/cncf/sandbox/issues/521
+[cncf-v522]: https://github.com/cncf/sandbox/issues/522
+[cncf-v523]: https://github.com/cncf/sandbox/issues/523
+[cncf-kserve]: https://www.cncf.io/projects/kserve/
+[cncf-kubeflow]: https://www.cncf.io/projects/kubeflow/
+[cncf-kyverno]: https://www.cncf.io/projects/kyverno/
+[cncf-otel]: https://www.cncf.io/projects/opentelemetry/
+[cncf-conf]: https://github.com/cncf/k8s-ai-conformance
+[cncf-conf-137]: https://github.com/cncf/k8s-ai-conformance/blob/main/docs/AIConformance-1.37.yaml
+[cncf-conf-138]: https://github.com/kubernetes-sigs/ai-conformance/blob/main/conformance-versions/KubernetesAIConformance-1.38.yaml
+[cncf-conf-launch]: https://www.cncf.io/announcements/2025/11/11/cncf-launches-certified-kubernetes-ai-conformance-program-to-standardize-ai-workloads-on-kubernetes/
+[cncf-survey]: https://www.cncf.io/wp-content/uploads/2026/01/CNCF_Annual_Survey_Report_final.pdf
+[gvisor-gh]: https://github.com/gvisor/gvisor
+[kserve-gh]: https://github.com/kserve/kserve
+[llmd-gh]: https://github.com/llm-d/llm-d
+[kubeflow-gh]: https://github.com/kubeflow/kubeflow
 [langroid-gh]: https://github.com/langroid/langroid
 [rivet-gh]: https://github.com/rivet-dev/rivet
 [raganything-repo]: https://github.com/HKUDS/RAG-Anything

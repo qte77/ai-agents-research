@@ -83,4 +83,4 @@ coding-harness-eval harness builds programmatically.
 |---|---|
 | [jetbrains.com/air](https://www.jetbrains.com/air/) | Product page |
 | [JetBrains blog](https://blog.jetbrains.com/air/2026/03/air-launches-as-public-preview-a-new-wave-of-dev-tooling-built-on-26-years-of-experience/) | Launch announcement |
-| [Air in IDEs quickstart](https://www.jetbrains.com/help/air/air-in-ides-quickstart.html) | Setup and usage |
+| [Air in IDEs product page](https://www.jetbrains.com/air/ides/) | Quick start and setup (read 2026-12-16; the former quickstart page in the JetBrains help returns 404) |

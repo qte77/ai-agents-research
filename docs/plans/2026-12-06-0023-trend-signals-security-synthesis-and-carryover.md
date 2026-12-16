@@ -96,9 +96,10 @@ deferred; the held leads (N225) get one last check on 2027-01-07; the Kalshi wat
 CEO-change and app-download series. N325 shipped: all 12 papers are cited.
 2026-12-16: the owner approved a new lead batch (N326 to N334): corrections first (N326, shipped), then eight
 topic PRs, merged one at a time. All nine shipped, and so did N335 (OpenSSF), added by the owner the same day.
-v0.40.0 waits for the owner's word. Next free ID: N336.
+v0.40.0 was released the same day, and the owner then added N336 to N339: CNCF, the projects around Jev, sites
+where agents hire people, and a later batch of decision models. Next free ID: N340.
 
-**Next:** no agent row is ready. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
+**Next:** N337, N338, then N339. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
 (the GitHub App setup), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
@@ -163,6 +164,10 @@ or on data; their defaults are in
 | N333 | `docs/non-cc/protocols/agent-observability-methods-analysis.md`; `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md` | Sentry and TigerData pages; <https://github.com/rtrvr-ai/habit>; arXiv 2612.08483 | Shipped |
 | N334 | `docs/non-cc/coding-agents/antigravity-analysis.md`; `docs/sdlc-lcm/test-eval-driven-development-landscape.md`; `docs/cc-community/CC-code-tooling-landscape.md` | Google's announcement; Anthropic's course page; the Archify repo | Shipped |
 | N335 | `docs/sdlc-lcm/agent-code-analysis-landscape.md`; `docs/sdlc-lcm/software-factory-landscape.md` | <https://openssf.org/>; <https://github.com/ossf/scorecard>; OpenSSF's blog and repos | Shipped |
+| N336 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md`; the sandbox and OpenShell docs | <https://www.cncf.io/>; CNCF's landscape data, vote issues and conformance checklists | Shipped |
+| N337 | `docs/non-cc/infrastructure/jev-analysis.md`; the System 1 and open decision model landscapes; `docs/cc-community/CC-memory-tooling-landscape.md` | Each repository's README, code and results files | Ready |
+| N338 | `docs/non-cc/protocols/agentic-payments-landscape.md`; `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md`; `docs/non-cc/reference/ai-trend-signals-landscape.md` | <https://rentahuman.ai/docs>; arXiv 2602.19514, 2604.20868, 2602.13622 | Ready |
+| N339 | `docs/non-cc/reference/open-decision-models-landscape.md` | Model cards and repositories, found through the community catalogues | After N338 |
 | N273 | `docs/non-cc/infrastructure/cloud-landing-zones-landscape.md`, or a stated reason to route it elsewhere | HashiCorp bulletin HCSEC-2026-64 on `discuss.hashicorp.com` | Read the bulletin's dated updates |
 | N274 | `docs/cc-community/CC-community-tooling-landscape.md` | The bytesofpurpose post on keeping Claude Code session logs, and each tool's repository | `gh api` each repository for stars, license and last push |
 | N276 | `docs/non-cc/context-memory/redis-iris-analysis.md` | Redis blog "Agents Are Software: Introducing the Next Chapter of Redis Iris" (2026-11-03) and the Redis Iris docs | Diff the six capabilities against the doc's sections; product facts from the docs, not the blog |
@@ -355,6 +360,10 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N333~~ | ~~Agents that learn from or act on traces: Sentry's Seer Agent, TimescaleDB, Habit (owner 2026-12-16: add)~~ | agent | Shipped 2026-12-16 in this PR: Sentry's Seer Agent and TimescaleDB Enterprise in the observability analysis; Habit in the RLVR section |
 | ~~N334~~ | ~~Small entries: Gemini Spark, Anthropic's forward-deployed-engineer course path, Archify (owner 2026-12-16: add)~~ | agent | Shipped 2026-12-16 in this PR: Gemini Spark in the Antigravity analysis (its harness, not the Google Cloud stack), the course path in the test and eval landscape, and an Archify entry |
 | ~~N335~~ | ~~OpenSSF: the foundation's AI work, Scorecard and what else fits (owner 2026-12-16: add)~~ | agent | Shipped 2026-12-16 in this PR: OpenSSF section in the code-analysis landscape; successors of the archived SLSA tools in the release evidence stack |
+| ~~N336~~ | ~~CNCF: project levels, the projects agents use, AI Conformance (owner 2026-12-16: section in an existing doc)~~ | agent | Shipped 2026-12-16 in this PR: new § 9 in the agent frameworks landscape; levels and vote dates added to the Agent Substrate and OpenShell entries |
+| N337 | Community projects around Jev, written up by benefit, concept and synergy (owner 2026-12-16) | agent | Ready |
+| N338 | Sites where agents hire people, and findarepo (owner 2026-12-16: one plain, unlinked sentence for the similarly named sites) | agent | Ready |
+| N339 | About 31 decision models that the community catalogues list and the corpus lacks (owner 2026-12-16: add as a row). Done when each has an entry or a reason under the pruning rule | agent | After N338 |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the GitHub App token (decided 2026-12-13 over `SYNC_PAT`; the workflow change, paperverse#202, merged 2026-12-14; the owner deferred the App setup on 2026-12-14 and again on 2026-12-15, and merges the weekly sync PR by hand until then) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
