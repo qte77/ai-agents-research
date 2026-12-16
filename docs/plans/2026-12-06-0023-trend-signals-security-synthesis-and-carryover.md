@@ -99,7 +99,7 @@ topic PRs, merged one at a time. All nine shipped, and so did N335 (OpenSSF), ad
 v0.40.0 was released the same day, and the owner then added N336 to N339: CNCF, the projects around Jev, sites
 where agents hire people, and a later batch of decision models. Next free ID: N340.
 
-**Next:** N337, N338, then N339. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
+**Next:** N338, then N339. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
 (the GitHub App setup), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
@@ -165,7 +165,7 @@ or on data; their defaults are in
 | N334 | `docs/non-cc/coding-agents/antigravity-analysis.md`; `docs/sdlc-lcm/test-eval-driven-development-landscape.md`; `docs/cc-community/CC-code-tooling-landscape.md` | Google's announcement; Anthropic's course page; the Archify repo | Shipped |
 | N335 | `docs/sdlc-lcm/agent-code-analysis-landscape.md`; `docs/sdlc-lcm/software-factory-landscape.md` | <https://openssf.org/>; <https://github.com/ossf/scorecard>; OpenSSF's blog and repos | Shipped |
 | N336 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md`; the sandbox and OpenShell docs | <https://www.cncf.io/>; CNCF's landscape data, vote issues and conformance checklists | Shipped |
-| N337 | `docs/non-cc/infrastructure/jev-analysis.md`; the System 1 and open decision model landscapes; `docs/cc-community/CC-memory-tooling-landscape.md` | Each repository's README, code and results files | Ready |
+| N337 | `docs/non-cc/infrastructure/jev-analysis.md`; the System 1 and open decision model landscapes; `docs/cc-community/CC-memory-tooling-landscape.md` | Each repository's README, code and results files | Shipped |
 | N338 | `docs/non-cc/protocols/agentic-payments-landscape.md`; `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md`; `docs/non-cc/reference/ai-trend-signals-landscape.md` | <https://rentahuman.ai/docs>; arXiv 2602.19514, 2604.20868, 2602.13622 | Ready |
 | N339 | `docs/non-cc/reference/open-decision-models-landscape.md` | Model cards and repositories, found through the community catalogues | After N338 |
 | N273 | `docs/non-cc/infrastructure/cloud-landing-zones-landscape.md`, or a stated reason to route it elsewhere | HashiCorp bulletin HCSEC-2026-64 on `discuss.hashicorp.com` | Read the bulletin's dated updates |
@@ -361,7 +361,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N334~~ | ~~Small entries: Gemini Spark, Anthropic's forward-deployed-engineer course path, Archify (owner 2026-12-16: add)~~ | agent | Shipped 2026-12-16 in this PR: Gemini Spark in the Antigravity analysis (its harness, not the Google Cloud stack), the course path in the test and eval landscape, and an Archify entry |
 | ~~N335~~ | ~~OpenSSF: the foundation's AI work, Scorecard and what else fits (owner 2026-12-16: add)~~ | agent | Shipped 2026-12-16 in this PR: OpenSSF section in the code-analysis landscape; successors of the archived SLSA tools in the release evidence stack |
 | ~~N336~~ | ~~CNCF: project levels, the projects agents use, AI Conformance (owner 2026-12-16: section in an existing doc)~~ | agent | Shipped 2026-12-16 in this PR: new § 9 in the agent frameworks landscape; levels and vote dates added to the Agent Substrate and OpenShell entries |
-| N337 | Community projects around Jev, written up by benefit, concept and synergy (owner 2026-12-16) | agent | Ready |
+| ~~N337~~ | ~~Community projects around Jev, written up by benefit, concept and synergy (owner 2026-12-16)~~ | agent | Shipped 2026-12-16 in this PR: entries in the Jev, System 1, open decision model and memory docs, and a table of shared concepts |
 | N338 | Sites where agents hire people, and findarepo (owner 2026-12-16: one plain, unlinked sentence for the similarly named sites) | agent | Ready |
 | N339 | About 31 decision models that the community catalogues list and the corpus lacks (owner 2026-12-16: add as a row). Done when each has an entry or a reason under the pruning rule | agent | After N338 |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the GitHub App token (decided 2026-12-13 over `SYNC_PAT`; the workflow change, paperverse#202, merged 2026-12-14; the owner deferred the App setup on 2026-12-14 and again on 2026-12-15, and merges the weekly sync PR by hand until then) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |

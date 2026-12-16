@@ -2,7 +2,7 @@
 title: Jev (TypeSafe AI) — System-One Decision Model
 purpose: What Jev is (question types, pricing, limits) and the qte77/feelings measured pilot using it as a pre-CI code-review gate.
 created: 2026-09-30
-updated: 2026-12-15
+updated: 2026-12-16
 status: trial
 ---
 
@@ -33,6 +33,10 @@ relying on these:
 - Input tokens cost $0.042 per million ($42 per billion); output tokens are free.
 - 64k tokens per request (the `state` plus every question combined); 32k tokens for the
   `state` plus the single longest question. A `TypeSafe-Danger-Zone-Long-Context: true` header raises both limits to 262k tokens (slower and less accurate).
+- Independent check of the limit: the [patdown probe][patdown-limits] (2026-09-18, `jev-1.13.0`) had a
+  96,768-byte diff accepted at 32,808 reported tokens and a 97,536-byte one rejected. It found no exact token
+  ceiling, and a byte cutoff doesn't work either: 131,072 spaces counted as only 2,363 tokens. For a gate like
+  the pilot below, this caps the diff that fits in one call.
 - Rate limits: set per organization, shown in the developer console, measured in tokens per second and requests per second; exceeding either returns 429, and higher limits are available on custom and enterprise plans. Numeric limits (100k tokens/second, 40 requests/second) are not on the page.
 
 ## Measured: Pre-CI Code-Change Gate
@@ -86,6 +90,23 @@ It fits routing and yes/no decisions repeated on every line, message, or loop st
 pilot's four independent per-change checks. It doesn't fit generating text, or a decision
 that needs context outside what's in the `state` — the single-use-abstraction lesson above
 is the same failure mode TypeSafe's own fit guidance warns about.
+
+### An independent map of the boundary (added 2026-12-16)
+
+The [Jev Capability Atlas][atlas] (Zaious, MIT, all runs on `jev-1.13.0` in September 2026, last push 2026-09-24)
+reaches the same rule from its own tests: ask whether the right answer can be recovered from the `state`. It adds
+what happens when it can't. Asked which expression fits a line of dialogue, Jev scored 0.807 on a Chinese set
+labelled from the text alone (calibration error, the gap between stated confidence and accuracy, 0.049). On an English set of TV dialogue labelled from the video it
+scored 0.436 (0.239), with a wrong answer at confidence 1.00. The sets differ in language and source as well, and the
+atlas says AI-written lines in the Chinese set inflate the 0.807, so this illustrates the rule rather than
+isolating it.
+
+- **Benefit:** a test to run before building. If the answer isn't in the `state`, a confidence threshold won't
+  catch the error, because the model is confident and wrong.
+- **Second warning sign, categories that overlap.** On an emotion-labelling task the atlas cites from a third
+  party, accuracy was 48% at a mean confidence of 0.819. We did not recheck that source.
+- **Limits:** the author wrote some of the labels, several test sets are small, and nothing was rerun on
+  `jev-1.14.0`. The author withdrew one conclusion and reran another suite after finding errors.
 
 ### A paper using Jev as the gate in front of a larger model (added 2026-12-15)
 
@@ -158,6 +179,7 @@ leaderboard claiming both outscore Jev 1.13 (the default has been 1.14.0 since 2
 |---|---|
 | [TypeSafe docs][typesafe-home] | "System One" framing, fit guidance |
 | [TypeSafe API reference][typesafe-api] | Question types and returned fields |
+| [Jev Capability Atlas][atlas] · [patdown input-limit probe][patdown-limits] | Third-party tests of where `jev-1.13.0` works and how much it accepts (read 2026-12-16) |
 | [TypeSafe models page][typesafe-models] | Model IDs, pricing, token limits, rate limits |
 | [qte77/feelings results page][feelings-results] | Published pilot results (human-readable) |
 | `site/data/results.json`, `site/data/ytdlp.json`, qte77/feelings@main (no URL — read via `gh api repos/qte77/feelings/contents/...`) | Raw pilot numbers cited above |
@@ -185,3 +207,5 @@ leaderboard claiming both outscore Jev 1.13 (the default has been 1.14.0 since 2
 [s1-pplx]: ../reference/system-1-decision-models-landscape.md#perplexity-pplx-decider
 [s1-jevspawn]: ../reference/open-decision-models-landscape.md#paper-jevspawn-fudan-sjtu-shanghai-innovation-institute
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
+[atlas]: https://github.com/Zaious/jev-capability-atlas/blob/main/README.en.md
+[patdown-limits]: https://github.com/tyler-dot-earth/patdown/blob/main/docs/jev-input-limits.md

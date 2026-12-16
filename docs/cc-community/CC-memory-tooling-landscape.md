@@ -33,6 +33,20 @@ Legend: ✓ explicit layer · ~ partial/implicit · — not a documented layer. 
 
 **Design lens — memory should change future behavior.** Beyond *what is stored*, the test for any of these layers is whether a stored item actually alters a later decision. André Lindenberg frames memory as a first-class component judged by behavior change — a "skillbook" that updates after tasks, failures, and feedback, not a passive transcript (Lindenberg, *Memory should change future behavior*, LinkedIn, 2026). It reframes episodic/procedural memory as the loop that lets an agent compound rather than merely recall — the same write-back-and-reuse intent behind this repo's CRLA/`docs/learnings/` flow.
 
+**Design lens — judge staleness when something happens, not when someone remembers to.** Most tools here retire a
+memory through an explicit command or a write-time rule ([CortexDB's supersession rule](#cortexdb-liliang-cn)
+is one). [invalidate][invalidate] (chopratejas, Apache-2.0, last push 2026-09-21, read 2026-12-16) asks
+[Jev](../non-cc/infrastructure/jev-analysis.md) a few yes/no questions about each stored memory whenever a new event
+arrives, and fixed rules in code decide.
+
+- **Benefit:** the stored text is never rewritten. A stale memory is marked, its replacement is stored beside it,
+  `restore` undoes a mistake, and unsure cases go to a person. Expiry dates run in plain code.
+- **Cost control:** at 20,000 memories one event costs $0.11 and 9 seconds, so a lazy mode checks a memory only
+  when it is about to be read ($0.007 per read).
+- **Evidence:** 89.2% strict accuracy on 157 of its own cases, with thresholds tuned on those cases. On
+  LongMemEval, questions without an update scored 71.1% with it and 71.3% without. The case it was built for,
+  where retrieval returns only the old value, has no published result yet. Treat it as a pattern, not a proven tool.
+
 ## agent-memory (tigerless-labs)
 
 **Repo**: [tigerless-labs/agent-memory][agent-memory] | **Stars**: 3,999 (checked 2026-11-26) | **License**: MIT | **Version**: 0.1.0 (README badge; no tagged GitHub release as of 2026-09-30, `gh api` — install from a checkout, no PyPI package yet)
@@ -539,6 +553,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | Source | Content |
 |---|---|
 | [agent-memory][agent-memory] | Long-term memory runtime for Claude Code/Codex/Hermes (README, `gh api`, 2026-09-30) |
+| [invalidate][invalidate] | Staleness judging for agent memory (README, `gh api`, 2026-12-16) |
 | [ai-memory][ai-memory] | Cross-agent long-term memory (Rust) |
 | [Byterover][byterover] · [paper][byterover-paper] | Agent memory layer (CLI) |
 | [gbrain][gbrain] · [COG-second-brain][cog] | Second-brain vault tools (READMEs, `gh api`, 2026-11-17) |
@@ -610,4 +625,5 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [meko-blog]: https://www.yugabyte.com/blog/what-to-do-when-your-ai-agents-have-amnesia/
 [meko-kiro]: https://www.yugabyte.com/blog/kiro-writes-the-spec-and-meko-remembers-why/
 [meko-site]: https://mekodata.ai
+[invalidate]: https://github.com/chopratejas/invalidate
 [contextcon]: https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/
