@@ -2,7 +2,7 @@
 title: System-1 Decision Models Landscape
 purpose: "Jev-style typed decision models (one forward pass, no free text) for agent routing and guardrails: use cases, the October 2026 vendor models and a third-party benchmark."
 created: 2026-09-30
-updated: 2026-12-14
+updated: 2026-12-16
 status: assess
 ---
 
@@ -74,7 +74,7 @@ confidence per choice.
   model call at all. 55 go to grok 4.7. 11 reach claude. 3 come to me". This is routing by
   escalation rather than by model choice: Jev's answers decide whether a costlier model sees the
   page at all, and a human still approves "anything that touches my keys or my money" (§6).
-- **Gap, narrowed but not closed**: re-checked 2026-10-09 — `docs.typesafe.ai`'s home, `/api`, and
+- **Gap, open only for a measured example** (updated 2026-12-16; vendor check from 2026-10-09): `docs.typesafe.ai`'s home, `/api`, and
   `/models` pages name no use case that selects *between other LLMs*; the only "routing" sentence
   found is in `/models` § Language support ("pay close attention to Confidence when routing"
   non-English content), a caution about Jev's own accuracy, not model selection. The corpus
@@ -82,9 +82,9 @@ confidence per choice.
   Two major vendors now name "routing" as a use case for their own Jev-style APIs — OpenAI's guide
   and Perplexity's cookbook, both above — but both worked examples route to a fixed internal label
   set (a department, or an escalate/review/queue/auto_reply/close bucket), not to a choice among
-  several candidate models. Still no system-1 decision model checked in this corpus, vendor or
-  independent, *ships a worked example* of selecting which model should answer a request. The
-  nearest matches already in this doc are narrower still: Laya's `Router` class picks among Laya's
+  several candidate models. No decision-model *vendor* checked in this corpus ships a worked example
+  of selecting which model should answer a request; one community project does (jev-router, next
+  bullet). The nearest vendor matches in this doc are narrower still: Laya's `Router` class picks among Laya's
   *own* three checkpoints (not other LLMs), and RuVector's decision layer classifies support
   tickets into a fixed department label set (77.3–84.0% accuracy) rather than routing between
   models. A third vendor, Microsoft, now *names* the exact pattern, without a worked example
@@ -93,7 +93,12 @@ confidence per choice.
   suggests, under "Consider trying out the following" (not a worked example), "Model routing:
   Evaluate an incoming request and select the best model for the task based on quality, cost, and
   latency requirements." The gap narrows again — a third vendor naming model-selection by name —
-  but stays open for a worked example.
+  but stays open for a vendor's worked example.
+- [jev-router][jev-router] (gargpratyush; shipped, read 2026-12-16) is the first worked example found: one Jev
+  call per user turn picks the model for Claude Code or Codex. Its rules are the useful part. An explicit
+  request wins, low confidence never downgrades, and a large conversation refuses a downgrade that would waste
+  more prompt cache than it saves. It publishes no savings figure, its last commit is from 2026-09-19, and each
+  prompt goes to TypeSafe. The gap that remains is a *measured* example.
 
 ### 2. Guardrails (block / grant)
 
@@ -110,6 +115,16 @@ confidence per choice.
 - Jev's own pre-CI pilot (observed) — [jev-analysis.md § Measured: Pre-CI Code-Change Gate][jev-pilot]:
   caught 76% of flawed changes at a 3.4% false-positive rate (2 of 59) on the repos it was tuned
   on, but a fixed threshold wrongly flagged 23% of clean changes on a held-out codebase.
+- [pi-warden][pi-warden] (DevMortimer; shipped, MIT, v2.21.4 on 2026-12-15, read 2026-12-16) puts a fixed floor
+  under the model. Plain code blocks destructive commands, tracks untrusted input and masks secrets, with no key
+  and no model call. A decision model is an optional second layer, hosted Jev or a local one, and only that
+  layer fails open. It runs in the Pi coding agent and as hooks in Claude Code and Codex.
+  - **Benefit:** an outage costs the judgement calls, not the protection.
+  - **Evidence, all self-reported:** no destructive command got through in 167,210 tool calls over 30 days. The
+    rules check, at its default 0.7 confidence cutoff, caught 62 of 68 violations, with 2 false alarms in 71
+    clean cases. Its own pre-registered A/B run
+    did not show the halving of rule violations it was built to detect, and guarded runs then cost 1.3–2x as
+    much, before later changes meant to cut that.
 - **Failure mode**: fail open, not closed. Abide's own README documents no fallback behavior for
   an outage or missing key (re-checked 2026-10-09; the fail-open risk is this corpus's own
   analysis in [CC-community-tooling-landscape.md § abide][abide-home], not an abide-stated
@@ -263,6 +278,11 @@ escalate-to-human.
   [agent-evaluation-metrics-landscape.md § Verbalized Confidence Calibration (Brier)][brier] for
   what the score means and why it can diverge from the act/abstain decision itself ("Calibrated
   Enough to Know, Not Calibrated to Act" — Aggarwal, arXiv:2608.27167).
+- [jev-voice-browser][jev-voice] (moritzkremb; shipped, read 2026-12-16) adds another outcome, **wait**. While
+  the user is still speaking, each partial transcript gets a typed question, "is the command complete?", and
+  the code goes on only above 0.6, after 900 ms of silence or on the recogniser's final result, and then
+  applies its other gates. The benefit is
+  acting early on streamed input without acting on half a command. The only tests it reports are its own.
 - **Failure mode**: treat an uncertain or blocked signal as its own outcome, never as a verdict —
   see [jev-analysis.md § Build for When It's Wrong][jev-wrong].
 
@@ -1147,6 +1167,7 @@ than reconciling them into one number.
 | Maziyar Panahi, LinkedIn post, 2026-10-08 (plain text, no link: `linkedin.com/posts/maziyarpanahi_someone-just-open-sourced-a-better-jev-share-7513969858003439616-8dc6`) | Trigger for this section; self-reported 24-model/669-decision clinical leaderboard, fetched verbatim via polyfetch 2026-10-09; post and its 7 comments checked for a leaderboard link (none found) |
 | Hugging Face Spaces API, `?author=MaziyarPanahi` | Author's full Space list (12), checked 2026-10-09 for a leaderboard match (none found) |
 | [GitHub changelog — Decision models in GitHub Copilot][gh-copilot-decisions] | Copilot SDK and CLI access to decision models, public preview 2026-12-12; read 2026-12-14 |
+| [pi-warden][pi-warden] · [jev-router][jev-router] · [jev-voice-browser][jev-voice] | READMEs, releases, `gh api` (read 2026-12-16) |
 | [OpenAI Decisions API guide][openai-decisions-guide] | Request/response shape, status ("public beta" on 2026-10-09; generally available on 2026-11-26), pricing, use cases; fetched 2026-10-09 |
 | [OpenAI Decisions API reference — `decisions.create`][openai-decisions-ref] | Worked request/response example (`model`/`input`/`questions`, `answers`/`usage`); fetched 2026-10-09 |
 | [OpenAI DevDay 2026 recap][openai-devday] | "Limited preview" status wording (differs from the guide/changelog) and the "agent's next action" use case; published 2026-10-07, fetched 2026-10-09 |
@@ -1304,3 +1325,6 @@ than reconciling them into one number.
 [jeveval-blog]: https://deepeval.com/blog/introducing-jev-as-a-judge
 [drex-v2-hf]: https://huggingface.co/nace-ai/drex-v2.0
 [vegaml-pypi]: https://pypi.org/project/vegaml/
+[pi-warden]: https://github.com/DevMortimer/pi-warden
+[jev-router]: https://github.com/gargpratyush/jev-router
+[jev-voice]: https://github.com/moritzkremb/jev-voice-browser

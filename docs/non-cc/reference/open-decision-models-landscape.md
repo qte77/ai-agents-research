@@ -2,7 +2,7 @@
 title: Open Decision Models Landscape — Community Jev Alternatives, Training, Serving and Tools
 purpose: "Open-weight and research Jev alternatives, training and serving your own decision model, and tools built on Jev, scored against the agent substrate rubric."
 created: 2026-12-03
-updated: 2026-12-14
+updated: 2026-12-16
 status: assess
 ---
 
@@ -219,6 +219,26 @@ No rubric row for either: both are serving paths over existing models (one train
 Ollama's own packaging), not new decision-model architectures — the same reasoning this doc
 already applies to pg-jev.
 
+### Typed decisions from a stock model (added 2026-12-16)
+
+Two small projects skip the decision model. They list the allowed answers, let an ordinary LLM read the input, and
+turn the probabilities of its next token into a probability per answer.
+
+- **Benefit:** a typed answer with probabilities from a model you already run, with no training. Run locally, no data
+  leaves your machine.
+- [open-alternative-jev][oaj] (ikermoel, Apache-2.0, last push 2026-09-25) is a Python library that asks several
+  questions in one pass. On the synthetic typed-decisions benchmark, stock Qwen3.6-27B scored 73.7% against 72.7%
+  for `jev-1.13.0`. The author calls that gap noise, and the Jev row was measured by the benchmark's authors. The
+  clearer difference is in the probabilities, whose distance from the reference answers (Kullback–Leibler
+  divergence) is 0.27 against 1.44. Accuracy collapses below 2B parameters, and it has no server.
+- [choosekit][choosekit] (NotXf1le, Apache-2.0, last push 2026-11-06) does this in TypeScript and as an MCP server
+  over llama.cpp, Ollama or OpenRouter (which sends the prompt out). In [its own run][choosekit-bench] on 1,000
+  SuperGPQA questions, Jev 1.13 scored 53.6%. Of nine stock models called through OpenRouter only Kimi K3 did
+  better (59.3%), at about 26 times the cost per decision. Its README says the probabilities are not
+  calibrated estimates of being right.
+- **Possible synergy, our idea:** a local backend for Jev tools such as [jev-cli][jev-cli], whose `-P local` switch
+  already accepts Jev-compatible servers such as Laya. Neither project speaks that API yet.
+
 ## CLM / CLM-8B (Contrastive-LM)
 
 **Repo**: [Contrastive-LM/CLM][clm] | **License**: Apache-2.0, code and weights (confirmed against
@@ -432,20 +452,41 @@ and edgextract have none yet, so their full entries live here.
   application of an existing decision model, not a new architecture (gap-driven scoring, plan 0011
   row O1).
 
-**Community catalogs.** Two CC0-licensed awesome lists track the Jev ecosystem and are useful
-discovery sources for this section; both describe their entries' numbers as author-reported, so
-treat them as leads to verify, not evidence:
+**What these tools share (added 2026-12-16).** In the ones worth copying, code owns the action and the model only
+answers typed questions. The variants differ in when they ask, and each is described where it belongs:
 
-- [cobanov/awesome-jev][awesome-jev-cobanov] — 575 stars (`gh api`, 2026-10-22); per its README the
+| Concept | Benefit | Example |
+|---|---|---|
+| Fixed floor, model optional | Protection survives an outage | pi-warden, [guardrails](system-1-decision-models-landscape.md#2-guardrails-block--grant) |
+| Ask on partial input | Act early without acting on half a command | jev-voice-browser, [confidence gate](system-1-decision-models-landscape.md#6-confidence-gate-act--confirm--human-in-the-loop-escalation) |
+| Ask once per turn | Pick the model before the work starts | jev-router, [model routing](system-1-decision-models-landscape.md#1-model-routing) |
+| Ask per event or on read | Stale memories are marked, never rewritten | invalidate, [memory lens](../../cc-community/CC-memory-tooling-landscape.md#memory-taxonomy) |
+| Check the `state` first | Avoids confident wrong answers | Jev Capability Atlas, [when it fits](../infrastructure/jev-analysis.md#an-independent-map-of-the-boundary-added-2026-12-16) |
+| No decision model at all | Local, nothing to train | open-alternative-jev, choosekit, [above](#typed-decisions-from-a-stock-model-added-2026-12-16) |
+
+One more pairing is our idea, not something built: [patdown][patdown] checks prose rules from a markdown file in CI, and
+abide checks AGENTS.md rules during the agent's turn, so one rule file could serve both.
+
+Trajectory: every project in this table was created between 2026-09-16 and 2026-09-19. pi-warden, jev-cli and
+jev-voice-browser were still updated in December and choosekit in November; jev-router, invalidate, patdown, the atlas and
+open-alternative-jev have had no commit since September.
+
+**Community catalogs.** Three CC0-licensed awesome lists track decision models and the Jev ecosystem and are
+useful discovery sources for this section. Treat their entries as leads to verify, not evidence:
+
+- [AnotiaWang/awesome-decision-models][awesome-dm] — 789 stars (`gh api`, 2026-12-16); not tied to one vendor, with
+  sections for hosted APIs, open models, inference techniques, runtimes, benchmarks and papers. It lists about
+  30 names this corpus does not cover yet.
+- [cobanov/awesome-jev][awesome-jev-cobanov] — 605 stars (`gh api`, 2026-12-16); per its README the
   catalog reached 155 entries after "20 source-reviewed integrations", grouped into provider,
   framework, browser/computer-use, context/compaction and evaluation sections. MrJev/awesome-jev-1
   is a stale fork of it (pushed 2026-09-20 only).
-- [MrJev/awesome-jev][awesome-jev-mrjev] — 17 stars; its README states "597 entries · every one
-  checked to actually call Jev", sets a written bar (Jev central, 10+ stars, it runs) and says it
+- [MrJev/awesome-jev][awesome-jev-mrjev] — 22 stars; its README states "724 entries · every one
+  checked to actually call Jev" (read 2026-12-16), sets a written bar (Jev central, 10+ stars, it runs) and says it
   "is not affiliated with or endorsed by TypeSafe AI." Adds two tables found nowhere else: "What
   We Found Running These" (issues its maintainers report from running tools in containers) and "Running Without Jev" (which tools accept a
   non-Jev endpoint, checked by the maintainers). The account behind it (MrJev, created
-  2026-09-18) does not say who runs it; 17 of its 18 public repos are forks.
+  2026-09-18) does not say who runs it, and neither does its website; 17 of its 18 public repos are forks.
 
 ## Also found: JevK5 and SemIf
 
@@ -599,8 +640,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | Name | Reason | Date | Link |
 |---|---|---|---|
 | probably | (criterion 3) 12 stars, no releases, last push 2026-09-19 (`gh api` 2026-11-22); the README calls it "an experimental toy language"; no measured benefit or named independent users. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/southpolesteve/probably> |
-| jev-browser | (criterion 3) 375 stars (`gh api` 2026-11-22); the README calls it "early software" and lists five runs on real sites, only one with numbers (about 4 s, $0.0016), with no method or task set, and no benchmark folder or named independent users found. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/jkudish/jev-browser> |
+| jev-browser | (criterion 3) 383 stars, v0.8.14 on 2026-11-30 (`gh api` 2026-12-16); the README calls it "early software" and lists five runs on real sites, only one with numbers (about 4 s, $0.0016), with no method or task set, and no benchmark folder or named independent users found. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/jkudish/jev-browser> |
 | JEV-as-a-Judge (CMU paper) | (criterion 1) no code, package or weights from the authors: the authors' repository `yubol-bobo/jev-as-a-judge` is a project website only, and the paper's "supplementary reproducibility package" has no link (arXiv HTML and project page, 2026-11-22). Reassess: an official code release | 2026-11-22 | <https://arxiv.org/abs/2609.26550> |
+| jev-router, jev-voice-browser | (criterion 3) 688 and 438 stars; no measured benefit published. Their concepts are kept in [system-1 § 1 and § 6](system-1-decision-models-landscape.md#1-model-routing); jev-router has had no commit since 2026-09-19. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-16 | <https://github.com/gargpratyush/jev-router>, <https://github.com/moritzkremb/jev-voice-browser> |
+| jev-cli, patdown | (criterion 3) 22 and 16 stars; jev-cli gates agent tool calls from the command line, patdown checks prose rules in CI; no measured benefit found. Reassess: as above | 2026-12-16 | <https://github.com/Nasrallah-AL/jev-cli>, <https://github.com/tyler-dot-earth/patdown> |
 
 ## Cross-References
 
@@ -627,6 +670,7 @@ No rubric row: a serving engine over existing decision models, not a new archite
 
 | Source | Content |
 |---|---|
+| [open-alternative-jev][oaj] · [choosekit][choosekit] · [jev-cli][jev-cli] · [patdown][patdown] | READMEs, LICENSE files, `gh api` (read 2026-12-16) |
 | [Flide][flide] · [paper][flide-paper] | README, LICENSE, releases via `gh api`; arXiv abstract page; read 2026-12-04 |
 | [Unsloth decision-model example notebook][unsloth-decision-notebook] | `FastDecisionModel`/`DecisionTrainer` usage, 4-bit+LoRA setup, `calibrate()`/`predict()` shapes, reported accuracy/ECE numbers, LGPL-3.0 notebook license, dead guide link; fetched 2026-10-11 |
 | [Unsloth guide — train your own decision model][unsloth-decision-guide] | "Same design as Cloudflare's Clef" framing, supported base models, 3,000-row accuracy table, training hardware/time, `UNSLOTH_SYSTEMONE_MODEL` serving; fetched 2026-10-11 |
@@ -685,6 +729,12 @@ No rubric row: a serving engine over existing decision models, not a new archite
 [pg-jev]: https://github.com/realZachi/pg-jev
 [awesome-jev-cobanov]: https://github.com/cobanov/awesome-jev
 [awesome-jev-mrjev]: https://github.com/MrJev/awesome-jev
+[awesome-dm]: https://github.com/AnotiaWang/awesome-decision-models
+[oaj]: https://github.com/ikermoel/open-alternative-jev
+[choosekit]: https://github.com/NotXf1le/choosekit
+[choosekit-bench]: https://github.com/NotXf1le/choosekit/blob/main/benchmarks/README.md
+[jev-cli]: https://github.com/Nasrallah-AL/jev-cli
+[patdown]: https://github.com/tyler-dot-earth/patdown
 [osi-pgl]: https://opensource.org/license/postgresql
 [jevk5]: https://github.com/allebee/jevk5
 [jevbench]: https://github.com/fstandhartinger/jevbench
