@@ -34,6 +34,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 | [agentic-enterprise-os-landscape.md § Agent registries compared](../non-cc/frameworks/agentic-enterprise-os-landscape.md#agent-registries-compared) | A2A agent cards, MCP Registry, AWS, Google Cloud, Agent 365, Agentforce, ServiceNow AI Control Tower, IBM watsonx.governance, Workday: versions, ownership, retirement | non-cc |
 | [microsoft-365-copilot-analysis.md § Governance: Agent 365 covers agents, not SharePoint skills](../non-cc/agents/microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills) | What Agent 365 governs and what it doesn't | non-cc |
 | [microsoft-agent-stack-analysis.md](../non-cc/agents/microsoft-agent-stack-analysis.md) | Frontier, Foundry, Copilot Studio, Agent 365 and the other names | non-cc |
+| [microsoft-agent-stack-analysis.md § Design guidance](../non-cc/agents/microsoft-agent-stack-analysis.md#design-guidance-what-an-agent-may-propose-versus-what-policy-allows-read-2026-12-16) | Autonomy kept apart from authority, a gateway as the only route, and an orchestration ladder | non-cc |
 | [salesforce-agentforce-analysis.md § Agentforce Registry and MuleSoft Agent Fabric](../non-cc/agents/salesforce-agentforce-analysis.md#agentforce-registry-and-mulesoft-agent-fabric) | Agentforce Registry and MuleSoft Agent Fabric | non-cc |
 | [zed-analysis.md § External agents and the ACP Registry](../non-cc/coding-agents/zed-analysis.md#external-agents-and-the-acp-registry) | Installing external agents from the ACP Registry | non-cc |
 
