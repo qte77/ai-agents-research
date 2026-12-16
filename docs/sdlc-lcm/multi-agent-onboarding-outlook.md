@@ -41,7 +41,7 @@ They go out of sync when one is updated and the rest forgotten.
 - MCP Dev Summit North America was held 2026-04-02 to 04-03 in New York
 
 **Implication for qte77**: current `AGENTS.md` + `CLAUDE.md` dual approach covers
-both CC-specific and standard agent contexts. CC now reads AGENTS.md as a fallback (v2.1.277+; every provider since v2.1.281), so the open choice is
+both CC-specific and standard agent contexts. CC now reads AGENTS.md as a fallback (v2.1.277+; more providers and sessions since v2.1.281, listed above), so the open choice is
 whether to consolidate (a CLAUDE.md that imports `@AGENTS.md`, or AGENTS.md alone).
 
 ## Agent-Agnostic Artifact Design
