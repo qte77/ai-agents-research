@@ -67,7 +67,7 @@ Documented at antigravity.google; the pages carry no dates except the blog post.
 
 The Gemini model names in [How It Works](#how-it-works) predate Neon and were not rechecked. The I/O blog already lists scheduled background tasks; Automations are the documented remote form. `/goal` is covered in [Goal Loop](#goal-loop).
 
-**Gemini Spark (consumer, announced 2026-05-19).** Google's I/O post describes Gemini Spark as a 24/7 cloud-hosted personal agent in the Gemini app that runs on Gemini 3.5 and the Antigravity harness ([Gemini app post][gemini-spark-blog]; read 2026-12-16). It is a consumer product; whether it is also offered to developers or on Google Cloud, and its later rollout, were not checked. Concept: one agent harness shared by a coding tool and a personal assistant. Trajectory: Antigravity's harness moved from coding into the consumer app; beyond that, unknown.
+**Gemini Spark (consumer, announced 2026-05-19).** Google's I/O post describes Gemini Spark as a 24/7 cloud-hosted personal agent in the Gemini app that runs on Gemini 3.5 and the Antigravity harness ([Gemini app post][gemini-spark-blog]; read 2026-12-16). It is a consumer product; whether it is also offered to developers or on Google Cloud, and its later rollout, were not checked. Concept: one agent harness shared by a coding tool and a personal assistant. Trajectory: the harness behind the coding tool now also runs a consumer assistant; beyond that, unknown.
 
 ## Adoption Decision
 
