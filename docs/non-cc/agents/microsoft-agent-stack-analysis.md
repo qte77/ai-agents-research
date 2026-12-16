@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-14
+updated: 2026-12-16
 status: assess
 ---
 
@@ -352,8 +352,42 @@ Workflow agents are not among the listed types (the preview workflow designer is
 - **Price basis:** "There is no additional charge for creating or running Foundry-native agents
   using prompts and workflows"; "Hosted agents are billed based on the underlying container compute
   consumed per hour"; model tokens and tools are billed separately [foundry-agent-pricing].
+- **Foundry plugin in the GitHub Copilot app:** Microsoft's Foundry devblog post of 2026-12-14 says the `microsoft-foundry`
+  plugin "is now generally available" in the GitHub Copilot app (documented, read 2026-12-16). It installs from the
+  awesome-copilot plugin marketplace, needs a Foundry project, and covers the loop from choosing a template to deploying
+  to Foundry; hosted agents can be tested locally in Agent Inspector, prompt agents are tested in the Foundry portal.
+  Still preview per the same post: prompt agents with the Microsoft Copilot harness, and Agent Optimizer. The prompt
+  gallery needs plugin version 1.0.18 or later, and for prompt agents with azd-managed orchestration the tool attachments
+  are read-only in the plugin. Concept: an agent-authoring canvas inside a coding-agent app, delivered as a plugin.
+  Trajectory: the post says the earlier preview "focused on hosted agents" and lists a scenario-based prompt gallery and
+  prompt agents with the Microsoft Copilot harness as new since then; next steps unknown.
 - **Decision models:** Foundry also hosts Microsoft-Decision-1, covered in
   [system-1-decision-models-landscape.md](../reference/system-1-decision-models-landscape.md#microsoft-decision-1-microsoft-foundry).
+
+### Design guidance: what an agent may propose versus what policy allows (read 2026-12-16)
+
+Two Microsoft architecture pages give the vendor's own guidance for agent systems; both are advice, not a shipped product.
+
+- **"Swap the agent, keep the decision"** ([Azure Architecture Blog][swap-agent], published 2026-11-29, one Microsoft
+  author's proposal): the contract for a business capability, not the agent, is the unit of design and replacement.
+  The agent decides how to do the task; the business side decides what may happen and executes the transaction. A
+  policy decision point answers allow, escalate or deny on each consequential action, so what an agent may propose
+  (autonomy) is kept separate from what it may make happen (authority). Model and tool calls go through the Azure API
+  Management AI gateway, with network rules that make the gateway the only route, so a prompt cannot widen the
+  boundary; each agent has its own Entra Agent ID with read-only roles and a separate executor writes. The post's own
+  three autonomy levels (its classification, not a standard): L1 assist (a person decides and acts), L2 recommend (a
+  person approves, then the executor acts) and L3 act within limits. The contract sets the maximum level; a registry
+  sets the current one. A new agent can first run in shadow mode on copies of live tasks with proposals only
+  evaluated. It names existing Azure services but calls the build "one way to build it"; its Agent Action Decision
+  Protocol is an individual draft, work in progress.
+- **[AI agent orchestration patterns][azure-patterns]** (Azure Architecture Center, updated 2026-12-09): a ladder that
+  starts at a direct model call and says to use the lowest level of complexity that works, then sequential, concurrent,
+  group chat, handoff and magentic orchestration. Its security section asks for least privilege and authentication
+  between agents, and its human-participation section asks which steps need a person, whether the input is optional or
+  mandatory, and whether it is an approval or feedback.
+
+Concept: put the limit of an agent's reach in infrastructure (identity, a gateway as the only route, an external
+policy check), not in its prompt. Trajectory: unknown; both pages are guidance and the second is updated in place.
 
 ## Roles, identity and licences
 
@@ -582,6 +616,8 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Maester][maester], [`maester365/maester`][maester-repo], [checks][maester-tests], [Copilot Studio checks][maester-copilot-studio], [Maester Cloud][maester-cloud], [pricing][maester-cloud-pricing] | Community test framework: license, engine, CI targets, agent check titles, the cloud layer (read 2026-12-07) |
 | [Microsoft365DSC][m365dsc], [`Microsoft365DSC/Microsoft365DSC`][m365dsc-repo] | Tenant configuration as code: scope, AI-related resources, telemetry, 2.x release notes; [PR #7445][m365dsc-7445], [issue #6975][m365dsc-6975] on TCM, [`microsoft/M365DSC-to-TCM`][m365dsc-to-tcm] (read 2026-12-07) |
 | [ScubaGear][scubagear], [Monkey365][monkey365], [Prowler][prowler], [CIPP][cipp] | Broader tenant posture tools: README scope; license, stars and releases via `gh api` (read 2026-12-07) |
+| [Foundry plugin in the GitHub Copilot app (GA post)][foundry-plugin-ga] | GA statement, preview carve-outs, requirements (read 2026-12-16) |
+| [Swap the agent, keep the decision][swap-agent] · [AI agent orchestration patterns][azure-patterns] | Contract-driven architecture, gateway as only route, L1 to L3; orchestration ladder and human-participation advice (read 2026-12-16) |
 | [Microsoft Agent 365 — Overview][agent365-overview] | GA date, registry scope, per-user licensing model |
 | [Agent 365 GA blog (2026-05-01)][agent365-ga-blog] | GA statement, E7 or standalone USD15 price, local-agent discovery plan naming Claude Code (read 2026-12-03) |
 | [Agent 365 connected platforms][a365-connected-platforms], [Anthropic Claude connector][a365-connected-claude], [Third-party agent observability][a365-third-party-obs] | Seven synced platforms, read-only, manual sync, key-based credentials; Claude connector preview; third-party observability a Frontier preview (read 2026-12-03) |
@@ -710,3 +746,6 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [monkey365]: https://github.com/silverhack/monkey365
 [prowler]: https://github.com/prowler-cloud/prowler
 [cipp]: https://github.com/CyberDrain/CIPP
+[foundry-plugin-ga]: https://devblogs.microsoft.com/foundry/plugin-for-microsoft-foundry-is-now-generally-available-in-the-github-copilot-app
+[swap-agent]: https://techcommunity.microsoft.com/blog/azurearchitectureblog/swap-the-agent-keep-the-decision/4577674
+[azure-patterns]: https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns
