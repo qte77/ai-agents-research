@@ -366,7 +366,8 @@ Workflow agents are not among the listed types (the preview workflow designer is
 
 ### Design guidance: what an agent may propose versus what policy allows (read 2026-12-16)
 
-Two Microsoft architecture pages give the vendor's own guidance for agent systems; both are advice, not a shipped product.
+Two Microsoft pages, an engineer's blog post and an Azure Architecture Center guide, advise on agent systems; neither
+is a shipped product.
 
 - **"Swap the agent, keep the decision"** ([Azure Architecture Blog][swap-agent], published 2026-11-29, one Microsoft
   author's proposal): the contract for a business capability, not the agent, is the unit of design and replacement.
@@ -380,9 +381,10 @@ Two Microsoft architecture pages give the vendor's own guidance for agent system
   sets the current one. A new agent can first run in shadow mode on copies of live tasks with proposals only
   evaluated. It names existing Azure services but calls the build "one way to build it"; its Agent Action Decision
   Protocol is an individual draft, work in progress.
-- **[AI agent orchestration patterns][azure-patterns]** (Azure Architecture Center, updated 2026-12-09): a ladder that
-  starts at a direct model call and says to use the lowest level of complexity that works, then sequential, concurrent,
-  group chat, handoff and magentic orchestration. Its security section asks for least privilege and authentication
+- **[AI agent orchestration patterns][azure-patterns]** (Azure Architecture Center, page footer "Last updated on
+  2026-02-12"): a ladder of three levels, a direct model call, a single agent with tools, then multiagent orchestration,
+  with the advice to use the lowest level that works. The multiagent level has five patterns: sequential, concurrent,
+  group chat, handoff and magentic. Its security section asks for least privilege and authentication
   between agents, and its human-participation section asks which steps need a person, whether the input is optional or
   mandatory, and whether it is an approval or feedback.
 
