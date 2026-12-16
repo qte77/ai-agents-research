@@ -1,6 +1,6 @@
 ---
 title: AI Trend Signals Landscape
-purpose: "AI trend signals: prediction markets, investor requests (YC RFS, Sequoia), GitHub Trending and the GH Archive event history; what each measures, how to read them, a dated snapshot."
+purpose: "AI trend signals: prediction markets, investor requests, arXiv paper counts, GitHub Trending and the GH Archive event history; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
 updated: 2026-12-16
 status: assess
@@ -8,14 +8,15 @@ status: assess
 
 ## What It Is
 
-The rest of the corpus documents tools, papers and practices. This doc covers three signals from outside it
-that show what traders, funds and GitHub users are pointing at. Each signal measures something different, and
+The rest of the corpus documents tools, papers and practices. This doc covers four signals from outside it
+that show what traders, funds, researchers and GitHub users are pointing at. Each signal measures something different, and
 none of them is evidence of adoption:
 
 | Signal | What it measures | What it does not measure |
 |---|---|---|
 | [Prediction markets](#prediction-markets) | What traders will pay for a contract that settles on a named source, such as a leaderboard on a date | Whether the source is a good measure; thin markets move on small sums |
 | [Investor requests](#investor-requests) | What a fund says it wants founders to build | What gets built, funded or used |
+| [Research papers](#research-papers-arxiv) | What share of new arXiv papers name a term | Use, quality, or whether the paper is about the term |
 | [GitHub Trending](#github-trending) | Which repositories gained the most stars over a day or a week | Use, quality or security; stars can be gamed |
 
 Every figure below has a read date. Treat a figure older than a few weeks as history, not current state.
@@ -135,10 +136,46 @@ elementalsouls/Claude-BugHunter 8,163; kunkundi/crossdesk 2,930; cathrynlavery/d
 adding any of these to the corpus, check them under the
 [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter).
 
+## Research papers (arXiv)
+
+A count of how many new papers use a term shows what researchers write about. It says nothing about use, and an
+abstract can name a term in passing.
+
+**Method (read 2026-12-16).** For each of ten terms we took every paper that the [arXiv API][arxiv-api] returned in
+eight computer science categories (arXiv codes AI, CL, LG, SE, CR, MA, HC, IR), by first submission date, from January 2025 to
+November 2026. We matched the term in the title and abstract with a narrow and a wide pattern, and divided by all papers
+in those categories that month, because the total grew too: from 5,921 papers in January 2025 to 12,406 in November 2026.
+The table compares the share for September to
+November with June to August. We fixed the rules before reading any data: a change of 25% or more counts as rising or falling,
+and fewer than 20 matches a month is too few to say.
+
+| Term (narrow pattern) | Jun to Aug 2026, share (papers) | Sep to Nov 2026, share (papers) | Direction |
+|---|---|---|---|
+| coding agent | 1.19% (379) | 1.79% (729) | Rising, +51%; the wide pattern agrees |
+| agent harness | 0.50% (158) | 0.84% (341) | Rising, +69%; the wide pattern agrees but is noisy |
+| agent skills | 0.48% (154) | 0.35% (142) | Falling by our rule, -28%; the wide pattern is flat (-21%) |
+| agent memory | 0.44% (139) | 0.43% (174) | Flat |
+| Model Context Protocol | 0.34% (108) | 0.35% (143) | Flat |
+| computer use | 0.24% (78) | 0.26% (105) | Flat |
+| indirect prompt injection | 0.16% (52) | 0.20% (81) | Flat by our rule (+22%) |
+| context engineering, agent-to-agent, agentic retrieval-augmented generation (RAG) | under 20 a month | under 20 a month | Too few to say |
+
+**How far to trust it.** We read the matched sentence for 20 papers per term, 200 in all, and judged about one in
+nine a false match, most often an ordinary evaluation harness or agents talking inside a simulation. That
+check used the wide pattern, and the share differed by term: none of 20 for computer use, 7 of 20 for agent harness. We
+did not measure it for the narrow pattern in the table. The search itself ran on abstracts, so a paper that names a
+term only in its title is missed.
+
+**What it changes here.** Papers on coding agents and on harnesses are the first place to look for new evidence
+([coding agents](../coding-agents/coding-agents-comparison-landscape.md), [harness](../../_topics/harness.md)). Flat doesn't mean unimportant: papers on agent memory
+and on the Model Context Protocol grew in number by 25% and 32%, close to the 27% for all papers. The exact phrase
+"context engineering" is still rare: four to seven of these papers a month from September to November, or 20 to 30 with
+the wide pattern.
+
 ## Reading the signals together
 
 - A theme counts as a trend only when it shows up in more than one signal and in the corpus's own sources,
-  such as papers, releases or vendor documentation. One signal alone is a lead.
+  such as papers read in full, releases or vendor documentation. One signal alone is a lead.
 - Record the read date and, for markets, the settlement source and rule next to every figure.
 - Compare like with like: a price change over weeks on the same contract, or the same RFS theme across
   seasons, rather than one reading.
@@ -157,9 +194,11 @@ adding any of these to the corpus, check them under the
 | [Sequoia: 2026: This is AGI][sequoia-agi], [AI Ascent 2026][sequoia-ascent] | Investor (first-party) | 2026-12-06 |
 | [GitHub Trending][gh-trending] | Platform page | 2026-12-06 |
 | [GitHub search API][gh-search-api], [searching for repositories][gh-search-repos], [Acceptable Use Policies][gh-aup] | Platform documentation | 2026-12-06 |
+| [arXiv API][arxiv-api], counts of titles and abstracts | Repository data (first-party) | 2026-12-16 |
 | [GH Archive][gharchive], [igrigorik/gharchive.org][gharchive-repo] | Project site and repository (first-party) | 2026-12-11 |
 
 [kalshi-help]: https://help.kalshi.com/
+[arxiv-api]: https://info.arxiv.org/help/api/user-manual.html
 [kalshi-quickstart]: https://docs.kalshi.com/getting_started/quick_start_market_data
 [kalshi-api-series]: https://docs.kalshi.com/api-reference/market/get-series-list
 [kalshi-api-one]: https://docs.kalshi.com/api-reference/market/get-series
