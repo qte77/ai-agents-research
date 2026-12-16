@@ -86,9 +86,9 @@ Two Neo4j posts place an ontology at the centre of an agent stack. They are vend
 
 For what "ontology" means in this corpus, see [Semantic model, ontology and knowledge graph as a context layer](../infrastructure/semantic-layers-data-catalog-landscape.md#semantic-model-ontology-and-knowledge-graph-as-a-context-layer).
 
-**One author's framing.** George Anadiotis's [Year of the Graph newsletter, Vol. 32][yotg] (September 2026) reads the word "ontology" as moving through four roles: meaning (formal semantics), traversal (knowledge graphs), reasoning (decision systems) and action (agents, which need to know what is permitted). It is one commentator's view, not a standard, and the page frames the roles as a progression more than four rival definitions. Its practical point, in our words: an ontology is cheap to generate with a model but costly to validate, so trust in it is the bottleneck. That matches the verify-then-keep idea above.
+**One author's framing.** Fanghua (Joshua) Yu, as summarised in George Anadiotis's [Year of the Graph newsletter, Vol. 32][yotg] (autumn 2026), argues that teams use the word "ontology" for different problems, and orders them as a progression: meaning (formal semantics), traversal (knowledge graphs), reasoning (decisions) and action (agents, which need to know what is permitted). It is one author's view, not a standard. Anadiotis adds a practical point: an ontology is now cheap to generate and still costly to validate, so trust is the bottleneck. That matches the verify-then-keep idea above.
 
-Concept: a machine-readable ontology as a shared guardrail for agents, versioned like code. Trajectory: Neo4j published the spec repo in May 2026 and shipped a 2.0 release in December; beyond that, unknown.
+Concept: a machine-readable ontology as a shared guardrail for agents, versioned like code. Trajectory: the spec repo was created in May 2026 and reached release 2.0 in December; beyond that, unknown.
 
 ## Adoption Decision
 
@@ -106,7 +106,7 @@ stage is tracked in [qte77/doc-pipeline-engine#317](https://github.com/qte77/doc
 |---|---|
 | [gogoymh/ontology-anything][repo] README, `LICENSE`, release v0.1.0, `gh api` (read 2026-12-14) | Features, verifier behaviour, `held` reasons, pipeline, benchmarks, trilogy, licence, stars, dates |
 | [Neo4j: enterprise knowledge layer][neo4j-kl], [ontology graph spec][neo4j-spec], [spec repo][neo4j-spec-repo] (`gh api`), [Context Engine page][neo4j-ce] (read 2026-12-16) | Knowledge-layer parts, spec design, licence, releases, preview status |
-| [Year of the Graph, Vol. 32][yotg] (read 2026-12-16) | One author's meaning-traversal-reasoning-action framing |
+| [Year of the Graph, Vol. 32][yotg] (read 2026-12-16) | Yu's meaning, traversal, reasoning and action roles, and Anadiotis on trust |
 
 [repo]: https://github.com/gogoymh/ontology-anything
 [agentskills]: https://agentskills.io
