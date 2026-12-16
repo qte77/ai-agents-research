@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents and harnesses compared from their own docs: input, media, configuration, CLI surface, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-11
+updated: 2026-12-16
 status: assess
 ---
 
@@ -274,6 +274,56 @@ elsewhere in this file read before 2026-12-11 may use the V1 names.
 - **Custom commands are moving into skills.** Codex CLI marks custom prompts deprecated in favour of skills,
   and Copilot CLI treats `.claude/commands/` files as a skill format.
 
+### Unanswered prompts and automatic approval
+
+Two things decide whether an agent can run while nobody watches: what happens to a prompt that nobody answers, and
+what happens when the automatic reviewer gives no answer. Read 2026-12-16 from the vendors' docs or their released
+source; nothing was run. "None found" means no time limit in the files read, not proof that there is none.
+
+| Agent (version read) | A prompt nobody answers | Automatic approval | The reviewer fails or times out | A hook that changes the call |
+|---|---|---|---|---|
+| Claude Code | In an interactive session, questions wait by default; `askUserQuestionTimeout` can close them after 60 seconds, 5 or 10 minutes ([tools](../../cc-native/configuration/CC-tools-inventory.md#question-auto-continue-timeout-read-2026-12-16)) | Auto mode, a reviewer model ([permissions](../../cc-native/sandboxing/CC-permissions-bypass-analysis.md#when-auto-mode-blocks-categories-and-review-read-2026-12-11)) | Denied | The changed call usually runs; later calls in the same response can be refused ([hooks](../../cc-native/configuration/CC-hooks-system-analysis.md#updatedinput-in-auto-mode-read-2026-12-16)) |
+| Codex CLI 0.178.0 | None found; `codex exec` rejects approvals and questions at once ([code][ap-codex-exec]) | `approvals_reviewer = "auto_review"`, a reviewer model | Denied, after 90 seconds by default ([limit][ap-codex-limit], [code][ap-codex]). One exception: when review isn't required and the request is too large for it, the reviewer gives no decision, only a warning | Reviewed again ([code][ap-codex-hook]) |
+| Gemini CLI 0.74.0 | None found; headless runs deny ([docs][ap-gemini-policy]) | Rules, plus an optional model check that is off by default | A checker that crashes or times out denies ([code][ap-gemini-checker]), but the optional model check **allows** the call when its own model request fails or returns nothing usable ([code][ap-gemini-model]) | The rules run on the changed call ([code][ap-gemini]) |
+| GitHub Copilot CLI 1.0.128 | None found; autopilot and `-p` deny what still needs approval ([docs][ap-copilot-auto]) | Assisted permissions, a reviewer model ([docs][ap-copilot]) | Back to normal handling: asks you, or denies in autopilot and `-p` ([docs][ap-copilot]) | Not documented on the pages read |
+| Qwen Code 0.30.3 | None found in the CLI; `qwen serve` has `--permission-response-timeout-ms`, off by default ([docs][ap-qwen-serve]) | Auto mode, a reviewer model in two stages ([docs][ap-qwen-auto]) | Asks for manual approval ([docs][ap-qwen-auto]), which helps only if someone is there to answer | Validated and checked again; a hook's "allow" skips nothing ([docs][ap-qwen-hooks]) |
+| OpenCode 2.5.1 | None found; `opencode run` rejects the request and carries on; with `--auto` it approves, except requests marked as required ([code][ap-opencode-run]) | Rules only, and the base policy allows everything except reading `.env` files (`.env.example` is allowed), which asks ([docs][ap-opencode]) | No reviewer | Not confirmed |
+| Cline 4.1.29 | A terminal waits. Without one, approvals are denied, and the code answers a question with its **first option** ([code][ap-cline-term]). The Cline Hub web view denies after 10 minutes, a limit fixed in the code ([code][ap-cline]) | Per-tool policies, no reviewer model ([docs][ap-cline-perm]) | No reviewer | Approval sees the changed input ([code][ap-cline-hook]) |
+| Goose 1.63.0 | None found; `goose run` cancels in the two approval modes ([code][ap-goose-run]) | Smart approval, and an optional second reviewer called adversary mode ([docs][ap-goose]) | Adversary mode **allows** the call ([docs][ap-goose]) | Hooks can only allow or block ([docs][ap-goose-hooks]) |
+
+What to take from it:
+
+- **Check what a failed review does before leaving an agent alone.** Claude Code and Codex deny, Copilot CLI and
+  Qwen Code go back to asking, and Goose's adversary mode and Gemini CLI's optional model check let the call
+  through. The same outage stops one agent and removes a safeguard from another.
+- **A hook that rewrites commands belongs in the test plan.** Codex, Gemini CLI, Qwen Code and Cline check the
+  rewritten call. Claude Code's server reviews the original, so a rewrite can get the calls after it refused.
+- **A long unattended run needs allow and deny rules set in advance, not a timer.** Of these eight, Claude Code, Cline Hub and `qwen serve` are the
+  ones where we found a time limit on an unanswered prompt. Elsewhere a prompt waits, or a headless run denies it.
+
+[ap-codex]: https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/ext/guardian-reviewer/src/completion.rs#L92-L179
+[ap-codex-limit]: https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/ext/guardian-reviewer/src/lib.rs#L94-L95
+[ap-codex-hook]: https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/core/src/tools/registry.rs#L429
+[ap-gemini]: https://github.com/google-gemini/gemini-cli/blob/v0.74.0/packages/core/src/scheduler/scheduler.ts#L668-L718
+[ap-copilot]: https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands
+[ap-qwen-auto]: https://github.com/QwenLM/qwen-code/blob/v0.30.3/docs/users/features/auto-mode.md
+[ap-qwen-hooks]: https://github.com/QwenLM/qwen-code/blob/v0.30.3/docs/users/features/hooks.md
+[ap-opencode]: https://github.com/anomalyco/opencode/blob/v2.5.1/services/site/src/docs/content/permissions.mdx
+[ap-cline]: https://github.com/cline/cline/blob/v4.1.29/apps/cline-hub/src/server/approvals.ts
+[ap-goose]: https://github.com/aaif-goose/goose/blob/v1.63.0/documentation/docs/guides/security/adversary-mode.md
+[ap-codex-exec]: https://github.com/openai/codex/blob/rust-v0.178.0/codex-rs/exec/src/lib.rs#L2713-L2745
+[ap-gemini-policy]: https://github.com/google-gemini/gemini-cli/blob/v0.74.0/docs/reference/policy-engine.md
+[ap-gemini-checker]: https://github.com/google-gemini/gemini-cli/blob/v0.74.0/packages/core/src/safety/checker-runner.ts
+[ap-gemini-model]: https://github.com/google-gemini/gemini-cli/blob/v0.74.0/packages/core/src/safety/conseca/policy-enforcer.ts
+[ap-copilot-auto]: https://docs.github.com/en/copilot/concepts/agents/copilot-cli/autopilot
+[ap-qwen-serve]: https://github.com/QwenLM/qwen-code/blob/v0.30.3/docs/developers/daemon/04-permission-mediation.md
+[ap-opencode-run]: https://github.com/anomalyco/opencode/blob/v2.5.1/packages/cli-rs/crates/cli/src/run/prompt.rs
+[ap-cline-term]: https://github.com/cline/cline/blob/v4.1.29/apps/cli/src/utils/approval.ts
+[ap-cline-perm]: https://github.com/cline/cline/blob/v4.1.29/docs/sdk/guides/permission-handling.mdx
+[ap-cline-hook]: https://github.com/cline/cline/blob/v4.1.29/sdk/packages/agents/src/agent-runtime.ts
+[ap-goose-run]: https://github.com/aaif-goose/goose/blob/v1.63.0/crates/goose-cli/src/session/mod.rs#L1419-L1440
+[ap-goose-hooks]: https://github.com/aaif-goose/goose/blob/v1.63.0/documentation/docs/guides/context-engineering/hooks.md
+
 ## Model access and billing
 
 Same 15 rows, a different question: can you pay a model provider directly, can you point the harness
@@ -534,6 +584,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | Source | Established |
 |---|---|
 | [Claude Code: work with images][cc-workflows] | Drag, paste, path |
+| Links marked `ap-*` in [Unanswered prompts and automatic approval](#unanswered-prompts-and-automatic-approval) | Vendor docs and released source of the seven agents besides Claude Code, read 2026-12-16 |
 | [Claude Code: tools reference][cc-tools] | Read tool images and PDFs |
 | [Claude Code: voice dictation][cc-voice] | `/voice`, account requirement |
 | [Codex: image inputs][codex-img] | Paste, `--image` |

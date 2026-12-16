@@ -3,7 +3,7 @@ title: CC Permissions Bypass Analysis
 source: https://code.claude.com/docs/en/settings
 purpose: Analysis of --dangerously-skip-permissions flag, permission modes, team inheritance, and safer alternatives for headless/CI execution.
 created: 2026-03-17
-updated: 2026-12-11
+updated: 2026-12-16
 status: research
 ---
 
@@ -194,6 +194,10 @@ From the [permission-modes page][cc-modes] and the [auto-mode configuration page
   verdict. When that is because a safety check separate from auto mode refused the classifier's own request, or
   the classifier's answer did not parse, the block gets no notification and no **Recently blocked** entry; a
   refusal by that separate check also does not count toward the thresholds.
+- **No verdict because a hook changed a call.** A `PreToolUse` hook that rewrites one call can get later calls in
+  the same response refused; see [CC-hooks-system-analysis.md](../configuration/CC-hooks-system-analysis.md#updatedinput-in-auto-mode-read-2026-12-16).
+  Those refusals don't count toward the ten responses in a row without a verdict after which auto mode stops the turn
+  ([error reference](https://code.claude.com/docs/en/errors#the-server-returned-no-safety-verdict), read 2026-12-16).
 - **Thresholds in detail.** The total counter lasts for the session and resets only when its own limit
   triggers. After three blocks in a row a terminal prompt (`Claude Code will automatically block this request`)
   waits two minutes; the arrow keys keep it waiting, and on timeout the action is blocked and Claude keeps

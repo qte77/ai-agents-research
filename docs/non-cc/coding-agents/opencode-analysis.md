@@ -3,7 +3,7 @@ title: opencode Analysis
 source: https://github.com/anomalyco/opencode
 purpose: Analysis of opencode as a provider-agnostic, open-source terminal coding agent with TUI, desktop, and headless modes.
 created: 2026-06-16
-updated: 2026-12-11
+updated: 2026-12-16
 status: trial
 ---
 
@@ -35,7 +35,11 @@ subscription and routes all inference through GitHub.
 | Agent | Purpose | Default permissions |
 |---|---|---|
 | **build** | Full development loop — edit files, run bash | Full write + execute |
-| **plan** | Read-only analysis of unfamiliar codebases | Edits disabled; bash requires approval |
+| **plan** | Read-only analysis of unfamiliar codebases | Edits denied except under `~/.opencode/plan`; shell commands follow your permission rules |
+
+**Correction 2026-12-16:** this table used to say that `plan` asks before shell commands. The
+[permissions page at 2.5.1][oc-permissions] says the base policy allows everything except reading `.env` files (`.env.example` is allowed), which
+asks, so add your own shell rule if you want a prompt. See also [unanswered prompts](coding-agents-comparison-landscape.md#unanswered-prompts-and-automatic-approval).
 
 Switch between agents with Tab. A **general subagent** (`@general`) handles
 complex multi-step searches and delegates sub-tasks while keeping the primary
@@ -170,3 +174,4 @@ ready to trial. Gate full adoption on desktop GA and production mileage reports.
 [sst]: https://sst.dev
 [gh-copilot-cli]: ../agents/github-copilot-cli-analysis.md
 [rune]: https://github.com/anomalyco/rune
+[oc-permissions]: https://github.com/anomalyco/opencode/blob/v2.5.1/services/site/src/docs/content/permissions.mdx
