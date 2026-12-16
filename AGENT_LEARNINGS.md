@@ -112,6 +112,14 @@ description: Non-obvious patterns that prevent repeated mistakes across sprints
 - **References**: [lychee.toml](lychee.toml) (excludes `docs/archive/` — repoint archive-bound links to live homes before deleting), [PR #237](https://github.com/qte77/ai-agents-research/pull/237).
 - **Promoted (2026-06-21)**: recurred 3×+ — including false-negative "create-new" calls on docs that already existed (`databricks-genie-analysis.md`, `opennote-analysis.md`) and a missed whole section (the Agent-HUD block in `ag-ui-protocol-landscape.md`). Constraint added to the read-discipline rule ("Verify subagent findings before acting"), now the shared [read-discipline rule](https://github.com/qte77/claude-code-plugins/blob/main/.claude/rules/read-discipline.md) (plan 0001).
 
+### Unexpanded glossary abbreviations surface only when a lane's branch ships
+
+- **Context**: Docs written in worktree lanes, shipped one by one by the lead.
+- **Problem**: `make check_coverage` stopped two branches on 2026-12-16, N329 (BLEU) and N330 (OWL). The lane brief asks writers to expand glossary abbreviations but leaves the check itself to the lead, so a miss showed up only at shipping time. Both terms had been in the glossary since 2026-11-21.
+- **Solution**: Run `make check_coverage` on each lane branch when the lane finishes, and again after every rebase, because `main` may have gained glossary rows. Fix each "not expanded" line by writing the expansion once, or by linking `docs/glossary.md`.
+- **Same letters, other meaning**: don't paste the glossary's expansion unread. In N330, OWL meant CAMEL's Optimized Workforce Learning, not the Web Ontology Language; the doc now says so and links the glossary.
+- **References**: [lane brief, step 6](.claude/skills/adding-research-source/references/lane-brief.md), [#1486](https://github.com/qte77/ai-agents-research/pull/1486), [#1487](https://github.com/qte77/ai-agents-research/pull/1487).
+
 ### Local Workflow subagents load the user-level rules, but may see an older memory index
 
 - **Context**: Writing prompts for Workflow-tool subagents, and deciding whether to paste rule text into them.
