@@ -2,7 +2,7 @@
 title: CC Output Verification Methods
 purpose: How to verify/validate Claude Code's own agentic outputs — across dynamic workflows, agent teams, subagents, plan mode, and memory — using hooks, structured-output schemas, and headless asserts.
 created: 2026-06-27
-updated: 2026-06-27
+updated: 2026-12-16
 status: adopt
 ---
 
@@ -14,7 +14,7 @@ The repo has evaluation *landscapes* (metrics, tools) but no guide on verifying 
 - **Structured output schema-validates the final result** — a programmatic pass/fail signal.
 - **There is no first-party eval runner** — verification is DIY (headless pipe + your own asserts, optionally an adversarial re-check).
 
-All mechanism facts below are first-party verified against the CC hooks / agent-teams / CLI / Agent-SDK / memory docs (2026-06-27).
+All mechanism facts below are first-party verified against the CC hooks / agent-teams / CLI / Agent-SDK / memory docs (2026-06-27); the hook and plan-mode facts were read again on 2026-12-16.
 
 ## Verify matrix (mechanism → surface)
 
@@ -23,7 +23,7 @@ All mechanism facts below are first-party verified against the CC hooks / agent-
 | **Dynamic workflow** | Script-level adversarial-verify stage; `/deep-research` per-claim voting | The workflow script can spawn skeptic subagents per finding |
 | **Agent team** | `TaskCompleted` / `TeammateIdle` hooks (block incomplete work); a reviewer teammate | Team hooks gated behind `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS` |
 | **Subagent** | Structured-output schema (`--json-schema` / SDK `outputFormat`) + `SubagentStop` hook | `SubagentStop` exit 2 keeps the subagent working |
-| **Plan** | Human approval at the plan-mode UI gate (**not** a hook) | Programmatic gating → intercept `Stop` + parse the transcript |
+| **Plan** | Human approval when Claude presents the plan | Programmatic gating → `PreToolUse` hook matching `ExitPlanMode` |
 | **Memory** | `/memory` audit; `PreToolUse` hook for must-always rules | `CLAUDE.md` loads as a *user message* — context, not enforced |
 
 ## Hooks: the deterministic backbone
@@ -40,8 +40,11 @@ Block-capable hook events feed your stderr back to the model and stop the action
 |---|---|
 | Blocking (`Stop`, `SubagentStop`, `PreToolUse`, `TaskCompleted`, `TeammateIdle`, `TaskCreated`) | Blocks the action + stderr → model |
 | `PostToolUse` | Does **not** block; stderr → model |
-| Info-only (`SessionStart`, `Notification`, `CwdChanged`, …) | Does **not** block; stderr → **user only** |
-| `PostToolUseFailure`, `StopFailure`, `WorktreeRemove` | Exit code + output **ignored** |
+| `PostToolUseFailure` | Does **not** block (the tool already failed); stderr → model |
+| Info-only (`SessionStart`, `CwdChanged`, …) | Does **not** block; stderr → **user only** |
+| `Notification` | Exit code + stderr **ignored** |
+| `StopFailure` | Exit code + output **ignored**, except `terminalSequence` |
+| `WorktreeRemove` | Any non-zero exit code makes the removal fail if the directory still exists |
 
 Cross-ref: [CC-hooks-system-analysis.md](../configuration/CC-hooks-system-analysis.md) for the full event table; [CC-ralph-enhancement-research.md](CC-ralph-enhancement-research.md) for the Stop-hook re-verify pattern; [CC-agent-teams-orchestration.md](CC-agent-teams-orchestration.md) for the team gates.
 
@@ -61,7 +64,7 @@ Cross-ref: [CC-cli-reference.md](../configuration/CC-cli-reference.md) (`--json-
 
 ## Plan mode
 
-The verification point is the **interactive approval gate** when Claude presents the plan (auto / accept-edits / review manually / keep planning). There is **no `ExitPlanMode` hook event** — plan approval is a TUI interaction, not a lifecycle hook. To gate plan *content* programmatically, intercept `Stop` (the planning turn's end) and parse the transcript; there is no dedicated plan-approval hook. Entry points: `/plan` prefix and `--permission-mode plan`.
+The verification point is the **interactive approval gate** when Claude presents the plan (auto / accept-edits / review manually / keep planning). `ExitPlanMode` is a tool, not a hook event, so a **`PreToolUse` hook with the matcher `ExitPlanMode`** can check the plan first: its input carries the plan text (`plan`) and the file path (`planFilePath`). Return `deny` to stop the call. To approve without the prompt, return `allow` together with `updatedInput`; `allow` alone isn't enough. When `/plan` opens a sidebar, Claude carries out the plan without calling `ExitPlanMode`. If a settings file or a plugin's `hooks/hooks.json` has a hook with `ExitPlanMode` in its matcher when the session starts, `/plan` enters plan mode instead. With a skill's hook or a `*` matcher, turn the sidebar off yourself ([hooks reference][cc-hooks], read 2026-12-16). Entry points: `/plan` prefix and `--permission-mode plan`.
 
 ## Memory
 
