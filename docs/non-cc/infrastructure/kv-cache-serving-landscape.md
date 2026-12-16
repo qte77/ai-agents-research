@@ -234,7 +234,7 @@ PagedAttention under [Memory management / paging](#memory-management--paging) (K
 
 | Paper (arXiv, first version) | Bottleneck it targets | Authors' headline number |
 | ---------------------------- | --------------------- | ------------------------ |
-| [Attention Is All You Need][transformer] (1706.03762, 2017-06) | Replaces recurrent and convolutional layers with attention alone, so training is faster and more parallel (the abstract says it trains faster) | 28.4 BLEU on WMT 2014 English-German |
+| [Attention Is All You Need][transformer] (1706.03762, 2017-06) | Replaces recurrent and convolutional layers with attention alone, so training is faster and more parallel (the abstract says it trains faster) | 28.4 BLEU (Bilingual Evaluation Understudy) on WMT 2014 English-German |
 | [FlashAttention][flashattn] (2205.14135, 2022-05) | Memory traffic between GPU high-bandwidth memory and on-chip SRAM, for exact attention | 3x on GPT-2 at length 1K |
 | [FlashAttention-2][flashattn2] (2307.08691, 2023-07) | Low GPU utilisation: non-matrix-multiply work, single-head parallelism, shared-memory traffic | about 2x over FlashAttention; 50-73% of peak FLOPs/s on A100 |
 | [GPTQ][gptq] (2210.17323, 2022-10) | Weight size, by one-shot 3 or 4-bit weight quantization | about 3.25x faster than FP16 on A100 (175B-class models) |
