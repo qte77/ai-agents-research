@@ -3,7 +3,7 @@ title: Ontology Anything Analysis
 source: https://github.com/gogoymh/ontology-anything
 purpose: Analysis of Ontology Anything, a stateless Rust service that turns documents and media into a schema-grounded ontology whose text facts are kept only when their quote is found in the source.
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
 status: assess
 ---
 
@@ -76,6 +76,20 @@ extract (this repo), check mappings between ontologies with Lean as the judge
 ([Meta Ontology Lean][mol]), and serve the result to assistants over MCP (`auto_ontology_mcp`
 records, contract version 1.3); we did not read the other two repositories.
 
+## Related: Neo4j Knowledge Layer and Ontology Spec
+
+Two Neo4j posts place an ontology at the centre of an agent stack. They are vendor pages, so the descriptions are what Neo4j says, not tested behaviour.
+
+- **Enterprise knowledge layer** ([Neo4j blog][neo4j-kl], by Neo4j's AI Field CTO, read 2026-12-16). The post describes a shared layer between data and agents with three parts: an ontology (technical, domain, business-process, policy and organization), the enterprise data, and a memory of decision traces from earlier agent runs. Its argument is that meaning should live once in that layer instead of being copied into each agent. The post names no availability status.
+- **Ontology graph specification** ([Neo4j blog][neo4j-spec], dated 2026-11-05, read 2026-12-16). An ontology is one JSON or YAML document checked against a published JSON Schema; it carries node and relationship definitions, aliases, constraints and a reference field to external standard terms, with documented mappings to selected RDFS and SHACL constructs but no RDF serialization yet. Licence: Apache-2.0 per the post and the repo's licence field. Status: the [repo][neo4j-spec-repo] has release v2.0.0 (2026-12-10) and 83 stars (`gh api`, read 2026-12-16), while the post's getting-started section cites schema 1.1.0.
+- **Context Engine.** Neo4j's [product page][neo4j-ce] says it is available in private preview (read 2026-12-16). It is not described in either post above, and its capabilities are vendor claims.
+
+For what "ontology" means in this corpus, see [Semantic model, ontology and knowledge graph as a context layer](../infrastructure/semantic-layers-data-catalog-landscape.md#semantic-model-ontology-and-knowledge-graph-as-a-context-layer).
+
+**One author's framing.** George Anadiotis's [Year of the Graph newsletter, Vol. 32][yotg] (September 2026) reads the word "ontology" as moving through four roles: meaning (formal semantics), traversal (knowledge graphs), reasoning (decision systems) and action (agents, which need to know what is permitted). It is one commentator's view, not a standard, and the page frames the roles as a progression more than four rival definitions. Its practical point, in our words: an ontology is cheap to generate with a model but costly to validate, so trust in it is the bottleneck. That matches the verify-then-keep idea above.
+
+Concept: a machine-readable ontology as a shared guardrail for agents, versioned like code. Trajectory: Neo4j published the spec repo in May 2026 and shipped a 2.0 release in December; beyond that, unknown.
+
 ## Adoption Decision
 
 **Assess.** The verify-then-keep pattern and the `held` quarantine are well worth borrowing for any
@@ -91,6 +105,8 @@ stage is tracked in [qte77/doc-pipeline-engine#317](https://github.com/qte77/doc
 | Source | Content |
 |---|---|
 | [gogoymh/ontology-anything][repo] README, `LICENSE`, release v0.1.0, `gh api` (read 2026-12-14) | Features, verifier behaviour, `held` reasons, pipeline, benchmarks, trilogy, licence, stars, dates |
+| [Neo4j: enterprise knowledge layer][neo4j-kl], [ontology graph spec][neo4j-spec], [spec repo][neo4j-spec-repo] (`gh api`), [Context Engine page][neo4j-ce] (read 2026-12-16) | Knowledge-layer parts, spec design, licence, releases, preview status |
+| [Year of the Graph, Vol. 32][yotg] (read 2026-12-16) | One author's meaning-traversal-reasoning-action framing |
 
 [repo]: https://github.com/gogoymh/ontology-anything
 [agentskills]: https://agentskills.io
@@ -98,3 +114,8 @@ stage is tracked in [qte77/doc-pipeline-engine#317](https://github.com/qte77/doc
 [fluree]: fluree-analysis.md
 [graphify]: ../../cc-community/CC-code-tooling-landscape.md#graphify-safishamsi
 [ocr-section]: ../infrastructure/web-scraping-extraction-landscape.md#document-ocr-pipelines
+[neo4j-kl]: https://neo4j.com/blog/agentic-ai/enterprise-knowledge-layer/
+[neo4j-spec]: https://neo4j.com/blog/developer/the-neo4j-ontology-graph-specification-a-pragmatic-open-ai-first-approach/
+[neo4j-spec-repo]: https://github.com/neo4j/ontology-graph-spec
+[neo4j-ce]: https://neo4j.com/product/context-engine/
+[yotg]: https://yearofthegraph.xyz/newsletter/2026/09/meaning-traversal-reasoning-action-the-graph-stack-for-agentic-ai-the-year-of-the-graph-newsletter-vol-32-autumn-2026/

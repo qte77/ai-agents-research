@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-14
+updated: 2026-12-16
 status: reference
 ---
 
@@ -170,6 +170,8 @@ Cross-ref: [searxng-analysis.md](searxng-analysis.md) — deep-dive on self-host
 | [ScraperAPI](https://www.scraperapi.com/) | Free tier; paid | No | Proxy-rotation + JS rendering API at scale |
 | [Decodo](https://decodo.com/) | Free tier; from $0.09/1K | No | 125M+ IP network; formerly Smartproxy |
 | [Scrape.do](https://scrape.do/) | ~$0.60/1K req | No | 110M+ proxies; HTML/JSON/XML/MD output, JS render; ~98.6% success at low cost |
+
+Apify's docs describe [Server Actors][apify-server] (the feature was called Actor Standby mode) as Actors with a server interface that answer HTTP requests directly, without starting a run first (documented, read 2026-12-16), so an agent can fetch results inside its own loop.
 
 ## Document-Specific Extraction
 
@@ -395,3 +397,4 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [fc-data-connectors]: https://www.firecrawl.dev/blog/data-connectors
 [fc-alex-site]: https://alexandria.firecrawl.dev/
 [fc-claude-integration]: https://www.firecrawl.dev/integrations/claude
+[apify-server]: https://docs.apify.com/platform/actors/running/standby
