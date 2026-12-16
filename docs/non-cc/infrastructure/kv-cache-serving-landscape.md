@@ -254,7 +254,7 @@ baseline is vLLM, which already had paging. Where it goes next: unknown.
 ### Worked sizing note: KV cache and the compute-to-memory ridge
 
 Computed here, not taken from a source. Inputs: the Llama 3.1 70B configuration ([config mirror][llama-config]; the
-official repository is gated, so we did not check the mirror against Meta's copy) lists 80 layers, 64 attention heads, 8
+official repository is gated, so the mirror was not checked against Meta's copy) lists 80 layers, 64 attention heads, 8
 KV heads, hidden size 8192, bfloat16 and 131,072 positions. Head size is 8192 / 64 = 128 (derived; the file has no
 `head_dim`).
 
@@ -279,9 +279,9 @@ ridge = dense FLOPs/s / bytes/s = 989.5e12 / 3.35e12 = about 295 FLOPs per byte
 
 An operation that does fewer FLOPs per byte moved than the ridge is limited by memory bandwidth, not by compute, in this
 simple roofline model. Decode attention reads the whole KV cache for each new token while doing a few operations per byte
-(our reading), so it sits far below the ridge; reading 40 GiB once at 3.35 TB/s takes about 12.8 ms, a floor on one
+(estimated here), so it sits far below the ridge; reading 40 GiB once at 3.35 TB/s takes about 12.8 ms, a floor on one
 decode step for that sequence on one GPU. Prefill batches many tokens through the same weights, so it sits nearer the
-compute side (our reading). Check it against your own model, precision and hardware.
+compute side (inferred here). Check it against your own model, precision and hardware.
 
 ## Current state of the art (2026)
 
