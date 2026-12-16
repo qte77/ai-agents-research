@@ -70,7 +70,7 @@ real Franka tasks with 10 trials each. The paper's 88.76% on LIBERO is a trainin
 result; keep it apart from the 50.8%. The real-robot checkpoint also saw extra RoboLab trajectories in fine-tuning
 (paper, section 4.4), so "zero-shot" there is weaker than on the simulated test. All numbers are the authors' own, from one lab.
 The [repo][fastrua-repo] is Apache-2.0 (GitHub API, read 2026-12-16) and its README lists released code, checkpoints and
-datasets; we did not check the licence of each checkpoint or dataset.
+datasets; the licence of each checkpoint or dataset was not checked.
 
 - **Concept:** distil a frontier model's short traces into a small local model, then use RL to close the gap, and read a
   headline number by asking whether it is a training curve or a held-out test.
