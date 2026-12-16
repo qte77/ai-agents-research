@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-08
+updated: 2026-12-16
 status: assess
 ---
 
@@ -140,6 +140,15 @@ This report fits the [failure-mode evidence](#multi-agent-failure-modes) above a
 review-swap incident echoes the [silent-failure taxonomy][silent]. It is a single run with a self-built benchmark and
 a self-chosen judge model, so treat the scale numbers as indicative.
 
+## CAMEL framework paper
+
+[CAMEL Framework (arXiv 2612.18082)][camel-2612] (preprint, submitted 2026-12-11, by CAMEL-AI.org and many co-authors; read 2026-12-16) is an infrastructure paper for the open-source CAMEL agent framework. It is not the prompt-injection defence CaMeL, which is covered in the [vulnerability landscape](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md). The authors report evaluating the framework on 30+ benchmarks and applications, and state an Apache-2.0 licence and 18,000+ GitHub stars (the authors' own figures; the repo was not checked).
+
+- **Agent-count result, as the authors report it.** Section 5.7 uses GAIA with a shared GPT-4o backbone: going from one agent to a two-agent role-playing pair adds 20.6 points, and their OWL-optimised Workforce reaches an average of 60.61 with GPT-4o and 69.70 with Claude-3.7-Sonnet. They call the trend single agent, then role-playing, then Workforce monotonic. The authors build and benefit from the framework; the settings also differ by backbone (pass@3 for GPT-4o, replanning once for Claude-3.7-Sonnet, per their implementation details), and an independent reproduction was not looked for.
+- **What the limitations add.** Appendix D says the paper does not rigorously establish scaling laws for agents, that its results give preliminary evidence and do not characterise a quantitative law, and that no benchmark yet validates scaling of agents, environments and evolution together. It also says retries do not fully stop cascading failures, safety in tool use cannot be guaranteed, and that reproducing experiments is costly (about $100 for one single-agent GPT-4.1-mini SWE-bench setup). Appendix B's million-agent claim rests on a test with a simulated 0.1 s model call, which the authors say measures scheduling overhead, not inference latency.
+- **Against the cost side.** The gain here comes with the token overhead Anthropic describes in [Token cost of multi-agent systems](../frameworks/workflow-frameworks-landscape.md#token-cost-of-multi-agent-systems); neither source puts the two on one scale.
+- **Concept and trajectory.** Concept: treat agent count as a scaling axis, but as a hypothesis the authors themselves mark unproven. Trajectory: the project began as role-playing agents (2023, from its earlier papers, not opened) and moved through OWL and Workforce to this framework paper; what comes next is unknown.
+
 ## Multi-Agent Failure Modes
 
 What follows is evidence from papers and the corpus, with each source's own scope noted.
@@ -220,6 +229,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Run agents in parallel][cc-agents-doc] | Claude Code's documented parallelism approaches, checked 2026-11-18 |
 | [AgentRun repo][agentrun-gh] · [site][agentrun-site] | README, LICENSE and `gh api` stats; vendor-reported case studies, 2026-11-18 |
 | [Agent teams docs][cc-teams-doc] | Teammates, mailboxes, limitations, message trust, checked 2026-11-18 |
+| [CAMEL Framework][camel-2612] | Section 5.7 (GAIA), Appendices B and D; authors' own results (read 2026-12-16) |
 | [Why Do Multi-Agent LLM Systems Fail?][mast] | MAST: 1600+ traces, 14 modes, 3 categories |
 | [Why Agentic Workflows Fail][taxonomy-2610] | Stage-by-capability failure taxonomy |
 | [When Agents Coordinate][coord-2608] | Coordination networks over 1,902 runs |
@@ -250,6 +260,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [cc-agents-doc]: https://code.claude.com/docs/en/agents
 [cc-teams-doc]: https://code.claude.com/docs/en/agent-teams
 [mast]: https://arxiv.org/abs/2503.13657
+[camel-2612]: https://arxiv.org/abs/2612.18082
 [taxonomy-2610]: https://arxiv.org/abs/2610.17418
 [coord-2608]: https://arxiv.org/abs/2608.16801
 [ms-eval]: https://arxiv.org/abs/2610.22869
