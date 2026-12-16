@@ -3,7 +3,7 @@ title: DeepSeek Harness — Plugin-Native Agent Harness
 purpose: Assess DeepSeek AI's open-source, Cordis-based "everything-is-a-plugin" agent harness and its very early developer preview
 source: https://github.com/deepseek-ai/deepseek-harness
 created: 2026-09-24
-updated: 2026-11-09
+updated: 2026-12-16
 status: assess
 ---
 
@@ -52,6 +52,18 @@ standard like Agent Plugins.
 
 Cross-ref: a hosted issue-to-pull-request agent for comparison is in [github-copilot-cloud-agent-analysis.md](../agents/github-copilot-cloud-agent-analysis.md).
 
+## Community Phone Client (DSH Go)
+
+[ccch1mneyyy/dsh-Go][dshgo] (AGPL-3.0, with `sdk/` and `examples/` under MIT; 59,208 stars, created 2026-10-25, v2.0.0 on 2026-12-15; `gh api`, read 2026-12-16) is an
+unofficial app that puts DeepSeek Harness on Android, iOS and HarmonyOS phones. It runs the harness on the phone, or connects
+to one on your computer or server over SSH or DSH Remote, a separate community project. It can also read the phone's screen and tap for you, with three levels of
+confirmation; by default, passwords and payments are handed back to you.
+
+**Before you use it:** running the harness on the phone doesn't keep your data on the phone. Model requests, and screen content when phone control is on, go
+to the model provider you set up. It depends on one maintainer: apart from nine commits
+signed by an agent, all 5,080 carry the same name, and 1,672 issues were open on 2026-12-16. Evidence level:
+README-documented; nothing was installed.
+
 ## Sources
 
 | Source | Content |
@@ -59,7 +71,9 @@ Cross-ref: a hosted issue-to-pull-request agent for comparison is in [github-cop
 | [deepseek-ai/deepseek-harness repo][repo] | README, architecture, developer-preview status, license (first-party) |
 | GitHub API repo metadata, 2026-09-24 | Stars(234,648)/forks(28,223), MIT, dates, issues/PRs disabled |
 | [deepseek-ai/dsh-superagent-prototype][superagent] | README, `docs/003-execution.md`, `package.json`, LICENSE, commit list; `gh api` 2026-11-09 |
+| [ccch1mneyyy/dsh-Go][dshgo] | README (Chinese), LICENSE file and `gh api` record, read 2026-12-16 |
 
 [repo]: https://github.com/deepseek-ai/deepseek-harness
+[dshgo]: https://github.com/ccch1mneyyy/dsh-Go
 [cordis]: https://github.com/cordiverse/cordis
 [superagent]: https://github.com/deepseek-ai/dsh-superagent-prototype
