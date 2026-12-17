@@ -1036,6 +1036,38 @@ source for the framing; the newsletter's rollback timing is not in the post as r
 No rubric row: under this corpus's gap-driven scoring policy, a new row is added only when it could
 change an open cell in the rubric's evidence census; this entry doesn't, so none is added here.
 
+### Nemotron 3.5 Decision (NVIDIA)
+
+**First-party**: [model card][nemotron-decision-hf] · [launch blog][nemotron-decision-blog] (2026-12-15) |
+**License**: OpenMDW 1.1 (confirmed against the repo's `LICENSE`) | read 2026-12-17
+
+An open-weight 8.49B model for text and JSON, with up to 128K tokens per read. It builds on
+Nemotron-Labs-Diffusion-8B, a Ministral 3 model with bidirectional attention. The weights come in BF16
+(about 17 GB) and NVFP4, with an open fine-tuning recipe.
+
+**Two modes.** Accuracy mode, the default, reads the input once per question. Throughput mode reads it once for
+all questions, and the card warns that accuracy can drop. Both third-party results below used NVFP4 in
+throughput mode, so neither measures the default mode or the BF16 weights.
+
+| Board (third-party run) | Nemotron 3.5 Decision | Jev 1.14 | Reading |
+|---|---|---|---|
+| [Artificial Analysis index v2.1][aa-decision-index-leaderboard] | 66.4, 98 ms per task | 66.2, 92 ms | About equal |
+| [Community Decision Index 0.4.1][decision-index-space], Full score | 56.53 | 60.24 | Behind; 14th of the 55 models with 5B to 10B parameters |
+| Same board, private tasks from new domains | 36.85 | 48.26 | Clearly behind |
+| Same board, public suite (no longer counted) | 70.61 | 60.70 | Ahead |
+
+- **Its strength is speed.** On the community board's hardware it has a median of 18.3 ms, the lowest of those 55
+  models, which confirms NVIDIA's claim. The best of them, PKU-KCL-Meteor-9B v1.5, scores 63.55 at 44.4 ms.
+- **It declines rather than guesses.** On Artificial Analysis's knowledge and reasoning tests it answers 11% and 0%
+  correctly, with non-hallucination rates of 95% and 90%. Don't use it for questions that need outside knowledge.
+- **Training overlap.** The card says the training data was cleaned against the public boards, and that the community
+  index v0.3 and JevBench were used to choose the checkpoint. The community board still left out one private
+  test because of evidence that it overlapped the training data.
+- **Partner results** in the blog (SAP, Docusign, Thoughtworks and others) are published by NVIDIA and were not
+  checked here.
+
+No rubric row: it changes no open cell in the rubric's evidence census.
+
 ## Artificial Analysis Decision Index (third-party benchmark, launched 2026-10-13)
 
 [Artificial Analysis][aa-decision-index-article] — a vendor-neutral AI-model-benchmarking firm, not
@@ -1243,6 +1275,9 @@ than reconciling them into one number.
 | [Artificial Analysis — Decision Index launch article][aa-decision-index-article] | Launch date, composition (four 25%-weighted evals), call-format quote, launch-time scores, per-eval leaders, cost/speed ranges, calibration summary, model/baseline counts (a frozen 2026-10-13 snapshot — re-checked 2026-10-15 and found unchanged: still shows only Jev 1.13, no d1-ultra/Jev 1.14); fetched via WebFetch 2026-10-15 |
 | [Artificial Analysis — Decision Index methodology][aa-decision-index-methodology] | Eval weights and dataset filtering detail, non-hallucination-rate formula, versioning ("Version 1.0... October 2026 to current"); fetched via WebFetch 2026-10-15 |
 | [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | Full per-model scores, cost-per-task, latency, extracted directly from the page's own embedded JSON (`contestants` array and `defaultSlugs` field — the latter is this corpus's source for which 11 of the 13 decision models AA treats as its own "default" view); fetched via polyfetch **twice** 2026-10-15 (morning: 11 decision models; afternoon, after an external fact-check: 13 — Jev 1.14 and Liquid AI's new d1-ultra had been added live, and Mercury Decide's own measured cost had changed, in between) |
+| [NVIDIA Nemotron 3.5 Decision model card][nemotron-decision-hf] | Size, modes, context, benchmark limits, training data and the repo's `LICENSE`; read 2026-12-17 |
+| [NVIDIA developer blog, Nemotron 3.5 Decision][nemotron-decision-blog] | Launch date, latency claim and partner results (vendor-published); read 2026-12-17 |
+| [Community Decision Index Space][decision-index-space] | Scores, ranks and latency for edition 0.4.1, from the Space's published index file; read 2026-12-17 |
 | [Strands Decider launch blog][strands-decider-blog] | Launch date (2026-10-01), 2B/Qwen3.5-2B-Base/LoRA architecture, Strands Labs framing, no Claude/Sonnet mention; fetched via WebFetch 2026-11-11 |
 | André Lindenberg — *Amazon's 44x Saving, Taken Apart* (LinkedIn, 2026-11-14; `linkedin.com/pulse/amazons-44x-saving-taken-apart-andré-lindenberg-yy9mf`) | Design lens: dual-run rollout reading of the Strands blog; framing is practitioner single-source (LinkedIn — not link-checked) |
 | [Strands blog — replacing Sonnet 4.6 with Strands Decider][strands-decider-sonnet-blog] | 2026-11-09 Amazon ticket-labelling case: Sonnet 4.6 replaced, "98% less cost", Gemma 4 E4B build, threshold tuning, SageMaker serving (self-reported); read from the post's source in `strands-agents/harness-sdk` 2026-11-11 |
@@ -1325,6 +1360,8 @@ than reconciling them into one number.
 [liquid-d1-omni-2b-hf]: https://huggingface.co/LiquidAI/d1-Omni-2B
 [inception-decide-docs]: https://docs.inceptionlabs.ai/capabilities/decisions
 [inception-pricing]: https://docs.inceptionlabs.ai/get-started/models
+[nemotron-decision-hf]: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
+[nemotron-decision-blog]: https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
 [aa-decision-index-article]: https://artificialanalysis.ai/articles/artificial-analysis-decision-index
 [aa-decision-index-methodology]: https://artificialanalysis.ai/methodology/decision-index
 [aa-decision-index-leaderboard]: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
