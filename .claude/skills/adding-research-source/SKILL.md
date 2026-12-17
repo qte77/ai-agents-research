@@ -61,9 +61,9 @@ mechanical. Reference [CONTRIBUTING.md](../../../CONTRIBUTING.md) — don't dupl
    owner rather than adding it yourself.
 6. **Ship** per CONTRIBUTING [§ Commit & PR](../../../CONTRIBUTING.md#commit--pr): branch
    `<type>/<slug>`; signed commits **by topic** (doc, then index/meta); PR; merge once CI is green. If a
-   plan row tracks the work, strike it in the same PR. Owner rule for the link check: a failure counts as
-   green only if `main` already has it or it passes when rechecked locally, and that check happens
-   before the merge. Review effort follows the estate's
+   plan row tracks the work, strike it in the same PR. Owner rule for the link check (2026-12-17): a failure
+   counts as green only if the weekly `link-rot` issue already lists it or it passes when rechecked
+   locally, and that check happens before the merge. Review effort follows the estate's
    [review tiers](https://github.com/qte77/claude-code-plugins/blob/main/.claude/rules/review-tiers.md)
    (docs: one fresh reviewer), and the merge is pinned to the reviewed head commit. Once the PR shows
    as merged, delete the remote and local branch.
