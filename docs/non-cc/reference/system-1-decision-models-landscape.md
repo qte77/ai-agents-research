@@ -2,7 +2,7 @@
 title: System-1 Decision Models Landscape
 purpose: "Jev-style typed decision models (one forward pass, no free text) for agent routing and guardrails: use cases, the October 2026 vendor models and a third-party benchmark."
 created: 2026-09-30
-updated: 2026-12-16
+updated: 2026-12-17
 status: assess
 ---
 
@@ -945,6 +945,17 @@ Analysis's live leaderboard: d1-ultra at 65.25, 7.75 points above the next-highe
 (Jev 1.13 at 57.50) — see § Artificial Analysis Decision Index below for the full table, where
 d1-ultra also leads on non-hallucination rate, tool calling, and classification.
 
+**d1-2B and d1-Omni-2B (documented, model cards updated 2026-12-02; read 2026-12-17)**: two smaller open
+models under the LFM Open License v1.0. [d1-2B][liquid-d1-2b-hf] (1.92B parameters, 128K-token context, text,
+pictures and video) beats the larger d1-3B in Liquid's own runs: 51.1 vs 49.0 on the community Decision
+Index's public suite, 77.1 vs 73.1 on DecisionBench and 77.9 vs 76.2 on JevBench v1.4.1, at 5.7 ms per
+decision on an NVIDIA H100. [d1-Omni-2B][liquid-d1-omni-2b-hf] (2.17B) adds audio input at 5.8 ms. Spoken
+questions cost little accuracy (45.2 falls to 44.7), but a spoken input text costs a lot: 42.0 falls to 22.8
+for short ones. On the [community index's][decision-index-space] private tests, which decide its ranking since
+edition 0.4, the gain over d1-3B holds but the level is low: d1-2B 34.39, d1-Omni-2B 33.58 and d1-3B 31.12,
+vs 60.24 for Jev 1.14. d1-2B scores only 13.26 on tasks from new domains (Jev: 48.26), so test it on your own
+task first.
+
 No rubric row: under this corpus's gap-driven scoring policy, a new row is added only when it could
 change an open cell in the rubric's evidence census. As with Perplexity's own open-weight
 pplx-decider above, shipping open weights doesn't by itself trigger a row for an entry in this
@@ -1223,6 +1234,7 @@ than reconciling them into one number.
 | [Celeris pricing page][celeris-pricing] | $0.04/1M input tokens, free output; fetched via WebFetch 2026-10-15 |
 | [Liquid AI blog — d1 hosted API][liquid-d1-blog] | Hosted `d1` launch: question types, API shape, pricing, "first model to rival Jev" sentence; fetched via WebFetch 2026-10-15 |
 | [Liquid AI blog — open d1][liquid-d1-open-blog] | d1-3B/d1-omni-600M release: modalities, "without restrictions" wording, per-device latency table; fetched via WebFetch 2026-10-15 |
+| [LiquidAI/d1-2B][liquid-d1-2b-hf] · [LiquidAI/d1-Omni-2B][liquid-d1-omni-2b-hf] | Model cards and d1-2B's `LICENSE`: size, context, latency, benchmark tables; read 2026-12-17 |
 | [Hugging Face model card — LiquidAI/d1-3B][liquid-d1-hf] | License tag (`lfm1.0`, HF-API `other`), parameters, architecture, Decision Index 0.2.1 sub-scores; fetched via WebFetch 2026-10-15 |
 | [Inception Labs docs — Decisions (Mercury Decide)][inception-decide-docs] | API shape (`/v1/decisions`, `noul`/`choice`/`score`), homepage card description, no streaming/tool-calling; fetched via WebFetch 2026-10-15 |
 | [Inception Labs docs — Models & Pricing][inception-pricing] | $0.02/1M input (50% off $0.04), free output, no context-window figure; fetched via WebFetch 2026-10-15 |
@@ -1309,6 +1321,8 @@ than reconciling them into one number.
 [liquid-d1-open-blog]: https://www.liquid.ai/blog/d1-open
 [liquid-d1-ultra-blog]: https://www.liquid.ai/blog/d1-ultra
 [liquid-d1-hf]: https://huggingface.co/LiquidAI/d1-3B
+[liquid-d1-2b-hf]: https://huggingface.co/LiquidAI/d1-2B
+[liquid-d1-omni-2b-hf]: https://huggingface.co/LiquidAI/d1-Omni-2B
 [inception-decide-docs]: https://docs.inceptionlabs.ai/capabilities/decisions
 [inception-pricing]: https://docs.inceptionlabs.ai/get-started/models
 [aa-decision-index-article]: https://artificialanalysis.ai/articles/artificial-analysis-decision-index

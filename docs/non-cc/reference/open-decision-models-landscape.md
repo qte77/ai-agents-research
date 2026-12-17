@@ -2,7 +2,7 @@
 title: Open Decision Models Landscape — Community Jev Alternatives, Training, Serving and Tools
 purpose: "Open-weight and research Jev alternatives, training and serving your own decision model, and tools built on Jev, scored against the agent substrate rubric."
 created: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-17
 status: assess
 ---
 
@@ -340,14 +340,15 @@ family of four decision models, 8B–35B parameters, that read a state plus call
 and return a probability distribution over them in one pass, with no autoregressive decoding. Per
 the abstract (documented, verbatim): the flagship, Max, "sets a new state of the art among the
 decision models we compare" on what the paper calls "Decision Index 0.4.1" — "67.52 on the public
-suite vs. 60.70 for Jev 1.14.0." This corpus could not confirm whether "Decision Index 0.4.1" is a
-later edition of the community-run Hugging Face Space (`multimodalart/jev-decision-index`,
-editions 0.2.1/0.3, already tracked above) or a separate benchmark — the "public suite" wording
-echoes that Space's own `public_skill` terminology, but the Space itself reports no edition number
-on a 2026-11-11 check, so this corpus states the paper's own number rather than resolving which
-index it is. **Not** the Artificial Analysis Decision Index tracked above — see that section's own
-warning against conflating similarly-named boards; Drex appears on neither as of this corpus's
-2026-10-15 read of that index.
+suite vs. 60.70 for Jev 1.14.0." That index
+is edition 0.4.1 (2026-10-21) of the community-run Hugging Face Space
+[`multimodalart/jev-decision-index`][decision-index-space]: its data of 2026-12-12 shows the same two public
+scores. The public suite no longer counts there, though. On the private tests that set the ranking, Drex Max
+scores 66.60 vs Jev's 60.24, Drex v2.0 52.76 and Drex v1.5 45.78 (read 2026-12-17). That confirms the lead
+over Jev, but Max is not the top of that board: 54 models rank above it. **Not** the
+Artificial Analysis Decision Index tracked above. Drex was not on that one on 2026-10-15; its
+[v2.1][aa-decision-index] now lists Drex Max v2 at 76.9 and Drex 2.0 at 61.6, vs 66.2 for Jev 1.14
+(read 2026-12-17).
 
 **License and openness (observed, mixed within the family)**: the abstract states "All four models
 are open source," which this corpus does not repeat as a blanket claim. The
@@ -475,8 +476,8 @@ open-alternative-jev have had no commit since September.
 useful discovery sources for this section. Treat their entries as leads to verify, not evidence:
 
 - [AnotiaWang/awesome-decision-models][awesome-dm] — 789 stars (`gh api`, 2026-12-16); not tied to one vendor, with
-  sections for hosted APIs, open models, inference techniques, runtimes, benchmarks and papers. It lists about
-  30 names this corpus does not cover yet.
+  sections for hosted APIs, open models, inference techniques, runtimes, benchmarks and papers. The
+  31 names this corpus lacked are covered [below](#more-open-decision-models-compared-on-two-community-boards).
 - [cobanov/awesome-jev][awesome-jev-cobanov] — 605 stars (`gh api`, 2026-12-16); per its README the
   catalog reached 155 entries after "20 source-reviewed integrations", grouped into provider,
   framework, browser/computer-use, context/compaction and evaluation sections. MrJev/awesome-jev-1
@@ -499,6 +500,8 @@ batch (neither was in the original lead list); light treatment only, per this ba
   "not affiliated with TypeSafe AI." On the third-party [JevBench v1.4][jevbench] leaderboard it
   ranked second of 76 systems in v1.4; in v1.4.2.2 (95 systems) it ranks fifth (62.04 vs. Jev 1.13.0's 63.29), and the
   second-ranked Plumb-4B (crh225) is built on JevK5 v0.2 plus a LoRA (README checked 2026-11-22).
+  In v1.6.1, JevK5 v0.3 is 25th of the ranked open models (64.21 vs. 77.13 for Jev 1.13.0; read 2026-12-17);
+  that version scores differently, so the wider gap doesn't mean JevK5 got worse.
   (`ngrok-adhoc/jevk5` is a same-day fork of this repo, not a second independent project.)
 - **SemIf** (formerly OpenJev) — **Repo**: [TheoLeeCJ/SemIf-OpenJev][semif] | **License**: MIT
   (confirmed against `LICENSE`) | **Stars**: 4,602, pushed 2026-09-23 (`gh api`, 2026-09-30). An
@@ -507,6 +510,80 @@ batch (neither was in the original lead list); light treatment only, per this ba
   affiliated with or endorsed by TypeSafe" and not a reproduction of Jev's own model or training.
   Multiple community backends (CUDA, Apple Silicon MLX/MPS, CPU via llama.cpp). The project
   spells its name **SemIf** (its repository and Fastino's announcement agree).
+
+## More open decision models, compared on two community boards
+
+The [awesome-decision-models][awesome-dm] catalogue listed 31 names this corpus lacked. All 31 were read at
+their own repository or model card on 2026-12-17: 25 are in the table below, five are under
+[Not included](#not-included), and one, Liquid AI's d1 (two new models), is in the
+[d1 section](system-1-decision-models-landscape.md#d1-liquid-ai) of the sister doc.
+
+**What counted as proven.** Most of these projects are under three months old and have few stars, so the
+third pruning criterion was read this way: about 1,000 stars or a named independent user, or a published
+measurement (with its task set and baseline) in which the model beats Jev or the best model of its size
+already in this corpus, on accuracy or speed; for a task none of those cover, its own base model.
+
+**The two boards.** Both are run by third parties, not by the model makers or by TypeSafe:
+
+- **Community Decision Index 0.4.1** ([Space][decision-index-space], data of 2026-12-12, 383 scored models).
+  The Full score is 60% private tests of the same skills and 40% private tasks from new domains. The public
+  benchmarks are shown but no longer count, so that nobody can train on what is ranked. Models within 0.9
+  points of the first in their group share a rank. Baselines (Full score): Jev 1.14 60.24, Kev 27B 59.56,
+  9B v2 40.91, 4B 34.93, 0.8B 16.30; JevK5 9B 44.89, 4B 36.59; Laya 9.21.
+- **JevBench v1.6.1** ([data][jevbench-v161], runs of 2026-10-02 to 2026-10-07). The table gives its
+  Capability score: Jev 1.13.0 is at 77.13, Kev 27B 78.94, JevK5 v0.3 (4B) 64.21 and Laya's typed-decisions
+  checkpoint 44.22. Older versions used another formula, so don't compare scores across versions.
+
+**What the boards show:**
+
+- **Public scores overstate most models, and small ones the most.** GS1-4B beats Jev on the public suite (68.97 vs 60.70) but trails
+  it on the private new-domain tasks (31.10 vs 48.26). In the table below, only the 27B models from
+  AutoTrust and StartLux beat Jev on those tasks. New-domain scores are on their own, lower scale (the board
+  rescales them for the Full score), so compare them with Jev's new-domain score, not with public scores. NeoHorse 4B and Intern-Decision v1
+  are exceptions: their public and Full scores are about equal.
+- **At about 4B there are now much better options than Kev and JevK5.** StartLux, vev, GS1 and RSI-Jev have Full
+  scores of about 50 to 55, vs 34.93 for Kev 4B and 36.59 for JevK5 4B.
+- **Several cards quote only the public suite**, often from the maker's own run. Read "public" in the table as
+  the weaker evidence.
+
+"Own test" means the maker ran it. Licences come from each `LICENSE` file, or from the model card where
+marked "(card)". Stars and scores were read on 2026-12-17.
+
+| Model | Licence | Decision Index: Full / public | Other evidence, and its limits |
+|---|---|---|---|
+| **[AutoTrust][m-autotrust]** 9B to 35B | Apache-2.0 (card) | JEV-27B v1.1: **67.95** / 67.32; JEV-27B: 57.35 / 53.64; JEV-9B: 42.15 / 43.28 | JevBench: JEV-27B 73.86, GEV-26B 70.08 (17th open model). The first JEV-27B (repository name AutoTrust-Decider-Pro-27B) is trained on Jev's published outputs; own test 84.07 vs Jev 83.85, a margin too small to call |
+| **[StartLux-Decision][m-startlux]** v1.1, 0.8B to 27B | Code Apache-2.0; **weights CC BY-NC 4.0** | 27B: **67.92** / 72.88; 9B: 58.07 / 69.98; 4B: 54.80 / 67.81; 0.8B: 28.88 / 53.79 | 1,836 stars. Best of this table at 4B and 9B, but no commercial use of the weights without a separate licence. [Paper][m-startlux-paper] |
+| **[Standard One][m-standard]** 3B to 35B | 8B: Apache-2.0 | 35B: 60.14 / 66.26 (shares Jev's rank); 8B: 42.93 / 57.40; 3B: 39.79 / 58.08 | JevBench: 8B 58.41. Its card reports that the 8B loses to Jev on hard items (54.95% vs 72.07%) and wins on matching stated probabilities (81.18% vs 72.97%) |
+| **[span-02][m-span]** 26B mixture-of-experts | Apache-2.0 (card; links the Gemma 4 terms) | 59.07 / 63.62 | 33 ms median on the board's hardware vs 135 ms for Kev 27B at a similar score (Jev's 196 ms includes the network). Slow tail: one answer in 20 takes 822 ms or more |
+| **[RSI-Jev][m-rsi]** 3B to 27B, text and images | Code MIT; weights Apache-2.0 | 27B v6.1: 58.60 / 65.64; 4B v7.0: 49.93 / 60.61; 3B v7.0: 49.68 / 60.00 | RSI = recursive self-improvement: an automated research loop builds it, with 912 experiments and ten releases in 75 days, logged in the repository. The newer v7.1 is not on the board yet |
+| **[GS1][m-gs1]** 0.8B to 9B (BIGAI) | Apache-2.0 | 9B: 54.92 / 70.45; 4B: 50.11 / 68.97; 2B: 39.72 / 62.22; 0.8B: 31.09 / 56.12 | A large gap between the public and the Full score. Own test: 12.51 ms median for one short question with the 0.8B model and CUDA Graph |
+| **[vev][m-vev]** 4B, text and images | Code Apache-2.0; **weights CC BY-NC 4.0** | 51.11 / 60.32 | Trained on the board's task families, which its README says. On Nimble's test set Jev stays clearly ahead (0.923 vs 0.806) |
+| **[Winnow][m-winnow]** 12B and E4B | Apache-2.0 | 12B: 46.57 / 50.66; E4B: 32.72 / 40.86 | JevBench: 71.25 (13th open model). Own test: equal to Jev on JevBench's public items (198 of 231), behind it on Kev's (81.55% vs 87.00%) |
+| **[Wald][m-wald]** 4B and 26B | Apache-2.0 | 26B: 55.35 / 62.30; 4B not listed | Own test, 4B, run files published: public suite 60.05 vs 57.96 for Jev 1.13 (but 60.70 for Jev 1.14); web-element choice on Mind2Web 94.9% vs 88.3%; equal on JevBench-XL; slightly worse on adversarial flips. About 23% of its training tokens come from benchmark training splits |
+| **[Intern-Decision][m-intern]** 0.8B to 27B (InternLM) | Apache-2.0 code; weights under the Qwen terms (card) | v1 only, 4B: 38.69 / 38.00; 0.8B: 12.71 / 11.81 | 801 stars. The current family, Sage-Decision-1.5, is not on the board; own test on the public suite: 4B 68.63, 27B 73.76 vs Jev 60.70. [Paper][m-intern-paper] |
+| **[NeoHorse-Jev-4B][m-neohorse]** | Apache-2.0 (card) | 37.26 / 37.00 | Ahead of JevK5 4B by less than one point. Own six-group average: 77.70 vs Kev 4B 74.25 |
+| **[imajev-4b][m-imajev]**, text and images | Apache-2.0 (card) | Not listed | JevBench: 61.89 (31st open model). Its card cites first place in the older v1.4.2.2, which scored differently. Behind Jev on Atlan's decision test (86.6% vs 92.4%) |
+| **[Saina Helm 2][m-saina]** 0.8B, with an audio variant | Apache-2.0 | Omni: 26.54 / 37.44; text: 25.29 / 39.26 | Well above Kev 0.8B at the same size. No test of its own published |
+| **[AutoJev-27B][m-autojev]** | Code MIT; weights Apache-2.0 | Not listed | JevBench: 71.62. Base model of Security-One below, a named independent user. Own test: 84.60% vs Jev 82.79%, without naming the tasks |
+| **[Security-One-27B][m-security-one]** (Superagent) | Apache-2.0 (card); gated | Not listed | Flags prompt injection. Own test on BIPIA: 99.75% vs Jev 1.13 71.75%; on Deepset: 88.79% vs 72.41%. **Over-blocks more:** 87.61% correct on harmless look-alikes vs 97.64%. Access shares your Hugging Face name and email address |
+| **[Jeeves][m-jeeves]** 9B (PostHog) | MIT | Not listed | Thinks first only when unsure, on 29% to 76% of questions depending on the test: about 20 ms without, 1.2 s median with. Own test: 0.905 vs Jev 0.857, but 0.780 vs 0.800 on transfer tasks; the Jev figures are ones Kev published |
+| **[NanoJev][m-nanojev]** 0.6B | MIT | Not listed | 2,636 stars. A model for small games: 128 of 128 aiming episodes in ViZDoom vs 56 for Jev, but 4 of 10 mazes vs 7. Jev scores the same as the untrained 0.6B model in both ViZDoom tasks, so they say little about Jev |
+| **[jevlike][m-jevlike]** | Code MIT | Not listed | 1,376 stars; all commits on one day (2026-09-16). Starter code for training an option scorer, not a finished model; its README says it did not show quality equal to Jev |
+| **[VideoJev][m-videojev]** 4B and 35B | Apache-2.0 | Not listed | Finds moments in video: +6.7 and +10.8 points of overlap (mIoU) over its base models, 2.8 to 3.1 times faster. No comparison with Jev. [Paper][m-videojev-paper] |
+| **[WebJev][m-webjev]** 35B | Apache-2.0 | Not listed | Drives a browser agent. Own test on 125 live-website tasks the maker chose, checked by a program, results published: 47 of 122 gradable tasks done vs 20 of 120 for Jev 1.13 in the same agent; level on eight one-step tests (83.72% vs 84.70%) |
+| **[OpenThai-SystemOne][m-openthai]** 0.8B (iApp) | Apache-2.0 (card) | Not listed | Thai and English. Own test: 82.5% on Thai vs 78.3% for Nimble 9B, but 74.3% vs Jev's 76.0% on 13 public sets. The card contradicts itself on one reading test (89.3% in its table, "at chance" in its text) |
+| **[jevos][m-jevos]** | MIT | Not listed | One program that runs on a laptop CPU in about 1 GB of memory. Own test: 30 ms on short inputs vs 129 ms for Laya, and more accurate than Laya on all seven tasks; Jev beats both on all seven. The same seven tasks helped choose the checkpoint |
+| **[Dwight-4B][m-dwight]** (Zime) | Apache-2.0 | Not listed | For sales calls. Own private test, 313 questions labelled by an LLM: ahead of Jev on next meeting (0.79 vs 0.57) and pricing (0.86 vs 0.74), behind on objections (0.64 vs 0.79) |
+| **[JevAlt][m-jevalt]** 4B: Deem (English), Karar (Turkish), Wähler (German) | Apache-2.0 (project page) | Not listed | Runs on a laptop CPU in about 3 GB. Own test: Deem-4B 94.7% vs Kev-4B 84.7%; 130 live requests per language published in full (122, 113 and 122 correct) |
+| **[DecisionGator][m-gator]** 435M | Apache-2.0 | Not listed | A library to embed in an app or web page, with bindings for seven programming languages; English only. **Weak evidence:** 90.6% vs Laya 69% on its own machine-written yes/no questions, 70% on arithmetic. On public human-labelled data, without a baseline: 95.8% on SMS spam, 79.4% on offensive tweets |
+
+**For comparing such models:** the NanoJev authors also published [System1-Arena][m-s1arena] (2026-10-15), with 92k
+questions from 268 public sources and 138 interactive environments. Per the abstract, the largest system-1 models
+match or beat fast closed LLMs on single decisions at a quarter of the latency, but small ones rarely finish a
+multi-step task; the best large open LLMs succeed up to 32.9% of the time.
+
+No rubric rows: under this corpus's gap-driven scoring policy, a new row is added only when it could
+change an open cell in the rubric's evidence census, and none of these does.
 
 ## AnyJev (nokia-applied-research)
 
@@ -644,6 +721,11 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | JEV-as-a-Judge (CMU paper) | (criterion 1) no code, package or weights from the authors: the authors' repository `yubol-bobo/jev-as-a-judge` is a project website only, and the paper's "supplementary reproducibility package" has no link (arXiv HTML and project page, 2026-11-22). Reassess: an official code release | 2026-11-22 | <https://arxiv.org/abs/2609.26550> |
 | jev-router, jev-voice-browser | (criterion 3) 688 and 438 stars; no measured benefit published. Their concepts are kept in [system-1 § 1 and § 6](system-1-decision-models-landscape.md#1-model-routing); jev-router has had no commit since 2026-09-19. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-16 | <https://github.com/gargpratyush/jev-router>, <https://github.com/moritzkremb/jev-voice-browser> |
 | jev-cli, patdown | (criterion 3) 22 and 16 stars; jev-cli gates agent tool calls from the command line, patdown checks prose rules in CI; no measured benefit found. Reassess: as above | 2026-12-16 | <https://github.com/Nasrallah-AL/jev-cli>, <https://github.com/tyler-dot-earth/patdown> |
+| lev (Interfaze AI) | (criterion 3) 32 stars; below JevK5 at the same 4B size on both boards (Decision Index 35.47 vs 36.59, JevBench 61.70 vs 64.21), and its own test puts it behind Jev (0.743 vs 0.761). Not the same project as `lev-350m`. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-17 | <https://github.com/InterfazeAI/lev> |
+| WaterSheep | (criterion 3) 14 stars; a small encoder that runs in the browser, 61.2% on held-out tasks with no baseline run; 78th open model on JevBench (35.57, below Laya's typed-decisions checkpoint at 44.22). Reassess: as above | 2026-12-17 | <https://github.com/SamratDuttaOfficial/WaterSheep> |
+| Inola-Decider-Open | (criterion 3) 93 downloads in 30 days; its card claims parity with Jev 1.14 on JevBench's public items, with overlapping intervals, not a gain. Reassess: as above | 2026-12-17 | <https://huggingface.co/inola-ai/Inola-Decider-Open> |
+| PlayJev | (criterion 3) 74 stars; plays ten browser games from pixels at 0.57 of its teacher's score, compared only with the teacher and random play. Reassess: as above | 2026-12-17 | <https://github.com/OmniJev/PlayJev> |
+| TurinTech compressed decision models | (criterion 3) smaller GGUF builds of other makers' models (Clef, Kev and others), compared only with the originals; no model of its own. Reassess: as above | 2026-12-17 | <https://huggingface.co/collections/turintech/compressed-decision-models> |
 
 ## Cross-References
 
@@ -670,6 +752,10 @@ No rubric row: a serving engine over existing decision models, not a new archite
 
 | Source | Content |
 |---|---|
+| [Community Decision Index, data of 2026-12-12][decision-index-data] · [methodology][decision-index-method] | Full, public and private scores, latency, edition label and changelog (0.4.1, 2026-10-21); read 2026-12-17 |
+| [JevBench v1.6.1][jevbench-v161] | Capability scores and open-model ranks, CSV; read 2026-12-17 |
+| The 30 models in [this section](#more-open-decision-models-compared-on-two-community-boards) and under [Not included](#not-included) | README or model card and `LICENSE` file where one exists; stars via `gh api`, downloads from each Hugging Face page; read 2026-12-17 |
+| [System1-Arena (arXiv:2610.21244)][m-s1arena] | Abstract page only; read 2026-12-17 |
 | [open-alternative-jev][oaj] · [choosekit][choosekit] · [jev-cli][jev-cli] · [patdown][patdown] | READMEs, LICENSE files, `gh api` (read 2026-12-16) |
 | [Flide][flide] · [paper][flide-paper] | README, LICENSE, releases via `gh api`; arXiv abstract page; read 2026-12-04 |
 | [Unsloth decision-model example notebook][unsloth-decision-notebook] | `FastDecisionModel`/`DecisionTrainer` usage, 4-bit+LoRA setup, `calibrate()`/`predict()` shapes, reported accuracy/ECE numbers, LGPL-3.0 notebook license, dead guide link; fetched 2026-10-11 |
@@ -757,3 +843,37 @@ No rubric row: a serving engine over existing decision models, not a new archite
 [edgextract]: https://github.com/raphaelmansuy/edgextract
 [flide]: https://github.com/OmniJev/Flide
 [flide-paper]: https://arxiv.org/abs/2610.42148
+[decision-index-space]: https://huggingface.co/spaces/multimodalart/jev-decision-index
+[aa-decision-index]: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+[decision-index-data]: https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/bc93d1d519daa7151ea620382197a748a0c63481/data/index.json
+[decision-index-method]: https://huggingface.co/spaces/multimodalart/jev-decision-index/resolve/bc93d1d519daa7151ea620382197a748a0c63481/data/methodology.json
+[jevbench-v161]: https://benchmarkheaven.com/api/decision-results/jevbench/v1.6.1/csv
+[m-autotrust]: https://huggingface.co/autotrust
+[m-startlux]: https://github.com/StartLuxLabs/StartLux-Decision
+[m-startlux-paper]: https://arxiv.org/abs/2610.17309
+[m-standard]: https://huggingface.co/StandardThinking/StandardOne-8B
+[m-span]: https://huggingface.co/respanai/span-02
+[m-rsi]: https://github.com/Shanghua-Gao/RSI-Jev
+[m-gs1]: https://github.com/bigai-nlco/GS1
+[m-vev]: https://github.com/Xiaooolong/vev
+[m-winnow]: https://huggingface.co/EldanRing/Winnow-12B
+[m-wald]: https://huggingface.co/org2ai/Wald-4B
+[m-intern]: https://github.com/InternLM/Intern-Decision
+[m-intern-paper]: https://arxiv.org/abs/2610.22131
+[m-neohorse]: https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B
+[m-imajev]: https://huggingface.co/mohit67890/imajev-4b
+[m-saina]: https://github.com/run-saina/saina
+[m-autojev]: https://github.com/denis-pplx/autojev
+[m-security-one]: https://huggingface.co/superagent-ai/security-one-27b
+[m-jeeves]: https://github.com/PostHog/jeeves
+[m-nanojev]: https://github.com/TianyuCodings/NanoJev
+[m-jevlike]: https://github.com/vinnylarouge/jevlike
+[m-videojev]: https://github.com/MCG-NJU/VideoJev
+[m-videojev-paper]: https://arxiv.org/abs/2610.18615
+[m-webjev]: https://github.com/lexmount/WebJev
+[m-openthai]: https://huggingface.co/iapp/OpenThai-SystemOne
+[m-jevos]: https://github.com/feder-cr/jev
+[m-dwight]: https://huggingface.co/zime-ai/dwight-4b
+[m-jevalt]: https://github.com/mertkayacs/jevalt
+[m-gator]: https://github.com/CarlFreeAiEngineer/DecisionGator
+[m-s1arena]: https://arxiv.org/abs/2610.21244
