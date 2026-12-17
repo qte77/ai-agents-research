@@ -65,7 +65,7 @@ See the [monitoring docs][monitoring] for OTel configuration.
 versions, prices, GA or beta status, availability and benchmark numbers, for example
 `4,155 stars (read 2026-11-26)`. The date is when the source was read, not when the doc was edited (for an archived copy, the capture date; see Research Workflow).
 Existing notes are not migrated; use the form when you add or change such a claim. Link liveness is not
-frontmatter: lychee checks every link on each PR that touches Markdown and in the weekly link-rot monitor (see Maintenance).
+frontmatter: each PR checks the links of the Markdown files it changes, and the weekly link-rot monitor checks every link (see Maintenance).
 
 ### 5. Sources Section (End)
 
@@ -282,7 +282,9 @@ make reassess    # reassess-ledger entries due on or before today (exit 1 when a
 make help        # list all recipes grouped by section
 ```
 
-Run `make lint` against any PR that touches docs before requesting review. `lychee` reads `lychee.toml`; `markdownlint-cli2` reads `.markdownlint.json`.
+Run `make lint` against any PR that touches docs before requesting review. Its link step checks the whole repo;
+CI checks external links only in the Markdown files a PR changes, which `make check_links_changed LINKS_BASE=origin/main`
+does locally for your commits. `lychee` reads `lychee.toml`; `markdownlint-cli2` reads `.markdownlint.json`.
 
 **Doc graph:** the Pages deploy rebuilds the doc graph from `docs/` on every push to `main`; `make graph-data` builds the same JSON locally. Details: [architecture.md § Doc Graph and Site](docs/architecture.md#doc-graph-and-site).
 

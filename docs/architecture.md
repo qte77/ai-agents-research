@@ -124,7 +124,7 @@ These lint jobs run on every PR touching docs, workflows, or actions:
 | Job | Tool | Scope |
 |---|---|---|
 | Markdown lint | `markdownlint-cli2` | root governance docs (`README.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CLAUDE.md`, `AGENTS.md`, `AGENT_LEARNINGS.md`, `AGENT_REQUESTS.md`) + `docs/**/*.md` |
-| Link check | `lychee` | repo-wide (configured via `lychee.toml`); github.com requests authenticated with the workflow `GITHUB_TOKEN` (#721) |
+| Link check | `lychee` | external links in the Markdown files that changed, and links inside the repo everywhere (`make check_links_changed`); the weekly `link-rot-monitor` and a manual run of the lint workflow check every link. Configured via `lychee.toml`; github.com requests authenticated with the workflow `GITHUB_TOKEN` (#721) |
 | Action lint | `actionlint` (+ `shellcheck` on the runner) | `.github/workflows/**`, `.github/actions/**` |
 | Doc frontmatter | `make check_frontmatter` (`lib/doc_frontmatter.py`, stdlib) | content docs against `docs/schema/frontmatter.schema.json`; strict |
 | Doc coverage | `make check_coverage` (`lib/doc_coverage.py`, stdlib) | every content doc under `docs/` is linked from its folder's README index and from at least one other doc or root file; every `#fragment` in a doc-to-doc link matches a heading (GitHub slug rules) or `<a id>` in its target |
