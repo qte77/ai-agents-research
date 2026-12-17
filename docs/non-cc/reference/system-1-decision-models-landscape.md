@@ -1080,16 +1080,17 @@ images and audio, and takes categories the user defines, with no retraining. Any
 free Trailhead account. An API for developers is planned, and the post gives no price.
 
 - **The paper describes a method, not this product's checkpoint.** It gives each label one token and fine-tunes the
-  model to answer in one decoding step. It was tested on Gemma 3, Mistral and GPT-OSS models, and reached 85.5% on 587
-  production routing requests. Jev was not run on that set, because the data is internal.
+  model to answer in one decoding step. It was tested on Gemma 3 and 4, Mistral and GPT-OSS models. On 587 production
+  routing requests the GPT-OSS-20B version reached 85.5% and the Gemma-4-26B version 81.4%. Jev was not run on that
+  set, because the data is internal.
 - **Three latencies, three setups.** Salesforce reports about 26 ms for routing in Agentforce (against 1.4 s for a
   general LLM), the paper 0.53 s median end to end, and Artificial Analysis 251 ms per task. On the paper's
   voice turn-taking test Jev took 0.55 s, which the authors call a tie.
 - **Probably on the community board too (our inference).** [Edition 0.4.1][decision-index-space] lists a Gemma 4 31B
   fine-tune with the id `koa-decisions`, shown as "LaaC", from the Hugging Face organisation `SF-Foundation-DS`. Its Full
   score is 73.45, 4th of 383 models. The weights are private, and no Salesforce page read here mentions the entry.
-- **Not the other Koa.** Salesforce also has a Koa reasoning model built on NVIDIA's Nemotron
-  ([arXiv 2609.15066](https://arxiv.org/abs/2609.15066)). For the platform around both, see
+- **Not the other Koa.** The announcement also names a separate Koa reasoning model built with NVIDIA, and
+  [arXiv 2609.15066](https://arxiv.org/abs/2609.15066) describes a Koa language model for tool use. For the platform, see
   [salesforce-agentforce-analysis.md](../agents/salesforce-agentforce-analysis.md).
 
 No rubric row: it changes no open cell in the rubric's evidence census.
@@ -1119,17 +1120,18 @@ No rubric row: it changes no open cell in the rubric's evidence census.
 
 A hosted model for text and images. The docs give a 384K-token context, 1 to 256 questions per request, 2 to 2,500
 options and up to 16 images. The launch post lists $0.04 per million text tokens, $0.08 per million image tokens and
-free output, while the docs listed every price as free on the day they were read.
+free output, while the docs list every price as free and the [homepage][subq-home] says this is for a limited time.
 
 - **A pinned version does not last.** Snap 1.2 shut down on 2026-12-07, the day 1.3 came out, and users were moved over
-  automatically. Versions 1.0 to 1.3 appeared within two months, so recheck thresholds after each one.
+  automatically. Snap launched on 2026-10-12 and three more versions followed by then, so recheck thresholds each time.
 - **Its launch lead has passed.** Subquadratic reported first place on the Artificial Analysis index v2.1 as of
   2026-12-07. Ten days later it was fourth in the table below.
 - **Other results are its own:** 90.48 on [JevBench][jevbench], level with Liquid AI's d1.3-ultra and ahead of Jev 1.14
   (87.88).
 - **Calibration against picking the best option.** On its own 385 synthetic problems with known probabilities, its
-  probabilities were closer to the truth than d1.3-ultra's. The lead over Jev was not statistically significant. It
-  picked the best option less often than both (87% against 90% to 91%).
+  probabilities were closer to the truth than d1.3-ultra's. Against Jev, only the lead on the second-ranked option was
+  statistically significant, not the one on the whole distribution. It picked the best option less often than both
+  (87% against 90% to 91%).
 
 No rubric row: it changes no open cell in the rubric's evidence census.
 
@@ -1177,7 +1179,8 @@ also sold through Baseten's API.
   official score at launch.
 - **On the community board** ([edition 0.4.1][decision-index-space], Full score, 383 models) Mammoth has 68.44 (34th),
   Elephant 60.26 (95th) and Joey 35.91 (253rd), against 60.24 for Jev 1.14 (96th). Mammoth's card still says first of 208,
-  from the older edition 0.4. Bison and Groundhog are not listed.
+  from the older edition 0.4. Bison and Groundhog are not listed. The board's notes call the Mammoth and Elephant weights
+  proprietary, which the `LICENSE` files contradict.
 - **Benchmark data in training.** The board notes that Elephant and Joey were trained on the training splits of some of its
   benchmarks, as their author declared, and Bison's card lists public benchmark sets. The board also left out one private
   test for Mammoth, Elephant and Joey because of signs of overlap.
@@ -1344,7 +1347,7 @@ a model.
 | [Community Decision Index Space][decision-index-space] | Scores, ranks and latency for edition 0.4.1, from the Space's published index file; read 2026-12-17 |
 | [Salesforce, Koa Decisions][koa-decisions-news] · [Koa-decision paper][koa-decision-paper] | Launch date, base model, latency claim and plans; the method, its tests and latencies; read 2026-12-17 |
 | [Gemini Decisions API guide][gemini-decisions-docs] · [Gemini Decision 2][gemini-decision-2-docs] · [changelog][gemini-changelog] · [pricing][gemini-pricing] | Release dates, limits, inputs, migration notes and prices; read 2026-12-17 |
-| [SubQ Snap 1.3 launch post][subq-snap-blog] · [Decisions API docs][subq-decisions-docs] · [model list][subq-models-docs] | Launch claims and prices (vendor-published); limits, versions and shutdown dates; read 2026-12-17 |
+| [SubQ homepage][subq-home] · [Snap 1.3 launch post][subq-snap-blog] · [Decisions API docs][subq-decisions-docs] · [model list][subq-models-docs] | Launch dates, claims and prices (vendor-published); limits and shutdown dates; read 2026-12-17 |
 | [Solon 1.0 product page][solon-page] · [model card][solon-hf] · [Solon 1.0 Flash card][solon-flash-hf] | Size, context, serving, self-reported scores and the file list; read 2026-12-17 |
 | [Baseten, bison-1 and groundhog-1][bison-blog] · [Base Labs report][mammoth-report] · [Hugging Face organisation][baselabs-hf] and its five model cards | Base models, context, prices, training notes, claims and the five `LICENSE` files; read 2026-12-17 |
 | [Strands Decider launch blog][strands-decider-blog] | Launch date (2026-10-01), 2B/Qwen3.5-2B-Base/LoRA architecture, Strands Labs framing, no Claude/Sonnet mention; fetched via WebFetch 2026-11-11 |
@@ -1437,6 +1440,7 @@ a model.
 [gemini-decision-2-docs]: https://ai.google.dev/gemini-api/docs/models/gemini-decision-2
 [gemini-changelog]: https://ai.google.dev/gemini-api/docs/changelog
 [gemini-pricing]: https://ai.google.dev/gemini-api/docs/pricing
+[subq-home]: https://subq.ai/
 [subq-snap-blog]: https://subq.ai/subq-snap-1-3
 [subq-decisions-docs]: https://docs.subq.ai/endpoints/decisions-api/
 [subq-models-docs]: https://docs.subq.ai/using-the-api/models/
