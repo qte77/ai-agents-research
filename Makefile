@@ -10,7 +10,7 @@ endif
 .ONESHELL:
 .PHONY: \
 	setup_node setup_lychee setup_mdlint setup_actionlint setup_shellcheck setup_skills setup_all \
-	check_links check_links_report check_docs check_status check_coverage check_frontmatter check_actions autofix lint test reassess \
+	check_links check_links_changed check_links_report check_docs check_status check_coverage check_frontmatter check_actions autofix lint test reassess \
 	graph-data census graph-fonts preview kb-papers \
 	changelog_new changelog_preview changelog_release \
 	help
@@ -23,6 +23,10 @@ ACTIONLINT_VERSION ?= 1.7.12
 NODE_DIR           := $(HOME)/.local/share/node
 NODE_BIN           := $(NODE_DIR)/bin
 LOCAL_BIN          := $(HOME)/.local/bin
+
+# Base commit for check_links_changed: CI compares a merge commit, or a squash commit on main, with its parent.
+# On a branch with several commits, pass LINKS_BASE=origin/main.
+LINKS_BASE         ?= HEAD^1
 
 # PYTHON: interpreter for the stdlib-only site and doc-graph helpers (no deps, so no uv needed)
 PYTHON             ?= python3
@@ -237,6 +241,18 @@ check_links: ## Check links with lychee
 	else
 		lychee --config lychee.toml .
 	fi
+
+check_links_changed: ## Check repo-internal links everywhere, and external links only in Markdown changed since LINKS_BASE
+	set -e
+	export PATH="$(LOCAL_BIN):$$PATH"
+	# Reason: a renamed or deleted file breaks links in files the diff does not list
+	lychee --config lychee.toml --no-progress --offline .
+	# Reason: a file, not a pipe, so that a failing git diff fails the target instead of checking nothing
+	list=$$(mktemp)
+	trap 'rm -f "$$list"' EXIT
+	git diff -z --name-only --diff-filter=d "$(LINKS_BASE)" HEAD -- '*.md' > "$$list"
+	echo "Changed Markdown files: $$(tr -cd '\0' < "$$list" | wc -c)"
+	xargs -0 -r lychee --config lychee.toml --no-progress -- < "$$list"
 
 check_links_report: ## Emit a markdown broken-links report (scheduled link-rot monitor)
 	export PATH="$(LOCAL_BIN):$$PATH"
