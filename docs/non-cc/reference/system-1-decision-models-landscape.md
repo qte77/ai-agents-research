@@ -949,9 +949,9 @@ d1-ultra also leads on non-hallucination rate, tool calling, and classification.
 models under the LFM Open License v1.0. [d1-2B][liquid-d1-2b-hf] (1.92B parameters, 128K-token context, text,
 pictures and video) beats the larger d1-3B in Liquid's own runs: 51.1 vs 49.0 on the community Decision
 Index's public suite, 77.1 vs 73.1 on DecisionBench and 77.9 vs 76.2 on JevBench v1.4.1, at 5.7 ms per
-decision on an NVIDIA H100. [d1-Omni-2B][liquid-d1-omni-2b-hf] (2.17B) adds audio input at 5.8 ms. It loses
-accuracy when the text is spoken instead of written: 42.0 falls to 22.8 when the short input text is read
-aloud. On the [community index's][decision-index-space] private tests, which decide its ranking since
+decision on an NVIDIA H100. [d1-Omni-2B][liquid-d1-omni-2b-hf] (2.17B) adds audio input at 5.8 ms. Spoken
+questions cost little accuracy (45.2 falls to 44.7), but a spoken input text costs a lot: 42.0 falls to 22.8
+for short ones. On the [community index's][decision-index-space] private tests, which decide its ranking since
 edition 0.4, the gain over d1-3B holds but the level is low: d1-2B 34.39, d1-Omni-2B 33.58 and d1-3B 31.12,
 vs 60.24 for Jev 1.14. d1-2B scores only 13.26 on tasks from new domains (Jev: 48.26), so test it on your own
 task first.

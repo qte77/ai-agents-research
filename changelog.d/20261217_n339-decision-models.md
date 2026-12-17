@@ -1,6 +1,6 @@
 ### Added
 
-- 31 open decision models from the community catalogue (N339): 25 compared in one table on two third-party boards, two new Liquid AI d1 models, and five left out with a reason; the main finding is that public scores overstate small models.
+- 31 open decision models from the community catalogue (N339): 25 compared in one table on two third-party boards, Liquid AI's two new d1 models in their own section, and five left out with a reason; the main finding is that public scores overstate most models, small ones the most.
 
 ### Fixed
 
