@@ -347,7 +347,7 @@ scores. The public suite no longer counts there, though. On the private tests th
 scores 66.60 vs Jev's 60.24, Drex v2.0 52.76 and Drex v1.5 45.78 (read 2026-12-17). That confirms the lead
 over Jev, but Max is not the top of that board: 54 models rank above it. **Not** the
 Artificial Analysis Decision Index tracked above. Drex was not on that one on 2026-10-15; its
-[v2.1][aa-decision-index] now lists Drex Max v2 at 76.9 and Drex 2.0 at 61.6, vs 66.2 for Jev 1.14
+[v2.1][aa-decision-index] now lists Drex Max v2 well above Jev 1.14 and Drex 2.0 below it
 (read 2026-12-17).
 
 **License and openness (observed, mixed within the family)**: the abstract states "All four models

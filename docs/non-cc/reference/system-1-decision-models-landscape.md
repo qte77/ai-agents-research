@@ -676,8 +676,8 @@ already cited above for Perplexity. A partial, non-exhaustive search of that Spa
 `index.json` (roughly 40% of its 1.6M-character file sampled across its length, 2026-10-11) found
 no `clef` entry, consistent with "internal run," but the file was not checked exhaustively. A
 *different*, independently-run benchmark — Artificial Analysis's unrelated "Decision Index," below
-— does score Clef and Clef-Omni directly: on its version 2.1 (read 2026-12-17) both are below Jev 1.14
-(60.3 and 57.8 vs. 66.2), as they were on version 1.0. See § Artificial Analysis
+— does score Clef and Clef-Omni directly: on its version 2.1 (read 2026-12-17) both are below Jev 1.14,
+as they were on version 1.0. See § Artificial Analysis
 Decision Index below; this corpus did not check the two benchmarks for eval-set overlap, so this is
 not treated as a reproduction or rebuttal of the "internal run" claim above, only a separately-run
 benchmark with its own result.
@@ -940,7 +940,7 @@ against "112 unique evaluations": d1-ultra "outperforms Jev 1.14 across all task
 *Artificial Analysis* Decision Index specifically, "outperforms all other decision models... by at
 least 8 points" — both self-reported, with no absolute scores given in the blog's own text (the
 charts are images). This roughly matched Artificial Analysis's leaderboard at
-the time (version 1.0): d1-ultra at 65.25, 7.75 points above the next model, Jev 1.13. On version 2.1 its
+the time (version 1.0), where d1-ultra led Jev 1.13 by just under 8 points. On version 2.1 its
 successor d1.3-ultra is no longer first; see § Artificial Analysis Decision Index below.
 
 **d1-2B and d1-Omni-2B (documented, model cards updated 2026-12-02; read 2026-12-17)**: two smaller open
@@ -1047,11 +1047,11 @@ the Nemotron-Labs-Diffusion-8B model it was developed from has its own NVIDIA Ne
 **Two modes.** Accuracy mode, the default, reads the input once per question. Throughput mode reads it once for
 all questions, and the card warns that accuracy can drop. Both third-party results below used NVFP4 in
 throughput mode, so neither measures the default mode or the BF16 weights. Artificial Analysis called a
-DeepInfra-hosted endpoint, so its 98 ms can't be compared with the community board's 18.3 ms below.
+DeepInfra-hosted endpoint, so its times can't be compared with the community board's 18.3 ms below.
 
 | Board (third-party run) | Nemotron 3.5 Decision | Jev 1.14 | Reading |
 |---|---|---|---|
-| [Artificial Analysis index v2.1][aa-decision-index-leaderboard] | 66.4, 98 ms per task | 66.2, 92 ms | About equal |
+| [Artificial Analysis index v2.1][aa-decision-index-leaderboard] | not copied | 66.2 | About equal, less than one point apart |
 | [Community Decision Index 0.4.1][decision-index-space], Full score | 56.53 | 60.24 | Behind; 14th of the 55 models with 5B to 10B parameters |
 | Same board, private tasks that test the same skills as the public ones (before rescaling) | 62.44 | 59.28 | Ahead |
 | Same board, private tasks from new domains (before rescaling) | 36.85 | 48.26 | Clearly behind |
@@ -1059,8 +1059,8 @@ DeepInfra-hosted endpoint, so its 98 ms can't be compared with the community boa
 
 - **Its strength is speed.** On the community board's hardware it has a median of 18.3 ms, the lowest of those 55
   models, which confirms NVIDIA's claim. The best of them, PKU-KCL-Meteor-9B v1.5, scores 63.55 at 44.4 ms.
-- **It declines rather than guesses.** On Artificial Analysis's knowledge and reasoning tests it answers 11% and 0%
-  correctly, with non-hallucination rates of 95% and 90%. This suggests giving it the facts in the input, not relying
+- **It declines rather than guesses.** On Artificial Analysis's knowledge and reasoning tests it gets few
+  answers right or none, but rarely gives a wrong one. This suggests giving it the facts in the input, not relying
   on what it knows.
 - **Training overlap.** The card says the training data was cleaned against the public boards, and that the community
   index v0.3 and JevBench were used to choose the checkpoint. The community board still left out one private
@@ -1084,7 +1084,7 @@ free Trailhead account. An API for developers is planned, and the post gives no 
   routing requests the GPT-OSS-20B version reached 85.5% and the Gemma-4-26B version 81.4%. Jev was not run on that
   set, because the data is internal.
 - **Three latencies, three setups.** Salesforce reports about 26 ms for routing in Agentforce (against 1.4 s for a
-  general LLM), the paper 0.53 s median end to end, and Artificial Analysis 251 ms per task. On the paper's
+  general LLM), the paper 0.53 s median end to end, and Artificial Analysis about a quarter of a second. On the paper's
   voice turn-taking test Jev took 0.55 s, which the authors call a tie.
 - **Probably on the community board too (our inference).** [Edition 0.4.1][decision-index-space] lists a Gemma 4 31B
   fine-tune with the id `koa-decisions`, shown as "LaaC", from the Hugging Face organisation `SF-Foundation-DS`. Its Full
@@ -1125,7 +1125,7 @@ free output, while the docs list every price as free and the [homepage][subq-hom
 - **A pinned version does not last.** Snap 1.2 shut down on 2026-12-07, the day 1.3 came out, and users were moved over
   automatically. Snap launched on 2026-10-12 and three more versions followed by then, so recheck thresholds each time.
 - **Its launch lead has passed.** Subquadratic reported first place on the Artificial Analysis index v2.1 as of
-  2026-12-07. Ten days later it was fourth in the table below.
+  2026-12-07. Ten days later three models were ahead of it there, and Drex Max v2 was level with it.
 - **Other results are its own:** 90.48 on [JevBench][jevbench], level with Liquid AI's d1.3-ultra and ahead of Jev 1.14
   (87.88).
 - **Calibration against picking the best option.** On its own 385 synthetic problems with known probabilities, its
@@ -1175,7 +1175,7 @@ also sold through Baseten's API.
 - **Trained for calibration.** Bison's training adds a Brier term and an "I don't know" option. A request over the
   length limit is refused, not cut.
 - **Launch claims, since overtaken.** Baseten reported Bison first of 19 models on the Artificial Analysis index v2.1 with
-  76, and the best calibrated (Brier score 0.14). Six models are ahead of it in the table below. Groundhog had no
+  76, and the best calibrated (Brier score 0.14). By 2026-12-17 six models were ahead of it there. Groundhog had no
   official score at launch.
 - **On the community board** ([edition 0.4.1][decision-index-space], Full score, 383 models) Mammoth has 68.44 (34th),
   Elephant 60.26 (95th) and Joey 35.91 (253rd), against 60.24 for Jev 1.14 (96th). Mammoth's card still says first of 208,
@@ -1210,49 +1210,19 @@ version 1.0 in November 2026, and 2.1 followed the same month.
 **Scores now include calibration.** Five of the six tests use a Decision Score: a right answer earns 50 to 100 and a
 wrong one 50 to 0, depending on how confident the model was. **50 is therefore the line between right and wrong, not a
 middling result**, and scores run higher than in version 1.0. AA-Symmetry has its own score. The page also
-shows an accuracy average, which is in the table below: each test's headline results (all-pass rate, accuracy,
-non-hallucination rate) with the same weights. A declined question counts as wrong for its accuracy part.
+shows an accuracy average: each test's headline results (all-pass rate, accuracy, non-hallucination rate) with the
+same weights. A declined question counts as wrong for its accuracy part.
 
-**Scores (observed, from the [leaderboard's][aa-decision-index-leaderboard] embedded data, 2026-12-17).** It tracks
-35 decision models and four LLM configurations. These are the 24 rows it shows by default; cost is per million tasks
-and time is the median per task, at the host Artificial Analysis called (usually the maker's own; DeepInfra for
-Nemotron, Azure for Microsoft).
+**Main findings ([leaderboard][aa-decision-index-leaderboard] by Artificial Analysis, read 2026-12-17).** It tracks 35
+decision models and, for comparison, four LLM configurations. Their [terms][aa-terms] don't allow copying the site, so
+this section names a few results only; the leaderboard has every score, cost and time.
 
-| Model | Weights | Index | Accuracy average | Cost | Time |
-|---|---|---|---|---|---|
-| Koa Decisions, preview (Salesforce) | closed | 80.6 | 69.8 | not listed | 251 ms |
-| GLiDE v1.3 (Fastino) | closed | 79.1 | 68.1 | $142 | 351 ms |
-| Gemini Decision 2 (Google) | closed | 78.6 | 66.8 | $341 | 123 ms |
-| SubQ Snap 1.3 (Subquadratic) | closed | 76.9 | 64.4 | $137 | 138 ms |
-| Drex Max v2 (Nace.AI) | closed | 76.9 | 63.8 | $137 | 300 ms |
-| d1.3-ultra (Liquid AI) | closed | 76.4 | 64.3 | $133 | 191 ms |
-| Bison 31B (Base Labs, Baseten) | open | 75.9 | 63.3 | $345 | 154 ms |
-| Solon 1.0 (Sciforium) | gated download, no licence stated | 74.4 | 61.0 | $74 | 254 ms |
-| Decider v1.3 (Perplexity) | open | 70.4 | 53.7 | $68 | 289 ms |
-| *GPT-6 Luna, low effort (LLM)* | closed | 68.8 | 60.7 | $485 | 4,445 ms |
-| d1.2 (Liquid AI) | closed | 68.7 | 51.8 | $63 | 150 ms |
-| Microsoft-Decision-1.1 | closed | 67.8 | 48.5 | $140 | 123 ms |
-| *Claude Haiku 5.5, low effort (LLM)* | closed | 67.2 | 54.7 | $861 | 3,013 ms |
-| Elephant 9B (Base Labs, Baseten) | open | 66.4 | 45.7 | $92 | 79 ms |
-| Nemotron 3.5 Decision (NVIDIA) | open | 66.4 | 50.2 | not listed | 98 ms |
-| **Jev 1.14 (TypeSafe)** | closed | 66.2 | 46.6 | $156 | 92 ms |
-| Gemini Decision 1 (Google) | closed | 66.0 | 45.5 | $345 | 211 ms |
-| Decider Flash v1.3 (Perplexity) | open | 64.1 | 40.1 | $34 | 178 ms |
-| Mercury Decide (Inception) | closed | 62.1 | 46.6 | $70 | 245 ms |
-| Celeris-1.1 Decision | closed | 62.0 | 40.9 | $14 | 61 ms |
-| Drex 2.0 (Nace.AI) | open, commercial use restricted | 61.6 | 38.6 | $200 | 255 ms |
-| Clef (Cloudflare) | open | 60.3 | 41.3 | $863 | 354 ms |
-| GPT-6 Luna (Decisions) (OpenAI) | closed | 60.2 | 37.9 | $339 | 206 ms |
-| Clef-Omni (Cloudflare) | open | 57.8 | 29.4 | $529 | 192 ms |
-
-**What it shows:**
-
-- **Jev no longer leads.** Fifteen of the other default rows score above Jev 1.14, two of them LLMs and two
-  (Elephant 9B and Nemotron) by only 0.2 points.
-- **Open weights are close to the top.** Bison 31B is about 5 points behind the leader.
-- **LLMs come near the leaders only at maximum effort.** There, Claude Haiku 5.5 scores 76.5 and GPT-6 Luna 75.7, with the
-  two highest accuracy averages on the board (70.1 and 70.2), but they take 32 and 11 seconds per task and cost about
-  $6,200 and $1,550 per million tasks. Decision models with similar scores cost $133 to $345 and take under half a second.
+- **Jev no longer leads.** Salesforce's Koa Decisions preview is first with 80.6, ahead of Fastino's GLiDE v1.3 and
+  Google's Gemini Decision 2. Jev 1.14 has 66.2, behind 15 of the other rows shown by default.
+- **Open weights are close to the top.** The best open model, Baseten's Bison 31B, has 75.9.
+- **LLMs come near the leaders only at maximum effort.** Claude Haiku 5.5 and GPT-6 Luna then have the two highest
+  accuracy averages on the board, but they take 11 seconds or more per task and cost several times as much as decision
+  models with similar scores, which answer in under half a second.
 - **Speed still favours the small models:** Celeris-1.1, Elephant 9B, Jev and Nemotron all answer in under 100 ms.
 
 **Not on this index (checked against the same data of 2026-12-17):** Laya, kev, CLM, RuVector, GLiNER2.5-Decide, JevK5,
@@ -1260,13 +1230,11 @@ SemIf and AnyJev, all covered in [open-decision-models-landscape.md](open-decisi
 
 **Version 1.0 (October to November 2026), for reading the older claims above.** It had four tests at 25% each
 (AA-Omniscience-Decision, HLE-MultiChoice, When2Call and WildGuardTest) and scored accuracy without calibration.
-Scores on 2026-10-15: d1-ultra 65.25, Jev 1.13 57.50, Jev 1.14 57.07, GLiDE 53.91, Microsoft-Decision-1 53.76,
-Decider v1.1 53.06, Mercury Decide 52.72, Celeris-1 52.29, d1 50.29, Clef 48.61, GPT-6 Luna (Decisions) 48.49,
-Clef-Flash 45.81 and Clef-Omni 44.26. Don't compare these with version 2.1. The launch article's finding that decision
+Don't compare its scores with version 2.1. The launch article's finding that decision
 models are overconfident also dates from then.
 
 **The two indexes can disagree.** In October, GLiDE led Jev on the community index by its maker's own account (64.81
-vs 57.91) and trailed it here (53.91 vs 57.07). On version 2.1 GLiDE v1.3 is well ahead of Jev. Whether
+vs 57.91) and trailed it here. On version 2.1 GLiDE v1.3 is well ahead of Jev. Whether
 the two share test data was not checked. Check both boards, and the version and date of each score, before choosing
 a model.
 
@@ -1341,7 +1309,8 @@ a model.
 | [Liquid AI blog — d1-ultra][liquid-d1-ultra-blog] | d1-ultra launch (2026-10-15, same day as this check): base-model framing, pricing, API shape, self-reported "outperforms Jev 1.14" and "at least 8 points" above other models on the Artificial Analysis Decision Index; fetched via WebFetch 2026-10-15 |
 | [Artificial Analysis — Decision Index launch article][aa-decision-index-article] | Launch date, version 1.0 composition and the overconfidence finding; fetched 2026-10-15 |
 | [Artificial Analysis — Decision Index methodology][aa-decision-index-methodology] | Version 2.1 tests, weights, Decision Score and version history; read 2026-12-17 (version 1.0 read 2026-10-15) |
-| [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | Scores, cost and time per model from the page's embedded data, including which rows it shows by default; read 2026-12-17 (version 1.0 scores read 2026-10-15) |
+| [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | The few results named in the text; read 2026-12-17 (version 1.0 read 2026-10-15) |
+| [Artificial Analysis — Terms of Use][aa-terms] | No copying of the site, no scripted access (revised 2026-09-15); read 2026-12-17 |
 | [NVIDIA Nemotron 3.5 Decision model card][nemotron-decision-hf] | Size, modes, context, benchmark limits, training data and the repo's `LICENSE`; read 2026-12-17 |
 | [NVIDIA developer blog, Nemotron 3.5 Decision][nemotron-decision-blog] | Launch date, latency claim and partner results (vendor-published); read 2026-12-17 |
 | [Community Decision Index Space][decision-index-space] | Scores, ranks and latency for edition 0.4.1, from the Space's published index file; read 2026-12-17 |
@@ -1458,6 +1427,7 @@ a model.
 [aa-decision-index-article]: https://artificialanalysis.ai/articles/artificial-analysis-decision-index
 [aa-decision-index-methodology]: https://artificialanalysis.ai/methodology/decision-index
 [aa-decision-index-leaderboard]: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
+[aa-terms]: https://artificialanalysis.ai/terms-of-use
 [strands-decider-blog]: https://strandsagents.com/blog/introducing-strands-decider/
 [strands-decider-sonnet-blog]: https://strandsagents.com/blog/amazon-saves-millions-replacing-sonnet-with-strands-decider/
 [strands-decider-gh]: https://github.com/strands-labs/strands-decider
