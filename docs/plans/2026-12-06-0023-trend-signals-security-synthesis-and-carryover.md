@@ -100,7 +100,7 @@ v0.40.0 was released the same day, and the owner then added N336 to N339: CNCF, 
 where agents hire people, and a later batch of decision models. N340 to N344 followed the same day. Next free ID: N345.
 2026-12-17: the link check was narrowed to changed files (#1505) and the failing links cleaned up (#1506). N339
 shipped and raised N345 (NVIDIA's decision model) and N346 (the changed index behind it), which shipped the
-same day. Next free ID: N347.
+same day. v0.41.0 was released, and N347 (entries for five more model families) followed. Next free ID: N348.
 
 **Next:** no agent row is ready. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
@@ -173,6 +173,7 @@ or on data; their defaults are in
 | N339 | `docs/non-cc/reference/open-decision-models-landscape.md` | Model cards and repositories, found through the community catalogues | Shipped |
 | N345 | `docs/non-cc/reference/system-1-decision-models-landscape.md` | <https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/> | Shipped |
 | N346 | `docs/non-cc/reference/system-1-decision-models-landscape.md` | <https://artificialanalysis.ai/methodology/decision-index> | Shipped |
+| N347 | `docs/non-cc/reference/system-1-decision-models-landscape.md` | Each vendor's announcement, docs and model cards | Shipped |
 | N340 | `docs/cc-native/configuration/`, `docs/cc-native/sandboxing/`; `docs/non-cc/coding-agents/coding-agents-comparison-landscape.md` | <https://code.claude.com/docs/en/hooks>; each agent's docs or source at a release tag | Shipped |
 | N341 | `docs/non-cc/reference/ai-trend-signals-landscape.md` | <https://info.arxiv.org/help/api/user-manual.html> | Shipped |
 | N342 | `docs/cc-native/` | <https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md>; the docs page for each change | Shipped |
@@ -381,6 +382,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N344~~ | ~~Correct what the refresh-docs test run found out of date (owner 2026-12-16: fix the workflow and test it)~~ | agent | Shipped 2026-12-16 in this PR: plan check by hook, exit code 2 per event, and the IDE protocol's port, lock file and tools |
 | ~~N345~~ | ~~Add NVIDIA's Nemotron 3.5 Decision (8B, open, announced 2026-12-15), found while working on N339. Done when the vendor section has an entry with its licence, its place on both boards and the limits of the vendor's numbers~~ | agent | Shipped 2026-12-17 in this PR |
 | ~~N346~~ | ~~Replace the Artificial Analysis Decision Index section: its version 1.0 table can't be compared with version 2.1, found while working on N345. Done when the section describes version 2.1 and no other passage relies on version 1.0 scores without saying so~~ | agent | Shipped 2026-12-17 in this PR |
+| ~~N347~~ | ~~Give Koa Decisions, Gemini Decision, SubQ Snap, Solon and Base Labs' models their own entries, and recheck which models in this corpus are missing from the Artificial Analysis index (owner 2026-12-17). Done when each has a first-party entry with its licence, limits and whose numbers are quoted~~ | agent | Shipped 2026-12-17 in this PR. Side finding: Artificial Analysis's terms forbid scripted access, and its decision API needs a paid plan, so a scheduled check of the index waits on the owner |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the GitHub App token (decided 2026-12-13 over `SYNC_PAT`; the workflow change, paperverse#202, merged 2026-12-14; the owner deferred the App setup on 2026-12-14 and again on 2026-12-15, and merges the weekly sync PR by hand until then) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
