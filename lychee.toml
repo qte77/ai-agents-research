@@ -103,4 +103,14 @@ exclude = [
     "www.producthunt.com/products/amp-free",  # exact URL only; 403 bot-block — amp-analysis.md
     "ampcode.com",  # persistent HTTP/2 protocol error to lychee (same class as epo.org); 200 via polyfetch — amp-analysis.md
     "www.constellationr.com/insights/news/aws-launches-kiro-ide-powered-ai-agents",  # exact URL only; 403 bot-block to CI runners since 2026-10-30, 200 from a local lychee run 2026-11-02 — kiro-analysis.md
+    # 2026-12-17 (owner OK) — 403 to lychee without a redirect, exact URLs only; live via polyfetch unless noted
+    "docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.6/extend-con_about_ansible_mcp_server",  # CC-business-api-integrations.md
+    "docs.redhat.com/en/documentation/red_hat_ansible_automation_platform/2.6/extend-standalone_mcp_server_configuration_reference",  # CC-business-api-integrations.md
+    "www.servicenow.com/community/platform-privacy-security-blog/eliminating-basic-auth-across-all-inbound-surfaces-rest-apis/ba-p/3552359",  # agentic-enterprise-os-landscape.md
+    "www.servicenow.com/community/servicenow-otto-articles/action-fabric-mcp-server-mcp-client-and-a2a-explained/ta-p/3557794",  # agentic-enterprise-os-landscape.md
+    "www.servicenow.com/community/servicenow-otto-articles/mcp-server-console-faq/ta-p/3550125",  # agentic-enterprise-os-landscape.md
+    "www.akamai.com/blog/security/redefine-trust-web-bot-authentication",  # web-scraping-extraction-landscape.md
+    "www.akamai.com/newsroom/press-release/akamai-unveils-agentic-security-framework-to-power-trusted-ai-driven-interactions-and-commerce",  # web-scraping-extraction-landscape.md
+    "laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html",  # 403 to polyfetch too; Internet Archive captured it live on 2026-12-11 — privacy-law-touchpoints-landscape.md
+    "vuln.cs.berkeley.edu",  # server sends the wrong intermediate certificate — agentic-ai-vulnerability-landscape.md; drop once the site fixes the chain
 ]
