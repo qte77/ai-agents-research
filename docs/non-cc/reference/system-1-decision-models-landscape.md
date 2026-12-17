@@ -1053,7 +1053,7 @@ DeepInfra-hosted endpoint, so its 98 ms can't be compared with the community boa
 |---|---|---|---|
 | [Artificial Analysis index v2.1][aa-decision-index-leaderboard] | 66.4, 98 ms per task | 66.2, 92 ms | About equal |
 | [Community Decision Index 0.4.1][decision-index-space], Full score | 56.53 | 60.24 | Behind; 14th of the 55 models with 5B to 10B parameters |
-| Same board, private tasks that test the same skills as the public ones | 62.44 | 59.28 | Ahead |
+| Same board, private tasks that test the same skills as the public ones (before rescaling) | 62.44 | 59.28 | Ahead |
 | Same board, private tasks from new domains (before rescaling) | 36.85 | 48.26 | Clearly behind |
 | Same board, public suite (no longer counted) | 70.61 | 60.70 | Ahead |
 
@@ -1061,7 +1061,7 @@ DeepInfra-hosted endpoint, so its 98 ms can't be compared with the community boa
   models, which confirms NVIDIA's claim. The best of them, PKU-KCL-Meteor-9B v1.5, scores 63.55 at 44.4 ms.
 - **It declines rather than guesses.** On Artificial Analysis's knowledge and reasoning tests it answers 11% and 0%
   correctly, with non-hallucination rates of 95% and 90%. This suggests giving it the facts in the input, not relying
-on what it knows.
+  on what it knows.
 - **Training overlap.** The card says the training data was cleaned against the public boards, and that the community
   index v0.3 and JevBench were used to choose the checkpoint. The community board still left out one private
   test because of evidence that it overlapped the training data.
