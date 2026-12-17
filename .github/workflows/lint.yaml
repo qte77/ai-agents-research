@@ -55,6 +55,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 2  # the parent commit, which the changed-files check compares with
 
       - name: Cache lychee binary
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
@@ -69,7 +71,9 @@ jobs:
       - name: Run lychee
         env:
           GITHUB_TOKEN: ${{ github.token }}  # lychee authenticates github.com links (avoids 503 throttling); same as link-rot-monitor.yaml and lychee-action's default
-        run: make check_links
+          # A manual run checks every link, like the weekly link-rot-monitor.yaml
+          TARGET: ${{ github.event_name == 'workflow_dispatch' && 'check_links' || 'check_links_changed' }}
+        run: make "$TARGET"
 
   actions:
     name: Action lint (actionlint)
