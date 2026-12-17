@@ -676,9 +676,8 @@ already cited above for Perplexity. A partial, non-exhaustive search of that Spa
 `index.json` (roughly 40% of its 1.6M-character file sampled across its length, 2026-10-11) found
 no `clef` entry, consistent with "internal run," but the file was not checked exhaustively. A
 *different*, independently-run benchmark — Artificial Analysis's unrelated "Decision Index," below
-— does score Clef, Clef-Flash, and Clef-Omni directly: as of this corpus's latest check, Clef ranks
-10th of the 13 decision models the index tracks and Clef-Omni ranks last (13th), with Clef itself
-below both tracked Jev versions (48.61 vs. 57.50/57.07). See § Artificial Analysis
+— does score Clef and Clef-Omni directly: on its version 2.1 (read 2026-12-17) both are below Jev 1.14
+(60.3 and 57.8 vs. 66.2), as they were on version 1.0. See § Artificial Analysis
 Decision Index below; this corpus did not check the two benchmarks for eval-set overlap, so this is
 not treated as a reproduction or rebuttal of the "internal run" claim above, only a separately-run
 benchmark with its own result.
@@ -854,7 +853,7 @@ version 0.2.1 are currently paused." Per-area: "Tools and Automation: 83.5 vs 75
 skill points" and "Knowledge and Reasoning: 62.9 vs 51.4, a lead of 11.5 skill points"; overall, "it
 outperforms Jev across all five evaluation areas and on 31 of 38 benchmarks." Jev is the only other
 model named in the post's comparisons. See § Artificial Analysis Decision Index below for GLiDE's
-score on an unrelated, independently-run benchmark that gives a materially different result.
+scores on an unrelated, independently-run benchmark: below Jev in October, well above it in December.
 
 No rubric row: under this corpus's gap-driven scoring policy, a new row is added only when it could
 change an open cell in the rubric's evidence census. Like the other October 2026 vendor entries
@@ -940,10 +939,9 @@ billed the same way as d1; "coming soon to Vercel and OpenRouter." The blog's ow
 against "112 unique evaluations": d1-ultra "outperforms Jev 1.14 across all tasks" and, on the
 *Artificial Analysis* Decision Index specifically, "outperforms all other decision models... by at
 least 8 points" — both self-reported, with no absolute scores given in the blog's own text (the
-charts are images). This roughly matches what this corpus independently found on Artificial
-Analysis's live leaderboard: d1-ultra at 65.25, 7.75 points above the next-highest tracked model
-(Jev 1.13 at 57.50) — see § Artificial Analysis Decision Index below for the full table, where
-d1-ultra also leads on non-hallucination rate, tool calling, and classification.
+charts are images). This roughly matched Artificial Analysis's leaderboard at
+the time (version 1.0): d1-ultra at 65.25, 7.75 points above the next model, Jev 1.13. On version 2.1 its
+successor d1.3-ultra is no longer first; see § Artificial Analysis Decision Index below.
 
 **d1-2B and d1-Omni-2B (documented, model cards updated 2026-12-02; read 2026-12-17)**: two smaller open
 models under the LFM Open License v1.0. [d1-2B][liquid-d1-2b-hf] (1.92B parameters, 128K-token context, text,
@@ -1036,140 +1034,122 @@ source for the framing; the newsletter's rollback timing is not in the post as r
 No rubric row: under this corpus's gap-driven scoring policy, a new row is added only when it could
 change an open cell in the rubric's evidence census; this entry doesn't, so none is added here.
 
+### Nemotron 3.5 Decision (NVIDIA)
+
+**First-party**: [model card][nemotron-decision-hf] · [launch blog][nemotron-decision-blog] (2026-12-15) |
+**License**: OpenMDW 1.1 (confirmed against the repo's `LICENSE`) | read 2026-12-17
+
+An open-weight 8.49B model for text and JSON, with up to 128K tokens per read. It builds on
+Nemotron-Labs-Diffusion-8B, a Ministral 3 model with bidirectional attention. The weights come in BF16
+(about 17 GB) and NVFP4, with an open fine-tuning recipe. The card puts this release under OpenMDW, and notes that
+the Nemotron-Labs-Diffusion-8B model it was developed from has its own NVIDIA Nemotron Open Model License.
+
+**Two modes.** Accuracy mode, the default, reads the input once per question. Throughput mode reads it once for
+all questions, and the card warns that accuracy can drop. Both third-party results below used NVFP4 in
+throughput mode, so neither measures the default mode or the BF16 weights. Artificial Analysis called a
+DeepInfra-hosted endpoint, so its 98 ms can't be compared with the community board's 18.3 ms below.
+
+| Board (third-party run) | Nemotron 3.5 Decision | Jev 1.14 | Reading |
+|---|---|---|---|
+| [Artificial Analysis index v2.1][aa-decision-index-leaderboard] | 66.4, 98 ms per task | 66.2, 92 ms | About equal |
+| [Community Decision Index 0.4.1][decision-index-space], Full score | 56.53 | 60.24 | Behind; 14th of the 55 models with 5B to 10B parameters |
+| Same board, private tasks that test the same skills as the public ones (before rescaling) | 62.44 | 59.28 | Ahead |
+| Same board, private tasks from new domains (before rescaling) | 36.85 | 48.26 | Clearly behind |
+| Same board, public suite (no longer counted) | 70.61 | 60.70 | Ahead |
+
+- **Its strength is speed.** On the community board's hardware it has a median of 18.3 ms, the lowest of those 55
+  models, which confirms NVIDIA's claim. The best of them, PKU-KCL-Meteor-9B v1.5, scores 63.55 at 44.4 ms.
+- **It declines rather than guesses.** On Artificial Analysis's knowledge and reasoning tests it answers 11% and 0%
+  correctly, with non-hallucination rates of 95% and 90%. This suggests giving it the facts in the input, not relying
+  on what it knows.
+- **Training overlap.** The card says the training data was cleaned against the public boards, and that the community
+  index v0.3 and JevBench were used to choose the checkpoint. The community board still left out one private
+  test because of evidence that it overlapped the training data.
+- **Partner results** in the blog (SAP, Docusign, Thoughtworks and others) are published by NVIDIA and were not
+  checked here.
+
+No rubric row: it changes no open cell in the rubric's evidence census.
+
 ## Artificial Analysis Decision Index (third-party benchmark, launched 2026-10-13)
 
-[Artificial Analysis][aa-decision-index-article] — a vendor-neutral AI-model-benchmarking firm, not
-a decision-model vendor itself — launched its own "Decision Index" on 2026-10-13, independently
-scoring decision models (and, separately, ordinary LLMs prompted to answer the same typed
-questions) on four evals it already runs. **This is not the same benchmark as the community
-"Decision Index" cited several times above** (the Hugging Face Space
-`multimodalart/jev-decision-index`, editions 0.2.1/0.3, used by Perplexity's pplx-decider card,
-Fastino's GLiDE post, and Liquid AI's d1 card): that one is run by an unaffiliated third party on
-its own curated eval mix; Artificial Analysis's is run by a separate commercial benchmarking firm on
-its own four named evals, launched a week after the community index's edition 0.3 (2026-10-06,
-above).
-The near-identical name is coincidental — this corpus never adds the two together or treats one as
-validating the other.
+[Artificial Analysis][aa-decision-index-article], a benchmarking firm that sells no decision model, runs its own
+index of decision models and of LLMs that answer the same typed questions. **It is not the community "Decision
+Index"** cited above (the Hugging Face Space `multimodalart/jev-decision-index`): the two have different owners,
+tests and scoring, so their scores can't be compared with each other.
 
-**Composition (documented, methodology page, checked 2026-10-15)**: "a weighted average of" four
-evals, 25% each — **AA-Omniscience-Decision** (500 private questions, five options each including
-"I don't know"; accuracy 12.5% + non-hallucination rate 12.5%, where non-hallucination rate is
-100 × (1 − the share of wrong-not-"I-don't-know" answers among all incorrect ones)); **HLE-MultiChoice**
-(513 of Humanity's Last Exam's 2,500 questions, text-only multiple-choice, reasoning);
-**When2Call** (3,423 of NVIDIA's 3,652 tool-calling tasks, ambiguous ones removed, tool-calling
-accuracy); **WildGuardTest** (835 of Ai2's 1,725 rows, kept only where all three annotators agreed,
-safety classification, average F1). Call format, quoted verbatim: "Decision models choose from a
-fixed set of options, with a probability for each, in one call" — ordinary LLMs instead answer
-"with a structured output that names the option it chose, so it gives no probability for each
-option." The page labels
-this "Version 1.0," described only as "October 2026 to current"; it states no rule for when a v1.1
-might follow.
+**Version 2.1 (documented, [methodology][aa-decision-index-methodology]; read 2026-12-17)**: version 2.0 replaced
+version 1.0 in November 2026, and 2.1 followed the same month.
 
-**Scores — this is a live, changing leaderboard, not a fixed launch-day snapshot (documented +
-observed)**: the 2026-10-13 launch article's rounded figures (e.g. "Jev 1.13" at 58) matched this
-corpus's first read of the live leaderboard on 2026-10-15 morning within normal rounding. A second
-fetch the same day, prompted by an external fact-check of this section, found the live leaderboard
-had changed again in the hours between: **Jev 1.14** and **d1-ultra** (Liquid AI, launched the same
-day — see § d1 above) had both been added, and Mercury Decide's own measured cost had moved from
-roughly $30/1M tasks to $15/1M tasks. Every number below is this corpus's most recent read, via
-`polyfetch` against the page's own embedded JSON, dated **2026-10-15 (afternoon)**; treat any of it
-as liable to move again on a later check.
+| Test | Weight | What it checks |
+|---|---|---|
+| AA-Paperclip | 30% | 1,500 private documents (resumes, receipts and invoices, research papers) with 15 answers each; a document counts as right only if all 15 are |
+| EvalSafe-O*NET-AA | 15% | 6,582 judgements about synthetic workplace documents. There is no ground truth: the reference is the answer GPT-6 Astra and Claude Fable 5.1 agree on |
+| AA-Omniscience-Decision v1.1 | 15% | Private knowledge questions, with the option to decline |
+| HLE-MultiChoice v1.1 | 15% | 509 multiple-choice questions from Humanity's Last Exam, with the option to decline |
+| AA-Symmetry v1.1 | 15% | Whether the decision holds when options are moved or reworded, or the question is negated |
+| When2Call | 10% | NVIDIA's tool-calling test: answer, call a tool, ask, or say it can't |
 
-The index currently tracks **13 decision models**, not 11. Artificial Analysis's own page data
-includes an explicit `defaultSlugs` list (13 slugs: 11 decision models plus the article's own two
-named LLM baselines) that the page uses to pre-select which rows its charts show without the viewer
-toggling anything; this corpus reads that list as Artificial Analysis's own definition of a
-"default" view, not an inference from the UI. The default 11 decision models exclude exactly two of
-the 13 tracked: **Jev 1.13** (superseded in the default view by the newer Jev 1.14, though 1.13
-still scores marginally higher) and **Clef-Flash**. All 13, sorted by index score, with the default-
-view column sourced from `defaultSlugs` directly (`$` = cost per **million tasks**; `ms` = median
-time per task):
+**Scores now include calibration.** Five of the six tests use a Decision Score: a right answer earns 50 to 100 and a
+wrong one 50 to 0, depending on how confident the model was. **50 is therefore the line between right and wrong, not a
+middling result**, and scores run higher than in version 1.0. AA-Symmetry has its own score. The page also
+shows an accuracy average, which is in the table below: each test's headline results (all-pass rate, accuracy,
+non-hallucination rate) with the same weights. A declined question counts as wrong for its accuracy part.
 
-| Decision model | Host (per AA) | In default 11? | Index | Omniscience acc. | Non-hallucination | HLE-MultiChoice | When2Call | WildGuardTest | $/1M tasks | ms |
-|---|---|---|---|---|---|---|---|---|---|---|
-| d1-ultra | Liquid AI | yes | 65.25 | 31.6 | 84.5 | 15.0 | 92.6 | 95.4 | $32 | 93 |
-| **Jev 1.13** | TypeSafe | **no** | 57.50 | 34.6 | 35.2 | 20.9 | 80.7 | 93.6 | $42 | 127 |
-| Jev 1.14 | TypeSafe | yes | 57.07 | 33.8 | 37.2 | 18.9 | 80.8 | 93.1 | $42 | 78 |
-| GLiDE | Fastino | yes | 53.91 | 36.4 | 16.4 | 10.5 | 83.7 | 95.1 | $119 | 217 |
-| Microsoft-Decision-1 | OpenRouter | yes | 53.76 | 28.2 | 39.8 | 10.9 | 81.9 | 88.2 | $31 | 207 |
-| Decider v1.1 27B (pplx-decider) | Perplexity | yes | 53.06 | 39.8 | 13.3 | 15.4 | 76.5 | 93.8 | $17 | 170 |
-| Mercury Decide | Inception | yes | 52.72 | 35.0 | 32.0 | 10.1 | 79.3 | 88.0 | $15 | 500 |
-| Celeris-1 Decision | Celeris | yes | 52.29 | 37.8 | 0.0 | 13.3 | 83.7 | 93.3 | $32 | 63 |
-| d1 | Liquid AI | yes | 50.29 | 41.0 | 1.7 | 11.5 | 77.4 | 90.9 | $30 | 299 |
-| Clef | Cloudflare | yes | 48.61 | 39.0 | 4.3 | 11.1 | 71.0 | 90.7 | $199 | 309 |
-| GPT-6 Luna (Decisions) | OpenAI | yes | 48.49 | 40.6 | 10.1 | 11.7 | 74.1 | 82.8 | $79 | 168 |
-| **Clef-Flash** | Cloudflare | **no** | 45.81 | 32.6 | 2.7 | 10.3 | 64.4 | 90.9 | $32 | 298 |
-| Clef-Omni | Cloudflare | yes | 44.26 | 36.0 | 1.6 | 9.0 | 62.1 | 87.2 | $123 | 172 |
+**Scores (observed, from the [leaderboard's][aa-decision-index-leaderboard] embedded data, 2026-12-17).** It tracks
+35 decision models and four LLM configurations. These are the 24 rows it shows by default; cost is per million tasks
+and time is the median per task, at the host Artificial Analysis called (usually the maker's own; DeepInfra for
+Nemotron, Azure for Microsoft).
 
-By this ranking, **Clef sits 10th of 13** and **Clef-Omni 13th of 13**. Every row is a *new* run by
-Artificial Analysis itself, not a number carried over from the model's own section above; see those
-sections (§ OpenAI Decisions API, § Perplexity pplx-decider, § Microsoft-Decision-1, § Cloudflare
-Clef, and the four new entries above) for each model's own pricing/license/API details, not
-repeated here. Note the host column: Artificial Analysis runs Microsoft-Decision-1 through
-**OpenRouter**, not Microsoft Foundry directly — the only one of the 13 not benchmarked against its
-own first-party endpoint.
+| Model | Weights | Index | Accuracy average | Cost | Time |
+|---|---|---|---|---|---|
+| Koa Decisions, preview (Salesforce) | closed | 80.6 | 69.8 | not listed | 251 ms |
+| GLiDE v1.3 (Fastino) | closed | 79.1 | 68.1 | $142 | 351 ms |
+| Gemini Decision 2 (Google) | closed | 78.6 | 66.8 | $341 | 123 ms |
+| SubQ Snap 1.3 (Subquadratic) | closed | 76.9 | 64.4 | $137 | 138 ms |
+| Drex Max v2 (Nace.AI) | closed | 76.9 | 63.8 | $137 | 300 ms |
+| d1.3-ultra (Liquid AI) | closed | 76.4 | 64.3 | $133 | 191 ms |
+| Bison 31B (Base Labs) | open | 75.9 | 63.3 | $345 | 154 ms |
+| Solon 1.0 (Sciforium) | closed | 74.4 | 61.0 | $74 | 254 ms |
+| Decider v1.3 (Perplexity) | open | 70.4 | 53.7 | $68 | 289 ms |
+| *GPT-6 Luna, low effort (LLM)* | closed | 68.8 | 60.7 | $485 | 4,445 ms |
+| d1.2 (Liquid AI) | closed | 68.7 | 51.8 | $63 | 150 ms |
+| Microsoft-Decision-1.1 | closed | 67.8 | 48.5 | $140 | 123 ms |
+| *Claude Haiku 5.5, low effort (LLM)* | closed | 67.2 | 54.7 | $861 | 3,013 ms |
+| Elephant 9B (Base Labs) | open | 66.4 | 45.7 | $92 | 79 ms |
+| Nemotron 3.5 Decision (NVIDIA) | open | 66.4 | 50.2 | not listed | 98 ms |
+| **Jev 1.14 (TypeSafe)** | closed | 66.2 | 46.6 | $156 | 92 ms |
+| Gemini Decision 1 (Google) | closed | 66.0 | 45.5 | $345 | 211 ms |
+| Decider Flash v1.3 (Perplexity) | open | 64.1 | 40.1 | $34 | 178 ms |
+| Mercury Decide (Inception) | closed | 62.1 | 46.6 | $70 | 245 ms |
+| Celeris-1.1 Decision | closed | 62.0 | 40.9 | $14 | 61 ms |
+| Drex 2.0 (Nace.AI) | open, commercial use restricted | 61.6 | 38.6 | $200 | 255 ms |
+| Clef (Cloudflare) | open | 60.3 | 41.3 | $863 | 354 ms |
+| GPT-6 Luna (Decisions) (OpenAI) | closed | 60.2 | 37.9 | $339 | 206 ms |
+| Clef-Omni (Cloudflare) | open | 57.8 | 29.4 | $529 | 192 ms |
 
-**Per-eval leaders among all 13 decision models (computed from the table above — the launch
-article's own per-eval-leader claims predate d1-ultra and Jev 1.14, and no longer hold)**: reasoning
-(HLE-MultiChoice) — Jev 1.13 (20.9), with Jev 1.14 a close second (18.9);
-knowledge accuracy (AA-Omniscience-Decision) — d1 (41.0), unchanged by the new entries;
-non-hallucination rate — **d1-ultra (84.5)**, more than double the next-highest (Microsoft-Decision-1,
-39.8); tool calling (When2Call) — **d1-ultra (92.6)**, ahead of the previously-tied Celeris-1
-Decision/GLiDE (83.7 each); classification (WildGuardTest) — **d1-ultra (95.4)**, narrowly ahead of
-GLiDE (95.1). Cost spans **$15 (Mercury Decide)** to $199 per million tasks (Clef) — Mercury Decide,
-not Decider v1.1 27B ($17), is now the cheapest of the 13, per this corpus's most recent fetch;
-latency spans 63 ms (Celeris-1 Decision) to 500 ms (Mercury Decide), unchanged.
+**What it shows:**
 
-**LLM baselines (not decision models — prompted to answer the same questions as structured JSON)**:
-of the 15 language-model configurations the index separately tracks (28 models in all now, 13
-decision models plus 15 LLMs), the launch article names two explicitly: **Claude Haiku 5.5 (Low)**
-scores 61 at launch (60.59 on this corpus's latest fetch), above both Jev versions, at $184/1M tasks
-and 1.4 s; **GPT-6 Luna (Low)** scores 55 at launch (55.18 latest), below both Jev versions, at
-$131/1M tasks and 1.5 s. The live leaderboard's own data shows most of the other 13 LLM
-configurations it tracks (across Claude Haiku/Opus and GPT-6/6.1 effort levels) also scoring above
-both Jev scores — so "beats Jev" is not rare among LLM baselines on this index, only among most of
-the 13 decision models (d1-ultra now being the exception). Both of the article's two named baselines
-cost roughly 3–4x Jev's $42 and run an order of magnitude slower (Jev 1.13: 127 ms) — the same
-speed/cost trade-off this doc's § Use cases and vendor sections already document for Jev-style
-models vs. full LLM calls, now measured by a third party on a shared eval set instead of each
-vendor's own benchmark.
+- **Jev no longer leads.** Fifteen of the other default rows score above Jev 1.14, two of them LLMs and two
+  (Elephant 9B and Nemotron) by only 0.2 points.
+- **Open weights are close to the top.** Bison 31B is about 5 points behind the leader.
+- **LLMs come near the leaders only at maximum effort.** There, Claude Haiku 5.5 scores 76.5 and GPT-6 Luna 75.7, with the
+  two highest accuracy averages on the board (70.1 and 70.2), but they take 32 and 11 seconds per task and cost about
+  $6,200 and $1,550 per million tasks. Decision models with similar scores cost $133 to $345 and take under half a second.
+- **Speed still favours the small models:** Celeris-1.1, Elephant 9B, Jev and Nemotron all answer in under 100 ms.
 
-**Calibration (documented, article — this part of the article is a frozen launch-day snapshot, not
-re-run since; re-checked verbatim 2026-10-15)**: under the heading "Decision models are
-overconfident," the article states "across almost all probability levels, accuracy falls below
-that probability for all decision models," but "most decision models are relatively well-calibrated
-on When2Call (tool calling) and WildGuardTest" (classification). Separately: "Calibration for
-language models coming soon" — not yet published. The calibration chart's own legend still lists
-only the nine decision models tracked at launch: Jev 1.13, GLiDE, Microsoft-Decision-1, Decider
-v1.1 27B, Mercury Decide, Celeris-1 Decision, d1, Clef, and GPT-6 Luna (Decisions) — neither
-Clef-Flash/Clef-Omni (not in the launch-day default view) nor d1-ultra/Jev 1.14 (added to the live
-leaderboard after launch, see § Scores above) appear here; this corpus found no indication the
-article's own charts have been refreshed to match the live leaderboard.
+Koa, Gemini Decision, SubQ Snap, Solon and Base Labs' models have no entry of their own in this corpus yet.
 
-**Coverage — which corpus models this index does and doesn't include (checked 2026-10-15)**: of the
-independent/open-weight projects covered earlier in this doc, none appear on the Artificial
-Analysis Decision Index — Laya, kev, CLM, RuVector, GLiNER2.5-Decide, JevK5, SemIf, and AnyJev are
-all absent, alongside BioDecision-4B and the Jev-family tooling (abide, jev-ultrafast, jevgrep,
-typesafe-computer-use, pg-jev). The 13 currently scored are exactly: TypeSafe's two Jev
-versions, Liquid AI's two (d1 and d1-ultra), three major-vendor Jev-style APIs already in this doc
-(OpenAI's GPT-6 Luna Decisions, Microsoft-Decision-1, and Perplexity's pplx-decider, branded here
-"Decider v1.1 27B"), Cloudflare's three Clef variants, and GLiDE/Celeris-1 Decision/Mercury Decide
-(the remaining three of the four vendor models new to this doc above). This full 28-entry list (13
-decision models + 15 LLM configurations) comes from the live leaderboard's own embedded data, not a
-sample — a larger total than the 26 this corpus's first read found two fetches earlier the same day,
-since the live page added two decision models in between. The launch article publishes a contact
-address for requesting a decision model be added
-(`decision-models@artificialanalysis.ai`), so any of the absent names above could appear in a
-future run; this corpus did not check what that process actually requires.
+**Version 1.0 (October to November 2026), for reading the older claims above.** It had four tests at 25% each
+(AA-Omniscience-Decision, HLE-MultiChoice, When2Call and WildGuardTest) and scored accuracy without calibration.
+Scores on 2026-10-15: d1-ultra 65.25, Jev 1.13 57.50, Jev 1.14 57.07, GLiDE 53.91, Microsoft-Decision-1 53.76,
+Decider v1.1 53.06, Mercury Decide 52.72, Celeris-1 52.29, d1 50.29, Clef 48.61, GPT-6 Luna (Decisions) 48.49,
+Clef-Flash 45.81 and Clef-Omni 44.26. Don't compare these with version 2.1. The launch article's finding that decision
+models are overconfident also dates from then.
 
-**A contrast worth flagging, not resolved here**: GLiDE's own launch post (above) reports a 64.81
-score on the *community* Decision Index, 6.90 points above Jev's 57.91 on that same board. On this
-*separate* Artificial Analysis index, GLiDE scores 53.91 — below either tracked Jev version (57.50
-for 1.13, 57.07 for 1.14), the opposite ranking.
-The two benchmarks are composed differently (the community index's own 38 benchmarks vs. Artificial
-Analysis's four named evals), and this corpus did not check the two for eval-set overlap, so neither
-figure is shown here as contradicting the other; this corpus states both, dated and sourced, rather
-than reconciling them into one number.
+**The two indexes can disagree.** In October, GLiDE led Jev on the community index by its maker's own account (64.81
+vs 57.91) and trailed it here (53.91 vs 57.07). On version 2.1 GLiDE v1.3 is well ahead of Jev. Whether
+the two share test data was not checked. Check both boards, and the version and date of each score, before choosing
+a model.
 
 ## Sources
 
@@ -1240,9 +1220,12 @@ than reconciling them into one number.
 | [Inception Labs docs — Models & Pricing][inception-pricing] | $0.02/1M input (50% off $0.04), free output, no context-window figure; fetched via WebFetch 2026-10-15 |
 | Inception Labs blog index + homepage | Re-checked 2026-10-15: confirms no dedicated Mercury Decide blog post and no mention of it anywhere on the homepage; the homepage's one OpenRouter link is for Mercury 2.5 preview, not Mercury Decide (corrects this PR's own earlier, wrong claim of a "Mercury Decide" banner) |
 | [Liquid AI blog — d1-ultra][liquid-d1-ultra-blog] | d1-ultra launch (2026-10-15, same day as this check): base-model framing, pricing, API shape, self-reported "outperforms Jev 1.14" and "at least 8 points" above other models on the Artificial Analysis Decision Index; fetched via WebFetch 2026-10-15 |
-| [Artificial Analysis — Decision Index launch article][aa-decision-index-article] | Launch date, composition (four 25%-weighted evals), call-format quote, launch-time scores, per-eval leaders, cost/speed ranges, calibration summary, model/baseline counts (a frozen 2026-10-13 snapshot — re-checked 2026-10-15 and found unchanged: still shows only Jev 1.13, no d1-ultra/Jev 1.14); fetched via WebFetch 2026-10-15 |
-| [Artificial Analysis — Decision Index methodology][aa-decision-index-methodology] | Eval weights and dataset filtering detail, non-hallucination-rate formula, versioning ("Version 1.0... October 2026 to current"); fetched via WebFetch 2026-10-15 |
-| [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | Full per-model scores, cost-per-task, latency, extracted directly from the page's own embedded JSON (`contestants` array and `defaultSlugs` field — the latter is this corpus's source for which 11 of the 13 decision models AA treats as its own "default" view); fetched via polyfetch **twice** 2026-10-15 (morning: 11 decision models; afternoon, after an external fact-check: 13 — Jev 1.14 and Liquid AI's new d1-ultra had been added live, and Mercury Decide's own measured cost had changed, in between) |
+| [Artificial Analysis — Decision Index launch article][aa-decision-index-article] | Launch date, version 1.0 composition and the overconfidence finding; fetched 2026-10-15 |
+| [Artificial Analysis — Decision Index methodology][aa-decision-index-methodology] | Version 2.1 tests, weights, Decision Score and version history; read 2026-12-17 (version 1.0 read 2026-10-15) |
+| [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | Scores, cost and time per model from the page's embedded data, including which rows it shows by default; read 2026-12-17 (version 1.0 scores read 2026-10-15) |
+| [NVIDIA Nemotron 3.5 Decision model card][nemotron-decision-hf] | Size, modes, context, benchmark limits, training data and the repo's `LICENSE`; read 2026-12-17 |
+| [NVIDIA developer blog, Nemotron 3.5 Decision][nemotron-decision-blog] | Launch date, latency claim and partner results (vendor-published); read 2026-12-17 |
+| [Community Decision Index Space][decision-index-space] | Scores, ranks and latency for edition 0.4.1, from the Space's published index file; read 2026-12-17 |
 | [Strands Decider launch blog][strands-decider-blog] | Launch date (2026-10-01), 2B/Qwen3.5-2B-Base/LoRA architecture, Strands Labs framing, no Claude/Sonnet mention; fetched via WebFetch 2026-11-11 |
 | André Lindenberg — *Amazon's 44x Saving, Taken Apart* (LinkedIn, 2026-11-14; `linkedin.com/pulse/amazons-44x-saving-taken-apart-andré-lindenberg-yy9mf`) | Design lens: dual-run rollout reading of the Strands blog; framing is practitioner single-source (LinkedIn — not link-checked) |
 | [Strands blog — replacing Sonnet 4.6 with Strands Decider][strands-decider-sonnet-blog] | 2026-11-09 Amazon ticket-labelling case: Sonnet 4.6 replaced, "98% less cost", Gemma 4 E4B build, threshold tuning, SageMaker serving (self-reported); read from the post's source in `strands-agents/harness-sdk` 2026-11-11 |
@@ -1325,6 +1308,8 @@ than reconciling them into one number.
 [liquid-d1-omni-2b-hf]: https://huggingface.co/LiquidAI/d1-Omni-2B
 [inception-decide-docs]: https://docs.inceptionlabs.ai/capabilities/decisions
 [inception-pricing]: https://docs.inceptionlabs.ai/get-started/models
+[nemotron-decision-hf]: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16
+[nemotron-decision-blog]: https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/
 [aa-decision-index-article]: https://artificialanalysis.ai/articles/artificial-analysis-decision-index
 [aa-decision-index-methodology]: https://artificialanalysis.ai/methodology/decision-index
 [aa-decision-index-leaderboard]: https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index
