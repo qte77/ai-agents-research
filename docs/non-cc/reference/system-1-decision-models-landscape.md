@@ -1125,7 +1125,7 @@ free output, while the docs list every price as free and the [homepage][subq-hom
 - **A pinned version does not last.** Snap 1.2 shut down on 2026-12-07, the day 1.3 came out, and users were moved over
   automatically. Snap launched on 2026-10-12 and three more versions followed by then, so recheck thresholds each time.
 - **Its launch lead has passed.** Subquadratic reported first place on the Artificial Analysis index v2.1 as of
-  2026-12-07. Ten days later it was fourth there.
+  2026-12-07. Ten days later three models were ahead of it there, and Drex Max v2 was level with it.
 - **Other results are its own:** 90.48 on [JevBench][jevbench], level with Liquid AI's d1.3-ultra and ahead of Jev 1.14
   (87.88).
 - **Calibration against picking the best option.** On its own 385 synthetic problems with known probabilities, its
