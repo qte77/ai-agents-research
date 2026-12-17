@@ -13,6 +13,57 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.41.0] - 2026-12-17
+
+### Added
+
+- `AGENT_LEARNINGS.md`: run the coverage check on each lane branch when the lane finishes and after every rebase, so unexpanded glossary abbreviations surface before shipping
+
+- CNCF section in the agent frameworks landscape: project levels, eight rows of agent-relevant projects with dates, and Kubernetes AI Conformance, whose v1.38 list makes agent sandboxing binding (N336).
+
+- Jev community projects by benefit, concept and synergy (N337): a fixed safety floor with an optional decision model (pi-warden), an independent map of where Jev is confident and wrong, typed answers from a stock model (open-alternative-jev, choosekit), staleness judging for agent memory (invalidate), a routing example and a "wait" outcome; refreshed catalogue counts.
+
+- Agents that hire people: RentAHuman in the payments landscape, a marketplace abuse study in the vulnerability landscape, and findarepo as a cross-check for GitHub star trends
+
+- Unanswered prompts and automatic approval (N340): Claude Code's opt-in time limit for questions (`askUserQuestionTimeout`), why a hook that rewrites a call can get later calls in the same response refused in auto mode, and a comparison of eight coding agents.
+
+- A fourth trend signal, how many new arXiv papers name a term: coding agents and agent harnesses rise faster than the field, with the method and its limits (N341).
+
+- Four projects from the trending report of 2026-12-14: sculta (3D modelling for agents) and Game-Anything (learning games that also train agents) in the skills landscape, GenOffice (Office files for agents) in the tooling landscape, and the DSH Go phone client in the DeepSeek Harness analysis.
+
+- 31 open decision models from the community catalogue (N339): 25 compared in one table on two third-party boards, Liquid AI's two new d1 models in their own section, and five left out with a reason; the main finding is that public scores overstate most models, small ones the most.
+
+- NVIDIA's open Nemotron 3.5 Decision model (N345): licence, its two modes, and its place on two third-party boards, where it is the fastest in its size class but trails Jev on private tasks from new domains.
+
+### Changed
+
+- Claude Code v2.1.347 to v2.1.349 across twelve docs (N342): `CLAUDE_CONFIG_DIR` no longer loads `~/.claude` instructions, allow rules no longer cover `xargs`, `MEMORY.md` is no longer presented as strict instructions, plus the subagent limit, sandbox network prompt, new variables, hook input and managed settings.
+
+- `README.md`: shorter and current. The License and Changelog badges are gone (both stay linked further down), the doc graph is a badge, the hero names evaluation, "Why" is folded into "What", the topic hubs are linked instead of listed, and the `make lint` comment matches the recipe.
+
+- The Berkeley Vulnerability Initiative entry has current figures: memory-safety bugs now lead what agents find, where
+  injection bugs led in July. It also explains the site's certificate problem and how to read the site safely.
+- Nine live addresses that refuse or fail the automated link check are excluded from it. `ai-trader-analysis.md` links
+  the archived copy of its source, because the live site has timed out since 2026-12-07.
+- CONTRIBUTING says when a PR needs a full link check by hand.
+
+- The link check on PRs and pushes to `main` now covers external links only in the Markdown files that
+  changed, plus all links inside the repo. The weekly link-rot monitor still checks every link.
+
+- The Artificial Analysis Decision Index section now covers version 2.1 (N346): new tests, scores that include calibration, and 24 models. The version 1.0 scores are kept as a short history note, because the two versions can't be compared.
+
+### Fixed
+
+- Replaced the dead JetBrains Air quickstart link with the product page that now holds the quick start.
+
+- OpenCode analysis: the `plan` agent doesn't ask before shell commands by default at 2.5.1.
+
+- The `refresh-docs` workflow names the docs it did not check and why, gives one verdict per correction (a missing or repeated one counts as unverified), requires a source link and quote for each correction, accepts a single path, and marks fetched text as data.
+
+- Output verification: a plan can be checked with a `PreToolUse` hook on `ExitPlanMode`, and exit code 2 is described separately for `PostToolUseFailure`, `Notification` and `WorktreeRemove`. IDE protocol: the port range, the lock file's place with `CLAUDE_CONFIG_DIR`, and the two tools Claude can use; an unsupported directory permission was removed. CONTRIBUTING lists every check that `make lint` runs.
+
+- Drex's "Decision Index 0.4.1" is the community board's own edition; its private score confirms the lead over Jev, with 54 models ranked higher.
+
 ## [0.40.0] - 2026-12-16
 
 ### Added
