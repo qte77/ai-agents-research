@@ -1041,23 +1041,27 @@ change an open cell in the rubric's evidence census; this entry doesn't, so none
 
 An open-weight 8.49B model for text and JSON, with up to 128K tokens per read. It builds on
 Nemotron-Labs-Diffusion-8B, a Ministral 3 model with bidirectional attention. The weights come in BF16
-(about 17 GB) and NVFP4, with an open fine-tuning recipe.
+(about 17 GB) and NVFP4, with an open fine-tuning recipe. The card puts this release under OpenMDW, and notes that
+the Nemotron-Labs-Diffusion-8B model it was developed from has its own NVIDIA Nemotron Open Model License.
 
 **Two modes.** Accuracy mode, the default, reads the input once per question. Throughput mode reads it once for
 all questions, and the card warns that accuracy can drop. Both third-party results below used NVFP4 in
-throughput mode, so neither measures the default mode or the BF16 weights.
+throughput mode, so neither measures the default mode or the BF16 weights. Artificial Analysis called a
+DeepInfra-hosted endpoint, so its 98 ms can't be compared with the community board's 18.3 ms below.
 
 | Board (third-party run) | Nemotron 3.5 Decision | Jev 1.14 | Reading |
 |---|---|---|---|
 | [Artificial Analysis index v2.1][aa-decision-index-leaderboard] | 66.4, 98 ms per task | 66.2, 92 ms | About equal |
 | [Community Decision Index 0.4.1][decision-index-space], Full score | 56.53 | 60.24 | Behind; 14th of the 55 models with 5B to 10B parameters |
-| Same board, private tasks from new domains | 36.85 | 48.26 | Clearly behind |
+| Same board, private tasks that test the same skills as the public ones | 62.44 | 59.28 | Ahead |
+| Same board, private tasks from new domains (before rescaling) | 36.85 | 48.26 | Clearly behind |
 | Same board, public suite (no longer counted) | 70.61 | 60.70 | Ahead |
 
 - **Its strength is speed.** On the community board's hardware it has a median of 18.3 ms, the lowest of those 55
   models, which confirms NVIDIA's claim. The best of them, PKU-KCL-Meteor-9B v1.5, scores 63.55 at 44.4 ms.
 - **It declines rather than guesses.** On Artificial Analysis's knowledge and reasoning tests it answers 11% and 0%
-  correctly, with non-hallucination rates of 95% and 90%. Don't use it for questions that need outside knowledge.
+  correctly, with non-hallucination rates of 95% and 90%. This suggests giving it the facts in the input, not relying
+on what it knows.
 - **Training overlap.** The card says the training data was cleaned against the public boards, and that the community
   index v0.3 and JevBench were used to choose the checkpoint. The community board still left out one private
   test because of evidence that it overlapped the training data.
@@ -1088,11 +1092,13 @@ version 1.0 in November 2026, and 2.1 followed the same month.
 **Scores now include calibration.** Five of the six tests use a Decision Score: a right answer earns 50 to 100 and a
 wrong one 50 to 0, depending on how confident the model was. **50 is therefore the line between right and wrong, not a
 middling result**, and scores run higher than in version 1.0. AA-Symmetry has its own score. The page also
-shows a plain accuracy average, which is in the table below.
+shows an accuracy average, which is in the table below: each test's headline results (all-pass rate, accuracy,
+non-hallucination rate) with the same weights. A declined question counts as wrong for its accuracy part.
 
 **Scores (observed, from the [leaderboard's][aa-decision-index-leaderboard] embedded data, 2026-12-17).** It tracks
 35 decision models and four LLM configurations. These are the 24 rows it shows by default; cost is per million tasks
-and time is the median per task, measured at each model's own host.
+and time is the median per task, at the host Artificial Analysis called (usually the maker's own; DeepInfra for
+Nemotron, Azure for Microsoft).
 
 | Model | Weights | Index | Accuracy average | Cost | Time |
 |---|---|---|---|---|---|
@@ -1125,10 +1131,10 @@ and time is the median per task, measured at each model's own host.
 
 - **Jev no longer leads.** Fifteen of the other default rows score above Jev 1.14, two of them LLMs and two
   (Elephant 9B and Nemotron) by only 0.2 points.
-- **Open weights are close to the top.** Bison 31B is 4.7 points behind the leader.
-- **LLMs match the leaders only at maximum effort.** There, Claude Haiku 5.5 scores 76.5 and GPT-6 Luna 75.7, with the
+- **Open weights are close to the top.** Bison 31B is about 5 points behind the leader.
+- **LLMs come near the leaders only at maximum effort.** There, Claude Haiku 5.5 scores 76.5 and GPT-6 Luna 75.7, with the
   two highest accuracy averages on the board (70.1 and 70.2), but they take 32 and 11 seconds per task and cost about
-  $6,200 and $1,500 per million tasks. Decision models with similar scores cost $133 to $345 and take under half a second.
+  $6,200 and $1,550 per million tasks. Decision models with similar scores cost $133 to $345 and take under half a second.
 - **Speed still favours the small models:** Celeris-1.1, Elephant 9B, Jev and Nemotron all answer in under 100 ms.
 
 Koa, Gemini Decision, SubQ Snap, Solon and Base Labs' models have no entry of their own in this corpus yet.
@@ -1141,8 +1147,9 @@ Clef-Flash 45.81 and Clef-Omni 44.26. Don't compare these with version 2.1. The 
 models are overconfident also dates from then.
 
 **The two indexes can disagree.** In October, GLiDE led Jev on the community index by its maker's own account (64.81
-vs 57.91) and trailed it here (53.91 vs 57.07). On version 2.1 GLiDE v1.3 is well ahead of Jev. Check both boards, and
-the version and date of each score, before choosing a model.
+vs 57.91) and trailed it here (53.91 vs 57.07). On version 2.1 GLiDE v1.3 is well ahead of Jev. Whether
+the two share test data was not checked. Check both boards, and the version and date of each score, before choosing
+a model.
 
 ## Sources
 
