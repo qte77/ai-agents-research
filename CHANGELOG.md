@@ -13,6 +13,38 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.42.0] - 2026-12-18
+
+### Added
+
+- Entries for five more families of decision models (N347): Salesforce Koa Decisions, Google Gemini Decision, SubQ Snap, Sciforium Solon and Baseten's Base Labs models, each with its licence, limits and who ran the quoted scores.
+
+- CONTRIBUTING now says how to transcribe a talk that has no captions on your own machine, and which of seven platforms allow a scripted download under their terms, read 2026-12-18 (N349).
+
+- The vulnerability landscape now covers Strix, how to control autonomous pentesters (a German OWASP Day talk and the OWASP APTS draft standard) and Casco's report on startup agents; amake is listed as not included (N350).
+
+- The CLI reference now covers computer use from the Claude Code terminal: requirements, how to turn it on, app approvals, limits and how it differs from the desktop app. The Cowork analysis no longer says Team and Enterprise lack it in Claude Code (N354).
+
+- A weekly workflow, `decision-index-reminder`, opens an issue asking for a manual check of the Artificial Analysis Decision Index. It fetches nothing from the site (N356).
+
+- The search API table now has the Perplexity Search API and Grounding with Google Search, and notes that Google's Custom Search JSON API ends on 2027-01-01 (N357).
+
+- The Casco entry in the vulnerability landscape now says what each flaw opened up, from the recorded talk (N358).
+
+- New page on industrial security standards for AI agents: IEC 62443 in brief, government guidance on AI in operational technology, adjacent standards and rules, and a mapping to agent controls (N359).
+
+### Changed
+
+- Replaced the copied Artificial Analysis Decision Index scores with a few credited findings and a link, because their terms don't allow copying the site, and updated the corpus rule on citing them (N348).
+
+- The OpenViking analysis links to the vendor's moved docs pages and gives the tier sizes in characters, as the vendor now states them (N351).
+
+- The sandboxing analysis covers more of Claude Code's security page: the working directory boundary, Accept Edits mode, network prompts, trust in the home folder, what deny rules match, the Windows WebDAV warning, MCP servers outside `.mcp.json`, `ConfigChange` hooks, and how to report a vulnerability (N352).
+
+- The computer-use landscape now has its own section on Skydive (cost, controls, data handling, safety tests), a comparison of closed desktop agents and the open-source projects that copied the idea; it also corrects Claude Desktop computer use, which is now in public beta for Team and Enterprise plans (N353).
+
+- Findings from the AI That Works and Cole Medin transcripts, each checked at its source: the HumanLayer shutdown statement, Anthropic's evaluator harness and advice for large code bases, StrongDM's scenario tests, Bombadil, Shopify's Roast, review by risk level, and a checked knowledge base built from video transcripts (N355).
+
 ## [0.41.0] - 2026-12-17
 
 ### Added
