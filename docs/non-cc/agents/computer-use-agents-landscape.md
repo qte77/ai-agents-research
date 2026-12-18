@@ -35,8 +35,8 @@ Browser agents are a separate topic and are not covered here beyond pointers.
   screenshots: OpenAI's Skydive, and open-source projects that copied the idea within days. Most act on
   your real desktop, so pausing, stopping and confirming replace isolation (see
   [Skydive and similar desktop agents](#skydive-and-similar-desktop-agents)).
-- Every vendor says the same about safety: isolate the environment, treat screen content as
-  untrusted, confirm consequential actions.
+- For the API tools, every vendor says the same about safety: isolate the environment, treat screen
+  content as untrusted, confirm consequential actions.
 
 ## First-party Claude computer use
 
@@ -136,7 +136,7 @@ click and type for you, or only point, draw and leave notes on the screen to sho
   "OSWorld 2.1" link leads to the OSWorld 2.0 site, whose official rows (release v2.1) are in
   [The OSWorld family](#the-osworld-family).
 - **Who can use it:** macOS 26 or later; ChatGPT Pro outside the EEA, the UK and Switzerland, and
-  Business Premium everywhere. Not in Plus or a Business Standard seat. OpenAI says Windows and Pro in
+  Business Premium in all supported regions. The Fastest tier needs Pro 500. Not in Plus or a Business Standard seat. OpenAI says Windows and Pro in
   the excluded regions come "soon".
 - **Cost:** it draws on the same allowance as ChatGPT Work and Codex. If all of it goes to Skydive, OpenAI's
   weekly maximums are 5 h (Pro 100), 10 h (Pro 200), 25 h (Pro 500, Default), 2.7 h (Pro 500, Fastest)
@@ -144,10 +144,9 @@ click and type for you, or only point, draw and leave notes on the screen to sho
   article][skydive-faq] adds that reaching 100% does not stop a running task: it goes on with credits if
   there are any, at 50 credits a minute on Default and ten times that on Fastest. It asks once at 50% of
   an allowance. A Business owner can cap automatic credit purchases per month; left blank, there is no cap.
-- **Stopping it:** Stop, or Esc twice within a second. OpenAI's pages differ on taking over by hand. The
-  announcement and the [feature page][skydive-help] say moving the mouse gives you control. The help article
-  says moving the mouse or typing *can* pause it, that "some actions may continue", and that it may
-  take the pointer again once you stop. Use Stop when it matters (our reading).
+- **Stopping it:** Stop, or Esc twice within a second. You can also take over by moving the mouse or typing in
+  another app; it may resume once you pause ([feature page][skydive-help]). The help article adds that this
+  *can* pause it and that "some actions may continue", so use Stop when it matters (our reading).
 - **Review pause:** it waits "a few seconds" for your review before actions such as sending a message or
   permanently deleting files (announcement).
 - **Data:** OpenAI says it never stores images, video or audio from the Skydive app and does not train
@@ -156,12 +155,14 @@ click and type for you, or only point, draw and leave notes on the screen to sho
   training setting.
 
 The [system card appendix][skydive-card] compares the same model in Skydive and in Codex (OpenAI's own
-tests). Skydive did as well or better on most alignment checks, with a "small regression on unauthorized
-external communication". Fast checks run on every response and action and pass suspicious ones to a slower
+tests). Skydive did as well or better in every category of severe harm except one, a "small regression on
+unauthorized external communication". Fast checks run on every response and action and pass suspicious ones to a slower
 reasoning check. In human red teaming, 18 testers spent about 400 hours and reported 31
-findings; after fixes, 24 were retried and 6 still worked fully and 2 partly. The testers also tried
+findings, broadly the same ones as with this model in Codex, so OpenAI attributes them mostly to the model. After
+fixes, 24 were retried: 6 still worked fully, 2 partly and 16 not. The testers also tried
 malicious instructions hidden in harmless content, but the appendix gives no separate rate for that.
-OpenAI says its automated tests "do not establish robustness against all attacks".
+OpenAI says its automated jailbreak tests "do not establish robustness against all attacks or harm
+categories".
 
 Concept: live video plus streaming speech, a speed tier that trades hours for latency, and a short
 review pause before steps that are hard to undo. Trajectory: from screenshot loops to live video;
@@ -172,13 +173,14 @@ Windows and the excluded regions are next according to OpenAI, beyond that unkno
 | Product | Where it acts | Controls the source describes | Availability |
 | ------- | ------------- | ----------------------------- | ------------ |
 | Skydive | Your real Mac desktop, with its own cursor | Stop, Esc twice, review pause | See above |
-| Claude Desktop, Code tab | Your real desktop; in approved background apps on macOS 15 or later | Approval per app and session, fixed tiers per app type, Stop; Esc when it has the full screen | See [above](#first-party-claude-computer-use) |
+| Claude Desktop, Code tab | Your real desktop; in approved background apps on macOS 15 or later | Approval per app and session, fixed tiers per app type, a list of denied apps, a check of each action for injected instructions, Stop; Esc when it has the full screen | See [above](#first-party-claude-computer-use) |
 | [Codex app, background computer use][codex-bg] (announced 2026-04-16) | Your Mac apps, with its own cursor; several agents can work in parallel while you use other apps | Not covered in the post | macOS first |
-| [Perplexity Personal Computer][pplx-pc] | Your files and apps on Mac and Windows; runs actions in what it calls an "isolated sandbox environment" | Authorization on the device for sensitive steps; tasks can be paused from another device | macOS 15 or later, Windows 10 or 11; can use a local model on supported hardware |
+| [Perplexity Personal Computer][pplx-pc] | Your files on Mac and Windows; installed apps on a Mac only | Authorization on the device for sensitive steps; tasks on a Mac mini can be paused from another device. It says actions run in an "isolated sandbox environment", but not whether that covers control of your own apps | macOS 15 or later, Windows 10 or 11; can use a local model on supported hardware |
 | [Windows agent workspace][win-agent] | A separate, contained space in Windows with its own agent account | Permissions per agent, consent for six personal folders | Off by default; preview for Windows Insiders (Copilot Actions; page last updated December 2025) |
 
-Our reading: only the last two describe a boundary between the agent and your desktop. The others put
-the agent on it and rely on approval and interruption. [Auto browse in Chrome](browser-agents-landscape.md#agentic-browsers-and-in-browser-agents)
+Our reading: only the Windows agent workspace clearly describes a boundary between the agent and your desktop.
+The others act on your own apps and rely on approval and interruption; a separate cursor or a background mode keeps
+them out of your way but does not contain them. [Auto browse in Chrome](browser-agents-landscape.md#agentic-browsers-and-in-browser-agents)
 is limited to the browser and is covered there.
 
 ### Open-source projects with the same idea (read 2026-12-18)
@@ -193,12 +195,14 @@ not check what drove them. The statements below come from each project's README 
 | [Opensky][opensky] | MIT; about 5,300 stars; v0.9.1 (2026-12-17) | Electron app for Mac, Windows and Linux. Uses your ChatGPT sign-in, an API key or local models. Moving the mouse does not stop it on Mac and Windows; typing, Stop and Esc do. You can have it ask before every click |
 | [DeskDive][deskdive] | MIT or Apache-2.0; about 2,700 stars; v0.3.0 (2026-12-17) | A Rust program tested mainly on Linux with X11, with Mac and Windows builds. Can run fully offline. Moving the mouse or typing pauses it. Risky actions wait for a click on Confirm that a remote model or an MCP client cannot give. Runs as an MCP server |
 
-By default all three ask before actions such as sending, paying or deleting, and all three have an
-emergency stop on Esc (pressed twice in Freefall and DeskDive, once in Opensky). How a project decides that an action is risky matters more than the promise. In DeskDive,
-[one file][deskdive-gate] holds a word list (delete, send, pay and similar) that is matched against the
-button label or the model's stated intent, and typed text is checked for risky shell commands; a click
-given only as a screen position passes that check. So it depends on the model describing its action honestly (our reading of that file;
-we did not check whether other code covers the case). Of the three, only Opensky's
+All three promise to ask before actions such as sending, paying or deleting; in Freefall and Opensky you can turn
+that off. All three have an emergency stop on Esc (pressed twice in Freefall and DeskDive, once in Opensky,
+where global shortcuts work). How a project decides that an action is risky matters more than the promise. In
+DeskDive, [one file][deskdive-gate] holds a word list (delete, send, pay and similar). It is matched against the
+label of the button and the model's own description of the action; typed text is checked for risky shell commands,
+and some key combinations such as those with Delete always ask. A click given only as a screen position passes.
+So the check depends on the model describing its action honestly (our reading of that file; we did not check
+whether other code covers the case). Of the three, only Opensky's
 security policy says plainly that a model may follow malicious instructions on a page.
 
 ## Open models and frameworks
