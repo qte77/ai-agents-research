@@ -136,11 +136,11 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
     | Platform | Scripted download | What the terms say |
     |---|---|---|
     | [media.ccc.de](https://media.ccc.de/about.html) | Yes | Invites downloads. The licence shown in the video file applies, and it is also in the file's metadata (`ffprobe`) |
-    | [YouTube](https://www.youtube.com/static?template=terms) | No | No automated access and no download without the service's or written permission. The version served in the EU adds "as permitted by applicable law". Read the on-page transcript by hand |
+    | [YouTube](https://www.youtube.com/static?template=terms) | No | No download unless the service permits it, YouTube and the rights holders agree in writing, or applicable law allows it; automated access needs YouTube's written permission or a legal basis. Read the on-page transcript by hand |
     | [LinkedIn](https://www.linkedin.com/legal/user-agreement) | No | No scripts, bots or other automated ways to access or copy the service |
-    | [Vimeo](https://vimeo.com/legal) | No | No automated access except through its API or with written permission, and no download unless the service expressly authorises it |
-    | [X](https://x.com/en/tos) | No | No crawling or scraping without prior written consent (read in the version that takes effect on 2027-01-17) |
-    | [Apple Podcasts](https://www.apple.com/legal/internet-services/itunes/us/terms.html) | No | No software or automated process to scrape or copy content, and no use of it to train AI models. A show's own RSS feed is a separate route under that show's terms |
+    | [Vimeo](https://vimeo.com/terms) | No | No automated access except through its API or with written permission, and no download unless the service expressly authorises it or Vimeo permits it in writing |
+    | [X](https://x.com/en/tos) | No | No crawling or scraping without prior written consent (read in the version that takes effect on 2027-01-17; the one in force until then was not read) |
+    | [Apple Podcasts](https://www.apple.com/legal/internet-services/itunes/us/terms.html) | No | No software or automated process to scrape or copy content, and no use of it to train AI models. |
     | [InfoQ](https://www.infoq.com/terms-and-conditions/) | Unclear | A summary with a link back is allowed, a full repost isn't. This page has no clause on scripts or downloads |
 
 ## Directory Structure

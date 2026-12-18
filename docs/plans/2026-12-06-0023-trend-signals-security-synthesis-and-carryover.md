@@ -102,10 +102,10 @@ where agents hire people, and a later batch of decision models. N340 to N344 fol
 shipped and raised N345 (NVIDIA's decision model) and N346 (the changed index behind it), which shipped the
 same day. v0.41.0 was released, and N347 (entries for five more model families) followed. The owner then had the
 copied Artificial Analysis scores cut to a few credited findings (N348).
-2026-12-18: the owner asked for three short talks to be transcribed for #1415. The workflow and each platform's
+The same evening the owner asked for three talks to be transcribed for #1415. On 2026-12-18 the workflow and each platform's
 terms shipped as N349; what the talks add to the docs is N350. Next free ID: N351.
 
-**Next:** no agent row is ready. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
+**Next:** N350 is the one agent row ready. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
 (the GitHub App setup), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
