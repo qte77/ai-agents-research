@@ -21,7 +21,7 @@ IEC 62443 is the main standard series for securing it. This doc covers it here f
 
 - We found no official IEC or ISA document that applies 62443 to AI agents. We searched the web on 2026-12-18 and read ISA's series page and an archived IEC topic page. OWASP publishes [its own mapping](#mapping-to-agent-controls).
 - The closest official text is government guidance: joint principles for AI in OT (December 2025) and for agentic AI in general (2026). Both are [summarised below](#government-guidance-on-ai-in-ot).
-- That guidance advises strongly against language models making safety decisions, and wants a human involved when AI controls equipment.
+- That guidance advises strongly against language models making safety decisions, and advises limiting active control by AI without a human in the loop.
 
 ## IEC 62443 in brief
 
@@ -55,7 +55,7 @@ Ideas used in the rest of this doc (from [Wikipedia][wiki] unless linked otherwi
 
 ## Mapping to agent controls
 
-This table is **our reading**, not a published crosswalk and not a compliance statement. The middle column uses the sources above and MITRE's [mitigations for industrial systems][attack-mit] (the M numbers). The [harness][harness] is the software around the model that runs its tools and enforces its limits.
+This table is **our reading**, not a published crosswalk and not a compliance statement. The middle column uses the sources above and MITRE's [mitigations for industrial systems][attack-mit] (the M numbers). "Harness" means the [software around the model][harness].
 
 | Idea in OT security | What it asks for | For an agent | Where this corpus covers it |
 |---|---|---|---|
@@ -74,17 +74,17 @@ What does not transfer well:
 - **Security levels rate resistance to attackers.** They say nothing about an agent that is wrong without being attacked. That belongs to functional safety (protection against faults and errors) and to evaluation.
 - **Testing once is not enough.** As we read them, most controls above assume that a component behaves the same way each time. The joint guidance asks for continued validation and for watching model drift.
 
-**OWASP's mapping:** the OWASP GenAI Security Project publishes a [crosswalk][crosswalk] that maps its top ten risks for agentic applications to ISA/IEC 62443. It is OWASP's work, not ISA's or IEC's. Its README says that most mapped controls outside one OWASP standard have not been reviewed yet (read 2026-12-18). It cites requirement numbers, which we neither checked nor copied.
+**OWASP's mapping:** the OWASP GenAI Security Project publishes a [crosswalk][crosswalk] that maps its top ten risks for agentic applications to ISA/IEC 62443. It is OWASP's work, not ISA's or IEC's. Its README says that most mapped controls outside one OWASP standard have not been reviewed yet (read 2026-12-18). The mapping cites 62443 requirement numbers, which we neither checked nor copied.
 
 ## Government guidance on AI in OT
 
 ### Principles for AI in OT (3 December 2025)
 
-Written by CISA, the NSA's AI Security Center, the FBI and agencies from Australia, Canada, Germany, the Netherlands, New Zealand and the UK ([CISA page][cisa-ot], [Canadian page][ccc-ot]). CISA's page now says "Super Intelligence" where the 2025 document says "Artificial Intelligence", following a [US executive order of 29 September 2026][cosis]; the subject is the same. The four principles: understand AI, consider its use in OT, set up governance and assurance, and build in oversight and failsafe practices.
+Written by CISA, the NSA's AI Security Center, the FBI and agencies from Australia, Canada, Germany, the Netherlands, New Zealand and the UK ([CISA page][cisa-ot], [Canadian page][ccc-ot]). CISA's page now says "Super Intelligence" where the 2025 document says "Artificial Intelligence". That page gives no reason, but CISA's [agentic AI page][cisa-agentic] explains the term with US Executive Order 14434. The subject is the same. The four principles: understand AI, consider its use in OT, set up governance and assurance, and build in oversight and failsafe practices.
 
 Points that matter most for agents:
 
-- **No safety decisions by language models.** The text says AI such as LLMs "almost certainly should not be used to make safety decisions for OT environments".
+- **Language models and safety decisions.** The text says AI such as LLMs "almost certainly should not be used to make safety decisions for OT environments".
 - **Placement.** In the Purdue model of plant levels, predictive models usually sit in the operational levels (0 to 3). LLMs usually sit in the business levels (4 and 5), possibly working on data exported from OT.
 - **Direction of data.** Prefer designs that push data out of OT, or pass it through an intermediary (broker), over lasting inbound access. Use one-way transfer and audited staging buffers toward business networks.
 - **Active control.** Limit control by AI without a human in the loop.
@@ -110,7 +110,7 @@ Only pages read on 2026-12-18 are listed.
 | Document | Type | Relevance | Status |
 |---|---|---|---|
 | [NIST SP 800-82 Rev. 3][sp80082] | US guide to OT security | Typical topologies, threats and countermeasures | Final, September 2023. [Rev. 4 draft][sp80082r4] of 2026-09-21 aligns with Cybersecurity Framework 2.0 and adds zero-trust guidance; comments closed 2026-11-30 |
-| [NIST control overlays][cosis] (COSIS, formerly COSAiS) | Selections of NIST's general security controls (SP 800-53), adapted to AI | Use cases include single-agent and multi-agent systems | Drafts IR 8605 and 8605A (predictive systems) of 2026-12-11, comments until 2027-02-12; generative and agentic volumes planned for 2027 |
+| [NIST control overlays][cosis] (COSIS, Control Overlays for Super Intelligence Systems; until October 2026 COSAiS, for Securing AI Systems) | Selections of NIST's general security controls (SP 800-53), adapted to AI | Use cases include single-agent and multi-agent systems | Drafts IR 8605 and 8605A (predictive systems) of 2026-12-11, comments until 2027-02-12; generative and agentic volumes planned for 2027 |
 | [NIST IR 8596][ir8596] (Cyber AI Profile) | Profile of the Cybersecurity Framework | Links AI risks to a framework many operators already use | Preliminary draft, 2025-12-16 |
 | [NIST agent standards initiative][caisi] | Programme | Includes research on agent authentication and identity | Running |
 | [ETSI EN 304 223][etsi-en] | European standard: security baseline for AI | 13 principles over five lifecycle phases. Permissions of the AI system on other systems only as needed, human responsibility, logging of system and user actions | V2.1.1, December 2025; guide in [TR 104 128][etsi-tr] |
@@ -137,7 +137,7 @@ We did not find the Commission or CEN-CENELEC confirming either account. Our adv
 
 **Research** (arXiv abstracts read; results are the authors'):
 
-- [PLCBench][plcbench] (August 2026) let agents from five LLM families attack four commercial PLCs, each with four workloads. 75 of 240 runs (31.3%) reached and held the physical objective. 98 runs stopped before they read a valid value from the PLC. 62 runs changed a value that affects the process but did not hold the effect. Reaching a PLC is therefore not the same as controlling the process, but nearly a third of the runs did.
+- [PLCBench][plcbench] (August 2026) let agents from five LLM families attack four commercial PLCs, each with four workloads. 75 of 240 runs (31.3%) reached and held the physical objective. 98 runs stopped before they read a valid value from the PLC. 62 runs changed a value that affects the process but did not hold the effect. These groups add up to 235; the abstract does not describe the other five. Reaching a PLC is therefore not the same as controlling the process, but nearly a third of the runs did.
 - [Assistant at two gas power plants][powerplant] (November 2026): fixed execution plans instead of an LLM that calls tools used 20 times fewer tokens and cut median latency to a third on 40 questions. The LLM was left with explaining results and, as a fallback, recognising what was asked.
 - [Agents for security documentation][oscal] (July 2026): an MCP-based pipeline turned system descriptions into NIST's OSCAL format for a synthetic water utility and found 90% of the expected vulnerabilities. The remaining mistakes came mostly from the first step, reading the assets out of the description. The authors say this makes them quick to review by hand.
 - [SpecPLC][specplc] (December 2026): safety rules generated with the PLC hardware in mind found 21% more program-and-PLC bug pairs than an existing tool given the same hardware profiles, on 14 emulated PLC configurations.
