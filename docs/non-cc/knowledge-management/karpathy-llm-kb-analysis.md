@@ -2,7 +2,7 @@
 title: "Karpathy LLM Knowledge Base: Markdown-First Alternative to RAG"
 purpose: Analyse Karpathy's LLM wiki pattern and gap-compare against ai-agents-research
 created: 2026-04-06
-updated: 2026-12-10
+updated: 2026-12-18
 status: assess
 ---
 
@@ -98,6 +98,28 @@ Not rubric-scored: CorpusMap is a search-navigation technique, not a memory/cont
 touch the open Context·Reproducible cell in
 [agent-substrate-reference-architecture.md](../../sdlc-lcm/agent-substrate-reference-architecture.md).
 
+## A Built Example: Cole Medin's Video Knowledge Base
+
+[coleam00/cole-medin-knowledge-base][medin-kb] applies the pattern to one creator's long-form videos: raw transcripts that are
+never changed, a compiled wiki of concept, entity and source pages, and an index the agent reads first. Its
+[making-of page][medin-making] describes the build, about 700 agent runs across eight Claude Code workflows:
+
+- **Extraction and writing are separate.** One agent per transcript returns structured data only, with a few timestamped quotes.
+  A single step then fixes which pages exist; the agents that write pages cannot add or rename any, and get a ready-made list of
+  link targets.
+- **Quotes are checked by script.** Each quote is compared with the transcript at its stated time: 2,562 of 2,567 matched.
+- **Questions include traps.** All 30 answerable questions were answered, and all 10 questions on things the videos never
+  covered were declined.
+- **Missing pages are looked for separately.** A sweep for uncovered ideas proposed 185 pages, of which 155 were added.
+
+All figures are the author's own and were not rerun here. The repository has no licence file, so read it, do not copy from it (174 stars,
+last push 2026-07-28; `gh api` 2026-12-18). Two ideas carry over to any compiled corpus: fix the page list before writing,
+and check quotes by script.
+
+Not included: [coleam00/claude-memory-compiler](https://github.com/coleam00/claude-memory-compiler), which compiles Claude Code
+sessions into such a wiki through hooks. It has no licence file and has had no commit since the day it was created, 2026-04-06
+(1,337 stars; `gh api` 2026-12-18).
+
 ## Sources
 
 | Source | Content |
@@ -107,6 +129,7 @@ touch the open Context·Reproducible cell in
 | [Karpathy X post (follow-up)][x-followup] | Follow-up noting viral response, links to gist |
 | [TechBuddies analysis][techbuddies] | Third-party background only, not evidence |
 | [arXiv 2609.37226 abstract page][corpusmap-paper] | Title, authors, submission date (2026-09-29), full abstract verbatim, confirmation of no numeric deltas in the abstract — accessed 2026-10-06 |
+| [Cole Medin knowledge base][medin-kb] · [making-of][medin-making] | Repository and build description; self-reported checks (read 2026-12-18) |
 
 [gist]: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
 [x-post]: https://x.com/karpathy/status/2039805659525644595
@@ -118,3 +141,5 @@ touch the open Context·Reproducible cell in
 [mlint]: ../../../.markdownlint.json
 [changelog]: ../../../CHANGELOG.md
 [corpusmap-paper]: https://arxiv.org/abs/2609.37226
+[medin-kb]: https://github.com/coleam00/cole-medin-knowledge-base
+[medin-making]: https://github.com/coleam00/cole-medin-knowledge-base/blob/main/docs/MAKING-OF.md

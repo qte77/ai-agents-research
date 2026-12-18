@@ -2,7 +2,7 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-12-17
+updated: 2026-12-18
 status: assess
 ---
 
@@ -254,6 +254,7 @@ which this section does not repeat.
 - **Headline results** (paper v2, self-reported, not re-run here): 36 problems, 196 checkpoints, 15 agents. No agent solves a whole problem end-to-end, and the best strict pass rate is 14.8% of checkpoints. Erosion rises in 77% of trajectories and verbosity in 75.5%. Against 473 open-source Python repositories, agent code scores about 2.3x higher on verbosity (0.44 vs 0.19) and 2.0x on erosion (0.68 vs 0.34). Anti-slop prompting lowers initial erosion and verbosity but not the rate of degradation, and raises cost per checkpoint by about 12%
 - **Application**: Add erosion and verbosity next to pass rate when evaluating coding agents on multi-turn or evolving-spec work
 - **Practitioner follow-up (single-source, 2026-11-17)**: in an [ai-that-works episode][aiw-slop] with the benchmark's first author, two patterns were reported beyond the metrics above. First, agents re-implement a library inside a `try: import` fallback instead of installing it, even with internet access, so check dependency choices as well as line-level style. Second, over-specific tests that pin the old implementation make agents keep old code alive; the hosts' workaround for rewrites is to delete the feature and its tests in the first commit, then replan and reimplement. The guest also said slop should be judged by whether the next agent can work with the code. Conversation evidence, not a measured result; the hosts (BoundaryML, HumanLayer) were describing their own workflows.
+- **Giving the agent the metric as a tool (single-source, 2026-12-01)**: in the [ai-that-works episode on back pressure][aiw-backpressure] the BoundaryML team gives coding agents a command that reports cognitive complexity. In their demonstrations an agent that was told about the command called it seven times, and one pass took the worst function from a score of 7 to 3. The hosts present this as a sketch, not proof, and tell the agent not to optimise for the number itself: a metric the agent can see stops being an independent check, so keep a separate one for evaluation (the last clause is our reading).
 
 #### Code Necessity (Unneeded Edits in Agent Patches)
 
@@ -702,6 +703,7 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 | [ai-that-works 2026-03-31, "No Vibes Allowed March Edition"][aiw-novibes] | Practitioner talk: scenario tests with soft metrics, production-sampled cases; BAML's own framework (read 2026-11-22) |
 | [ai-that-works 2026-07-28, "Your Model is Already Obsolete"][aiw-obsolete] | Practitioner talk: relative model-swap gate, repeats, no default price; BoundaryML demo (read 2026-11-22) |
 | [ai-that-works 2026-11-17, "Emergent Behaviors" with the SlopCodeBench author][aiw-slop] | Practitioner talk: dependency re-implementation and test-pinning slop; delete-first rewrites (read 2026-11-22) |
+| [ai-that-works 2026-12-01, "Agentic Backpressure at Scale"][aiw-backpressure] | Practitioner talk: a code-quality command as feedback for the agent; demonstrations, not a measured study (transcript read 2026-12-18) |
 | [DeepLearning.AI course page, Wayback capture][dlai-evals-capture] | Format, instructors, partner and syllabus of the *Evaluating AI Agents* short course; captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 
 [trulens]: https://github.com/truera/trulens
@@ -746,6 +748,7 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [aiw-novibes]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-03-31-no-vibes-march
 [aiw-obsolete]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-07-28-your-model-is-already-obsolete
 [aiw-slop]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-11-17-emergent-slop-behaviors
+[aiw-backpressure]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-12-01-agentic-backpressure-at-scale
 [trust]: https://arxiv.org/abs/2611.10787
 [metapi]: https://arxiv.org/abs/2611.10026
 [metapi-gh]: https://github.com/WhileBug/MetaPI

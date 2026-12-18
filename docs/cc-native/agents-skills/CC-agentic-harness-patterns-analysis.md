@@ -4,7 +4,7 @@ source: https://generativeprogrammer.com/p/12-agentic-harness-patterns-from
 purpose: Taxonomy of reusable harness-level patterns extracted from the Claude Code source leak.
 status: research
 created: 2026-04-06
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 ## Summary
@@ -95,11 +95,29 @@ claims, not shipped code).**
   ([CC-community-tooling-landscape.md](../../cc-community/CC-community-tooling-landscape.md)), so this is
   not a second source. Loop mechanics: [CC-ralph-enhancement-research.md](CC-ralph-enhancement-research.md).
 
+- *Plan with the recommendations filled in.* In the [2026-11-24 episode][aiw-2026-11-24] Dex Horthy credits Lucas Meyer
+  with a plan format ("L-Plan") that replaces one-question-at-a-time interviews: the model writes the whole plan as if
+  each decision had already gone its recommended way, with the alternatives collapsed beneath it, and the reader
+  objects only where they disagree.
+
 ### 7. Context-Isolated Subagents
 
 Separate agents with distinct context windows, system prompts, and restricted tool access. Research agents cannot edit code; planning agents cannot execute commands. Each sees only task-relevant information.
 
 **Cross-ref**: This repo documents lead/teammate hierarchy, shared task lists, and inter-agent messaging in [CC-agent-teams-orchestration.md](CC-agent-teams-orchestration.md).
+
+**A separate evaluator (Anthropic, 2026-03-24).** Anthropic's post on [harness design for long-running apps][ant-harness-design]
+splits the work between a planner, a generator and an evaluator that pass files to each other. Before any code is written,
+generator and evaluator agree on a "sprint contract" that says what done means; the evaluator then clicks through the
+running app with the Playwright MCP server and fails the sprint if any criterion falls below its threshold. What the post
+reports (the vendor's own runs, not repeated here):
+
+- *Cost.* For one prompt, a retro game maker, a single agent took 20 minutes and $9 and the game did not work; the full
+  harness took 6 hours and $200 and it did.
+- *The judge needs work too.* Untuned, the evaluator found real problems, then talked itself into approving them. It took
+  several rounds of comparing its logs with a person's judgement, and it still missed bugs in deeply nested features.
+- *Remove parts as models improve.* With Opus 4.6 the author dropped the sprints and moved the evaluation to a single
+  pass at the end. The evaluator is worth its cost only when the task is beyond what the current model does reliably alone.
 
 ### 8. Fork-Join Parallelism
 
@@ -190,9 +208,16 @@ on your machines and lets a team steer them from a desktop app, a web app and a 
 only nightly pre-releases). The earlier name "CodeLayer" (used in 2025 [ai-that-works](https://github.com/ai-that-works/ai-that-works) episodes) is not used on the current README or site;
 `codelayer` survives as an internal agent module in the daemon source. The tool passes the
 [pruning filter](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter)
-(usable artifact, alive, 12.9k stars). Treat it as a candidate for team-level orchestration of
-coding agents, not as an approval-gate library. Practitioner context: [Ralph enhancement research](CC-ralph-enhancement-research.md),
+(usable artifact, alive, 12.9k stars). It was a candidate for team-level orchestration of
+coding agents, not an approval-gate library (see the update below). Practitioner context: [Ralph enhancement research](CC-ralph-enhancement-research.md),
 [extended context analysis](../context-memory/CC-extended-context-analysis.md).
+
+**Update 2026-12-18**: founder Dex Horthy said in the [2026-12-01 ai-that-works episode][aiw-2026-12-01] that HumanLayer is
+officially shutting down, that the code base stays and that its infrastructure will be deleted; in the
+[2026-11-17 episode][aiw-2026-11-17] they introduced themselves as a member of technical staff at Factory and former founder
+of HumanLayer. This is a spoken statement from one source. The [site][humanlayer] and the README carried no such notice on
+2026-12-18, the site still offered the download, and the repository was not archived (last push 2026-12-06, 13.1k stars). Do not
+adopt the product without first checking that its hosted service still runs. The open-source code stays usable under Apache-2.0.
 
 ## Author
 
@@ -216,7 +241,9 @@ Pattern taxonomist by trade: Kubernetes patterns -> Camel patterns -> Prompt pat
 - [ai-that-works 2026-02-10, "Agentic Backpressure Deep Dive"][aiw-2026-02-10] — practitioner talk (BoundaryML and HumanLayer hosts; a conversation, not shipped code), read 2026-11-22: proof before research
 - [ai-that-works 2026-02-24, "No Vibes Allowed February"][aiw-2026-02-24] — practitioner talk (BoundaryML and HumanLayer hosts; a conversation, not shipped code), read 2026-11-22: learning tests in a live session
 - [ai-that-works 2026-03-24, "MCP is Dead?"][aiw-2026-03-24] — practitioner talk (BoundaryML and HumanLayer hosts; a conversation, not shipped code), read 2026-11-22: MCP vs first-party decision rule
-- [HumanLayer][humanlayer] · [repo][humanlayer-gh] (`gh api` and README, PyPI JSON, release notes; read 2026-11-22) — original approval-gate SDK (dormant, last PyPI upload 2025-06-03) and current multiplayer coding-agent workspace
+- [HumanLayer][humanlayer] · [repo][humanlayer-gh] (`gh api` and README, PyPI JSON, release notes; read 2026-11-22) — original approval-gate SDK (dormant, last PyPI upload 2025-06-03) and multiplayer coding-agent workspace; site, README and `gh api` read again 2026-12-18
+- ai-that-works [2026-11-17][aiw-2026-11-17], [2026-11-24][aiw-2026-11-24] and [2026-12-01][aiw-2026-12-01] — practitioner talks, transcripts read 2026-12-18: HumanLayer's shutdown (spoken, single source), the plan format
+- [Harness design for long-running application development][ant-harness-design] — Anthropic Engineering, 2026-03-24: planner, generator and evaluator, with run times and costs; vendor's own runs, read 2026-12-18
 - [ARCBench (arXiv 2611.03223)][arcbench] — rule compliance after context compaction
 - [Unsupported policy in hand-off summaries (arXiv 2611.06545)][handoff-paper] · [code][handoff-audit] — hand-off summaries that invent approvals or restrictions
 - [KernelSeek (arXiv 2611.03517)][kernelseek] · [code][flash-cuda] — Stop-hook goal predicate, question bank as a skill
@@ -286,6 +313,10 @@ Related Help Center text on agent use ([Using agents according to our Usage Poli
 [aiw-2026-02-24]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-02-24-no-vibes-february
 [aiw-2026-03-24]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-03-24-mcp-is-dead
 [humanlayer-gh]: https://github.com/humanlayer/humanlayer
+[aiw-2026-11-17]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-11-17-emergent-slop-behaviors
+[aiw-2026-11-24]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-11-24-no-vibes-opus-5-5
+[aiw-2026-12-01]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-12-01-agentic-backpressure-at-scale
+[ant-harness-design]: https://www.anthropic.com/engineering/harness-design-long-running-apps
 
 ## Academic Design-Space Analysis (arXiv 2604.14228)
 
