@@ -2,7 +2,7 @@
 title: SDLC & LCM Research
 purpose: Research overview for Software Development Lifecycle (SDLC) and Lifecycle Management (LCM) applied to AI coding agent ecosystems.
 created: 2026-03-24
-updated: 2026-12-07
+updated: 2026-12-18
 ---
 
 ## SDLC & LCM Research
@@ -60,6 +60,7 @@ Lifecycle management specs for the qte77 coding agent ecosystem.
 | [agent-substrate-reference-architecture.md](agent-substrate-reference-architecture.md) | Synthesis of the plan 0009 rubric rows: store-first reference architecture for shared, versioned, traceable memory/context (8×6 evidence matrix, layers, composed rubric row, open cells, estate mapping) |
 | [agent-security-lifecycle-landscape.md](agent-security-lifecycle-landscape.md) | Synthesis: agent security by lifecycle stage (build-time analysis, pre-deployment evaluation, runtime enforcement, observation, governance), owner sections per stage, credentials by stage, practices and corpus gaps |
 | [post-quantum-migration-analysis.md](post-quantum-migration-analysis.md) | Post-quantum cryptography migration: the 2026-12-05 Anthropic and OpenAI statement, vendor timelines, Factory's migration skill, trajectory |
+| [industrial-ot-security-standards-landscape.md](industrial-ot-security-standards-landscape.md) | IEC 62443 and adjacent industrial (OT) security standards, government guidance on AI in OT, and how their ideas map to agent controls |
 
 ## Framework Grounding
 

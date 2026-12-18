@@ -2,7 +2,7 @@
 title: Business API & MCP Server Integrations
 purpose: Landscape of business-oriented MCP servers for Claude Code — payments, accounting, CRM, ERP, legal/IP, and universal hubs. First-party and official sources prioritized.
 created: 2026-03-26
-updated: 2026-12-14
+updated: 2026-12-18
 status: research
 ---
 
@@ -107,7 +107,8 @@ Vendor-documented MCP servers for factory software, read at each vendor's own pa
 (Infor, Autodesk, WinCC OA and AVEVA read 2026-12-07; MathWorks and Ansys read 2026-12-09; the engineering, simulation and
 SAP rows at the end of the table read 2026-12-13).
 Read or write is stated only as the page documents it. Wiring an agent into plant systems puts it
-next to physical equipment, so start from the read-only setting where one exists.
+next to physical equipment, so start from the read-only setting where one exists. Government guidance and the
+IEC 62443 ideas behind that advice are in [industrial and OT security standards](../../sdlc-lcm/industrial-ot-security-standards-landscape.md).
 
 | Vendor and product | Layer | What the server lets an agent do | Source |
 |---|---|---|---|
