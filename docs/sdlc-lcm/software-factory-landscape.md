@@ -378,7 +378,7 @@ state both a specification-side and a merge-side gate.
 maintainability" — is the mechanism behind keeping humans at the ends.
 
 Two teams in the [2026-10-20 ai-that-works episode][aiw-5] place the human by risk instead of by phase (practitioner
-accounts of their own practice, no outcome data). Zach, the CTO of Warp, expects low-risk changes to go unreviewed, medium-risk
+accounts of their own practice, no outcome data). Zach, the founder and CEO of Warp, expects low-risk changes to go unreviewed, medium-risk
 ones to need one approver, and changes to the database, user data or security roles always to be reviewed. Boundary runs
 checks per changed file from an owners file (code, regular expressions or model prompts) and holds a flagged file until a
 named person approves it. The same episode's notes suggest keeping the model, the environment and the starting commit of real tasks, so
