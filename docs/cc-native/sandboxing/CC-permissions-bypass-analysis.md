@@ -3,7 +3,7 @@ title: CC Permissions Bypass Analysis
 source: https://code.claude.com/docs/en/settings
 purpose: Analysis of --dangerously-skip-permissions flag, permission modes, team inheritance, and safer alternatives for headless/CI execution.
 created: 2026-03-17
-updated: 2026-12-16
+updated: 2026-12-18
 status: research
 ---
 
@@ -136,22 +136,59 @@ CHANGELOG entries, stated as fixed bugs (the behaviour before the listed version
 
 ## Auto Mode Hard-Deny Rules (v2.1.136)
 
-`settings.autoMode.hard_deny` accepts the same rule syntax as `permissions.deny` but for the auto mode classifier specifically. Rules listed here block unconditionally regardless of user intent or allow exceptions — they cannot be overridden by an `allow` entry or a user confirmation.
+`autoMode.hard_deny` holds plain sentences that the auto mode classifier reads. It does **not** take tool patterns such as
+`Bash(rm -rf *)`; an earlier version of this section said it did. The classifier blocks what a sentence describes even when
+you ask for it or an `allow` entry would permit it ([auto-mode configuration][cc-auto-config], read 2026-12-18).
 
 ```json
 {
   "autoMode": {
     "hard_deny": [
-      "Bash(rm -rf *)",
-      "WebFetch(domain:internal.corp)"
+      "$defaults",
+      "Never upload customer data to a host outside our own cloud account"
     ]
   }
 }
 ```
 
-Use this for absolute red lines (data exfiltration paths, destructive commands) that should never be approved even in auto mode. Distinct from `permissions.deny` which governs the interactive permission prompt system.
+- **Four lists.** `environment` names the repositories, buckets and domains you trust; `allow` lists exceptions; `soft_deny`
+  blocks unless the user clearly asked for that action; `hard_deny` always blocks. They are judged in the order `hard_deny`,
+  `soft_deny`, `allow`, then what the user asked for.
+- **Keep `"$defaults"`.** Without it a list replaces the built-in entries of that section. Each section is judged on its own.
+- **Where it counts.** `~/.claude/settings.json`, managed settings and the `--settings` flag or Agent SDK options. Entries in
+  `.claude/settings.json` and `.claude/settings.local.json` are ignored, so a repository can't change the rules.
+- **Not a hard policy boundary.** Entries from all sources add up, so a developer can't remove a managed entry, but a
+  developer's `allow` entry can override an organization's `soft_deny`. To block by tool pattern, whatever the classifier
+  thinks, use `permissions.deny` in managed settings.
+- **Narrow allow rules still skip the classifier.** `autoMode.classifyAllShell: true` (v2.1.193+, user or managed settings)
+  suspends Bash and PowerShell allow rules while auto mode is active. Commands that only a rule would have approved then
+  take longer ([changelog][cc-changelog]).
+- **Checking the rules.** `claude auto-mode config` prints the rules in effect, `critique` points out unclear or redundant ones,
+  and `reset` clears only `~/.claude/settings.json`.
 
-Source: CHANGELOG v2.1.136
+Source: the [auto-mode configuration page][cc-auto-config] unless marked; the setting dates from CHANGELOG v2.1.136.
+
+## What Deny Rules Miss (read 2026-12-18)
+
+From the [permissions page][cc-permissions] unless marked as the post's, meaning Anthropic's
+[best-practices post][cc-rethink] of 2026-12-16.
+
+- **Bash and PowerShell rules match text, not effect.** The post's example: `Bash(git checkout -- *)` stops
+  `git checkout -- .` but not `git checkout .`, which throws away the same changes. The same holds for allow rules: the post
+  warns that `Bash(git push *)` also covers `git push --force`, which then runs without a classifier check.
+- **Path anchors.** `//path` is absolute and `~/path` starts at the home folder. `/path` is relative to the settings file's
+  own scope: the working directory for project and local settings, `~/.claude/` for user settings. A bare name such as
+  `Read(.env)` matches at any depth below the current directory, while `Read(/.env)` in project settings covers only the top one.
+- **What a `Read` deny covers.** The file tools, recognized commands such as `cat`, `head`, `tail` and `sed` that name the
+  file, and edits to that path (but not `NotebookEdit`). It does not stop `grep -r pattern .` or a script that opens the file. The
+  [sandbox](CC-sandboxing-analysis.md#what-sandboxed-commands-can-still-read-read-2026-12-18) does, for the commands it runs.
+- **`.claudeignore` has no effect.** Use `Read` deny rules.
+- **Starting folder.** The post says the shared `.claude/settings.json` is read only from the folder Claude Code starts in, so a
+  session started in a subfolder runs without its deny rules. `.claude/settings.local.json` does load from the repository
+  root, with exceptions such as Windows.
+- **Which rules to write (the post's advice).** Keep them for mistakes you can't take back: lost uncommitted changes, secrets read into a
+  transcript, publishing, merging. A push rule belongs under `ask` in your own settings, because in the repository it
+  leaves cloud sessions waiting for an answer.
 
 ## Auto Mode: Availability, Classifier and Defaults (read 2026-11-18)
 
@@ -186,6 +223,12 @@ Sonnet 4.5, Opus 4.5, Haiku 4.5 and Claude 3 models are unsupported. All plans; 
 
 **Staleness note.** The Anthropic article (launch 2026-03-24, "generally available" update 2026-07-10) names only Sonnet 4.6 and Opus 4.6 and says Team first, Enterprise and API to follow; the docs page above is newer and broader (see the table). Prefer the docs page. The setup article could not be found at claude.com/resources/articles/auto-mode-setup as of 2026-11-18 (the path was given secondhand and may not be the real URL), so no setup-article claims are made here.
 
+**How it compares with people (Anthropic's own study, August 2026).** 1,053 paid testers worked in a test environment, and one
+permission prompt in each session was swapped for a clearly dangerous command. The testers stopped it in 13.6% of sessions;
+auto mode blocked 89% of the same commands. Testers also got worse with practice, from about 17% early in a session to about 5% after 50 or more
+prompts ([study][cc-auto-default], read 2026-12-18). The commands were planted, so the numbers say who catches one, not how often
+one turns up or gets through in normal work.
+
 **Code Mode interaction.** In [Code Mode](../configuration/CC-tools-inventory.md#code-mode-v21323) the classifier reviews each piece of code, not each tool call, and cannot see run-time values; background code needs auto or `bypassPermissions` mode.
 
 ### When auto mode blocks: categories and review (read 2026-12-11)
@@ -212,7 +255,8 @@ From the [permission-modes page][cc-modes] and the [auto-mode configuration page
   shell command can also add a permission rule for that exact command (the scope and file are not stated); no
   page read says how long `allow once` lasts. Both keys allow a call
   the classifier refused, so the advice above applies: read the command, not the description.
-- **Fixing a category denial.** For one call, tell Claude to do it, naming the action and its target; for a
+- **Fixing a category denial.** For one call, tell Claude to do it, naming the action and its target (this does not lift a
+  [`hard_deny` entry](#auto-mode-hard-deny-rules-v21136)); for a
   trusted destination, add an `autoMode.environment` entry; for a routine action, add an `autoMode.allow`
   entry; then ask Claude to retry. Repeated denials for one destination usually mean the classifier lacks
   context: `/auto-mode-setup` drafts environment entries and `claude auto-mode config` shows the effective rules.
@@ -303,6 +347,9 @@ Bypassing permissions does not bypass the sandbox.
 | [CC permission modes][cc-modes] | Auto mode availability, classifier, defaults (read 2026-11-18) |
 | [Auto mode article][cc-auto-article] | Launch and GA dates, desktop admin toggle (read 2026-11-18) |
 | [CC permission modes][cc-modes], [auto-mode configuration][cc-auto-config] | Block categories, Recently blocked review, thresholds and countdown (read 2026-12-11) |
+| [Auto-mode configuration][cc-auto-config], [permissions][cc-permissions], [CHANGELOG][cc-changelog] | `autoMode` lists, their order and scopes; what rules match (read 2026-12-18) |
+| [Rethinking Claude Code best practices][cc-rethink] | Anthropic's advice on allow, ask and deny rules (2026-12-16, read 2026-12-18) |
+| [Auto mode as the default][cc-auto-default] | Study with 1,053 paid testers (2026-08-07, read 2026-12-18) |
 | [CC keybindings][cc-keybindings] | `PermissionPrompt` context: `Ctrl+X Y`, `Ctrl+X O`, `Ctrl+X R` on the auto-mode block prompt; **Always allow** rule note from the auto-mode configuration page (read 2026-12-11) |
 | [CC CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | v2.1.321–325 permission entries (accessed 2026-11-17) |
 | [SDK permissions][sdk-permissions], [SDK user input][sdk-user-input] | Evaluation order, `canUseTool`, `AskUserQuestion` (read 2026-12-11) |
@@ -318,6 +365,8 @@ Bypassing permissions does not bypass the sandbox.
 [cc-modes]: https://code.claude.com/docs/en/permission-modes
 [cc-auto-config]: https://code.claude.com/docs/en/auto-mode-config
 [cc-auto-article]: https://claude.com/resources/articles/auto-mode
+[cc-rethink]: https://claude.dev/blog/rethinking-claude-code-best-practices/
+[cc-auto-default]: https://claude.com/resources/articles/auto-mode-default-in-claude-code
 [cc-keybindings]: https://code.claude.com/docs/en/keybindings
 [sdk-permissions]: https://code.claude.com/docs/en/agent-sdk/permissions
 [sdk-user-input]: https://code.claude.com/docs/en/agent-sdk/user-input
