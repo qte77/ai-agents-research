@@ -3,7 +3,7 @@ title: CC Channels — Push Events via Telegram, Discord, iMessage
 source: https://code.claude.com/docs/en/channels
 purpose: Analysis of Claude Code channels for pushing external events into running sessions via MCP server plugins.
 created: 2026-03-24
-updated: 2026-11-26
+updated: 2026-12-18
 status: assess
 ---
 
@@ -78,7 +78,32 @@ claude --dangerously-load-development-channels server:my-webhook
 | [CC Web sessions](../ci-remote/CC-cloud-sessions-analysis.md) | Fresh cloud sandbox from GitHub | Outbound delegation |
 | [Claude Tag](https://claude.com/docs/claude-tag/overview) (replaces the retired Claude Code in Slack, [docs](https://code.claude.com/docs/en/slack)) | `@Claude` mention in a channel or thread spawns a cloud session (Team/Enterprise only; not on individual plans) | Outbound delegation |
 | [Standard MCP](CC-connectors-overview.md) | Claude queries on demand | Outbound pull |
+| [MCP events](#mcp-events-public-beta) (public beta) | Claude subscribes to an event that a connected MCP server offers, and starts working when it arrives | Inbound push |
 | [Remote Control](../ci-remote/CC-remote-control-analysis.md) | You drive local session from web/mobile | Bidirectional steering |
+
+### MCP Events (public beta)
+
+Besides channels, a connected Model Context Protocol (MCP) server can offer events, such as a finished
+build. You ask Claude to subscribe to one and approve the permission prompt; no channel plugin is
+involved. All of this is from the [MCP page][cc-mcp-events] (read 2026-12-18):
+
+- **Version:** the page asks for v2.1.345 or later. The [changelog][cc-changelog] announces the feature
+  under v2.1.349 (2026-12-16).
+- **Opt-in:** start Claude Code with `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1`.
+- **Account and session:** a claude.ai sign-in on Pro, Max or Ultra, in a local, interactive terminal
+  session with Code Mode off, no large language model (LLM) gateway, feature-flag fetching on, and a
+  model that supports auto mode.
+- **Server:** HTTP or stdio, on protocol revision `2026-07-28`, added to Claude Code itself.
+  claude.ai connectors aren't supported yet. Channels have the opposite gap: on the v2 client a
+  channel server on that revision isn't registered (see [Key Limitations](#key-limitations)).
+- **Permission modes:** subscribing doesn't work in some modes, such as `bypassPermissions` and
+  `dontAsk`.
+- **End of a subscription:** ask Claude to stop it, press `x` on it in `/tasks`, run `/clear`, or exit.
+  With Remote Control on when you subscribe, it ends after 30 minutes at most.
+
+**Security:** an event can carry text written by other people to steer Claude (prompt injection), and
+Claude can act on it with the session's current permissions while you are away. The page's advice is to
+subscribe only to events from servers you trust.
 
 ## Use Cases
 
@@ -98,7 +123,11 @@ claude --dangerously-load-development-channels server:my-webhook
 - [CC Channels docs][cc-channels]
 - [CC Channels reference (build your own)][cc-channels-ref]
 - [Official plugins repo][plugins-repo]
+- [Claude Code docs: subscribe to events from an MCP server][cc-mcp-events]
+- [Claude Code changelog][cc-changelog]
 
 [cc-channels]: https://code.claude.com/docs/en/channels
 [cc-channels-ref]: https://code.claude.com/docs/en/channels-reference
 [plugins-repo]: https://github.com/anthropics/claude-plugins-official
+[cc-mcp-events]: https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server
+[cc-changelog]: https://code.claude.com/docs/en/changelog

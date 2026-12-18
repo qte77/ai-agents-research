@@ -3,7 +3,7 @@ title: CC Mods (Function Hooks) Analysis
 source: https://code.claude.com/docs/en/plugins/mods/overview
 purpose: Analysis of Claude Code mods, in-process JavaScript/TypeScript event handlers shipped as plugins, for extensibility, governance and the agent substrate rubric.
 created: 2026-10-02
-updated: 2026-12-14
+updated: 2026-12-18
 status: assess
 ---
 
@@ -48,6 +48,8 @@ The `/plugin` Installed tab's **Built-in** group now listed six mods when confir
 - **`cc-plugin-easel`** (documented, overview table): gives Claude a tool for drawing charts and draws one automatically under an MCP result in a supported time-series format, such as a Prometheus range query result. Documented requirements: a claude.ai subscription, v2.1.321 or later (Team and Enterprise v2.1.326 or later), macOS or Linux outside Windows Subsystem for Linux (WSL). The automatic charts can be turned off with **Auto charts** in `/config`. The v2.1.330 changelog entry announces it as a built-in mod that draws charts on request and under MCP metrics results. Its source README in the repo's `mods/easel/` describes the `mcp__easel__chart` tool (forms `line`, `columns`, `sparks`, `bars`, `share`), the settings `autoCharts` and `autoChartSkip`, and telemetry limited to self-spelled words plus three power-of-two-rounded counts.
 - **`cc-plugin-privacy`** (observed in the owner's `/plugin` Built-in group, v2.1.330; the `mods/README.md` table marks it "Built in" and says the seven listed there "ship inside Claude Code"; the overview page has no row for it, so its default and turn-off path are **unverified**): the `mods/privacy/` README, read 2026-11-23, describes a `tool.check` hook that refuses a tool call when it holds the signed-in account's address together with a word that declares who is calling, such as a `User-Agent`, an identity setting or flag, or a `From` header, so the address does not go out as a client's identity. It checks Bash, PowerShell and Monitor input, what Write, Edit and NotebookEdit write, and `mcp__*` tool input; a WebFetch URL holding the address is refused without needing a second word. Directory last changed 2026-11-21.
 - **Source directory now holds more.** Besides `agents-md/`, `diff/`, `sec-default/` and `telemetry/`, `mods/` now has `easel/`, `privacy/` and `hipaa-default/` (README: holds a person's mod calls and settings `mcp_tool` hooks to what an administrator blocked or denied, for HIPAA organizations; per `mods/README.md` it ships inside Claude Code and runs for an organization under HIPAA unless managed `enabledPlugins` turns it off; the overview page has no row for it), plus `README.md`, `tsconfig.json` and `types/`. The overview's own list of public-source mods still names only `diff`, `agents-md`, `sec-default` and `telemetry`, so the repo is ahead of the page. `plugin-authoring/` and `you-should-know/` still have no directory.
+
+**Claude Platform** is a newer built-in plugin, known here only from the v2.1.349 entry (2026-12-16) of the [changelog][cc-changelog-docs] (read 2026-12-18): it searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions, and is turned off in `/plugin`. The entry calls it a plugin, not a mod, and no docs page for it was found in the docs index.
 
 Earlier check (2026-10-15 and 2026-10-22): the directory held exactly `README.md`, `agents-md/`, `diff/`, `sec-default/`, `telemetry/`, `tsconfig.json` and `types/`, so `plugin-authoring` and `you-should-know` lacked source then too; the overview says only that the source of "some" of these mods is public. **Licence:** this source is published, not open-sourced — the repo's root [`LICENSE.md`][gh-license] reads "© Anthropic PBC. All rights reserved. Use is subject to Anthropic's Commercial Terms of Service." Read it as reference code, not as code to fork.
 
@@ -123,6 +125,7 @@ Changelog entries unless marked "documented" (the [plugin manifest reference](ht
 
 [mods-overview]: https://code.claude.com/docs/en/plugins/mods/overview
 [mods-admin]: https://code.claude.com/docs/en/plugins/mods/admin
+[cc-changelog-docs]: https://code.claude.com/docs/en/changelog
 [mods-reference]: https://code.claude.com/docs/en/plugins/mods/reference
 [mods-create]: https://code.claude.com/docs/en/plugins/mods/create
 [gh-agents-md]: https://github.com/anthropics/claude-code/tree/main/mods/agents-md
