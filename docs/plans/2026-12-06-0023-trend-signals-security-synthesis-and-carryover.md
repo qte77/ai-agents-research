@@ -110,7 +110,7 @@ Skydive and similar desktop agents; N354 to N357, the follow-up rows from the sa
 N359 added IEC 62443 and adjacent industrial security standards (#1522). The owner then chose to let GitHub's link check decide
 on N358, a release after it, and four follow-up rows, N360 to N363. Next free ID: N364.
 
-**Next:** the release, then N360 to N363. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
+**Next:** v0.42.0 is out (#1524), and N361 (#1525) and N363 (#1526) are merged. N360 ships in two parts: the Claude Code docs first, then the software-lifecycle docs. N362 follows. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
 (the GitHub App setup), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
