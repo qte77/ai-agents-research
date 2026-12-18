@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-12-16
+updated: 2026-12-18
 status: reference
 ---
 
@@ -19,8 +19,8 @@ Browser agents are a separate topic and are not covered here beyond pointers.
   scroll), run them in an environment you control, return the next screenshot. Anthropic, OpenAI
   and Google all document this client-executed loop (documented).
 - Claude's computer use is a client-side tool whose current version needs no beta header; earlier
-  versions still need one. Claude Desktop also exposes it to end users (documented, research
-  preview).
+  versions still need one. Claude Desktop also exposes it to end users (documented; public beta on
+  Team and Enterprise plans).
 - The OSWorld family splits in two: OSWorld-Verified (original tasks, fixed; its published
   workbook lists rows above 85%) and OSWorld 2.0 (long-horizon; the site's results file, updated
   2026-11-14, lists a best official full-set binary score of 44.33%). Scores from the two are not
@@ -31,8 +31,12 @@ Browser agents are a separate topic and are not covered here beyond pointers.
 - A third route skips the screen: an MCP server drives the app through its scripting API, as MCP for
   Blender does and community bridges do for Bonsai (IFC/BIM); exact control, but the main tool runs
   code in the live session (see [App bridges](#app-bridges-instead-of-screens-blender-and-bonsai-checked-2026-11-24)).
-- Every vendor says the same about safety: isolate the environment, treat screen content as
-  untrusted, confirm consequential actions.
+- Since December 2026 a faster kind of desktop agent watches live screen video instead of single
+  screenshots: OpenAI's Skydive, and open-source projects that copied the idea within days. Most act on
+  your real desktop, so pausing, stopping and confirming replace isolation (see
+  [Skydive and similar desktop agents](#skydive-and-similar-desktop-agents)).
+- For the API tools, every vendor says the same about safety: isolate the environment, treat screen
+  content as untrusted, confirm consequential actions.
 
 ## First-party Claude computer use
 
@@ -57,24 +61,23 @@ latency, coordinate hallucination, weak scrolling, spreadsheet interaction and n
 known limitations, and say not to use it for tasks needing perfect precision without human
 oversight.
 
-**Claude Desktop (documented, read 2026-11-29).** The [Claude Code desktop docs][claude-desktop] say
-computer use in the Code tab is available on macOS and Windows for Pro, Max and Ultra plans and "is
-not available on Team or Enterprise plans", with macOS 14 or later plus Accessibility and Screen
-Recording permissions; the current page no longer uses the "research preview" label that the 2026-03-23
-release note used at launch ([release notes][claude-release-notes]). Access is per app, with fixed
+**Claude Desktop (documented, read 2026-12-18).** The [Claude Code desktop docs][claude-desktop] say
+computer use in the Code tab is available on macOS and Windows for Pro, Max and Ultra plans, and in
+public beta for Team and Enterprise, where it needs Claude Desktop v18.33141.0 or later and an Owner
+has to turn it on. (On 2026-11-29 the same page still excluded Team and Enterprise.) On a Mac it needs
+macOS 14 or later plus Accessibility and Screen Recording permissions; the "research preview" label of the
+2026-03-23 release note ([release notes][claude-release-notes]) is gone. Access is per app, with fixed
 control tiers by app category (view only for browsers and trading platforms, click only for terminals
-and IDEs, full control for the rest). The docs state that, unlike the sandboxed Bash
-tool, it runs on your actual desktop. The support article [Let Claude use your computer in
-Cowork][claude-cowork-cu] says Claude tries connectors first, then a browser, and uses screen control
-only if neither works; it states there is no sandbox between Claude and your apps, and that background
-operation is the default on macOS 15 or later (a separate feature from the macOS 14 minimum above,
-not a conflict). For Team and Enterprise it says computer use is in beta,
-off until an owner turns it on, rolling out gradually, and works only in the new unified Claude
-experience (not in tasks started with the "Cowork" option, and not in Claude Code); the 2026-11-20
-release-notes entry confirms the beta, the unified-experience requirement and the gradual rollout.
-This does not conflict with the desktop docs, which describe the Code tab only (all read 2026-11-29;
-the dropped label is an absence on the current pages). For the Cowork product and enterprise controls see the
-[Cowork enterprise analysis][cowork-ent].
+and IDEs, full control for most others). The docs state that, unlike the sandboxed Bash
+tool, it runs on your actual desktop, and that Claude checks each action and flags potential prompt
+injection from on-screen content. The support article [Let Claude use your computer in
+Cowork][claude-cowork-cu] says Claude uses screen control when it has no connector or tool for the job,
+that there is no sandbox between Claude and your apps, and that background operation is the default on
+macOS 15 or later: Claude then leaves your pointer and keyboard alone. For Team and Enterprise it
+describes the same beta, rolling out gradually, in the new unified Claude experience and in Claude Code
+(not in tasks started with the "Cowork" option). Claude Code in the terminal has computer use on a Mac
+too, turned on separately ([CLI docs][claude-cli-cu]). For the Cowork product and enterprise controls
+see the [Cowork enterprise analysis][cowork-ent].
 
 **Pointer only:** Claude in Chrome (browser extension) is a browser agent and is covered under the
 [browser-agents topic](browser-agents-landscape.md), not here.
@@ -112,12 +115,95 @@ controls, which the section above covers.
 | Google | [Gemini computer use][gemini-cu]: browser, mobile and desktop action sets; coordinates normalised so you do not send display size; each step can carry a `safety_decision` (allowed, require confirmation, blocked); prompt-injection screening is opt-in | documented |
 | Microsoft | Researcher's Computer Use, Copilot Studio computer use and the Foundry computer-use tool are already compared in [Microsoft 365 Copilot analysis, Computer-using agents][ms-cua]; not repeated here | documented (see that doc) |
 | Apple | No product documented, but an Apple job listing says a team is building such agents. "Senior Engineering Manager, Agentic AI - Proactive", posted 2026-11-17 ([capture of 2026-11-20][apple-job-capture]), is for "general-purpose computer-use agents" that work "across apps, browsers, command lines, code, and APIs" and can coordinate sub-agents. It asks for efficient models on devices, simulated apps and websites for training and testing, and permission models and sandboxing. The role was already withdrawn in a [capture six hours later][apple-job-gone]. [9to5Mac][apple-9to5] (2026-11-19) relayed it from a Bloomberg report we could not read (paywall). The timing ("as soon as next year") is Mark Gurman's forecast; Apple has confirmed no timeline. [TechTimes][apple-techtimes] credits "a new analyst report" but names no analyst, and a Yahoo Finance item adds a late-2027 launch with no named source (not used). What Apple has shipped is narrower: [Xcode 26.3][apple-xcode] (announced 2026-02-03 as a release candidate) runs third-party coding agents, Anthropic's Claude Agent and OpenAI's Codex, and makes Xcode's capabilities available through MCP to "any compatible agent or tool"; its [release notes][apple-xcode-notes] list this agentic coding as a new feature (both read 2026-11-30) | listing: first-party (archived); timing: reported (unconfirmed) |
-| OpenAI (Skydive) | [Announced 2026-12-14][skydive] for the ChatGPT Mac app: it works from continuous live screen video and voice or typed requests, not one screenshot per step, and starts early steps while you are still speaking. OpenAI says its response time is 17x faster on the Default tier and 26x on the Fastest tier, compared with the same model (GPT-6.1 Terra, Fast tier) under existing ChatGPT computer use; on OSWorld 2.1 it reports about 2 minutes per task instead of 11, at similar accuracy. These are OpenAI's numbers, not reproduced here, and OpenAI's "OSWorld 2.1" link leads to the OSWorld 2.0 site, whose official rows (release v2.1) are in [The OSWorld family](#the-osworld-family). Use draws on the existing ChatGPT and Codex limits; OpenAI's table of weekly maximums if the whole allowance goes to Skydive is 5 h (Pro 100), 10 h (Pro 200), 25 h (Pro 500, Default), 2.7 h (Pro 500, Fastest) and 5 h (Business Premium). The [help page][skydive-help] adds that background listening counts toward use even when silent, that moving the mouse or typing in another app takes control back, and that pressing Esc twice within one second stops Skydive. It pauses "for a few seconds" before actions such as sending a message or permanently deleting files, so you can review first (announcement). Needs macOS 26 or later; Pro is not available in the EEA, UK or Switzerland at launch, Fastest is Pro 500 only, and Windows support is announced as coming "soon". Concept: continuous video plus streaming speech, a speed tier that trades hours for latency, and a short human-review pause before irreversible steps. Trajectory: screenshot loops, then live video; Windows and the excluded regions are next per OpenAI, beyond that unknown | vendor claim (speed); documented (limits, pause); read 2026-12-16 |
-| Open models | See next section | mixed |
+| OpenAI (Skydive) | [Announced 2026-12-14][skydive] for the ChatGPT Mac app: works from live screen video and voice or typed requests instead of one screenshot per step. Details, limits and similar products: [Skydive and similar desktop agents](#skydive-and-similar-desktop-agents) | vendor claim (speed); documented (limits, controls); read 2026-12-18 |
+| Open models | See [Open models and frameworks](#open-models-and-frameworks) | mixed |
 
 The OpenAI page does not state a deprecation date for the older `computer-use-preview` model and
 does not mention the former Operator or ChatGPT agent products; we did not verify their current
 status, so this table makes no claim about them.
+
+## Skydive and similar desktop agents
+
+### Skydive (read 2026-12-18)
+
+[Skydive][skydive] is a mode of the ChatGPT Mac app. The model gets a continuous video of the whole
+desktop and your voice as audio, and it can start on early steps while you are still speaking. It can
+click and type for you, or only point, draw and leave notes on the screen to show you where things are.
+
+- **Speed (vendor claim):** OpenAI reports a response time 17x faster on the Default tier and 26x on the
+  Fastest tier than the same model (GPT-6.1 Terra, Fast tier) under existing ChatGPT computer use. On
+  OSWorld 2.1 it reports about 2 minutes per task instead of 11, at similar accuracy. OpenAI's
+  "OSWorld 2.1" link leads to the OSWorld 2.0 site, whose official rows (release v2.1) are in
+  [The OSWorld family](#the-osworld-family).
+- **Who can use it:** macOS 26 or later; ChatGPT Pro outside the EEA, the UK and Switzerland, and
+  Business Premium in all supported regions. The Fastest tier needs Pro 500. Not in Plus or a Business Standard seat. OpenAI says Windows and Pro in
+  the excluded regions come "soon".
+- **Cost:** it draws on the same allowance as ChatGPT Work and Codex. If all of it goes to Skydive, OpenAI's
+  weekly maximums are 5 h (Pro 100), 10 h (Pro 200), 25 h (Pro 500, Default), 2.7 h (Pro 500, Fastest)
+  and 5 h (Business Premium). Background listening counts even in silence. The [help
+  article][skydive-faq] adds that reaching 100% does not stop a running task: it goes on with credits if
+  there are any, at 50 credits a minute on Default and ten times that on Fastest. It asks once at 50% of
+  an allowance. A Business owner can cap automatic credit purchases per month; left blank, there is no cap.
+- **Stopping it:** Stop, or Esc twice within a second. You can also take over by moving the mouse or typing in
+  another app; it may resume once you pause ([feature page][skydive-help]). The help article adds that this
+  *can* pause it and that "some actions may continue", so use Stop when it matters (our reading).
+- **Review pause:** it waits "a few seconds" for your review before actions such as sending a message or
+  permanently deleting files (announcement).
+- **Data:** OpenAI says it never stores images, video or audio from the Skydive app and does not train
+  on its data. If a safety check flags a concern, it may keep a transcript, a text summary of the
+  screen and a record of the actions. Chats that Skydive opens in ChatGPT or Codex follow your normal
+  training setting.
+
+The [system card appendix][skydive-card] compares the same model in Skydive and in Codex (OpenAI's own
+tests). Skydive did as well or better in every category of severe harm except one, a "small regression on
+unauthorized external communication". Fast checks run on every response and action and pass suspicious ones to a slower
+reasoning check. In human red teaming, 18 testers spent about 400 hours and reported 31
+findings, broadly the same ones as with this model in Codex, so OpenAI attributes them mostly to the model. After
+fixes, 24 were retried: 6 still worked fully, 2 partly and 16 not. The testers also tried
+malicious instructions hidden in harmless content, but the appendix gives no separate rate for that.
+OpenAI says its automated jailbreak tests "do not establish robustness against all attacks or harm
+categories".
+
+Concept: live video plus streaming speech, a speed tier that trades hours for latency, and a short
+review pause before steps that are hard to undo. Trajectory: from screenshot loops to live video;
+Windows and the excluded regions are next according to OpenAI, beyond that unknown.
+
+### Closed products compared (read 2026-12-18)
+
+| Product | Where it acts | Controls the source describes | Availability |
+| ------- | ------------- | ----------------------------- | ------------ |
+| Skydive | Your real Mac desktop, with its own cursor | Stop, Esc twice, review pause | See above |
+| Claude Desktop, Code tab | Your real desktop; in approved background apps on macOS 15 or later | Approval per app and session, fixed tiers per app type, a list of denied apps, a check of each action for injected instructions, Stop; Esc when it has the full screen | See [above](#first-party-claude-computer-use) |
+| [Codex app, background computer use][codex-bg] (announced 2026-04-16) | Your Mac apps, with its own cursor; several agents can work in parallel while you use other apps | Not covered in the post | macOS first |
+| [Perplexity Personal Computer][pplx-pc] | Your files on Mac and Windows; installed apps on a Mac only | Authorization on the device for sensitive steps; tasks on a Mac mini can be paused from another device. It says actions run in an "isolated sandbox environment", but not whether that covers control of your own apps | macOS 15 or later, Windows 10 or 11; can use a local model on supported hardware |
+| [Windows agent workspace][win-agent] | A separate, contained space in Windows with its own agent account | Permissions per agent, consent for six personal folders | Off by default; preview for Windows Insiders (Copilot Actions; page last updated December 2025) |
+
+Our reading: only the Windows agent workspace clearly describes a boundary between the agent and your desktop.
+The others act on your own apps and rely on approval and interruption; a separate cursor or a background mode keeps
+them out of your way but does not contain them. [Auto browse in Chrome](browser-agents-landscape.md#agentic-browsers-and-in-browser-agents)
+is limited to the browser and is covered there.
+
+### Open-source projects with the same idea (read 2026-12-18)
+
+At least ten repositories with the same idea appeared within days of the announcement. Three passed 1,000 stars.
+Those three were created on 2026-12-14 or 15, so their star counts say little about how well they work, and we did
+not check what drove them. The statements below come from each project's README and security policy; we ran none of them.
+
+| Project | State (GitHub API) | What it says about itself |
+| ------- | ------------------ | ------------------------- |
+| [Freefall][freefall] | MIT; about 28,500 stars; v0.3.0 (2026-12-17) | Swift app for Apple silicon Macs, with Windows and Linux previews. Works with many model vendors or a local model. Sends the whole screen by default after one consent screen; a private mode sends one app. The default background mode works through the accessibility interface and leaves your pointer alone; the mode that takes the real mouse must be allowed first. Password fields are blacked out on a Mac. Runs as an MCP server for other agents |
+| [Opensky][opensky] | MIT; about 5,300 stars; v0.9.1 (2026-12-17) | Electron app for Mac, Windows and Linux. Uses your ChatGPT sign-in, an API key or local models. Moving the mouse does not stop it on Mac and Windows; typing, Stop and Esc do. You can have it ask before every click |
+| [DeskDive][deskdive] | MIT or Apache-2.0; about 2,700 stars; v0.3.0 (2026-12-17) | A Rust program tested mainly on Linux with X11, with Mac and Windows builds. Can run fully offline. Moving the mouse or typing pauses it. Risky actions wait for a click on Confirm that a remote model or an MCP client cannot give. Runs as an MCP server |
+
+All three promise to ask before actions such as sending, paying or deleting; in Freefall and Opensky you can turn
+that off. All three have an emergency stop on Esc (pressed twice in Freefall and DeskDive, once in Opensky,
+where global shortcuts work). How a project decides that an action is risky matters more than the promise. In
+DeskDive, [one file][deskdive-gate] holds a word list (delete, send, pay and similar). It is matched against the
+label of the button and the model's own description of the action; typed text is checked for risky shell commands,
+and some key combinations such as those with Delete always ask. A click given only as a screen position passes.
+So the check depends on the model describing its action honestly (our reading of that file; we did not check
+whether other code covers the case). Of the three, only Opensky's
+security policy says plainly that a model may follow malicious instructions on a page.
 
 ## Open models and frameworks
 
@@ -231,8 +317,9 @@ strongly as for screen agents.
 - **Google (documented):** per-step `safety_decision` with seven policy categories; injection
   screening is opt-in.
 - **Gap (our reading):** all three keep the final defence at the application level (sandbox plus
-  confirmation). Desktop products like Claude Desktop trade that isolation for convenience, and
-  say so.
+  confirmation). Desktop products like Claude Desktop, Skydive and its open-source lookalikes give up that
+  isolation for convenience; pausing, stopping and confirming are what is left. A faster agent also leaves less
+  time to notice a mistake, so use a separate account or machine for anything sensitive.
 - **Evidence of the risk:** screen-borne injection is catalogued with benchmarks in the
   [agentic AI vulnerability landscape][vuln-landscape] (VPI-Bench, WASP); not repeated here.
 
@@ -252,16 +339,29 @@ strongly as for screen agents.
   unreconciled.
 - OpenAI Operator/ChatGPT agent status and the Gemini model GA state were not verified.
 
+## Not included
+
+Projects like these that miss the adoption bar (stars and dates from the GitHub API, 2026-12-18).
+
+| Name | Reason | Date | Link |
+| ---- | ------ | ---- | ---- |
+| icode-dive | 560 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-icode] |
+| divemakeup | 435 stars, created 2026-12-17; GitHub recognises no standard licence. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-makeup] |
+| localdive | 414 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-local] |
+| open-skydive (Valen-Team) | 353 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-valen] |
+| dexter (Steelman-Labs) | 300 stars, created 2026-12-10; a computer-use model with its tooling. Reassess: 1,000 stars, a named independent user or a benchmark others can repeat | 2026-12-18 | [repo][nd-dexter] |
+| opendive, OpenSkydive (nafisfaysal), openSkydive (ThinkFlowLab), open-skydive (Rikinshah787) | 169, 159, 112 and 34 stars, created 2026-12-14 or 15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [1][nd-opendive] · [2][nd-nafis] · [3][nd-think] · [4][nd-rikin] |
+
 ## Sources
 
 | Source | Content |
 | ------ | ------- |
 | [Claude computer use tool docs][claude-cu] | Versions, models, headers, limits, security (read 2026-11-19) |
-| [Claude Code desktop docs][claude-desktop] | Desktop computer use: Code tab plans (not Team or Enterprise), macOS 14, permission tiers, not sandboxed (read 2026-11-29) |
+| [Claude Code desktop docs][claude-desktop] · [CLI computer use][claude-cli-cu] | Desktop computer use: Code tab plans (Team and Enterprise in public beta), macOS 14, permission tiers, not sandboxed; the CLI on a Mac (read 2026-12-18) |
 | [agent-desktop][agent-desktop] | Accessibility-tree desktop CLI; latest release v1.3.1 published 2026-11-13 (GitHub API, 2026-11-19) |
 | [Claude Help Center release notes][claude-release-notes] | 2026-03-23 launch entry and 2026-11-20 Team and Enterprise beta entry (read 2026-11-29) |
 | [Cowork enterprise analysis][cowork-ent] | Existing corpus coverage of Cowork |
-| [Let Claude use your computer in Cowork][claude-cowork-cu] | Desktop computer use, permissions, no-sandbox statement, Team and Enterprise beta (read 2026-11-29) |
+| [Let Claude use your computer in Cowork][claude-cowork-cu] | Desktop computer use, permissions, background mode, no-sandbox statement, Team and Enterprise beta (read 2026-12-18) |
 | [DeepLearning.AI course page, Wayback capture][dlai-cu-capture] | Level, length, counts, instructor, update date and topic list of the *Building toward Computer Use with Anthropic* short course; captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 | [MCP for Blender][blender-mcp] | Socket add-on, nine tools, code-execution and socket warnings, telemetry defaults (README; GitHub API 2026-11-24) |
 | [Bonsai docs][bonsai-docs] · [IfcOpenShell][ifcopenshell] | Bonsai Studio as the IFC authoring add-on; licences from the `COPYING` files; release `bonsai-0.9.0` (GitHub API 2026-11-24) |
@@ -269,7 +369,9 @@ strongly as for screen agents.
 | [IFC-MCQ][ifc-mcq] | Multiple-choice benchmarks generated from IFC files for LLM agents (abstract, read 2026-11-24) |
 | [OpenAI computer use guide][openai-cu] | Loop, safety guidance |
 | [Gemini computer use][gemini-cu] | Actions, safety decisions |
-| [OpenAI Skydive announcement][skydive] · [help page][skydive-help] | Speed claims, limits, pause, availability (read 2026-12-16) |
+| [OpenAI Skydive announcement][skydive] · [feature page][skydive-help] · [help article][skydive-faq] · [system card appendix][skydive-card] | Speed claims, limits, credits, controls, data handling, safety tests (read 2026-12-18) |
+| [Codex background computer use][codex-bg] · [Perplexity Personal Computer][pplx-pc] · [Windows experimental agentic features][win-agent] | Where each product acts, controls, availability (read 2026-12-18) |
+| [Freefall][freefall] · [Opensky][opensky] · [DeskDive][deskdive] | README, security policy, licence files, GitHub API; for DeskDive also `src/control/gate.rs` at commit 75aff0b (read 2026-12-18) |
 | [DeepSeek V4.1-Flash-1214 news][ds-news] · [model card][ds-card] · [model table][ds-pricing] · [computer-use guide][ds-guide] | Parallel tool calls, licence, size, context and output figures, requirements (read 2026-12-16) |
 | [9to5Mac on Apple's agent listing][apple-9to5] · [TechTimes][apple-techtimes] | Secondary reports of an Apple agentic-AI job listing and Gurman's timing (read 2026-11-30) |
 | [Apple job listing 200695488-0836, archived 2026-11-20 00:26 UTC][apple-job-capture] · [same address, 06:36 UTC][apple-job-gone] | Listing text, which sits in the capture's page data and may not display; then the withdrawal notice. The live page, `jobs.apple.com/en-us/details/200695488-0836`, returns 404 (read 2026-12-16) |
@@ -291,6 +393,24 @@ strongly as for screen agents.
 [gemini-cu]: https://aistudio.google.com/docs/computer-use
 [skydive]: https://openai.com/index/meet-skydive/
 [skydive-help]: https://learn.chatgpt.com/docs/features/skydive
+[skydive-faq]: https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac
+[skydive-card]: https://deploymentsafety.openai.com/gpt-6-1-terra/skydive
+[codex-bg]: https://openai.com/index/codex-for-almost-everything/
+[pplx-pc]: https://www.perplexity.ai/help-center/en/articles/14659663-what-is-personal-computer
+[win-agent]: https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features
+[freefall]: https://github.com/walidboulanouar/freefall
+[opensky]: https://github.com/saadkamal/opensky
+[deskdive]: https://github.com/lymvista/DeskDive
+[deskdive-gate]: https://github.com/lymvista/DeskDive/blob/75aff0b9a1c6b59b391aae12839881ed974a10f8/src/control/gate.rs
+[nd-icode]: https://github.com/icodehq/icode-dive
+[nd-makeup]: https://github.com/web-casa/divemakeup
+[nd-local]: https://github.com/EschatiaLabs/localdive
+[nd-valen]: https://github.com/Valen-Team/open-skydive
+[nd-dexter]: https://github.com/Steelman-Labs/dexter
+[nd-opendive]: https://github.com/zicojiao/opendive
+[nd-nafis]: https://github.com/nafisfaysal/OpenSkydive
+[nd-think]: https://github.com/ThinkFlowLab/openSkydive
+[nd-rikin]: https://github.com/Rikinshah787/open-skydive
 [ds-news]: https://api-docs.deepseek.com/news/news261214/
 [ds-card]: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
 [ds-pricing]: https://api-docs.deepseek.com/quick_start/pricing
@@ -316,6 +436,7 @@ strongly as for screen agents.
 [osworld-verified-xlsx]: https://osworld-v1.xlang.ai/static/data/osworld_verified_results.xlsx
 [osworld2-json]: https://osworld-v2.xlang.ai/static/data/leaderboard/official-results.json
 [claude-desktop]: https://code.claude.com/docs/en/desktop.md
+[claude-cli-cu]: https://code.claude.com/docs/en/computer-use.md
 [cowork-ent]: ../../cc-native/plugins-ecosystem/CC-cowork-plugins-enterprise-analysis.md
 [vuln-landscape]: ../../sdlc-lcm/agentic-ai-vulnerability-landscape.md
 [blender-mcp]: https://github.com/ahujasid/mcp-for-blender
