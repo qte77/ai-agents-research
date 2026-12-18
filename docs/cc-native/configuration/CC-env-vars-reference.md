@@ -2,7 +2,7 @@
 title: CC Environment Variables Reference
 purpose: Consolidated reference for CLAUDE_CODE_* and related env vars relevant to autonomous agent workflows, including undocumented vars from binary string extraction.
 created: 2026-03-27
-updated: 2026-12-16
+updated: 2026-12-18
 status: adopt
 ---
 
@@ -230,6 +230,7 @@ Read 2026-12-16.
 |---|---|---|---|
 | `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` | 64, or 32 with 4 GB of memory or less (changelog, v2.1.349; 20 before). The docs say "at least 20" | How many subagents can run at once in a session before the Agent tool refuses another. Takes a positive whole number, so it can't switch the limit off; sessions with ultracode active are exempt. Available since v2.1.217 | [env-vars][env-vars] |
 | `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP` | (unset) | `1` lets `claude -p` restore a damaged `~/.claude.json` from a backup and carry on, where it would otherwise exit with code 1. Changes since that backup are lost. Ignored in a settings file's `env` block. Requires v2.1.348+ | [env-vars][env-vars] |
+| `CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS` | (unset) | `1` lets Claude subscribe to events from MCP servers (public beta, read 2026-12-18). The docs ask for v2.1.345+; the changelog lists the feature under v2.1.349. Requirements and the security warning: [CC-channels-analysis](../plugins-ecosystem/CC-channels-analysis.md#mcp-events-public-beta) | [MCP page][mcp-events], [changelog][cc-changelog-docs] |
 | `CLAUDE_CODE_WEB_SEARCH_MODEL` | (unset) | Model that runs web searches and summarizes the results in local sessions: an alias, a full model ID, or `inherit`. A model that `availableModels` blocks is ignored. Requires v2.1.349+ | [env-vars][env-vars] |
 
 `CLAUDE_CONFIG_DIR` changed in v2.1.347: user instructions in `~/.claude` stop loading when it is set. Fix:
@@ -452,6 +453,7 @@ Cross-ref: [CC-binary-architecture.md](CC-binary-architecture.md), [CC RE landsc
 [settings-ref]: https://code.claude.com/docs/en/settings-reference
 [changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [cc-changelog-docs]: https://code.claude.com/docs/en/changelog
+[mcp-events]: https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server
 [code-mode]: https://code.claude.com/docs/en/code-mode
 [remote-control]: https://code.claude.com/docs/en/remote-control
 [cc-caching]: https://code.claude.com/docs/en/prompt-caching

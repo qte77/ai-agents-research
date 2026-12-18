@@ -2,7 +2,7 @@
 title: CC Monitoring & Telemetry (First-Party OTel)
 purpose: Claude Code's first-party OpenTelemetry integration — span hierarchy, distributed-trace propagation, privacy-default gates, and metric cardinality controls for monitoring CC agent behavior.
 created: 2026-06-27
-updated: 2026-12-14
+updated: 2026-12-18
 status: assess
 ---
 
@@ -56,6 +56,13 @@ Beyond the long-known content events (`user_prompt`, `assistant_response`, `tool
 
 - **`claude_code.api_refusal`** — fired when the API refuses a request. Fields: `model`, `request_id`, `query_source`, `speed` (fast/normal), `attempt`, `effort`, `server_fallback_hop`, `has_category`, `has_explanation`, and (gated by `OTEL_LOG_TOOL_DETAILS`) `category` ∈ cyber/bio/frontier_llm/reasoning_extraction — plus the full [attribution chain](#attribution-chain-skillpluginmcp) below.
 - **`claude_code.permission_mode_changed`** — fields `from_mode`/`to_mode` (default/plan/acceptEdits/auto/bypassPermissions) and `trigger` (shift_tab/exit_plan_mode/auto_gate_denied are the documented examples; auto_opt_in is unverified; absent for SDK/bridge-originated transitions). Useful for auditing when sessions escalate permissions.
+
+From v2.1.349, `api_request` events can carry **`request_status`**: `cancelled` when Claude Code stopped
+reading the response, `failed` when the response stream broke, absent otherwise. With either value
+`output_tokens` can be an estimate. The same version logs requests that earlier ones left out (cancelled or
+failed responses, and background requests such as model validation, quota and API key checks), so request
+counts, token totals and costs on a dashboard can rise after the upgrade without more use
+([monitoring][cc-monitoring], read 2026-12-18).
 
 ## Attribution Chain (Skill/Plugin/MCP)
 

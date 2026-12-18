@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-18
 status: assess
 ---
 
@@ -27,11 +27,11 @@ sections after this table hold the detail.
 
 | Name | What kind of thing | Who uses it | Where it runs / how it is bought | Relation to the others | Source |
 |---|---|---|---|---|---|
-| Frontier | An early-access program for pre-GA features, not a product or platform. It has three separate enrolment paths (see [The Frontier program](#the-frontier-program)) | Admins enrol a tenant; individual subscribers opt in themselves | A switch in the Microsoft 365 admin center or the Office web apps; no price of its own | Other products ship features through it (Cowork, Copilot Code, Agent 365) | [frontier-admin], [frontier-individuals] |
+| Frontier | An early-access program for features before general availability (GA), not a product or platform. It has three separate enrolment paths (see [The Frontier program](#the-frontier-program)) | Admins enrol a tenant; individual subscribers opt in themselves | A switch in the Microsoft 365 admin center or the Office web apps; no price of its own | Other products ship features through it (Cowork, Copilot Code, Agent 365) | [frontier-admin], [frontier-individuals] |
 | Microsoft Foundry (Foundry Agent Service) | An Azure developer platform for models, agents and tools; Agent Service hosts prompt and hosted agents | Developers | An Azure resource, billed by Azure ([price basis](#foundry-as-an-agent-platform)) | Agents can publish into Copilot and Teams; Work IQ and Fabric IQ are listed platform tools for hosted agents, and Foundry IQ knowledge bases connect to its agents | [foundry-overview], [foundry-agents] |
 | Copilot Studio | A low-code studio for building and managing agents and workflows | Makers and business developers | A standalone web app; billing depends on the harness you pick (the Microsoft Copilot harness and the standard harness have separate billing pages) | Makes agents that Agent 365 can list; Agent Builder is its lighter sibling ([comparison](#agent-builder-copilot-studio-and-declarative-agents)) | [studio-overview] |
 | Agent 365 | An admin-side registry and governance layer (Microsoft's overview page calls it "the observability platform for AI"), not an agent builder | IT, security and compliance admins | Microsoft 365 admin center; licensed per user, "works best when using Microsoft E5" per the overview; bought inside Microsoft 365 E7 or standalone at USD15 per user per month [agent365-ga-blog] | Lists agents built in Studio, Foundry, Agent Builder and elsewhere ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)) | [agent365-overview] |
-| Work IQ | A grounding layer over Microsoft 365 work data, reached over Agent-to-Agent Protocol (A2A), MCP or REST | Agent builders (any of the platforms above) | Billed in Copilot Credits | One of the four Microsoft IQ layers | [work-iq-overview], [microsoft-iq] |
+| Work IQ | A grounding layer over Microsoft 365 work data, reached over Agent-to-Agent Protocol (A2A), Model Context Protocol (MCP) or REST | Agent builders (any of the platforms above) | Billed in Copilot Credits | One of the four Microsoft IQ layers | [work-iq-overview], [microsoft-iq] |
 | Fabric IQ / Foundry IQ | Grounding layers: business entities over OneLake data (Fabric IQ, preview); permission-aware knowledge bases (Foundry IQ, mixed GA/preview) | Data teams / agent builders | Inside Fabric and Foundry respectively | Siblings of Work IQ under Microsoft IQ ([table](#grounding-layers)) | [fabric-iq], [foundry-iq] |
 | Dataverse | A data store for business applications (Power Platform and Dynamics 365 data) | App makers | Part of the Power Platform; its own licensing not checked. As agent knowledge it works for Copilot Chat users only with usage-based billing or a Copilot licence ([Licences](#licences-2026-11-18)) | Data an agent can be given access to, not an agent layer by its own page | [dataverse-intro] |
 | Microsoft Fabric | An analytics platform around OneLake | Data engineers and analysts | A SaaS platform; the data agent needs a paid F2-or-higher capacity [fabric-data-agent] | Fabric IQ is a workload inside it; the Fabric data agent sits on it | [fabric-overview], [fabric-data-agent] |
@@ -58,7 +58,7 @@ source. Rows marked with a read date add a fact from that page.
 | Foundry | An Azure subscription, no seat; Foundry User to build ([Roles, identity and licences](#roles-identity-and-licences)) | Prompt, voice and hosted agents with Entra agent identities; publishes to Teams, Microsoft Copilot and the Entra Agent Registry; agents listed by Agent 365 ([Foundry](#foundry-as-an-agent-platform)) |
 | Frontier | Per program: admin enrolment (Business), the subscription (individuals), or at least one E7 licence and a global admin (Agent 365) ([Frontier](#the-frontier-program)) | Pre-GA features; for Agent 365, 25 "Microsoft 365 Frontier for AI Teammates" licences, the SDK's agent user accounts and notifications, and third-party agent observability |
 | Work IQ | Copilot Credits; independent of Microsoft 365 Copilot licensing ([Licences](#licences-2026-11-18)) | Grounding on Microsoft 365 work data over A2A, MCP or REST for agents on any of the platforms above ([Grounding layers](#grounding-layers)) |
-| Copilot Credits | An Azure subscription and a billing policy; not supported in GCC or GCCH ([Licences](#licences-2026-11-18)) | Pays for Work IQ, agents used without a Copilot licence, and Cowork and Managed Runtime usage; newly released services are auto-enrolled into the default policy ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)) |
+| Copilot Credits | An Azure subscription and a billing policy; not supported in Government Community Cloud (GCC) or GCC High (GCCH) ([Licences](#licences-2026-11-18)) | Pays for Work IQ, agents used without a Copilot licence, and Cowork and Managed Runtime usage; newly released services are auto-enrolled into the default policy ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)) |
 
 **Agent 365 end to end.**
 
@@ -99,7 +99,7 @@ source. Rows marked with a read date add a fact from that page.
   for Endpoint, which lists Claude Code; the Claude Code extension for VS Code on macOS is
   preview. Discovery "is generally available on supported Windows and macOS
   devices, except for the preview scenarios identified in this section", such as Windows Subsystem
-  for Linux, per Microsoft's support matrix (ms.date 2026-11-12, read 2026-12-08)
+  for Linux, per Microsoft's support matrix (last updated 2026-12-16, read 2026-12-18)
   [defender-agent-matrix]. The GA blog of 2026-05-01 had listed Claude Code as coming
   ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)).
 - **What it does:** one registry and one set of lifecycle actions (approve, block, delete, pin,
@@ -120,8 +120,9 @@ source. Rows marked with a read date add a fact from that page.
   "The default rule audits activity, while custom rules can block matching actions before they
   execute"; that page gives no preview or GA label (read 2026-12-08) [defender-ai]. The support
   matrix labels runtime protection for local agents on Windows as preview [defender-agent-matrix]. Inventory queries use the `AgentsInfo` table, which replaces `AIAgentsInfo`; in
-  GCC, discovery and inventory are supported but agent risk assessment is not (read 2026-12-08)
-  [defender-agent-inventory].
+  GCC, discovery and inventory are supported, but agent risk assessment, security recommendations and
+  the attack surface graph are not (read 2026-12-18) [defender-agent-inventory]. Details:
+  [Microsoft Defender for AI agents](#microsoft-defender-for-ai-agents-read-2026-12-18).
 - **Admin policies and tools:** policy templates "bundle predefined policies and protections from
   Microsoft Entra, Purview, SharePoint Online, and Defender", but "Agent 365 policy templates
   support only new agent activation", so they do not reach agents already approved, and
@@ -519,6 +520,42 @@ them for agent-specific tests. Repository facts from `gh api` (2026-12-07), scop
 | Prowler | [`prowler-cloud/prowler`][prowler], Apache-2.0, 15,404 | 5.54.0 (2026-12-04) | A multi-cloud security platform; its provider table lists M365 with 144 checks |
 | CIPP | [`CyberDrain/CIPP`][cipp], AGPL-3.0, 119 | v11.5.0 (2026-11-30) | "a multi-tenant management portal for Microsoft Partners"; the older `KelvinTegelaar/CIPP` (1,259 stars) last released v10.7.0 (2026-07-24) |
 
+## Microsoft Defender for AI agents (read 2026-12-18)
+
+What Microsoft documents for defending agents with Defender, and what each part depends on. Nothing here
+was tested. Of the four pages read, the support matrix labels local agent discovery and runtime protection as
+GA or preview per platform, and the detection page is in public preview; the overview gives no labels.
+
+**Risks the overview names** [defender-ai]: compromised models and dependencies; agents with too many
+permissions or badly configured tool sign-in; unsafe actions at run time; attacks through content, including
+hidden instructions in an email that nobody has to click; and a stolen user identity that drives a trusted
+agent, so the actions look legitimate.
+
+| Part | What it does | What it depends on |
+|---|---|---|
+| Inventory and posture | Lists cloud and local agents with risk, exposure and blast-radius levels, configuration, tools and MCP servers. `N/A` as a risk level doesn't mean the agent is without risk [defender-agent-inventory] | Cloud agents need security for AI agents enabled, with the Microsoft 365 connector. Local agents are onboarded separately |
+| Real-time protection | Checks tool calls and responses against rules. The default rule only audits; blocking needs a custom rule. Both are recorded in `BehaviorInfo` [defender-ai] | Agent 365 agents that use Work IQ MCP, or customer MCP tools onboarded to Agent 365 |
+| Threat detection (public preview) | Near-real-time alerts for jailbreaks, indirect prompt injection, spread of malicious content, leaked secrets, evasion, reconnaissance of the model, and suspicious users or IP addresses [defender-detect] | Security for AI agents enabled, with the Microsoft 365 connector that collects Agent 365 observability data. Copilot Studio, Foundry and Agent Builder agents send it by default, others through the Agent 365 SDK. Foundry agents must be published. Local agents are onboarded separately and need runtime protection set up |
+| Identity attacks | Correlates identity, authorization and resource signals to find misuse of trusted agent workflows [defender-ai] | Not stated on the overview |
+| Local agents on devices | Discovery is GA on Windows and macOS apart from marked preview rows, and preview on Linux and Windows Subsystem for Linux. Runtime protection on Windows is preview [defender-agent-matrix] | Defender for Endpoint, in active mode for threat detection [defender-detect]. Finding MCP server configurations on Linux needs the Insiders-Slow update channel [defender-agent-matrix] |
+| AI infrastructure | Discovers models and services, scans models for malware, unsafe operators, serialization flaws and exposed secrets, and alerts on Foundry applications [defender-ai] | The overview points to AI security posture management for models and to threat protection for AI services for alerts; neither page was read |
+
+**Claude Code:** Defender discovers it on Windows, macOS and Linux (preview), and for runtime protection on Windows
+(preview) reads its events through Claude Code's own hooks. The matrix warns that a supported agent isn't thereby a protected one:
+audit or block mode has to be set up on the device [defender-agent-matrix].
+
+**Hunting:** agent activity is in `CloudAppEvents`, inventory in `AgentsInfo`, rule hits in `BehaviorInfo` and
+`BehaviorEntities`, alerts in `AlertInfo` and `AlertEvidence` [defender-detect]. `AgentsInfo` keeps several
+snapshots per agent, so a query has to pick the latest one [defender-agent-inventory].
+
+**What to take from it:** check these before counting on it:
+
+- **Setup:** is there an Agent 365 licence, and is the Microsoft 365 connector on?
+- **Data:** does the agent send Agent 365 observability data, and is each Foundry agent published?
+- **Blocking:** does the agent use Work IQ MCP or customer MCP tools onboarded to Agent 365, and does a
+  custom rule block? The default rule only logs, and the overview describes no real-time checks for other tools.
+- **Local agents:** is runtime protection set up on each device (Windows only, preview)?
+
 ## Grounding layers
 
 "Microsoft IQ is a unified intelligence layer for enterprise AI" with four parts [microsoft-iq]:
@@ -705,6 +742,7 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [m365maps-changes]: https://m365maps.com/changes.htm
 [defender-agent-matrix]: https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix
 [defender-ai]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/defender-security-for-ai
+[defender-detect]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection
 [defender-agent-inventory]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory
 [a365-policy-template]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/policy-template
 [a365-tools]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview
