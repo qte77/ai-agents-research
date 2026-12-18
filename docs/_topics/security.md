@@ -18,6 +18,7 @@ vulnerability discovery and offensive agents. Pointers only; see [the hub index]
 | [agentic-ai-vulnerability-landscape.md § 1. Scoring & classification standards](../sdlc-lcm/agentic-ai-vulnerability-landscape.md#1-scoring--classification-standards) | OWASP AIVSS, MITRE ATLAS as a knowledge base, MITRE AI incident sharing | sdlc-lcm |
 | [ai100-report-analysis.md](../non-cc/reference/ai100-report-analysis.md) | AI100 2026 panel report: agent-run cyberattacks, sandbox escapes and fragmented governance, as the panel reads them | non-cc |
 | [post-quantum-migration-analysis.md](../sdlc-lcm/post-quantum-migration-analysis.md) | Weaknesses in current cryptography found during AI model testing (2026-12-05 statement), vendors' post-quantum migration timeline, a migration agent skill | sdlc-lcm |
+| [industrial-ot-security-standards-landscape.md](../sdlc-lcm/industrial-ot-security-standards-landscape.md) | IEC 62443 in brief, joint government guidance on AI in operational technology, adjacent standards and rules, mapping to agent controls, evidence on agents and PLCs | sdlc-lcm |
 
 ## Attacks and defenses
 

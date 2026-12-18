@@ -2,7 +2,7 @@
 title: Agent Security Across the Lifecycle
 purpose: Map of the security question each lifecycle stage of an agent answers, where this corpus covers it, which credentials name it, and what the corpus does not cover yet.
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-18
 status: reference
 ---
 
@@ -144,6 +144,7 @@ What the corpus does not yet cover across these stages, as of this branch on 202
 - [Certifications landscape][cert-what]: what each credential tests, with dates and status.
 - [Skills and certifications][disc-certs]: adjacent credentials and where they sit.
 - [AI security and governance][gov-xmap]: how the frameworks relate to each other.
+- [Industrial and OT security standards][ot-map]: what changes when an agent is near plant systems, with government advice on fallback and incident-response plans.
 
 ## Sources
 
@@ -169,6 +170,7 @@ All sources are corpus docs; no external page is cited here. Each was read on th
 | [Security hub][hub] | Pointer list used to find owner sections |
 
 [hub]: ../_topics/security.md#topic-hub-security
+[ot-map]: industrial-ot-security-standards-landscape.md#mapping-to-agent-controls
 [ca-what]: agent-code-analysis-landscape.md#what-it-is
 [ca-static]: agent-code-analysis-landscape.md#1-static-analysis-sca--analyzing-agent-code
 [ca-sast]: agent-code-analysis-landscape.md#ai-assisted-commercial-sastdast
