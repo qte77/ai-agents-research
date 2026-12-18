@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-16
+updated: 2026-12-18
 status: reference
 ---
 
@@ -139,7 +139,7 @@ A third way to feed a rendered page to an LLM, between raw DOM/HTML and vision/s
 
 ## Search APIs
 
-Prices read from each vendor's pricing page on **2026-11-18**; they change often, so re-check before budgeting.
+Prices read from each vendor's pricing page on **2026-11-18** (Perplexity and Google: 2026-12-18); they change often, so re-check before budgeting.
 
 | Tool | Free Tier | Price per 1K queries (from the pricing page) | Differentiator |
 |------|-----------|---------|----------------|
@@ -148,9 +148,13 @@ Prices read from each vendor's pricing page on **2026-11-18**; they change often
 | [Serper](https://serper.dev/) | 2.5K queries, no card | $1.00 (Starter, $50 for 50K) down to $0.30 (Ultimate, $3,750 for 12.5M) | Google SERP proxy with knowledge graphs |
 | [SerpAPI](https://serpapi.com/pricing) | 250 searches/mo | $25 (Starter, $25 for 1K), $7.25 at 100K, about $3.75 (Cloud 1M, $3,750 for 1M) | Multi-engine (Google, Bing, Baidu, Yandex) |
 | [Brave Search](https://brave.com/search/api/) | $5 credit/mo (page headline also says "up to $20") | $5 (Search plan); Answers plan $4 plus token fees | Own search index (page count not stated on the cited page; Brave's own pages give differing figures); privacy-focused |
+| [Perplexity Search API][pplx-pricing] | None on the pricing page | $5 per 1K requests; $1 with Fast Search | Ranked results with page text in each snippet and no generated answer; one request can hold up to five queries |
+| [Grounding with Google Search][gemini-pricing] (Gemini API) | Free tier: 500 requests a day shared by Gemini 2.5 Flash and Flash-Lite; Live models supported; other Gemini 3 and newer models not available. Paid tier: 5K requests/mo included, shared by all Gemini 3 and newer models | Gemini 3 and newer: $14 per 1K requests, by default at most 1,500 requests a day per project. Gemini 2.5: $35 per 1K grounded prompts after 1,500 free a day | Google results inside a Gemini answer, not a list of results to process |
 | [SearXNG](https://github.com/searxng/searxng) | Self-hosted | Free (AGPL-3.0) | Self-hostable metasearch; docs say "261 search engines of which 80 are enabled by default" ([SearXNG docs](https://docs.searxng.org/user/configured_engines.html), checked 2026-11-26); no API keys |
 
 Notes: Serper's table lists credits per plan; we read one credit as one query (the excerpt we read did not say). Per-1K figures for SerpAPI and Serper are our division of plan price by plan quota, not figures the vendors publish.
+
+**Google's own search API is ending.** The [Custom Search JSON API][google-cse] (100 free queries a day, then $5 per 1K) is closed to new customers, and existing ones have until 2027-01-01 to move. Grounding with Google Search works differently: its [terms][gemini-terms] forbid building an index from the links, using them to choose pages to crawl or scrape, and caching or analysing the results, with narrow exceptions such as an end user's chat history. Research or scraping pipelines therefore need another search source (our reading). Perplexity has separate [Search Service terms][pplx-terms] (last updated 2025-09-22): the customer does not own the search output, Perplexity may keep and use the search data, and personal data may not be submitted without its written permission. That differs from its general API terms.
 
 **When to use what** (a rule of thumb resting on vendor positioning, not on an independent benchmark): Exa for semantic/RAG retrieval, Tavily for agent-oriented search with cited results, Brave for privacy-conscious search. The Decision Flowchart below repeats this.
 
@@ -362,6 +366,7 @@ Each tool links to its first-party page inline in the tables above. This catalog
 | [RFC 9421][rfc9421] · [Cloudflare Web Bot Auth][cf-wba] · [signed agents blog][cf-signed-blog] · [signed agents docs][cf-signed-docs] | HTTP Message Signatures; Web Bot Auth mechanism; signed agents (2025-08-28; verified merge 2026-07-01) |
 | [Akamai blog][akamai-wba] · [Akamai framework release][akamai-fw] · [DataDome docs][datadome-id] · [Kasada release][kasada-ait] · [HUMAN newsroom][human-agentcore] | Vendor agent-handling table, 2026-11-18 |
 | Pricing pages: [Exa](https://exa.ai/pricing), [Tavily](https://docs.tavily.com/documentation/api-credits), [Serper](https://serper.dev/), [SerpAPI](https://serpapi.com/pricing), [Brave](https://brave.com/search/api/) | Search API prices, read 2026-11-18 |
+| [Perplexity pricing][pplx-pricing] · [Perplexity Search Service terms][pplx-terms] · [Custom Search JSON API][google-cse] · [Gemini API pricing][gemini-pricing] · [Gemini API terms][gemini-terms] | Search prices, limits, shutdown date and permitted use, read 2026-12-18 |
 | [Firecrawl Alexandria in Claude][fc-alex-claude] · [in ChatGPT and Codex][fc-alex-chatgpt] · [data connectors][fc-data-connectors] · [Claude integration][fc-claude-integration] · [catalog][fc-alex-site] | Provider-count figures, hosted connector route |
 | [Proxyway 2025 report][proxyway] · [AICC arXiv 2511.16397][aicc] | Scrape-quality evidence |
 | [hiQ stipulation][hiq-stip] · [Nebius newsroom][nebius-tavily] · [TechCrunch 2024-02-26][tc-meta-bd] · [Proskauer][proskauer-hiq] · [ZwillGen][zwillgen-hiq] · [Farella Braun][fbm-meta] · [TheNextWeb][tnw-serpapi] | Legal note (secondary summaries) |
@@ -389,6 +394,11 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [zwillgen-hiq]: https://www.zwillgen.com/?p=18281
 [fbm-meta]: https://www.fbm.com/technology/publications/major-decision-affects-law-of-scraping-and-online-data-collection-meta-platforms-v-bright-data/
 [tnw-serpapi]: https://thenextweb.com/news/google-serpapi-dmca-scraping-lawsuit-dismissed
+[pplx-pricing]: https://docs.perplexity.ai/docs/getting-started/pricing
+[pplx-terms]: https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service-search
+[google-cse]: https://developers.google.com/custom-search/v1/overview
+[gemini-pricing]: https://aistudio.google.com/docs/pricing
+[gemini-terms]: https://aistudio.google.com/docs/terms
 [nebius-tavily]: https://nebius.com/newsroom/nebius-announces-agreement-to-acquire-tavily-to-add-agentic-search-to-its-ai-cloud-platform
 [hiq-stip]: https://s3.documentcloud.org/documents/23429042/hiq-stip.pdf
 [tc-meta-bd]: https://techcrunch.com/2024/02/26/meta-drops-lawsuit-against-web-scraping-firm-bright-data-that-sold-millions-of-instagram-records/
