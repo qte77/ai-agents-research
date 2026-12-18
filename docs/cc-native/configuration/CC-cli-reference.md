@@ -2,7 +2,7 @@
 title: CC CLI Reference
 purpose: Single canonical reference for all claude CLI flags, subcommands, and constraints. Other docs cross-ref here for flag definitions.
 created: 2026-04-13
-updated: 2026-12-16
+updated: 2026-12-18
 status: adopt
 ---
 
@@ -241,7 +241,7 @@ Documented as public beta (read 2026-12-11). A project is a coordinator conversa
 
 ## Surfaces
 
-Vendor pages read 2026-12-11.
+Vendor pages read 2026-12-11 unless an entry says otherwise.
 
 ### Claude Desktop on Linux (beta)
 
@@ -250,6 +250,20 @@ The page title says beta. It gives Chat, Cowork and Claude Code in the desktop a
 ### Claude Code Desktop in WSL
 
 For Windows Subsystem for Linux (WSL): the Windows Desktop Code tab can run a session inside a WSL 2 distribution (WSL 1 unsupported; `git` needed inside the distribution). The Claude Code process, tools and git all run in the distribution, which avoids slow network-filesystem access and broken file watching for repositories that live there. Trust is granted per distribution and folder. Documented limits: plugins are unavailable, files can be viewed but not edited in the file pane, attachments may be image-only, and the integrated terminal and connectors may be missing (the terminal stays unavailable with a third-party provider; connectors work with one from Desktop v7.37095.0). Managed devices may block WSL sessions.
+
+### Computer use in the CLI
+
+On a Mac, Claude Code can open apps, click, type and read the screen ([docs][computer-use], read 2026-12-18). It is the last resort: Claude tries an MCP server, then Bash, then Claude in Chrome, and uses the screen only for what those cannot reach, such as native apps and the iOS Simulator.
+
+- **Requirements**: macOS 14 or later, an interactive session (not `-p`) and a claude.ai login (not Bedrock, Google Cloud's Agent Platform or Microsoft Foundry). Available on Pro, Max and Ultra; public beta on Team and Enterprise, which need v2.1.336 or later and an Owner who turns it on.
+- **Turn it on**: it is a built-in MCP server named `computer-use`, off by default. Enable it in `/mcp`, or accept the prompt when Claude asks during a task; either way macOS then asks for the Accessibility and Screen Recording permissions.
+- **Approval**: per app and per session. Terminals, IDEs, Finder and System Settings show an extra warning because they reach further than one app. Browsers and trading platforms are view only, terminals and IDEs click only, most other apps full control.
+- **While it works**: other apps are hidden and come back at the end of the turn. The terminal stays visible but is left out of the screenshots. One session holds the screen at a time, and keeps it until that session exits, not until the task ends.
+- **Stop**: `Esc` from anywhere; if Claude keeps going, `Ctrl+C` in the terminal.
+- **Safety**: it runs on the real desktop, not in the Bash sandbox. The docs say Claude checks each action and flags possible prompt injection on the screen.
+- **Compared with the Desktop app**: Desktop also runs on Windows and has the settings for denied apps and for bringing hidden apps back. The CLI uses Desktop's denied-apps list from v2.1.339 on and always brings hidden apps back.
+
+Other vendors and desktop agents: [computer-use-agents-landscape.md](../../non-cc/agents/computer-use-agents-landscape.md).
 
 ### Session artifacts
 
@@ -272,6 +286,7 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 | [CC settings][settings] | `settings.json` keys, permission rules |
 | [CC env vars][env-vars] | Environment variables reference |
 | [CC tools reference][tools-ref] | Built-in tool descriptions and permissions |
+| [CC computer use][computer-use] | Computer use from the CLI: requirements, approvals, limits, comparison with Desktop (read 2026-12-18) |
 | `claude --help` (Opus 4.6, 2026-04-13) | Runtime flag listing (subset of full reference) |
 | [CC advisor docs][advisor-cc] | `--advisor` flag (hidden, not in `--help`), accepted but no-op when the advisor tool is disabled |
 | [Deep links][deep-links] | `claude-cli://` scheme, parameters, handler registration (read 2026-12-11) |
@@ -315,5 +330,6 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 [desktop-linux]: https://code.claude.com/docs/en/desktop-linux
 [desktop-wsl]: https://code.claude.com/docs/en/desktop-wsl
 [artifacts]: https://code.claude.com/docs/en/artifacts
+[computer-use]: https://code.claude.com/docs/en/computer-use
 [commands]: https://code.claude.com/docs/en/commands
 [troubleshooting]: https://code.claude.com/docs/en/troubleshooting
