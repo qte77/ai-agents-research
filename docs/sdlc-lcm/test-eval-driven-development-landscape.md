@@ -3,7 +3,7 @@ title: Test- and Eval-Driven Development Landscape (TDD, BDD, PBT, EDD, Tripwire
 purpose: Compares the write-the-check-first practices (TDD, BDD, property-based testing, EDD) and the tripwire tests and evals that guard them, with first-party sources and how coding agents use each.
 status: assess
 created: 2026-11-27
-updated: 2026-12-16
+updated: 2026-12-18
 ---
 
 **Details:** read from first-party pages on 2026-11-27. Vendor and company statements are labelled as their own claims.
@@ -233,6 +233,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
   writes and runs Hypothesis tests and found real bugs in numpy, pandas and other packages (their own report, linked
   from the [Hypothesis articles page][hyp-articles], read 2026-11-27; the linked paper itself was not read).
 - **Agents writing generators for property tests.** Datadog Systems Research's [Ephyra][ephyra] is a Rust property-based testing library whose README says it has an agent write a simple input generator, measure code coverage, and rewrite the generator to reach new regions (the README contrasts this with coverage-guided fuzzing, which mutates inputs). It is MIT-licensed (LICENSE file), created 2026-10-16, last pushed 2026-12-07, 851 stars, no GitHub releases (one tag, v0.0.1); the README calls almost all the code experimental and subject to change (`gh api` and README read 2026-12-08). The measured benefit is the repository's [TROPHIES.md][ephyra-trophies], a self-reported list of upstream bug reports: 514 bugs in 27 projects, 318 fixed or partly fixed (as stated there, read 2026-12-08; the file warns statuses may be stale). Three linked reports were opened and exist: Turso issue 10339 (closed as completed), a SQLite forum post on R-Tree and Geopoly NULL storage (posted 2026-11-03, marked resolved) and PostgreSQL BUG 19758 (nested BETWEEN, no reply on the page). The other counts were not checked, and the list repeats a few links and contains a row labelled "weak candidate, not filed", so treat the totals as the authors' tally.
+- **Property tests for user interfaces.** [Bombadil][bombadil] (Antithesis, MIT) explores a web or terminal interface with weighted random actions and checks properties written in TypeScript, with time operators such as `always`, `eventually` and `next` ([manual][bombadil-manual]). The built-in browser properties already flag HTTP errors, uncaught exceptions and console errors. No model runs in the loop; an agent can write the specification and gets back a trace that `--reproduce` replays, although the manual does not guarantee that every replay succeeds. Chromium is the default, Firefox and Ladybird work through WebDriver BiDi. Version 0.9.0 released 2026-12-17, 4,139 stars (`gh api` and manual read 2026-12-18). Its author Oskar Wickström calls it property-based testing, not formal verification, because testing cannot prove the absence of bugs, and reports that random walks beat a model choosing the next action in their trials, with targeted walks better still ([ai-that-works, 2026-12-08][aiw-bombadil]; single source, no figures given).
 - **Agents as the system under EDD.** [Evaluation-data catalog][eval-cat] lists the graders and datasets;
   `/claude-api build-eval` and `hillclimb` are documented there as EDD loops inside Claude Code. For checks that must
   hold when the verifier is itself probabilistic, see
@@ -269,6 +270,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 | [Stryker][stryker], [PIT][pit], [mutmut][mutmut] | Mutation testing |
 | [OpenAI Agents SDK guardrails][oai-guardrails] | Guardrail tripwires |
 | [Ephyra][ephyra], [TROPHIES.md][ephyra-trophies] | Agentic property-based testing library; self-reported upstream bug list (read 2026-12-08) |
+| [Bombadil][bombadil], [manual][bombadil-manual], [ai-that-works 2026-12-08][aiw-bombadil] | Property-based testing for web and terminal interfaces; its author's talk (read 2026-12-18) |
 | [CrewAI Evals beta][crewai-evals] | Vendor blog: experimental `crewai eval` CLI, agent-readable brief, exit code (read 2026-12-04) |
 
 [sdd]: ../non-cc/frameworks/spec-driven-frameworks-landscape.md
@@ -295,3 +297,6 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 [crewai-evals]: https://www.crewai.com/blog/crewai-evals-beta-built-for-claude-code-codex-and-antigravity-first
 [ephyra]: https://github.com/datadog-labs/ephyra
 [ephyra-trophies]: https://github.com/datadog-labs/ephyra/blob/main/TROPHIES.md
+[bombadil]: https://github.com/antithesishq/bombadil
+[bombadil-manual]: https://antithesishq.github.io/bombadil/
+[aiw-bombadil]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-12-08-property-testing-formal-verification-for-uis

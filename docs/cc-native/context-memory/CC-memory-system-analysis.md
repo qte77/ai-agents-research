@@ -3,7 +3,7 @@ title: CC Memory System Analysis
 source: https://code.claude.com/docs/en/memory
 purpose: Analysis of Claude Code's dual memory system (CLAUDE.md + auto memory) for optimizing agent instructions, cross-session learning, and headless CC workflow context management.
 created: 2026-03-07
-updated: 2026-12-16
+updated: 2026-12-18
 status: adopt
 ---
 
@@ -135,6 +135,25 @@ Skip irrelevant CLAUDE.md files in monorepos via `.claude/settings.local.json` (
 - Configurable at any settings layer (user, project, local, managed policy)
 - Arrays merge across layers
 - **Managed policy CLAUDE.md cannot be excluded** — ensures org-wide instructions always apply ([source][cc-mem])
+
+#### Large Codebases: Anthropic's Advice (2026-05-14)
+
+Anthropic's article on [Claude Code in large codebases][cc-large] collects patterns from its customers' deployments (vendor
+advice, no measurements):
+
+- **No index, so good starting points matter.** Claude Code searches the live files instead of an embedding index, which can
+  go stale while a team keeps committing. The price is that it needs enough context to know where to look.
+- **Build in this order:** CLAUDE.md, hooks, skills, plugins, then Model Context Protocol (MCP) servers. Language servers (symbol search instead of text
+  search) and subagents (explore in one session, edit in another) complete the setup.
+- **Make the code base navigable.** Keep the root CLAUDE.md to pointers and critical gotchas, start sessions in the
+  subdirectory that matters, name the test and lint commands per subdirectory, commit `permissions.deny` rules for generated
+  files, and add a short map of the top-level folders if their names do not explain themselves.
+- **Let hooks maintain the setup.** A stop hook can propose CLAUDE.md updates while the session is fresh; a start hook can load the
+  context of the team that owns the module.
+- **Prune with each model.** Review the configuration every three to six months, and when results level off after a model release.
+  Rules written for an older model can hold a newer one back.
+- **Name one owner** for settings, permissions, plugins and CLAUDE.md conventions, and begin with approved skills, required code
+  review and limited access.
 
 #### Organization-Wide Managed CLAUDE.md
 
@@ -504,6 +523,7 @@ The mod mechanism itself (function hooks) is scored separately in [CC-mods-funct
 - [CC Skills docs][cc-skills]
 - [CC Settings docs][cc-settings]
 - [CC Subagent memory][cc-sub]
+- [How Claude Code works in large codebases][cc-large] — Anthropic, 2026-05-14; vendor advice, read 2026-12-18
 - [Getting Claude to Actually Read Your CLAUDE.md][hlyr-claude-md] — hlyr.dev, Dex, 2026-03-17
 - [Advanced Context Engineering for Coding Agents][hlyr-ace] — hlyr.dev, Dex, 2025-08-29
 - ["Do Context Files Help Coding Agents?" (arXiv 2607.27250)][khatri-context-ablation] — Khatri, 2026-07-28; two-agent ablation study
@@ -520,6 +540,7 @@ The mod mechanism itself (function hooks) is scored separately in [CC-mods-funct
 - [Claude Code CHANGELOG.md][changelog] — `v2.1.277`'s own AGENTS.md-fallback bullet, read in full via `gh api repos/anthropics/claude-code/git/blobs/<sha>`, 2026-11-12 (contents API refuses this file over 1 MB); `v2.1.281`'s bullet on the sessions it added, read the same way 2026-12-16
 
 [cc-mem]: https://code.claude.com/docs/en/memory
+[cc-large]: https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start
 [changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [cc-skills]: https://code.claude.com/docs/en/skills
 [cc-settings]: https://code.claude.com/docs/en/settings

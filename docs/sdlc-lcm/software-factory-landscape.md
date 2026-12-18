@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-16
+updated: 2026-12-18
 status: assess
 ---
 
@@ -172,12 +172,14 @@ framing.
 - **WorkOS Horizon** (2026-05-06): "an internal code factory" that spawns long-running agent sessions in a cloud sandbox on external events; "no code gets merged without explicit human approval" ([WorkOS][horizon]).
 - **OpenAI Symphony**: an open-source orchestrator that "turns a project-management board like Linear into a control plane for coding agents"; OpenAI writes that among some teams "we saw the number of landed PRs increase by 500% in the first three weeks" ([OpenAI][symphony]; [`openai/symphony`][symphony-repo], Apache-2.0).
 - **Delinea (StrongDM) Software Factory**: agents "generate code, validate it against real-world behavior, and iterate until it converges, without hand-tuning or human review" — "validation replaces code review" ([Delinea][delinea]). Delinea announced its acquisition of StrongDM on 2026-03-05 ([press release][delinea-news]). Its agent spec is open: [`strongdm/attractor`][attractor] (Apache-2.0), "a non-interactive Coding Agent sufficient for use in a Software Factory".
+  StrongDM's own [factory page][strongdm-factory] (Justin McCarthy, co-founder and CTO, 2026-02-06) explains what replaces the review. *Scenarios* are end-to-end user stories, often stored outside the code base so that the agent cannot rewrite or game them, like a holdout set in model training. *Satisfaction* is the share of observed runs through all scenarios that likely satisfy the user, judged by a model. A *Digital Twin Universe* of behavioural copies of Okta, Jira, Slack, Google Docs, Drive and Sheets lets thousands of scenarios run per hour without touching the live services. The page gives no defect or incident figures. Vendor claim, self-reported.
 - **Templates**: Vercel Labs’ [`eve-software-factory-template`][eve] (MIT) describes itself only as "Meet Foreman, an eve Software Factory"; its README was not reviewed here.
 
-Two further entries, read 2026-12-04, are not in-house pipelines:
+Three further entries are not in-house pipelines (the first two read 2026-12-04, Roast 2026-12-18):
 
 - **AWS AI-DLC** ([`awslabs/aidlc-workflows`][aidlc], MIT-0 per `gh api` and the README badge): a harness-neutral ruleset and installer (`aidlc` command) that steers a coding agent through a staged workflow from requirements to code, with approval gates before it moves on. The README lists Claude Code, Kiro, Codex CLI, Cursor, opencode and GitHub Copilot as supported harnesses. Version 2.11.5 released 2026-11-25, 6,413 stars (`gh api`, read 2026-12-04). Documented, not independently evaluated; no outcome data read.
 - **Entire** ([blog by its CEO Thomas Dohmke][entire], 2026-10-26): a Git forge pitched for agent and human collaboration, with "Trails" (a pull-request replacement where review agents score each push on configurable evals and merge gates), Git hosting (native or GitHub mirror) and open-source memory plugins for agent sessions. The post says these are available now; it states no pricing, no licence for the core platform, and its performance figures are its own push-speed claims. Vendor claim, single first-party source, nothing hands-on verified here.
+- **Roast** ([`Shopify/roast`][roast], MIT): a Ruby domain-specific language for workflows that mix fixed steps with model calls. Its building blocks ("cogs") include `chat` (a plain model call), `agent` (a coding agent in the working directory; the Pi CLI by default, Claude Code supported), `ruby`, `cmd`, `map` and `repeat`. Defaults come from the environment variables `ROAST_DEFAULT_AGENT_PROVIDER` and `ROAST_DEFAULT_CHAT_PROVIDER`; a workflow's own `config` block wins over them. Version 1.4.1 released 2026-11-10, 1,263 stars (`gh api`, read 2026-12-18). Documented, not tried here.
 
 Vocabulary differs: only Delinea and Vercel’s template use "software factory"; WorkOS says "code factory", and Stripe, Ramp and OpenAI use neither. Only Delinea claims validation replaces human review; Stripe, Ramp and WorkOS keep a human reviewer. The productivity figures are each company’s own, unaudited.
 
@@ -375,6 +377,14 @@ state both a specification-side and a merge-side gate.
 `wsff.md`'s argument for *why* — "If the tests pass, we win, but there is no penalty for eroding codebase
 maintainability" — is the mechanism behind keeping humans at the ends.
 
+Two teams in the [2026-10-20 ai-that-works episode][aiw-5] place the human by risk instead of by phase (practitioner
+accounts of their own practice, no outcome data). Zach, the founder and CEO of Warp, expects low-risk changes to go unreviewed, medium-risk
+ones to need one approver, and changes to the database, user data or security roles always to be reviewed. Boundary runs
+checks per changed file from an owners file (code, regular expressions or model prompts) and holds a flagged file until a
+named person approves it. The same episode's notes suggest keeping the model, the environment and the starting commit of real tasks, so
+each one can be replayed against a new model or skill version; the replay needs a clean environment in which the agent
+cannot see the finished commit or pull request.
+
 This independently reproduces the phase shape this repo's own unattended-execution discipline already
 encodes: front-load everything agent-runnable into one phase, batch every owner-gated decision into a
 single sitting, then let the agent resume once gates clear. Neither side cites the other, so the overlap
@@ -421,6 +431,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | dynamous-community/archon-software-factory | Criterion 3: 20 stars (30 on 2026-12-08), MIT, last push 2026-12-08 (`gh api` 2026-12-08); no named independent users found. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-03 | <https://github.com/dynamous-community/archon-software-factory> |
 | danielmeppiel/agent-contracts | Criterion 3: 5 stars, Apache-2.0, created and last pushed 2026-11-04; a format draft 0.1, "an invitation, not a standard" (`gh api` 2026-12-09). Cited above through its author's essay. Reassess: a named adopter outside its author, or a standards body taking it up | 2026-12-09 | <https://github.com/danielmeppiel/agent-contracts> |
 | danielmeppiel/apmx | Criterion 3: 18 stars, Apache-2.0, last push 2026-11-02 (`gh api` 2026-12-09); the essay calls it independent and experimental. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-09 | <https://github.com/danielmeppiel/apmx> |
+| coleam00/dark-factory-experiment | Criterion 3: 179 stars, no licence file, last push 2026-08-14 (`gh api` 2026-12-18); a chat app whose issues are triaged, implemented, reviewed and merged by agents, with authentication, rate limiting, deploy configuration and the factory's own rules kept human-only. No measured benefit found. Reassess: 1,000 stars, a named independent user, or a licence file plus a measured benefit | 2026-12-18 | <https://github.com/coleam00/dark-factory-experiment> |
 
 ## Sources
 
@@ -429,6 +440,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [warpdotdev/open-factory-spec][ofs] | README, `SPEC.md` header, MIT `LICENSE`, commit history, `gh api` stars (read 2026-12-14) |
 | [AI-DLC workflows repo][aidlc] | README, licence, stars, release (read 2026-12-04) |
 | [Entire: the git forge for agent-human collaboration][entire] | Vendor blog, 2026-10-26: components and what it says is live (read 2026-12-04) |
+| [Shopify/roast][roast] | README, `LICENSE`, latest release, `gh api` stars (read 2026-12-18) |
 | [Wikipedia: Software factory][wp-sf] | Historical lineages (a): Japanese industrial movement + Microsoft's 2004 methodology |
 | DOI `10.1007/978-1-4302-0181-6_4` (Crossref metadata) | "Software Factory Schema: Architecture", *Practical Software Factories in .NET* (Apress, 2006) — chapter itself paywalled |
 | [Lockheed Martin Software Factory][lockheed] | DevSecOps vendor framing (b), self-reported |
@@ -440,6 +452,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [ai-that-works ep. #71, "Software Factory Design Patterns"][aiw-2] | Four-layer architecture (compute/dev-env/harness/orchestration) |
 | [ai-that-works ep. #72, "Code Mode for Extensible Software"][aiw-3] | Agents writing code against APIs instead of tool calls |
 | [ai-that-works ep. #73, "Hands-On with Real Builders"][aiw-4] | Practitioner interviews, self-reported metrics |
+| [ai-that-works ep. #78, "Software Factory Debate"][aiw-5] | Review by risk level; replaying recorded tasks as a benchmark (README and transcript read 2026-12-18) |
 | `gh api repos/ai-that-works/ai-that-works`, 2026-09-30 | Confirms `license: null` for the ai-that-works repo |
 | [wsff.md, HumanLayer][wsff] | "Why Software Factories Fail" — dissent on lights-off automation |
 | [Stripe: Minions][minions] · [Part 2][minions2] | Unattended one-shot coding agents; weekly merged PRs (Part 1 "over a thousand", Part 2 "over 1,300"), human-reviewed; vendor claim |
@@ -458,6 +471,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [WorkOS: Project Horizon][horizon] | "Internal code factory"; human approval before merge (2026-05-06) |
 | [OpenAI: Symphony][symphony] · [`openai/symphony`][symphony-repo] | Board-driven agent orchestrator; +500% landed PRs on some teams (self-reported) |
 | [Delinea: Software Factory][delinea] · [acquisition][delinea-news] · [`strongdm/attractor`][attractor] | Validation instead of code review; StrongDM acquired by Delinea (announced 2026-03-05) |
+| [StrongDM: Software Factory][strongdm-factory] | Scenarios, satisfaction and the Digital Twin Universe, 2026-02-06 (self-reported, read 2026-12-18) |
 | [`vercel-labs/eve-software-factory-template`][eve] · [`open-inspect/background-agents`][open-inspect] | Factory template; open-source background-agent system |
 | `gh api repos/humanlayer/advanced-context-engineering-for-coding-agents/commits?path=wsff.md`, 2026-09-30 | First commit 2026-07-22 (publish date); `contents/LICENSE` 404 (no license) |
 | [Cloudflare: Astro issue triage][cf-astro] | Concrete production case; Flue and triagebot-action, published 2026-08-04 |
@@ -482,7 +496,7 @@ HumanLayer's separate approval-gate SDK),
 [CC-memory-system-analysis.md § Context Engineering Workflow (ACE-FCA)](../cc-native/context-memory/CC-memory-system-analysis.md#context-engineering-workflow-ace-fca)
 (HumanLayer/Dex's other, unrelated ACE-FCA post),
 [CC-agentic-harness-patterns-analysis.md](../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md)
-(HumanLayer's earlier approval-gate SDK and its current coding-agent workspace),
+(HumanLayer's earlier approval-gate SDK, its coding-agent workspace and the founder's shutdown statement),
 [CC-community-tooling-landscape.md § human-review](../cc-community/CC-community-tooling-landscape.md#human-review-petergyang)
 (a concrete tool for the spec-review gate: comments on the artifact go straight back to the agent).
 
@@ -496,6 +510,7 @@ HumanLayer's separate approval-gate SDK),
 [aiw-2]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-08-25-software-factory-design-patterns
 [aiw-3]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-09-01-code-mode-extensible-software
 [aiw-4]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-09-08-hands-on-software-factories
+[aiw-5]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-10-20-software-factory-debate
 [spdx]: https://spdx.github.io/spdx-spec/v3.0.1/
 [cdx]: https://cyclonedx.org/specification/overview/
 [openvex]: https://github.com/openvex/spec
@@ -531,6 +546,7 @@ HumanLayer's separate approval-gate SDK),
 [delinea]: https://delinea.com/blog/the-delinea-software-factory-building-software-with-ai
 [delinea-news]: https://delinea.com/news/delinea-acquires-strongdm-to-secure-ai-with-continuous-authorization
 [attractor]: https://github.com/strongdm/attractor
+[strongdm-factory]: https://factory.strongdm.ai/
 [eve]: https://github.com/vercel-labs/eve-software-factory-template
 [minions2]: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
 [uber-sf]: https://www.uber.com/us/en/blog/efficient-software-factory/
@@ -564,4 +580,5 @@ HumanLayer's separate approval-gate SDK),
 [asf-repo]: https://github.com/coleam00/ai-software-factory
 [aidlc]: https://github.com/awslabs/aidlc-workflows
 [entire]: https://entire.com/blog/the-git-forge-for-agent-human-collaboration
+[roast]: https://github.com/Shopify/roast
 [ofs]: https://github.com/warpdotdev/open-factory-spec
