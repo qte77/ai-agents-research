@@ -6,7 +6,7 @@ enterprise knowledge layers across the corpus. Pointers only; see [the hub index
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [knowledge-organisation-methods-landscape.md](../non-cc/knowledge-management/knowledge-organisation-methods-landscape.md) | Maps of content, folders vs tags, backlinks, Zettelkasten, PARA, Diátaxis, Obsidian, Logseq; frontmatter schemas compared | non-cc |
-| [karpathy-llm-kb-analysis.md](../non-cc/knowledge-management/karpathy-llm-kb-analysis.md) | Karpathy's LLM-maintained markdown wiki pattern and how this corpus compares | non-cc |
+| [karpathy-llm-kb-analysis.md](../non-cc/knowledge-management/karpathy-llm-kb-analysis.md) | Karpathy's LLM-maintained markdown wiki pattern and how this corpus compares; a built example from video transcripts | non-cc |
 | [open-knowledge-format-analysis.md](../non-cc/knowledge-management/open-knowledge-format-analysis.md) | OKF: agent-readable knowledge-bundle spec with a frontmatter schema | non-cc |
 | [CC-llms-txt-analysis.md](../cc-native/context-memory/CC-llms-txt-analysis.md) | llms.txt: an agent-readable site index | cc-native |
 | [CC-memory-tooling-landscape.md § Second-brain vaults](../cc-community/CC-memory-tooling-landscape.md#second-brain-vaults-llm-maintained-markdown) | Obsidian-style vaults maintained by Claude Code | cc-community |
