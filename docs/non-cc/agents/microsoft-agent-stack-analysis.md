@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-16
+updated: 2026-12-18
 status: assess
 ---
 
@@ -99,7 +99,7 @@ source. Rows marked with a read date add a fact from that page.
   for Endpoint, which lists Claude Code; the Claude Code extension for VS Code on macOS is
   preview. Discovery "is generally available on supported Windows and macOS
   devices, except for the preview scenarios identified in this section", such as Windows Subsystem
-  for Linux, per Microsoft's support matrix (ms.date 2026-11-12, read 2026-12-08)
+  for Linux, per Microsoft's support matrix (last updated 2026-12-16, read 2026-12-18)
   [defender-agent-matrix]. The GA blog of 2026-05-01 had listed Claude Code as coming
   ([Governance](microsoft-365-copilot-analysis.md#governance-agent-365-covers-agents-not-sharepoint-skills)).
 - **What it does:** one registry and one set of lifecycle actions (approve, block, delete, pin,
@@ -120,8 +120,9 @@ source. Rows marked with a read date add a fact from that page.
   "The default rule audits activity, while custom rules can block matching actions before they
   execute"; that page gives no preview or GA label (read 2026-12-08) [defender-ai]. The support
   matrix labels runtime protection for local agents on Windows as preview [defender-agent-matrix]. Inventory queries use the `AgentsInfo` table, which replaces `AIAgentsInfo`; in
-  GCC, discovery and inventory are supported but agent risk assessment is not (read 2026-12-08)
-  [defender-agent-inventory].
+  GCC, discovery and inventory are supported but agent risk assessment is not (read 2026-12-18)
+  [defender-agent-inventory]. Details:
+  [Microsoft Defender for AI agents](#microsoft-defender-for-ai-agents-read-2026-12-18).
 - **Admin policies and tools:** policy templates "bundle predefined policies and protections from
   Microsoft Entra, Purview, SharePoint Online, and Defender", but "Agent 365 policy templates
   support only new agent activation", so they do not reach agents already approved, and
@@ -519,6 +520,38 @@ them for agent-specific tests. Repository facts from `gh api` (2026-12-07), scop
 | Prowler | [`prowler-cloud/prowler`][prowler], Apache-2.0, 15,404 | 5.54.0 (2026-12-04) | A multi-cloud security platform; its provider table lists M365 with 144 checks |
 | CIPP | [`CyberDrain/CIPP`][cipp], AGPL-3.0, 119 | v11.5.0 (2026-11-30) | "a multi-tenant management portal for Microsoft Partners"; the older `KelvinTegelaar/CIPP` (1,259 stars) last released v10.7.0 (2026-07-24) |
 
+## Microsoft Defender for AI agents (read 2026-12-18)
+
+What Microsoft documents for defending agents with Defender, and what each part depends on. Nothing here
+was tested. Only local agent discovery and runtime protection carry a GA or preview label per platform, and
+the detection page is in public preview; the overview gives no labels.
+
+**Risks the overview names** [defender-ai]: compromised models and dependencies; agents with too many
+permissions or badly configured tool sign-in; unsafe actions at run time; attacks through content, including
+hidden instructions in an email that nobody has to click; and a stolen user identity that drives a trusted
+agent, so the actions look legitimate.
+
+| Part | What it does | What it depends on |
+|---|---|---|
+| Inventory and posture | Lists cloud and local agents with risk, exposure and blast-radius levels, configuration, tools and MCP servers. `N/A` as a risk level doesn't mean the agent is without risk [defender-agent-inventory] | Cloud agents need security for AI agents enabled, with the Microsoft 365 connector. Local agents are onboarded separately |
+| Real-time protection | Checks tool calls and responses against rules. The default rule only audits; blocking needs a custom rule. Both are recorded in `BehaviorInfo` [defender-ai] | Agent 365 agents that use Work IQ MCP, or customer MCP tools onboarded to Agent 365 |
+| Threat detection (public preview) | Near-real-time alerts for jailbreaks, indirect prompt injection, spread of malicious content, leaked secrets, evasion, reconnaissance of the model, and suspicious users or IP addresses [defender-detect] | Agent 365 observability data. Copilot Studio, Foundry and Agent Builder agents send it by default, others through the Agent 365 SDK. Foundry agents must be published |
+| Identity attacks | Correlates identity, authorization and resource signals to find misuse of trusted agent workflows [defender-ai] | Not stated on the overview |
+| Local agents on devices | Discovery is GA on Windows and macOS apart from marked preview rows, and preview on Linux and Windows Subsystem for Linux. Runtime protection on Windows is preview [defender-agent-matrix] | Defender for Endpoint, in active mode for runtime protection [defender-detect] |
+| AI infrastructure | Discovers models and services, scans models for malware, unsafe operators, serialization flaws and exposed secrets, and alerts on Foundry applications [defender-ai] | Threat protection for AI services, enabled separately |
+
+**Claude Code:** Defender discovers it on Windows, macOS and Linux, and for runtime protection on Windows reads its
+events through Claude Code's own hooks. The matrix warns that a supported agent isn't thereby a protected one:
+audit or block mode has to be set up on the device [defender-agent-matrix].
+
+**Hunting:** agent activity is in `CloudAppEvents`, inventory in `AgentsInfo`, rule hits in `BehaviorInfo` and
+`BehaviorEntities`, alerts in `AlertInfo` and `AlertEvidence` [defender-detect]. `AgentsInfo` keeps several
+snapshots per agent, so a query has to pick the latest one [defender-agent-inventory].
+
+**What to take from it:** check three things before counting on this. Does the agent send Agent 365
+observability data? Does a custom rule block, or does the default one only log? Is each local agent's runtime
+protection switched on? A "no" to any of them leaves a gap that the inventory alone doesn't show.
+
 ## Grounding layers
 
 "Microsoft IQ is a unified intelligence layer for enterprise AI" with four parts [microsoft-iq]:
@@ -705,6 +738,7 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [m365maps-changes]: https://m365maps.com/changes.htm
 [defender-agent-matrix]: https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix
 [defender-ai]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/defender-security-for-ai
+[defender-detect]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-detection-protection
 [defender-agent-inventory]: https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-inventory
 [a365-policy-template]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/policy-template
 [a365-tools]: https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-tools-overview
