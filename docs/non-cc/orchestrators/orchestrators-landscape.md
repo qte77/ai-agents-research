@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-16
+updated: 2026-12-18
 status: assess
 ---
 
@@ -221,6 +221,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | Name | Reason | Date | Link |
 |---|---|---|---|
 | devteam | Criterion 3: 266 stars; last push 2026-05-26, no GitHub releases, no named independent users or measured benefit in its README (`gh api` 2026-11-22); its [analysis](../../archive/non-cc/orchestrators/devteam-analysis.md) is archived (owner, 2026-11-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/agent-era/devteam> |
+| amake | Criterion 3: 8 stars, no named independent users or measured benefit found (`gh api` and README, 2026-12-18). A make-style runner for coding-agent prompts (Rust, Apache-2.0, v0.6.0 of 2026-12-15): tasks in a TOML file name a prompt, a tool and their dependencies, and one task's output feeds the next. Two cautions: for Claude Code, its auto-approve setting maps to `--dangerously-skip-permissions`, and values in the file can run shell commands when it loads, so treat someone else's file as code. Shown in a [talk at openSUSE Conference 2026](https://media.ccc.de/v/5150-amake-a-task-runner-for-your-ai-coding-tools). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-18 | <https://github.com/dottorblaster/amake> |
 
 ## Sources
 
