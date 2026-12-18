@@ -258,10 +258,10 @@ On a Mac, Claude Code can open apps, click, type and read the screen ([docs][com
 - **Requirements**: macOS 14 or later, an interactive session (not `-p`) and a claude.ai login (not Bedrock, Google Cloud's Agent Platform or Microsoft Foundry). Available on Pro, Max and Ultra; public beta on Team and Enterprise, which need v2.1.336 or later and an Owner who turns it on.
 - **Turn it on**: it is a built-in MCP server named `computer-use`, off by default. Enable it in `/mcp`, or accept the prompt when Claude asks during a task; either way macOS then asks for the Accessibility and Screen Recording permissions.
 - **Approval**: per app and per session. Terminals, IDEs, Finder and System Settings show an extra warning because they reach further than one app. Browsers and trading platforms are view only, terminals and IDEs click only, most other apps full control.
-- **While it works**: other apps are hidden and come back at the end of the turn. The terminal stays visible but is left out of the screenshots. One session holds the screen at a time, and keeps it until that session exits, not until the task ends.
+- **While it works**: other apps are hidden and come back at the end of the turn. The terminal stays visible but is left out of the screenshots. One session holds the screen at a time, and keeps it until that session exits (or crashes), not until the task ends.
 - **Stop**: `Esc` from anywhere; if Claude keeps going, `Ctrl+C` in the terminal.
-- **Safety**: it runs on the real desktop, not in the Bash sandbox. The docs say Claude checks each action and flags possible prompt injection on the screen.
-- **Compared with the Desktop app**: Desktop also runs on Windows and has the settings for denied apps and for bringing hidden apps back. The CLI uses Desktop's denied-apps list from v2.1.339 on and always brings hidden apps back.
+- **Safety**: it runs on the real desktop, not in the Bash sandbox. The docs say Claude checks each action and flags possible prompt injection on the screen. They do not mention the separate automated review that Cowork has in its "Automatically approve" mode.
+- **Compared with the Desktop app**: Desktop also runs on Windows and has the settings for denied apps and for bringing hidden apps back. On macOS 15 or later it can work in background windows, without hiding anything. The CLI uses Desktop's denied-apps list from v2.1.339 on and always brings hidden apps back.
 
 Other vendors and desktop agents: [computer-use-agents-landscape.md](../../non-cc/agents/computer-use-agents-landscape.md).
 

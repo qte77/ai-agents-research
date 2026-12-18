@@ -3,7 +3,7 @@ title: CC Cowork, Plugins & Enterprise Analysis
 source: https://claude.com/blog/cowork-plugins-across-enterprise
 purpose: Analysis of Claude's Cowork enterprise platform, plugin architecture, and connector ecosystem for potential relevance to projects using Claude Code.
 created: 2026-03-07
-updated: 2026-12-11
+updated: 2026-12-18
 status: hold
 ---
 
@@ -117,8 +117,9 @@ outside the trust boundary and can take harmful actions. Listed layers: reinforc
 content classifiers, action screening in "Automatically approve" mode (connector tools set to "Always
 allow" are not screened unless marked destructive), deletion prompts, and per-app permission for
 computer use. "Skip all approvals" runs with no checks. Computer use has no sandbox, and you
-approve apps, not single actions; only in "Automatically approve" mode does an automated check also review
-actions before they run ([computer use][cw-cu], read 2026-12-18).
+approve apps, not single actions. The article says a system scans for prompt injection during computer use; only
+in "Automatically approve" mode does an automated check also review actions before they run
+([computer use][cw-cu], read 2026-12-18).
 It also warns that scheduled tasks run unattended in the cloud, so it advises low-risk tasks first.
 
 ### Admin controls and data handling
