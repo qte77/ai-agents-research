@@ -232,6 +232,7 @@ Based on architecture:
 | Windows WebDAV | The page advises against enabling WebDAV, and against letting Claude Code reach paths such as `\\*` that may hold WebDAV folders. Enabling it may let Claude Code trigger requests to remote hosts that bypass the permission system |
 | MCP server review | Servers in a project's `.mcp.json` have their own approval prompt, separate from the trust dialog; some session types skip it. Reading a project's `.mcp.json` doesn't show every server a session can load: other scopes, claude.ai connectors and plugins add servers too. Organizations restrict them with [managed MCP](../configuration/CC-managed-settings-fleet-analysis.md) |
 | Settings changes | `ConfigChange` hooks can audit or block settings changes during a session |
+| Cloud sessions | The page says all operations in cloud sessions are logged for compliance and audit, and that session machines are reclaimed after a period of inactivity |
 | Reporting a vulnerability | Privately, through the HackerOne form linked on the page, with steps to reproduce; give Anthropic time to fix it before making it public |
 
 ([source][cc-security], read 2026-12-18)
