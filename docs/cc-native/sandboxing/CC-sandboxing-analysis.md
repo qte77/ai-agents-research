@@ -225,11 +225,14 @@ Based on architecture:
 | Trust verification | In an interactive session, a workspace trust dialog appears for untrusted folders (no trust prompt in a `-p` session). Started directly in the home directory, trust lasts for that session only and no setting saves it; start in a project folder instead |
 | Command injection detection | In Manual mode, Claude Code asks before running a Bash command it can't fully analyze; an allow rule for part of a command doesn't skip that prompt, and sandboxed commands in auto-allow mode can run without it |
 | Fail-closed matching | In Manual mode, unmatched commands require approval by default |
+| Working directory boundary | In Manual mode, the file tools ask before they read or write outside the start folder and its subfolders (some of Claude Code's own files, such as auto memory, are exempt). It is a prompt, not an operating system limit: an approved Bash command can still write anywhere the user account can, which is the gap the sandbox closes |
+| Accept Edits mode | Approves file edits and a fixed set of file commands (`mkdir`, `touch`, `rm`, `mv`, `cp`, `sed` and similar) without asking, for paths in the working directory. Locally, other Bash commands that aren't read-only and paths outside it still prompt |
+| Network requests | In Manual mode, most tools that make network requests ask first by default |
 | Credential storage | API keys/tokens stored in the macOS Keychain when available; on Linux in a file with mode 0600, on Windows in a file that inherits the access controls of the user profile directory |
-| Windows WebDAV | The page advises against enabling WebDAV, or letting Claude Code reach `\\*` paths that may hold WebDAV folders: either can trigger requests to remote hosts that bypass the permission system |
-| MCP server review | Reading a project's `.mcp.json` doesn't show every server a session can load: other scopes, claude.ai connectors and plugins add servers too. Organizations restrict them with [managed MCP](../configuration/CC-managed-settings-fleet-analysis.md) |
+| Windows WebDAV | The page advises against enabling WebDAV, and against letting Claude Code reach paths such as `\\*` that may hold WebDAV folders. Enabling it may let Claude Code trigger requests to remote hosts that bypass the permission system |
+| MCP server review | Servers in a project's `.mcp.json` have their own approval prompt, separate from the trust dialog; some session types skip it. Reading a project's `.mcp.json` doesn't show every server a session can load: other scopes, claude.ai connectors and plugins add servers too. Organizations restrict them with [managed MCP](../configuration/CC-managed-settings-fleet-analysis.md) |
 | Settings changes | `ConfigChange` hooks can audit or block settings changes during a session |
-| Reporting a vulnerability | Privately, through the HackerOne form linked on the page, with steps to reproduce; not in a public issue |
+| Reporting a vulnerability | Privately, through the HackerOne form linked on the page, with steps to reproduce; give Anthropic time to fix it before making it public |
 
 ([source][cc-security], read 2026-12-18)
 
