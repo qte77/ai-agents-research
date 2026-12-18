@@ -3,7 +3,7 @@ title: Trend signals, security landscape synthesis and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-06
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 Tracking issue: #1071 (kept from plan 0022). Successor to
@@ -101,7 +101,9 @@ where agents hire people, and a later batch of decision models. N340 to N344 fol
 2026-12-17: the link check was narrowed to changed files (#1505) and the failing links cleaned up (#1506). N339
 shipped and raised N345 (NVIDIA's decision model) and N346 (the changed index behind it), which shipped the
 same day. v0.41.0 was released, and N347 (entries for five more model families) followed. The owner then had the
-copied Artificial Analysis scores cut to a few credited findings (N348). Next free ID: N349.
+copied Artificial Analysis scores cut to a few credited findings (N348).
+2026-12-18: the owner asked for three short talks to be transcribed for #1415. The workflow and each platform's
+terms shipped as N349; what the talks add to the docs is N350. Next free ID: N351.
 
 **Next:** no agent row is ready. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
@@ -176,6 +178,8 @@ or on data; their defaults are in
 | N346 | `docs/non-cc/reference/system-1-decision-models-landscape.md` | <https://artificialanalysis.ai/methodology/decision-index> | Shipped |
 | N347 | `docs/non-cc/reference/system-1-decision-models-landscape.md` | Each vendor's announcement, docs and model cards | Shipped |
 | N348 | `docs/non-cc/reference/system-1-decision-models-landscape.md`, `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md` | <https://artificialanalysis.ai/terms-of-use> | Shipped |
+| N349 | `CONTRIBUTING.md` | Each platform's terms page, linked in the table there | Shipped |
+| N350 | `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md`, `docs/non-cc/orchestrators/orchestrators-landscape.md` | The three talk pages on media.ccc.de, plus slides, posts and repositories | Open |
 | N340 | `docs/cc-native/configuration/`, `docs/cc-native/sandboxing/`; `docs/non-cc/coding-agents/coding-agents-comparison-landscape.md` | <https://code.claude.com/docs/en/hooks>; each agent's docs or source at a release tag | Shipped |
 | N341 | `docs/non-cc/reference/ai-trend-signals-landscape.md` | <https://info.arxiv.org/help/api/user-manual.html> | Shipped |
 | N342 | `docs/cc-native/` | <https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md>; the docs page for each change | Shipped |
@@ -386,6 +390,8 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N346~~ | ~~Replace the Artificial Analysis Decision Index section: its version 1.0 table can't be compared with version 2.1, found while working on N345. Done when the section describes version 2.1 and no other passage relies on version 1.0 scores without saying so~~ | agent | Shipped 2026-12-17 in this PR |
 | ~~N347~~ | ~~Give Koa Decisions, Gemini Decision, SubQ Snap, Solon and Base Labs' models their own entries, and recheck which models in this corpus are missing from the Artificial Analysis index (owner 2026-12-17). Done when each has a first-party entry with its licence, limits and whose numbers are quoted~~ | agent | Shipped 2026-12-17 in this PR. Side finding: Artificial Analysis's terms forbid scripted access, and its decision API needs a paid plan, so a scheduled check of the index waits on the owner |
 | ~~N348~~ | ~~Cut the copied Artificial Analysis scores to a few credited findings (owner 2026-12-17): the table from N346 was collected by script before their terms were read, and it broke this corpus's own rule of 2026-11-12. Done when no doc holds a table or list of their scores and the written rule matches~~ | agent | Shipped 2026-12-17 in this PR. Released changelog entries and the git history are unchanged |
+| ~~N349~~ | ~~Write up how to transcribe a talk that has no captions, with each platform's terms read (#1415). Done when CONTRIBUTING names the tools, the check on names and numbers, and which platforms allow a scripted download~~ | agent | Shipped 2026-12-18 in this PR. YouTube, LinkedIn, Vimeo, X and Apple Podcasts don't allow it, so #1415's "done when" needs the owner's decision |
+| N350 | Fold in what three openly licensed talks add (owner 2026-12-17): Hackbots under control, amake, and the Y Combinator agent tests. Done when each is placed or dropped with a reason, checked against a written source | agent | One PR after N349 |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the GitHub App token (decided 2026-12-13 over `SYNC_PAT`; the workflow change, paperverse#202, merged 2026-12-14; the owner deferred the App setup on 2026-12-14 and again on 2026-12-15, and merges the weekly sync PR by hand until then) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
