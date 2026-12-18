@@ -3,7 +3,7 @@ title: CC GitHub Actions — claude-code-action & Claude GitHub App
 source: https://code.claude.com/docs/en/github-actions
 purpose: Evaluate Claude Code GitHub Actions for PR automation, code review, issue triage, and scheduled workflows — setup, capabilities, limitations, and cost.
 created: 2026-03-12
-updated: 2026-12-11
+updated: 2026-12-18
 status: research
 ---
 
@@ -518,6 +518,19 @@ Organizations can switch both off through `skillOverrides` or an environment var
 PR Steward, and a pull request carrying a PR Steward label ends a local watch ([command page][cs-ship-cmd]).
 Both read the same `.claude/skills/steward/SKILL.md` ([pull requests][cs-steward-pr]).
 
+### Auto-fix: a cloud session that watches one pull request
+
+Documented on the [cloud sessions page][cs-autofix] (read 2026-12-18). It needs the Claude GitHub App on the repository.
+
+- **Turning it on:** the **Auto-fix** toggle of a pull request made in a cloud session, `/autofix-pr` on the pull request's branch (needs
+  `gh`; starts a cloud session and takes an optional instruction such as "only fix lint errors"), the mobile app, or a pull
+  request URL pasted into a session.
+- **What it does:** on a failed check or a review comment Claude pushes the fix when it is clear and asks when a comment is
+  ambiguous or touches the architecture. GitHub sends no event when the base branch moves and causes a conflict, so ask for a rebase.
+- **Watch out:** replies appear under your own username, marked as from Claude Code, and can set off automation that listens
+  for comments, such as Atlantis or Terraform Cloud. The page suggests leaving auto-fix off where a comment can deploy.
+- **With PR Steward:** the toggle is unavailable in a repository where PR Steward works on your pull requests.
+
 ### Code Review: where the newer pages differ from the table above
 
 Read 2026-12-11 on [setup][cs-cr-setup], [costs][cs-cr-costs], [customization][cs-cr-custom] and
@@ -654,6 +667,7 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 [cs-steward-sec]: https://code.claude.com/docs/en/pr-steward-security
 [cs-steward-pr]: https://code.claude.com/docs/en/pr-steward-pull-requests
 [cs-ship-cmd]: https://code.claude.com/docs/en/ship-command
+[cs-autofix]: https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests
 [cs-cr]: https://code.claude.com/docs/en/code-review
 [cs-cr-trouble]: https://code.claude.com/docs/en/code-review-troubleshooting
 [cs-ghes]: https://code.claude.com/docs/en/github-enterprise-server

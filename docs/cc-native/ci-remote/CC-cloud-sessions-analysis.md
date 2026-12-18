@@ -3,7 +3,7 @@ title: CC Cloud Sessions (Claude Code on the Web) Analysis
 source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: Analysis of Claude Code cloud execution for parallel baseline collection, remote task offloading, and CI-like autonomous runs.
 created: 2026-03-07
-updated: 2026-12-16
+updated: 2026-12-18
 status: assess
 ---
 
@@ -104,9 +104,11 @@ npm install
 pip install -r requirements.txt
 ```
 
-- **Setup scripts**: Run only when no cached environment snapshot exists — the first session in an environment, after editing the setup script or allowed network hosts, or after the ~7-day cache expires (never on resume). Non-zero exit = session fails ([source][cc-cloud])
+- **Setup scripts**: Run only when no cached environment snapshot exists — the first session in an environment, after editing the setup script or allowed network hosts, or after the ~7-day cache expires (never on resume). The snapshot is kept only if the script finishes in roughly five minutes. After a non-zero exit the session fails to start, or starts without whatever did not install ([source][cc-cloud-env], read 2026-12-18)
 - **SessionStart hooks**: Run on every session start (local + cloud). Use `CLAUDE_CODE_REMOTE` env var to scope ([source][cc-hooks])
-- **Environment variables**: Configured in UI as `.env` format key-value pairs ([source][cc-cloud])
+- **Environment variables**: Configured in UI as `.env` format key-value pairs ([source][cc-cloud]). Anyone who uses the environment can read them and the setup script, so keep secrets out of both ([source][cc-cloud-env])
+- **Network secrets**: a key stored outside the VM. Anthropic's agent proxy adds it to requests for the hosts you list, so Claude can use an API without seeing the key. Pro, Max, Ultra, Team and Enterprise plans, Anthropic-hosted environments only, and not with customer-managed encryption keys. The proxy never adds it to requests to GitHub, the Anthropic API or the public package registries ([source][cc-cloud-env], read 2026-12-18)
+- **What comes along**: in a session with one repository, the repository's hooks and its `deny` and `ask` rules apply; its `allow` rules don't in an Anthropic-hosted environment, and nothing from your own `~/.claude/` does. Cloud threads in a project load neither hooks nor permission rules ([source][cc-cloud-env]; [Projects](../configuration/CC-cli-reference.md#projects))
 - **`/remote-env`**: Selects the default remote environment for cloud sessions started with `--cloud` (or `--remote`); add, edit, and archive environments — including their setup scripts, network policy, and environment variables — from the web interface, not via this command. Was undocumented in CC 2.1.87; documented on the [Claude Code on the web page][cc-cloud], not the commands reference
 
 ### Network Access Levels
@@ -114,8 +116,10 @@ pip install -r requirements.txt
 | Level | Behavior |
 | ----- | -------- |
 | Limited (default) | The default allowlist (while "Allow package managers" is checked; GitHub, npm, PyPI, Docker, cloud providers, etc.) plus any domains you list; formerly "Trusted", and saved "Trusted"/"Custom" environments open as Limited (Full if the list had a bare `*`) |
-| None | No outbound network access through the session's network; the Anthropic API, the GitHub proxy and enabled MCP connectors stay reachable |
+| None | No outbound network access through the session's network; the Anthropic API, the GitHub proxy, enabled MCP connectors and the hosts listed on network secrets stay reachable |
 | Full | Any domain |
+
+For private code, Anthropic's [best-practices post][cc-rethink] (2026-12-16) advises Limited with "Allow package managers" switched off.
 
 ### Security Model
 
@@ -193,6 +197,8 @@ ephemeral vs stateful, checkpoint/restore), see
 ## References
 
 - [CC Cloud Sessions docs][cc-cloud]
+- [CC Cloud Environments docs][cc-cloud-env] (setup scripts, network secrets, what carries over; read 2026-12-18)
+- [Rethinking Claude Code best practices][cc-rethink] (Anthropic, 2026-12-16)
 - [CC Self-Hosted Environments docs][cc-self-hosted] — plus the [quickstart][cc-sh-quick] and [reference][cc-sh-ref] (read 2026-12-11)
 - [CC Remote Control docs][cc-rc]
 - [CC Hooks docs][cc-hooks]
@@ -200,6 +206,8 @@ ephemeral vs stateful, checkpoint/restore), see
 - [Agent Substrate Rubric][rubric]
 
 [cc-cloud]: https://code.claude.com/docs/en/claude-code-on-the-web
+[cc-cloud-env]: https://code.claude.com/docs/en/cloud-environments
+[cc-rethink]: https://claude.dev/blog/rethinking-claude-code-best-practices/
 [cc-self-hosted]: https://code.claude.com/docs/en/self-hosted-environments
 [cc-sh-quick]: https://code.claude.com/docs/en/self-hosted-environments-quickstart
 [cc-sh-ref]: https://code.claude.com/docs/en/self-hosted-environments-reference
