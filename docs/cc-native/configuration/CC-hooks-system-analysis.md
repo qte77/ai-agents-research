@@ -125,11 +125,12 @@ and the env var. Goal loops built on this: [CC-goal-analysis.md](../sessions/CC-
 
 **Exit codes that let a failed check through** ([hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-18):
 
-- **Exit 2 is the only exit code that blocks.** Many test runners exit 1 on failure, which counts as a broken hook: the user gets a notice and the turn ends.
-  A check script has to turn every failure into exit 2 and send the output to stderr.
+- **Without JSON on stdout, exit 2 is the only code that blocks**, and only on events that can block (`WorktreeCreate` fails on any non-zero code). Many test
+  runners exit 1 on failure, which counts as a broken hook: on `Stop` the turn ends, on `PreToolUse` the call goes ahead. A check script has to turn
+  every failure into exit 2 and send the output to stderr.
 - **Missing-script guess.** On `Stop`, `SubagentStop`, `TaskCompleted`, `TeammateIdle` and a plugin's `UserPromptSubmit`, exit 2 does
-  not block when stdout is empty and stderr contains `No such file` or `can't open`, because Claude Code takes the script to be
-  missing. Test output can contain those words too. Print something to stdout, or print `"decision": "block"` JSON with a `reason` and exit 0.
+  not count as a block when stdout is empty and stderr contains `No such file` or `can't open` in any letter case, because Claude Code takes the script to be
+  missing. Test output can contain those words too. The documented way out is to print `"decision": "block"` JSON with a `reason` on stdout and exit 0.
 - **`onFailure: "block"` does not help here.** The setting (v2.1.295+; `mcp_tool` hooks v2.1.328+) blocks the action when a `command`, `http`
   or `mcp_tool` hook crashes, times out or can't start. It has no effect on `Stop`, `SubagentStop`, `TaskCompleted` and
   `TeammateIdle`, or on background hooks. For `PreToolUse` policy hooks it closes a real gap: by default a hook that fails lets

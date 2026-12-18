@@ -520,7 +520,7 @@ Both read the same `.claude/skills/steward/SKILL.md` ([pull requests][cs-steward
 
 ### Auto-fix: a cloud session that watches one pull request
 
-Documented on the [cloud sessions page][cs-autofix] (read 2026-12-18). It needs the Claude GitHub App on the repository.
+Documented on the [cloud sessions page][cs-autofix] (read 2026-12-18). It needs the Claude GitHub App on the repository; installing the app enables the feature there.
 
 - **Turning it on:** the **Auto-fix** toggle of a pull request made in a cloud session, `/autofix-pr` on the pull request's branch (needs
   `gh`; starts a cloud session and takes an optional instruction such as "only fix lint errors"), the mobile app, or a pull

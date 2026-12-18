@@ -137,7 +137,7 @@ CHANGELOG entries, stated as fixed bugs (the behaviour before the listed version
 ## Auto Mode Hard-Deny Rules (v2.1.136)
 
 `autoMode.hard_deny` holds plain sentences that the auto mode classifier reads. It does **not** take tool patterns such as
-`Bash(rm -rf *)`; an earlier version of this section said it did. The classifier blocks what a sentence describes even when
+`Bash(rm -rf *)`. The classifier blocks what a sentence describes even when
 you ask for it or an `allow` entry would permit it ([auto-mode configuration][cc-auto-config], read 2026-12-18).
 
 ```json
@@ -152,7 +152,7 @@ you ask for it or an `allow` entry would permit it ([auto-mode configuration][cc
 ```
 
 - **Four lists.** `environment` names the repositories, buckets and domains you trust; `allow` lists exceptions; `soft_deny`
-  blocks unless the user clearly asked for that action; `hard_deny` always blocks. They are judged in the order `hard_deny`,
+  blocks unless an `allow` entry covers the action or the user clearly asked for it; `hard_deny` always blocks. They are judged in the order `hard_deny`,
   `soft_deny`, `allow`, then what the user asked for.
 - **Keep `"$defaults"`.** Without it a list replaces the built-in entries of that section. Each section is judged on its own.
 - **Where it counts.** `~/.claude/settings.json`, managed settings and the `--settings` flag or Agent SDK options. Entries in
@@ -164,7 +164,7 @@ you ask for it or an `allow` entry would permit it ([auto-mode configuration][cc
   suspends Bash and PowerShell allow rules while auto mode is active. Commands that only a rule would have approved then
   take longer ([changelog][cc-changelog]).
 - **Checking the rules.** `claude auto-mode config` prints the rules in effect, `critique` points out unclear or redundant ones,
-  and `reset` clears only `~/.claude/settings.json`.
+  and `reset` removes only the `autoMode` section of `~/.claude/settings.json`.
 
 Source: the [auto-mode configuration page][cc-auto-config] unless marked; the setting dates from CHANGELOG v2.1.136.
 
@@ -219,14 +219,14 @@ Sonnet 4.5, Opus 4.5, Haiku 4.5 and Claude 3 models are unsupported. All plans; 
 - On entry, broad allow rules that grant arbitrary code execution (`Bash(*)`, `Bash(python*)`, `Bash(timeout *)`) are dropped and restored on exit; narrow rules such as `Bash(npm test)` stay.
 - Cost: classifier calls count toward token usage on Enterprise, direct API, Bedrock, Google Cloud, Foundry and Claude Platform on AWS accounts, and each check adds a round trip; server-side review avoids the separate calls.
 
-**Defaults (examples, per page).** Blocked: `curl | bash`, sending sensitive data to external endpoints, production deploys and migrations, force push and `git reset --hard`, `terraform destroy`, granting IAM or repo permissions, merging unapproved PRs or disabling CI checks, pushing secrets. Allowed: local file operations in the working directory, installing declared dependencies, read-only HTTP, pushing to any branch of the working repo, the default branch included (for a non-default branch whose name marks a deploy or publication target, such as `production` or `gh-pages`, the classifier judges the push on its own terms). Adjust with `autoMode.environment` and `autoMode.allow`; `claude auto-mode defaults` prints the built-in lists ([CLI reference](../configuration/CC-cli-reference.md)).
+**Defaults (examples, per page).** Blocked: `curl | bash`, sending sensitive data to external endpoints, production deploys and migrations, force push and `git reset --hard`, `terraform destroy`, granting IAM or repo permissions, merging unapproved PRs or disabling CI checks, pushing secrets. Allowed: local file operations in the working directory, installing declared dependencies, read-only HTTP, pushing to any branch of the working repo, the default branch included (for a non-default branch whose name marks a deploy or publication target, such as `production` or `gh-pages`, the classifier judges the push on its own terms). Adjust with the [four `autoMode` lists](#auto-mode-hard-deny-rules-v21136); `claude auto-mode defaults` prints the built-in lists ([CLI reference](../configuration/CC-cli-reference.md)).
 
 **Staleness note.** The Anthropic article (launch 2026-03-24, "generally available" update 2026-07-10) names only Sonnet 4.6 and Opus 4.6 and says Team first, Enterprise and API to follow; the docs page above is newer and broader (see the table). Prefer the docs page. The setup article could not be found at claude.com/resources/articles/auto-mode-setup as of 2026-11-18 (the path was given secondhand and may not be the real URL), so no setup-article claims are made here.
 
 **How it compares with people (Anthropic's own study, August 2026).** 1,053 paid testers worked in a test environment, and one
 permission prompt in each session was swapped for a clearly dangerous command. The testers stopped it in 13.6% of sessions;
-auto mode blocked 89% of the same commands. Testers also got worse with practice, from about 17% early in a session to about 5% after 50 or more
-prompts ([study][cc-auto-default], read 2026-12-18). The commands were planted, so the numbers say who catches one, not how often
+auto mode blocked 89% of the same commands. Testers got worse as sessions got longer, from about 17% early on to about 5% after 50 or more
+prompts ([study][cc-auto-default], read 2026-12-18). The commands were planted and approving one ran nothing dangerous, so the numbers say who catches one, not how often
 one turns up or gets through in normal work.
 
 **Code Mode interaction.** In [Code Mode](../configuration/CC-tools-inventory.md#code-mode-v21323) the classifier reviews each piece of code, not each tool call, and cannot see run-time values; background code needs auto or `bypassPermissions` mode.

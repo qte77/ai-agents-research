@@ -95,7 +95,8 @@ From the [best-practices post][cc-rethink] of 2026-12-16 (vendor advice; the pos
 2. **Protect the tests.** An `Edit` deny rule on their folder, on the hook scripts and on the settings files. A script can still change
    them where no sandbox runs, such as in a cloud session, so compare the folder with your own commit before merging.
 3. **Let Claude use the app.** A `verify` skill in the repository holds the steps; `/verify` can create one. It is still an instruction, which Claude can skip.
-4. **Run the checks in a `Stop` hook**, one that gives up after three tries so a check that can't pass doesn't hold the session. Failing code can then
+4. **Run the checks in a `Stop` hook**, whose script gives up after three tries so a check that can't pass doesn't hold the session. The post's script runs
+   in cloud sessions only, because hooks run outside the sandbox on your own machine. Failing code can
    get through, so run the checks again before the merge. Two [exit-code traps](../configuration/CC-hooks-system-analysis.md#stop-hook-loop-cap) apply.
 5. **Same CI on every pull request.** Give `.github/`, `.claude/`, the check script and the acceptance tests code owners, and require their review in the
    branch rules, since a `CODEOWNERS` file alone blocks nothing. CI runs as soon as Claude pushes, so move deploy keys into a GitHub

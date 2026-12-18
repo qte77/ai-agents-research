@@ -104,7 +104,7 @@ npm install
 pip install -r requirements.txt
 ```
 
-- **Setup scripts**: Run only when no cached environment snapshot exists — the first session in an environment, after editing the setup script or allowed network hosts, or after the ~7-day cache expires (never on resume). The snapshot is kept only if the script finishes in roughly five minutes. After a non-zero exit the session fails to start, or starts without whatever did not install ([source][cc-cloud-env], read 2026-12-18)
+- **Setup scripts**: Run only when no cached environment snapshot exists — the first session in an environment, after editing the setup script or allowed network hosts, or after the cache expires, roughly two days (never on resume). The snapshot is kept only if the script finishes in roughly five minutes. After a non-zero exit the session fails to start, or starts without whatever did not install ([source][cc-cloud-env], read 2026-12-18)
 - **SessionStart hooks**: Run on every session start (local + cloud). Use `CLAUDE_CODE_REMOTE` env var to scope ([source][cc-hooks])
 - **Environment variables**: Configured in UI as `.env` format key-value pairs ([source][cc-cloud]). Anyone who uses the environment can read them and the setup script, so keep secrets out of both ([source][cc-cloud-env])
 - **Network secrets**: a key stored outside the VM. Anthropic's agent proxy adds it to requests for the hosts you list, so Claude can use an API without seeing the key. Pro, Max, Ultra, Team and Enterprise plans, Anthropic-hosted environments only, and not with customer-managed encryption keys. The proxy never adds it to requests to GitHub, the Anthropic API or the public package registries ([source][cc-cloud-env], read 2026-12-18)

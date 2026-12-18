@@ -154,15 +154,16 @@ still says the Bash sandbox is not a security boundary ([sandbox reference][cc-s
 | | What |
 | --- | --- |
 | Hidden by default | `~/.ssh` (except `known_hosts`, `allowed_signers` and up to 100 `*.pub` files), `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.okta`, `~/.vault-token`, the Terraform credentials files, `~/.gnupg`, Claude Code's own sign-in token files |
-| Still readable | Logins of npm, the GitHub CLI, Git over HTTPS, Docker and Kubernetes; environment variables; the macOS Keychain; API keys in `~/.claude.json`; most other files in the home folder |
+| Still readable | Logins of npm, the GitHub CLI, Git over HTTPS, Docker and Kubernetes; environment variables; the macOS Keychain; on WSL2, the Windows profile; API keys in `~/.claude.json`; most other files in the home folder |
 | Not covered at all | Claude's `Read` tool, commands retried outside the sandbox, hooks and MCP servers |
 | When the list does not apply | Filesystem isolation switched off; on Linux and WSL2, `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` set; some Claude Desktop sessions |
+| When one location opens again | Claude Code started inside it, or write access granted to it (`filesystem.allowWrite`, `--add-dir`); on Linux and WSL2, a location created or replaced after the command started |
 
 - **Hide more.** `sandbox.credentials.files` and `sandbox.credentials.envVars` take one entry per file or variable, with mode `deny` (hidden or
-  removed) or `mask` (a placeholder that the sandbox proxy swaps for the real value on outbound requests). No environment
+  removed) or `mask` (a placeholder that the sandbox proxy swaps for the real value on outbound requests; for HTTPS this needs `sandbox.network.tlsTerminate`). No environment
   variable is protected until you list it. `mask` entries in a project's settings files are ignored
   ([settings reference][cc-sandbox-settings]).
-- **Show again.** Add the exact path to `sandbox.filesystem.allowRead`, or turn off the whole list with
+- **Show again.** In your user settings, add the exact path to `sandbox.filesystem.allowRead`, or turn off the whole list with
   `sandbox.credentials.preset: "none"`.
 - **Pair it with `Read` deny rules.** They stop the `Read` tool, and with the sandbox on the operating system applies them to
   sandboxed commands as well ([what deny rules miss](CC-permissions-bypass-analysis.md#what-deny-rules-miss-read-2026-12-18)).
