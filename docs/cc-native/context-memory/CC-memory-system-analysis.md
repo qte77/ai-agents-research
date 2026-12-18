@@ -151,7 +151,11 @@ advice, no measurements):
 - **Let hooks maintain the setup.** A stop hook can propose CLAUDE.md updates while the session is fresh; a start hook can load the
   context of the team that owns the module.
 - **Prune with each model.** Review the configuration every three to six months, and when results level off after a model release.
-  Rules written for an older model can hold a newer one back.
+  Rules written for an older model can hold a newer one back. Anthropic's [best-practices post][cc-rethink] (2026-12-16) says what to cut:
+  descriptions of folders and code Claude can read for itself, "think hard" lines, emphasis in capitals, step lists, fixes for mistakes older
+  models made, and anything a linter or hook checks. Keep what the code can't show, with the reason. A rule that must never be broken
+  belongs in a deny rule, a hook or a CI check, because "never" in CLAUDE.md is still up to the model.
+  `/doctor prompt-audit` does this review ([CLI reference](../configuration/CC-cli-reference.md)).
 - **Name one owner** for settings, permissions, plugins and CLAUDE.md conventions, and begin with approved skills, required code
   review and limited access.
 
@@ -541,6 +545,7 @@ The mod mechanism itself (function hooks) is scored separately in [CC-mods-funct
 
 [cc-mem]: https://code.claude.com/docs/en/memory
 [cc-large]: https://claude.com/resources/articles/how-claude-code-works-in-large-codebases-best-practices-and-where-to-start
+[cc-rethink]: https://claude.dev/blog/rethinking-claude-code-best-practices/
 [changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [cc-skills]: https://code.claude.com/docs/en/skills
 [cc-settings]: https://code.claude.com/docs/en/settings

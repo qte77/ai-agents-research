@@ -76,11 +76,11 @@ the default dev setup — must be run separately.
 > **Note**: This section reflects the doc's original 2026-03 snapshot. Several
 > additive sandbox settings have shipped since and are not yet covered here,
 > including `sandbox.filesystem.disabled` (v2.1.216+),
-> `sandbox.credentials.files`/`envVars` (v2.1.187+), `envVars` `mode: mask` plus
 > `sandbox.network.tlsTerminate` (v2.1.199+), per-session host-approval
 > persistence (v2.1.191+), a plan-mode ask-rule behavior change (v2.1.212+), and
-> `allowAppleEvents`, `allowManagedReadPathsOnly`, `network.deniedDomains`,
-> `filesystem.allowRead` ([source][cc-sandboxing]).
+> `allowAppleEvents`, `allowManagedReadPathsOnly` and `network.deniedDomains`
+> ([source][cc-sandboxing]). Credential settings are covered
+> [below](#what-sandboxed-commands-can-still-read-read-2026-12-18).
 
 ### Core Settings
 
@@ -89,7 +89,8 @@ the default dev setup — must be run separately.
 | `sandbox.enabled` | Enable bash sandboxing | `false` |
 | `sandbox.autoAllowBashIfSandboxed` | Auto-approve sandboxed bash commands | `false` (CHANGELOG files the change under v2.1.325; the settings reference says "Before v2.1.324, the default was `true`") |
 | `sandbox.excludedCommands` | Commands that bypass sandbox entirely | — |
-| `sandbox.allowUnsandboxedCommands` | Allow `dangerouslyDisableSandbox` escape hatch | `true` |
+| `sandbox.allowUnsandboxedCommands` | Allow `dangerouslyDisableSandbox` escape hatch; `false` stops Claude from retrying a command outside the sandbox | `true` |
+| `sandbox.failIfUnavailable` | Exit with an error at startup when the sandbox can't start; [hosted sessions](#changes-in-v21321325) start anyway | `false` |
 
 ([source][cc-sandbox-settings])
 
@@ -101,7 +102,7 @@ the default dev setup — must be run separately.
 | `sandbox.filesystem.denyWrite` | Paths blocked from writing |
 | `sandbox.filesystem.denyRead` | Paths blocked from reading |
 
-**Defaults**: Write access to the working directory, directories added with `--add-dir` or `permissions.additionalDirectories`, and the per-user temp directory that `$TMPDIR` points to. Reads: access to the entire computer except certain denied directories; this default still allows reading credential files. With `permissions.blockReadsOutsideWorkingDirectories` on, sandboxed commands also lose read access outside the working directory ([source][cc-sandboxing], checked 2026-11-26).
+**Defaults**: Write access to the working directory, directories added with `--add-dir` or `permissions.additionalDirectories`, and the per-user temp directory that `$TMPDIR` points to. Reads: access to the entire computer except certain denied directories; since v2.1.341 those include common credential locations ([details below](#what-sandboxed-commands-can-still-read-read-2026-12-18)). With `permissions.blockReadsOutsideWorkingDirectories` on, sandboxed commands also lose read access outside the working directory ([source][cc-sandboxing], checked 2026-11-26).
 
 ### Network
 
@@ -144,6 +145,31 @@ absolute and `/path` for project-relative ([source][cc-sandboxing]).
 
 When `allowWrite`, `denyWrite`, or `denyRead` are defined in multiple settings
 scopes (managed, user, project, local), arrays combine across files rather than replace ([source][cc-sandbox-settings]). "Concatenate + deduplicate" and "no scope can remove another scope's entries" are unverified: `allowWrite` also takes paths from `Edit(...)` allow rules and omits repository-settings entries while `permissions.blockReadsOutsideWorkingDirectories` is on, and `denyRead` also takes paths from `Read(...)` deny rules (checked 2026-11-26).
+
+### What Sandboxed Commands Can Still Read (read 2026-12-18)
+
+On macOS, Linux and WSL2, Claude Code v2.1.341+ hides common credential locations from sandboxed commands by default. The vendor
+still says the Bash sandbox is not a security boundary ([sandbox reference][cc-sandbox-ref]).
+
+| | What |
+| --- | --- |
+| Hidden by default | `~/.ssh` (except `known_hosts`, `allowed_signers` and up to 100 `*.pub` files), `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.okta`, `~/.vault-token`, the Terraform credentials files, `~/.gnupg`, Claude Code's own sign-in token files |
+| Still readable | Logins of npm, the GitHub CLI, Git over HTTPS, Docker and Kubernetes; environment variables; the macOS Keychain; on WSL2, the Windows profile; API keys in `~/.claude.json`; most other files in the home folder |
+| Not covered at all | Claude's `Read` tool, commands retried outside the sandbox, hooks and MCP servers |
+| When the list does not apply | Filesystem isolation switched off; on Linux and WSL2, `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` set; some Claude Desktop sessions |
+| When one location opens again | Claude Code started inside it, or write access granted to it (`filesystem.allowWrite`, `--add-dir`); on Linux and WSL2, a location created or replaced after the command started |
+
+- **Hide more.** `sandbox.credentials.files` and `sandbox.credentials.envVars` take one entry per file or variable, with mode `deny` (hidden or
+  removed) or `mask` (a placeholder that the sandbox proxy swaps for the real value on outbound requests; for HTTPS this needs `sandbox.network.tlsTerminate`). No environment
+  variable is protected until you list it. `mask` entries in a project's settings files are ignored
+  ([settings reference][cc-sandbox-settings]).
+- **Show again.** In your user settings, add the exact path to `sandbox.filesystem.allowRead`, or turn off the whole list with
+  `sandbox.credentials.preset: "none"`.
+- **Pair it with `Read` deny rules.** They stop the `Read` tool, and with the sandbox on the operating system applies them to
+  sandboxed commands as well ([what deny rules miss](CC-permissions-bypass-analysis.md#what-deny-rules-miss-read-2026-12-18)).
+- **Check a cloned repository first.** Anthropic's [best-practices post][cc-rethink] (2026-12-16) warns that a repository's
+  `.claude/settings.json` can loosen these settings or turn the sandbox off.
+- **Keep the test runner out of `excludedCommands`** (same post): commands on that list run without the sandbox.
 
 ## How It Works
 
@@ -309,6 +335,8 @@ bubblewrap/Seatbelt enforcement, see
 
 [cc-sandboxing]: https://code.claude.com/docs/en/sandboxing
 [cc-sandbox-settings]: https://code.claude.com/docs/en/settings-reference
+[cc-sandbox-ref]: https://code.claude.com/docs/en/sandbox-reference
+[cc-rethink]: https://claude.dev/blog/rethinking-claude-code-best-practices/
 [cc-security]: https://code.claude.com/docs/en/security
 [sandbox-runtime]: https://github.com/anthropics/sandbox-runtime
 [cc-changelog-2]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md

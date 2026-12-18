@@ -3,7 +3,7 @@ title: CC Hooks System Analysis
 source: https://code.claude.com/docs/en/hooks
 purpose: Analysis of Claude Code hooks system for automation, quality gates, and headless CC workflow integration.
 created: 2026-03-07
-updated: 2026-12-16
+updated: 2026-12-18
 status: adopt
 ---
 
@@ -123,6 +123,19 @@ fired: Claude Code reports "A hook blocked the turn from ending 9 consecutive ti
 ending turn", that is, the ninth block after eight continuations, and points to `stop_hook_active`
 and the env var. Goal loops built on this: [CC-goal-analysis.md](../sessions/CC-goal-analysis.md).
 
+**Exit codes that let a failed check through** ([hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-18):
+
+- **Without JSON on stdout, exit 2 is the only code that blocks**, and only on events that can block (`WorktreeCreate` fails on any non-zero code). Many test
+  runners exit 1 on failure, which counts as a broken hook: on `Stop` the turn ends, on `PreToolUse` the call goes ahead. A check script has to turn
+  every failure into exit 2 and send the output to stderr.
+- **Missing-script guess.** On `Stop`, `SubagentStop`, `TaskCompleted`, `TeammateIdle` and a plugin's `UserPromptSubmit`, exit 2 does
+  not count as a block when stdout is empty and stderr contains `No such file` or `can't open` in any letter case, because Claude Code takes the script to be
+  missing. Test output can contain those words too. The documented way out is to print `"decision": "block"` JSON with a `reason` on stdout and exit 0.
+- **`onFailure: "block"` does not help here.** The setting (v2.1.295+; `mcp_tool` hooks v2.1.328+) blocks the action when a `command`, `http`
+  or `mcp_tool` hook crashes, times out or can't start. It has no effect on `Stop`, `SubagentStop`, `TaskCompleted` and
+  `TeammateIdle`, or on background hooks. For `PreToolUse` policy hooks it closes a real gap: by default a hook that fails lets
+  the action through.
+
 ### HTTP Hooks (v2.1.63+)
 
 Hooks support JSON POST/receive for external service integration. Enables
@@ -206,7 +219,7 @@ durable approach rather than deferring pending an upstream fix.
 
 ## References
 
-- [CC Hooks docs](https://code.claude.com/docs/en/hooks) (auto-mode section read 2026-12-16)
+- [CC Hooks docs](https://code.claude.com/docs/en/hooks) (auto-mode section read 2026-12-16; exit codes and `onFailure` read 2026-12-18)
 - [CC error reference](https://code.claude.com/docs/en/errors) (hook-changed input, read 2026-12-16)
 - [CC CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) (version gates for hook events/fields)
 - [CC Settings docs](https://code.claude.com/docs/en/settings)
