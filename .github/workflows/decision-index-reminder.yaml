@@ -1,0 +1,53 @@
+---
+name: Decision index reminder
+
+# Weekly reminder to look at the Artificial Analysis Decision Index by hand (owner decision,
+# 2026-12-18; plan 0023 row N356). It only opens an `index-check` issue and fetches nothing: the site's terms of
+# use forbid scripted access, so the check stays manual, in a browser. Close the issue once the
+# week's check is done; if it is still open at the next run, it gets a comment instead of a duplicate.
+
+on:
+  schedule:
+    - cron: '0 18 * * 1'  # Mon 18:00 UTC, free slot (other Monday workflows run 08-17)
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: decision-index-reminder
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    name: Open or bump the index-check issue
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Upsert reminder issue
+        run: |
+          set -euo pipefail
+          gh label create index-check --color FBCA04 \
+            --description "Weekly manual check of the Artificial Analysis Decision Index" --force
+          today="$(date -u +%Y-%m-%d)"
+          # Match only this workflow's own issues (bot author + title), so relabelling another
+          # issue `index-check` cannot redirect the reminder comment to it.
+          num="$(gh issue list --state open --label index-check --author app/github-actions \
+            --json number,title \
+            --jq '[.[] | select(.title | startswith("Index check due"))][0].number // empty')"
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "Reminder: still open on $today."
+            echo "Commented on open issue #$num"
+            exit 0
+          fi
+          cat > issue-body.md <<'EOF'
+          Weekly reminder from `decision-index-reminder.yaml`. Nothing was fetched.
+
+          1. In a browser, open the [Decision Index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) by Artificial Analysis. Don't use a script or a coding agent's fetch tool: the site's terms forbid automated access.
+          2. Compare it with the Decision Index section of `docs/non-cc/reference/system-1-decision-models-landscape.md`: the index version, who leads, the best open model, where Jev stands, how many models it tracks, and whether a model under "Not on this index" has been added.
+          3. If something changed, update the few results named there and wherever else `docs/` cites this index (search for `Artificial Analysis`), with credit, a link and the date read. Don't copy tables or score lists.
+          4. Close this issue.
+          EOF
+          gh issue create --title "Index check due ($today)" --label index-check --body-file issue-body.md
