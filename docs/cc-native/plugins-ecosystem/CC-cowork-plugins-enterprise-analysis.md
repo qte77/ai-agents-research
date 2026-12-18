@@ -3,11 +3,11 @@ title: CC Cowork, Plugins & Enterprise Analysis
 source: https://claude.com/blog/cowork-plugins-across-enterprise
 purpose: Analysis of Claude's Cowork enterprise platform, plugin architecture, and connector ecosystem for potential relevance to projects using Claude Code.
 created: 2026-03-07
-updated: 2026-12-11
+updated: 2026-12-18
 status: hold
 ---
 
-**Details:** Rolling out across paid plans (not labelled generally available; checked 2026-11-26); "computer use" screen-interaction: the support article uses no research-preview label for Pro, Max and Ultra (an absence on the current page) and calls it beta on Team and Enterprise, where it works only in the unified experience; the Claude Code desktop docs still say the Code tab's computer use is not available on Team or Enterprise (read 2026-11-29; see [computer-use landscape](../../non-cc/agents/computer-use-agents-landscape.md)); Plugin architecture in active rollout
+**Details:** Rolling out across paid plans (not labelled generally available; checked 2026-11-26); "computer use" screen-interaction: the support article uses no research-preview label for Pro, Max and Ultra (an absence on the current page) and calls it beta on Team and Enterprise, where it works in the unified experience and in Claude Code (read 2026-12-18; see [computer-use landscape](../../non-cc/agents/computer-use-agents-landscape.md)); Plugin architecture in active rollout
 
 > **Disambiguation.** This doc covers Anthropic's own **Cowork**. **Microsoft Copilot Cowork** is a
 > different, Microsoft-branded product that Microsoft says it "integrated the technology behind
@@ -116,8 +116,10 @@ access. The article frames prompt injection as needing two conditions together: 
 outside the trust boundary and can take harmful actions. Listed layers: reinforcement-learning training,
 content classifiers, action screening in "Automatically approve" mode (connector tools set to "Always
 allow" are not screened unless marked destructive), deletion prompts, and per-app permission for
-computer use. "Skip all approvals" runs with no checks. Computer use has no sandbox and no per-action
-permission checks beyond per-app approval, so the article advises caution there ([computer use][cw-cu]).
+computer use. "Skip all approvals" runs with no checks. Computer use has no sandbox, and you
+approve apps, not single actions. The article says a system scans for prompt injection during computer use; only
+in "Automatically approve" mode does an automated check also review actions before they run
+([computer use][cw-cu], read 2026-12-18).
 It also warns that scheduled tasks run unattended in the cloud, so it advises low-risk tasks first.
 
 ### Admin controls and data handling

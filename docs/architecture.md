@@ -2,7 +2,7 @@
 title: Architecture - ai-agents-research
 purpose: Document hierarchy, conventions, and downstream consumer relationships for the ai-agents-research repository
 created: 2026-03-22
-updated: 2026-12-12
+updated: 2026-12-18
 status: reference
 ---
 
@@ -114,6 +114,8 @@ A twelfth — `dlai-course-reminder` (1st of each month, 07:00 UTC, also manual;
 A thirteenth — `learnings-aggregator` (Monday 11:00 UTC, also manual) — copies the `AGENT_LEARNINGS.md` files of mapped qte77 repos into `docs/learnings/per-repo/` and opens a PR when any of them changes; its state file is `.github/state/learnings-aggregator-state.json`.
 
 A fourteenth — `reassess-ledger-reminder` (Monday 17:00 UTC, also manual; plan 0023 row N317) — is a reminder like `newsletter-reminder` and fetches nothing. `.github/state/reassess-ledger.jsonl` lists claims parked for a later re-check, one JSON object per line. Each entry has an id, a state, a due date, the claim, the doc that carries it and the source to re-read. There are four states: `hold` (a claim left unconfirmed), `follow-up` (waiting on an outside event), `resubmission` (a dropped lead to re-run through its filter) and `representment` (a correction sent upstream, waiting on its answer). `make reassess` (`.github/scripts/reassess-ledger.py`; `--ledger PATH` reads another ledger, `--today YYYY-MM-DD` previews a later date) lists the due entries; the workflow upserts (then auto-closes) a single `reassess-due` issue. Exit codes: 0 means nothing is due, 1 means entries are due, and 2 means the ledger is missing or invalid, which fails the run. Resolve an entry in the PR that re-checks it: remove it, or move its due date and state on.
+
+A fifteenth — `decision-index-reminder` (Monday 18:00 UTC, also manual; plan 0023 row N356) — is a reminder like `newsletter-reminder`: it fetches nothing and opens a single `index-check` issue asking for a manual look at the Artificial Analysis Decision Index, or comments on that issue if it is still open. The site's terms of use forbid scripted access, so the check stays manual, in a browser; closing the issue marks it done. Only a few single results go into the docs, with credit, never tables or score lists.
 
 **On-demand refresh (session-driven, not CI):** `.claude/workflows/refresh-docs.js` is a Claude Code Workflow-tool script (companion to the `adding-research-source` skill's `batch-sources` workflow) that re-verifies a given list of docs against their first-party sources — one read-only checker agent per doc plus an adversarial verifier per proposed correction set — and returns the proposed corrections, each with its own verdict (the session applies only those that hold), and the docs it could not check. The link-rot monitor guards URL *liveness*; `refresh-docs` guards claim *currency* (version gates, counts, renamed features). First run: the 2026-07-23 stale-cohort refresh (27 docs with `validated_links: 2026-03-*`).
 
