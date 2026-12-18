@@ -24,6 +24,7 @@ For env vars see [CC-env-vars-reference.md](CC-env-vars-reference.md). For tools
 | `claude auth logout` | Sign out | [cli-ref][cli-ref] |
 | `claude auth status` | Auth status as JSON. `--text` for human-readable | [cli-ref][cli-ref] |
 | `claude agents` | Open agent view to monitor and dispatch background sessions (the CLI reference row no longer says research preview; checked 2026-11-26); `--cwd <path>` filters by directory, `--json` prints active sessions (`--json --all` includes completed ones); `--permission-mode`, `--model`, `--effort`, `--agent` set defaults for dispatched sessions | [cli-ref][cli-ref] |
+| `claude respawn <id>` | Restart a background session, running or stopped, for example to move it to an updated Claude Code binary. It resumes the saved conversation if there is one; if transcript cleanup removed it, the session's original prompt runs again. `--all` restarts the running sessions (read 2026-12-18) | [agent-view][agent-view] |
 | `claude auto-mode defaults` | Print built-in auto-mode classifier rules as JSON | [auto-mode][auto-mode] |
 | `claude auto-mode config` | Show effective auto-mode config with settings applied | [auto-mode][auto-mode] |
 | `claude mcp` | Configure Model Context Protocol (MCP) servers | [mcp][mcp] |
@@ -316,6 +317,7 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 [web-sessions]: https://code.claude.com/docs/en/claude-code-on-the-web
 [sub-agents]: https://code.claude.com/docs/en/sub-agents
 [agent-teams]: https://code.claude.com/docs/en/agent-teams
+[agent-view]: https://code.claude.com/docs/en/agent-view
 [worktrees]: https://code.claude.com/docs/en/common-workflows#run-parallel-claude-code-sessions-with-git-worktrees
 [bare-mode]: https://code.claude.com/docs/en/headless#start-faster-with-bare-mode
 [structured-output]: https://code.claude.com/docs/en/agent-sdk/structured-outputs
