@@ -2,7 +2,7 @@
 title: CC Tools Inventory
 purpose: Point-in-time snapshot of all CC built-in tools, slash commands, and configuration surfaces with permission requirements and categories.
 created: 2026-03-27
-updated: 2026-12-16
+updated: 2026-12-18
 status: adopt
 ---
 
@@ -147,6 +147,7 @@ Commands extracted via `grep -oP` from CLI binary. **Documented** commands are l
 | Command | Purpose | Source |
 |---|---|---|
 | `/advisor` | Set or clear the advisor model (`/advisor off`) that the advisor tool — a server-executed API tool — consults mid-task; see [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) | [advisor-cc][advisor-cc] |
+| `/autofix-pr [prompt]` | Start a cloud session that watches the current branch's pull request and pushes fixes for failed checks and review comments; needs `gh`. See [Auto-fix](../ci-remote/CC-github-actions-analysis.md#auto-fix-a-cloud-session-that-watches-one-pull-request) | [commands][commands] (read 2026-12-18) |
 | `/clear` | Clear conversation | [cli-ref][cli-ref] |
 | `/code-review` | Review the current diff, a PR, a branch, or a path for correctness bugs; `ultra` escalates to a cloud multi-agent review. Alias: `/review`. Formerly named `/simplify` before v2.1.147. See [details below](#code-review-review-simplify-and-ultrareview) | [commands][commands], [code-review-local][code-review-local] |
 | `/commit` | Commit staged changes (unverified; not on the commands page) | [cli-ref][cli-ref] |
@@ -165,6 +166,8 @@ Commands extracted via `grep -oP` from CLI binary. **Documented** commands are l
 | `/remote-control`, `/rc` | Enable Remote Control on current session | [remote-control][remote-control] |
 | `/remote-env` | Choose the default cloud environment for cloud sessions started from the CLI | [commands][commands] |
 | `/review` | Alias of `/code-review` (CC v2.1.223+). Before v2.1.223 it was a separate, single-pass, read-only review of a GitHub PR by number | [commands][commands], [code-review-local][code-review-local] |
+| `/run` | Bundled skill: start the project's app and use it to see a change working | [commands][commands] (read 2026-12-18) |
+| `/run-skill-generator` | Bundled skill: write a project skill that tells `/run` and `/verify` how to build and start the app | [commands][commands] (read 2026-12-18) |
 | `/schedule` | Manage cloud scheduled tasks (formerly routines; alias `/routines`) | [remote-control][remote-control] |
 | `/simplify` | Reviews changed code for reuse/simplification/efficiency/abstraction-level cleanup via 4 parallel agents and applies the fixes; does not look for correctness bugs (use `/code-review` for that). Former name of `/code-review` before v2.1.147 | [commands][commands] |
 | `/status` | Open the Settings interface on the Status tab | [cli-ref][cli-ref] |
