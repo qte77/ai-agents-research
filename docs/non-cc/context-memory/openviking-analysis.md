@@ -4,7 +4,7 @@ source: https://github.com/volcengine/OpenViking
 purpose: Analysis of OpenViking as a filesystem-based context database for AI agents.
 status: research
 created: 2026-04-06
-updated: 2026-11-26
+updated: 2026-12-18
 ---
 
 **Details:** Open-source (AGPL-3.0), active development by ByteDance/Volcengine
@@ -60,11 +60,13 @@ Processing: Parse (PDF/MD/HTML to structured trees via TreeBuilder); memory extr
 
 The key cost-reduction mechanism. Every piece of content is processed into three abstraction levels on write:
 
-| Layer | Token Budget | Purpose | API |
+| Layer | Default size limit | Purpose | API |
 |-------|-------------|---------|-----|
-| **L0 (Abstract)** | ~100 tokens (unverified) | Vector search, quick filtering | `client.abstract(uri)` |
-| **L1 (Overview)** | ~2,000 tokens (unverified) | Reranking, content navigation | `client.overview(uri)` |
-| **L2 (Detail)** | Unlimited | Full content, on-demand | `client.read(uri)` |
+| **L0 (Abstract)** | 256 characters | Vector search, quick filtering | `client.abstract(uri)` |
+| **L1 (Overview)** | 4,000 characters | Reranking, content navigation | `client.overview(uri)` |
+| **L2 (Detail)** | No uniform limit | Full content, on-demand | `client.read(uri)` |
+
+The limits are configurable and count characters of the generated text, per the context-model doc (read 2026-12-18).
 
 **Generation**: Asynchronous, bottom-up, applied per directory (no per-file L0/L1 sidecars for images, audio or video). SemanticProcessor traverses directory hierarchies from leaf nodes upward. Child abstracts aggregate into parent overviews, creating navigable hierarchy.
 
@@ -80,16 +82,19 @@ The key cost-reduction mechanism. Every piece of content is processed into three
 ```text
 viking://resources/  -- external knowledge (docs, APIs, code repos) -- user-added, static
 viking://user/       -- preferences, interaction history -- agent-extracted, dynamic
-viking://agent/      -- learned skills, operational experience -- agent-written, evolving
+viking://agent/      -- skills and tool definitions shared across the account
 ```
+
+Extracted memories, including lessons from past runs, live under the user's root, with no `viking://agent/memories` root
+(context-model doc, read 2026-12-18).
 
 ## Memory Extraction
 
 Current memory types per the context-types doc (checked 2026-11-26): profile, preferences, entities, events, cases, trajectories, experiences, plus custom types, stored under `~/memories/<type>/` (e.g. `viking://user/alice/memories/profile.md`). The schema-defined `tools` and `skills` memory types are disabled (standalone Skills remain supported), and `patterns` no longer appears. Per-type update strategies (immutable, appendable, mergeable) and an eight-category scheme including patterns are not confirmed by the current docs (unverified).
 
-**Dedup pipeline**: schema-constrained LLM extraction, then merge/edit/create/delete of memory files. Details of the commit diff output (`memory_diff.json`) and of `experiences` activating other types are unverified.
+**Dedup pipeline**: schema-constrained LLM extraction, then merge/edit/create/delete of memory files. Every completed archive writes a `memory_diff.json` audit record listing adds, updates and deletes with their before and after text. Experiences and trajectories are written only when `experiences` is among the session's memory types, `agent_evolution.enabled` is on and the commit yields at least one `case` (memory-and-sessions doc, read 2026-12-18).
 
-**Self-evolution**: Agents can write new skills to their own `/skills` folder. These become immediately available for subsequent tasks.
+**Self-evolution**: Agents can write new skills to a `/skills` folder, private to the user by default or shared under `viking://agent/skills/`. These become immediately available for subsequent tasks.
 
 ## Retrieval Algorithm
 
@@ -103,7 +108,7 @@ Compared with Retrieval-Augmented Generation (RAG) over a vector database:
 |-----------|----------------------|------------|
 | Organization | Flat chunks in vector space | Hierarchical directories with URI paths |
 | Retrieval | Single-pass embedding similarity | Optional intent analysis -> global vector search -> optional rerank |
-| Loading | Full chunk or nothing | Progressive L0/L1/L2 (100/2k/unlimited tokens) |
+| Loading | Full chunk or nothing | Progressive L0/L1/L2 (256 characters, 4,000 characters, full source) |
 | Observability | Black box | Visualized retrieval trajectory |
 | Memory | Stateless or key-value | Typed memory extraction with LLM merge/dedup |
 | Token cost | High | Input tokens down 34.3-91.0% in the vendor LoCoMo benchmark (see above) |
@@ -145,11 +150,11 @@ Source: the project's about-us page (checked 2026-11-26).
 ## Sources
 
 - [GitHub: volcengine/OpenViking](https://github.com/volcengine/OpenViking)
-- [Architecture docs](https://github.com/volcengine/OpenViking/blob/main/docs/en/concepts/01-architecture.md)
-- [Context layers docs](https://github.com/volcengine/OpenViking/blob/main/docs/en/concepts/03-context-layers.md)
-- [Retrieval docs](https://github.com/volcengine/OpenViking/blob/main/docs/en/concepts/07-retrieval.md)
-- [Session docs](https://github.com/volcengine/OpenViking/blob/main/docs/en/concepts/08-session.md)
-- [About us](https://github.com/volcengine/OpenViking/blob/main/docs/en/about/01-about-us.md)
+- [Architecture docs](https://github.com/volcengine/OpenViking/blob/main/docs/en/concepts/architecture.md)
+- [Context model docs (types and layers)](https://github.com/volcengine/OpenViking/blob/main/docs/en/concepts/context-model.md)
+- [Retrieval docs](https://github.com/volcengine/OpenViking/blob/main/docs/en/concepts/retrieval.md)
+- [Session docs](https://github.com/volcengine/OpenViking/blob/main/docs/en/features/memory-and-sessions.md)
+- [About us](https://github.com/volcengine/OpenViking/blob/main/docs/en/about-us.md)
 
 ## Action Items
 
