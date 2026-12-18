@@ -99,7 +99,8 @@ involved. All of this is from the [MCP page][cc-mcp-events] (read 2026-12-18):
 - **Permission modes:** subscribing doesn't work in some modes, such as `bypassPermissions` and
   `dontAsk`.
 - **End of a subscription:** ask Claude to stop it, press `x` on it in `/tasks`, run `/clear`, or exit.
-  With Remote Control on when you subscribe, it ends after 30 minutes at most.
+  The page also gives a limit of 30 minutes with Remote Control on, but the changelog says v2.1.352
+  (2026-12-17) removed it for Remote Control, VS Code and Claude Desktop sessions.
 
 **Security:** an event can carry text written by other people to steer Claude (prompt injection), and
 Claude can act on it with the session's current permissions while you are away. The page's advice is to
