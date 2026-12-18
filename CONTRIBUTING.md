@@ -297,7 +297,7 @@ make help        # list all recipes grouped by section
 Run `make lint` against any PR that touches docs before requesting review. Its link step checks the whole repo;
 CI checks external links only in the Markdown files a PR changes, which `make check_links_changed LINKS_BASE=origin/main`
 does locally for your commits. If a PR changes `lychee.toml` or the `Makefile`, CI checks every link instead
-(about four minutes). `lychee` reads `lychee.toml`; `markdownlint-cli2` reads `.markdownlint.json`.
+(about five minutes). `lychee` reads `lychee.toml`; `markdownlint-cli2` reads `.markdownlint.json`.
 
 **Doc graph:** the Pages deploy rebuilds the doc graph from `docs/` on every push to `main`; `make graph-data` builds the same JSON locally. Details: [architecture.md § Doc Graph and Site](docs/architecture.md#doc-graph-and-site).
 
