@@ -242,7 +242,7 @@ check_links: ## Check links with lychee
 		lychee --config lychee.toml .
 	fi
 
-check_links_changed: ## Check repo-internal links everywhere, and external links only in Markdown changed since LINKS_BASE
+check_links_changed: ## Check repo-internal links everywhere, and external links in Markdown changed since LINKS_BASE (everywhere if lychee.toml or Makefile changed)
 	set -e
 	export PATH="$(LOCAL_BIN):$$PATH"
 	# Reason: a renamed or deleted file breaks links in files the diff does not list
@@ -250,6 +250,13 @@ check_links_changed: ## Check repo-internal links everywhere, and external links
 	# Reason: a file, not a pipe, so that a failing git diff fails the target instead of checking nothing
 	list=$$(mktemp)
 	trap 'rm -f "$$list"' EXIT
+	# Reason: a changed config or recipe can break the check for files the diff does not list
+	git diff --name-only "$(LINKS_BASE)" HEAD -- lychee.toml Makefile > "$$list"
+	if [ -s "$$list" ]; then
+		echo "Link check setup changed, checking every link: $$(tr '\n' ' ' < "$$list")"
+		lychee --config lychee.toml --no-progress .
+		exit 0
+	fi
 	git diff -z --name-only --diff-filter=d "$(LINKS_BASE)" HEAD -- '*.md' > "$$list"
 	echo "Changed Markdown files: $$(tr -cd '\0' < "$$list" | wc -c)"
 	xargs -0 -r lychee --config lychee.toml --no-progress -- < "$$list"
