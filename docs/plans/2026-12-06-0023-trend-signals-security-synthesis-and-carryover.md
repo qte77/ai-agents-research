@@ -110,7 +110,7 @@ Skydive and similar desktop agents; N354 to N357, the follow-up rows from the sa
 N359 added IEC 62443 and adjacent industrial security standards (#1522). The owner then chose to let GitHub's link check decide
 on N358, a release after it, and four follow-up rows, N360 to N363. Next free ID: N364.
 
-**Next:** v0.42.0 is out (#1524), and N361 (#1525) and N363 (#1526) are merged. N360 ships in two parts: the Claude Code docs first, then the software-lifecycle docs. N362 follows. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
+**Next:** v0.42.0 is out (#1524), and N361 (#1525) and N363 (#1526) are merged. N360 shipped in two parts (#1527 and the PR after it). N362 is next. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
 (the GitHub App setup), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
@@ -192,7 +192,7 @@ or on data; their defaults are in
 | N356 | `.github/workflows/decision-index-reminder.yaml` | Artificial Analysis's data terms | Shipped (reminder) |
 | N357 | `docs/non-cc/infrastructure/web-scraping-extraction-landscape.md` | Perplexity's and Google's own docs and terms | Shipped |
 | N358 | `docs/sdlc-lcm/agentic-ai-vulnerability-landscape.md` | The talk page on media.ccc.de and Casco's post | Shipped |
-| N360 | `docs/cc-native/`, `docs/sdlc-lcm/` | The two posts on claude.com; Claude Code's docs | Open |
+| ~~N360~~ | ~~`docs/cc-native/`, `docs/sdlc-lcm/`~~ | ~~The two posts on claude.com; Claude Code's docs~~ | Shipped in #1527 and this PR |
 | N361 | `docs/cc-native/` | Claude Code's docs and changelog | Shipped |
 | N362 | `.github/workflows/lint.yaml` | The workflow itself | Open |
 | N363 | `docs/non-cc/agents/microsoft-agent-stack-analysis.md` | <https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/defender-security-for-ai> | Shipped |
@@ -418,7 +418,7 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N357~~ | ~~Add the Perplexity Search API and Google's search shutdown to the search API table. Done when both are in it with prices and dates~~ | agent | Shipped 2026-12-18 (#1518) |
 | ~~N358~~ | ~~Add what the Casco talk says beyond the written post to the vulnerability landscape. Done when it is merged~~ | agent | Shipped 2026-12-18 in this PR. An older IBM Community link in that file answers 403 locally; the owner let GitHub's link check decide, and it passed |
 | ~~N359~~ | ~~Explore IEC 62443 and adjacent standards, guidance and controls, relate them to agents, and add them (owner, 2026-12-18). Done when a doc covers them from pages read at source, with links from the hub and the neighbouring docs~~ | agent | Shipped 2026-12-18 (#1522). Left out: clause and requirement numbers (the standards are paid, and ISA prohibits using its texts in AI tools); the IEC blog post (not readable live or archived); NERC CIP, ISO/SAE 21434, IEC 81001-5-1, ISO/IEC 27019, 27090, TR 5469 and TS 22440 (named only, not read); the requirement mappings in OWASP's crosswalk (linked, not checked) |
-| N360 | Check the claude.com posts "Rethinking Claude Code best practices" (2026-12-16) and "The path to an AI-native SDLC" (2026-12-17) against the docs. Done when each new point is added or dropped with a reason | agent | Owner, 2026-12-18 |
+| ~~N360~~ | ~~Check the claude.com posts "Rethinking Claude Code best practices" (2026-12-16) and "The path to an AI-native SDLC" (2026-12-17) against the docs. Done when each new point is added or dropped with a reason~~ | agent | Shipped in #1527 and this PR (owner, 2026-12-18); dropped points with reasons are in the two PR descriptions |
 | ~~N361~~ | ~~Close four gaps in the Claude Code docs: MCP server events, the Claude Platform plugin, `claude respawn` and `request_status`. Done when each is documented from a first-party page or dropped with a reason~~ | agent | Shipped 2026-12-18 in this PR. The Claude Platform plugin has only a changelog entry, and the text says so |
 | N362 | Check external links on PRs that change only `lychee.toml` or the `Makefile`. Today such a PR gets only the offline check. Done when it gets the external one too | agent | Owner, 2026-12-18 |
 | ~~N363~~ | ~~Assess Microsoft Defender's security for AI and fold it in. Done when a doc covers it from Microsoft's pages, with a hub row~~ | agent | Shipped 2026-12-18 in this PR, as a section of the existing Microsoft doc |
