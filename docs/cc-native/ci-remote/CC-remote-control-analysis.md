@@ -3,7 +3,7 @@ title: CC Remote Control Analysis
 source: https://code.claude.com/docs/en/remote-control
 purpose: Analysis of Claude Code Remote Control for mobile monitoring of long-running CC sessions and cross-device session continuity.
 created: 2026-03-07
-updated: 2026-12-16
+updated: 2026-12-19
 status: assess
 ---
 
@@ -98,7 +98,7 @@ All Remote Control traffic is **outbound HTTPS on port 443** — no inbound port
 | `api.anthropic.com` also carries feature-flag fetches and telemetry event logging | Suppressing telemetry alone no longer breaks RC on v2.1.283+ (v2.1.304+ in Desktop); suppressing feature-flag fetching does (see blockers below) | See blockers |
 | `downloads.claude.ai`, `raw.githubusercontent.com`, `bridge.claudeusercontent.com`, `browser-intake-us5-datadoghq.com` (error reports), `http-intake.logs.us5.datadoghq.com` (telemetry) | Updates, release notes, Chrome-extension bridge, error reporting, telemetry | Optional — safe to block without breaking RC |
 
-Proxy notes ([network config][cc-netcfg]): `HTTPS_PROXY`/`NO_PROXY` respected; **SOCKS unsupported**; TLS-inspection proxies work if the root CA is trusted (`NODE_EXTRA_CA_CERTS`); mTLS via `CLAUDE_CODE_CLIENT_CERT`/`CLAUDE_CODE_CLIENT_KEY`. Under Bedrock, Google Cloud's Agent Platform (Vertex) or Foundry, model traffic leaves `api.anthropic.com` — but RC itself is unavailable there anyway, as it is behind a non-Anthropic `ANTHROPIC_BASE_URL` host or an enterprise Claude apps gateway (see blockers).
+Proxy notes ([network config][cc-netcfg]): `HTTPS_PROXY`/`NO_PROXY` respected; **SOCKS unsupported**; TLS-inspection proxies work if the root CA is trusted (`NODE_EXTRA_CA_CERTS`); mTLS via `CLAUDE_CODE_CLIENT_CERT`/`CLAUDE_CODE_CLIENT_KEY`. On 2027-01-05 or later, paid subscriptions behind a proxy or custom CA send some requests to paths under `/v1/messages/`, so proxy rules should match the `/v1/messages` prefix ([changelog][cc-changelog] 2.1.352, read 2026-12-19). Under Bedrock, Google Cloud's Agent Platform (Vertex) or Foundry, model traffic leaves `api.anthropic.com` — but RC itself is unavailable there anyway, as it is behind a non-Anthropic `ANTHROPIC_BASE_URL` host or an enterprise Claude apps gateway (see blockers).
 
 ### Environment Variable Blockers
 

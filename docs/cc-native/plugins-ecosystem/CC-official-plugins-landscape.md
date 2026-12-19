@@ -3,7 +3,7 @@ title: CC Official Plugins Landscape
 source: https://www.firecrawl.dev/blog/best-claude-code-plugins
 purpose: Catalog the official CC plugin ecosystem, assess coverage gaps in this research repo, and provide adoption guidance per plugin.
 created: 2026-03-12
-updated: 2026-12-11
+updated: 2026-12-19
 status: reference
 ---
 
@@ -182,7 +182,7 @@ product (Enterprise plan) that the same page mentions.
 
 **Fit assessment**: **Skip unless frontend project.** A skills-based plugin that adjusts Claude's design sensibility. No backend or API relevance. Adopt if building user-facing web interfaces where visual quality matters.
 
-**Disambiguation — three Anthropic "design" offerings.** Don't conflate: **`frontend-design`** (the CC plugin above — adjusts UI-generation sensibility); the **`design`** plugin ([claude.com/plugins/design][design-cowork]), a **Claude Cowork** plugin for design critique, UX microcopy, WCAG 2.1 AA accessibility audits, research synthesis, and dev handoff; and **Claude Design** (`claude.ai/design`), an Anthropic Labs research-preview *product* (Opus 4.7 vision; designs, prototypes, slides) that packages a build bundle for handoff to Claude Code ([announced 2026-04-17][labs-design]). The first two are plugins; the third is a standalone product, not a plugin.
+**Disambiguation — three Anthropic "design" offerings.** Don't conflate: **`frontend-design`** (the CC plugin above — adjusts UI-generation sensibility); the **`design`** plugin ([claude.com/plugins/design][design-cowork]), a **Claude Cowork** plugin for design critique, UX microcopy, WCAG 2.1 AA accessibility audits, research synthesis, and dev handoff; and **Claude Design** (`claude.ai/design`), an Anthropic Labs research-preview *product* (Opus 4.7 vision; designs, prototypes, slides) that packages a build bundle for handoff to Claude Code ([announced 2026-04-17][labs-design]). The first two are plugins; the third is a product, not a plugin. Standalone Claude Design has since closed; Claude Code's `/design` command drafts Claude Design canvases (see [CC-cli-reference.md](../configuration/CC-cli-reference.md); [changelog][cc-changelog] 2.1.349, read 2026-12-19).
 
 ### Linear
 
@@ -394,3 +394,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [code-review-managed]: https://code.claude.com/docs/en/code-review
 [cr-plugin-readme]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/README.md
 [cr-plugin-json]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-review/.claude-plugin/plugin.json
+[cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md

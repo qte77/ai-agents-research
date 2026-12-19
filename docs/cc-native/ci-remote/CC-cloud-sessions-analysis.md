@@ -3,7 +3,7 @@ title: CC Cloud Sessions (Claude Code on the Web) Analysis
 source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: Analysis of Claude Code cloud execution for parallel baseline collection, remote task offloading, and CI-like autonomous runs.
 created: 2026-03-07
-updated: 2026-12-18
+updated: 2026-12-19
 status: assess
 ---
 
@@ -121,6 +121,8 @@ pip install -r requirements.txt
 
 For private code, Anthropic's [best-practices post][cc-rethink] (2026-12-16) advises Limited with "Allow package managers" switched off.
 
+Connections from cloud sessions to servers that support only DSA or the original Diffie-Hellman key exchange are deprecated and end on or after 2027-01-04; such servers need updating by then ([changelog][cc-changelog] 2.1.353, read 2026-12-19).
+
 ### Security Model
 
 - **GitHub proxy**: Scoped credentials; the proxy rejects branch deletions and non-branch pushes such as tags, and does not limit which branches a push can update ([source][cc-cloud])
@@ -217,3 +219,4 @@ ephemeral vs stateful, checkpoint/restore), see
 [cc-hooks]: https://code.claude.com/docs/en/hooks
 [cc-settings]: https://code.claude.com/docs/en/settings
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
+[cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
