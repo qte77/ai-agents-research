@@ -91,13 +91,14 @@ A world model that returns a scene instead of a video leaves you with a file to 
 |---|---|---|
 | Gaussian splats | [three.js][threejs] (MIT) has its own splat loaders and a `GaussianSplat` object since r186 (2026-09-24) | The source calls it "a minimal renderer"; it needs `WebGPURenderer` (its WebGL fallback works) and does not support `WebGLRenderer` ([source][threejs-splat]) |
 | Gaussian splats | [Spark][spark] (MIT, v2.4.0 of 2026-10-20), a three.js add-on built by World Labs | An extra dependency. Its README targets WebGL2 and uses `WebGLRenderer`; it lists PLY, SPZ, SPLAT, KSPLAT and SOG files |
-| Meshes, point clouds | three.js with the loader for the file type | None checked |
+| Meshes, point clouds | three.js with the loader for the file type (r187 has `GLTFLoader`, `PLYLoader` and `PCDLoader`, among others) | Limits not checked |
 
 The World Labs posts cited here name splats, meshes and point clouds, but this doc did not check which file formats Atlas
 exports. Neither splat route was run here.
 
-For why a project would ship three.js for plain meshes, and what it weighed instead, see the
-[rendering-libraries note][cax-render] in agentic-cax-gauge. That project shows CAD parts, not world-model output.
+For which browser libraries one project ships (three.js for a viewer of STL meshes, vis-network for a graph) and their
+licences, see the [rendering-libraries note][cax-render] in agentic-cax-gauge. That project shows CAD parts, not
+world-model output.
 
 ## Trajectory
 
@@ -189,7 +190,7 @@ contact audio; the company's pages do not say it ships it.
 | [SkyworkAI/Matrix-Game][matrix-game] | README and licence notes |
 | [See, Hear, and Feel][shf] · [Hearing Touch][hearing-touch] · [ManiWAV][maniwav] ([repo][maniwav-repo]) · [SonicSense][sonicsense] ([repo][sonicsense-repo]) | arXiv abstract pages: authors, venues, dates, setups, tasks; repos via `gh api`: licence, stars, last push (read 2026-12-15) |
 | [three.js][threejs] ([splat source][threejs-splat]) and [Spark][spark] | Release notes r186, `GaussianSplat.js` at r187, Spark README; licences and releases via `gh api` (read 2026-12-19) |
-| [agentic-cax-gauge: rendering libraries][cax-render] | Libraries one estate project ships, and the alternatives it weighed (read 2026-12-19) |
+| [agentic-cax-gauge: rendering libraries][cax-render] | Libraries one estate project ships, and the graph libraries it weighed (read 2026-12-19) |
 | [Prehensio][prehensio] | Home, tech, HandOS, About and imprint pages: product, training, named sensing, founding (read 2026-12-15) |
 
 [wl-atlas]: https://worldlabs.ai/blog/atlas
