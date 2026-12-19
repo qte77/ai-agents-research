@@ -2,7 +2,7 @@
 title: CC Output Verification Methods
 purpose: How to verify/validate Claude Code's own agentic outputs — across dynamic workflows, agent teams, subagents, plan mode, and memory — using hooks, structured-output schemas, and headless asserts.
 created: 2026-06-27
-updated: 2026-12-16
+updated: 2026-12-18
 status: adopt
 ---
 
@@ -84,6 +84,26 @@ There is **no built-in general eval runner** and no native promptfoo / DeepEval 
 
 **Deterministic asserts and hooks beat LLM-judge** wherever the property is checkable. Report gaps via `/feedback`.
 
+## Anthropic's checks for unattended work (December 2026)
+
+From the [best-practices post][cc-rethink] of 2026-12-16 (vendor advice; the post gives no measurements for this set-up):
+
+1. **Acceptance tests first.** Claude writes the tests that define "done" before it changes code, and a person reviews them, which is
+   shorter than reviewing the change. The post prefers kinds that are harder to satisfy by accident than unit tests: end-to-end, property-based, and
+   differential tests that send the same input to the old and the new code
+   ([more on these](../../sdlc-lcm/test-eval-driven-development-landscape.md)).
+2. **Protect the tests.** An `Edit` deny rule on their folder, on the hook scripts and on the settings files. A script can still change
+   them where no sandbox runs, such as in a cloud session, so compare the folder with your own commit before merging.
+3. **Let Claude use the app.** A `verify` skill in the repository holds the steps; `/verify` can create one. It is still an instruction, which Claude can skip.
+4. **Run the checks in a `Stop` hook**, whose script gives up after three tries so a check that can't pass doesn't hold the session. The post's script runs
+   in cloud sessions only, because hooks run outside the sandbox on your own machine. Failing code can
+   get through, so run the checks again before the merge. Two [exit-code traps](../configuration/CC-hooks-system-analysis.md#stop-hook-loop-cap) apply.
+5. **Same CI on every pull request.** Give `.github/`, `.claude/`, the check script and the acceptance tests code owners, and require their review in the
+   branch rules, since a `CODEOWNERS` file alone blocks nothing. CI runs as soon as Claude pushes, so move deploy keys into a GitHub
+   environment that only the default branch can use.
+
+Since v2.1.215 Claude no longer starts `/verify` or `/code-review` on its own ([changelog][cc-changelog]).
+
 ## Cross-References
 
 - [CC-dynamic-workflows-analysis.md](CC-dynamic-workflows-analysis.md) — workflow-script verify stages + `/deep-research` claim voting
@@ -101,6 +121,8 @@ There is **no built-in general eval runner** and no native promptfoo / DeepEval 
 | [Agent SDK — structured outputs][cc-sdk-struct] | `outputFormat` + `error_max_structured_output_retries` subtype |
 | [CC memory][cc-memory] | CLAUDE.md as user message; `PreToolUse` for enforcement |
 | [CC best practices][cc-bp] | Adversarial-review step (DIY verification) |
+| [Rethinking Claude Code best practices][cc-rethink] | Checks for unattended work (2026-12-16, read 2026-12-18) |
+| [CC CHANGELOG][cc-changelog] | v2.1.215: `/verify` and `/code-review` start only when asked |
 | CC mechanism facts, claude-code-guide verification, 2026-06-27 | First-party confirmation (no URL) |
 
 [cc-hooks]: https://code.claude.com/docs/en/hooks
@@ -109,3 +131,5 @@ There is **no built-in general eval runner** and no native promptfoo / DeepEval 
 [cc-sdk-struct]: https://code.claude.com/docs/en/agent-sdk/structured-outputs
 [cc-memory]: https://code.claude.com/docs/en/memory
 [cc-bp]: https://code.claude.com/docs/en/best-practices
+[cc-rethink]: https://claude.dev/blog/rethinking-claude-code-best-practices/
+[cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
