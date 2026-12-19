@@ -3,7 +3,7 @@ title: CC Cross-Session Messaging
 source: https://code.claude.com/docs/en/cross-session-messaging
 purpose: Analysis of Claude Code's first-party cross-session messaging — independent sessions you start and steer yourself message each other, distinct from agent-team/subagent mailboxes.
 created: 2026-09-23
-updated: 2026-11-26
+updated: 2026-12-19
 status: adopt
 ---
 
@@ -42,11 +42,11 @@ While the session is connected to Remote Control, `/list-agents` withholds local
 | [Agent team](CC-agent-teams-orchestration.md) teammate | Sessions Claude spawns and supervises as a coordinated team | Structured protocol messages stay within the team; plain-text cross-session messages are a separate channel |
 | Cross-session peer (this doc) | Independent sessions the **user** starts and steers | Plain text only, ~1M-char cap, discovered via `ListAgents`/`/list-agents` |
 
-The docs' own guidance on which feature to reach for: "Use messaging between independent sessions that you start and steer yourself... For a coordinated team of sessions Claude spawns and supervises, use [agent teams](CC-agent-teams-orchestration.md)" ([cross-session-messaging][cc-xsm]). Related, distinct features it also calls out: resuming a session (to continue one conversation or move its context), [agent view][cc-agent-view] (to watch/steer many sessions from one place), [Remote Control][cc-remote-control] (to steer a session from a phone rather than have sessions message each other), and [channels][cc-channels] (to push external events like CI results into a session).
+Which one to reach for: this channel for independent sessions you start and steer yourself, [agent teams](CC-agent-teams-orchestration.md) for a coordinated team Claude spawns and supervises. Related, distinct features: resuming a session (to continue one conversation or move its context), [agent view][cc-agent-view] (to watch/steer many sessions from one place), [Remote Control][cc-remote-control] (to steer a session from a phone rather than have sessions message each other), and [channels][cc-channels] (to push external events like CI results into a session).
 
 This resolves a framing gap in [CC-agent-teams-orchestration.md](CC-agent-teams-orchestration.md): a limitation documented there is specific to the Agent-Teams protocol-message channel — it does not apply to this plain-text independent-session channel, which is a separate mechanism entirely (see [Limits](#limits) below). See also the [correction note](CC-agent-teams-orchestration.md#uds-inbox--inter-session-ipc-unreleased) added there.
 
-Same-machine, cross-repo messaging works with no configuration: "two sessions can reach each other only when they can see the same files" — no `team_name`, no worktree config. Each session registers itself in files on disk, so three independent `claude` sessions each `cd`'d into a different git repo on one machine can already reach each other ([cross-session-messaging][cc-xsm]).
+Same-machine messaging needs no configuration and isn't tied to a repository: `/list-agents` covers the sessions on the machine that bind an inbox socket, whatever directory they run in. The boundary is the container, not the repo. A session in a container and one on the host can't reach each other, nor can one in WSL 2 and a native Windows one on the same computer; two sessions in the same container can ([cross-session-messaging][cc-xsm]).
 
 ## Third-Party Alternative: Vercel `board`
 
@@ -61,9 +61,9 @@ Same-machine, cross-repo messaging works with no configuration: "two sessions ca
 
 ### Message delivery mechanics
 
-The receiving Claude reads a message between tool calls during an active turn (a running tool is never interrupted); if the receiving session is idle, Claude Code starts a new turn with the message. An `@` mention of a file or Model Context Protocol (MCP) resource inside a message arrives as plain text — Claude Code attaches nothing automatically. The page states this holds whether the message starts a new turn or arrives during one ([cross-session-messaging][cc-xsm]).
+The receiving Claude reads a message between tool calls during an active turn; if the receiving session is idle, Claude Code starts a new turn with the message. An `@` mention of a file or Model Context Protocol (MCP) resource inside a message arrives as plain text — Claude Code attaches nothing automatically. The page states this holds whether the message starts a new turn or arrives during one ([cross-session-messaging][cc-xsm]).
 
-Claude Code refuses to send a message (in the sending session, before it leaves) when: it is over the ~1M-character size cap; a rapid burst to the target has exceeded what that session's inbox accepts; the reply-target socket on this machine fails a safety check (e.g., a symlinked target); or the message addresses the sending session's own name.
+Claude Code refuses to send a message (in the sending session, before it leaves) when: it is over the ~1M-character size cap; a rapid burst to the target has exceeded what that session's inbox accepts; the target beyond this machine is listed as unable to receive ([below](#cross-machine-messaging-via-remote-control)); or the reply target on this machine fails a safety check (e.g., a symlinked target). A message to the session's own name isn't sent either: `SendMessage` says the name is its own (v2.1.239, CHANGELOG).
 
 Once past the sender-side refusal checks, the receiving session's inbound check resolves to one of three outcomes:
 
@@ -83,14 +83,31 @@ Once delivered, a message counts toward usage like a typed prompt, and the recei
 | `hold` | Claude Code shows a notice per message and doesn't deliver it; a later `accept` releases held messages |
 | `refuse` | Claude Code drops each message without delivering it |
 
-The `/config` row **"Messages from your other sessions"** sets this (requires v2.1.232+) and writes to user settings; it doesn't appear when managed settings or `--settings` already sets the key.
+The `/config` row **"Messages from your other sessions"** sets this (requires v2.1.232+) and writes to user settings; it doesn't appear when managed settings or `--settings` already sets the key. The `/config crossSessionInbound=value` shorthand is rejected for this key.
+
+**Which source wins** ([settings reference][cc-settings-xsi], read 2026-12-19). The key can go in any settings file, but not every file can loosen it:
+
+- Managed settings, the `--settings` flag and user settings are the trusted sources. Claude Code reads them in that order and takes the first value it finds.
+- A project or local value counts only when it is stricter than that result (`refuse` over `hold` over `accept`). A checked-in `refuse` therefore holds for everyone in the repo, and a checked-in `accept` changes nothing.
+- A value Claude Code doesn't recognise triggers a warning. In a user, project, local or `--settings` file it holds inbound messages, even over an `accept` elsewhere; in managed settings it counts as `refuse`. Before v2.1.248 it was ignored without a warning.
 
 When no `crossSessionInbound` value applies, Claude Code decides per message from both sessions' permission modes, grouped into two classes — bypassing (`bypassPermissions`, and plan mode in interactive terminal sessions with bypass available) versus prompting (`auto`, `acceptEdits`, `dontAsk`, and default):
 
 - **Receiving session prompts**: delivers each message; holds one only when the sender identifies itself as bypassing.
 - **Receiving session bypasses**: holds each message for approval; delivers only when the sender also identifies as bypassing.
 
-A held-by-default message opens an approval dialog (Approve delivers; Deny or a `dialogExpiry` timeout — default five minutes — drops it). Claude Code holds at most 100 messages this way, past which it drops the oldest.
+A held-by-default message opens an approval dialog (Approve delivers; Deny or a `dialogExpiry` timeout — default five minutes — drops it). Claude Code holds at most 100 messages this way, past which it drops the oldest. The Desktop app can't show this dialog, so a held message waits there until the deadline.
+
+`dialogExpiry` takes `"60s"`, `"5m"`, `"10m"` or `"never"`, in user or managed settings only. `CLAUDE_CODE_USER_DIALOG_TIMEOUT_MS` overrides it for one session. It also covers dialogs forwarded to a Remote Control or SDK host, but not permission prompts or `AskUserQuestion` ([settings reference][cc-settings-dialog], read 2026-12-19).
+
+### Headless workers and Agent SDK apps
+
+A `claude -p` session binds an inbox socket and can receive messages, but has no dialog to approve one ([cross-session-messaging][cc-xsm]):
+
+- **Held by default**: the message waits for the `dialogExpiry` deadline, then is dropped and reported as expired to a sender Claude Code can reach. With `"never"` it waits until the session ends. A message held by an explicit `hold` doesn't expire.
+- **To take messages unattended**: start that worker with `accept` in its own `--settings` value, for example `claude -p --settings '{"crossSessionInbound": "accept"}' "<task>"` (our example, not run). An `accept` in user settings works too, but applies to every session you run.
+- **Bare mode** binds no socket, so the session can't receive messages and isn't listed.
+- **Agent SDK apps**: from v2.1.349, Claude Code can refuse messages from sessions with a different config directory when the app sets `CLAUDE_CONFIG_DIR` and leaves out the `user` setting source. On macOS or Linux, `accept` in the SDK's `settings` option lets them in; the page advises that only when you trust the sessions that can message the app.
 
 ### `isolatePeerMachines`
 
@@ -98,11 +115,11 @@ Set `isolatePeerMachines: true` to require explicit user approval before any `Se
 
 ### How the receiving session treats an incoming message
 
-Claude Code tells the receiving Claude the message came from another session, not the user, and constrains it: it can't approve anything (a message is never treated as the user's consent, so it can't answer a pending permission prompt); it can't change configuration (Claude Code instructs it never to change permission settings, `CLAUDE.md`, or other config because another session asked); commands in the message text (e.g. `/compact`) arrive as inert plain text and are never executed; and ordinary permission prompts still fire for anything the message asks the receiving session to do ([cross-session-messaging][cc-xsm]).
+Claude Code tells the receiving Claude the message came from another session, not the user, and constrains it: it can't approve anything (a message is never treated as the user's consent, so it can't answer a pending permission prompt); commands in the message text (e.g. `/compact`) arrive as inert plain text and are never executed; and ordinary permission prompts still fire for anything the message asks the receiving session to do. On the sending side, Claude is told never to ask another session for an action that was denied or blocked in its own, and to bring that work back to the user ([cross-session-messaging][cc-xsm]). When read on 2026-09-23 the page also said that Claude is told not to change permission settings, `CLAUDE.md` or other configuration at another session's request; that sentence was gone on 2026-12-19.
 
 ### Turning it off
 
-Receiving and sending are independent controls. To stop receiving: set `crossSessionInbound: "refuse"`. To stop sending/listing: add permission deny rules naming the bare tool names `SendMessage` and `ListAgents` (denying `SendMessage` also removes messaging to subagents and agent-team teammates, since they share the tool). An organization can combine both in managed settings:
+Receiving and sending are independent controls. To stop receiving: set `crossSessionInbound: "refuse"`, which wins over every other source from project or local settings, and from user settings unless managed settings or `--settings` set a value. To stop sending/listing: add permission deny rules naming the bare tool names `SendMessage` and `ListAgents` (denying `SendMessage` also removes messaging to subagents and agent-team teammates, since they share the tool). An organization can combine both in managed settings:
 
 ```json
 {
@@ -112,6 +129,8 @@ Receiving and sending are independent controls. To stop receiving: set `crossSes
 ```
 
 With this set, the session still binds an inbox socket but drops everything that arrives without delivering it, and shows no visible change in its own `/status` — confirm the policy by checking the applicable settings files rather than session status ([cross-session-messaging][cc-xsm]).
+
+What the sender sees depends on where it runs. On the same machine the refusing session looks normal in the listing, and the send is reported as refused (since v2.1.238, CHANGELOG; before that it looked like a success). From another machine the session is listed as unable to receive, and the message never leaves ([cross-machine messaging](#cross-machine-messaging-via-remote-control)).
 
 ## `notify_when_idle`
 
@@ -137,6 +156,11 @@ Cloud and other-machine sessions appear in `/list-agents` only while the current
 
 If the sending session isn't connected to Remote Control when it messages a session beyond the local machine, the message still goes through, but carries no reply address, so the receiving Claude cannot answer it — this is the "one-way cross-machine" exception noted under [message delivery](#delivery-and-trust-model) ([cross-session-messaging][cc-xsm]).
 
+Two more cases ([cross-session-messaging][cc-xsm], read 2026-12-19):
+
+- **`can't receive cross-session messages (off in that session)`** in the listing means that messaging isn't available in that session or that its `crossSessionInbound` is `refuse`. The send is refused before it leaves this machine, with a result that starts `Not sent`.
+- **Cloud sessions can't answer** a message from another machine with `SendMessage`, even when it carries a reply address. Read the response in the cloud session's transcript.
+
 ## The Inbox Socket And Messaging Env Vars
 
 Claude Code binds an inbox socket per session with messaging enabled — a Unix domain socket on macOS/Linux (including WSL2) or a named pipe on native Windows — where other local sessions deliver messages. `/status` shows it in a `Peer address` row (prefixed `uds:`), or `unavailable` with a reason if Claude Code couldn't set one up.
@@ -158,7 +182,9 @@ Per the docs, these are properties of the channel itself, not platform gaps:
 - **Same-machine message size cap** — refused at the sender once the serialized message passes about a million characters; nothing reaches the receiving session.
 - **Burst throttling at the sender** — once a rapid burst to one session exceeds what that session's inbox accepts, further sends are refused in the sending session (Claude is told to batch or wait). Before v2.1.236, such sends were reported as sent while silently dropped on the receiving side.
 - **Messages without a prompt from you (v2.1.321–323, CHANGELOG).** How many messages each of your sessions on one machine can send the others before a prompt from you is needed moved from about 20 to 100,000 (v2.1.323). For a Claude Desktop Code tab session the cap before it waits for you to type again moved from 10 to 20 (v2.1.321), then from 20 to 100,000 (v2.1.323).
-- **Loop throttling at the receiver** — the receiving session rate-limits repeated messages per sender, drops identical repeats within a short window, and queues at most 50 accepted messages for Claude to read, so a message loop between two sessions stops on its own ([cross-session-messaging][cc-xsm]).
+- **Loop throttling at the receiver** — the receiving session rate-limits repeated messages per sender, drops identical repeats within a short window, and queues at most 50 accepted messages for Claude to read ([cross-session-messaging][cc-xsm]).
+- **Slow loops aren't stopped**: two sessions on one machine that answer each other slowly enough can exchange thousands of messages without a prompt from you, and each one counts toward usage. End one of the sessions or set it to `refuse`.
+- **Long exchanges can pause**: when a `SendMessage` result begins `Not delivered: this session keeps answering other sessions`, or a long reply chain stops arriving, type a prompt in that session to resume ([cross-session-messaging][cc-xsm], read 2026-12-19).
 
 This design-choice framing is worth noting against [CC-agent-teams-orchestration.md](CC-agent-teams-orchestration.md)'s limitation #12 ("structured messages cannot be broadcast"): that limitation describes the Agent-Teams protocol-message channel specifically and doesn't extend to this plain-text channel, which was never meant to carry structured broadcasts.
 
@@ -166,7 +192,7 @@ This design-choice framing is worth noting against [CC-agent-teams-orchestration
 
 ### Confirmed gates (CHANGELOG-verified)
 
-Cross-checked each stated gate against the [`anthropics/claude-code` CHANGELOG][cc-changelog] (fetched 2026-09-23):
+Cross-checked each stated gate against the [`anthropics/claude-code` CHANGELOG][cc-changelog] (fetched 2026-09-23; the v2.1.238 row and the second v2.1.248 entry 2026-12-19):
 
 | Gate | CHANGELOG entry | Confirms |
 |---|---|---|
@@ -174,14 +200,15 @@ Cross-checked each stated gate against the [`anthropics/claude-code` CHANGELOG][
 | v2.1.225 | "`SendMessage` can now start a conversation with your Remote Control sessions on other machines by name... instead of only replying after they message you first" | Originating (not just replying to) a cross-machine conversation |
 | v2.1.232 | "Type `@` in the prompt to mention another Claude session by name; Claude then uses `SendMessage` to reach that session directly"; "Added `/config` rows for 'Dialog expiry' and 'Messages from your other sessions'" | `@`-mention typeahead; `/config` UI for `crossSessionInbound`/`dialogExpiry` |
 | v2.1.236 | "Added `notify_when_idle` to cross-session `SendMessage`... macOS and Linux" | `notify_when_idle` |
+| v2.1.238 | "Cross-session messaging: sending to a session on this machine that refuses inbound messages (e.g. `crossSessionInbound: "refuse"`) now reports "refused" to the sender instead of a silent success" | The sender learns of a `refuse` |
 | v2.1.239 | "`ListAgents` and `/list-agents` now list your live teammates (previously only subagents and other sessions appeared...)"; "`ListAgents` now tells a session its own name... instead of 'no agent named...'" | Teammates appear in listing; session sees its own name |
 | v2.1.247 | "Changed cross-session peer messages to collapse by default to a one-line `Message from @<sender>: <first line>` preview; Ctrl+O expands the full body" | Preview-line UI (was full text before) |
-| v2.1.248 | "Added cross-session messaging (`SendMessage` / `ListAgents`) between sessions on the same machine on Bedrock, Vertex, and Foundry, and when telemetry is disabled" | Same-machine messaging on those providers / with flag-fetching off |
+| v2.1.248 | "Added cross-session messaging (`SendMessage` / `ListAgents`) between sessions on the same machine on Bedrock, Vertex, and Foundry, and when telemetry is disabled"; "Fixed an invalid `crossSessionInbound` value being silently ignored: it now warns and holds cross-session messages (user settings) or refuses them (managed settings) until fixed" | Same-machine messaging on those providers / with flag-fetching off; how a mistyped value is treated |
 | v2.1.271 | "Fixed cross-session messages held by the receiving session's permission-mode policy leaving no trace: headless senders now get a delivery notice..." | Delivery notices reach `claude -p` senders |
 
 ### Native Windows — unresolved discrepancy
 
-The docs page states native Windows requires **v2.1.234+**, both in its opening note and in its Availability section ("v2.1.224 or later on macOS, Linux, and WSL 2, and v2.1.234 or later on native Windows"). The CHANGELOG's v2.1.234 entry has no cross-session-messaging line for Windows at all; the first (and only) explicit Windows-availability entry found is at **v2.1.239**: "Windows: cross-session messaging is now available, so Claude Code sessions across your machines can message each other with `SendMessage` and find each other with `ListAgents`, as on macOS and Linux." **This is unreconciled as of 2026-09-23** — the two first-party sources disagree by five patch releases, and no CHANGELOG entry at v2.1.234–v2.1.238 supports the docs page's earlier date. Confirm against `claude --version` behavior on a native-Windows install before relying on either number.
+The docs page states native Windows requires **v2.1.234+**, both in its opening note and in its Availability section ("v2.1.224 or later on macOS, Linux, and WSL 2, and v2.1.234 or later on native Windows"). The CHANGELOG's v2.1.234 entry has no cross-session-messaging line for Windows at all; the first (and only) explicit Windows-availability entry found is at **v2.1.239**: "Windows: cross-session messaging is now available, so Claude Code sessions across your machines can message each other with `SendMessage` and find each other with `ListAgents`, as on macOS and Linux." **This is unreconciled as of 2026-12-19** (the page still says v2.1.234) — the two first-party sources disagree by five patch releases, and no CHANGELOG entry at v2.1.234–v2.1.238 supports the docs page's earlier date. Confirm against `claude --version` behavior on a native-Windows install before relying on either number.
 
 ### Platform / provider matrix
 
@@ -208,12 +235,15 @@ Observations from using this feature across sessions, not documented behavior:
 | Source | Content |
 |---|---|
 | [CC cross-session messaging][cc-xsm] | Full feature description: tools, delivery/trust model, `notify_when_idle`, cross-machine transport, inbox socket + env vars, limits, availability |
+| [CC settings reference: `crossSessionInbound`][cc-settings-xsi] · [`dialogExpiry`][cc-settings-dialog] | Precedence between settings sources, treatment of unrecognised values, deadline values and the per-session override (read 2026-12-19) |
 | [CC what's new — 2026-w32][cc-w32] | Ship-week digest confirming v2.1.224 headline gate and macOS/Linux initial availability |
-| [anthropics/claude-code CHANGELOG][cc-changelog] | Version-gate verification for v2.1.224, .225, .232, .236, .239, .247, .248, .271; surfaces the native-Windows gate discrepancy (page: v2.1.234, CHANGELOG: v2.1.239) |
+| [anthropics/claude-code CHANGELOG][cc-changelog] | Version-gate verification for v2.1.224, .225, .232, .236, .238, .239, .247, .248, .271; surfaces the native-Windows gate discrepancy (page: v2.1.234, CHANGELOG: v2.1.239) |
 | [vercel/board README][vboard] · [identity][vboard-identity] · [coding agents][vboard-agents] | Message-board model, `vb` CLI, agent skill, OIDC identity; Apache-2.0; stars and version read 2026-11-24 |
 | CC 2.1.310, Codespaces, 2026-10-24 | Owner observations: `notify_when_idle` notice wording, and the "In Practice" peer-messaging notes above |
 
 [cc-xsm]: https://code.claude.com/docs/en/cross-session-messaging
+[cc-settings-xsi]: https://code.claude.com/docs/en/settings-reference#crosssessioninbound
+[cc-settings-dialog]: https://code.claude.com/docs/en/settings-reference#dialogexpiry
 [cc-w32]: https://code.claude.com/docs/en/whats-new/2026-w32
 [cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [cc-sessions-resume]: https://code.claude.com/docs/en/sessions#resume-a-session
