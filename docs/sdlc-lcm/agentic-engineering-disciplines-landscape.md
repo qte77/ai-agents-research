@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-18
+updated: 2026-12-19
 status: assess
 ---
 
@@ -144,7 +144,10 @@ Olumide ([image][rings-img], hosted by KDnuggets) draws four concentric rings wi
 contains the one before it." It accompanies *An Introduction to Loop Engineering* (2026-07-23, on
 machinelearningmastery.com, as linked from the [KDnuggets roundup][kdn-roundup]); the article page
 (`machinelearningmastery.com/an-introduction-to-loop-engineering/`) refuses automated clients (HTTP 403),
-so only the image and the roundup were read (2026-11-25).
+so only the image and the roundup were read (2026-11-25). KDnuggets now refuses automated clients too, so
+both links point to archived copies (image 2026-08-23, roundup 2026-07-28; read 2026-12-19); the live
+addresses are `kdnuggets.com/kdnuggets-weekly-roundup-2026-07-20` and
+`kdnuggets.com/wp-content/uploads/KDN-Shittu-A-nested-rings-diagram-of-four-concentric-circles.png`.
 
 | Ring, inner to outer | Date on the diagram | What it adds (our words) |
 |---|---|---|
@@ -521,7 +524,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | [Agent Frameworks, Runtimes, and Harnesses- oh my!][lc-fhr] | LangChain's three-way split (Chase, 2025-10-25; read 2026-12-13) that the framework, harness, runtime and builder subsection compares with ours |
 | [How the agent loop works][cc-agent-loop] · [Tool use with Claude][claude-tool-use] | Anthropic docs defining a turn, the end of the loop, and client vs server tools (no page date shown; read 2026-12-03) |
 | [HarnessFlow (arXiv 2611.06254)][harnessflow] · [Meta-Harness repo][meta-harness] | Tree search over whole agent harnesses; its baseline |
-| [Shittu Olumide, four-ring diagram][rings-img] · [KDnuggets roundup][kdn-roundup] | Prompt, context, harness and loop engineering as nested rings with dates; article page not readable (HTTP 403), read 2026-11-25 |
+| [Shittu Olumide, four-ring diagram][rings-img] · [KDnuggets roundup][kdn-roundup] | Prompt, context, harness and loop engineering as nested rings with dates; article page not readable (HTTP 403), read 2026-11-25; both links are archived copies (read 2026-12-19) |
 | [Avi Chawla, Daily Dose of Data Science][chawla-rings] · [Simpliaxis][simpliaxis-rings] | Practitioner posts that disagree on the outermost layer (loop vs harness), read 2026-11-25 |
 | [Lulla et al. (arXiv 2608.21884)][loop-study] · [Guo et al. (arXiv 2606.20683)][harness-survey] | Loop-engineering study (grey literature, 217 repositories) and agent-harness survey; abstracts read 2026-11-25 |
 | [Anthropic, "Working with AI"][anthropic-wwai] · [Claude customer stories][claude-customers] · [Zendesk story][claude-zendesk-story] | Vendor-authored interview study (66 interviews, 58 customers, non-random; PDF appendix read) and the vendor customer-story index (299 stories); Zendesk figure is vendor-reported (read 2026-12-04) |
@@ -730,8 +733,8 @@ What AI and agent credentials examine across certification bodies and platform v
 [cc-loop-cron]: ../cc-native/configuration/CC-loop-cron-analysis.md
 [cc-sched]: ../cc-native/ci-remote/CC-web-scheduled-tasks-analysis.md
 [rust-anything]: https://github.com/erkamyaman/rust-anything
-[rings-img]: https://www.kdnuggets.com/wp-content/uploads/KDN-Shittu-A-nested-rings-diagram-of-four-concentric-circles.png
-[kdn-roundup]: https://www.kdnuggets.com/kdnuggets-weekly-roundup-2026-07-20
+[rings-img]: https://web.archive.org/web/20260823120133/https://www.kdnuggets.com/wp-content/uploads/KDN-Shittu-A-nested-rings-diagram-of-four-concentric-circles.png
+[kdn-roundup]: https://web.archive.org/web/20260728183619/https://www.kdnuggets.com/kdnuggets-weekly-roundup-2026-07-20
 [chawla-rings]: https://blog.dailydoseofds.com/p/prompt-context-harness-and-loop-engineering
 [simpliaxis-rings]: https://www.simpliaxis.com/resources/prompt-context-loop-harness-engineering
 [loop-study]: https://arxiv.org/abs/2608.21884
