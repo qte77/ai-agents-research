@@ -2,7 +2,7 @@
 title: CC Environment Variables Reference
 purpose: Consolidated reference for CLAUDE_CODE_* and related env vars relevant to autonomous agent workflows, including undocumented vars from binary string extraction.
 created: 2026-03-27
-updated: 2026-12-18
+updated: 2026-12-19
 status: adopt
 ---
 
@@ -285,7 +285,7 @@ Cross-ref: [CC-binary-architecture.md](CC-binary-architecture.md), [CC RE landsc
 | Variable | Inferred Purpose | Notes |
 |---|---|---|
 | `CLAUDE_CODE_ENABLE_CFC` | Unknown feature gate | String extraction, CC 2.1.87 |
-| `CLAUDE_CODE_ENABLE_XAA` | Unknown feature gate | String extraction, CC 2.1.87 |
+| `CLAUDE_CODE_ENABLE_XAA` | Removed in 2.1.352: it turned on an experimental MCP sign-in (`claude mcp xaa`, `--xaa`); such servers now use the normal OAuth sign-in in `/mcp`. Absent from the 2.1.353 binary | String extraction, CC 2.1.87; [changelog][changelog] (2.1.352, read 2026-12-19) |
 | `CLAUDE_CODE_ENABLE_TASKS` | Enable task system | String extraction, CC 2.1.87 |
 | `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION` | Prompt suggestions | String extraction, CC 2.1.87 |
 | `CLAUDE_CODE_ENABLE_FINE_GRAINED_TOOL_STREAMING` | Tool-level streaming. Adds `eager_input_streaming: true` to tool definitions. Reduces permission prompt latency from 10-20s to 1-3s (especially Bedrock). Now GA across all platforms. `1` to enable, `0` to disable | String extraction, CC 2.1.87; confirmed GA |

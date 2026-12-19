@@ -3,7 +3,7 @@ title: CC Version Pinning & Provider Resilience
 source: https://code.claude.com/docs/en/setup
 purpose: How to pin Claude Code versions for reproducible CI/CD, containers, self-hosted runners and cloud dev environments, and stay resilient to Anthropic API outages or discontinuation.
 created: 2026-03-12
-updated: 2026-12-12
+updated: 2026-12-19
 status: reference
 ---
 
@@ -17,7 +17,7 @@ Claude Code auto-updates by default, which is fine for interactive development b
 
 ### Native Installer (Recommended)
 
-The native installer accepts a specific version number or release channel ([source][cc-setup]).
+The native installer accepts a specific version number or release channel ([source][cc-setup]). From 2027-01-06, a native install stays on its version when its release channel moves back to a release older than 2.1.353; `claude install <version>` still installs an older one on purpose ([changelog][cc-changelog] 2.1.353, read 2026-12-19).
 
 ```bash
 # Pin to exact version
@@ -407,3 +407,4 @@ For scenarios where Anthropic may be entirely unavailable (business discontinuat
 [gh-runners]: https://docs.github.com/en/actions/concepts/runners/self-hosted-runners
 [gh-runners-req]: https://docs.github.com/en/actions/reference/runners/self-hosted-runners#requirements-for-self-hosted-runner-machines
 [gh-runners-net]: https://docs.github.com/en/actions/reference/runners/self-hosted-runners#requirements-for-communication-with-github
+[cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
