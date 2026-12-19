@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-14
+updated: 2026-12-18
 status: assess
 ---
 
@@ -381,7 +381,7 @@ NEW vs current repo coverage: **BDD, ATDD, EDD-as-methodology, Dave Farley, DDD+
 
 By 2026 every major coding tool shipped an SDD flavor. The frameworks: [github/spec-kit][spec-kit], [Fission-AI/OpenSpec][openspec], [bmad-code-org/BMAD-METHOD][bmad], buildermethods/agent-os, [Kiro][kiro-doc] and Tessl. Dated stars, licenses, releases and the workflow comparison live in [spec-driven-frameworks-landscape.md](../non-cc/frameworks/spec-driven-frameworks-landscape.md), the single home for those figures.
 
-**Adjacent 2026 developments:** Anthropic's own [The AI-Native SDLC Playbook][anthropic-sdlc] (Aug 2026) operationalizes SDD as a committed artifact chain — "the intent, the spec, the plan, the diff and the review findings are the audit trail" — across six loop stages (Plan/Design/Build/Test/Deploy/Maintain), with a control-band breach in production writing the next `intent.md` to restart the loop. `CLAUDE.md` carries institutional knowledge across sessions; **Skills** encode organizational policy as advisory, reusable constraints; **Hooks** are the deterministic enforcement layer (blocking unsafe edits, gating approvals); **Evals** form the regression suite triggered on config/prompt changes. A human always accepts the spec before build starts, consulting a technical lead for anything the org classes as higher-risk; humans also approve the implementation plan and hold exclusive PR-merge and deploy authorization. In an adjacent domain, [SMART][smart] (Kushnir, Noorbakhsh, Sreedhar et al., Sep 2026) pushes design-docs-as-source past code review into ML systems tooling: an ML performance-modeling repo holds "almost no code," only a DAG of natural-language design docs, and coding sub-agents regenerate the implementation from the docs on each version update — validated against hand-audited reference models including DeepSeek-V3.
+**Adjacent 2026 developments:** Anthropic's own [The AI-Native SDLC Playbook][anthropic-sdlc] (Aug 2026) operationalizes SDD as a committed artifact chain — "the intent, the spec, the plan, the diff and the review findings are the audit trail" — across six loop stages (Plan/Design/Build/Test/Deploy/Maintain), with a control-band breach in production writing the next `intent.md` to restart the loop. `CLAUDE.md` carries institutional knowledge across sessions; **Skills** encode organizational policy as advisory, reusable constraints; **Hooks** are the deterministic enforcement layer (blocking unsafe edits, gating approvals); **Evals** form the regression suite triggered on config/prompt changes. A human always accepts the spec before build starts, consulting a technical lead for anything the org classes as higher-risk; humans also approve the implementation plan and hold exclusive PR-merge and deploy authorization (a [December 2026 post](#vendor-guide-anthropic-the-path-to-an-ai-native-sdlc) goes further: at the highest level of its Deploy stage, Claude Approvals (beta) lets Claude approve some changes under rules and risk levels the team sets). In an adjacent domain, [SMART][smart] (Kushnir, Noorbakhsh, Sreedhar et al., Sep 2026) pushes design-docs-as-source past code review into ML systems tooling: an ML performance-modeling repo holds "almost no code," only a DAG of natural-language design docs, and coding sub-agents regenerate the implementation from the docs on each version update — validated against hand-audited reference models including DeepSeek-V3.
 
 ## Reference implementation: open-agentic-coding-harness
 
@@ -397,6 +397,50 @@ The ladders above cover how to build; one vendor guide adds how to hand an agent
 - **A named human owner per workflow** — one person accountable for outcomes.
 
 These map onto the Layer 4 evals (regression suite) and the human-approval gates above; the shadow period and the named owner are the parts this landscape did not state. The guide also quotes an analyst forecast about future autonomous decisions, which is omitted here as unnamed and unverified.
+
+### Vendor guide: Anthropic, "The path to an AI-native SDLC"
+
+Anthropic's [post of 2026-12-17][anthropic-sdlc-path] (read 2026-12-18) is the how-to-start companion to the playbook above. It is
+vendor guidance that points to the vendor's own products. The order of work carries over to other tools:
+
+1. **Before starting.** For at least one team: it uses the coding agent on real work every week; agents can read and check the code
+   and the ticket system; sessions export telemetry to a system that is already monitored; limits on what agents can reach are set
+   before they get more autonomy; one command runs the build and the tests, so the agent can check its own work; and one person or
+   team owns the rollout, with a senior leader as its champion.
+2. **Agree on targets.** One number for speed and one for quality, so that speed is not bought with quality. The post's example: median days from
+   ticket to deploy from 20 to 15 in 30 days, with no rise in the share of merged pull requests that get reverted. It calls pull request counts
+   an imperfect measure.
+3. **Sort changes by risk.** A senior engineer and the control owner sort recent changes into exploration, routine and critical. The stated aim is fewer human
+   approvals on low-risk changes, but only after the safeguards are in place. A person can still approve every change: the lists
+   only say how closely that person should look. Block, for example, leaves merges to main and production deploys to people.
+4. **Build a small eval set** from incidents, reverts, bugs that review missed and review comments that found real problems. Name the
+   owners: an executive sponsor, a product owner for intent and specs, a tech lead for the review policy, a security lead from the
+   start, and a platform engineer with a release or change manager for the approval gates.
+5. **Find the longest wait.** Time each stage from its own start to its own end (for example, pull request ready to approvals done)
+   with data from the last one to three months. Pick the slowest stage, and only if its owner is willing and keeps time free each week.
+6. **Fix it on one real change.** Run the steps by hand at first and automate only those that prove reliable. A policy starts as a
+   skill; it becomes a hook only when the rule allows no exceptions.
+7. **Shadow, compare, expand.** A new agent is graded on the eval set, then judges live changes without acting, and its output is compared with the team's
+   decisions. More teams join once the speed target is met and reverts stay flat. The eval set runs again after any change to a rule, a skill or the model.
+
+The post describes three maturity levels for each stage: **crawl** (people prompt), **walk** (people approve) and **run** (people set limits or policies).
+
+| Stage | Walk | Run |
+| --- | --- | --- |
+| Plan | Claude drafts an intent file with a governed skill; the product owner accepts or closes it | The intent format is defined once and shared as a plugin; Claude drafts the intent file, which is merged into the feature branch as its source of truth |
+| Design | One spec written from the accepted intent, with security, compliance and privacy policies applied | Anthropic's own Claude Code team plans more in pull requests and prototypes than in design docs; if Claude rates a launch low risk, the team can approve its own project security review |
+| Build | Claude builds from the spec in auto mode with shared skills and hooks | Engineers run several isolated sessions, each with a definition of done |
+| Test | Claude runs build, tests and lint before it reports the work as done | Verification skills run before a pull request opens; evals judge changes to the set-up |
+| Deploy | Claude reviews every pull request, a code owner approves every one, and a hook holds deploy commands for a release manager | Tests are chosen by impact; Claude Approvals (beta) applies the team's rules and risk levels to decide who approves, and when Claude may |
+| Maintain | A metric outside its range starts a read-only investigation; a person decides | For serious problems, Claude opens a pull request or starts a pre-approved runbook; each fixed incident adds an eval |
+
+**Making a codebase readable for agents.** For modern apps that change often: a map of the main areas, how to build and test each
+one, and the team's conventions, drafted by Claude and corrected by the repository's owner. Legacy apps and monorepos may need
+more, such as API docs, business rules and how key workflows run, kept where the agent can read them. If the test command takes more than about two minutes, find a faster subset. For old code, start with a small task and not with the
+most fragile system. Existing trackers can stay: pick one source of truth per artifact and link the copies.
+
+**Vendor figures, with no method given in the post:** merged pull requests to the Claude Code codebase more than doubled from June to September (the post gives
+no year), while the share reverted fell by more than 40%.
 
 ### Vendor interview study: Anthropic, "Working with AI"
 
@@ -492,6 +536,7 @@ What AI and agent credentials examine across certification bodies and platform v
 | [HarnessDev (arXiv 2609.01437)][harnessdev] | Benchmark: can LLMs build and evolve their own harness? |
 | [AutoDesign (arXiv 2608.13560)][autodesign-paper] · [repo][autodesign-repo] | Meta-harness optimization for long-horizon agentic design |
 | [RobustSGPO (arXiv 2609.09646)][robustsgpo] | Search-space control for agent harness evolution |
+| [Anthropic — The path to an AI-native SDLC][anthropic-sdlc-path] | Targets, risk lists, longest wait, shadow mode; crawl, walk and run per stage (2026-12-17, read 2026-12-18) |
 | [Anthropic — The AI-Native SDLC Playbook][anthropic-sdlc] | intent.md→spec.md→plan.md artifact chain; CLAUDE.md/Skills/Hooks/Evals loop |
 | [SMART (arXiv 2609.05364)][smart] | Design-docs-as-source ML performance tool; docs-only repo regenerated by coding sub-agents |
 | André Lindenberg — *From Loops to Graphs* (LinkedIn, 2026-07-25; `linkedin.com/pulse/from-loops-graphs-andré-lindenberg-m8jae`) | Design lens: graph engineering as the wiring already present in shipped software factories (LinkedIn — not link-checked) |
@@ -624,6 +669,7 @@ What AI and agent credentials examine across certification bodies and platform v
 [autodesign-paper]: https://arxiv.org/abs/2608.13560
 [autodesign-repo]: https://github.com/Yaxin9Luo/AutoDesign
 [robustsgpo]: https://arxiv.org/abs/2609.09646
+[anthropic-sdlc-path]: https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start
 [anthropic-sdlc]: https://claude.com/blog/the-ai-native-sdlc-playbook
 [smart]: https://arxiv.org/abs/2609.05364
 [turingpost-graph]: https://www.turingpost.com/p/is-graph-engineering-real-why-everyone-is-talking-about-it
