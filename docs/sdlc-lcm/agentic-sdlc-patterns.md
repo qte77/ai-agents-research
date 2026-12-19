@@ -44,8 +44,8 @@ injection that can end in a deploy (two replies to the post make this point). Ke
 validated-schema gate between an alert and a new intent file. No data or sources; the post links to
 the author's commercial "governing AI agents" offer. Anthropic does use the term "AI-native SDLC", in its playbook and in
 a post of 2026-12-17 ([summary](agentic-engineering-disciplines-landscape.md#vendor-guide-anthropic-the-path-to-an-ai-native-sdlc)).
-That post keeps a person in the Maintain stage: at its highest level Claude opens a pull request for review or starts a
-runbook approved beforehand.
+That post keeps a person in the Maintain stage: at its highest level, for serious problems, Claude opens a pull request
+for review or starts a runbook approved beforehand.
 
 ## 2. Agentic SDLC (Microsoft/GitLab/PwC)
 
