@@ -88,8 +88,8 @@ The `/config` row **"Messages from your other sessions"** sets this (requires v2
 **Which source wins** ([settings reference][cc-settings-xsi], read 2026-12-19). The key can go in any settings file, but not every file can loosen it:
 
 - Managed settings, the `--settings` flag and user settings are the trusted sources. Claude Code reads them in that order and takes the first value it finds.
-- A project or local value counts only when it is stricter than that result (`refuse` over `hold` over `accept`). A checked-in `refuse` therefore holds for everyone in the repo, and a checked-in `accept` changes nothing.
-- A value Claude Code doesn't recognise triggers a warning. In a user, project, local or `--settings` file it holds inbound messages, even over an `accept` elsewhere; in managed settings it counts as `refuse`. Before v2.1.248 it was ignored without a warning.
+- A project or local value counts only when it is stricter than that result (`refuse` over `hold` over `accept`). A checked-in `refuse` therefore holds for everyone in the repo, and a checked-in `accept` changes nothing. When no trusted source sets a value, a project or local `hold` or `refuse` still applies and replaces the per-message default.
+- A value Claude Code doesn't recognise triggers a warning. In a user, project, local or `--settings` file it holds inbound messages, even over an `accept` elsewhere; in managed settings it counts as `refuse`. A `refuse` from another source still applies, and fixing or removing the value clears the hold. Before v2.1.248 it was ignored without a warning.
 
 When no `crossSessionInbound` value applies, Claude Code decides per message from both sessions' permission modes, grouped into two classes — bypassing (`bypassPermissions`, and plan mode in interactive terminal sessions with bypass available) versus prompting (`auto`, `acceptEdits`, `dontAsk`, and default):
 
@@ -184,7 +184,7 @@ Per the docs, these are properties of the channel itself, not platform gaps:
 - **Messages without a prompt from you (v2.1.321–323, CHANGELOG).** How many messages each of your sessions on one machine can send the others before a prompt from you is needed moved from about 20 to 100,000 (v2.1.323). For a Claude Desktop Code tab session the cap before it waits for you to type again moved from 10 to 20 (v2.1.321), then from 20 to 100,000 (v2.1.323).
 - **Loop throttling at the receiver** — the receiving session rate-limits repeated messages per sender, drops identical repeats within a short window, and queues at most 50 accepted messages for Claude to read ([cross-session-messaging][cc-xsm]).
 - **Slow loops aren't stopped**: two sessions on one machine that answer each other slowly enough can exchange thousands of messages without a prompt from you, and each one counts toward usage. End one of the sessions or set it to `refuse`.
-- **Long exchanges can pause**: when a `SendMessage` result begins `Not delivered: this session keeps answering other sessions`, or a long reply chain stops arriving, type a prompt in that session to resume ([cross-session-messaging][cc-xsm], read 2026-12-19).
+- **Long exchanges can pause**: when a `SendMessage` result begins `Not delivered: this session keeps answering other sessions`, type a prompt in that session to resume. When a long reply chain stops arriving, type one in any session of the chain ([cross-session-messaging][cc-xsm], read 2026-12-19).
 
 This design-choice framing is worth noting against [CC-agent-teams-orchestration.md](CC-agent-teams-orchestration.md)'s limitation #12 ("structured messages cannot be broadcast"): that limitation describes the Agent-Teams protocol-message channel specifically and doesn't extend to this plain-text channel, which was never meant to carry structured broadcasts.
 
