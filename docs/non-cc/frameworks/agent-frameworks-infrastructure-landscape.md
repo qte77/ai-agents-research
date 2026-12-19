@@ -495,7 +495,7 @@ The post-retrieval / analysis layer: once a GraphRAG pipeline or knowledge graph
 
 | Tool | Renderer | License | Latest release (2026-11-21) | Fit |
 |---|---|---|---|---|
-| [vis-network](https://github.com/visjs/vis-network) | Canvas, force-directed layout | Apache-2.0 (dual with MIT) | v10.1.5 (2026-11-08) | Embeddable interactive graphs, static sites |
+| [vis-network](https://github.com/visjs/vis-network) | Canvas, force-directed layout | Apache-2.0 (dual with MIT) | v10.2.0 (2026-12-18; read 2026-12-19) | Embeddable interactive graphs, static sites |
 | [D3.js](https://github.com/d3/d3) | SVG / Canvas toolkit | ISC | v7.9.2 (2026-11-03) | Maximal control; you write the layout, not a drop-in graph renderer |
 | [Cytoscape.js](https://github.com/cytoscape/cytoscape.js) | Browser + Node, built-in layouts | MIT | v3.35.0 (2026-11-10) | Graph-theory analysis, network biology |
 | [Sigma.js](https://github.com/jacomyal/sigma.js) | WebGL | MIT | sigma@4.0.6 (2026-11-10) | Larger graphs in the browser (WebGL is the project's approach; no figure checked) |

@@ -3,12 +3,12 @@ title: Microsoft MXC (Execution Containers) Analysis
 source: https://github.com/microsoft/mxc
 purpose: Analysis of Microsoft's MXC, a cross-platform, policy-driven sandbox SDK for running agent-generated code and tools, with a Windows-native process container.
 created: 2026-11-09
-updated: 2026-12-03
+updated: 2026-12-19
 status: assess
 ---
 
-**Details:** MIT; v1.0.0 GA 2026-10-07, latest v1.1.0 (2026-11-15; adds experimental MicroVM (NVX, Windows x64) and Windows 365 for Agents backends, Dev JSON APIs and Seatbelt Learning Mode); 3,198★ (checked
-2026-11-26). Also runs on or integrates with: `windows`, `linux`, `macos`.
+**Details:** MIT; v1.0.0 GA 2026-10-07, latest v1.3.0 (2026-12-19; see [Releases since GA](#releases-since-ga)); 3,274★ (read
+2026-12-19). Also runs on or integrates with: `windows`, `linux`, `macos`.
 
 ## What It Is
 
@@ -32,7 +32,17 @@ For this corpus its main interest is Windows: Claude Code's own sandbox has no n
 
 **Modes.** The blog describes three: **Enforcement** ("Run the workload with its production policy"), **Learning** (blocks and records ungranted access, to check the policy grants only what's needed) and **Permissive** ("Observe agent activity without enforcing policy"). The repo's audit mode, `wxc-exec.exe --audit policy.json`, records accesses to help write a policy; the README warns it "turns off all sandbox security for the workload being analyzed. Never use it to run untrusted code."
 
-**Management.** "Intune policy will soon be available to manage MXC process containers used by MXC-integrated agents on Windows 11" (blog; announced, not shipped). Windows 365 support for MXC is GA per the blog.
+**Management.** "Intune policy will soon be available to manage MXC process containers used by MXC-integrated agents on Windows 11" (blog; announced, not shipped). Windows 365 support for MXC is GA per the blog; the repo's own Windows 365 for Agents backend is still experimental (see [Caveats](#caveats)).
+
+### Releases since GA
+
+From the [release notes][mxc-releases] (read 2026-12-19). Most development features are reached through the Dev APIs, not the stable contract.
+
+| Release | Development or experimental | Changes to existing behavior |
+|---|---|---|
+| v1.1.0 (2026-11-15) | MicroVM (NVX, Windows x64) and Windows 365 for Agents backends, Dev JSON APIs, Seatbelt Learning Mode | The Windows process container no longer falls back to a filesystem broker or host-permission changes: a host or policy it can't support is rejected before launch. Bubblewrap gets an always-on seccomp filter for socket families and `io_uring` |
+| v1.2.0 (2026-12-05) | Policy preparation: when the Windows process container refuses a policy, MXC proposes a corrected request that never grants more access than the original, and the caller decides whether to retry | Linux hardening: Bubblewrap workloads lose all capabilities, can't create user namespaces and don't inherit the host environment; LXC containers no longer run privileged. Saved Learning Mode trace files are deleted after 7 days |
+| v1.3.0 (2026-12-19) | Listing visible Windows services from a process container; Windows 365 pool discovery (approved tenants only); a new IsolationSession implementation behind a build feature and two flags, with the old one still the default | Stricter native-library loading: on Windows the default-loader fallback no longer searches `PATH` or the working directory. Node passes process-container terminal (PTY) requests outside the command line, so their contents stay out of process logs |
 
 ## Agent Support (announced by Microsoft)
 
@@ -40,8 +50,8 @@ The blog says agents and frameworks "already support MXC, including GitHub Copil
 
 ## Caveats
 
-- **Telemetry.** Per the README (checked 2026-11-26), eligible Windows builds send Required diagnostic data for all supported request contracts (`0.9.0-alpha`, `1.0.0` and `1.1.0-alpha`) (four events: execution start and end, categorized failures, process exits). Per the README these "need no user consent or per-request opt-in, and administrative policy does not block them". Consent-management APIs remain but do not enable or disable Required collection; local debug builds are not routed to Microsoft, while release builds built from source are routed unless the component path variable is set empty; telemetry is a no-op on non-Windows platforms.
-- **Experimental backends.** Windows Sandbox, MicroVM and Hyperlight are marked experimental; the GA claim covers the stable contract and default backends.
+- **Telemetry.** Per the README (checked 2026-12-19), eligible Windows builds send Required diagnostic data for all supported request contracts (`0.9.0-alpha`, `1.0.0` and `1.1.0-alpha`) (four events: execution start and end, categorized failures, process exits). Per the README these "need no user consent or per-request opt-in, and administrative policy does not block them". Consent-management APIs remain but do not enable or disable Required collection; local debug builds are not routed to Microsoft, while release builds built from source are routed unless the component path variable is set empty; telemetry is a no-op on non-Windows platforms.
+- **Experimental backends.** Windows Sandbox, MicroVM and Hyperlight are marked experimental; the GA claim covers the stable contract and default backends. The README's table does not list the Windows 365 for Agents backend; the v1.3.0 notes require an approved tenant and an experimental opt-in for it. The README does not mark `isolation_session` as experimental, but the v1.3.0 notes say both of its implementations "currently use Windows Preview APIs".
 - **Containment strength varies by backend.** A process container (AppContainer, Seatbelt, Bubblewrap) is a weaker boundary than a VM; the blog positions MicroVM for "Higher-risk workloads that benefit from a hardware-backed virtualized boundary."
 
 ## Adoption Decision
@@ -59,7 +69,8 @@ The blog says agents and frameworks "already support MXC, including GitHub Copil
 | Source | Content |
 |---|---|
 | [Windows Developer blog, 2026-10-07][blog] | GA announcement, backend table, Enforcement/Learning/Permissive modes, agent support lists, OpenShell integration, Intune plan, Windows 365 GA |
-| [microsoft/mxc README][repo] | Name, backends per platform, experimental flags, audit-mode warning, telemetry; `gh api` (MIT `LICENSE.md`, releases v1.0.0 2026-10-07 / v1.0.1 2026-10-17 / v1.1.0 2026-11-15, 3,198★), checked 2026-11-26 |
+| [microsoft/mxc README][repo] | Name, backends per platform, experimental flags, audit-mode warning, telemetry; `gh api` (MIT, 3,274★), checked 2026-12-19 |
+| [microsoft/mxc releases][mxc-releases] | Release dates (v1.0.0 2026-10-07, v1.0.1 2026-10-17, v1.1.0 2026-11-15, v1.2.0 2026-12-05, v1.3.0 2026-12-19); notes of v1.1.0, v1.2.0 and v1.3.0, read 2026-12-19 |
 | [Containment policy 1.0.0][mxc-policy] | Stable contract status, closed JSON request, network deny defaults |
 | [Process-container networking][mxc-networking] | WFP-based network enforcement on Windows |
 | [OS-version support][mxc-os] | Minimum Windows 11 builds per backend |
@@ -67,6 +78,7 @@ The blog says agents and frameworks "already support MXC, including GitHub Copil
 
 [blog]: https://blogs.windows.com/windowsdeveloper/2026/10/07/microsoft-execution-containers-policy-driven-containment-for-ai-agents/
 [repo]: https://github.com/microsoft/mxc
+[mxc-releases]: https://github.com/microsoft/mxc/releases
 [mxc-policy]: https://github.com/microsoft/mxc/blob/main/docs/containment-policy/1.0.0/policy.md
 [mxc-networking]: https://github.com/microsoft/mxc/blob/main/docs/backends/process-container/networking.md
 [mxc-os]: https://github.com/microsoft/mxc/blob/main/docs/backends/process-container/os-version-support.md
