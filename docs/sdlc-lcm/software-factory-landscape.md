@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-18
+updated: 2026-12-19
 status: assess
 ---
 
@@ -357,6 +357,9 @@ SLSA's own tooling has changed (read 2026-12-16): the [`slsa-github-generator`][
 [`slsa-verifier`][slsa-old-ver] repos are archived, and [their successors][slsa-next] are the [attester][slsa-attester],
 the [verifier][slsa-verifier-new] (both v0.1.3) and reusable [actions][slsa-actions]. Existing provenance stays valid.
 
+For industrial products, whether following IEC 62443 will count as CRA conformity is still open; see
+[industrial and OT security standards][ot-std].
+
 Our reading for agent-produced code: the evidence is only as good as the party that makes it. Provenance that the
 build platform signs says which pipeline ran, not that the agent's work was right, so it should be signed by CI with a
 key the agent cannot reach (Meppiel's design, above) and checked against a policy the delivery cannot edit. A VEX
@@ -537,6 +540,7 @@ HumanLayer's separate approval-gate SDK),
 [git-ai]: https://github.com/feder-cr/git-ai/blob/main/doc/graft/VERIFY.md
 [hlyr-ace-xref]: ../cc-native/context-memory/CC-memory-system-analysis.md#context-engineering-workflow-ace-fca
 [disciplines-graph]: agentic-engineering-disciplines-landscape.md
+[ot-std]: industrial-ot-security-standards-landscape.md#cyber-resilience-act-and-iec-62443
 [minions]: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents
 [inspect]: https://ramp.com/blog/introducing-inspect
 [open-inspect]: https://github.com/open-inspect/background-agents
