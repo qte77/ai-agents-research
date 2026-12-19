@@ -32,7 +32,7 @@ For this corpus its main interest is Windows: Claude Code's own sandbox has no n
 
 **Modes.** The blog describes three: **Enforcement** ("Run the workload with its production policy"), **Learning** (blocks and records ungranted access, to check the policy grants only what's needed) and **Permissive** ("Observe agent activity without enforcing policy"). The repo's audit mode, `wxc-exec.exe --audit policy.json`, records accesses to help write a policy; the README warns it "turns off all sandbox security for the workload being analyzed. Never use it to run untrusted code."
 
-**Management.** "Intune policy will soon be available to manage MXC process containers used by MXC-integrated agents on Windows 11" (blog; announced, not shipped). Windows 365 support for MXC is GA per the blog.
+**Management.** "Intune policy will soon be available to manage MXC process containers used by MXC-integrated agents on Windows 11" (blog; announced, not shipped). Windows 365 support for MXC is GA per the blog; the repo's own Windows 365 for Agents backend is still experimental (see [Caveats](#caveats)).
 
 ### Releases since GA
 
@@ -51,7 +51,7 @@ The blog says agents and frameworks "already support MXC, including GitHub Copil
 ## Caveats
 
 - **Telemetry.** Per the README (checked 2026-12-19), eligible Windows builds send Required diagnostic data for all supported request contracts (`0.9.0-alpha`, `1.0.0` and `1.1.0-alpha`) (four events: execution start and end, categorized failures, process exits). Per the README these "need no user consent or per-request opt-in, and administrative policy does not block them". Consent-management APIs remain but do not enable or disable Required collection; local debug builds are not routed to Microsoft, while release builds built from source are routed unless the component path variable is set empty; telemetry is a no-op on non-Windows platforms.
-- **Experimental backends.** Windows Sandbox, MicroVM and Hyperlight are marked experimental; the GA claim covers the stable contract and default backends. The README does not mark `isolation_session` as experimental, but the v1.3.0 notes say both of its implementations "currently use Windows Preview APIs".
+- **Experimental backends.** Windows Sandbox, MicroVM and Hyperlight are marked experimental; the GA claim covers the stable contract and default backends. The README's table does not list the Windows 365 for Agents backend; the v1.3.0 notes require an approved tenant and an experimental opt-in for it. The README does not mark `isolation_session` as experimental, but the v1.3.0 notes say both of its implementations "currently use Windows Preview APIs".
 - **Containment strength varies by backend.** A process container (AppContainer, Seatbelt, Bubblewrap) is a weaker boundary than a VM; the blog positions MicroVM for "Higher-risk workloads that benefit from a hardware-backed virtualized boundary."
 
 ## Adoption Decision
