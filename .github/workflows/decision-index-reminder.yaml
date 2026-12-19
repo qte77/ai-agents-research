@@ -1,9 +1,10 @@
 ---
 name: Decision index reminder
 
-# Weekly reminder to look at the Artificial Analysis Decision Index by hand (owner decision,
-# 2026-12-18; plan 0023 row N356). It only opens an `index-check` issue and fetches nothing: the site's terms of
-# use forbid scripted access, so the check stays manual, in a browser. Close the issue once the
+# Weekly reminder to check the Artificial Analysis Decision Index (owner decisions, 2026-12-18;
+# plan 0023 row N356). It only opens an `index-check` issue and fetches nothing: the site's terms of
+# use restrict automated access, so CI never reads the page. The owner does the check, in a browser
+# or with one read of that single page a week from an agent session. Close the issue once the
 # week's check is done; if it is still open at the next run, it gets a comment instead of a duplicate.
 
 on:
@@ -30,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           gh label create index-check --color FBCA04 \
-            --description "Weekly manual check of the Artificial Analysis Decision Index" --force
+            --description "Weekly owner check of the Artificial Analysis Decision Index" --force
           today="$(date -u +%Y-%m-%d)"
           # Match only this workflow's own issues (bot author + title), so relabelling another
           # issue `index-check` cannot redirect the reminder comment to it.
@@ -45,7 +46,7 @@ jobs:
           cat > issue-body.md <<'EOF'
           Weekly reminder from `decision-index-reminder.yaml`. Nothing was fetched.
 
-          1. In a browser, open the [Decision Index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) by Artificial Analysis. Don't use a script or a coding agent's fetch tool: the site's terms forbid automated access.
+          1. Open the [Decision Index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) by Artificial Analysis in a browser, or read that one page once from an agent session (owner decision, 2026-12-18). Read no other page of the site, don't retry a refused read, and never read it from CI: the site's terms restrict automated access.
           2. Compare it with the Decision Index section of `docs/non-cc/reference/system-1-decision-models-landscape.md`: the index version, who leads, the best open model, where Jev stands, how many models it tracks, and whether a model under "Not on this index" has been added.
           3. If something changed, update the few results named there and wherever else `docs/` cites this index (search for `Artificial Analysis`), with credit, a link and the date read. Don't copy tables or score lists.
           4. Close this issue.
