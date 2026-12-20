@@ -2,7 +2,7 @@
 title: "AI Security & Governance Frameworks Analysis"
 purpose: Analysis of AI security and governance frameworks (MAESTRO, MITRE ATLAS, NIST AI RMF, ISO 42001/23894) plus the EU AI Act regulation text and SOC 2 touchpoints, applicable to multi-agent systems.
 created: 2026-03-01
-updated: 2026-12-16
+updated: 2026-12-20
 status: assess
 ---
 
@@ -385,6 +385,36 @@ Article 3(3) and 3(4)) and to the classification of the AI system or model.
 - The application date was not moved: 2026/1744 amends Art. 113 points (a), (c) and a new (d), not the
   general 2 Aug 2026 date.
 
+#### How one provider marks output: Claude
+
+Read 2026-12-20 on Anthropic's own pages: the [text watermark docs][claude-watermark-docs], the
+[announcement][claude-watermark-news] (2026-08-14) and the [help-centre article][claude-marking-help].
+Evidence level: documented by the vendor; this corpus tested nothing.
+
+- **Why:** Anthropic says it signed the EU Code of Practice on Transparency of AI-Generated Content in
+  July 2026 and marks output to comply with the Act. It applies the marks worldwide, because it cannot
+  yet limit them by region.
+- **Text:** a watermark carried in word choice, built on Google DeepMind's SynthID-Text method. Where
+  several next words fit equally well, a secret key, not plain randomness, settles the pick. It adds no
+  tokens or characters, does not change the price, and holds nothing about the user or organisation.
+- **Files:** signed C2PA Content Credentials in the metadata of files Claude creates (for example PNG
+  or JPEG), only where a surface offers Claude's file generation. Anthropic offers a free checker.
+- **Coverage:** models launched in the EU on or after 2 Aug 2026 mark from launch, and earlier models
+  were added; the help-centre table lists which. Text from supported models is marked on the API, the
+  Claude apps, Claude Code, Claude Cowork and Claude Tag, and through AWS, Google Cloud and Microsoft Foundry.
+- **Sampling caveat:** for six older models (Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 and
+  Haiku 4.5), a non-default `temperature`, `top_p` or `top_k` may drop the watermark. The docs say to
+  omit all three if you need it, including any a framework sets for you.
+- **Detection:** a detection API in private preview for eligible organisations (Anthropic names
+  regulators, law enforcement, media, fact-checkers, researchers, educational bodies and EU civil
+  society) and for enterprises that must check their own Claude output; wider access is planned.
+- **Limits:** a match only says Claude was likely involved; it cannot show human authorship or another
+  model's. Short passages, exact or factual text, code and light proofreading carry little or no
+  signal, and a full rewrite removes it. A missing mark does not show that a person wrote the text.
+- **For agents built on Claude (our reading):** the model provider marks the output; a deployer keeps
+  its own 50(4) duties (such as disclosing AI-generated text published on matters of public interest)
+  and should assess Article 50 for its own product, which Anthropic's help article also advises. Agent-written code carries less watermark than prose.
+
 ### GPAI model obligations (apply to the model provider, not to an agent built on an API)
 
 - **Art. 51**: a GPAI model is classified as having systemic risk on high-impact capabilities or a
@@ -705,6 +735,7 @@ is not warranted. A lightweight alignment approach:
 - [Regulation (EU) 2024/1689 (AI Act), EUR-Lex][eu-ai-act]
 - [Regulation (EU) 2026/1744 (Digital Omnibus on AI), EUR-Lex][eu-omnibus]
 - [European Commission: AI Act regulatory framework][ec-ai-act]
+- Anthropic: [Text watermark (Claude Platform docs)][claude-watermark-docs]; [How Claude's text watermark works (2026-08-14)][claude-watermark-news]; [How Claude marks AI-generated content (help centre)][claude-marking-help]
 - [NIST AI RMF Playbook][nist-playbook] and [NIST AI RMF crosswalks][nist-crosswalks], including the [AI RMF to ISO/IEC 42001 crosswalk][nist-42001-xwalk] (FDIS, 23 May 2023)
 - [MITRE ATLAS data (ATLAS.yaml v5.6.0)][atlas-data]
 - [AICPA 2017 Trust Services Criteria with revised points of focus 2022][aicpa-tsc]; [AICPA SOC suite][aicpa-soc]; [AICPA and AIUC AI assurance release][aicpa-aiuc]; [AICPA 2027 SOC 2 exposure drafts][aicpa-ed]
@@ -724,6 +755,9 @@ is not warranted. A lightweight alignment approach:
 
 [eu-ai-act]: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 [eu-omnibus]: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+[claude-watermark-docs]: https://platform.claude.com/docs/en/build-with-claude/text-watermark
+[claude-watermark-news]: https://www.anthropic.com/news/claude-text-watermark
+[claude-marking-help]: https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content
 [fed-sr262]: https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm
 [fed-sr262-pdf]: https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf
 [atrs-hub]: https://www.gov.uk/government/collections/algorithmic-transparency-recording-standard-hub

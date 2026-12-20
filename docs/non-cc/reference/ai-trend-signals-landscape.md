@@ -202,13 +202,14 @@ harness distillation, are not named here today, so they don't count either. The 
 [text watermark][claude-watermark]. Anthropic [announced it][claude-watermark-news] on 2026-08-14, ten weeks before
 the first Radar item on it in the feed pages read (2026-10-22). This corpus covers the EU AI Act's
 [Article 50 marking duty](../../sdlc-lcm/ai-security-governance-analysis.md#article-50-transparency-relevant-to-agents-that-talk-to-people-or-generate-content)
-but does not name Anthropic's watermark. It counts only if a model feature is treated like a tool rather than a
+but did not name Anthropic's watermark on the day; it
+[does now](../../sdlc-lcm/ai-security-governance-analysis.md#how-one-provider-marks-output-claude) (N370). It counts only if a model feature is treated like a tool rather than a
 concept, hence 0 or 1. Even this one trailed the vendor's announcement. The feed pages also held no items dated
 2026-10-29 to 2026-11-16; later feed pages are older and do not cover that span either.
 
 **What it changes here.** No scheduled monitor. The monthly course reminder now also lists seven free academies and,
 once a quarter, four publishers' AI book lists, all checked by hand ([architecture](../../architecture.md)). The
-watermark gap is plan row N370.
+watermark gap was closed by plan row N370.
 
 ## Reading the signals together
 
