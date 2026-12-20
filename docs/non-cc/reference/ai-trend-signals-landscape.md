@@ -1,15 +1,15 @@
 ---
 title: AI Trend Signals Landscape
-purpose: "AI trend signals: prediction markets, investor requests, arXiv paper counts, GitHub Trending and the GH Archive event history; what each measures, how to read them, a dated snapshot."
+purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive and a publisher feed trial; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-16
+updated: 2026-12-20
 status: assess
 ---
 
 ## What It Is
 
-The rest of the corpus documents tools, papers and practices. This doc covers four signals from outside it
-that show what traders, funds, researchers and GitHub users are pointing at. Each signal measures something different, and
+The rest of the corpus documents tools, papers and practices. This doc covers five signals from outside it
+that show what traders, funds, researchers, GitHub users and publishers are pointing at. Each signal measures something different, and
 none of them is evidence of adoption:
 
 | Signal | What it measures | What it does not measure |
@@ -18,6 +18,7 @@ none of them is evidence of adoption:
 | [Investor requests](#investor-requests) | What a fund says it wants founders to build | What gets built, funded or used |
 | [Research papers](#research-papers-arxiv) | What share of new arXiv papers name a term | Use, quality, or whether the paper is about the term |
 | [GitHub Trending](#github-trending) | Which repositories gained the most stars over a day or a week | Use, quality or security; stars can be gamed |
+| [Publisher feed](#publisher-feed-oreilly-radar) | Which names a publisher's essays put in their titles | Whether anyone uses them; tried once and not adopted |
 
 Every figure below has a read date. Treat a figure older than a few weeks as history, not current state.
 
@@ -172,6 +173,43 @@ and on the Model Context Protocol grew in number by 25% and 32%, close to the 27
 "context engineering" is still rare: four to seven of these papers a month from September to November, or 20 to 30 with
 the wide pattern.
 
+## Publisher feed (O'Reilly Radar)
+
+O'Reilly's Radar publishes essays, weekly roundups and a monthly trends column, with a public [feed][oreilly-radar-feed].
+The question for a one-off trial: does it name AI tools, companies, standards or concepts before this corpus has them,
+often enough to read on a schedule?
+
+**Method (read 2026-12-20).** The rules were fixed and committed before the feed was read
+([plan 0023, N369 trial rules](../../plans/2026-12-06-0023-trend-signals-security-synthesis-and-carryover.md#n369-trial-rules-fixed-2026-12-20-before-the-feed-was-read)).
+We took the title, date and link of each feed item dated 2026-09-21 to 2026-12-20, from six feed pages, and no article
+text. A candidate is a tool, company, standard or concept named in a title. A lead is a candidate this corpus did not
+name the day before the item and still did not name a week later, and that it wants: it names it now, or (not for a concept or standard) the candidate
+would pass the
+[pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) at its own
+first-party page.
+
+| Pass rule | Result |
+|---|---|
+| At least 20 items | 76 items: met |
+| At least half the titles on AI, agents or software engineering | 58 of 76, with borderline titles counted as no: met |
+| At least 3 leads | 0 or 1: not met |
+| At most 20 titles read per lead | 76 for the one possible lead: not met |
+
+**What we found.** Of 27 candidates, about half were here before their item, among them the Model Context Protocol,
+WebMCP, OpenClaw and decision records. Software factory, TypeSafe and Jev reached this corpus from other sources
+within a week of their Radar titles, so they don't count. Eight coined concepts, such as invariant engineering and
+harness distillation, are not named here today, so they don't count either. The one possible lead is Claude's
+[text watermark][claude-watermark]. Anthropic [announced it][claude-watermark-news] on 2026-08-14, ten weeks before
+the first Radar item on it in the feed pages read (2026-10-22). This corpus covers the EU AI Act's
+[Article 50 marking duty](../../sdlc-lcm/ai-security-governance-analysis.md#article-50-transparency-relevant-to-agents-that-talk-to-people-or-generate-content)
+but does not name Anthropic's watermark. It counts only if a model feature is treated like a tool rather than a
+concept, hence 0 or 1. Even this one trailed the vendor's announcement. The feed pages also held no items dated
+2026-10-29 to 2026-11-16; later feed pages are older and do not cover that span either.
+
+**What it changes here.** No scheduled monitor. The monthly course reminder now also lists seven free academies and,
+once a quarter, four publishers' AI book lists, all checked by hand ([architecture](../../architecture.md)). The
+watermark gap is plan row N370.
+
 ## Reading the signals together
 
 - A theme counts as a trend only when it shows up in more than one signal and in the corpus's own sources,
@@ -196,6 +234,9 @@ the wide pattern.
 | [GitHub search API][gh-search-api], [searching for repositories][gh-search-repos], [Acceptable Use Policies][gh-aup] | Platform documentation | 2026-12-06 |
 | [arXiv API][arxiv-api], counts of titles and abstracts | Repository data (first-party) | 2026-12-16 |
 | [GH Archive][gharchive], [igrigorik/gharchive.org][gharchive-repo] | Project site and repository (first-party) | 2026-12-11 |
+| [O'Reilly Radar feed][oreilly-radar-feed], titles, dates and links only | Publisher feed (first-party) | 2026-12-20 |
+| [Claude text watermark][claude-watermark] | Vendor documentation | 2026-12-20 |
+| [How Claude's text watermark works][claude-watermark-news] | Vendor announcement (2026-08-14) | 2026-12-20 |
 
 [kalshi-help]: https://help.kalshi.com/
 [arxiv-api]: https://info.arxiv.org/help/api/user-manual.html
@@ -219,3 +260,6 @@ the wide pattern.
 [findarepo-method]: https://findarepo.com/about/methodology/
 [gharchive]: https://www.gharchive.org/
 [gharchive-repo]: https://github.com/igrigorik/gharchive.org
+[oreilly-radar-feed]: https://www.oreilly.com/radar/feed/
+[claude-watermark]: https://platform.claude.com/docs/en/build-with-claude/text-watermark
+[claude-watermark-news]: https://www.anthropic.com/news/claude-text-watermark
