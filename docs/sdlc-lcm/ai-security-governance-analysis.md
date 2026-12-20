@@ -388,32 +388,41 @@ Article 3(3) and 3(4)) and to the classification of the AI system or model.
 #### How one provider marks output: Claude
 
 Read 2026-12-20 on Anthropic's own pages: the [text watermark docs][claude-watermark-docs], the
-[announcement][claude-watermark-news] (2026-08-14) and the [help-centre article][claude-marking-help].
+[announcement][claude-watermark-news] (2026-08-14) and the [help-centre article][claude-marking-help]
+(last updated 2026-12-08 per its page data; where the two differ, the newer article is used).
 Evidence level: documented by the vendor; this corpus tested nothing.
 
 - **Why:** Anthropic says it signed the EU Code of Practice on Transparency of AI-Generated Content in
-  July 2026 and marks output to comply with the Act. It applies the marks worldwide, because it cannot
-  yet limit them by region.
+  July 2026 and marks output to comply with the Act. It applies the marks worldwide, because at launch it had
+  no durable way to limit them by region.
 - **Text:** a watermark carried in word choice, built on Google DeepMind's SynthID-Text method. Where
-  several next words fit equally well, a secret key, not plain randomness, settles the pick. It adds no
-  tokens or characters, does not change the price, and holds nothing about the user or organisation.
+  several next words fit equally well, a key held by Anthropic, not plain randomness, settles the
+  pick. It adds no tokens or characters, does not raise the cost to serve, and holds nothing about the
+  user or organisation.
 - **Files:** signed C2PA Content Credentials in the metadata of files Claude creates (for example PNG
-  or JPEG), only where a surface offers Claude's file generation. Anthropic offers a free checker.
-- **Coverage:** models launched in the EU on or after 2 Aug 2026 mark from launch, and earlier models
-  were added; the help-centre table lists which. Text from supported models is marked on the API, the
-  Claude apps, Claude Code, Claude Cowork and Claude Tag, and through AWS, Google Cloud and Microsoft Foundry.
+  or JPEG), only where a surface offers Claude's file generation. Anthropic offers a free checker. Stripped
+  metadata (format conversion, re-saving, screenshots) removes the credential.
+- **Coverage:** models launched in the EU on or after 2 Aug 2026 mark from launch, and the help article says
+  support for earlier models has since been added (the announcement still called it work in progress); its
+  table lists which. Text from supported models is marked on the API, the
+  Claude apps, Claude Code, Claude Cowork and Claude Tag, and through AWS, Google Cloud and Microsoft Foundry,
+  though some platforms or features may not support every marking type.
 - **Sampling caveat:** for six older models (Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 and
   Haiku 4.5), a non-default `temperature`, `top_p` or `top_k` may drop the watermark. The docs say to
   omit all three if you need it, including any a framework sets for you.
 - **Detection:** a detection API in private preview for eligible organisations (Anthropic names
   regulators, law enforcement, media, fact-checkers, researchers, educational bodies and EU civil
-  society) and for enterprises that must check their own Claude output; wider access is planned.
-- **Limits:** a match only says Claude was likely involved; it cannot show human authorship or another
-  model's. Short passages, exact or factual text, code and light proofreading carry little or no
-  signal, and a full rewrite removes it. A missing mark does not show that a person wrote the text.
-- **For agents built on Claude (our reading):** the model provider marks the output; a deployer keeps
-  its own 50(4) duties (such as disclosing AI-generated text published on matters of public interest)
-  and should assess Article 50 for its own product, which Anthropic's help article also advises. Agent-written code carries less watermark than prose.
+  society) and for select enterprises obliged to check marks on their own Claude output; wider access is
+  planned.
+- **Limits:** a match says only that Claude was likely involved, perhaps just as proofreader or
+  translator. No match does not show that a person wrote the text, and the check says nothing about
+  other models' output. Short passages, exact or factual text, code (comments can still carry it) and
+  light proofreading carry little or no signal, and a full rewrite removes it.
+- **For agents built on Claude (our reading):** Anthropic marks output at the model level. Whether a
+  product built on it is itself a provider of a generative system with its own 50(2) duty, or only a
+  deployer with 50(4) duties (such as disclosing AI-generated text published on matters of public
+  interest unless a human reviewed it under editorial responsibility), is for that product's own
+  assessment; Anthropic's help article advises builders to assess Article 50 themselves.
 
 ### GPAI model obligations (apply to the model provider, not to an agent built on an API)
 
