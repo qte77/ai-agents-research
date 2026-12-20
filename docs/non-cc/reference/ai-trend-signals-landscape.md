@@ -199,8 +199,11 @@ first-party page.
 WebMCP, OpenClaw and decision records. Software factory, TypeSafe and Jev reached this corpus from other sources
 within a week of their Radar titles, so they don't count. Eight coined concepts, such as invariant engineering and
 harness distillation, are not named here today, so they don't count either. The one possible lead is Claude's
-[text watermark][claude-watermark], which Anthropic documents and this corpus does not yet name. It counts only if a
-model feature is treated like a tool rather than a concept, hence 0 or 1. The feed pages also held no items dated
+[text watermark][claude-watermark]. Anthropic [announced it][claude-watermark-news] on 2026-08-14, ten weeks before
+Radar's first item on it (2026-10-22). This corpus covers the EU AI Act's
+[Article 50 marking duty](../../sdlc-lcm/ai-security-governance-analysis.md#article-50-transparency-relevant-to-agents-that-talk-to-people-or-generate-content)
+but does not name Anthropic's watermark. It counts only if a model feature is treated like a tool rather than a
+concept, hence 0 or 1. Even this one trailed the vendor's own page. The feed pages also held no items dated
 2026-10-29 to 2026-11-16; later feed pages are older and do not cover that span either.
 
 **What it changes here.** No scheduled monitor. The monthly course reminder now also lists seven free academies and,
@@ -233,6 +236,7 @@ watermark gap is plan row N370.
 | [GH Archive][gharchive], [igrigorik/gharchive.org][gharchive-repo] | Project site and repository (first-party) | 2026-12-11 |
 | [O'Reilly Radar feed][oreilly-radar-feed], titles, dates and links only | Publisher feed (first-party) | 2026-12-20 |
 | [Claude text watermark][claude-watermark] | Vendor documentation | 2026-12-20 |
+| [How Claude's text watermark works][claude-watermark-news] | Vendor announcement (2026-08-14) | 2026-12-20 |
 
 [kalshi-help]: https://help.kalshi.com/
 [arxiv-api]: https://info.arxiv.org/help/api/user-manual.html
@@ -258,3 +262,4 @@ watermark gap is plan row N370.
 [gharchive-repo]: https://github.com/igrigorik/gharchive.org
 [oreilly-radar-feed]: https://www.oreilly.com/radar/feed/
 [claude-watermark]: https://platform.claude.com/docs/en/build-with-claude/text-watermark
+[claude-watermark-news]: https://www.anthropic.com/news/claude-text-watermark
