@@ -21,6 +21,6 @@ permissions:
 
 jobs:
   publish:
-    uses: qte77/.github/.github/workflows/publish-release.yml@7b5ca50c6cdc0a7d02a908685811abffbc89b163  # main 2026-12-12 (qte77/.github#80)
+    uses: qte77/.github/.github/workflows/publish-release.yml@58b6a654ae7a4dddbb115ac661f9968fdc4a6348  # main 2026-12-18 (qte77/.github#94)
     with:
       tag: ${{ inputs.tag }}
