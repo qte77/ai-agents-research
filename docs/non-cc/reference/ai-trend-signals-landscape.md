@@ -181,9 +181,9 @@ often enough to read on a schedule?
 
 **Method (read 2026-12-20).** The rules were fixed and committed before the feed was read
 ([plan 0023, N369 trial rules](../../plans/2026-12-06-0023-trend-signals-security-synthesis-and-carryover.md#n369-trial-rules-fixed-2026-12-20-before-the-feed-was-read)).
-We took the title, date and link of each feed item dated 2026-09-21 to 2026-12-20, from seven feed pages, and no article
+We took the title, date and link of each feed item dated 2026-09-21 to 2026-12-20, from six feed pages, and no article
 text. A candidate is a tool, company, standard or concept named in a title. A lead is a candidate this corpus did not
-name the day before the item and still did not name a week later, and that it wants: it names it now, or the candidate
+name the day before the item and still did not name a week later, and that it wants: it names it now, or (not for a concept or standard) the candidate
 would pass the
 [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) at its own
 first-party page.
@@ -195,13 +195,13 @@ first-party page.
 | At least 3 leads | 0 or 1: not met |
 | At most 20 titles read per lead | 76 for the one possible lead: not met |
 
-**What we found.** Of 27 candidates, most were here before their item, among them the Model Context Protocol,
+**What we found.** Of 27 candidates, about half were here before their item, among them the Model Context Protocol,
 WebMCP, OpenClaw and decision records. Software factory, TypeSafe and Jev reached this corpus from other sources
 within a week of their Radar titles, so they don't count. Eight coined concepts, such as invariant engineering and
 harness distillation, are not named here today, so they don't count either. The one possible lead is Claude's
 [text watermark][claude-watermark], which Anthropic documents and this corpus does not yet name. It counts only if a
 model feature is treated like a tool rather than a concept, hence 0 or 1. The feed pages also held no items dated
-2026-10-29 to 2026-11-16, and reading one page further back did not fill that gap.
+2026-10-29 to 2026-11-16; later feed pages are older and do not cover that span either.
 
 **What it changes here.** No scheduled monitor. The monthly course reminder now also lists seven free academies and,
 once a quarter, four publishers' AI book lists, all checked by hand ([architecture](../../architecture.md)). The
