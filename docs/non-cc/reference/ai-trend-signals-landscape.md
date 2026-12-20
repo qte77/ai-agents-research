@@ -1,6 +1,6 @@
 ---
 title: AI Trend Signals Landscape
-purpose: "AI trend signals: prediction markets, investor requests, arXiv paper counts, GitHub Trending, the GH Archive event history and a publisher feed trial; what each measures, how to read them, a dated snapshot."
+purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive and a publisher feed trial; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
 updated: 2026-12-20
 status: assess
