@@ -100,7 +100,7 @@ jobs:
   eval:
     needs: resolve
     if: ${{ github.actor != 'dependabot[bot]' }}
-    uses: qte77/gha-rxiv-paper-eval/.github/workflows/eval-papers.yaml@af8bf02262b4933e81931caea01fd0a66a8e8c25  # v0.8.0
+    uses: qte77/gha-rxiv-paper-eval/.github/workflows/eval-papers.yaml@33498ba31edcba50879535bd8ca65d09137ae409  # v0.8.1
     with:
       server: ${{ inputs.server || vars.RXIV_SERVER || 'arxiv' }}
       topic: ${{ vars.RXIV_TOPIC || 'LLM-based autonomous agents, tool use and function calling, multi-agent coordination, agentic evaluation and benchmarking, and LLM reasoning and planning' }}
