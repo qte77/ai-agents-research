@@ -2,7 +2,7 @@
 title: "AI Security & Governance Frameworks Analysis"
 purpose: Analysis of AI security and governance frameworks (MAESTRO, MITRE ATLAS, NIST AI RMF, ISO 42001/23894) plus the EU AI Act regulation text and SOC 2 touchpoints, applicable to multi-agent systems.
 created: 2026-03-01
-updated: 2026-12-19
+updated: 2026-12-21
 status: assess
 ---
 
@@ -436,7 +436,7 @@ Article 3(3) and 3(4)) and to the classification of the AI system or model.
 ### Outside the EU: US bank model risk (SR 26-2) and a UK transparency register
 
 - **Federal Reserve SR 26-2** (letter dated 2026-04-17): the Federal Reserve, OCC and FDIC revised their model risk management guidance. It supersedes SR 11-7 (2011-04-04) and SR 21-8 (2021-04-09). The attached guidance says it is expected to be most relevant to banks with over $30 billion in total assets. Its footnote 3 states that generative AI and agentic AI models are novel and rapidly evolving and so are not within its scope. It adds that a bank's own risk management and governance practices should still guide the controls for such tools, and that the principles do apply to traditional statistical models and non-generative, non-agentic AI models ([letter][fed-sr262], [guidance PDF][fed-sr262-pdf]; read 2026-12-16). The letter page states no effective date, and the guidance sets no timeline for covering agentic AI. Concept: a regulator naming the gap instead of filling it, which leaves each bank's own governance to carry agents for now. Trajectory: a prescriptive 2011 text became a risk-based 2026 text with generative and agentic AI carved out; the next step is unknown.
-- **UK Algorithmic Transparency Recording Standard (ATRS)**: the standard is mandatory for government departments and for arm's-length bodies that serve or deal directly with the public ([ATRS hub][atrs-hub]; read 2026-12-16). One case of enforcement: in decision notice IC-373952-J4Z8 (2025-09-24) the Information Commissioner ruled that the Department for Work and Pensions could not withhold, as information intended for future publication (section 22(1)), the list of AI tools it planned to put on the ATRS hub, and ordered it to disclose that list, minus what was already published, within 30 calendar days ([ICO notice, archived copy of 2026-02-25][ico-atrs]; read 2026-12-19; the live page at `ico.org.uk/action-weve-taken/decision-notices/2025/09/ic-373952-j4z8/` refuses automated clients). This is one case, not a finding about the register as a whole. Concept: a transparency register needs a route to enforcement; here it was a freedom-of-information request. Trajectory: unknown; whether the department complied or appealed was not checked.
+- **UK Algorithmic Transparency Recording Standard (ATRS)**: the standard is mandatory for government departments and for arm's-length bodies that serve or deal directly with the public ([ATRS hub][atrs-hub]; read 2026-12-16). One case of enforcement: in decision notice IC-373952-J4Z8 (2025-09-24) the Information Commissioner ruled that the Department for Work and Pensions could not withhold, as information intended for future publication (section 22(1)), the list of AI tools it planned to put on the ATRS hub, and ordered it to disclose that list, minus what was already published, within 30 calendar days ([ICO notice][ico-atrs]; read 2026-12-21 by hand in a browser, as the page refuses automated clients). This is one case, not a finding about the register as a whole. Concept: a transparency register needs a route to enforcement; here it was a freedom-of-information request. Trajectory: unknown; whether the department complied or appealed was not checked.
 
 ## 6. SOC 2 (AICPA Trust Services Criteria)
 
@@ -727,7 +727,7 @@ is not warranted. A lightweight alignment approach:
 [fed-sr262]: https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm
 [fed-sr262-pdf]: https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf
 [atrs-hub]: https://www.gov.uk/government/collections/algorithmic-transparency-recording-standard-hub
-[ico-atrs]: https://web.archive.org/web/20260225042147/https://ico.org.uk/action-weve-taken/decision-notices/2025/09/ic-373952-j4z8/
+[ico-atrs]: https://ico.org.uk/action-weve-taken/decision-notices/2025/09/ic-373952-j4z8/
 [ec-ai-act]: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 [nist-playbook]: https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook
 [nist-crosswalks]: https://airc.nist.gov/airmf-resources/crosswalks/
