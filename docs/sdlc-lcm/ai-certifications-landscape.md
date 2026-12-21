@@ -85,16 +85,16 @@ Third-party vendors sell practice tests for these exams; they issue no vendor cr
 example of how far AI exams have reached the prep market, not as a recommendation.
 
 [MeasureUp][mu-ai] groups 28 AI practice tests by platform on one page, and its footer says its "practice tests and badges
-are distinct from vendor-issued credentials". Its own badge, on Credly, needs a score of 90% or more twice in its
-Certification Mode. Its [full catalogue][mu-all] lists 537 items across all vendors (all read 2026-12-21). Which vendor
+are distinct from vendor-issued credentials". Its own badge, on Credly, needs a score of 90% or more twice in a row on the
+same practice test in its Certification Mode. Its [full catalogue][mu-all] lists 537 items across all vendors (all read 2026-12-21). Which vendor
 exams the AI tests map to:
 
 | Platform (tests) | Vendor exams or tracks, by code | Status at the vendor (read 2026-12-21) |
 |---|---|---|
 | Claude (4) | CCAO-F, CCDV-F, CCAR-F, CCAR-P | Partner-only exams, rows above. No practice test for CCDV-P |
 | Microsoft (8) | AI-901, AI-103, AI-300, AB-900, AB-730, AB-731, AB-100, GH-300 | Microsoft certifications. AI-103 is a row above; the AB exams are in the [Microsoft 365 Copilot doc][ms-certs], GH-300 in the [GitHub certifications][gh-certs] section. [AI-901][ms-ai901] (Azure AI Fundamentals, page updated 2026-11-21) and [AI-300][ms-ai300] (Machine Learning Operations Engineer Associate, page updated 2026-11-24) are on Microsoft Learn |
-| OpenAI (10) | Practice tests for the "OpenAI Partner Network learning tracks" (consulting, ChatGPT, Codex, API and cybersecurity), coded OAI-101 to CYB-301 on MeasureUp's page | Not confirmed at OpenAI. Its [Partner Network announcement][openai-partner-network] (2026-06-14) names three partner tiers, a goal of "300,000 certified consultants by the end of 2026" and planned specializations such as Codex, cybersecurity and agents, but no track names or codes. MeasureUp says these tests do not lead to an OpenAI credential directly |
-| Gemini Enterprise (6) | Practice tests for Google's Gemini Enterprise learning paths; a seventh (Professional Agentic Architect, Beta) is "Coming next" | Not confirmed at Google: the Gemini Enterprise page MeasureUp links names no learning path or exam |
+| OpenAI (10) | Practice tests for the "OpenAI Partner Network learning tracks" (consulting, ChatGPT, Codex, API and cybersecurity). MeasureUp says these tracks have no exam codes; labels such as OAI-101 and CYB-301 on its page are its own | Not found on the one OpenAI page read: its [Partner Network announcement][openai-partner-network] (2026-06-14) names three partner tiers, a goal of "300,000 certified consultants by the end of 2026" and planned specializations such as Codex, cybersecurity and agents, but no track names or codes. MeasureUp says these tests do not lead to an OpenAI credential directly |
+| Gemini Enterprise (6) | Practice tests for Google's Gemini Enterprise learning paths; a seventh (Professional Agentic Architect, Beta) is "Coming next" | Not found on the one Google page read: the Gemini Enterprise agents page MeasureUp links names no learning path or exam |
 
 ## Dated timeline (first-party dates only)
 
