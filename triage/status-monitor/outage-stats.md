@@ -1,15 +1,15 @@
 # Claude Platform Outage Statistics
 
-*Generated: 2026-12-14 09:18 UTC | 335 incidents in archive*
+*Generated: 2026-12-21 09:14 UTC | 337 incidents in archive*
 
 ## Summary
 
-- **Total incidents**: 335
-- **Resolved**: 335
-- **Unresolved/ongoing**: 2
-- **Date range**: 2026-02-17 to 2026-12-11
-- **Span**: 296 days
-- **Rate**: 7.9 incidents/week
+- **Total incidents**: 337
+- **Resolved**: 336
+- **Unresolved/ongoing**: 3
+- **Date range**: 2026-02-17 to 2026-12-19
+- **Span**: 304 days
+- **Rate**: 7.8 incidents/week
 
 ## Resolution Time
 
@@ -18,15 +18,15 @@
 | Min | 0m |
 | Max | 18.8d |
 | Median | 57m |
-| Mean | 5.7h |
+| Mean | 5.6h |
 | Total downtime | 79.0d |
 
 ## Severity Distribution
 
 | Impact | Count | % |
 |--------|-------|---|
-| minor | 189 | 56% |
-| major | 109 | 33% |
+| minor | 190 | 56% |
+| major | 110 | 33% |
 | none | 21 | 6% |
 | critical | 16 | 5% |
 
@@ -35,7 +35,7 @@
 | Impact | MTTR (mean) | MTTR (median) | Count |
 |--------|-------------|---------------|-------|
 | critical | 1.2d | 48m | 16 |
-| major | 6.9h | 1.4h | 109 |
+| major | 6.9h | 1.4h | 110 |
 | minor | 3.2h | 53m | 189 |
 | none | 3.5h | 6m | 21 |
 
@@ -43,10 +43,10 @@
 
 | Component | Incidents | Total Downtime | Avg Duration |
 |-----------|-----------|----------------|--------------|
-| claude.ai | 274 | 58.2d | 5.1h |
-| Claude Code | 241 | 35.4d | 3.5h |
-| Claude API (api.anthropic.com) | 224 | 40.3d | 4.3h |
-| Claude Cowork | 168 | 33.3d | 4.8h |
+| claude.ai | 276 | 58.2d | 5.1h |
+| Claude Code | 242 | 35.5d | 3.5h |
+| Claude API (api.anthropic.com) | 225 | 40.4d | 4.3h |
+| Claude Cowork | 169 | 33.4d | 4.7h |
 | Claude Console (platform.claude.com) | 98 | 11.6d | 2.9h |
 | platform.claude.com (formerly console.anthropic.com) | 30 | 4.9d | 3.9h |
 | Claude for Government | 23 | 1.7d | 1.8h |
@@ -70,9 +70,9 @@
 | 12:00 | 13 | ######## |
 | 13:00 | 25 | ################# |
 | 14:00 | 29 | #################### |
-| 15:00 | 22 | ############### |
+| 15:00 | 23 | ############### |
 | 16:00 | 14 | ######### |
-| 17:00 | 23 | ############### |
+| 17:00 | 24 | ################ |
 | 18:00 | 24 | ################ |
 | 19:00 | 19 | ############# |
 | 20:00 | 9 | ###### |
@@ -88,8 +88,8 @@
 | Tuesday | 67 | ################### |
 | Wednesday | 69 | #################### |
 | Thursday | 46 | ############# |
-| Friday | 48 | ############# |
-| Saturday | 31 | ######## |
+| Friday | 49 | ############## |
+| Saturday | 32 | ######### |
 | Sunday | 12 | ### |
 
 ## Monthly Trend
@@ -106,20 +106,20 @@
 | 2026-09 | 13 | #### |
 | 2026-10 | 17 | ###### |
 | 2026-11 | 17 | ###### |
-| 2026-12 | 4 | # |
+| 2026-12 | 6 | ## |
 
 ## Uptime Estimate
 
-- **Overall uptime**: 73.335%
+- **Overall uptime**: 74.089%
 - **Total downtime**: 79.0d
-- **Measurement period**: 296.2d
+- **Measurement period**: 304.9d
 
 | Component | Uptime % | Downtime |
 |-----------|----------|----------|
-| claude.ai | 80.367% | 58.2d |
-| Claude API (api.anthropic.com) | 86.377% | 40.3d |
-| Claude Code | 88.037% | 35.4d |
-| Claude Cowork | 88.743% | 33.3d |
-| Claude Console (platform.claude.com) | 96.070% | 11.6d |
-| platform.claude.com (formerly console.anthropic.com) | 98.347% | 4.9d |
-| Claude for Government | 99.421% | 1.7d |
+| claude.ai | 80.921% | 58.2d |
+| Claude API (api.anthropic.com) | 86.760% | 40.4d |
+| Claude Code | 88.372% | 35.5d |
+| Claude Cowork | 89.058% | 33.4d |
+| Claude Console (platform.claude.com) | 96.182% | 11.6d |
+| platform.claude.com (formerly console.anthropic.com) | 98.394% | 4.9d |
+| Claude for Government | 99.438% | 1.7d |
