@@ -3,7 +3,7 @@ title: Microsoft MXC (Execution Containers) Analysis
 source: https://github.com/microsoft/mxc
 purpose: Analysis of Microsoft's MXC, a cross-platform, policy-driven sandbox SDK for running agent-generated code and tools, with a Windows-native process container.
 created: 2026-11-09
-updated: 2026-12-19
+updated: 2026-12-21
 status: assess
 ---
 
@@ -51,7 +51,7 @@ The blog says agents and frameworks "already support MXC, including GitHub Copil
 ## Caveats
 
 - **Telemetry.** Per the README (checked 2026-12-19), eligible Windows builds send Required diagnostic data for all supported request contracts (`0.9.0-alpha`, `1.0.0` and `1.1.0-alpha`) (four events: execution start and end, categorized failures, process exits). Per the README these "need no user consent or per-request opt-in, and administrative policy does not block them". Consent-management APIs remain but do not enable or disable Required collection; local debug builds are not routed to Microsoft, while release builds built from source are routed unless the component path variable is set empty; telemetry is a no-op on non-Windows platforms.
-- **Experimental backends.** Windows Sandbox, MicroVM and Hyperlight are marked experimental; the GA claim covers the stable contract and default backends. The README's table does not list the Windows 365 for Agents backend; the v1.3.0 notes require an approved tenant and an experimental opt-in for it. The README does not mark `isolation_session` as experimental, but the v1.3.0 notes say both of its implementations "currently use Windows Preview APIs".
+- **Experimental backends.** Windows Sandbox, MicroVM and Hyperlight are marked experimental; the GA claim covers the stable contract and default backends. The README's table does not list the Windows 365 for Agents backend; the v1.3.0 notes require an approved tenant and an experimental opt-in for it. Microsoft's managed Windows 365 for Agents service (check-out Cloud PC pools, an MCP server GA since June 2026) is covered in [Computer-using agents](../agents/microsoft-agent-stack-analysis.md#computer-using-agents); no Microsoft page read links it to this backend. The README does not mark `isolation_session` as experimental, but the v1.3.0 notes say both of its implementations "currently use Windows Preview APIs".
 - **Containment strength varies by backend.** A process container (AppContainer, Seatbelt, Bubblewrap) is a weaker boundary than a VM; the blog positions MicroVM for "Higher-risk workloads that benefit from a hardware-backed virtualized boundary."
 
 ## Adoption Decision
