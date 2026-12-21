@@ -2,7 +2,7 @@
 title: "AI Security & Governance Frameworks Analysis"
 purpose: Analysis of AI security and governance frameworks (MAESTRO, MITRE ATLAS, NIST AI RMF, ISO 42001/23894) plus the EU AI Act regulation text and SOC 2 touchpoints, applicable to multi-agent systems.
 created: 2026-03-01
-updated: 2026-12-19
+updated: 2026-12-21
 status: assess
 ---
 
@@ -385,6 +385,45 @@ Article 3(3) and 3(4)) and to the classification of the AI system or model.
 - The application date was not moved: 2026/1744 amends Art. 113 points (a), (c) and a new (d), not the
   general 2 Aug 2026 date.
 
+#### How one provider marks output: Claude
+
+Read 2026-12-20 on Anthropic's own pages: the [text watermark docs][claude-watermark-docs], the
+[announcement][claude-watermark-news] (2026-08-14) and the [help-centre article][claude-marking-help]
+(last updated 2026-12-08 per its page data; where the two differ, the newer article is used).
+Evidence level: documented by the vendor; this corpus tested nothing.
+
+- **Why:** Anthropic says it signed the EU Code of Practice on Transparency of AI-Generated Content in
+  July 2026 and marks output to comply with the Act. It applies the marks worldwide, because at launch it had
+  no durable way to limit them by region.
+- **Text:** a watermark carried in word choice, built on Google DeepMind's SynthID-Text method. Where
+  several next words fit equally well, a key held by Anthropic, not plain randomness, settles the
+  pick. It adds no tokens or characters, does not raise the cost to serve, and holds nothing about the
+  user or organisation.
+- **Files:** signed C2PA Content Credentials in the metadata of files Claude creates (for example PNG
+  or JPEG), only where a surface offers Claude's file generation. Anthropic offers a free checker. Stripped
+  metadata (format conversion, re-saving, screenshots) removes the credential.
+- **Coverage:** models launched in the EU on or after 2 Aug 2026 mark from launch, and the help article says
+  support for earlier models has since been added (the announcement still called it work in progress); its
+  table lists which. Text from supported models is marked on the API, the
+  Claude apps, Claude Code, Claude Cowork and Claude Tag, and through AWS, Google Cloud and Microsoft Foundry,
+  though some platforms or features may not support every marking type.
+- **Sampling caveat:** for six older models (Opus 4.6, Opus 4.5, Opus 3, Sonnet 4.6, Sonnet 4.5 and
+  Haiku 4.5), a non-default `temperature`, `top_p` or `top_k` may drop the watermark. The docs say to
+  omit all three if you need it, including any a framework sets for you.
+- **Detection:** a detection API in private preview for eligible organisations (Anthropic names
+  regulators, law enforcement, media, fact-checkers, researchers, educational bodies and EU civil
+  society) and for select enterprises obliged to check marks on their own Claude output; wider access is
+  planned.
+- **Limits:** a match says only that Claude was likely involved, perhaps just as proofreader or
+  translator. No match does not show that a person wrote the text, and the check says nothing about
+  other models' output. Short passages, exact or factual text, code (comments can still carry it) and
+  light proofreading carry little or no signal, and a full rewrite removes it.
+- **For agents built on Claude (our reading):** Anthropic marks output at the model level. Whether a
+  product built on it is itself a provider of a generative system with its own 50(2) duty, or only a
+  deployer with 50(4) duties (such as disclosing AI-generated text published on matters of public
+  interest unless a human reviewed it under editorial responsibility), is for that product's own
+  assessment; Anthropic's help article advises builders to assess Article 50 themselves.
+
 ### GPAI model obligations (apply to the model provider, not to an agent built on an API)
 
 - **Art. 51**: a GPAI model is classified as having systemic risk on high-impact capabilities or a
@@ -436,7 +475,7 @@ Article 3(3) and 3(4)) and to the classification of the AI system or model.
 ### Outside the EU: US bank model risk (SR 26-2) and a UK transparency register
 
 - **Federal Reserve SR 26-2** (letter dated 2026-04-17): the Federal Reserve, OCC and FDIC revised their model risk management guidance. It supersedes SR 11-7 (2011-04-04) and SR 21-8 (2021-04-09). The attached guidance says it is expected to be most relevant to banks with over $30 billion in total assets. Its footnote 3 states that generative AI and agentic AI models are novel and rapidly evolving and so are not within its scope. It adds that a bank's own risk management and governance practices should still guide the controls for such tools, and that the principles do apply to traditional statistical models and non-generative, non-agentic AI models ([letter][fed-sr262], [guidance PDF][fed-sr262-pdf]; read 2026-12-16). The letter page states no effective date, and the guidance sets no timeline for covering agentic AI. Concept: a regulator naming the gap instead of filling it, which leaves each bank's own governance to carry agents for now. Trajectory: a prescriptive 2011 text became a risk-based 2026 text with generative and agentic AI carved out; the next step is unknown.
-- **UK Algorithmic Transparency Recording Standard (ATRS)**: the standard is mandatory for government departments and for arm's-length bodies that serve or deal directly with the public ([ATRS hub][atrs-hub]; read 2026-12-16). One case of enforcement: in decision notice IC-373952-J4Z8 (2025-09-24) the Information Commissioner ruled that the Department for Work and Pensions could not withhold, as information intended for future publication (section 22(1)), the list of AI tools it planned to put on the ATRS hub, and ordered it to disclose that list, minus what was already published, within 30 calendar days ([ICO notice, archived copy of 2026-02-25][ico-atrs]; read 2026-12-19; the live page at `ico.org.uk/action-weve-taken/decision-notices/2025/09/ic-373952-j4z8/` refuses automated clients). This is one case, not a finding about the register as a whole. Concept: a transparency register needs a route to enforcement; here it was a freedom-of-information request. Trajectory: unknown; whether the department complied or appealed was not checked.
+- **UK Algorithmic Transparency Recording Standard (ATRS)**: the standard is mandatory for government departments and for arm's-length bodies that serve or deal directly with the public ([ATRS hub][atrs-hub]; read 2026-12-16). One case of enforcement: in decision notice IC-373952-J4Z8 (2025-09-24) the Information Commissioner ruled that the Department for Work and Pensions could not withhold, as information intended for future publication (section 22(1)), the list of AI tools it planned to put on the ATRS hub, and ordered it to disclose that list, minus what was already published, within 30 calendar days ([ICO notice][ico-atrs]; read 2026-12-21 by hand in a browser, as the page refuses automated clients). This is one case, not a finding about the register as a whole. Concept: a transparency register needs a route to enforcement; here it was a freedom-of-information request. Trajectory: unknown; whether the department complied or appealed was not checked.
 
 ## 6. SOC 2 (AICPA Trust Services Criteria)
 
@@ -705,6 +744,7 @@ is not warranted. A lightweight alignment approach:
 - [Regulation (EU) 2024/1689 (AI Act), EUR-Lex][eu-ai-act]
 - [Regulation (EU) 2026/1744 (Digital Omnibus on AI), EUR-Lex][eu-omnibus]
 - [European Commission: AI Act regulatory framework][ec-ai-act]
+- Anthropic: [Text watermark (Claude Platform docs)][claude-watermark-docs]; [How Claude's text watermark works (2026-08-14)][claude-watermark-news]; [How Claude marks AI-generated content (help centre)][claude-marking-help]
 - [NIST AI RMF Playbook][nist-playbook] and [NIST AI RMF crosswalks][nist-crosswalks], including the [AI RMF to ISO/IEC 42001 crosswalk][nist-42001-xwalk] (FDIS, 23 May 2023)
 - [MITRE ATLAS data (ATLAS.yaml v5.6.0)][atlas-data]
 - [AICPA 2017 Trust Services Criteria with revised points of focus 2022][aicpa-tsc]; [AICPA SOC suite][aicpa-soc]; [AICPA and AIUC AI assurance release][aicpa-aiuc]; [AICPA 2027 SOC 2 exposure drafts][aicpa-ed]
@@ -724,10 +764,13 @@ is not warranted. A lightweight alignment approach:
 
 [eu-ai-act]: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
 [eu-omnibus]: https://eur-lex.europa.eu/eli/reg/2026/1744/oj
+[claude-watermark-docs]: https://platform.claude.com/docs/en/build-with-claude/text-watermark
+[claude-watermark-news]: https://www.anthropic.com/news/claude-text-watermark
+[claude-marking-help]: https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content
 [fed-sr262]: https://www.federalreserve.gov/supervisionreg/srletters/sr2602.htm
 [fed-sr262-pdf]: https://www.federalreserve.gov/supervisionreg/srletters/SR2602a1.pdf
 [atrs-hub]: https://www.gov.uk/government/collections/algorithmic-transparency-recording-standard-hub
-[ico-atrs]: https://web.archive.org/web/20260225042147/https://ico.org.uk/action-weve-taken/decision-notices/2025/09/ic-373952-j4z8/
+[ico-atrs]: https://ico.org.uk/action-weve-taken/decision-notices/2025/09/ic-373952-j4z8/
 [ec-ai-act]: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
 [nist-playbook]: https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook
 [nist-crosswalks]: https://airc.nist.gov/airmf-resources/crosswalks/

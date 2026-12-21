@@ -54,6 +54,7 @@ exclude = [
     "box.com/legal",  # 2026-11-27 (owner OK): 403 to lychee locally; ToS and AI AUP verified live with polyfetch (200); agentic-enterprise-os-landscape.md
     "box.com/pricing",  # 2026-11-27 (owner OK): 403 to lychee locally; verified live with polyfetch (200); agentic-enterprise-os-landscape.md
     "snowflake.com/en/legal",  # 2026-11-27 (owner OK): 403 to lychee locally; AI Terms verified live with polyfetch (200); agentic-enterprise-os-landscape.md
+    "ico.org.uk",  # 2026-12-21 (owner OK): 403, Cloudflare blocks every automated client (lychee, polyfetch, Wayback and archive.today saves); decision notice read by hand in a browser; ai-security-governance-analysis.md
     # 2026-11-13: 403 to lychee locally and in CI on every URL (persistent bot-block, not runner-IP);
     # one page per host verified live the same day (WebFetch; polyfetch for developer.*). Host-level: #817 cites ~20 pages per host.
     "developer.salesforce.com",  # replaces the 2026-07-23 exact-URL entry (MCP GA blog); salesforce-agentforce-analysis.md, CC-business-api-integrations.md

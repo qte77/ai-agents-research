@@ -1,12 +1,12 @@
 ---
-name: DeepLearning.AI course reminder
+name: Course reminder
 
-# Monthly reminder to check the DeepLearning.AI course listing for new courses on AI agents, coding
-# agents and Claude Code (plan 0023 row N291). It only opens a `course-check` issue and fetches
-# nothing: the site answers automated clients with HTTP 403 and its terms of use forbid getting
-# around features that restrict use of the site, so the check stays manual, in a browser. Close the
-# issue once the check is done; if it is still open at the next run, it gets a comment instead of a
-# duplicate.
+# Monthly reminder to check course listings for new courses on AI agents, coding agents and Claude
+# Code: DeepLearning.AI (plan 0023 row N291) and, since N369, a few free academies, plus the book
+# catalogues once a quarter. It only opens a `course-check` issue and fetches nothing: DeepLearning.AI
+# answers automated clients with HTTP 403 and its terms of use forbid getting around features that
+# restrict use of the site, so the check stays manual, in a browser. Close the issue once the check
+# is done; if it is still open at the next run, it gets a comment instead of a duplicate.
 
 on:
   schedule:
@@ -49,6 +49,8 @@ jobs:
 
           1. Open the DeepLearning.AI course listing in a browser, including each topic's "View all" page, and compare it with the seen-list from the last check (kept outside the repo; seeded on 2026-12-12 with the 49 courses the listing showed then).
           2. For each new course on AI agents, coding agents or Claude Code, add a plan row for a write-up. Write-ups are summaries in our own words with a link, never reproduced transcripts or copied text: the site's terms allow personal, non-commercial use only.
-          3. Update the seen-list and close this issue.
+          3. Free academies, same rule: Anthropic Academy (https://anthropic.skilljar.com/), Hugging Face Learn (https://huggingface.co/learn), OpenAI Academy (https://academy.openai.com/), NVIDIA Deep Learning Institute (https://www.nvidia.com/en-us/training/), Google Skills (https://www.skills.google/), Linux Foundation free courses (https://training.linuxfoundation.org/resources/?_sft_content_type=free-course) and KI-Campus (https://ki-campus.org/). Note only courses new since the last check.
+          4. In January, April, July and October only: look through the AI book lists of O'Reilly, Manning, Pragmatic Bookshelf and dpunkt by hand. Books lag, so they confirm a trend rather than find one; record titles, dates and links only.
+          5. Update the seen-list and close this issue.
           EOF
           gh issue create --title "Course check due ($today)" --label course-check --body-file issue-body.md

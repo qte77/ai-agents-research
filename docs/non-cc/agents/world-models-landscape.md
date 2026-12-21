@@ -2,11 +2,11 @@
 title: World Models Landscape
 purpose: World models as agent simulators or planners. World Labs Atlas (MCP server) in depth, six comparable models, trajectory, name clashes and a contact-audio robot-sensing note.
 created: 2026-12-14
-updated: 2026-12-15
+updated: 2026-12-19
 status: assess
 ---
 
-**Details:** Every fact below was read at a first-party page or repo on 2026-12-14, and on 2026-12-15 for the contact-audio section (see [Sources](#sources)). Quality
+**Details:** Every fact below was read at a first-party page or repo on 2026-12-14, on 2026-12-15 for the contact-audio section, and on 2026-12-19 for the browser-viewing section (see [Sources](#sources)). Quality
 and benchmark figures are vendor claims; none was reproduced here.
 
 ## What It Is
@@ -82,6 +82,23 @@ them as Gaussian splats, meshes or video ([blog][wl-marble]).
 | [Matrix-Game][matrix-game] | Skywork AI | Open: v4.0 Apache-2.0, repo root MIT, earlier versions keep their own terms; 3,054 stars | A series of open interactive world models | Open option for game-like environments |
 
 Star counts and licence fields are from `gh api` on 2026-12-14. Genie 4 has no release date on its page.
+
+## Viewing 3D output in a browser
+
+A world model that returns a scene instead of a video leaves you with a file to display. Checked 2026-12-19:
+
+| Output | Browser route | Limits |
+|---|---|---|
+| Gaussian splats | [three.js][threejs] (MIT) has its own splat loaders and a `GaussianSplat` object since r186 (2026-09-24) | The source calls it "a minimal renderer"; it needs `WebGPURenderer` (its WebGL fallback works) and does not support `WebGLRenderer` ([source][threejs-splat]) |
+| Gaussian splats | [Spark][spark] (MIT, v2.4.0 of 2026-10-20), a three.js add-on built by World Labs | An extra dependency. Its README targets WebGL2 and uses `WebGLRenderer`; it lists PLY, SPZ, SPLAT, KSPLAT and SOG files |
+| Meshes, point clouds | three.js with the loader for the file type (r187 has `GLTFLoader`, `PLYLoader` and `PCDLoader`, among others) | Limits not checked |
+
+The World Labs posts cited here name splats, meshes and point clouds, but this doc did not check which file formats Atlas
+exports. Neither splat route was run here.
+
+For which browser libraries one project ships (three.js for a viewer of STL meshes, vis-network for a graph) and their
+licences, see the [rendering-libraries note][cax-render] in agentic-cax-gauge. That project shows CAD parts, not
+world-model output.
 
 ## Trajectory
 
@@ -172,6 +189,8 @@ contact audio; the company's pages do not say it ships it.
 | [Tencent-Hunyuan/HunyuanWorld-Voyager][voyager] | README and LICENSE |
 | [SkyworkAI/Matrix-Game][matrix-game] | README and licence notes |
 | [See, Hear, and Feel][shf] · [Hearing Touch][hearing-touch] · [ManiWAV][maniwav] ([repo][maniwav-repo]) · [SonicSense][sonicsense] ([repo][sonicsense-repo]) | arXiv abstract pages: authors, venues, dates, setups, tasks; repos via `gh api`: licence, stars, last push (read 2026-12-15) |
+| [three.js][threejs] ([splat source][threejs-splat]) and [Spark][spark] | Release notes r186, `GaussianSplat.js` at r187, Spark README; licences and releases via `gh api` (read 2026-12-19) |
+| [agentic-cax-gauge: rendering libraries][cax-render] | Libraries one estate project ships, and the graph libraries it weighed (read 2026-12-19) |
 | [Prehensio][prehensio] | Home, tech, HandOS, About and imprint pages: product, training, named sensing, founding (read 2026-12-15) |
 
 [wl-atlas]: https://worldlabs.ai/blog/atlas
@@ -197,3 +216,7 @@ contact audio; the company's pages do not say it ships it.
 [sonicsense]: https://arxiv.org/abs/2406.17932
 [sonicsense-repo]: https://github.com/generalroboticslab/SonicSense
 [prehensio]: https://www.prehensio.ai/
+[threejs]: https://github.com/mrdoob/three.js
+[threejs-splat]: https://github.com/mrdoob/three.js/blob/r187/examples/jsm/objects/GaussianSplat.js
+[spark]: https://github.com/sparkjsdev/spark
+[cax-render]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/rendering-libraries.md

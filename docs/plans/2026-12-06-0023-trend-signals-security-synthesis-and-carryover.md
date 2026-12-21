@@ -3,7 +3,7 @@ title: Trend signals, security landscape synthesis and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-06
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 Tracking issue: #1071 (kept from plan 0022). Successor to
@@ -108,9 +108,9 @@ N351 repaired the OpenViking links after the vendor moved its docs (#1514). The 
 docs cover Claude Code's security page: they did, apart from some smaller points, added as N352. N353 adds
 Skydive and similar desktop agents; N354 to N357, the follow-up rows from the same day, shipped too.
 N359 added IEC 62443 and adjacent industrial security standards (#1522). The owner then chose to let GitHub's link check decide
-on N358, a release after it, and four follow-up rows, N360 to N363. On 2026-12-19 the owner asked to fold in the advisor deprecation notice and similar Claude Code changes (N364). Next free ID: N365.
+on N358, a release after it, and four follow-up rows, N360 to N363. On 2026-12-19 the owner asked to fold in the advisor deprecation notice and similar Claude Code changes (N364), then to refresh two outdated version facts (N365) and to note how world-model output is viewed (N366). The owner's question whether the knowledge base covers refusing messages from other sessions added N367, and the request to update the Tornhill posts added N368. On 2026-12-20, following the owner's choice on 2026-12-19 to trial a publisher feed first, N369 tests whether O'Reilly's Radar feed finds AI terms before this corpus does, under rules fixed before the feed was read. It failed (0 or 1 lead of 3 needed), so no monitor; its one possible lead, Claude's text watermark, became N370, shipped on 2026-12-21 in the governance doc's Article 50 section. On 2026-12-21 the owner added N371 from another session's unverified leads on GitHub Copilot as a coding stack. Next free ID: N372.
 
-**Next:** v0.42.0 is out (#1524), and N361 (#1525) and N363 (#1526) are merged. N360 shipped in two parts (#1527 and the PR after it). N362 is next. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
+**Next:** N362 shipped on 2026-12-21, after the weekly link check had listed the known failures. Next come a link from the governance doc to the Cyber Resilience Act section, release v0.43.0, then N371. N322 waits for Microsoft's new page. The other open rows wait on the owner or on data:
 N288 (a signal-record producer), N271 and N275 (routed to qte77/agentic-cax-gauge#158), N225 (held leads), N38
 (the GitHub App setup), 13-O5 (container rebuild) and 13-A5 (threshold data).
 
@@ -197,6 +197,13 @@ or on data; their defaults are in
 | N362 | `Makefile` | The recipe itself | Shipped |
 | N363 | `docs/non-cc/agents/microsoft-agent-stack-analysis.md` | <https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/defender-security-for-ai> | Shipped |
 | N364 | `docs/cc-native/configuration/`, `docs/cc-native/ci-remote/` | The Claude Code 2.1.353 binary and changelog; the advisor pages on code.claude.com and platform.claude.com | Shipped |
+| N365 | `docs/non-cc/infrastructure/microsoft-mxc-analysis.md`, `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | <https://github.com/microsoft/mxc/releases>, <https://github.com/visjs/vis-network/releases> | Shipped |
+| N366 | `docs/non-cc/agents/world-models-landscape.md` | <https://github.com/mrdoob/three.js>, <https://github.com/sparkjsdev/spark>, agentic-cax-gauge's rendering-libraries note | Shipped |
+| N367 | `docs/cc-native/agents-skills/CC-cross-session-messaging-analysis.md` | <https://code.claude.com/docs/en/cross-session-messaging>, <https://code.claude.com/docs/en/settings-reference#crosssessioninbound>, Claude Code's changelog | Shipped |
+| N368 | `docs/sdlc-lcm/software-factory-landscape.md` | Five posts on <https://adamtornhill.substack.com/>, read from Wayback captures | Shipped |
+| N369 | `docs/non-cc/reference/ai-trend-signals-landscape.md`, `.github/workflows/dlai-course-reminder.yaml` | <https://www.oreilly.com/radar/feed/>, O'Reilly's robots file and terms; each free academy's course listing | Shipped |
+| N370 | `docs/sdlc-lcm/ai-security-governance-analysis.md`, Article 50 section (the 50(2) marking duty is there, no vendor implementation) | <https://platform.claude.com/docs/en/build-with-claude/text-watermark>, <https://www.anthropic.com/news/claude-text-watermark> (2026-08-14) and <https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content> | Shipped |
+| N371 | `docs/non-cc/agents/github-copilot-cli-analysis.md`, `docs/cc-native/ci-remote/CC-github-actions-analysis.md` | GitHub's own docs and terms: Copilot plans, coding agent and CLI pages, the Actions terms for GitHub-hosted runners, the GitHub Generative AI Services Terms, the GitHub Models retirement notice; each harness's own docs | Leads from another session, not verified; read each at source on the day |
 | N359 | `docs/sdlc-lcm/industrial-ot-security-standards-landscape.md` | ISA's series page, IEC store abstracts and an archived IEC page; the joint guidance for AI in OT and for agentic AI; NIST, ETSI, BSI, MITRE and European Commission pages; arXiv abstracts | Shipped |
 | N340 | `docs/cc-native/configuration/`, `docs/cc-native/sandboxing/`; `docs/non-cc/coding-agents/coding-agents-comparison-landscape.md` | <https://code.claude.com/docs/en/hooks>; each agent's docs or source at a release tag | Shipped |
 | N341 | `docs/non-cc/reference/ai-trend-signals-landscape.md` | <https://info.arxiv.org/help/api/user-manual.html> | Shipped |
@@ -238,6 +245,26 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
   `AI Indices` (read from the tags-by-category endpoint on 2026-12-08; the Politics `AI` tag is left out);
   moves of 0.05 or more in the last price; settlement sources shown as name and host (in code spans), never as links; retries on 429, 5xx and
   network errors; warns when the state block drops markets or the previous state is unreadable.
+
+## N369 trial rules (fixed 2026-12-20, before the feed was read)
+
+- **Data:** feed items dated in the 90 days before the read date: title, date and link only, no article text. If
+  the first page covers less, read further pages of the same feed, at most 10 requests; stop if a page repeats the last.
+- **Candidate:** a tool, company, standard or concept named in a title. Borderline cases count as no.
+- **Lead:** a candidate for which all three hold: (a) a case-insensitive search of `docs/` with spelling variants finds
+  nothing at the last `main` commit before the item's date; (b) it still finds nothing 7 days after that date, the
+  interval of a weekly read; (c) it is wanted here: `docs/` names it on today's `main`, or it would pass the
+  [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) now, checked at its own
+  first-party page. A concept or standard counts only through the first half of (c).
+- **Pass needs all four:** at least 20 items in the window (fewer is too few to say, not a pass); at least half of the
+  titles about AI, agents or software engineering; at least 3 leads; at most 20 titles read per lead.
+- **Reported, not a rule:** how many leads `docs/` still lacks today.
+- **Access (read 2026-12-20):** the robots file allows `/radar` for all agents and names ClaudeBot as allowed; the terms
+  (last updated 2019-12-19) don't mention automated reading or feeds but bar copying, indexing or cataloguing the site
+  without consent, fair use aside. So the doc gets counts and lead names in our own words; the per-title sheet stays
+  outside the repo.
+- **After:** pass → a scheduled monitor as its own plan row, built test-first; fail → no monitor, the result noted in
+  the trend signals doc.
 
 ## Remaining work
 
@@ -421,9 +448,16 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N359~~ | ~~Explore IEC 62443 and adjacent standards, guidance and controls, relate them to agents, and add them (owner, 2026-12-18). Done when a doc covers them from pages read at source, with links from the hub and the neighbouring docs~~ | agent | Shipped 2026-12-18 (#1522). Left out: clause and requirement numbers (the standards are paid, and ISA prohibits using its texts in AI tools); the IEC blog post (not readable live or archived); NERC CIP, ISO/SAE 21434, IEC 81001-5-1, ISO/IEC 27019, 27090, TR 5469 and TS 22440 (named only, not read); the requirement mappings in OWASP's crosswalk (linked, not checked) |
 | ~~N360~~ | ~~Check the claude.com posts "Rethinking Claude Code best practices" (2026-12-16) and "The path to an AI-native SDLC" (2026-12-17) against the docs. Done when each new point is added or dropped with a reason~~ | agent | Shipped in #1527 and this PR (owner, 2026-12-18); dropped points with reasons are in the two PR descriptions |
 | ~~N361~~ | ~~Close four gaps in the Claude Code docs: MCP server events, the Claude Platform plugin, `claude respawn` and `request_status`. Done when each is documented from a first-party page or dropped with a reason~~ | agent | Shipped 2026-12-18 in this PR. The Claude Platform plugin has only a changelog entry, and the text says so |
-| ~~N362~~ | ~~Check external links on PRs that change only `lychee.toml` or the `Makefile`. Today such a PR gets only the offline check. Done when it gets the external one too~~ | agent | Shipped in this PR: such a PR now checks every link. The ICO decision notice, which refuses every automated client, is now cited from its archived copy (owner, 2026-12-19) |
+| ~~N362~~ | ~~Check external links on PRs that change only `lychee.toml` or the `Makefile`. Today such a PR gets only the offline check. Done when it gets the external one too~~ | agent | Shipped 2026-12-21 in this PR: such a PR now checks every link. The ICO citation it once carried shipped separately (#1539) |
 | ~~N363~~ | ~~Assess Microsoft Defender's security for AI and fold it in. Done when a doc covers it from Microsoft's pages, with a hub row~~ | agent | Shipped 2026-12-18 in this PR, as a section of the existing Microsoft doc |
 | ~~N364~~ | ~~Fold in the advisor deprecation notice ("Advisor is deprecated and turns off on January 5") and similar Claude Code changes and announcements. Done when each is recorded at the level its evidence shows~~ | agent | Shipped 2026-12-19 in this PR: the notice as observed only (no Anthropic page states it). Recheck: the weekly changelog monitor, and the advisor pages after 2027-01-05 |
+| ~~N365~~ | ~~Refresh the MXC and vis-network release facts. Done when both docs name the current release from the project's own release page, with a read date~~ | agent | Shipped 2026-12-19 in this PR (owner, 2026-12-19). The site's own vis-network copy stays as it is |
+| ~~N366~~ | ~~Note how world-model output (splats, meshes, point clouds) is shown in a browser, and link agentic-cax-gauge's library note. Done when the world-models doc has both~~ | agent | Shipped 2026-12-19 in this PR (owner, 2026-12-19: the library list lives in agentic-cax-gauge, this repo only points to it) |
+| ~~N367~~ | ~~Close the gaps in the cross-session messaging doc: which settings source wins, mistyped values, headless workers and Agent SDK apps, and what a sender sees. Done when each is in the doc from Claude Code's own pages~~ | agent | Shipped 2026-12-19 in this PR (owner's question, 2026-12-19) |
+| ~~N368~~ | ~~Re-check the five Tornhill posts and add the points the software-factory doc lacks. Done when each post has a current capture and its missing points are in the table~~ | agent | Shipped 2026-12-19 in this PR (owner, 2026-12-19). The text of all five was unchanged since 2026-12-10 |
+| ~~N369~~ | ~~Publisher trial: does O'Reilly's Radar feed name AI tools, companies, standards or concepts before this corpus has them? Also a quarterly by-hand book-catalogue check and free academies in the monthly course reminder. Done when the trial is run once by hand under the rules in [N369 trial rules](#n369-trial-rules-fixed-2026-12-20-before-the-feed-was-read) and the result is in the trend signals doc~~ | agent | Shipped in this PR: trial failed (76 items, 58 on topic, 0 or 1 lead); result in the trend signals doc; course reminder widened |
+| ~~N370~~ | ~~Claude's text watermark and file Content Credentials (C2PA) as one vendor's answer to Article 50(2): method (a SynthID-Text variant), surfaces and models covered, the sampling caveat for six older models, detection in private preview, and limits (short text, code, light edits), from Anthropic's own pages (lead from the N369 trial, 2026-12-20). Done when one existing doc covers it with read dates~~ | agent | Shipped in this PR: new subsection in the governance doc's Article 50 section; trend signals doc points to it |
+| N371 | GitHub Copilot as a coding stack: what GitHub's terms allow on GitHub-hosted runners beyond software work (self-hosted as the other path), what the Generative AI Services Terms say on training, retention and sub-processors, the GitHub Models retirement as a dated fact, and whether Claude Code, Codex and Gemini CLI document using Copilot or being driven by it (lead from another session, 2026-12-21). Done when each point is in the existing Copilot CLI or GitHub Actions doc from GitHub's or the harness's own pages, with read dates, or marked not found with what was searched | agent | Not in `docs/` on 2026-12-21: the terms and the retirement; the coding agent, ACP and `COPILOT_PROVIDER_*` are covered |
 | N38 | paperverse: make the weekly real-feed sync mergeable, add `triage/kb-papers` as a source, one catch-up sync | agent in a paperverse session; owner for the GitHub App token (decided 2026-12-13 over `SYNC_PAT`; the workflow change, paperverse#202, merged 2026-12-14; the owner deferred the App setup on 2026-12-14 and again on 2026-12-15, and merges the weekly sync PR by hand until then) | The sync PR merges unaided; paperverse `main` holds every weekly file and `arxiv-kb.jsonl`; the deployed page shows them |
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
