@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-18
+updated: 2026-12-21
 status: assess
 ---
 
@@ -236,7 +236,7 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
 
 | Product | What it drives | Where it runs | Status | Controls |
 |---|---|---|---|---|
-| Copilot Studio computer use [studio-computer-use] | "websites and desktop apps," by selecting buttons and menus and entering text | A Windows machine you set up, or a hosted browser [studio-computer-use-standalone] | Tool documented without a preview notice; the standalone tool is preview and "rolling out across supported regions" [studio-computer-use-standalone] | Allow-list (which "only prevents the model from taking actions" on unlisted sites, it doesn't stop it opening them), enforced HTTPS, human supervision by email, stored credentials [studio-computer-use] |
+| Copilot Studio computer use [studio-computer-use] | "websites and desktop apps," by selecting buttons and menus and entering text | A Windows machine you set up, a hosted browser [studio-computer-use-standalone], or a Microsoft-hosted Cloud PC pool (preview) [studio-cloud-pc-pool] | GA since May 2026 per What's new [studio-whats-new]; the standalone tool is preview and "rolling out across supported regions" [studio-computer-use-standalone] | Allow-list (which "only prevents the model from taking actions" on unlisted sites, it doesn't stop it opening them), enforced HTTPS, human supervision by email, stored credentials [studio-computer-use] |
 | Foundry computer use tool [foundry-computer-use] | "desktop and browser applications," from screenshots | Your own sandbox: the model proposes an action and your code executes it | The `computer-use-preview` model; access needs registration and is granted "based on eligibility criteria" | Pending safety checks need user approval; Microsoft warns of "significant security and privacy risks, including prompt injection attacks" |
 | Project Opal [opal-support] | A browser only: "The agent operates within a Microsoft Edge browser" [opal-admin] | "a secure, Entra-joined, and Intune-enrolled Windows 365 for Agents Cloud PC" [opal-admin] | Frontier: "only available to users in the Frontier early access program with a Microsoft Copilot subscription" [opal-support] | Admin enablement and setup portal; up to three jobs at once; the user can take over the Cloud PC [opal-support] |
 | Researcher's Computer Use | Public, gated and interactive web content through a "virtual computer" | Microsoft-hosted | Admin setting (see [Researcher and Analyst](microsoft-365-copilot-agents-analysis.md#researcher-and-analyst)) | User and website scoping [researcher-computer-use] |
@@ -244,9 +244,24 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
 - **Copilot Studio models and price:** the model list names OpenAI's Computer-Using Agent, GPT-6
   Sol and Claude Sonnet 4.5 as GA, with Claude Sonnet 4.6 and Claude Opus 4.6 experimental; "Each
   step consumes 5 Copilot Credits, or 15 Copilot Credits when using a premium model"
-  [studio-computer-use]. It needs agents with generative orchestration on. A shared agent that uses
+  [studio-computer-use]. It needs agents with generative orchestration on [studio-orchestration];
+  Anthropic models also need the admin to allow external models, and agents published to Microsoft
+  Copilot, Teams included, "don't support computer use" [studio-computer-use]. A shared agent that uses
   the maker's credentials lets "anyone using it" act "with the original author's access on the
   configured machine" [studio-computer-use].
+- **Copilot Studio Cloud PC pools (preview, page updated 2026-11-14):** "Powered by Windows 365
+  for Agents", Entra-joined and Intune-enrolled Cloud PCs on Windows 11 Enterprise 24H2 that scale
+  automatically, up to five pools per environment and 10 Cloud PCs per pool, hosted in the Power
+  Platform environment's geography. Billing is pay-as-you-go through Azure meters; up to two pools
+  per tenant work without a Windows 365 for Agents billing plan, test-chat use isn't billed, and no
+  separate Windows or Microsoft 365 Unattended licence is needed [studio-cloud-pc-pool] (read
+  2026-12-21).
+- **Windows 365 for Agents:** agents check a Cloud PC out of a shared pool and check it back in
+  after the task. Microsoft names four consumers: Copilot Studio computer use, Project Opal,
+  Researcher's Computer Use (on Linux Cloud PCs) and Agent 365 [w365-agents-intro], [w365-agent-pools].
+  Its MCP server, for desktop, browser and UI-inspection control of a Cloud PC, is GA since June 2026
+  per Copilot Studio's What's new [studio-whats-new] (read 2026-12-21). MXC's own Windows 365 for
+  Agents backend is a separate, experimental path ([MXC](../infrastructure/microsoft-mxc-analysis.md)).
 - **Opal open questions:** neither Opal page names the model. Microsoft's pages disagree on the
   default website policy: the admin page says "Opal now allows access to all websites by default"
   [opal-admin], while the support page describes an admin blocklist [opal-support]. (Editorial
@@ -682,6 +697,10 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Microsoft Agent 365 SDK overview][agent365-sdk] | "Doesn't build agents", Claude Agent SDK peer listing, Claude tooling package; OpenTelemetry Distro move, Frontier-only mailbox and notifications (read 2026-12-03) |
 | [Microsoft Copilot blog — Ignite 2026 (2026-11-17)][ignite-2026-blog] | Announced GA of Copilot Managed Runtime and Home, Copilot Code GA "in the coming weeks," Autopilot rolling out to Frontier |
 | [Copilot Studio — Computer use][studio-computer-use], [standalone tool][studio-computer-use-standalone] | Computer-use scope, models, credits per step, controls; standalone tool preview |
+| [Copilot Studio — What's new][studio-whats-new] (updated 2026-12-16) | Computer use GA (May 2026), Windows 365 for Agents MCP server GA (June 2026) |
+| [Copilot Studio — Cloud PC pool (preview)][studio-cloud-pc-pool] (updated 2026-11-14) | Pool limits, OS, billing, free tier, licences |
+| [Copilot Studio — generative orchestration][studio-orchestration] (updated 2026-11-10) | Planner behaviour that computer use depends on |
+| [Windows 365 for Agents — introduction][w365-agents-intro] (updated 2026-08-18), [Cloud PC agent pools][w365-agent-pools] (updated 2026-12-12), [docs hub][w365-agents] | Check-out/check-in model, four consumers, pool reset and provisioning policies |
 | [Foundry — Computer use tool][foundry-computer-use] | `computer-use-preview`, gated access, client-side execution |
 | [Project Opal — support][opal-support], [admin settings][opal-admin] | Frontier gate, Edge-only Cloud PC agent, default website access |
 | [Microsoft Research OPAL][msr-opal] | Unrelated 2016 NL-assistant programming project; name collision only (checked 2026-11-18) |
@@ -753,6 +772,12 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [graph-overview]: https://learn.microsoft.com/en-us/graph/overview
 [studio-computer-use]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use
 [studio-computer-use-standalone]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use-standalone
+[studio-whats-new]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new
+[studio-cloud-pc-pool]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/use-cloud-pc-pool
+[studio-orchestration]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-actions
+[w365-agents]: https://learn.microsoft.com/en-us/windows-365/agents/
+[w365-agents-intro]: https://learn.microsoft.com/en-us/windows-365/agents/introduction-windows-365-for-agents
+[w365-agent-pools]: https://learn.microsoft.com/en-us/windows-365/agents/cloud-pc-agent-pools
 [foundry-computer-use]: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/computer-use
 [opal-support]: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier
 [opal-admin]: https://learn.microsoft.com/en-us/copilot/manage/opal-settings-manage
