@@ -51,6 +51,7 @@ jobs:
           2. For each new course on AI agents, coding agents or Claude Code, add a plan row for a write-up. Write-ups are summaries in our own words with a link, never reproduced transcripts or copied text: the site's terms allow personal, non-commercial use only.
           3. Free academies, same rule: Anthropic Academy (https://anthropic.skilljar.com/), Hugging Face Learn (https://huggingface.co/learn), OpenAI Academy (https://academy.openai.com/), NVIDIA Deep Learning Institute (https://www.nvidia.com/en-us/training/), Google Skills (https://www.skills.google/), Linux Foundation free courses (https://training.linuxfoundation.org/resources/?_sft_content_type=free-course) and KI-Campus (https://ki-campus.org/). Note only courses new since the last check.
           4. In January, April, July and October only: look through the AI book lists of O'Reilly, Manning, Pragmatic Bookshelf and dpunkt by hand. Books lag, so they confirm a trend rather than find one; record titles, dates and links only.
+             In the same months, open MeasureUp's AI practice-test page (https://www.measureup.com/ai-practice-tests) and note any new platform or exam code since the last check, against the cert map in the certifications doc; codes, titles and links only.
           5. Update the seen-list and close this issue.
           EOF
           gh issue create --title "Course check due ($today)" --label course-check --body-file issue-body.md

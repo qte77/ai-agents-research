@@ -2,7 +2,7 @@
 title: AI and Agent Certifications Landscape
 purpose: What certification bodies and platform vendors now test about AI agents, by credential, domain weights and dated launches, with a labelled inference on where the market is heading.
 created: 2026-11-29
-updated: 2026-12-08
+updated: 2026-12-21
 status: reference
 ---
 
@@ -72,11 +72,29 @@ Its [page][jerimy-it-page] states no licence, so it is linked, not copied (read 
 | AWS Certified AI Business Strategist (AIB-C01) | Beta exam (read 2026-12-08): Pearson VUE test centre or online; 85 questions; $50 during the beta, $100 after; pass mark 700 of 1,000; an Early Adopter badge for passing by 2027-02-15. Duration conflicts: 170 minutes on the [certification page][aws-aibs], 130 minutes in the [exam guide][aws-aibs-guide]. Validity not stated | For business roles (product, programme, sales, consulting, analysts); no coding needed, and the page says the exam "does not assess AWS services knowledge". The guide names Amazon Bedrock Guardrails and Knowledge Bases but no agent topic (its domain sub-pages were not read) | AI fundamentals and literacy 24%; AI strategy and business value 28%; AI governance and responsible AI 24%; business readiness and transformation 24% |
 | Google Cloud Generative AI Leader | Proctored exam, available (read 2026-12-08): online or test centre; 50-60 questions, 90 minutes, $99, valid 3 years; no prerequisites | For any role, "with or without hands-on technical experience". Its [exam guide][gcp-gail-guide] lists agents as a layer of the gen AI landscape and asks candidates to "Define the purpose and types of tooling for gen AI agents", including how agents use tools (extensions, functions, data stores, plugins); no MCP, multi-agent or guardrail topic | Fundamentals of gen AI ~30%; Google Cloud's gen AI offerings ~35%; techniques to improve model output ~20%; business strategies ~15% |
 | Salesforce Certified Agentforce Specialist | Exam; the credential page states no format, date or price, and the exam listing it links (code AI-201 in its address) renders only with JavaScript and was not read (read 2026-12-08) | For people "responsible for managing and optimizing Agentforce", Salesforce's agent platform, with "deep understanding of both Salesforce platform configuration and Agentforce capabilities" | None read |
-| Anthropic Claude Certified Architect: Foundations | Partner-only proctored exam; available to partners from 2026-03-12 | Aimed at solution architects who design and build agent systems with Claude | None published |
-| Anthropic Developer: Foundations, Associate: Foundations, Architect: Professional | Partner-only proctored; marked "New" in the 2026-07-23 article | Developer track includes the Claude API, tool use and agent development; Professional covers integration architecture, governance and evaluation | None published |
+| Anthropic Claude Certified Architect: Foundations (CCAR-F) | Partner-only proctored exam; available to partners from 2026-03-12. Delivered by [Pearson VUE][pearson-anthropic] at a test centre or online (OnVUE); $125 on Anthropic's [partner certifications page][anthropic-partner-certs] (read 2026-12-21) | Aimed at solution architects who design and build agent systems with Claude | None published |
+| Anthropic Developer: Foundations (CCDV-F), Associate: Foundations (CCAO-F), Architect: Professional (CCAR-P) | Partner-only proctored; marked "New" in the 2026-07-23 article. Pearson VUE delivery; $125, $99 and $175. The Associate exam "Does not count toward Claude Partner Network tier eligibility"; [Pearson VUE][pearson-anthropic] says the Developer and Architect exams count toward it (both read 2026-12-21) | Developer track includes the Claude API, tool use and agent development; Professional covers integration architecture, governance and evaluation | None published |
+| Anthropic Claude Certified Developer: Professional (CCDV-P) | Listed as a fifth exam on [Pearson VUE's Anthropic page][pearson-anthropic] (page dated 2026-12-10). Anthropic's partner certifications page listed only the four exams above, with no price for this one (both read 2026-12-21) | Not stated on the pages read | None published |
 | OpenAI Academy courses | Course badges and certificates of completion, which OpenAI states "are not certifications" | Courses include Agents and Workflows and Design and Build Agentic Systems | None; 80% pass on each course assessment |
 | OpenAI Certifications | Announced 2025-12-09 as a path from the AI Foundations course toward a fuller credential; the Certified app is invite-only for ChatGPT Enterprise and Edu workspaces | No agent topic stated for the credential itself | None published |
 | Hugging Face Agents Course certificates | Course certificates, not proctored | The Unit 1 certificate needs the unit completed and 80% on its final quiz | None |
+
+## Practice-test vendors
+
+Third-party vendors sell practice tests for these exams; they issue no vendor credential. One is listed as an
+example of how far AI exams have reached the prep market, not as a recommendation.
+
+[MeasureUp][mu-ai] groups 28 AI practice tests by platform on one page, and its footer says its "practice tests and badges
+are distinct from vendor-issued credentials". Its own badge, on Credly, needs a score of 90% or more twice in a row on the
+same practice test in its Certification Mode. Its [full catalogue][mu-all] lists 537 items across all vendors (all read 2026-12-21). Which vendor
+exams the AI tests map to:
+
+| Platform (tests) | Vendor exams or tracks, by code | Status at the vendor (read 2026-12-21) |
+|---|---|---|
+| Claude (4) | CCAO-F, CCDV-F, CCAR-F, CCAR-P | Partner-only exams, rows above. No practice test for CCDV-P |
+| Microsoft (8) | AI-901, AI-103, AI-300, AB-900, AB-730, AB-731, AB-100, GH-300 | Microsoft certifications. AI-103 is a row above; the AB exams are in the [Microsoft 365 Copilot doc][ms-certs], GH-300 in the [GitHub certifications][gh-certs] section. [AI-901][ms-ai901] (Azure AI Fundamentals, page updated 2026-11-21) and [AI-300][ms-ai300] (Machine Learning Operations Engineer Associate, page updated 2026-11-24) are on Microsoft Learn |
+| OpenAI (10) | Practice tests for the "OpenAI Partner Network learning tracks" (consulting, ChatGPT, Codex, API and cybersecurity). MeasureUp says these tracks have no exam codes; labels such as OAI-101 and CYB-301 on its page are its own | Not found on the one OpenAI page read: its [Partner Network announcement][openai-partner-network] (2026-06-14) names three partner tiers, a goal of "300,000 certified consultants by the end of 2026" and planned specializations such as Codex, cybersecurity and agents, but no track names or codes. MeasureUp says these tests do not lead to an OpenAI credential directly |
+| Gemini Enterprise (6) | Practice tests for Google's Gemini Enterprise learning paths; a seventh (Professional Agentic Architect, Beta) is "Coming next" | Not found on the one Google page read: the Gemini Enterprise agents page MeasureUp links names no learning path or exam |
 
 ## Dated timeline (first-party dates only)
 
@@ -122,6 +140,10 @@ AWS, NVIDIA, Databricks, ISACA and LF publish no launch date on the pages read, 
    AI-103 and SAIA cover agents inside broader blueprints (SAIA puts agent and tool-calling security in a 20% domain shared with RAG).
 6. **An entry tier sits beside the builder tier**: course-based agent literacy (AI Agent Essentials, OpenAI
    Academy) next to proctored builder exams.
+7. **The prep market follows the exams.** A practice-test vendor now packages AI exams from four platforms on one
+   page, including partner-only Claude exams and partner tracks that are not public exams
+   ([Practice-test vendors](#practice-test-vendors)). We treat a new platform appearing in such catalogues, and the
+   phrase "AI practice test", as a lagging signal of exam demand, not as evidence of what an exam tests.
 
 Limits: coverage is a sample of well-known credentials, launch dates are missing for several, and a topic
 missing from a page is not proof it is absent from the exam.
@@ -177,6 +199,9 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 | [NVIDIA NCP-AAI][nvidia-aai] | Status and blueprint |
 | [Databricks Context Engineer][db-ctx], [GenAI Engineer][db-genai] | Content and weights |
 | [Anthropic certifications article][anthropic-four], [Partner Network][anthropic-network] | Programme, roles, partner-only access, dates |
+| [Anthropic partner certifications][anthropic-partner-certs], [Pearson VUE: Anthropic][pearson-anthropic] | Exam codes, prices, tier eligibility, delivery, CCDV-P listing (read 2026-12-21) |
+| [MeasureUp AI practice tests][mu-ai], [all products][mu-all] | Third-party practice tests: counts per platform, exam codes covered, badge rule, catalogue size (read 2026-12-21) |
+| [Microsoft AI-901][ms-ai901], [AI-300][ms-ai300], [OpenAI Partner Network][openai-partner-network] | Credential names and page dates; partner tiers and planned specializations (read 2026-12-21) |
 | [OpenAI Academy courses][openai-academy], [Certifications launch][openai-certs], [Certified app][openai-app] | Badge status, announcement, app access |
 | [Hugging Face Agents Course][hf-cert] | Certificate criteria |
 | [Security Certification Roadmap][jerimy-site], [repo][jerimy-repo] | Broader security-cert chart, licence and last push |
@@ -220,6 +245,13 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 [db-genai]: https://www.databricks.com/learn/certification/genai-engineer-associate
 [anthropic-four]: https://claude.com/resources/articles/four-role-based-claude-certifications
 [anthropic-network]: https://www.anthropic.com/news/claude-partner-network
+[anthropic-partner-certs]: https://anthropic-partners.skilljar.com/page/partner-certifications
+[pearson-anthropic]: https://www.pearsonvue.com/us/en/anthropic.html
+[mu-ai]: https://www.measureup.com/ai-practice-tests
+[mu-all]: https://www.measureup.com/all-products.html
+[ms-ai901]: https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/
+[ms-ai300]: https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/
+[openai-partner-network]: https://openai.com/index/introducing-openai-partner-network/
 [openai-academy]: https://help.openai.com/en/articles/20001270-openai-academy-courses
 [openai-certs]: https://openai.com/index/openai-certificate-courses/
 [openai-app]: https://help.openai.com/en/articles/20001151-openai-certified-app

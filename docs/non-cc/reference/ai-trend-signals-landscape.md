@@ -2,7 +2,7 @@
 title: AI Trend Signals Landscape
 purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive and a publisher feed trial; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-20
+updated: 2026-12-21
 status: assess
 ---
 
@@ -209,7 +209,8 @@ concept, hence 0 or 1. Even this one trailed the vendor's announcement. The feed
 
 **What it changes here.** No scheduled monitor. The monthly course reminder now also lists seven free academies and,
 once a quarter, four publishers' AI book lists, all checked by hand ([architecture](../../architecture.md)). The
-watermark gap was closed by plan row N370.
+watermark gap was closed by plan row N370. Since N372 the quarterly check also covers one practice-test vendor's AI
+page, a lagging signal of exam demand ([certifications](../../sdlc-lcm/ai-certifications-landscape.md#practice-test-vendors)).
 
 ## Reading the signals together
 
