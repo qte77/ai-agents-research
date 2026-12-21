@@ -457,6 +457,9 @@ Evidence level: documented by the vendor; this corpus tested nothing.
   bodies, private entities providing public services, and some Annex III point 5 uses).
   Fines for deployer breaches: up to EUR 15 000 000 or 3 % (Art. 99(4)(e)); for SMEs the lower amount
   applies (Art. 99(6)).
+- **Industrial products**: an agent shipped in an industrial product may also fall under the EU Cyber Resilience
+  Act (our reading). Whether following IEC 62443 will count as CRA conformity is still open; see
+  [industrial and OT security standards][ot-std].
 
 ### Have the dates moved? Status of the Digital Omnibus on AI
 
@@ -780,3 +783,4 @@ is not warranted. A lightweight alignment approach:
 [aicpa-soc]: https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
 [aicpa-aiuc]: https://www.aicpa-cima.com/news/article/auditors-meet-urgent-demand-for-ai-assurance-with-new-offering-from-aicpa-and-aiuc
 [aicpa-ed]: https://www.aicpa-cima.com/resources/download/aicpa-exposure-drafts-proposed-2027-soc-2-trust-services-criteria-and-description-criteria
+[ot-std]: industrial-ot-security-standards-landscape.md#cyber-resilience-act-and-iec-62443
