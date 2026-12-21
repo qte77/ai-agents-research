@@ -236,7 +236,7 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
 
 | Product | What it drives | Where it runs | Status | Controls |
 |---|---|---|---|---|
-| Copilot Studio computer use [studio-computer-use] | "websites and desktop apps," by selecting buttons and menus and entering text | A Windows machine you set up, a hosted browser [studio-computer-use-standalone], or a Microsoft-hosted Cloud PC pool (preview) [studio-cloud-pc-pool] | GA since May 2026 per What's new [studio-whats-new]; the standalone tool is preview and "rolling out across supported regions" [studio-computer-use-standalone] | Allow-list (which "only prevents the model from taking actions" on unlisted sites, it doesn't stop it opening them), enforced HTTPS, human supervision by email, stored credentials [studio-computer-use] |
+| Copilot Studio computer use [studio-computer-use] | "websites and desktop apps," by selecting buttons and menus and entering text | A Windows machine you set up, a hosted browser [studio-computer-use-standalone], or a Microsoft-hosted Cloud PC pool (preview) [studio-cloud-pc-pool] | GA since May 2026 per What's new [studio-whats-new] (standard harness; the Microsoft Copilot harness has its own preview page); the standalone tool is preview and "rolling out across supported regions" [studio-computer-use-standalone] | Allow-list (which "only prevents the model from taking actions" on unlisted sites, it doesn't stop it opening them), enforced HTTPS, human supervision by email, stored credentials [studio-computer-use] |
 | Foundry computer use tool [foundry-computer-use] | "desktop and browser applications," from screenshots | Your own sandbox: the model proposes an action and your code executes it | The `computer-use-preview` model; access needs registration and is granted "based on eligibility criteria" | Pending safety checks need user approval; Microsoft warns of "significant security and privacy risks, including prompt injection attacks" |
 | Project Opal [opal-support] | A browser only: "The agent operates within a Microsoft Edge browser" [opal-admin] | "a secure, Entra-joined, and Intune-enrolled Windows 365 for Agents Cloud PC" [opal-admin] | Frontier: "only available to users in the Frontier early access program with a Microsoft Copilot subscription" [opal-support] | Admin enablement and setup portal; up to three jobs at once; the user can take over the Cloud PC [opal-support] |
 | Researcher's Computer Use | Public, gated and interactive web content through a "virtual computer" | Microsoft-hosted | Admin setting (see [Researcher and Analyst](microsoft-365-copilot-agents-analysis.md#researcher-and-analyst)) | User and website scoping [researcher-computer-use] |
@@ -257,7 +257,7 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
   separate Windows or Microsoft 365 Unattended licence is needed [studio-cloud-pc-pool] (read
   2026-12-21).
 - **Windows 365 for Agents:** agents check a Cloud PC out of a shared pool and check it back in
-  after the task. Microsoft names four consumers: Copilot Studio computer use, Project Opal,
+  after the task. Microsoft lists four solutions that use it: Copilot Studio computer use, Project Opal,
   Researcher's Computer Use (on Linux Cloud PCs) and Agent 365 [w365-agents-intro], [w365-agent-pools].
   Its MCP server, for desktop, browser and UI-inspection control of a Cloud PC, is GA since June 2026
   per Copilot Studio's What's new [studio-whats-new] (read 2026-12-21). MXC's own Windows 365 for
