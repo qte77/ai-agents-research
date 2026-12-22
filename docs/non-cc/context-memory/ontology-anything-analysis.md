@@ -3,7 +3,7 @@ title: Ontology Anything Analysis
 source: https://github.com/gogoymh/ontology-anything
 purpose: Analysis of Ontology Anything, a stateless Rust service that turns documents and media into a schema-grounded ontology whose text facts are kept only when their quote is found in the source.
 created: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-22
 status: assess
 ---
 
@@ -74,7 +74,12 @@ for every number). Neighbours: Graphify marks edges as extracted or inferred
 edge. Ontology Anything is chapter I of a self-described "Ontology Trilogy" by the same author:
 extract (this repo), check mappings between ontologies with Lean as the judge
 ([Meta Ontology Lean][mol]), and serve the result to assistants over MCP (`auto_ontology_mcp`
-records, contract version 1.3); we did not read the other two repositories.
+records, contract version 1.3). We read the README of Meta Ontology Lean (MIT, 90 stars, created
+2026-12-12, latest release v0.2.1 on 2026-12-19; `gh api` and README read 2026-12-22): it reads
+fourteen schema formats in pure Lean 4, checks proposed mappings between ontologies against both
+sides' rules and data, and writes kernel-checked proofs for the items it proves. Its README
+reports its own benchmark results (we did not look for an independent repeat) and a command that checks this
+repo's `loss_report` output. We did not read the third repository.
 
 ## Related: Neo4j Knowledge Layer and Ontology Spec
 

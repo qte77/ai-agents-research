@@ -5,15 +5,15 @@
   },
   "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model": {
     "quote": "Allow access to each external model provider in the Microsoft 365 admin center",
-    "ms_date": "2026-12-08T00:00:00Z"
+    "ms_date": "2026-12-15T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model#gpt-5-5-chat-retirement-2026-10-31": {
     "quote": "GPT-5.5 Chat Standard GPT Chat Latest October 31, 2026 No",
-    "ms_date": "2026-12-08T00:00:00Z"
+    "ms_date": "2026-12-15T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model#gpt-4-1-gpt-5-retirements-2026-11-12": {
     "quote": "GPT-4.1 Standard GPT Chat Latest November 12, 2026 Yes",
-    "ms_date": "2026-12-08T00:00:00Z"
+    "ms_date": "2026-12-15T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/copilot/microsoft-365/connect-to-ai-subprocessor": {
     "quote": "Anthropic models with Data Retention",
@@ -21,7 +21,7 @@
   },
   "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow": {
     "quote": "Microsoft Foundry is retiring workflows on December 1, 2026.",
-    "ms_date": "2026-07-31T00:00:00Z",
+    "ms_date": "2026-12-17T00:00:00Z",
     "due": "2026-12-28"
   },
   "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started#powershell-retirement-2026-11-01": {
@@ -34,7 +34,7 @@
   },
   "https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview": {
     "quote": "All four paths produce the same kind of artifact",
-    "ms_date": "2026-12-02T00:00:00Z"
+    "ms_date": "2026-12-14T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/": {
     "quote": "Makers who build in Lovable and deploy to your tenant",
@@ -42,7 +42,7 @@
   },
   "https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/managed-runtime-security-governance": {
     "quote": "App code runs inside a sandboxed iframe within the managed host",
-    "ms_date": "2026-11-24T00:00:00Z"
+    "ms_date": "2026-12-14T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/licensing-faq": {
     "quote": "Users with a Power Apps Premium license don't consume Copilot Credits when they run apps",
