@@ -13,6 +13,55 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.43.0] - 2026-12-22
+
+### Added
+
+- Anthropic's guide to starting an AI-native software lifecycle: targets, risk lists, finding the longest wait, shadow mode, and three maturity levels per stage (N360).
+
+- Claude Code: what deny rules and the sandbox miss, network secrets for cloud sessions, pull request auto-fix, stop-hook exit codes, and Anthropic's checks for unattended work (N360).
+
+- Claude Code docs: events from MCP servers with their requirements and prompt-injection warning, `claude respawn`, the `request_status` telemetry attribute, and the built-in Claude Platform plugin (N361).
+
+- Microsoft Defender for AI agents: what each part does, what it depends on, and how it covers Claude Code on devices (N363).
+
+- World models: how to show Gaussian splats, meshes and point clouds in a browser, with three.js and Spark, and a pointer to the rendering-libraries note in agentic-cax-gauge (N366).
+
+- AI governance: how Claude marks its output under EU AI Act Article 50(2), from Anthropic's own pages: a SynthID-Text-based text watermark and C2PA credentials on files, the surfaces and models covered, a sampling caveat for six older models, detection in private preview, and the limits (N370).
+
+- `docs/sdlc-lcm/ai-certifications-landscape.md`: a practice-test vendors section with a map of the vendor exams MeasureUp's 28 AI practice tests cover; Claude exam codes, prices and Pearson VUE delivery, plus the fifth exam (CCDV-P) that Pearson VUE lists; a trajectory point on the prep market as a lagging signal (N372).
+
+### Changed
+
+- Corrected the `autoMode.hard_deny` format: it takes plain sentences, not tool patterns (N360).
+
+- The link check now checks every link when a pull request changes `lychee.toml` or the `Makefile`; before, such a pull request got no external link check (N362).
+
+- The weekly Decision Index reminder and its architecture entry now say that the owner may read the index page once a week from an agent session, and that CI never reads it (N356).
+
+- Record the advisor deprecation notice that Claude Code 2.1.353 can show, with what no source confirms yet, and the dated Claude Code changes due in January 2027 (N364).
+
+- Refresh the Microsoft MXC analysis to v1.3.0, with a table of what each release since general availability changed, and the vis-network row to v10.2.0 (N365).
+
+- Cross-session messaging: which settings source wins for `crossSessionInbound`, how a mistyped value is treated, `dialogExpiry` and its per-session override, headless workers and Agent SDK apps, what a sender sees when a session refuses, and loops that don't stop on their own. Quotes no longer on Claude Code's page were reworded or dated (N367).
+
+- Software factories: the five Tornhill posts were re-checked against new captures (text unchanged), with the points the table lacked: two future developer roles, what agents need from a codebase, small tasks, and review findings saved as skills (N368).
+
+- Trend signals: a one-off trial of O'Reilly's Radar feed as a source of new terms, under rules fixed before the read, failed (76 items, 0 or 1 lead of 3 needed), so no monitor; the monthly course reminder now also lists seven free academies and a quarterly book-list check (N369). Claude's text watermark, the trial's one possible lead, is plan row N370.
+
+- Microsoft agent stack: Copilot Studio computer use is GA since May 2026; new notes on Copilot
+  Studio's Cloud PC pools (preview) and on Windows 365 for Agents (check-out pools, four consumers,
+  MCP server GA since June 2026), from Microsoft Learn pages read 2026-12-21 (N373). The
+  computer-use landscape and the MXC analysis point to it.
+
+- `docs/sdlc-lcm/ai-security-governance-analysis.md`: the EU AI Act high-risk section points to the Cyber Resilience Act and IEC 62443 section of the industrial and OT standards doc, for agents shipped in industrial products.
+
+- `.github/workflows/dlai-course-reminder.yaml`: the quarterly by-hand check also opens MeasureUp's AI practice-test page; the architecture and trend signals docs say so (N372).
+
+### Fixed
+
+- `docs/sdlc-lcm/ai-security-governance-analysis.md`: the ICO decision notice cited for UK ATRS enforcement is read by hand in a browser, as the page refuses automated clients and no current archived copy exists; `lychee.toml` excludes `ico.org.uk` (owner-approved).
+
 ## [0.42.0] - 2026-12-18
 
 ### Added
