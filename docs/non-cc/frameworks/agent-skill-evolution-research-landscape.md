@@ -154,8 +154,8 @@ Not rubric-scored: a batch-triage addition. Reassess when the code is released.
 ## AIP — skills as typed execution graphs (added 2026-12-22)
 
 **Paper**: [arXiv:2606.04781][aip-paper] — "AIP: A Graph Representation for Learning and Governing Agent Skills"
-(Blumenfeld, Webber; v1 2026-06-03, v2 2026-09-03; CC BY-NC-ND 4.0; the abstract page lists no affiliations, read
-2026-12-22). A Neo4j webinar page ([registration page][aip-webinar], read 2026-12-22) presents the same work and names
+(Blumenfeld, Webber; v1 2026-06-03, v2 2026-09-03; CC BY-NC-ND 4.0; the abstract page lists no affiliations, the HTML version gives Neo4j for both
+authors, read 2026-12-22). A Neo4j webinar page ([registration page][aip-webinar], read 2026-12-22) presents the same work and names
 its speaker as a Neo4j AI research engineer. **Code**: [zach-blumenfeld/aip][aip-repo] (Apache-2.0 per its LICENSE, 146
 stars, latest release v0.9.2 of 2026-12-17; `gh api` read 2026-12-22), a personal GitHub account, not the `neo4j` or
 `neo4j-labs` organization (a repo search of `neo4j`, `neo4j-labs` and `neo4j-contrib` found no AIP repo, 2026-12-22). The
@@ -274,7 +274,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Jayceon-3/Adaptive-Skill-Agent][adaptive-skill-repo] | Repo metadata (2026-11-22) |
 | [CASD (arXiv:2609.26261)][casd] | Abstract page and PDF text: method, benchmark results, cost, no code link (2026-12-03) |
 | [Simple rewriting vs agentic optimizers (arXiv:2612.08318)][skillrewrite] | Abstract page and HTML: method, held-out pass rates, no-skill baseline, timings, release statement (2026-12-09) |
-| [AIP (arXiv:2606.04781)][aip-paper] · [zach-blumenfeld/aip][aip-repo] · [Neo4j webinar page][aip-webinar] | Abstract page: method, SkillsBench result, no affiliations; repo: licence, release, status, interfaces; webinar: speaker, repeated figure (2026-12-22) |
+| [AIP (arXiv:2606.04781)][aip-paper] · [zach-blumenfeld/aip][aip-repo] · [Neo4j webinar page][aip-webinar] | Abstract page and HTML version: method, SkillsBench result, Neo4j affiliation (HTML); repo: licence, release, status, interfaces; webinar: speaker, repeated figure (2026-12-22) |
 | [EvolveTrade (arXiv:2609.17632)][evolvetrade] | Abstract page and PDF text: method, results framing, no code link (2026-12-03) |
 | [ACES (arXiv:2608.20614)][aces] | Abstract page: method, paired-trial results, repo link (2026-12-04) |
 | [NVIDIA/SkillEvaluator][skilleval] | README, LICENSE (Apache-2.0), release and stars via `gh api` (2026-12-04) |
