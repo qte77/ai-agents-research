@@ -345,6 +345,7 @@ Frontier model facts and pricing change fast and live in [CC-models-reference.md
 - [Arcee Foundation Models (AFM)](https://www.arcee.ai/) — ~4.5B CPU-optimized enterprise model for private/offline deployment.
 - [Ternary Bonsai 2.5 27B (PrismML)][prismml-bonsai25] — a ternary-weight compression of Qwen3.8 27B pitched for agentic coding and multi-step tool use, announced 2026-11-24, weights Apache-2.0. Vendor-reported scores (base / Bonsai 2 / Bonsai 2.5): SWE-bench Verified 80.6 / 60.8 / 75.6, Terminal-Bench 2.1 70.8 / 52.8 / 60.1, AppWorld 93.2 / 51.2 / 90.5; 291 tokens/s on one H100 and 204 on an RTX 4090, both with multi-token prediction. The [model card][prismml-bonsai25-hf] gives 1.76 bits per weight, 5.93 GB against 53.8 GB at FP16, and warns that its Q2_0 file needs stock llama.cpp b11556 or later: older builds load it and produce garbage. Neither page cites a third-party evaluation (read 2026-11-29). Unrelated to the Bonsai IFC add-on in [computer-use-agents-landscape.md](../agents/computer-use-agents-landscape.md).
 - [Apple `fm` command-line tool and Foundation Models SDK for Python][apple-fm] — Apple's WWDC 2026 session says `fm` is a new command that "comes pre-installed with macOS 27", for testing prompts from a terminal (`fm chat`, `fm respond`) and scripting structured output with `fm schema object` and `fm respond --schema`; `/model` in `fm chat` can switch to the Private Cloud Compute model. The session also introduces a Foundation Models SDK for Python. Platform-locked to macOS 27; no licence, price or benchmark read (session page and transcript read 2026-12-08, not run).
+- [Inkling 2 Mini (Thinking Machines Lab)][inkling-hf] — multimodal "looped" mixture-of-experts transformer: 24 layers of weights, the middle 12 run three times, 8 of 128 experts per token; the [model card][inkling-hf] gives 26.4B total and 3.4B active parameters (5.4B "effective" per token because of the loop), up to 1M tokens of context, Apache-2.0, released 2026-11-20 (card read 2026-12-22). The card also lists scores such as 71.6% on Terminal Bench v2.1 with the model running in pi v0.83.0 (the card names no runner; a separate run from the adapter result below). An adapter result for this model in the Pi harness is in [CC-agentic-harness-patterns-analysis.md](../../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md).
 - [UniRL (Tencent Hunyuan)](https://github.com/Tencent-Hunyuan/UniRL) — unified RL **post-training** framework: one loop (sample → score → advantage → policy update → weight sync) across diffusion, autoregressive VLM/LLM, and unified models, with team algorithms Flow-DPPO / DRPO / CPPO. *Training infrastructure, not an agent or a model an agent calls* — listed as the RL post-training layer behind agent-oriented multimodal models (Hunyuan, Qwen, Stable Diffusion).
 
 ## 6. Specialist Models Agents Call as Tools
@@ -352,6 +353,8 @@ Frontier model facts and pricing change fast and live in [CC-models-reference.md
 Non-LLM foundation models an agent invokes as a *tool* for one narrow capability (forecasting, ranking, etc.) — distinct from the agent-driving LLMs in §5. Listed when reachable from an agent via an endpoint or SDK.
 
 - [TimesFM (Google Research)](https://github.com/google-research/timesfm) — time-series **forecasting** foundation model (v2.5: ~200M params, up to 16k context, point + quantile forecasts; PyTorch + JAX/Flax, Apache-2.0). Not an agent LLM — an agent calls it for numeric forecasting, exposed for programmatic/agent use via Vertex AI Model Garden and BigQuery ML.
+- [Chronos-3 (Amazon)][chronos3-hf] — time-series forecasting foundation model family in five sizes, 25M to 1.5B parameters (the base model is 473M), Apache-2.0; the [model card][chronos3-hf] says it can be steered with a natural-language description of upcoming events, which an LLM (the card's example uses Claude on Amazon Bedrock) turns into statements the model forecasts with. Card-reported skill for the base model against Chronos-2 (probabilistic, % over Seasonal Naive; fev-bench / GIFT-Eval / TIME): 53.1 / 56.5 / 48.1 versus 47.3 / 51.5 / 44.4; point-forecast MASE skill 42.6 / 35.6 / 38.1 versus 35.5 / 30.2 / 33.8 (Amazon's own figures, read 2026-12-22). The card states no release date.
+- [EpICL][epicl-paper] — tabular foundation model that gives a full posterior, so it separates epistemic from aleatoric uncertainty where current tabular models return only a mean. The [arXiv abstract page][epicl-paper] (submitted 2026-12-02, preprint) reports that it beats Kumo Tabular-L on up to 36 of 38 BeyondArena datasets and helps in batch active learning, average-treatment-effect intervals and Bayes-risk estimation (authors' claims). Code and weights are released ([repo][epicl-gh], BSD-3-Clause code; per the README the weights embed NVIDIA's Kumo-Tabular weights under the OpenMDW License 1.1 and carry that licence; read 2026-12-22). An agent would call it for tabular prediction that must say how sure it is.
 - [LuxTTS](https://github.com/ysharma3501/LuxTTS) — text-to-speech **voice-cloning** model (~150× realtime, 48kHz, sub-1GB VRAM; Apache-2.0). Not an agent LLM — an agent calls it for the speech-output half of a voice loop (agent text → TTS → audio); voice/TTS sits at the edge of this corpus's scope, listed for completeness.
 
 ## 7. RAG & Retrieval Infrastructure
@@ -685,6 +688,9 @@ Strands Agents entry (§1) — first-party sources read 2026-11-11:
 | [Haystack `v3.0.0` release][haystack-v3] | Breaking changes of the 3.0 release, read 2026-12-03 |
 | [RAG-Anything repo][raganything-repo] | Licence, stars, release, README feature description, LightRAG relation (read 2026-12-04) |
 | [`huggingface/speech-to-speech` repo][hf-s2s] | Licence, stars, release, default pipeline, OpenAI Realtime protocol claim (README, read 2026-12-04) |
+| [Inkling 2 Mini model card][inkling-hf] | Parameters, looped-MoE layout, context, licence, release date (read 2026-12-22) |
+| [Chronos-3 model card][chronos3-hf] | Sizes, licence, text steering, skill scores against Chronos-2 (read 2026-12-22) |
+| [EpICL abstract page][epicl-paper] · [ElSacho/EpICL][epicl-gh] | Abstract claims, code and weights links; repo LICENSE and README weights licence (read 2026-12-22) |
 | [Self-evolving memory failure modes][selfevo-paper] | arXiv abstract page, read 2026-12-04 |
 | [Pydantic AI realtime docs][pai-rt] | Realtime speech-to-speech support: one persistent connection, same tools and dependencies as text agents; no GA or beta status read, read 2026-12-03 |
 | [MervinPraison/PraisonAI][praisonai-gh] | README (offline Ollama section, packages, multi-agent patterns, telemetry statement), LICENSE (MIT), release and stars via `gh api`; first-party, read 2026-12-13 |
@@ -969,6 +975,10 @@ DeepLearning.AI guardrails course (§8), read 2026-12-12:
 [pax-docs]: https://pydantic.dev/docs/ai/pax/
 [pax-pypi]: https://pypi.org/project/pydantic-ai-pax/
 [apple-fm]: https://developer.apple.com/videos/play/wwdc2026/334/
+[inkling-hf]: https://huggingface.co/thinkingmachines/inkling-2-mini
+[chronos3-hf]: https://huggingface.co/amazon/chronos-3
+[epicl-paper]: https://arxiv.org/abs/2612.04473
+[epicl-gh]: https://github.com/ElSacho/EpICL
 [pydantic-ai-gh]: https://github.com/pydantic/pydantic-ai
 [fowler-pai]: https://martinfowler.com/articles/build-own-coding-agent.html
 [prismml-bonsai25]: https://prismml.com/news/bonsai-2-5-27b

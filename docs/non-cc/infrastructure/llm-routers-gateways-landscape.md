@@ -3,7 +3,7 @@ title: LLM Routers & Gateways Landscape
 source: https://openrouter.ai/
 purpose: Provider-agnostic model routers, hosted aggregators, self-hostable gateways, and model-fusion/ensemble routing tools — a reference catalog verified 2026-06-16.
 created: 2026-06-16
-updated: 2026-12-15
+updated: 2026-12-22
 status: reference
 ---
 
@@ -95,10 +95,10 @@ compared with each other or turned into a price for any other deployment (read 2
 
 | Company | Setup | What they report | Baseline and caveats |
 |---|---|---|---|
-| Revolut ([talk][cost-revolut], AI Engineer NYC, 2026-10-13) | GLM 5.3 served on 56 B200 GPUs to about 2,000 engineers as their coding model | A blended cost near $0.30 per million tokens; about a tenth of the earlier Anthropic and OpenAI invoice | The talk page itself says the cost figures describe Revolut's own deployment and utilisation, "not a portable price for any self-hosted model" |
+| Revolut ([talk][cost-revolut], AI Engineer NYC, 2026-10-13) | GLM 5.3 served on 56 B200 GPUs to about 2,000 engineers as their coding model | A blended cost near $0.30 per million tokens; about a tenth of the earlier Anthropic and OpenAI invoice | The talk page itself says the cost figures describe Revolut's own deployment and utilisation, "not a portable price for any self-hosted model"; the tenth compares invoices, not cost per task, and the page says the trends do not isolate the model's effect from other changes (read 2026-12-22) |
 | Parity ([blog][cost-parity], 2026-09-23) | Trial of DeepSeek V4 Flash on rented GPUs, vLLM serving the model and LiteLLM in front of the developer tools | More than 144,000 requests and almost 12.9 billion tokens from 25 engineers between 16 August and 12 September; about $0.10 per million tokens over the first three days | GPU compute only, with no comparison to hosted-API prices; the GPUs sat idle about 55% of the time |
 | Atlassian ([blog][cost-atlassian], 2025-07-22) | Its own self-hosted inference service, the Atlassian Inference Engine | More than 60% lower cost for LLM workloads, more than 80% for non-LLM workloads | Compared with hosting the same workloads at a third party; published 2025, measurement period not stated |
-| Prosus ([article][cost-prosus], 2026-08-26) | Model routing, smaller requests, distilled specialist models and GPU load balancing | Token use grew 52x in a year, to 8.2 trillion tokens a month, while AI costs fell 90% | Prosus attributes about half the saving to routing and about a tenth to GPU utilisation, so it is mostly a routing case rather than a self-hosting one |
+| Prosus ([article][cost-prosus], 2026-08-26) | Model routing, smaller requests, distilled specialist models and GPU load balancing | Token use grew 52x in a year, to 8.2 trillion tokens a month, while AI costs fell 90% | Prosus attributes about half the saving to routing, about a fifth each to smaller requests and distilled specialists, and about a tenth to GPU utilisation, so it is mostly a routing case rather than a self-hosting one; the article names neither the year of the 52x growth nor the baseline and period of the 90% (read 2026-12-22) |
 
 ### Sizing hardware before self-hosting: llmfit
 
@@ -127,7 +127,7 @@ An MCP gateway fronts many Model Context Protocol (MCP) servers behind one endpo
 
 | Gateway | Licence | Maturity (read 2026-12-02) | What it does |
 |---|---|---|---|
-| [agentgateway][agw] | Apache-2.0 | 6.6 k stars; v1.8.1 (2026-12-01); Linux Foundation project (repo README) | Agent proxy for MCP, A2A and LLM traffic; documents multiplexing several MCP servers on one endpoint, OAuth/JWT authentication, CEL-based tool authorization, and metrics, logs and traces of tool calls ([docs][agw-docs]). **Keyless LLM access (practitioner write-up):** a [personal-blog post][agw-keyless] by howardjohn (2026-12-02; the author's own blog, not agentgateway documentation) walks from client-key passthrough through gateway-issued virtual keys and JWT identity to dropping provider keys via cloud workload identity (Vertex, Azure, Bedrock, and token exchange for Anthropic and OpenAI), and notes that the last step relies on an Enterprise Agentgateway feature. Upstream docs [document][agw-llm-providers] per-model `auth.aws` (SigV4), `auth.gcp` (Application Default Credentials), `auth.azure` (Entra ID) and `auth.passthrough`; virtual keys, client JWT validation and the Anthropic/OpenAI federation path were not found on that page (read 2026-12-04, other pages not read), so treat those parts as the author's description |
+| [agentgateway][agw] | Apache-2.0 | 7.0 k stars; v1.8.1 (2026-12-01, still the latest release on 2026-12-22); Linux Foundation project (repo README; stars and release read 2026-12-22) | Agent proxy for MCP, A2A and LLM traffic; documents multiplexing several MCP servers on one endpoint, OAuth/JWT authentication, CEL-based tool authorization, and metrics, logs and traces of tool calls ([docs][agw-docs]). **Keyless LLM access (practitioner write-up):** a [personal-blog post][agw-keyless] by howardjohn (2026-12-02; the author's own blog, not agentgateway documentation) walks from client-key passthrough through gateway-issued virtual keys and JWT identity to dropping provider keys via cloud workload identity (Vertex, Azure, Bedrock, and token exchange for Anthropic and OpenAI), and notes that the last step relies on an Enterprise Agentgateway feature. Upstream docs [document][agw-llm-providers] per-model `auth.aws` (SigV4), `auth.gcp` (Application Default Credentials), `auth.azure` (Entra ID) and `auth.passthrough`; virtual keys, client JWT validation and the Anthropic/OpenAI federation path were not found on that page (read 2026-12-04, other pages not read), so treat those parts as the author's description. **Credential injection on egress (vendor blog):** the agentgateway [blog post][agw-cb4a] (dated 2026-07-27 in its URL) describes the pattern in which the agent calls with no credential and the gateway attaches the real one on the way out, after the individual Internet-Draft [draft-hartman-credential-broker-4-agents-00][cb4a-draft] (not a standard; datatracker lists it as expired, with revision 00 dated 2026-03-29 as the only one, read 2026-12-22). The post says open-source agentgateway supports token exchange (`backendAuth.oauthTokenExchange`: RFC 8693, RFC 7523 and Entra on-behalf-of), while the full pattern, including the consent flow for upstreams such as GitHub or Slack that cannot be reached by exchange, is described as Solo Enterprise for agentgateway; the post does not label each feature's edition, so that split is a reading of the text. It warns that the gateway's token store holds every user's upstream credentials and becomes "a high-value target", that the default SQLite store loses data when the controller restarts, and that its own mitigation is still partial (read 2026-12-22) |
 | [IBM ContextForge][cf] | Apache-2.0 | 4.9 k stars; v1.1.2 (2026-11-25) | Registry and proxy federating MCP, A2A and REST/gRPC services; bundles tools into virtual servers; built-in auth, rate limiting and an observability stack (README) |
 | [Agent Router (formerly Envoy AI Gateway)][ar] | Apache-2.0 | 2.5 k stars; v1.3.0 (2026-11-18); Agentic AI Foundation project (README) | Envoy-based; the MCP gateway page documents aggregating servers with backend-prefixed tool names, OAuth and JWT-scope policies, upstream key injection and `toolSelector` include filters ([docs][ar-docs]) |
 | [Stacklok ToolHive][th] | Apache-2.0 | 2.4 k stars; v0.72.0 (2026-12-01) | Platform to run and manage MCP servers; its gateway component federates servers into a virtual MCP, applies authn/authz policy, filters tools and descriptions, and offers audit logging (README) |
@@ -186,7 +186,8 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | [zuplo.com/ai-gateway](https://zuplo.com/ai-gateway) | Zuplo pricing, CC integration docs |
 | [github.com/lm-sys/RouteLLM](https://github.com/lm-sys/RouteLLM) | RouteLLM paper/OSS router |
 | [agentgateway keyless post][agw-keyless] · [agentgateway LLM providers docs][agw-llm-providers] | Practitioner write-up on keyless access; documented provider auth blocks (read 2026-12-04) |
-| [agentgateway repo][agw] · [MCP docs][agw-docs] | Licence, stars, release, Linux Foundation line; MCP feature headings (2026-12-02) |
+| [agentgateway repo][agw] · [MCP docs][agw-docs] | Licence, stars, release, Linux Foundation line; MCP feature headings (2026-12-02; stars and release re-read 2026-12-22) |
+| [agentgateway CB4A post][agw-cb4a] · [CB4A draft][cb4a-draft] | Credential injection on egress, open-source versus enterprise split, token-store warning; draft revision and status (read 2026-12-22) |
 | [IBM/mcp-context-forge][cf] · [ToolHive][th] · [Obot][obot] · [Docker MCP Gateway][dmg] | Licence (LICENSE file), stars, releases, README feature lists (2026-12-02) |
 | [Agent Router repo][ar] · [MCP Gateway docs][ar-docs] | Rename from Envoy AI Gateway, foundation line, MCP feature list (2026-12-02) |
 | [Kong MCP docs][kong-mcp] | AI MCP Proxy, OAuth2 plugin, audit log, registry stage label (2026-12-02) |
@@ -207,6 +208,8 @@ Cross-ref: [CC-model-provider-configuration.md](../../cc-native/configuration/CC
 [agw]: https://github.com/agentgateway/agentgateway
 [agw-docs]: https://agentgateway.dev/docs/standalone/latest/mcp/
 [agw-keyless]: https://blog.howardjohn.info/posts/keyless-llm-gateway/
+[agw-cb4a]: https://agentgateway.dev/blog/2026-07-27-credential-injection-ai-agent-egress-cb4a/
+[cb4a-draft]: https://datatracker.ietf.org/doc/draft-hartman-credential-broker-4-agents/
 [agw-llm-providers]: https://agentgateway.dev/docs/standalone/latest/llm/providers/
 [cf]: https://github.com/IBM/mcp-context-forge
 [ar]: https://github.com/theagentrouter/agent-router

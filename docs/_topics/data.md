@@ -43,6 +43,12 @@ Ontology generation and the agent-native ontology tools are indexed in [knowledg
 | [agentic-enterprise-os-landscape.md § Enterprise data APIs for agents](../non-cc/frameworks/agentic-enterprise-os-landscape.md#enterprise-data-apis-for-agents) | Auth, plan, unattended access, terms and MCP servers for 16 enterprise data vendors | non-cc |
 | [privacy-law-touchpoints-landscape.md § KB touchpoints](../sdlc-lcm/privacy-law-touchpoints-landscape.md#kb-touchpoints) | Where privacy-law duties reach agent data: memory stores, transcripts, telemetry, cross-border transfer, enterprise data APIs | sdlc-lcm |
 
+## Forecasting and tabular models
+
+| Doc / section | What it covers | Bucket |
+|---|---|---|
+| [agent-frameworks-infrastructure-landscape.md § 6. Specialist Models Agents Call as Tools](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#6-specialist-models-agents-call-as-tools) | Models an agent calls for numbers: Chronos-3 time-series forecasting, EpICL tabular prediction with uncertainty; vendor and author figures | non-cc |
+
 ## Graphs and vectors
 
 Graph databases, graph query languages, graph MCP servers and ontology tools are indexed in

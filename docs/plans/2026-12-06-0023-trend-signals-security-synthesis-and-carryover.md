@@ -216,12 +216,12 @@ or on data; their defaults are in
 | N381 | `docs/cc-community/CC-community-skills-landscape.md` | <https://github.com/TiElixir/blender-anything> | Shipped |
 | N382 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md`, `docs/cc-native/sandboxing/CC-sandbox-platforms-landscape.md`, `docs/cc-community/CC-code-tooling-landscape.md`, `docs/non-cc/context-memory/ontology-anything-analysis.md` | Each repo's GitHub API record and release notes | Shipped |
 | N383 | `docs/non-cc/context-memory/helixdb-analysis.md`, `docs/non-cc/infrastructure/semantic-layers-data-catalog-landscape.md` | <https://github.com/HelixDB/helix-foundry> | Shipped |
-| N384 | `docs/non-cc/infrastructure/llm-routers-gateways-landscape.md` | <https://agentgateway.dev/blog/2026-07-27-credential-injection-ai-agent-egress-cb4a/>, <https://datatracker.ietf.org/doc/draft-hartman-credential-broker-4-agents/> | In a lane PR |
-| N385 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | <https://huggingface.co/thinkingmachines/inkling-2-mini> | In a lane PR |
+| N384 | `docs/non-cc/infrastructure/llm-routers-gateways-landscape.md` | <https://agentgateway.dev/blog/2026-07-27-credential-injection-ai-agent-egress-cb4a/>, <https://datatracker.ietf.org/doc/draft-hartman-credential-broker-4-agents/> | Shipped |
+| N385 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | <https://huggingface.co/thinkingmachines/inkling-2-mini> | Shipped |
 | N386 | `docs/non-cc/frameworks/agent-skill-evolution-research-landscape.md` | <https://arxiv.org/abs/2606.04781>, Neo4j webinar page | Shipped |
-| N387 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | <https://huggingface.co/amazon/chronos-3> | In a lane PR |
-| N388 | `docs/non-cc/infrastructure/llm-routers-gateways-landscape.md` | Prosus article, Revolut talk page | In a lane PR |
-| N389 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | <https://arxiv.org/abs/2612.04473> | In a lane PR |
+| N387 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | <https://huggingface.co/amazon/chronos-3> | Shipped |
+| N388 | `docs/non-cc/infrastructure/llm-routers-gateways-landscape.md` | Prosus article, Revolut talk page | Shipped |
+| N389 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | <https://arxiv.org/abs/2612.04473> | Shipped |
 | N390 | `docs/sdlc-lcm/software-factory-landscape.md` | Bending Spoons Q3 2026 results release | In a lane PR |
 | N391 | `docs/sdlc-lcm/software-factory-landscape.md` | <https://www.uber.com/us/en/blog/efficient-software-factory/> | In a lane PR |
 | N392 | `docs/cc-native/plugins-ecosystem/CC-business-api-integrations.md`, `docs/non-cc/coding-agents/antigravity-analysis.md`, `docs/non-cc/frameworks/agent-skill-evolution-research-landscape.md` | HCSEC-2026-64 bulletin, Antigravity docs, arXiv 2612.08318 HTML | In a lane PR |
@@ -491,12 +491,12 @@ Use the enrich-topic mode of the `adding-research-source` skill, in two waves.
 | ~~N381~~ | ~~blender-anything as a media skill (owner lead, 2026-12-22). Done when the doc has the entry from first-party sources with read dates~~ | agent | Shipped in this PR |
 | ~~N382~~ | ~~Refresh stars and releases for kagent, agent-substrate, Archify and meta-ontology-lean (owner lead, 2026-12-22). Done when each doc states the current figures with read dates~~ | agent | Archify and Meta Ontology Lean shipped in #1559; kagent and Agent Substrate in this PR |
 | ~~N383~~ | ~~Refresh Helix Foundry (stars, release) in both docs that cover it. Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22)~~ | agent | Shipped in this PR |
-| N384 | agentgateway credential brokering on egress (CB4A individual draft). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22) | agent | In a lane PR, 2026-12-22 |
-| N385 | Inkling 2 Mini as an open-weight model entry (3.4B active, not 3.48B). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22) | agent | In a lane PR, 2026-12-22 |
+| ~~N384~~ | ~~agentgateway credential brokering on egress (CB4A individual draft). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22)~~ | agent | Shipped in this PR |
+| ~~N385~~ | ~~Inkling 2 Mini as an open-weight model entry (3.4B active, not 3.48B). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22)~~ | agent | Shipped in this PR |
 | ~~N386~~ | ~~Neo4j Agent Instruction Protocol: skills compiled to typed graphs (vendor webinar claim). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22)~~ | agent | Shipped in this PR |
-| N387 | Chronos-3 as a forecasting model agents call as a tool (no win-rate figure without a source). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22) | agent | In a lane PR, 2026-12-22 |
-| N388 | Check the Revolut and Prosus cost cases against their sources (no Sword Health figure). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22) | agent | In a lane PR, 2026-12-22 |
-| N389 | EpICL, an uncertainty-aware tabular foundation model. Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22) | agent | In a lane PR, 2026-12-22 |
+| ~~N387~~ | ~~Chronos-3 as a forecasting model agents call as a tool (no win-rate figure without a source). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22)~~ | agent | Shipped in this PR |
+| ~~N388~~ | ~~Check the Revolut and Prosus cost cases against their sources (no Sword Health figure). Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22)~~ | agent | Shipped in this PR |
+| ~~N389~~ | ~~EpICL, an uncertainty-aware tabular foundation model. Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22)~~ | agent | Shipped in this PR |
 | N390 | Re-check the Bending Spoons Q3 2026 figures. Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22) | agent | In a lane PR, 2026-12-22 |
 | N391 | Uber cost figures: add what the post states and the doc lacks. Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22) | agent | In a lane PR, 2026-12-22 |
 | N392 | Refresh three entries: HashiCorp HCSEC-2026-64 close-out, Antigravity `/swarm` plans, arXiv 2612.08318 affiliations. Done when the doc states it from first-party sources with read dates (owner lead, 2026-12-22) | agent | In a lane PR, 2026-12-22 |
