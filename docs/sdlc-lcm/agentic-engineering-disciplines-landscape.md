@@ -522,6 +522,42 @@ What AI and agent credentials examine across certification bodies and platform v
 - **[CompTIA CloudNetX][ct-cloudnetx]** (CNX-001): network architecture, security and troubleshooting; its page does not mention AI, so it is adjacent, not AI-specific (read 2026-11-29).
 - **Where they sit:** CompTIA's [product-series post][ct-series] (2026-04-30) places DataAI, SecurityX and CloudNetX in the Xpert series and SecAI+ in the Expansion series; it does not place AgentOps+. Its [career-roadmap post][ct-roadmap] (2024-12-18) describes the career-path tool and names none of the AI certifications (both read 2026-11-29).
 
+## Books: reading list
+
+Books on the principles behind AI-assisted and agentic software engineering, from publishers in Germany, the US,
+Japan, Italy and France. We list them from the publishers' own catalogue pages (read 2026-12-22) and have not
+reviewed them; dates and International Standard Book Numbers (ISBNs; 13-digit, unhyphenated) are those shown there. We chose books on concepts and working methods
+that carry across tools, and left out titles built around one product (for example a single vendor's platform);
+the one exception is marked in its row. Announced and early-access titles are marked.
+
+| Title | Authors | Publisher (country) | Edition, date | ISBN | Focus (our words) |
+|---|---|---|---|---|---|
+| [Vibe Coding: Building Production-Grade Software With GenAI, Chat, Agents, and Beyond][bk-vibe] | Gene Kim, Steve Yegge | IT Revolution (US) | 2025-10-21 | 9781966280026 | Working principles for building software with chat and coding agents |
+| [Vibe Coding: Prinzipien der Softwareentwicklung mit GenAI, Chat und Agenten][bk-vibe-de] | Gene Kim, Steve Yegge | dpunkt.verlag (DE) | 2026-04-30 | 9783988890672 | Same authors and subject in German; the page does not say it is a translation |
+| [Vibe Coding. Metodologie e pratiche per lo sviluppo software con GenAI, Chatbot e Agent][bk-vibe-it] | Gene Kim, Steve Yegge | Apogeo (IT) | 2026-05 | 9788850339761 | Same authors and subject; the page does not say it is a translation |
+| [Generative KI-Systeme entwickeln][bk-huyen-de] | Chip Huyen | dpunkt.verlag, O'Reilly German line (DE) | 2025-12-11 | 9783960092766 | Building applications on foundation models: evaluation, context, fine-tuning; matches AI Engineering, though the page does not name it |
+| [AIエンジニアリング (Japanese edition of AI Engineering)][bk-huyen-jp] | Chip Huyen | O'Reilly Japan (JP) | 2025-11-28 | 9784814401383 | Same book in Japanese |
+| [KI-Agenten entwickeln][bk-albada-de] | Michael Albada | dpunkt.verlag, O'Reilly German line (DE) | 2026-05-29 | 9783960092865 | Designing, building and monitoring agent systems; matches Building Applications with AI Agents, though the page does not name it |
+| [Building Agentic AI: Workflows, Fine-Tuning, Optimization, and Deployment][bk-ozdemir] | Sinan Ozdemir | Addison-Wesley (US) | 1st, 2025-11-16 | 9780135489680 | Agent workflows from design to deployment |
+| [Context Engineering][bk-context] | Boni García | Manning (US) | 1st, print 2026-12-28 (announced) | 9781633434257 | Deciding what goes into a model's context |
+| [Designing AI Agents][bk-designing-agents] | Jia Huang | Manning (US) | 1st, early access since 2026-05; print est. spring 2027 | 9781633433632 | Design patterns for reliable agents |
+| [Vibe Engineering: Best practices, mistakes, and tradeoffs][bk-vibe-eng] | Tomasz Lelek, Artur Skowroński | Manning (US) | 1st, early access since 2025-12 | 9781633434363 | AI assistance across the whole development lifecycle |
+| [Process Over Magic: Beyond Vibe Coding][bk-process] | Uberto Barbini | Pragmatic Bookshelf (US) | 1st, 2026-06 | 9798888652008 | A disciplined process for working with AI assistants |
+| [A Common-Sense Guide to AI Engineering][bk-commonsense] | Jay Wengrow | Pragmatic Bookshelf (US) | 1st, 2026-05 | 9798888651933 | Engineering LLM applications for production |
+| [The Developer's Guide to AI][bk-devguide] | Jacob Orshalick, Jerry Mannel Reghunadh, Danny Thompson | No Starch Press (US) | 2026-06 | 9781718504769 | Developer-level AI adoption, ending with agents |
+| [Coding mit KI. Das Praxisbuch für die Softwareentwicklung][bk-kofler] | Michael Kofler, Bernd Öggl, Sebastian Springer | Rheinwerk (DE) | 2nd, 2026 | 9783367110247 | Practical AI-assisted and agentic coding for developers |
+| [AI-Assisted Coding: The Practical Guide for Software Development][bk-kofler-en] | Michael Kofler, Bernd Öggl, Sebastian Springer | Rheinwerk (DE, English) | 2025 | 9781493226931 | English counterpart, first edition 2025 |
+| [Von Vibe Coding zu Agentic Engineering][bk-raffelsieper] | Thomas Raffelsieper | Hanser (DE) | 1st, 2026-09 | 9783446488540 | From ad hoc prompting to disciplined agentic work |
+| [プロフェッショナルAI駆動開発 (professional AI-driven development)][bk-gihyo-pro] | 松本淳太郎, サカモト | Gijutsu-Hyoron (JP) | 2026-08-27 | 9784297157883 | A framework for keeping non-deterministic AI output under control |
+| [ハーネス＆ループで自走するAI駆動開発 (harness and loop AI-driven development)][bk-gihyo-harness] | 武井宜行 | Gijutsu-Hyoron (JP) | 2026-11-13 | 9784297160432 | Harness and loop practice from requirements to tests; built on Claude Code, kept as the one single-product exception because the harness-and-loop method is general |
+| [Préparer les tests logiciels avec l'IA générative][bk-eni-tests] | Julien Prévost | Éditions ENI (FR) | 2026-12 | 9782409056383 | Preparing and controlling software tests with generative AI |
+
+**Not listed, could not be checked at the publisher (2026-12-22):** O'Reilly's English pages (the originals of the
+Huyen and Albada books, and Addy Osmani's Beyond Vibe Coding), Packt (for example Agentic Architectural Patterns for
+Building Multi-Agent Systems by Ali Arsanjani and Juan Pablo Bustos) and Springer/Apress block automated readers, so
+their titles, dates and ISBNs come only from retailer listings. We found no fitting title in Anaya Multimedia's
+catalogue (Spain) and did not check Dutch publishers.
+
 ## Cross-References
 
 - [CC-dynamic-workflows-analysis.md][workflows] — execution + observability + verify surfaces (Layers 3–4)
@@ -535,6 +571,7 @@ What AI and agent credentials examine across certification bodies and platform v
 
 | Source | Content |
 |---|---|
+| [Books: reading list](#books-reading-list) | Publisher catalogue pages: IT Revolution, dpunkt.verlag, Apogeo, O'Reilly Japan, InformIT, Manning, Pragmatic Bookshelf, No Starch Press, Rheinwerk, Hanser, Gijutsu-Hyoron, Éditions ENI (read 2026-12-22) |
 | [Design Council — The Double Diamond][double-diamond] · [Sutton & Barto][sutton-barto] | Four-phase, two-diamond process (read via a capture of 2026-12-09); RL textbook page (chapter text not read) |
 | [Agent Frameworks, Runtimes, and Harnesses- oh my!][lc-fhr] | LangChain's three-way split (Chase, 2025-10-25; read 2026-12-13) that the framework, harness, runtime and builder subsection compares with ours |
 | [How the agent loop works][cc-agent-loop] · [Tool use with Claude][claude-tool-use] | Anthropic docs defining a turn, the end of the loop, and client vs server tools (no page date shown; read 2026-12-03) |
@@ -779,3 +816,22 @@ What AI and agent credentials examine across certification bodies and platform v
 [agentcore]: ../non-cc/agents/aws-agent-stack-analysis.md#build-and-deploy-agentcore-services
 [cma]: ../cc-native/agents-skills/CC-managed-agents-analysis.md#what-it-is
 [copilot-studio]: ../non-cc/agents/microsoft-agent-stack-analysis.md#agent-builder-copilot-studio-and-declarative-agents
+[bk-vibe]: https://itrevolution.com/product/vibe-coding-book/
+[bk-vibe-de]: https://dpunkt.de/produkt/vibe-coding/
+[bk-vibe-it]: https://www.apogeonline.com/libri/vibe-coding-gene-kim-steve-yegge/
+[bk-huyen-de]: https://dpunkt.de/produkt/generative-ki-systeme-entwickeln/
+[bk-huyen-jp]: https://www.oreilly.co.jp/books/9784814401383/
+[bk-albada-de]: https://dpunkt.de/produkt/ki-agenten-entwickeln/
+[bk-ozdemir]: https://www.informit.com/store/building-agentic-ai-workflows-fine-tuning-optimization-9780135489680
+[bk-context]: https://www.manning.com/books/context-engineering
+[bk-designing-agents]: https://www.manning.com/books/designing-ai-agents
+[bk-vibe-eng]: https://www.manning.com/books/vibe-engineering
+[bk-process]: https://pragprog.com/titles/ubaidev/process-over-magic-beyond-vibe-coding/
+[bk-commonsense]: https://pragprog.com/titles/jwpaieng/a-common-sense-guide-to-ai-engineering/
+[bk-devguide]: https://nostarch.com/developers-guide-to-ai
+[bk-kofler]: https://www.rheinwerk-verlag.de/coding-mit-ki-das-praxisbuch-fuer-die-softwareentwicklung/
+[bk-kofler-en]: https://www.rheinwerk-verlag.de/ai-assisted-coding-practical-guide-for-software-development/
+[bk-raffelsieper]: https://www.hanserpublications.com/Von-Vibe-Coding-zu-Agentic-Engineering/978-3-446-48854-0
+[bk-gihyo-pro]: https://gihyo.jp/book/2026/978-4-297-15788-3
+[bk-gihyo-harness]: https://gihyo.jp/book/2026/978-4-297-16043-2
+[bk-eni-tests]: https://www.editions-eni.fr/livre/preparer-les-tests-logiciels-avec-l-ia-generative-comprendre-experimenter-et-controler-ses-usages-9782409056383
