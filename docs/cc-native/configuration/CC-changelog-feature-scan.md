@@ -1,7 +1,7 @@
 ---
 title: CC Changelog Feature Scan
 source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
-purpose: Weekly changelog monitor cutoff (CHANGELOG.md checked v2.1.0–2.1.346; the monitor bumps it, not a coverage claim) plus a hand-written feature scan of v2.1.0 to v2.1.71.
+purpose: Weekly changelog monitor cutoff (CHANGELOG.md checked v2.1.0–2.1.353; the monitor bumps it, not a coverage claim) plus a hand-written feature scan of v2.1.0 to v2.1.71.
 created: 2026-03-07
 updated: 2026-11-26
 status: research
