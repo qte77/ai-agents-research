@@ -169,7 +169,7 @@ accessed through a compromise of the platform or its cryptographic systems, and 
 API tokens were used only within their existing permissions. The points below, written from the
 12-09 version, are our reading of what it means for agents that use the Terraform server above:
 
-- **Suspended service.** HashiCorp reports unauthorized access within HCP Terraform and has suspended
+- **Suspended service (superseded: the 12-15 update says HCP Terraform is restored).** HashiCorp reported unauthorized access within HCP Terraform and suspended
   HCP Terraform services. The server's HCP Terraform workspace tools rely on that service, so they may
   be unavailable until it resumes; the bulletin doesn't say whether the suspension covers the API they
   call. It says self-managed and on-premises products, Terraform included, are not affected. It doesn't
