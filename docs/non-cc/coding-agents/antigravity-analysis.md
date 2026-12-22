@@ -3,7 +3,7 @@ title: Google Antigravity Analysis
 source: https://antigravity.google/
 purpose: Analysis of Google Antigravity as an agent-first IDE and agentic development platform announced at Google I/O 2026.
 created: 2026-06-16
-updated: 2026-12-16
+updated: 2026-12-22
 status: assess
 ---
 
@@ -58,9 +58,9 @@ Documented at antigravity.google; the pages carry no dates except the blog post.
 
 | Feature | Documented | Source |
 |---|---|---|
-| Remote agents | Sessions and tools run in a Google-managed cloud environment, so tasks keep running after the browser is closed or the laptop sleeps. Google AI Pro and Ultra subscribers on a personal Google Account only; not the free plan, Google AI Plus or Workspace/Cloud business accounts. Rolling out gradually, so eligible users may not have it yet. A built-in cloud browser agent opens pages, interacts with running apps and checks visual changes | [remote agents][ag-remote] |
-| `/swarm` | In a remote conversation, splits a task across parallel agents that work on a shared message board in the cloud environment. The Neon post shows `/swarm` scaffolding a browser-run two-player game | [remote agents][ag-remote], [Neon post][ag-neon] |
-| Automations | Recurring prompts on a schedule, run remotely while the local machine is off; managed in the Automations area, or run `/automation` and the agent proposes the schedule and prompt | [remote agents][ag-remote] |
+| Remote agents | Sessions and tools run in a Google-managed cloud environment, so tasks keep running after the browser is closed or the laptop sleeps. The page's availability table, re-read 2026-12-22, now lists personal accounts on Free, Google AI Plus, Google AI Pro and Google AI Ultra, and work accounts on Gemini Team plans or Google Workspace pay-as-you-go where an admin enables hosted remote agents; standalone Gemini Team free trials and Gemini Enterprise are not supported (the 2026-12-13 read of this page said Pro and Ultra personal accounts only, so the docs changed). The [changelog][ag-changelog] says the app finished rolling out remote agents on 2026-11-09. A built-in cloud browser agent opens pages, interacts with running apps and checks visual changes | [remote agents][ag-remote] |
+| `/swarm` | In a remote conversation, splits a task across parallel agents that work on a shared message board in the cloud environment. Plans: the remote-agents page (read 2026-12-22) gives no plan list for `/swarm` itself; its "Automations and Swarm" section states a Pro, Ultra, eligible Gemini Team or Workspace pay-as-you-go requirement, which reads as covering `/swarm` but is worded for Automations. The changelog says only that app v2.33.0 (2026-11-17) opened `/swarm` to business and enterprise accounts, so sources that say Ultra only or Pro and Ultra are not what the docs state now. The Neon post shows `/swarm` scaffolding a browser-run two-player game | [remote agents][ag-remote], [Neon post][ag-neon] |
+| Automations | Recurring prompts on a schedule, run remotely while the local machine is off; plans per the docs (read 2026-12-22): Google AI Pro, Google AI Ultra, eligible Gemini Team or Workspace pay-as-you-go, and not Free, Google AI Plus or standalone Gemini Team free trials; managed in the Automations area, or run `/automation` and the agent proposes the schedule and prompt | [remote agents][ag-remote] |
 | `/learn` | Captures a lesson from a session (a correction, a repeated constraint, a working setup) as a rule or skill. Writes a `learning_proposal.md` artifact first and edits files only after explicit approval. Workspace scope: `.agents/skills/<name>/` for skills; global scope: `~/.gemini/config/skills/<name>/` | [learn][ag-learn] |
 | Gemini 4 Neon | Posted 2026-11-18: sits between Gemini 4 Carbon (deep, long-horizon work) and Gemini 4 Hydrogen (fast everyday execution), with four thinking levels from Low to Extra High. For paid Google AI Pro and Ultra subscribers (enterprises via Gemini for business), in the desktop app, the CLI and IDE extensions | [Neon post][ag-neon] |
 | Orchestrator (Neon) | A mode within one session: Neon plans and handles architecture and hard reasoning, Hydrogen executes routine edits, package updates and test runs, and hands the task back to Neon if it gets stuck. A two-model planner/executor pair, not a general model router | [Neon post][ag-neon] |
@@ -116,6 +116,7 @@ execution loop ([hooks][goal-ag-hooks]).
 | [GitHub Discussion #27274][gcli-discussion] | Maintainer announcement of the Gemini CLI replacement (2026-05-19) |
 | [Antigravity CLI docs][agy-start] | Install, auth, resume, sandbox, headless, migration (2026-11-18) |
 | [Remote agents][ag-remote], [`/learn`][ag-learn], [Gemini 4 Neon post][ag-neon] | `/swarm`, Automations, remote and cloud browser agents, `/learn`, Neon and Orchestrator (read 2026-12-13) |
+| [Antigravity changelog][ag-changelog] | Remote-agent rollout dates and `/swarm` business and enterprise opening (read 2026-12-22) |
 | [antigravity.google][antigravity] | Official product page (minimal content; JavaScript-rendered, 2026-06-16) |
 
 [gemini-spark-blog]: https://blog.google/innovation-and-ai/products/gemini-app/next-evolution-gemini-app/
@@ -138,5 +139,6 @@ execution loop ([hooks][goal-ag-hooks]).
 [goal-ag-hooks]: https://antigravity.google/docs/hooks
 [agyfast]: https://github.com/INK-Q/agy-fast
 [ag-remote]: https://antigravity.google/docs/remote-agents/
+[ag-changelog]: https://antigravity.google/changelog
 [ag-learn]: https://antigravity.google/docs/commands/learn/
 [ag-neon]: https://antigravity.google/blog/gemini-4-neon-in-google-antigravity/

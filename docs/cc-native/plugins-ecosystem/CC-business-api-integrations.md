@@ -2,7 +2,7 @@
 title: Business API & MCP Server Integrations
 purpose: Landscape of business-oriented MCP servers for Claude Code — payments, accounting, CRM, ERP, legal/IP, and universal hubs. First-party and official sources prioritized.
 created: 2026-03-26
-updated: 2026-12-18
+updated: 2026-12-22
 status: research
 ---
 
@@ -162,7 +162,12 @@ can change live systems; as with the factory servers above, start from the read-
 
 **HashiCorp incident, December 2026.** HashiCorp's security bulletin [HCSEC-2026-64][hcsec-2026-64]
 (published 2026-12-07, updated 2026-12-09, read 2026-12-11) doesn't mention MCP, AI or agents.
-The points below are our reading of what it means for agents that use the Terraform server above:
+The bulletin was updated again on 2026-12-15 and 2026-12-17 (read 2026-12-22). The 12-15 update says HCP
+Terraform was fully restored, with auto-apply turned off on all runs and workspaces for customers to
+re-enable themselves. The 12-17 update says the investigation found no evidence that customer data was
+accessed through a compromise of the platform or its cryptographic systems, and that the flagged customer
+API tokens were used only within their existing permissions. The points below, written from the
+12-09 version, are our reading of what it means for agents that use the Terraform server above:
 
 - **Suspended service.** HashiCorp reports unauthorized access within HCP Terraform and has suspended
   HCP Terraform services. The server's HCP Terraform workspace tools rely on that service, so they may
@@ -325,7 +330,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [prometheus-mcp]: https://github.com/prometheus/prometheus-mcp
 [terraform-mcp-docs]: https://developer.hashicorp.com/terraform/docs/tools/mcp-server
 [terraform-mcp]: https://github.com/hashicorp/terraform-mcp-server
-[hcsec-2026-64]: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844
+[hcsec-2026-64]: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844
 [pulumi-mcp]: https://www.pulumi.com/docs/ai/guides/set-up-mcp-server/
 [pulumi-mcp-tools]: https://www.pulumi.com/docs/ai/reference/mcp-server-tools/
 [aap-mcp]: https://github.com/ansible/aap-mcp-server
