@@ -78,7 +78,7 @@ records, contract version 1.3). We read the README of Meta Ontology Lean (MIT, 9
 2026-12-12, latest release v0.2.1 on 2026-12-19; `gh api` and README read 2026-12-22): it reads
 fourteen schema formats in pure Lean 4, checks proposed mappings between ontologies against both
 sides' rules and data, and writes kernel-checked proofs for the items it proves. Its README
-reports its own benchmark results (no independent repeat found) and a command that checks this
+reports its own benchmark results (we did not look for an independent repeat) and a command that checks this
 repo's `loss_report` output. We did not read the third repository.
 
 ## Related: Neo4j Knowledge Layer and Ontology Spec
