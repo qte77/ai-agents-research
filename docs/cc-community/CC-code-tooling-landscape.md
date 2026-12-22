@@ -205,23 +205,23 @@ A local code knowledge graph for coding agents. `codegraph init` builds a `.code
 
 ### Benchmarks (self-reported, README, read 2026-12-22)
 
-Claude Code, headless, on Claude Opus 4.8, answered one architecture question on each of seven open-source repositories in seven languages, with and without the graph, at the median of four runs per arm (re-measured 2026-08-05). With the graph it averaged 88% fewer tool calls, 62% fewer tokens and 44% lower cost, and read no files. The spread is wide: 71% and 78% cheaper on VS Code and Excalidraw, 13% on Django, about even on Gin. The README also states the cost on the other side: in multi-turn sessions CodeGraph leaves about 80% more retrieved text in the context window at the end (67k against 18k tokens on VS Code), because each answer arrives as one large block that stays there.
+Claude Code, headless, on Claude Opus 4.8, answered one architecture question on each of seven open-source repositories, with and without the graph, at the median of four runs per arm (re-measured 2026-08-05). With the graph it averaged 88% fewer tool calls, 62% fewer tokens and 44% lower cost, and read no files. The spread is wide: 71% and 78% cheaper on VS Code and Excalidraw, 13% on Django, about even on Gin. The README also states the cost on the other side, from a separate campaign (three turns per session, Claude Sonnet 5, four runs per arm): CodeGraph left on average about 80% more retrieved text in the context window at the end, ranging from 7% to 276% more by repository (VS Code, the largest gap: 67k against 18k tokens), because each answer arrives as one large block that stays there.
 
 ### SpannerCG: one shared graph for a team
 
 [cloudspannerecosystem/spannercg][spannercg] is derived from CodeGraph, per its README; its MIT `LICENSE` carries both Google LLC's and Colby Mchenry's copyright. 2,312 stars, tag v0.1.19 with no GitHub releases, created 2026-11-30, 3 contributors (GitHub API, read 2026-12-22).
 
 - **Model**: a platform team indexes each repository once and publishes its graph to a shared Cloud Spanner instance (Enterprise edition, autoscaling between 1 and 3 nodes; a Terraform setup is included). Engineers' agents read that graph with no local indexing; each engineer needs the `roles/spanner.databaseReader` role. A repository commits only a small `spannercg.json` (repository ID and exclude patterns).
-- **Precision**: SCIP index files built in CI give compiler-verified references for TypeScript/JavaScript, Python, Java, Kotlin, C#, Go, Rust, Ruby and C/C++; other languages fall back to best-effort name matching.
+- **Precision**: SCIP Code Intelligence Protocol (SCIP) index files built in CI give compiler-verified references for TypeScript/JavaScript, Python, Java, Kotlin, C#, Go, Rust, Ruby and C/C++; other languages fall back to best-effort name matching.
 - **Install**: a Claude Code plugin marketplace (`spannercg@spannercg`), plus Antigravity and Codex plugins; or the npm CLI `@google-cloud/spannercg`, whose installer configures MCP for Claude Code, Cursor, Codex CLI, opencode, Hermes Agent, Gemini CLI, Antigravity and Kiro. Agents call the `spannercg_explore` tool.
 - **Local option**: Spanner Omni in Docker, without a Google Cloud project.
 - **Status**: the GitHub organization calls itself "a community contributed and supported ecosystem around Cloud Spanner". The npm scope and the copyright are Google's, but the README, the organization description and the repository's homepage link (the Spanner Graph docs overview) do not say it is an official Google Cloud product.
 
 ### Adoption Considerations
 
-**Strengths**: CodeGraph is widely adopted and states the limits of its own benchmark, including the context cost. SpannerCG covers a case the local graph tools leave open: one index shared across a team, with access controlled through Cloud IAM.
+**Strengths**: CodeGraph is widely adopted and states the limits of its own benchmark, including the context cost. SpannerCG serves one central graph to a whole team, with no local index, and controls access through Google Cloud Identity and Access Management (IAM).
 
-**Risks**: All benchmark numbers are the author's own: one question per repository, on one model. The README's feature table says "100% Local" and "No data leaves your machine", yet the tool sends anonymous usage statistics that the installer asks about; per the README they exclude code, paths and queries, and `codegraph telemetry off`, `CODEGRAPH_TELEMETRY=0` or `DO_NOT_TRACK=1` turn them off. The recommended install pipes a script into the shell (`curl … | sh`). SpannerCG is three weeks old with three contributors and no named users, so stars are its only adoption signal, and it needs a Spanner Enterprise edition instance or a local Spanner Omni container.
+**Risks**: All benchmark numbers are the author's own; the headline figures use one question per repository on one model. The README's feature table says "100% Local" and "No data leaves your machine", yet the tool sends anonymous usage statistics that the installer asks about; per the README they exclude code, paths and queries, and `codegraph telemetry off`, `CODEGRAPH_TELEMETRY=0` or `DO_NOT_TRACK=1` turn them off. The first-listed install pipes a script into the shell (`curl … | sh`). SpannerCG is three weeks old with three contributors, its README names no users, and it needs a Spanner Enterprise edition instance or a local Spanner Omni container.
 
 Cross-ref: Graphify and codebase-memory-mcp above — same local code-to-graph category
 
