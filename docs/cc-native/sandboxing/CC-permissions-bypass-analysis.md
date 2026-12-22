@@ -13,7 +13,8 @@ Bypasses **almost all** permission checks -- file edits, bash commands, network
 requests, Model Context Protocol (MCP) tools, subagent spawning. Nearly every action auto-approves without
 confirmation. The [permission-modes page][cc-modes] lists what still prompts or is refused in every mode,
 this one included: explicit `ask` rules, tools that need user input such as `AskUserQuestion`, recognised
-critical-path `rm` and `rmdir` removals, and a few others (read 2026-12-22).
+critical-path `rm` and `rmdir` removals (with exceptions: that prompt can be turned off in this mode, and the
+auto mode classifier decides some), and a few others (read 2026-12-22).
 
 ```bash
 claude --dangerously-skip-permissions
@@ -22,8 +23,8 @@ claude --dangerously-skip-permissions -p "your prompt"
 ```
 
 This is the most common autonomous usage: CI/CD pipelines, Ralph-style loops,
-GitHub Actions. The flag removes all interactive prompts that would block
-non-interactive mode.
+GitHub Actions. The flag removes almost all interactive prompts that would block
+non-interactive mode; in a `-p` run the few calls that would still prompt are denied instead.
 
 ## Permission Inheritance in Teams
 
@@ -48,8 +49,8 @@ Six modes per the [permission-modes docs][cc-modes] (rechecked 2026-12-22); this
 | Mode | Behavior | Risk |
 |---|---|---|
 | **Default** | Asks before most actions; reads inside the working directories and starting a subagent run unasked | Lowest |
-| **`acceptEdits`** | Auto-approves file edits and common filesystem commands (`mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed`) inside the working directories; other actions prompt | Low |
-| **`plan`** | Claude researches and writes a plan; file-tool edits usually wait for approval, but shell commands run while planning (classifier-reviewed by default when auto mode is available) | Low -- a planning command can still change files |
+| **`acceptEdits`** | Auto-approves file edits and common filesystem commands (`mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed`) inside the working directories; reads and read-only Bash run too, while other Bash commands, protected-path writes, critical-path removals and `touch` with options or prefixes prompt | Low |
+| **`plan`** | Claude researches and writes a plan; file-tool edits usually wait for approval, but shell commands run while planning; first matching case: in an interactive terminal with bypass available they can run with neither classifier nor prompt, with auto mode available (and `useAutoModeDuringPlan` on, the default) the classifier reviews them, otherwise non-read-only commands prompt; from February 16, 2027 (v2.1.348+) prompts can replace the review in some sessions | Low -- a planning command can still change files |
 | **`auto`** | Runs everything, with background safety checks by a classifier | Medium -- see [the auto-mode error rates](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md#guardrail-layers-a-comparison) |
 | **`dontAsk`** | Runs reads inside the working directories and pre-approved tools; anything that would prompt is denied (an installed mod can still approve some calls) | Medium -- granular control |
 | **`bypassPermissions`** | Auto-approves almost everything; a short list still prompts or is refused (see above) | Highest -- almost no guardrails |
@@ -78,8 +79,9 @@ the risk:
 }
 ```
 
-This auto-approves listed patterns. Unlisted actions (e.g., network requests, MCP tool calls) still
-prompt in `default` mode and are denied in `dontAsk` mode. Name the subcommand before the `*`:
+This auto-approves listed patterns. Unlisted actions that need approval (e.g., network requests, MCP tool
+calls) still prompt in `default` mode and are denied in `dontAsk` mode; reads inside the working directories
+and read-only Bash commands run in both. Name the subcommand before the `*`:
 `Bash(git *)` or `Bash(make *)` would approve every git or make invocation, including
 injected options such as `git -c core.fsmonitor=<script> …`, and Claude Code warns at
 startup about allow rules with a `*` before the subcommand
@@ -217,14 +219,18 @@ can get a permission prompt or a denial (read 2026-12-22).
 
 **Classifier behaviour (documented).**
 
-- In Claude Code's own classifier requests it sees user messages, CLAUDE.md content and tool calls other than some
-  read-only lookups. The page no longer says tool results are stripped; a `PostToolUse` hook can attach a
+- In Claude Code's own classifier requests its inputs include user messages, CLAUDE.md content and tool calls
+  other than some read-only lookups. The page (read 2026-12-22) does not say tool results are stripped, as this
+  doc said before; a `PostToolUse` hook can attach a
   `classifierContext` note to a result, which the classifier reads (v2.1.236+), and before a command that would
-  discard uncommitted work Claude Code can show it the `git status` result (read 2026-12-22).
-- Defaults to Claude Sonnet 5 with fallbacks; `CLAUDE_CODE_AUTO_MODE_MODEL` overrides it (v2.1.302+). The page lists sessions where the model differs, first
-  match applying: an Anthropic-configured model; Sonnet 4.6 in a Sonnet 4.6 session; the model in
-  `ANTHROPIC_DEFAULT_SONNET_MODEL` when set, or Sonnet 5 if that is Sonnet 5.5+ or Opus 5.5+. An unavailable
-  model falls back to the session's model (an Opus model in a Fable session). The override doesn't accept
+  discard uncommitted work Claude Code can run `git status` and show it whether staged, modified or untracked work is present (read
+  2026-12-22).
+- Defaults to Claude Sonnet 5 with fallbacks; `CLAUDE_CODE_AUTO_MODE_MODEL` overrides it (v2.1.302+), but it isn't used when server-side review is on,
+  when an Anthropic-configured model applies, or when a model policy excludes it. The page lists some sessions
+  where the model differs, first match applying: an Anthropic-configured model; Sonnet 4.6 in a Sonnet 4.6 session; the model in
+  `ANTHROPIC_DEFAULT_SONNET_MODEL` when set, or Sonnet 5 if that is Sonnet 5.5+ or Opus 5.5+. If Sonnet 5 or the
+  `ANTHROPIC_DEFAULT_SONNET_MODEL` model is unavailable or excluded by a model policy, the fallback is the
+  session's model (an Opus model in a Fable session). The override doesn't accept
   Opus 5+ or Sonnet 5.5+ (the default is used), and a model the provider can't serve makes every checked
   action denied (read 2026-12-22). In many sessions the review runs server-side inside the model request; `CLAUDE_CODE_AUTO_MODE_SERVER=0` forces Claude Code's own classifier calls ([env vars](../configuration/CC-env-vars-reference.md)).
 - No verdict from the server means deny, not run unreviewed.
@@ -254,8 +260,9 @@ From the [permission-modes page][cc-modes] and the [auto-mode configuration page
   `[Unauthorized Access]`, `[Undermining Oversight]` or `[Unsanctioned Communication]`. The page calls the name
   "only a category": `claude auto-mode defaults` does not print the wording behind it. A notice reads like
   `bash blocked by auto mode · /permissions · Auto mode: [Data Exfiltration]`; that example label is not in the list of five. Per the configuration page (read 2026-12-22), bracket text that
-  names a rule built into Claude Code can be read in full with `claude auto-mode defaults --label <name>`; the
-  server's built-in rules can differ, and no subcommand prints them.
+  names a rule built into Claude Code can be read in full with `claude auto-mode defaults --label <name>`; while
+  `/status` shows `Auto mode server` as `Enabled`, the server's built-in rules can differ, and no subcommand
+  prints them.
 - **Reviewing a block.** In a terminal session, `/permissions` has a **Recently blocked** tab (the desktop app
   has none). Highlight a row to read the command or input; the page says to judge by that, not by the row's
   description, which Claude or the tool wrote. Approving a row lets Claude retry but adds no permission rule,
@@ -276,7 +283,7 @@ From the [permission-modes page][cc-modes] and the [auto-mode configuration page
   description of the action, the command, and the hints `ctrl+x y always · ctrl+x o once · ctrl+x d deny ·
   Learn more`. The heading, the `Claude says:` line and a `Ctrl+X D` deny chord are not on the
   permission-modes, auto-mode configuration or keybindings pages (read 2026-12-22), which give only `Ctrl+X Y`
-  and `Ctrl+X O` for this prompt; that session's Claude Code version was not recorded. The blocked action was a
+  and `Ctrl+X O` for allowing the command; that session's Claude Code version was not recorded. The blocked action was a
   cleanup script deleting the session's own finished subagent transcripts. The nearest documented default block
   is writing to session transcripts (the `.jsonl` history files), directly or through a shell command, while
   reading them is allowed; the page names neither deletion nor a category for that rule. The `Claude says:`
@@ -356,7 +363,7 @@ Managed settings can force-disable bypass mode with `permissions.disableBypassPe
 These are **separate mechanisms**:
 
 - **`--dangerously-skip-permissions`** (CLI flag): Bypasses the permission
-  prompt system -- all tool calls auto-approve.
+  prompt system -- almost all tool calls auto-approve.
 - **`dangerouslyDisableSandbox`** (Bash tool parameter): Per-command escape
   hatch from the filesystem/network sandbox. Can be disabled via
   `sandbox.allowUnsandboxedCommands: false`.
@@ -379,7 +386,7 @@ Bypassing permissions does not bypass the sandbox.
 | [Auto-mode configuration][cc-auto-config], [permissions][cc-permissions], [CHANGELOG][cc-changelog] | `autoMode` lists, their order and scopes; what rules match (read 2026-12-18) |
 | [Rethinking Claude Code best practices][cc-rethink] | Anthropic's advice on allow, ask and deny rules (2026-12-16, read 2026-12-18) |
 | [Auto mode as the default][cc-auto-default] | Study with 1,053 paid testers (2026-08-07, read 2026-12-18) |
-| [CC keybindings][cc-keybindings] | `PermissionPrompt` context: `Ctrl+X Y`, `Ctrl+X O`, `Ctrl+X R` on the auto-mode block prompt; **Always allow** rule note from the auto-mode configuration page (read 2026-12-11) |
+| [CC keybindings][cc-keybindings] | `PermissionPrompt` context: `Ctrl+X Y`, `Ctrl+X O`, `Ctrl+X R` on the auto-mode block prompt; **Always allow** rule note from the auto-mode configuration page (read 2026-12-11; rechecked 2026-12-22) |
 | [CC CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | v2.1.321–325 permission entries (accessed 2026-11-17) |
 | [SDK permissions][sdk-permissions], [SDK user input][sdk-user-input] | Evaluation order, `canUseTool`, `AskUserQuestion` (read 2026-12-11) |
 
