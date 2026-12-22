@@ -18,7 +18,8 @@ Star counts are popularity signals only, not quality or usage.
 - **The category:** an agent with its own computer or VM, which people reach through the chat apps they
   already use, and which mostly also has memory, routines and approval gates. Not every product states all of these.
 - **Hosted products** (xAI Grok Bot, Meta Muse, Anthropic Claude Duet, OpenAI dots, Manus Cue, Cognition
-  Devin Bots) are bundled into existing paid plans, not sold as separate products. Cue states no price.
+  Devin Bots): Grok Bot, Claude Duet and dots are bundled into existing paid plans; Muse has a free tier;
+  Cue states no price, and we did not read Devin Bots' plan details.
 - **Open projects** centre on [OpenClaw](#openclaw) (MIT, 396,620 stars, read 2026-12-22, run by a
   501(c)(3) foundation). Ten more projects in the table pass 12,000 stars, led by Hermes (275,448).
 - **Safety defaults differ.** OpenClaw ships with sandboxing off. The openbot-hub OpenBot runs its agents with full
@@ -37,10 +38,10 @@ and coding agents without a persistent chat presence. Related coworker-style age
 
 | Product | Vendor | Availability and price (read 2026-12-22) | What the vendor documents |
 |---|---|---|---|
-| [Grok Bot][grokbot] | xAI (the [launch post][grokbot-news] names SpaceXSI) | Product page: "Included with Premium, Super, and Ultra plans, and available for teams and enterprises". Launched 2026-08-11 as a beta with an enterprise waitlist (launch post); neither page states a later status | Own cloud computer per person; approvals before "sending, spending, deleting, and publishing"; taught workflows ("Show your Bot a workflow once"); bots "learn how your team works"; Slack, Teams, Meet and Zoom |
+| [Grok Bot][grokbot] | xAI (the [launch post][grokbot-news] names SpaceXSI) | Product page: "Included with Premium, Super, and Ultra plans, and available for teams and enterprises". Launched 2026-08-11 as a beta with an enterprise waitlist, naming SuperGrok and Cursor plans (launch post); neither page states a later status | Own cloud computer per person; approvals before "sending, spending, deleting, and publishing"; taught workflows ("Show your Bot a workflow once"); bots "learn how your team works"; works in Slack and Teams and joins Google Meet, Zoom and Teams calls (product page) |
 | [Muse][muse] | Meta | Announced 2026-09-08, post updated 2026-12-18; US rollout on iOS, Android, the web and WhatsApp; free for most everyday needs, subscriptions for heavier use | Secure VM with a separate approving "Sentinel" agent; the user can tell it to "forget" things; a Confidential VM is announced for later in 2026 |
-| [Claude Duet][duet] | Anthropic | Out of research preview since 2026-12-10, no waitlist ([announcement][duet-news] update note); included in Pro, Max, Ultra and Team plans, "more than 150 countries" (product page). The announcement body still excludes the EEA, the UK and Switzerland, while its update note names no exclusions, so the current status there is unclear | Own cloud VM with a browser; reuses the user's Claude memory, skills and connectors; morning brief; approval before sending or paying, with some actions off-limits even with approval |
-| [dots][dots] | OpenAI | Post 2026-09-29, updated 2026-11-03 and 2026-12-14: available on ChatGPT Plus, Pro and all Business plans, including the EEA, UK and Switzerland; on by default in Enterprise workspaces | Own cloud computer and browser; learns preferences; Custom Rules (allow, require approval, block); "specialist dots" with their own identity; Slack and Teams; Microsoft Agent 365 integration announced |
+| [Claude Duet][duet] | Anthropic | Out of research preview since 2026-12-10, no waitlist ([announcement][duet-news] update note); included in Pro, Max, Ultra and Team plans, "more than 150 countries" (product page). The announcement body still excludes the EEA, the UK and Switzerland, while its update note names no exclusions, so the current status there is unclear | Own cloud VM with a browser; reuses the user's Claude memory, skills and connected apps; morning brief; approval before sending or paying, with some actions off-limits even with approval |
+| [dots][dots] | OpenAI | Post 2026-09-29; its 2026-12-14 update: available on ChatGPT Plus, Pro and all Business plans, including the EEA, UK and Switzerland; on by default in Enterprise workspaces | Own cloud computer and browser; learns preferences; Custom Rules (allow, require approval, block); "specialist dots" with their own identity (preview for enterprise pilots); Slack and Teams; Microsoft Agent 365 integration announced |
 | [Cue][cue] | Manus | Apps for web, macOS, Windows, iOS and Android; no price on the page | Each agent gets its own email, phone number, wallet and computer; routines; Apple Messages and WhatsApp; group chats of several agents; the user chooses which actions need approval |
 | [Devin Bots][devin-bots] | Cognition | Launched before 2026-12-03 (Cognition's company post of that date); plan details not read first-party | "A Devin Bot can stay on top of an entire area of your software the way an engineering team would"; the post names it the company's "fastest-growing product yet" (vendor claim) |
 
@@ -93,7 +94,7 @@ original with self-rewriting.
 
 | Use case | Product (source) |
 |---|---|
-| Sales outreach research and drafts, CRM upkeep, weekly scoreboards; bug reproduction, invoice matching | Grok Bot ([launch post][grokbot-news], [product page][grokbot]) |
+| Sales outreach research and drafts, CRM upkeep, a Monday scoreboard; bug reproduction, processing invoices received in Gmail | Grok Bot ([launch post][grokbot-news], [product page][grokbot]) |
 | Customer feedback turned into tested fixes and pull requests; revised launch materials; consumer errands such as a price-match refund | dots ([post][dots]) |
 | Morning brief, meeting prep and scheduling; dashboards and prototypes | Claude Duet ([product page][duet], [announcement][duet-news]) |
 | Email, travel booking, forms, checkout with a one-time card | Muse ([post][muse]) |
@@ -118,8 +119,8 @@ Each principle appears in at least two products (documented unless marked).
 
 ## Trends (2026-H2)
 
-1. **Hosted products moved from preview to plan-wide availability.** Documented: Claude Duet out of research
-   preview on 2026-12-10; dots on Plus, Pro and all Business plans; Muse rolling out in the US. Grok Bot
+1. **Hosted products moved from preview toward general availability.** Documented: Claude Duet out of research
+   preview on 2026-12-10; dots on Plus, Pro and all Business plans; Muse in a US rollout. Grok Bot
    launched as a beta on 2026-08-11, and no later status was found on the pages read.
 2. **Bundled, not sold separately.** Grok Bot, Claude Duet and dots are included in existing paid plans; Muse has a free tier. *Our reading.*
 3. **The agent gets its own identity.** Documented: Cue (email, phone, wallet), NanoClaw (own Slack app) and
@@ -131,7 +132,8 @@ Each principle appears in at least two products (documented unless marked).
    (two OpenBots, OpenFuse folded into OpenBot) confuse readers. *Our reading.*
 6. **Security load is visible.** Observed: OpenClaw's 723 published advisories peaked in 2026-02 and 2026-03.
    Vendors answer with isolation (Muse's announced Confidential VM, per-agent containers in NanoClaw).
-7. **Coding-agent vendors add a persistent bot layer.** Documented: Devin Bots (Cognition), and Grok Bot's launch post lists Cursor plan eligibility.
+7. **A coding-agent vendor adds a persistent bot layer.** Cognition added Devin Bots (vendor post); one vendor so
+   far, so this is *our reading* of an early signal.
 
 ## Sources
 
