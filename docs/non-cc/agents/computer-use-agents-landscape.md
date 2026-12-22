@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-12-21
+updated: 2026-12-22
 status: reference
 ---
 
@@ -215,6 +215,7 @@ security policy says plainly that a model may follow malicious instructions on a
 | [Qwen-UI-Agent report][qwenui] | Abstract reports 79.5% on OSWorld-Verified and 40.0% partial-progress on OSWorld-v2 (submitted 2026-07-30) | authors' claim |
 | [DeepSeek V4.1-Flash-1214][ds-news] | Released 2026-12-14; DeepSeek says it cuts end-to-end task time with parallel tool calls at comparable output lengths, so the gain is fewer round trips and less waiting, not fewer tokens, and that it improves long-horizon computer use. The [model card][ds-card] lists MIT licence for the weights and 763B parameters; the [API model table][ds-pricing] lists `deepseek-flash` with 1M context and 384K maximum output (one shared cell, so unclear whether it is per model). The [computer-use guide][ds-guide] needs this model or later, and describes DeepSeek's own harness (DSH) and an MCP server through which other clients can connect. Benchmarks are vendor numbers, in images we did not read | vendor claim; documented (licence, table) |
 | [Nod][nod] (n8n) | Scope note: a personal agent that also drives websites in a browser container, listed here because it acts on apps and sites for the user; whether it works from screenshots was not verified. Apache-2.0 personal agent that runs on your machine with a model you choose; it works Gmail, Calendar, Slack, Notion and websites through a server-side sandbox container and a Chromium browser container, and asks before it acts. README status badge: research preview; created 2026-09-25, about 4,200 stars, latest release `nod-v0.10.0` (GitHub API, read 2026-11-27). The README builds on the Pi agent runtime, agent-browser, Composio and MCP, and runs a trust check on each app action and each website step that can change something. It reports 98% of 226 errands finished (3 runs each) and 0 unsafe actions in those 678 runs, in simulated accounts and sites with one model in October 2026. Whether its browser agent works from screenshots or page structure we did not verify | documented (project); vendor claim (benchmarks) |
+| [NOCA][noca] ([docs][noca-docs]; NVIDIA) | Apache-2.0; v0.0.1 (2026-12-16); about 7,900 stars (GitHub API, read 2026-12-22). The README calls it an experimental toolkit for researchers: a Go CLI plus a Python agent (planner, executors, assessor) that runs in an NVIDIA OpenShell sandbox and acts on a separate target machine (a Multipass VM or your own machine over SSH) through computer, browser and terminal services; the docs list Windows, Linux (X11 for screen capture) and macOS controllers. No model weights are bundled; planning and execution use OpenAI-compatible endpoints. Tool approvals and recorded actions can be inspected. The README reports 88.1% full success (90.8% with partial credit) on OSWorld 1.0 with Claude Opus 5.5, and links NVIDIA's own [arXiv paper][noca-paper] (2026-12-17) on the harness; we ran nothing and read none of the code. It sits here, not with the desktop apps above, because it is a research harness around a separate target machine rather than an app on your own desktop | vendor claim |
 
 We read none of the weights or code; scores are as reported (the Nod figures are n8n's own, from its README). "First above human" and "SOTA" are
 the vendors' words and are not independently verified.
@@ -369,6 +370,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [IFC-MCQ][ifc-mcq] | Multiple-choice benchmarks generated from IFC files for LLM agents (abstract, read 2026-11-24) |
 | [OpenAI computer use guide][openai-cu] | Loop, safety guidance |
 | [Gemini computer use][gemini-cu] | Actions, safety decisions |
+| [NOCA repository][noca] · [docs][noca-docs] | Licence from the LICENSE file, version, stars (GitHub API, read 2026-12-22); architecture, controllers, supported targets and the OSWorld 1.0 figure from the README and docs overview (read 2026-12-22); [arXiv 2612.29645][noca-paper] abstract page (read 2026-12-22) |
 | [OpenAI Skydive announcement][skydive] · [feature page][skydive-help] · [help article][skydive-faq] · [system card appendix][skydive-card] | Speed claims, limits, credits, controls, data handling, safety tests (read 2026-12-18) |
 | [Codex background computer use][codex-bg] · [Perplexity Personal Computer][pplx-pc] · [Windows experimental agentic features][win-agent] | Where each product acts, controls, availability (read 2026-12-18) |
 | [Freefall][freefall] · [Opensky][opensky] · [DeskDive][deskdive] | README, security policy, licence files, GitHub API; for DeskDive also `src/control/gate.rs` at commit 75aff0b (read 2026-12-18) |
@@ -425,6 +427,9 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 [agent-s]: https://github.com/simular-ai/Agent-S
 [ui-tars]: https://github.com/bytedance/UI-TARS-desktop
 [qwenui]: https://arxiv.org/abs/2607.28227
+[noca]: https://github.com/NVIDIA/NOCA
+[noca-docs]: https://docs.nvidia.com/noca/docs/overview
+[noca-paper]: https://arxiv.org/abs/2612.29645
 [nod]: https://github.com/n8n-io/nod
 [osworld-science]: https://arxiv.org/abs/2609.39903
 [cua-speedrun]: https://arxiv.org/abs/2609.40284
