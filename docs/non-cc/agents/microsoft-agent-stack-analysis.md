@@ -249,13 +249,32 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
   Copilot, Teams included, "don't support computer use" [studio-computer-use]. A shared agent that uses
   the maker's credentials lets "anyone using it" act "with the original author's access on the
   configured machine" [studio-computer-use].
+- **Copilot Studio computer use, supervision and credentials (page updated 2026-12-05, read
+  2026-12-22):** human supervision sends an Outlook email to a named contact when the agent "detects
+  potentially harmful instructions that could alter model behavior". Each run is tied to the user who
+  started it, so a reviewer other than that user "likely" can't see the activity. If nobody answers
+  within the response time limit, the request expires and the run stops. Besides the maker's
+  credentials (the default), an agent can use each end user's own credentials. Stored sign-in
+  passwords sit in Power Platform's internal storage or in an Azure Key Vault you provide. Password
+  fields work on websites and most Windows app types, but Microsoft says Electron, Java, Unity, games,
+  command-line interfaces, Citrix and other virtualised environments "might not be supported". Computer
+  use doesn't support coauthoring, and its connection can't be shared with other makers
+  [studio-computer-use].
 - **Copilot Studio Cloud PC pools (preview, page updated 2026-11-14):** "Powered by Windows 365
   for Agents", Entra-joined and Intune-enrolled Cloud PCs on Windows 11 Enterprise 24H2 that scale
   automatically, up to five pools per environment and 10 Cloud PCs per pool, hosted in the Power
   Platform environment's geography. Billing is pay-as-you-go through Azure meters; up to two pools
   per tenant work without a Windows 365 for Agents billing plan, test-chat use isn't billed, and no
   separate Windows or Microsoft 365 Unattended licence is needed [studio-cloud-pc-pool] (read
-  2026-12-21).
+  2026-12-21). The same page lists its limitations (read 2026-12-22). Only a Microsoft Entra user
+  account can run computer use, and it must be the account that owns the computer use connection.
+  Customer-managed keys (CMK) aren't supported. Creating a pool outside the tenant's geography fails
+  until an admin turns on cross-geo support for Windows 365-based features in the Power Platform admin
+  center. Provisioning a pool "can take up to 30 minutes". Sign-in needs Microsoft Entra
+  authentication for the Remote Desktop Protocol (RDP) on the Cloud PCs; otherwise the run fails with a
+  consent error. Turning off Network Level Authentication through Intune is the documented fallback,
+  "supported but isn't the preferred configuration". A pool is shared with Co-owner (run, share, edit,
+  delete) or User (run only) rights.
 - **Windows 365 for Agents:** agents check a Cloud PC out of a shared pool and check it back in
   after the task. Microsoft lists four solutions that use it: Copilot Studio computer use, Project Opal,
   Researcher's Computer Use (on Linux Cloud PCs) and Agent 365 [w365-agents-intro], [w365-agent-pools].
@@ -267,9 +286,21 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
   adds that "Agent 365 governs the agent" while Windows 365 for Agents provides the Cloud PC where the
   work runs, and names Windows and Linux. Both pages describe hourly pay-as-you-go billing on its own
   invoice line; the plans page adds a fixed monthly charge per always-available Cloud PC and rates by
-  geography (not repeated here). The trial offers 50 free hours, which the plans page limits to published
+  geography (not repeated here). Microsoft Learn's [pricing page][w365-agents-paygo] (updated
+  2026-06-03, read 2026-12-22) adds two details: usage is the time spent running agent tasks within
+  each hourly window, "rounded up to the next full hour"; batch workloads such as Copilot Studio use
+  on-demand Cloud PCs billed by runtime, while interactive ones such as Agent 365 use always-available
+  Cloud PCs with the monthly charge on top of usage. The trial offers 50 free hours, which the plans page limits to published
   agents running autonomously, and both pages say Microsoft may end it. Neither of these two marketing
   pages says preview or general availability, gives a date, or mentions MCP.
+- **Naming topics and tools for the planner (page updated 2026-11-10, read 2026-12-22):** generative
+  orchestration, which computer use requires, chooses topics and tools by their names and descriptions.
+  Microsoft's guidance: give each a short, descriptive, unique name ("Weather Forecast" rather than
+  "Weather"); keep the description to one or two sentences of plain language, in the active voice and
+  the present tense; say what it can't do. If several topics have similar descriptions, the agent picks
+  only one and "the overlap makes that selection unpredictable". For MCP tools that discover data,
+  name the data and fields the agent needs in its instructions, because broad requests make the
+  planner search and call tools repeatedly [studio-orchestration].
 - **Opal open questions:** neither Opal page names the model. Microsoft's pages disagree on the
   default website policy: the admin page says "Opal now allows access to all websites by default"
   [opal-admin], while the support page describes an admin blocklist [opal-support]. (Editorial
@@ -704,12 +735,13 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Researcher with Computer Use admin configuration][researcher-computer-use] | Virtual computer, admin scoping, URL allow/block lists |
 | [Microsoft Agent 365 SDK overview][agent365-sdk] | "Doesn't build agents", Claude Agent SDK peer listing, Claude tooling package; OpenTelemetry Distro move, Frontier-only mailbox and notifications (read 2026-12-03) |
 | [Microsoft Copilot blog — Ignite 2026 (2026-11-17)][ignite-2026-blog] | Announced GA of Copilot Managed Runtime and Home, Copilot Code GA "in the coming weeks," Autopilot rolling out to Frontier |
-| [Copilot Studio — Computer use][studio-computer-use], [standalone tool][studio-computer-use-standalone] | Computer-use scope, models, credits per step, controls; standalone tool preview |
+| [Copilot Studio — Computer use][studio-computer-use] (updated 2026-12-05), [standalone tool][studio-computer-use-standalone] | Computer-use scope, models, credits per step, controls, human supervision, credential options, unsupported app types; standalone tool preview |
 | [Copilot Studio — What's new][studio-whats-new] (updated 2026-12-16) | Computer use GA (May 2026), Windows 365 for Agents MCP server GA (June 2026) |
-| [Copilot Studio — Cloud PC pool (preview)][studio-cloud-pc-pool] (updated 2026-11-14) | Pool limits, OS, billing, free tier, licences |
-| [Copilot Studio — generative orchestration][studio-orchestration] (updated 2026-11-10) | Planner behaviour that computer use depends on |
+| [Copilot Studio — Cloud PC pool (preview)][studio-cloud-pc-pool] (updated 2026-11-14) | Pool limits, OS, billing, free tier, licences; limitations and known issues (Entra-only accounts, no CMK, cross-geo toggle, RDP sign-in) |
+| [Copilot Studio — generative orchestration][studio-orchestration] (updated 2026-11-10) | Planner behaviour that computer use depends on; naming and description guidance for topics and tools |
 | [Windows 365 for Agents — introduction][w365-agents-intro] (updated 2026-08-18), [Cloud PC agent pools][w365-agent-pools] (updated 2026-12-12), [docs hub][w365-agents] | Check-out/check-in model, four consumers, pool reset and provisioning policies |
 | [Windows 365 for Agents — product page][w365-agents-product], [plans and pricing][w365-agents-pricing] (undated, read 2026-12-22) | Distinct offering, governance split with Agent 365, Windows and Linux, billing model, trial terms |
+| [Windows 365 for Agents — pricing (Microsoft Learn)][w365-agents-paygo] (updated 2026-06-03) | Hourly-window round-up, on-demand vs always-available Cloud PCs by workload |
 | [Foundry — Computer use tool][foundry-computer-use] | `computer-use-preview`, gated access, client-side execution |
 | [Project Opal — support][opal-support], [admin settings][opal-admin] | Frontier gate, Edge-only Cloud PC agent, default website access |
 | [Microsoft Research OPAL][msr-opal] | Unrelated 2016 NL-assistant programming project; name collision only (checked 2026-11-18) |
@@ -789,6 +821,7 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [w365-agent-pools]: https://learn.microsoft.com/en-us/windows-365/agents/cloud-pc-agent-pools
 [w365-agents-product]: https://www.microsoft.com/en-us/windows-365/agents
 [w365-agents-pricing]: https://www.microsoft.com/en-us/windows-365/agents/compare-plans-pricing
+[w365-agents-paygo]: https://learn.microsoft.com/en-us/windows-365/agents/pricing-paygo-always-available
 [foundry-computer-use]: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/computer-use
 [opal-support]: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier
 [opal-admin]: https://learn.microsoft.com/en-us/copilot/manage/opal-settings-manage
