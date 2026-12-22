@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-16
+updated: 2026-12-22
 ---
 
 ## Summary
@@ -783,6 +783,16 @@ A 3D modelling engine made for agents: one Rust program with a command line, a W
 
 **Idea to reuse:** give an agent a small language with named targets and a strict default, then measure attempts and tokens per task. Adoption check: created 2026-12-02, so two weeks old; 2,282 forks, 45 contributors. It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity, not on proven benefit.
 
+### TiElixir/blender-anything
+
+**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 1,944 (`gh api` read 2026-12-22) | **License**: MIT (LICENSE file read 2026-12-22) | **Version**: v0.1.0-beta (2026-12-16, a GitHub pre-release; no stable release)
+
+A Claude Code plugin and agent skill, plus plain Python scripts, that turns a phone video of a real place into a Blender 5 scene at real size. The agent marks corners and tile joints in extracted frames, a solver finds the camera path and surfaces together, a script builds the scene, and exposure and colour are fitted against the footage. Every object is listed as measured, estimated or guessed, with an error in centimetres where there is one (README read 2026-12-22).
+
+**Scale and measurement:** sizes come from one known dimension that the user supplies (a floor tile, a brick or a door height); without it, sizes are only relative. Optional checks are a robot vacuum's floor-plan screenshot (its 5 cm grid gives a second scale) and a phone LiDAR scan or a photogrammetry model. The README reports clean synthetic test films with a script placing the marks (typical camera position error 0.8 to 1.6 cm) and, on its real 33-second clip, room sizes within about 5% of a hand-tuned solve of the same clip: the author's own figures, with no independent repeat found. It says the process is not one-click (a detailed room can take an hour or more), that it works badly on trees, terrain, water, mirrors and glass, and that only Claude Code with Claude Opus 5.5 has been tried.
+
+**Idea to reuse:** make the agent separate what it measured from what it guessed, and give it a known size to anchor scale, instead of letting it invent dimensions. Adoption check: created 2026-12-16, so under a week old; 147 forks; the README names no independent users. It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity, not on proven benefit. For driving Blender's own scripting API through an MCP (Model Context Protocol) server instead, see [App bridges instead of screens: Blender and Bonsai](../non-cc/agents/computer-use-agents-landscape.md#app-bridges-instead-of-screens-blender-and-bonsai-checked-2026-11-24); for a modelling engine built for agents, see [wrong-nebula/sculta](#wrong-nebulasculta) above.
+
 ### HKUDS/Game-Anything
 
 **Repo**: [HKUDS/Game-Anything][gameanything] | **Stars**: 8,022 (`gh api` read 2026-12-16) | **License**: MIT (LICENSE file read 2026-12-16) | **Version**: v0.1.3 (2026-12-14)
@@ -942,6 +952,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [kajisho5/ffmpeg-skill][ffmpegskill] | FFmpeg video-editing skill and MCP server (14,951 stars, MIT, v4.40.11; README, LICENSE and `gh api` read 2026-12-07) |
 | [Vincentwei1021/video-shotcraft][shotcraft] · [JuneYaooo/rea-video][reavideo] · [lemomo-ai/lemo-opuscar][lemoopuscar] · [nexu-io/opengame][opengame] | Video, film-style and game-making skills (stars, licences, READMEs; `gh api` and LICENSE files read 2026-12-08) |
 | [wrong-nebula/sculta][sculta] · [HKUDS/Game-Anything][gameanything] | 3D modelling engine and learning-game harness (READMEs, LICENSE files and `gh api` read 2026-12-16) |
+| [TiElixir/blender-anything][blender-anything] | Video-to-Blender skill: README, LICENSE, releases and `gh api` (read 2026-12-22) |
 | [DeadInternetStudios/100x-engineer-skill][x100] | Long-running build-and-review skill (5,572 stars, MIT; README read 2026-12-08) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
 | [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, jakubkrehel/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
@@ -997,6 +1008,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [lemoopuscar]: https://github.com/lemomo-ai/lemo-opuscar
 [opengame]: https://github.com/nexu-io/opengame
 [sculta]: https://github.com/wrong-nebula/sculta
+[blender-anything]: https://github.com/TiElixir/blender-anything
 [gameanything]: https://github.com/HKUDS/Game-Anything
 [x100]: https://github.com/DeadInternetStudios/100x-engineer-skill
 [emil]: https://github.com/emilkowalski/skills

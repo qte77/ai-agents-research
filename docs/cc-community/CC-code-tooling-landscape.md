@@ -3,7 +3,7 @@ title: CC Code-Analysis Tooling Landscape
 purpose: Code-understanding tools that integrate with Claude Code (knowledge graphs, semantic LSP, structural search, repo packers) and cross-harness evidence on grep vs. semantic search.
 status: research
 created: 2026-06-14
-updated: 2026-12-16
+updated: 2026-12-22
 ---
 
 Code-analysis and code-context tools for Claude Code: knowledge-graph builders, live-LSP semantic toolkits, structural search/rewrite, and one-shot repository packers. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). They split along **precompute-a-graph** (Graphify, AxiomCode Graph, Graphicle, Code-Review-Graph, codebase-memory-mcp) vs. **live-LSP** (Serena) vs. **on-demand structural search** (ast-grep MCP) vs. **trigram-indexed text search** (tgrep) vs. **local hybrid lexical+semantic search** (zg, XERJ) vs. **embedded semantic search** (cocoindex-code) vs. **one-shot export** (Repomix, code2prompt).
@@ -431,7 +431,7 @@ The project's own README distinguishes itself from two similar tools it names di
 
 ## Archify (tt-a1i)
 
-**Repo**: [tt-a1i/archify][archify] | **Stars**: 111,346★/7,648 forks (`gh api`, read 2026-12-16) | **License**: Apache-2.0, with a historical MIT file (see below) | **Version**: v3.3.5 (2026-12-06); created 2026-04-15, last push 2026-12-16
+**Repo**: [tt-a1i/archify][archify] | **Stars**: 113,309★/7,803 forks (`gh api`, read 2026-12-22) | **License**: Apache-2.0, with a historical MIT file (see below) | **Version**: v3.4.0 (2026-12-18); created 2026-04-15, last push 2026-12-22
 
 The repo describes itself as turning an idea, plan or codebase into an interactive diagram or a one-page answer, with 10 diagram types, an Architecture Diagnosis, a story video and PR walkthroughs, shipped as an Agent Skill for Claude Code, Codex, Cursor and others (the project's own description). It is the diagram sibling of [Floorplan](#floorplan-haydenschmitty).
 
