@@ -166,7 +166,7 @@ natural-language description, with typed input and output edges in a schema-vali
 meta-skill converts existing human-written skills into that form. Per the abstract (self-reported, one model, not
 independently replicated): on 27 SkillsBench tasks with Claude Sonnet, compiled skills raised mean reward from 0.60 to
 0.71 and pass rate from 53% to 67% (read 2026-12-22); the webinar page repeats the 53% to 67% figure. The repo README
-describes running a procedure through a CLI, an MCP server or a Python SDK (documented, not tested).
+describes running a procedure through a CLI, a Model Context Protocol (MCP) server or a Python SDK (documented, not tested).
 
 What it adds (our reading): the research above rewrites or distills skill text, while AIP changes the skill's format
 and makes each step separately testable. Like the [simple-rewriting comparison](#simple-rewriting-versus-agentic-skill-optimizers-added-2026-12-09), it
