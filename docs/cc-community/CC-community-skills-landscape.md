@@ -861,20 +861,16 @@ are covered in the cc-native doc. The community pack below adapts claude-for-leg
 A Claude Code plugin marketplace (`klotzkette-german-legal-skills`) for German legal practice, run from a
 personal account since 2026-05-18. Its NOTICE says it is inspired by and adapted from Anthropic's
 claude-for-legal. The README's own count is 316 plugins and 3,214 skills (we did not recount), covering
-employment, corporate and M&A, insolvency, tenancy, tax, criminal, IP, data protection, the EU AI Act, NIS2
-and the professional rules for lawyers and notaries, with a few US packs. Each plugin also ships as a ZIP for
+employment, corporate and mergers and acquisitions, insolvency, tenancy, tax, criminal, intellectual property,
+data protection, the European Union AI Act, the NIS2 cybersecurity directive and the professional rules for lawyers and notaries, with a few US packs. Each plugin also ships as a ZIP for
 Claude Cowork, and the README describes importing the repository as a ChatGPT workspace marketplace. The
 README calls the collection a technical experiment that gives no legal advice: users must check law, facts,
 deadlines and sources against the originals, and clearing real client material is their responsibility
 (README read 2026-12-22). Of four contributors, one account made almost all commits (`gh api` 2026-12-22).
 
-**Other jurisdictions (searched 2026-12-22, all below the [pruning bar](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter), listed for coverage only):**
-
-| Repo | Jurisdiction | Licence | Stars | Note |
-|---|---|---|---|---|
-| [CSlawyer1985/claude-for-legal-ZH][legal-zh-orig] | China | Apache-2.0 | 974 | GitHub fork of claude-for-legal adapted to Chinese legal practice; created 2026-05-13, last push 2026-09-28 |
-| [zhou210712/claude-for-legal-ZH][legal-zh] | China | Apache-2.0 | 262 | Chinese-law work layer; its README links the 974-star repo above; created and last pushed 2026-05-15 |
-| [fedec65/bettercallclaude][bettercall] | Switzerland | AGPL-3.0 | 54 | Plugin for Swiss legal work; last push 2026-12-21 |
+**Other jurisdictions (searched 2026-12-22):** two packs for Chinese law and one for Swiss law exist but fall
+below the [pruning bar](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter);
+they are listed under [Not included](#not-included) with their reassess triggers.
 
 A GitHub search on 2026-12-22 found no UK, French, Austrian or EU-wide legal skill pack with more than a
 few stars; some queries hit the search rate limit, so this is not proof of absence.
@@ -952,7 +948,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | stevesolun/ctx | 593 stars; its benchmark folder documents a protocol, not a published result, and says controlled fixtures do not measure recommendation relevance; no named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/stevesolun/ctx> |
 | Interface Craft (Josh Puckett; interfacecraft.dev) | (criterion 1) Paid design library with skill files among 40+ items; the site said (read 2026-12-14) it is closed for renovation and reopens January 2027, with a waitlist and 3 free lessons; no public repo of the library's files found on GitHub (the author's separate MIT `joshpuckett/skills` repo had 9 stars, `gh api` 2026-12-14). Reassess: the library reopens or ships a public skills repo with a licence | 2026-12-14 | <https://www.interfacecraft.dev/> |
 | evolsb/claude-legal-skill (contract-review skill) | 538 stars, MIT, last push 2026-07-23; no measured benefit or named independent users found in its README (`gh api` 2026-12-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-22 | <https://github.com/evolsb/claude-legal-skill> |
-| zubair-trabzada/ai-legal-claude (legal skills and agents) | 1,923 stars but no LICENSE file (the license API returns 404, so no reuse rights are granted); last push 2026-03-27 (`gh api` 2026-12-22). Reassess: a licence | 2026-12-22 | <https://github.com/zubair-trabzada/ai-legal-claude> |
+| zubair-trabzada/ai-legal-claude (legal skills and agents) | 1,923 stars but no LICENSE file (the license API returns 404, so no reuse rights are granted and there is no usable artifact); last push 2026-03-27 (`gh api` 2026-12-22). Reassess: a licence | 2026-12-22 | <https://github.com/zubair-trabzada/ai-legal-claude> |
+| CSlawyer1985/claude-for-legal-ZH (Chinese-law fork of claude-for-legal) | 974 stars, Apache-2.0; last push 2026-09-28 (`gh api` 2026-12-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-22 | <https://github.com/CSlawyer1985/claude-for-legal-ZH> |
+| zhou210712/claude-for-legal-ZH (Chinese-law work layer) | 262 stars, Apache-2.0; created and last pushed 2026-05-15 (`gh api` 2026-12-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-22 | <https://github.com/zhou210712/claude-for-legal-ZH> |
+| fedec65/bettercallclaude (Swiss legal work) | 54 stars, AGPL-3.0; last push 2026-12-21 (`gh api` 2026-12-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-22 | <https://github.com/fedec65/bettercallclaude> |
 | Ratchet (itsthecsguy; Rust linter that turns `CLAUDE.md`, `AGENTS.md` and `SKILL.md` rules into checks) | Criterion 3: 480 stars, MIT, created 2026-11-28, latest release v0.2.0 on 2026-12-08 (`gh api` 2026-12-08); the README's ~1.8 ms enforcement time is self-reported and it names no independent users. Reassess: 1,000 stars, a named independent user, or an independent measured benefit | 2026-12-08 | <https://github.com/itsthecsguy/ratchet> |
 
 ## Sources
@@ -991,7 +990,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
 | [scottduncanai/pid-to-knowledge-graph][pidkg-repo] | P&ID-to-knowledge-graph Claude skill (431 stars, MIT, created and last pushed 2026-11-08; `gh api` checked 2026-11-26) |
 | [BBuf/AI-Infra-Auto-Driven-SKILLS][bbuf-skills] | LLM-serving performance skills and evidence rules (1,224 stars, no licence, read 2026-12-08) |
-| [Klotzkette/claude-fuer-deutsches-recht][kk-recht] · [claude-for-legal-ZH][legal-zh-orig] and [zhou210712's version][legal-zh] · [bettercallclaude][bettercall] | Legal skill packs: README, NOTICE, LICENSE files and `gh api` stars, dates and contributors (read 2026-12-22) |
+| [Klotzkette/claude-fuer-deutsches-recht][kk-recht] and the packs in Not included | Legal skill packs: README, NOTICE, LICENSE files and `gh api` stars, dates and contributors (read 2026-12-22) |
 
 [agent-skills]: https://github.com/addyosmani/agent-skills
 [gstack]: https://github.com/garrytan/gstack
@@ -1063,6 +1062,3 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [mutator]: https://github.com/unclebob/mutator
 [sf-skills]: https://github.com/forcedotcom/sf-skills
 [kk-recht]: https://github.com/Klotzkette/claude-fuer-deutsches-recht
-[legal-zh]: https://github.com/zhou210712/claude-for-legal-ZH
-[legal-zh-orig]: https://github.com/CSlawyer1985/claude-for-legal-ZH
-[bettercall]: https://github.com/fedec65/bettercallclaude

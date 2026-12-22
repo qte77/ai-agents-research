@@ -153,7 +153,7 @@ team, as independent agents and as serial agents.
 
 - **The model.** [SmolSwarm-9B][hf-smolswarm-model] (Apache-2.0 per its model card) is Qwen3.5-9B fine-tuned on
   4,119 filtered transcripts from four-agent teams, for 3 epochs.
-- **Headline claim.** On AoPS Bench (400 held-out competition maths problems), four SmolSwarm-9B agents scored
+- **Headline claim.** On AoPS (Art of Problem Solving) Bench (400 held-out competition maths problems), four SmolSwarm-9B agents scored
   76.0% against 74.6% for sixteen base-model agents, with a 4.8x reduction in output tokens, per the blog.
 - **Card table (Team@4, base vs trained).** AoPS 67.7% vs 76.0%; SmallMath (600 problems not used in training)
   80.5% vs 85.2%. With a token-matched serial single agent the gap closes on AoPS (65.5% vs 65.0%) and is small
