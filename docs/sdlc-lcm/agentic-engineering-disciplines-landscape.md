@@ -533,7 +533,7 @@ except where noted. Announced and early-access titles are marked.
 | Title | Authors | Publisher (country) | Edition, date | ISBN | Focus (our words) |
 |---|---|---|---|---|---|
 | [Vibe Coding: Building Production-Grade Software With GenAI, Chat, Agents, and Beyond][bk-vibe] | Gene Kim, Steve Yegge | IT Revolution (US) | 2025-10-21 | 9781966280026 | Working principles for building software with chat and coding agents |
-| [Vibe Coding (German edition)][bk-vibe-de] | Gene Kim, Steve Yegge | dpunkt.verlag (DE) | 2026-04-30 | 9783988890672 | Same authors and subtitle in German |
+| [Vibe Coding: Prinzipien der Softwareentwicklung mit GenAI, Chat und Agenten][bk-vibe-de] | Gene Kim, Steve Yegge | dpunkt.verlag (DE) | 2026-04-30 | 9783988890672 | Same authors and subject in German; the page does not say it is a translation |
 | [Vibe Coding. Metodologie e pratiche per lo sviluppo software con GenAI, Chatbot e Agent][bk-vibe-it] | Gene Kim, Steve Yegge | Apogeo (IT) | 2026-05 | 9788850339761 | Same authors and subject; the page does not say it is a translation |
 | [Generative KI-Systeme entwickeln][bk-huyen-de] | Chip Huyen | dpunkt.verlag, O'Reilly German line (DE) | 2025-12-11 | 9783960092766 | Building applications on foundation models: evaluation, context, fine-tuning; matches AI Engineering, though the page does not name it |
 | [AIエンジニアリング (Japanese edition of AI Engineering)][bk-huyen-jp] | Chip Huyen | O'Reilly Japan (JP) | 2025-11-28 | 9784814401383 | Same book in Japanese |
