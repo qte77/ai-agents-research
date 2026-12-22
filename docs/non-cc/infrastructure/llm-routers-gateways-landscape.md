@@ -186,7 +186,7 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | [zuplo.com/ai-gateway](https://zuplo.com/ai-gateway) | Zuplo pricing, CC integration docs |
 | [github.com/lm-sys/RouteLLM](https://github.com/lm-sys/RouteLLM) | RouteLLM paper/OSS router |
 | [agentgateway keyless post][agw-keyless] · [agentgateway LLM providers docs][agw-llm-providers] | Practitioner write-up on keyless access; documented provider auth blocks (read 2026-12-04) |
-| [agentgateway repo][agw] · [MCP docs][agw-docs] | Licence, stars, release, Linux Foundation line; MCP feature headings (2026-12-02) |
+| [agentgateway repo][agw] · [MCP docs][agw-docs] | Licence, stars, release, Linux Foundation line; MCP feature headings (2026-12-02; stars and release re-read 2026-12-22) |
 | [agentgateway CB4A post][agw-cb4a] · [CB4A draft][cb4a-draft] | Credential injection on egress, open-source versus enterprise split, token-store warning; draft revision and status (read 2026-12-22) |
 | [IBM/mcp-context-forge][cf] · [ToolHive][th] · [Obot][obot] · [Docker MCP Gateway][dmg] | Licence (LICENSE file), stars, releases, README feature lists (2026-12-02) |
 | [Agent Router repo][ar] · [MCP Gateway docs][ar-docs] | Rename from Envoy AI Gateway, foundation line, MCP feature list (2026-12-02) |

@@ -8,4 +8,4 @@
 ### Changed
 
 - Prosus and Revolut cost cases re-read at source: Prosus savings split and missing baseline, and
-  Revolut's invoice-only comparison, now stated (N388). agentgateway stars refreshed.
+  Revolut's invoice-only comparison, now stated (N388). agentgateway stars and latest release refreshed.
