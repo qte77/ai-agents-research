@@ -268,12 +268,13 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
   separate Windows or Microsoft 365 Unattended licence is needed [studio-cloud-pc-pool] (read
   2026-12-21). The same page lists its limitations (read 2026-12-22). Only a Microsoft Entra user
   account can run computer use, and it must be the account that owns the computer use connection.
-  Customer-managed keys (CMK) aren't supported. Creating a pool outside the tenant's geography fails
-  until an admin turns on cross-geo support for Windows 365-based features in the Power Platform admin
-  center. Provisioning a pool "can take up to 30 minutes". Sign-in needs Microsoft Entra
-  authentication for the Remote Desktop Protocol (RDP) on the Cloud PCs; otherwise the run fails with a
-  consent error. Turning off Network Level Authentication through Intune is the documented fallback,
-  "supported but isn't the preferred configuration". A pool is shared with Co-owner (run, share, edit,
+  Customer-managed keys (CMK) aren't supported. Creating a pool outside the tenant's geography can fail
+  with a "disabled outside the tenant location" error until an admin turns on cross-geo support for Windows 365-based features in the Power Platform admin
+  center. Provisioning a pool "can take up to 30 minutes". Runs sign in over a Remote Desktop
+  Protocol (RDP) session with a Microsoft Entra account, so the tenant must allow Entra sign-in to the
+  Cloud PCs; turning off Network Level Authentication through Intune is the documented fallback,
+  "supported but isn't the preferred configuration". Separately, the run fails with a consent-required
+  error if the consent prompt isn't hidden for the target device group. A pool is shared with Co-owner (run, share, edit,
   delete) or User (run only) rights.
 - **Windows 365 for Agents:** agents check a Cloud PC out of a shared pool and check it back in
   after the task. Microsoft lists four solutions that use it: Copilot Studio computer use, Project Opal,
@@ -297,9 +298,9 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
   orchestration, which computer use requires, chooses topics and tools by their names and descriptions.
   Microsoft's guidance: give each a short, descriptive, unique name ("Weather Forecast" rather than
   "Weather"); keep the description to one or two sentences of plain language, in the active voice and
-  the present tense; say what it can't do. If several topics have similar descriptions, the agent picks
+  the present tense; it can also help to say what it can't do. If several topics have similar descriptions, the agent picks
   only one and "the overlap makes that selection unpredictable". For MCP tools that discover data,
-  name the data and fields the agent needs in its instructions, because broad requests make the
+  name the data and fields the agent needs in its instructions, because broad requests can make the
   planner search and call tools repeatedly [studio-orchestration].
 - **Opal open questions:** neither Opal page names the model. Microsoft's pages disagree on the
   default website policy: the admin page says "Opal now allows access to all websites by default"
