@@ -3,7 +3,7 @@ title: CC Remote Access Landscape
 source: https://www.omnara.com
 purpose: Comparison of remote access options for monitoring and steering Claude Code sessions (autonomous loops, teams, baselines) from mobile/web.
 created: 2026-03-07
-updated: 2026-12-14
+updated: 2026-12-22
 status: research
 ---
 
@@ -209,6 +209,7 @@ Tools that complement any remote access method ([source][zilliz]):
 | Tool | Purpose | Setup | Notes |
 | ---- | ------- | ----- | ----- |
 | **memsearch** | Persistent searchable recall across sessions/devices | CC plugin (hooks + skill, no MCP) | Markdown store + Milvus hybrid vector+BM25 search; full entry in [CC-memory-tooling-landscape.md](../../cc-community/CC-memory-tooling-landscape.md#memsearch-zilliztech) |
+| **[Switch][switch]** (SandboxAQ) | Drive coding agents (the README names Claude Code, Codex, Gemini, Cursor and GitHub Copilot) from team chat: Slack, Microsoft Teams, Discord, Telegram, Mattermost | Self-hosted server, or the vendor's hosted Switch Cloud (beta, per README); desktop app "Switch Console" | Source-available, not open source: the LICENSE file is Apache-2.0 limited by a modified Commons Clause that removes the right to "Sell" the software or derivatives, defined to include offering a hosted product or service for a fee (hosting and support fees named). The OSI definition of open source does not allow such a restriction, and GitHub reports the licence as NOASSERTION; the README's "open-source" wording is the vendor's. About 5,500 stars; latest release switch-console-v0.42.1 (2026-12-09) (GitHub API, read 2026-12-22). Chat rooms with shared context, not a session-mirroring client like the entries above; we ran nothing |
 
 ## See Also
 
@@ -262,3 +263,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [omnara-pricing]: https://www.omnara.com/pricing
 [cc-cloud]: https://code.claude.com/docs/en/claude-code-on-the-web
 [zilliz]: https://zilliz.com/blog/3-easiest-ways-to-use-claude-code-on-your-mobile-phone
+[switch]: https://github.com/sandbox-quantum/switch
