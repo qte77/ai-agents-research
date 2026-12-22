@@ -526,9 +526,9 @@ What AI and agent credentials examine across certification bodies and platform v
 
 Books on the principles behind AI-assisted and agentic software engineering, from publishers in Germany, the US,
 Japan, Italy and France. We list them from the publishers' own catalogue pages (read 2026-12-22) and have not
-reviewed them; dates and ISBNs (13-digit, unhyphenated) are those shown there. We chose books on concepts and working methods
-that carry across tools, and left out titles built around one product (for example a single vendor's platform),
-except where noted. Announced and early-access titles are marked.
+reviewed them; dates and International Standard Book Numbers (ISBNs; 13-digit, unhyphenated) are those shown there. We chose books on concepts and working methods
+that carry across tools, and left out titles built around one product (for example a single vendor's platform);
+the one exception is marked in its row. Announced and early-access titles are marked.
 
 | Title | Authors | Publisher (country) | Edition, date | ISBN | Focus (our words) |
 |---|---|---|---|---|---|
@@ -549,7 +549,7 @@ except where noted. Announced and early-access titles are marked.
 | [AI-Assisted Coding: The Practical Guide for Software Development][bk-kofler-en] | Michael Kofler, Bernd Öggl, Sebastian Springer | Rheinwerk (DE, English) | 2025 | 9781493226931 | English counterpart, first edition 2025 |
 | [Von Vibe Coding zu Agentic Engineering][bk-raffelsieper] | Thomas Raffelsieper | Hanser (DE) | 1st, 2026-09 | 9783446488540 | From ad hoc prompting to disciplined agentic work |
 | [プロフェッショナルAI駆動開発 (professional AI-driven development)][bk-gihyo-pro] | 松本淳太郎, サカモト | Gijutsu-Hyoron (JP) | 2026-08-27 | 9784297157883 | A framework for keeping non-deterministic AI output under control |
-| [ハーネス＆ループで自走するAI駆動開発 (harness and loop AI-driven development)][bk-gihyo-harness] | 武井宜行 | Gijutsu-Hyoron (JP) | 2026-11-13 | 9784297160432 | Harness and loop practice from requirements to tests; examples use Claude Code |
+| [ハーネス＆ループで自走するAI駆動開発 (harness and loop AI-driven development)][bk-gihyo-harness] | 武井宜行 | Gijutsu-Hyoron (JP) | 2026-11-13 | 9784297160432 | Harness and loop practice from requirements to tests; built on Claude Code, kept as the one single-product exception because the harness-and-loop method is general |
 | [Préparer les tests logiciels avec l'IA générative][bk-eni-tests] | Julien Prévost | Éditions ENI (FR) | 2026-12 | 9782409056383 | Preparing and controlling software tests with generative AI |
 
 **Not listed, could not be checked at the publisher (2026-12-22):** O'Reilly's English pages (the originals of the
