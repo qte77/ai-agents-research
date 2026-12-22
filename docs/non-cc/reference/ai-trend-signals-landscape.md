@@ -217,41 +217,47 @@ page, a lagging signal of exam demand ([certifications](../../sdlc-lcm/ai-certif
 
 What hackathon organisers and their sponsors ask builders to make shows which agent problems they want solved and
 which products they want tried. It is a small, local and sponsor-shaped signal. This section records themes and
-trends, not an event calendar. It is checked weekly by hand, and each site's terms are checked before its first
-automated read. Sites whose terms ban robots or scraping are skipped, Devpost and LinkedIn among them.
+leads, not an event calendar. The plan is a weekly manual check of event leads. Each site's terms are read before
+any automated read, and sites whose terms ban robots or scraping are skipped.
 
 **First check (read 2026-12-22).** Four events, three of them run by one Berlin organiser,
 [AI Agents Berlin][aib-nov], and all in Germany. Treat what follows as leads, not market trends.
 
 | Event | Date | Tracks or theme | Scale |
 |---|---|---|---|
-| [Agentic Commerce x402 Hackathon][aib-x402], AI Agents Berlin with the Algorand Foundation | 6-7 June 2026, Berlin | Agentic commerce and infrastructure. The x402 payment protocol on Algorand was required to win a prize | 41 projects (28 commerce, 13 infrastructure); USD 21,000+ in USDC, half paid on agreed milestones |
+| [Agentic Commerce x402 Hackathon][aib-x402], AI Agents Berlin with the Algorand Foundation and 42 Berlin Blockchain | 6-7 June 2026, Berlin | Agentic commerce and infrastructure. The x402 payment protocol on Algorand was required to win a prize | 41 projects (28 commerce, 13 infrastructure); USD 21,000+ in USDC (a US dollar stablecoin), half paid on agreed milestones |
 | [AI Agents Hackathon][ais-hack] at AI Agents Summit 2026, AI Agents Berlin | 19-20 June 2026, Berlin | Agentic commerce (procurement, negotiation, agent-to-agent payments) and agent infrastructure (memory, identity, orchestration, evaluation, verifiable logs) | USD 3,000+ on the event page, USD 4,000+ on the organiser's [season page][aib-season]; no winners published on the pages read |
 | [Agentic Hackathon: From Research to Commerce][aib-nov], AI Agents Berlin with The Delta Campus | 27 November 2026, Berlin | Research agents and agentic commerce, plus four partner challenges | 510+ registered, 110+ checked in, 37 projects (23 commerce, 14 research) |
-| [AI Hackathon Nights Hamburg: Building with Agent Harnesses][ainights-hh], AI Nights with LangChain | 4 December 2026, Hamburg | Build a deep agent on a harness, the scaffolding that lets a model plan, use tools and recover from errors | USD 6,000 in LangSmith credits; whether it ran as scheduled is not confirmed on the page |
+| [AI Hackathon Nights Hamburg: Building with Agent Harnesses][ainights-hh], AI Nights with LangChain, hackers&wizards and AXDN | 4 December 2026, Hamburg | Build a deep agent on a harness, the scaffolding that lets a model plan, use tools and recover from errors | LangSmith credits as prizes: USD 3,000, 2,000 and 1,000 for the top three on the page, "up to $3,000" in its summary; whether it ran as scheduled is not confirmed on the page |
 
 **Seen at both organisers:**
 
-- **The layer around the model is the subject.** The Hamburg night is about harnesses. One 27 November challenge
-  scores how a team governs a coding agent through a Model Context Protocol (MCP) server and pull request checks. The
-  June summit had an infrastructure track.
-- **Sponsor products are theme, tooling and prize at once.** LangSmith credits in Hamburg, a required payment stack
-  in June, and partner challenges with in-kind prizes on 27 November.
+- **Some work targets the layer around the model.** The Hamburg night is about harnesses. One of the four
+  27 November partner challenges ([Norma brief][brief-norma]) scores how a team governs its coding agents through a
+  Model Context Protocol (MCP) server and pull request checks. The June summit hackathon had an infrastructure track.
+- **Sponsors' products set the theme or the tooling.** LangSmith in Hamburg, with its credits as prizes; a required
+  payment stack in June; in November, challenges built on idealo's and Norma's own MCP servers, one with a product
+  licence as a prize.
 
 **Seen at one organiser only:**
 
-- **Agentic commerce draws most entries:** 23 of 37 projects in November, 28 of 41 in early June. The June events
-  centred on payment rails; none of the four November briefs required a payment.
-- **Trust and proof for agent actions:** identity, spending limits, verifiable receipts and reputation recur in
-  tracks, partner briefs and the June winners.
-- **Judging asks for more than a demo.** Criteria include whether the agent acts without prompting, results on cases
-  the teams have not seen, and whether every cited source says what the agent claims. One challenge puts 60 of 100
-  points on the team's written explanation.
+- **Commerce drew most entries** at AI Agents Berlin's two events with published track splits: 23 of 37 projects in
+  November and 28 of 41 in early June, where the commerce track also had the larger prize pool (USD 11,000 against
+  7,000, per the [season page][aib-season]). The June events centred on payment rails; none of the four November
+  partner briefs required a payment.
+- **Trust in agent actions:** identity and reputation recur in the summit's infrastructure track, the
+  [Affinidi brief][brief-affinidi] and the June winners; spending limits (Affinidi) and verifiable logs or receipts
+  also appear.
+- **Some judging goes beyond the demo.** The summit hackathon page lists whether the agent acts without human prompting,
+  next to demo quality. The [Stackgini brief][brief-stackgini] decides on products new to every team and checks that
+  each cited source says what the agent claims. The [Norma brief][brief-norma] puts 60 of 100 points on the team's
+  written note.
 
-**One registrant figure.** Among 27 November registrants who named a stack (235 people; registrants, not the people
-who attended), 59% built on the Claude Agent SDK, 42% on the OpenAI Agents SDK, 33% on n8n or other low-code
-tools and 32% on LangChain or LangGraph, per the [organiser's recap][aib-nov] (read 2026-12-22). This is one Berlin
-event's sign-up form, not a market share.
+**One registrant figure.** Among 27 November registrants who named a stack (235 of 331 who answered, from 494
+approved guests; registrants, not the people who attended), 59% built on the Claude Agent SDK, 42% on the OpenAI
+Agents SDK, 33% on n8n or other low-code tools and 32% on LangChain or LangGraph, per the
+[organiser's recap][aib-nov] (read 2026-12-22). The shares add up to more than 100%, so registrants could name more
+than one, and n8n was also a tooling partner of the event. This is one Berlin event's sign-up form, not a market share.
 
 ## Reading the signals together
 
@@ -283,6 +289,7 @@ event's sign-up form, not a market share.
 | AI Agents Berlin: [27 November recap][aib-nov], [x402 recap][aib-x402], [season page][aib-season] | Organiser (first-party) | 2026-12-22 |
 | [AI Agents Summit 2026 hackathon][ais-hack] | Organiser (first-party) | 2026-12-22 |
 | [AI Nights Hamburg event page][ainights-hh] | Organiser (first-party) | 2026-12-22 |
+| AI Agents Berlin challenge briefs, 27 November: [Norma][brief-norma], [Affinidi][brief-affinidi], [Stackgini][brief-stackgini], [idealo][brief-idealo] | Organiser (first-party, PDF) | 2026-12-22 |
 
 [kalshi-help]: https://help.kalshi.com/
 [arxiv-api]: https://info.arxiv.org/help/api/user-manual.html
@@ -314,3 +321,7 @@ event's sign-up form, not a market share.
 [aib-season]: https://aiagentsberlin.xyz/season-2
 [ais-hack]: https://ai-agents-summit.com/ai-agents-hackathon
 [ainights-hh]: https://ainights.ai/en/events/01-hackathon-night-hamburg/
+[brief-norma]: https://aiagentsberlin.xyz/ah3-brief-norma.pdf
+[brief-affinidi]: https://aiagentsberlin.xyz/ah3-brief-affinidi-trust-boris.pdf
+[brief-stackgini]: https://aiagentsberlin.xyz/ah3-brief-stackgini-agents-with-taste.pdf
+[brief-idealo]: https://aiagentsberlin.xyz/ah3-brief-idealo.pdf
