@@ -1,15 +1,15 @@
 ---
 title: AI Trend Signals Landscape
-purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive and a publisher feed trial; what each measures, how to read them, a dated snapshot."
+purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive, a publisher feed trial and agent hackathons; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-21
+updated: 2026-12-22
 status: assess
 ---
 
 ## What It Is
 
-The rest of the corpus documents tools, papers and practices. This doc covers five signals from outside it
-that show what traders, funds, researchers, GitHub users and publishers are pointing at. Each signal measures something different, and
+The rest of the corpus documents tools, papers and practices. This doc covers six signals from outside it
+that show what traders, funds, researchers, GitHub users, publishers and hackathon organisers are pointing at. Each signal measures something different, and
 none of them is evidence of adoption:
 
 | Signal | What it measures | What it does not measure |
@@ -19,6 +19,7 @@ none of them is evidence of adoption:
 | [Research papers](#research-papers-arxiv) | What share of new arXiv papers name a term | Use, quality, or whether the paper is about the term |
 | [GitHub Trending](#github-trending) | Which repositories gained the most stars over a day or a week | Use, quality or security; stars can be gamed |
 | [Publisher feed](#publisher-feed-oreilly-radar) | Which names a publisher's essays put in their titles | Whether anyone uses them; tried once and not adopted |
+| [Agent hackathons](#agent-hackathons) | What organisers and sponsors ask builders to make | Adoption; samples are small, local and shaped by sponsors |
 
 Every figure below has a read date. Treat a figure older than a few weeks as history, not current state.
 
@@ -212,6 +213,46 @@ once a quarter, four publishers' AI book lists, all checked by hand ([architectu
 watermark gap was closed by plan row N370. Since N372 the quarterly check also covers one practice-test vendor's AI
 page, a lagging signal of exam demand ([certifications](../../sdlc-lcm/ai-certifications-landscape.md#practice-test-vendors)).
 
+## Agent hackathons
+
+What hackathon organisers and their sponsors ask builders to make shows which agent problems they want solved and
+which products they want tried. It is a small, local and sponsor-shaped signal. This section records themes and
+trends, not an event calendar. It is checked weekly by hand, and each site's terms are checked before its first
+automated read. Sites whose terms ban robots or scraping are skipped, Devpost and LinkedIn among them.
+
+**First check (read 2026-12-22).** Four events, three of them run by one Berlin organiser,
+[AI Agents Berlin][aib-nov], and all in Germany. Treat what follows as leads, not market trends.
+
+| Event | Date | Tracks or theme | Scale |
+|---|---|---|---|
+| [Agentic Commerce x402 Hackathon][aib-x402], AI Agents Berlin with the Algorand Foundation | 6-7 June 2026, Berlin | Agentic commerce and infrastructure. The x402 payment protocol on Algorand was required to win a prize | 41 projects (28 commerce, 13 infrastructure); USD 21,000+ in USDC, half paid on agreed milestones |
+| [AI Agents Hackathon][ais-hack] at AI Agents Summit 2026, AI Agents Berlin | 19-20 June 2026, Berlin | Agentic commerce (procurement, negotiation, agent-to-agent payments) and agent infrastructure (memory, identity, orchestration, evaluation, verifiable logs) | USD 3,000+ on the event page, USD 4,000+ on the organiser's [season page][aib-season]; no winners published on the pages read |
+| [Agentic Hackathon: From Research to Commerce][aib-nov], AI Agents Berlin with The Delta Campus | 27 November 2026, Berlin | Research agents and agentic commerce, plus four partner challenges | 510+ registered, 110+ checked in, 37 projects (23 commerce, 14 research) |
+| [AI Hackathon Nights Hamburg: Building with Agent Harnesses][ainights-hh], AI Nights with LangChain | 4 December 2026, Hamburg | Build a deep agent on a harness, the scaffolding that lets a model plan, use tools and recover from errors | USD 6,000 in LangSmith credits; whether it ran as scheduled is not confirmed on the page |
+
+**Seen at both organisers:**
+
+- **The layer around the model is the subject.** The Hamburg night is about harnesses. One 27 November challenge
+  scores how a team governs a coding agent through a Model Context Protocol (MCP) server and pull request checks. The
+  June summit had an infrastructure track.
+- **Sponsor products are theme, tooling and prize at once.** LangSmith credits in Hamburg, a required payment stack
+  in June, and partner challenges with in-kind prizes on 27 November.
+
+**Seen at one organiser only:**
+
+- **Agentic commerce draws most entries:** 23 of 37 projects in November, 28 of 41 in early June. The June events
+  centred on payment rails; none of the four November briefs required a payment.
+- **Trust and proof for agent actions:** identity, spending limits, verifiable receipts and reputation recur in
+  tracks, partner briefs and the June winners.
+- **Judging asks for more than a demo.** Criteria include whether the agent acts without prompting, results on cases
+  the teams have not seen, and whether every cited source says what the agent claims. One challenge puts 60 of 100
+  points on the team's written explanation.
+
+**One registrant figure.** Among 27 November registrants who named a stack (235 people; registrants, not the people
+who attended), 59% built on the Claude Agent SDK, 42% on the OpenAI Agents SDK, 33% on n8n or other low-code
+tools and 32% on LangChain or LangGraph, per the [organiser's recap][aib-nov] (read 2026-12-22). This is one Berlin
+event's sign-up form, not a market share.
+
 ## Reading the signals together
 
 - A theme counts as a trend only when it shows up in more than one signal and in the corpus's own sources,
@@ -239,6 +280,9 @@ page, a lagging signal of exam demand ([certifications](../../sdlc-lcm/ai-certif
 | [O'Reilly Radar feed][oreilly-radar-feed], titles, dates and links only | Publisher feed (first-party) | 2026-12-20 |
 | [Claude text watermark][claude-watermark] | Vendor documentation | 2026-12-20 |
 | [How Claude's text watermark works][claude-watermark-news] | Vendor announcement (2026-08-14) | 2026-12-20 |
+| AI Agents Berlin: [27 November recap][aib-nov], [x402 recap][aib-x402], [season page][aib-season] | Organiser (first-party) | 2026-12-22 |
+| [AI Agents Summit 2026 hackathon][ais-hack] | Organiser (first-party) | 2026-12-22 |
+| [AI Nights Hamburg event page][ainights-hh] | Organiser (first-party) | 2026-12-22 |
 
 [kalshi-help]: https://help.kalshi.com/
 [arxiv-api]: https://info.arxiv.org/help/api/user-manual.html
@@ -265,3 +309,8 @@ page, a lagging signal of exam demand ([certifications](../../sdlc-lcm/ai-certif
 [oreilly-radar-feed]: https://www.oreilly.com/radar/feed/
 [claude-watermark]: https://platform.claude.com/docs/en/build-with-claude/text-watermark
 [claude-watermark-news]: https://www.anthropic.com/news/claude-text-watermark
+[aib-nov]: https://aiagentsberlin.xyz/agentic-hackathon
+[aib-x402]: https://aiagentsberlin.xyz/agentic-commerce-hack
+[aib-season]: https://aiagentsberlin.xyz/season-2
+[ais-hack]: https://ai-agents-summit.com/ai-agents-hackathon
+[ainights-hh]: https://ainights.ai/en/events/01-hackathon-night-hamburg/
