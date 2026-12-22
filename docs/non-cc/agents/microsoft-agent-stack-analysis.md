@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-21
+updated: 2026-12-22
 status: assess
 ---
 
@@ -262,6 +262,14 @@ Microsoft ships four ways for an agent to drive a screen, plus Cowork's local Ed
   Its MCP server, for desktop, browser and UI-inspection control of a Cloud PC, is GA since June 2026
   per Copilot Studio's What's new [studio-whats-new] (read 2026-12-21). MXC's own Windows 365 for
   Agents backend is a separate, experimental path ([MXC](../infrastructure/microsoft-mxc-analysis.md)).
+  The [product page][w365-agents-product] and [plans page][w365-agents-pricing] (read 2026-12-22) call it
+  "a distinct offering", "not a feature add-on to user-assigned Windows 365 plans". The product page
+  adds that "Agent 365 governs the agent" while Windows 365 for Agents provides the Cloud PC where the
+  work runs, and names Windows and Linux. Both pages describe hourly pay-as-you-go billing on its own
+  invoice line; the plans page adds a fixed monthly charge per always-available Cloud PC and rates by
+  geography (not repeated here). The trial offers 50 free hours, which the plans page limits to published
+  agents running autonomously, and both pages say Microsoft may end it. Neither of these two marketing
+  pages says preview or general availability, gives a date, or mentions MCP.
 - **Opal open questions:** neither Opal page names the model. Microsoft's pages disagree on the
   default website policy: the admin page says "Opal now allows access to all websites by default"
   [opal-admin], while the support page describes an admin blocklist [opal-support]. (Editorial
@@ -701,6 +709,7 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Copilot Studio — Cloud PC pool (preview)][studio-cloud-pc-pool] (updated 2026-11-14) | Pool limits, OS, billing, free tier, licences |
 | [Copilot Studio — generative orchestration][studio-orchestration] (updated 2026-11-10) | Planner behaviour that computer use depends on |
 | [Windows 365 for Agents — introduction][w365-agents-intro] (updated 2026-08-18), [Cloud PC agent pools][w365-agent-pools] (updated 2026-12-12), [docs hub][w365-agents] | Check-out/check-in model, four consumers, pool reset and provisioning policies |
+| [Windows 365 for Agents — product page][w365-agents-product], [plans and pricing][w365-agents-pricing] (undated, read 2026-12-22) | Distinct offering, governance split with Agent 365, Windows and Linux, billing model, trial terms |
 | [Foundry — Computer use tool][foundry-computer-use] | `computer-use-preview`, gated access, client-side execution |
 | [Project Opal — support][opal-support], [admin settings][opal-admin] | Frontier gate, Edge-only Cloud PC agent, default website access |
 | [Microsoft Research OPAL][msr-opal] | Unrelated 2016 NL-assistant programming project; name collision only (checked 2026-11-18) |
@@ -778,6 +787,8 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [w365-agents]: https://learn.microsoft.com/en-us/windows-365/agents/
 [w365-agents-intro]: https://learn.microsoft.com/en-us/windows-365/agents/introduction-windows-365-for-agents
 [w365-agent-pools]: https://learn.microsoft.com/en-us/windows-365/agents/cloud-pc-agent-pools
+[w365-agents-product]: https://www.microsoft.com/en-us/windows-365/agents
+[w365-agents-pricing]: https://www.microsoft.com/en-us/windows-365/agents/compare-plans-pricing
 [foundry-computer-use]: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/computer-use
 [opal-support]: https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier
 [opal-admin]: https://learn.microsoft.com/en-us/copilot/manage/opal-settings-manage
