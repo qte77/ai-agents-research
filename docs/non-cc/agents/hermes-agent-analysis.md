@@ -3,18 +3,18 @@ title: Hermes Agent Analysis
 source: https://github.com/nousresearch/hermes-agent
 purpose: Analysis of Hermes as a self-improving autonomous agent by Nous Research with multi-platform presence and skill creation.
 created: 2026-04-09
-updated: 2026-12-14
+updated: 2026-12-22
 status: assess
 ---
 
-**Details:** Open-source (MIT), active development by [Nous Research][nous] | **Version**: v1.0.3 (2026-12-12, checked 2026-12-13). Also runs on or integrates with: `cli`, `telegram`, `discord`, `slack`, `whatsapp`, `signal`, `email`, `simplex`.
+**Details:** Open-source (MIT), active development by [Nous Research][nous] | **Version**: v1.0.8 (2026-12-20, checked 2026-12-22). Also runs on or integrates with: `cli`, `telegram`, `discord`, `slack`, `whatsapp`, `signal`, `email`, `simplex`.
 
 ## What It Is
 
 Hermes is a **self-improving AI agent** by Nous Research that operates
 autonomously across multiple platforms. It features a built-in learning loop for
 autonomous skill creation, persistent user models, and cross-session conversation
-search. Largest agent project in this survey by star count (271,603 stars, `gh api` 2026-12-13).
+search. Second-largest open always-on agent by star count after OpenClaw (275,448 stars, `gh api` 2026-12-22).
 
 **Key distinction**: Unlike coding-focused agents (CC, Goose) or research agents
 (Feynman), Hermes is a **general-purpose autonomous agent** with multi-platform
@@ -68,7 +68,7 @@ Cross-platform conversation continuity — context carries across channels.
 
 > **Update (2026-06-27):** The channel roster has grown well past these seven
 > since the early v0.8.0 baseline. The current [integrations index][hermes-int] (Hermes
-> at v0.17.0 "The Reach Release", 2026-06-19; latest release now v1.0.3) lists 27+ messaging platforms —
+> at v0.17.0 "The Reach Release", 2026-06-19; latest release now v1.0.8) lists 27+ messaging platforms —
 > among them [SimpleX][simplex], Matrix, Mattermost, ntfy, and Microsoft Teams.
 > [SimpleX][simplex] is the most privacy-preserving channel of the set: a
 > decentralized messenger with **no user identifiers of any kind** and
@@ -99,22 +99,11 @@ parallel workstreams in isolated contexts.
 
 ## Always-on Teammate Agents
 
-Hermes shares a category with products that give each agent its own computer and most of: memory, routines and chat access (not every row states all three). Rows are identified first-party; all are fast-moving (checked 2026-11-26). Related coworker-style agents elsewhere in the corpus: [Rowboat](rowboat-analysis.md), [Odysseus](odysseus-analysis.md), [Databricks Genie](databricks-genie-analysis.md).
-
-| Product | Origin | Open? | Memory / notes (evidence) |
-|---|---|---|---|
-| [Grok Bot][grokbot] | xAI ("SpaceX Super Intelligence" per its [launch post][grokbot-news]) | No; included in paid plans | Out of beta; own cloud computer, routines, Slack/Teams; memory: bots "learn how your team works" (vendor page) |
-| [Muse][muse] | Meta | No; free tier, paid plans | Announced 2026-09-08; Secure VM with a separate approving "Sentinel" agent; memory the user can tell to "forget" specific things (vendor post) |
-| [Rakazo][rakazo] | elie222 | Apache-2.0, 9,853 stars | Self-hosted "alternative to Grok Bot"; memory, routines, sandboxes (Docker/E2B/Daytona) (README, `gh api` 2026-11-26) |
-| [OpenMausBot][openmaus] | milind-soni | Apache-2.0 (`enterprise/` source-available), 28,081 stars | Local-first desktop chat over your `claude`/`codex`/`grok` CLIs; per-bot thread memory; permission broker (README) |
-| [Tucano][tucano] | eduwxyz | Apache-2.0, 467 stars | Desktop team of agents over installed harnesses (incl. Hermes, Claude Code); user-approvable memory, Model Context Protocol (MCP) gateway with approvals (README) |
-| [OpenBot][openbot] | CopilotKit | MIT (memory service separately licensed), 14,535 stars; the earlier OpenFuse repo (`CopilotKit/openfuse`) says in its README that it is no longer maintained and was merged into OpenBot (read 2026-12-03) | See [AG-UI landscape](../protocols/ag-ui-protocol-landscape.md#openbot-copilotkit-governed-ai-coworker-template) (Agent-User Interaction Protocol) |
-| [OpenBot (nightly-labs)][openbot-nl] | nightly-labs | Source-available: PolyForm Noncommercial 1.0.0 (LICENSE file read 2026-12-07), so not open source and no commercial use; 15,031 stars; **a different project from the CopilotKit OpenBot above** (same name) | Local-first desktop workspace of persistent agents over installed Codex, Claude Code, Grok and other CLIs (via ACP, the Agent Client Protocol); per-agent workspaces, queues and an embedded browser; the README warns that agents run with full access and no per-action approval (README, `gh api` 2026-12-07; created 2026-08-12, about 9,000 open issues and pull requests, v0.85.0 on 2026-12-05, so treat the star count as popularity only) |
-| [Claude Duet][duet] | Anthropic | Hosted; no source release stated; out of research preview since 2026-12-10, no waitlist (announcement update note); included in Pro, Max, Ultra and Team plans on your plan's usage limits, Enterprise by private-beta request through sales; iOS, Android, Mac desktop and web; "more than 150 countries" (product page, read 2026-12-14), but not yet in the EEA, the UK or Switzerland (announcement, read 2026-12-14); research preview with a waitlist opened 2026-10-21 | Own cloud VM with browser; iOS and Android apps and claude.ai; reuses your Claude account memory, skills and connectors; morning brief; approvals before sending or paying (vendor page; [announcement][duet-news], announced 2026-10-21) |
-| [dots][dots] | OpenAI | Hosted in ChatGPT; no source release stated; first dot included in Pro and Business Premium | Announced 2026-09-29, beginning to roll out with more users planned; Enterprise users (including Edu and Healthcare) can try the beta; own cloud computer and browser; learns preferences over time (no routines stated); reached via ChatGPT apps, Slack, Teams (vendor post) |
-| [Cue][cue] | Manus | Not stated; apps for web, macOS, Windows, iOS and Android | Each agent gets its own email, phone number, wallet and computer, plus routines; chat via Apple Messages and WhatsApp; you control which actions need approval (FAQ); memory and pricing not stated (vendor page) |
-
-Hermes differs by being self-improving (skill creation) and by larger adoption than the open-source rows (271,603 stars, `gh api` 2026-12-13, v1.0.3); the rest compete on governance, approvals and bring-your-own-agent. Newer in the hosted rows: built-in agent identity (Cue: email, phone, wallet) and reuse of the user's existing account (Duet).
+Hermes belongs to the category of always-on agents with their own computer that people reach through chat.
+The products, projects, use cases, shared principles and trends are now in the
+[always-on teammate agents landscape](always-on-teammate-agents-landscape.md).
+Compared with the other open rows there, Hermes stands out for its self-improving skill loop. By stars it is
+second only to OpenClaw (275,448 against 396,620, `gh api` 2026-12-22).
 
 ## Hermes Index (leaderboard)
 
@@ -134,10 +123,10 @@ The vLLM Semantic Router README calls its v0.4 release "Hermes"; that project is
 | **Self-improvement** | Autonomous skill creation and refinement |
 | **Platforms** | CLI + 6 messaging channels |
 | **Compute** | 6 terminal backends (local → serverless) |
-| **Maturity** | Active (271,603 stars, v1.0.3; `gh api` 2026-12-13) |
+| **Maturity** | Active (275,448 stars, v1.0.8; `gh api` 2026-12-22) |
 | **License** | MIT |
 
-**Strengths**: Largest community (271,603 stars, 2026-12-13). Self-improving skill loop (compare
+**Strengths**: Large community (275,448 stars, 2026-12-22; second to OpenClaw). Self-improving skill loop (compare
 [MOSS](moss-self-evolving-agent-analysis.md) and the
 [skill-evolution landscape](../frameworks/agent-skill-evolution-research-landscape.md)). Broadest platform coverage (7 channels). 6 compute
 backends from local to serverless. MIT licensed. [Skills Hub][skills-hub] for
@@ -157,12 +146,9 @@ on multi-channel deployment but different architecture.
 
 | Source | Content |
 |---|---|
-| [Hermes Agent repo][hermes] | Self-improving autonomous agent (271,603 stars, 2026-12-13) |
+| [Hermes Agent repo][hermes] | Self-improving autonomous agent (275,448 stars, 2026-12-22) |
 | [Hermes docs][hermes-docs] | CLI, config, messaging, security, tools, skills, memory |
 | [Hermes memory docs][hermes-mem] | File sizes, snapshot injection, FTS5 session search, providers, review nudges |
-| [Grok Bot][grokbot] · [Meta Muse][muse] · [Claude Duet][duet] ([announcement][duet-news]) · [OpenAI dots][dots] · [Cue][cue] | Closed always-on agent products (vendor pages, checked 2026-11-26; Claude Duet pages re-read 2026-12-14) |
-| [Rakazo][rakazo] · [OpenMausBot][openmaus] · [Tucano][tucano] · [OpenBot][openbot] | Open-source teammate-agent projects (READMEs, `gh api` 2026-11-26) |
-| [OpenBot (nightly-labs)][openbot-nl] | Source-available desktop teammate workspace (README, LICENSE and `gh api` read 2026-12-07) |
 | [Hermes integrations index][hermes-int] | Full channel roster (27+ platforms incl. SimpleX) |
 | [SimpleX Chat repo][simplex] | Privacy-preserving messaging transport (no user identifiers; AGPLv3) — a Hermes channel |
 | [Hermes Index][hermes-index] | Leaderboard description, four suites, top-row score and cost (marked provisional), read 2026-12-03 |
@@ -176,16 +162,4 @@ on multi-channel deployment but different architecture.
 [hermes-mem]: https://hermes-agent.nousresearch.com/docs/user-guide/features/memory
 [cc-mem-doc]: ../../cc-native/context-memory/CC-memory-system-analysis.md#auto-memory-architecture
 [fw-mem]: ../frameworks/agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure
-[grokbot]: https://x.ai/bot
-[duet]: https://claude.com/product/claude-duet
-[duet-news]: https://claude.com/resources/articles/claude-duet
-[dots]: https://openai.com/index/introducing-dots/
-[cue]: https://cue.im/
-[muse]: https://about.fb.com/news/2026/09/introducing-muse
-[grokbot-news]: https://x.ai/news/introducing-grok-bot
-[rakazo]: https://github.com/elie222/rakazo
-[openmaus]: https://github.com/milind-soni/OpenMausBot
-[tucano]: https://github.com/eduwxyz/tucano
-[openbot]: https://github.com/CopilotKit/openbot
-[openbot-nl]: https://github.com/nightly-labs/openbot
 [hermes-index]: https://portal.nousresearch.com/bench
