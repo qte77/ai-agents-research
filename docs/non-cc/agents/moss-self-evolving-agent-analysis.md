@@ -75,8 +75,8 @@ not an internal CC feature.
 
 ## Cross-References
 
-- [goclaw-analysis.md](../infrastructure/goclaw-analysis.md) — GoClaw is OpenClaw's Go-based
-  successor; MOSS instead extends the original TypeScript OpenClaw with
+- [goclaw-analysis.md](../infrastructure/goclaw-analysis.md) — GoClaw is a Go rebuild of
+  OpenClaw; MOSS instead extends the original TypeScript OpenClaw with
   autonomous self-rewriting, giving two divergent evolutions of the same
   lineage.
 - [weco-aide-recursive-self-improvement-analysis.md § Meta-levels](../reference/weco-aide-recursive-self-improvement-analysis.md#meta-levels-what-is-being-optimized-added-2026-11-27) — where source-level self-rewriting sits among earlier self-referential agents (Gödel Agent, Darwin Gödel Machine, STOP) and meta-learning landmarks
