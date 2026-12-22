@@ -19,7 +19,7 @@ Standalone analyses of coding agents and orchestration tools beyond Claude Code.
 |---|---|---|---|
 | [goose-analysis.md](agents/goose-analysis.md) | Goose (AAIF; MCP co-creator, reference impl) | Yes | Yes (Apache-2.0) |
 | [feynman-analysis.md](agents/feynman-analysis.md) | Companion AI Feynman (research agent, multi-agent investigation) | Yes | Yes (MIT) |
-| [hermes-agent-analysis.md](agents/hermes-agent-analysis.md) | Nous Research Hermes (self-improving, multi-platform, 271K stars) | Yes | Yes (MIT) |
+| [hermes-agent-analysis.md](agents/hermes-agent-analysis.md) | Nous Research Hermes (self-improving, multi-platform, 275K stars) | Yes | Yes (MIT) |
 | [always-on-teammate-agents-landscape.md](agents/always-on-teammate-agents-landscape.md) | Landscape: always-on teammate agents with their own computer, reached through chat — hosted (Grok Bot, Muse, Claude Duet, dots, Cue, Devin Bots) and open (OpenClaw, Hermes, nanobot, ZeroClaw, NanoClaw and others); OpenClaw security model and advisories, use cases, principles, 2026-H2 trends | — | Mixed |
 | [rowboat-analysis.md](agents/rowboat-analysis.md) | Rowboat (AI coworker, knowledge graph from comms) | No | Yes (Apache-2.0) |
 | [github-copilot-cli-analysis.md](agents/github-copilot-cli-analysis.md) | GitHub Copilot CLI (terminal agent, same harness as Copilot coding agent) | Yes | No (proprietary) |

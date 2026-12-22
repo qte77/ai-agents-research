@@ -75,7 +75,7 @@ provides clear execution model. Anthropic prompt caching support.
 
 **Risks**: CC BY-NC 4.0 license prohibits commercial use without separate
 agreement. A Go rebuild of OpenClaw (its repo description) — migration path unclear. Smaller community
-than alternatives (3.7k stars on 2026-11-26 vs Hermes about 265K on 2026-11-20, both counts dated; see the [Hermes analysis](../agents/hermes-agent-analysis.md) for 2026-11-20 figures).
+than alternatives (3.7k stars on 2026-11-26 vs Hermes about 265K on 2026-11-20, both counts dated; see the [Hermes analysis](../agents/hermes-agent-analysis.md) for current figures).
 
 ## Cross-References
 
