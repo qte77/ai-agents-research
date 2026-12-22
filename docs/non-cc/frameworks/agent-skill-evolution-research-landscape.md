@@ -2,7 +2,7 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-12-09
+updated: 2026-12-22
 status: assess
 ---
 
@@ -151,6 +151,29 @@ that CASD beats on all four of its benchmarks, is here one of the two rewriters 
 
 Not rubric-scored: a batch-triage addition. Reassess when the code is released.
 
+## AIP — skills as typed execution graphs (added 2026-12-22)
+
+**Paper**: [arXiv:2606.04781][aip-paper] — "AIP: A Graph Representation for Learning and Governing Agent Skills"
+(Blumenfeld, Webber; v1 2026-06-03, v2 2026-09-03; CC BY-NC-ND 4.0; the abstract page lists no affiliations, read
+2026-12-22). A Neo4j webinar page ([registration page][aip-webinar], read 2026-12-22) presents the same work and names
+its speaker as a Neo4j AI research engineer. **Code**: [zach-blumenfeld/aip][aip-repo] (Apache-2.0 per its LICENSE, 146
+stars, latest release v0.9.2 of 2026-12-17; `gh api` read 2026-12-22), a personal GitHub account, not the `neo4j` or
+`neo4j-labs` organization (a repo search of `neo4j`, `neo4j-labs` and `neo4j-contrib` found no AIP repo, 2026-12-22). The
+README labels it v0.9, "still taking shape".
+
+The Agent Instruction Protocol (AIP) models a skill as a directed graph of steps, each backed by a script or a
+natural-language description, with typed input and output edges in a schema-validated YAML specification. A compiler
+meta-skill converts existing human-written skills into that form. Per the abstract (self-reported, one model, not
+independently replicated): on 27 SkillsBench tasks with Claude Sonnet, compiled skills raised mean reward from 0.60 to
+0.71 and pass rate from 53% to 67% (read 2026-12-22); the webinar page repeats the 53% to 67% figure. The repo README
+describes running a procedure through a CLI, an MCP server or a Python SDK (documented, not tested).
+
+What it adds (our reading): the research above rewrites or distills skill text, while AIP changes the skill's format
+and makes each step separately testable. Like the [simple-rewriting comparison](#simple-rewriting-versus-agentic-skill-optimizers-added-2026-12-09), it
+compares only human-curated skills with compiled ones (the HTML version, read 2026-12-22, reports no no-skill scores), so the gain is over prose skills only; its results use repo tag v0.3a3 and a separate harness repo, zach-blumenfeld/aip-skillbench (paper statement). `subject: skills`
+
+Not rubric-scored: a vendor-adjacent addition; reassess when a stable 1.0 or an independent replication appears.
+
 ## EvolveTrade — a policy agent rewrites a tool-use prompt (added 2026-12-03)
 
 **Paper**: [arXiv:2609.17632][evolvetrade] — "EvolveTrade: Experience-Driven Policy Refinement for
@@ -251,6 +274,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Jayceon-3/Adaptive-Skill-Agent][adaptive-skill-repo] | Repo metadata (2026-11-22) |
 | [CASD (arXiv:2609.26261)][casd] | Abstract page and PDF text: method, benchmark results, cost, no code link (2026-12-03) |
 | [Simple rewriting vs agentic optimizers (arXiv:2612.08318)][skillrewrite] | Abstract page and HTML: method, held-out pass rates, no-skill baseline, timings, release statement (2026-12-09) |
+| [AIP (arXiv:2606.04781)][aip-paper] · [zach-blumenfeld/aip][aip-repo] · [Neo4j webinar page][aip-webinar] | Abstract page: method, SkillsBench result, no affiliations; repo: licence, release, status, interfaces; webinar: speaker, repeated figure (2026-12-22) |
 | [EvolveTrade (arXiv:2609.17632)][evolvetrade] | Abstract page and PDF text: method, results framing, no code link (2026-12-03) |
 | [ACES (arXiv:2608.20614)][aces] | Abstract page: method, paired-trial results, repo link (2026-12-04) |
 | [NVIDIA/SkillEvaluator][skilleval] | README, LICENSE (Apache-2.0), release and stars via `gh api` (2026-12-04) |
@@ -271,6 +295,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [casd]: https://arxiv.org/abs/2609.26261
 [evolvetrade]: https://arxiv.org/abs/2609.17632
 [skillrewrite]: https://arxiv.org/abs/2612.08318
+[aip-paper]: https://arxiv.org/abs/2606.04781
+[aip-repo]: https://github.com/zach-blumenfeld/aip
+[aip-webinar]: https://go.neo4j.com/WBR-EDU-261006-Procedural-knowledge_Registration.html
 [aces]: https://arxiv.org/abs/2608.20614
 [skilleval]: https://github.com/NVIDIA/SkillEvaluator
 [efficientskill]: https://arxiv.org/abs/2611.19823
