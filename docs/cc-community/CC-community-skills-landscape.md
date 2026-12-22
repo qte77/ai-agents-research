@@ -689,7 +689,7 @@ A long-running build skill for Claude Code, Codex, Cursor, OpenCode, Pi and Grok
 
 ## RinDig/icm-architect (Interpretable Context Methodology)
 
-**Repo**: [RinDig/icm-architect][icmarch] | **Stars**: 12,358 (`gh api` read 2026-12-14) | **License**: MIT (LICENSE via `gh api` 2026-12-14) | **Version**: no releases or tags; last push 2026-10-24
+**Repo**: [RinDig/icm-architect][icmarch] | **Stars**: 14,735 (`gh api` read 2026-12-22) | **License**: MIT (LICENSE via `gh api` 2026-12-22) | **Version**: no releases or tags; no push since 2026-10-24 (checked 2026-12-22)
 
 An Agent Skills `SKILL.md` that designs a process into a folder workspace, or restructures an existing folder into one. ICM, as its README defines it, is the Interpretable Context Methodology: numbered folders carry sequencing, folder hierarchy carries context scope and plain markdown files carry state, so one agent reading the right files does the work a multi-agent framework would. The README names the paper [arXiv 2603.16021][icmpaper] (Van Clief and McDermott, v2 of 2026-03-18; abstract page and HTML read 2026-12-14). Its title and HTML body call the method Interpretable Context Methodology, while the abstract still calls it Model Workspace Protocol (MWP); the abstract describes it as filesystem-structured orchestration for sequential, human-reviewed workflows. The skill has two modes (build, restructure), builds workspaces with `AGENTS.md` as the entry file, ends every step in a check (person, script or small model) and validates with a "walk test" in which an agent with no memory must orient from the files alone. The README lists install paths for Codex, Gemini CLI, Hermes Agent, Claude Code and Cursor; we did not run it. Evidence level: documented design, vendor-described benefit; the paper's abstract reports no measured comparison, and we did not assess the paper body's implementations or find any independent user. Passes the pruning rule on stars (above the 1,000-star bar), liveness and a usable artifact; the star count shows popularity, not adoption. Our reading: it is a skill-shaped version of the file-as-state pattern, relevant to this repo's own plan-and-notes conventions.
 
@@ -849,6 +849,32 @@ guidance as Agent Skills for any client and as a Claude Code plugin at the same 
 gives no measured uplift, unlike modern-web-guidance. The Agentforce side is in
 [salesforce-agentforce-analysis.md](../non-cc/agents/salesforce-agentforce-analysis.md#agent-script-and-agentforce-dx).
 
+## Domain skills: legal
+
+Anthropic's own legal plugins ([claude-for-legal and the knowledge-work Legal plugin](../cc-native/plugins-ecosystem/CC-office-document-skills.md#claude-for-legal-anthropic))
+are covered in the cc-native doc. The community pack below adapts claude-for-legal to German law.
+
+### Klotzkette/claude-fuer-deutsches-recht (German law)
+
+**Repo**: [Klotzkette/claude-fuer-deutsches-recht][kk-recht] | **Stars**: 2,074 (`gh api` read 2026-12-22) | **License**: the root LICENSE is Apache-2.0; the NOTICE file dual-licenses the repo's own contributions as `Apache-2.0 OR MIT`, while adopted material keeps its source's licence | **Version**: per-plugin release tags; last push 2026-12-22
+
+A Claude Code plugin marketplace (`klotzkette-german-legal-skills`) for German legal practice, run from a
+personal account since 2026-05-18. Its NOTICE says it is inspired by and adapted from Anthropic's
+claude-for-legal. The README's own count is 316 plugins and 3,214 skills (we did not recount), covering
+employment, corporate and mergers and acquisitions, insolvency, tenancy, tax, criminal, intellectual property,
+data protection, the European Union AI Act, the NIS2 cybersecurity directive and the professional rules for lawyers and notaries, with a few US packs. Each plugin also ships as a ZIP for
+Claude Cowork, and the README describes importing the repository as a ChatGPT workspace marketplace. The
+README calls the collection a technical experiment that gives no legal advice: users must check law, facts,
+deadlines and sources against the originals, and clearing real client material is their responsibility
+(README read 2026-12-22). Of four contributors, one account made almost all commits (`gh api` 2026-12-22).
+
+**Other jurisdictions (searched 2026-12-22):** two packs for Chinese law and one for Swiss law exist but fall
+below the [pruning bar](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter);
+they are listed under [Not included](#not-included) with their reassess triggers.
+
+A GitHub search on 2026-12-22 found no UK, French, Austrian or EU-wide legal skill pack with more than a
+few stars; some queries hit the search rate limit, so this is not proof of absence.
+
 ## Engineering-discipline skills
 
 Two skill sets that encode how an agent should work rather than what it should build. Read 2026-12-04.
@@ -921,6 +947,11 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | coleam00/skills | 777 stars; its README states no measured benefit and names no independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/coleam00/skills> |
 | stevesolun/ctx | 593 stars; its benchmark folder documents a protocol, not a published result, and says controlled fixtures do not measure recommendation relevance; no named independent users (`gh api` 2026-11-21). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/stevesolun/ctx> |
 | Interface Craft (Josh Puckett; interfacecraft.dev) | (criterion 1) Paid design library with skill files among 40+ items; the site said (read 2026-12-14) it is closed for renovation and reopens January 2027, with a waitlist and 3 free lessons; no public repo of the library's files found on GitHub (the author's separate MIT `joshpuckett/skills` repo had 9 stars, `gh api` 2026-12-14). Reassess: the library reopens or ships a public skills repo with a licence | 2026-12-14 | <https://www.interfacecraft.dev/> |
+| evolsb/claude-legal-skill (contract-review skill) | 538 stars, MIT, last push 2026-07-23; no measured benefit or named independent users found in its README (`gh api` 2026-12-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-22 | <https://github.com/evolsb/claude-legal-skill> |
+| zubair-trabzada/ai-legal-claude (legal skills and agents) | 1,923 stars but no LICENSE file (the license API returns 404, so no reuse rights are granted and there is no usable artifact); last push 2026-03-27 (`gh api` 2026-12-22). Reassess: a licence | 2026-12-22 | <https://github.com/zubair-trabzada/ai-legal-claude> |
+| CSlawyer1985/claude-for-legal-ZH (Chinese-law fork of claude-for-legal) | 974 stars, Apache-2.0; last push 2026-09-28 (`gh api` 2026-12-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-22 | <https://github.com/CSlawyer1985/claude-for-legal-ZH> |
+| zhou210712/claude-for-legal-ZH (Chinese-law work layer) | 262 stars, Apache-2.0; created and last pushed 2026-05-15 (`gh api` 2026-12-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-22 | <https://github.com/zhou210712/claude-for-legal-ZH> |
+| fedec65/bettercallclaude (Swiss legal work) | 54 stars, AGPL-3.0; last push 2026-12-21 (`gh api` 2026-12-22). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-22 | <https://github.com/fedec65/bettercallclaude> |
 | Ratchet (itsthecsguy; Rust linter that turns `CLAUDE.md`, `AGENTS.md` and `SKILL.md` rules into checks) | Criterion 3: 480 stars, MIT, created 2026-11-28, latest release v0.2.0 on 2026-12-08 (`gh api` 2026-12-08); the README's ~1.8 ms enforcement time is self-reported and it names no independent users. Reassess: 1,000 stars, a named independent user, or an independent measured benefit | 2026-12-08 | <https://github.com/itsthecsguy/ratchet> |
 
 ## Sources
@@ -959,6 +990,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
 | [scottduncanai/pid-to-knowledge-graph][pidkg-repo] | P&ID-to-knowledge-graph Claude skill (431 stars, MIT, created and last pushed 2026-11-08; `gh api` checked 2026-11-26) |
 | [BBuf/AI-Infra-Auto-Driven-SKILLS][bbuf-skills] | LLM-serving performance skills and evidence rules (1,224 stars, no licence, read 2026-12-08) |
+| [Klotzkette/claude-fuer-deutsches-recht][kk-recht] and the packs in Not included | Legal skill packs: README, NOTICE, LICENSE files and `gh api` stars, dates and contributors (read 2026-12-22) |
 
 [agent-skills]: https://github.com/addyosmani/agent-skills
 [gstack]: https://github.com/garrytan/gstack
@@ -1029,3 +1061,4 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [dryer]: https://github.com/unclebob/dryer
 [mutator]: https://github.com/unclebob/mutator
 [sf-skills]: https://github.com/forcedotcom/sf-skills
+[kk-recht]: https://github.com/Klotzkette/claude-fuer-deutsches-recht

@@ -2,7 +2,7 @@
 title: Office Document Skills & MCP Servers
 purpose: Ecosystem analysis of document generation/manipulation capabilities — Anthropic official skills, knowledge-work plugins, community skills, and MCP servers for docx, xlsx, pptx, and pdf.
 created: 2026-03-26
-updated: 2026-12-03
+updated: 2026-12-22
 status: research
 ---
 
@@ -60,7 +60,9 @@ These are the production skills powering Claude.ai, Cowork, and the Skills API. 
 
 ### claude-for-legal (Anthropic)
 
-[anthropics/claude-for-legal][legal] (Apache-2.0 per its LICENSE; 10,157 stars, last push 2026-11-30, read 2026-12-03) is a separate Anthropic marketplace, "A suite of plugins for legal workflows". Its `marketplace.json` lists 13 plugins: one per practice area (commercial, privacy, product, corporate, employment, regulatory, AI governance, litigation, IP), plus `law-student`, `legal-clinic`, `legal-builder-hub` and `cocounsel-legal`. `commercial-legal` alone has 12 skills, among them NDA review, SaaS MSA review, vendor-agreement review, amendment history, renewal tracking and an escalation flagger. The Legal plugin in the table above covers the same domain in a single plugin.
+[anthropics/claude-for-legal][legal] (Apache-2.0 per its LICENSE; 10,300 stars, last push 2026-12-16, read 2026-12-22) is a separate Anthropic marketplace, "A suite of plugins for legal workflows". Its `marketplace.json` lists 13 plugins: one per practice area (commercial, privacy, product, corporate, employment, regulatory, AI governance, litigation, IP), plus `law-student`, `legal-clinic`, `legal-builder-hub` and `cocounsel-legal`. `commercial-legal` alone has 12 skills, among them NDA review, SaaS MSA review, vendor-agreement review, amendment history, renewal tracking and an escalation flagger. The Legal plugin in the table above covers the same domain in a single plugin.
+
+A German-law community adaptation, Klotzkette/claude-fuer-deutsches-recht, and smaller ports for other jurisdictions are tracked in [CC-community-skills-landscape.md § Domain skills: legal](../../cc-community/CC-community-skills-landscape.md#domain-skills-legal).
 
 ## Adjacent: Claude Motion and Dashboards (claude.ai, beta)
 

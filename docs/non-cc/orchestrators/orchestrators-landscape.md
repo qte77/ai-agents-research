@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-18
+updated: 2026-12-22
 status: assess
 ---
 
@@ -109,7 +109,9 @@ learned weights). All numbers below are the authors' own, from one run, and we d
 - **What they built.** The report says it open-sources two tools: Legion, a harness-agnostic framework to spawn
   agents from local compute to distributed clusters, and Msgboard, a message board with channels, threads, direct
   messages and shared documents. An Opus 5.5 agent drove Legion and monitored the swarm around the clock. Each agent
-  kept one session in the Pi harness for the whole run. We did not read the Legion or Msgboard repositories.
+  kept one session in the Pi harness for the whole run. We did not read the Msgboard repository; the
+  [Legion repository][hf-legion] had 177 stars and no LICENSE file when we checked (`gh api`, 2026-12-22), so
+  it grants no reuse rights yet.
 - **How the work was split.** One shared goal prompt, a style guide with example conversations as the definition of
   "good", and ten "lanes" (understanding, answers, routing, safety and others), each with its own board channel,
   with 2 to 4 agents forming teams inside a lane. A PR merged only after another agent approved it and only if it
@@ -139,6 +141,30 @@ learned weights). All numbers below are the authors' own, from one run, and we d
 This report fits the [failure-mode evidence](#multi-agent-failure-modes) above as an engineering case study, and the
 review-swap incident echoes the [silent-failure taxonomy][silent]. It is a single run with a self-built benchmark and
 a self-chosen judge model, so treat the scale numbers as indicative.
+
+### SmolSwarm-9B: training small models to work as a team (added 2026-12-22)
+
+The same Hugging Face team followed up with [SmolSwarm][hf-smolswarm-blog] (blog published 2026-12-17). Instead of
+adding agents, they fine-tuned the agents to cooperate. The [smol-swarm recipe repo][hf-smolswarm-repo] (Apache-2.0
+per its README and LICENSE; 51 stars, created 2026-12-14, no releases; `gh api` 2026-12-22) has three steps: Legion
+runs the base model as a swarm and collects traces, the filtered collaborative traces fine-tune the same base model
+(supervised fine-tuning, a form of self-distillation), and the base and trained checkpoints are then compared as a
+team, as independent agents and as serial agents.
+
+- **The model.** [SmolSwarm-9B][hf-smolswarm-model] (Apache-2.0 per its model card) is Qwen3.5-9B fine-tuned on
+  4,119 filtered transcripts from four-agent teams, for 3 epochs.
+- **Headline claim.** On AoPS (Art of Problem Solving) Bench (400 held-out competition maths problems), four SmolSwarm-9B agents scored
+  76.0% against 74.6% for sixteen base-model agents, with a 4.8x reduction in output tokens, per the blog.
+- **Card table (Team@4, base vs trained).** AoPS 67.7% vs 76.0%; SmallMath (600 problems not used in training)
+  80.5% vs 85.2%. With a token-matched serial single agent the gap closes on AoPS (65.5% vs 65.0%) and is small
+  on SmallMath (78.8% vs 80.3%), so most of the gain shows up when the agents work as a team.
+- **Caveats.** Maths only, and not reproduced by us. AoPS-400 is the authors' own held-out split; SmallMath derives
+  from MathArena data under CC-BY-NC-SA-4.0, so it is not free for commercial reuse. The blog gives 69.8% for the
+  base team on AoPS where the card gives 67.7%. The training compute agrees across sources: the blog's one B300
+  for about 13 hours and the README's eight H200s for 2 to 3 hours both come to about 13 B300 GPU-hours.
+
+Read against PyBot: PyBot scaled out with more agents and Git controls, while SmolSwarm claims part of that gain
+can be trained into fewer, cheaper agents.
 
 ## CAMEL framework paper
 
@@ -238,6 +264,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Scaling Inference-Time Compute with Teams of Coding Agents][teams-2610] | Team compute allocation on ProgramBench |
 | [Recursive Collective Intelligence][rci-2611] | Equal-budget ladder (single agent, majority vote, pass@n), fact forwarding, hubs, label-free generations (read 2026-11-29) |
 | [Scaling Swarms to Thousands of Agents][hf-swarms] | Hugging Face PyBot field report: 1,000-agent run, scaling and Git lessons (read 2026-11-27) |
+| [SmolSwarm blog][hf-smolswarm-blog] · [smol-swarm][hf-smolswarm-repo] · [SmolSwarm-9B card][hf-smolswarm-model] · [Legion][hf-legion] | Recipe, training data size, benchmark table, hardware; repo licence, stars and dates via `gh api` (read 2026-12-22) |
 | [stablyai/orca][orca-gh] | README features, LICENSE, `gh api` stars, forks, release, read 2026-12-04 |
 | [OrchestratorInc/agent-orchestrator][oinc] | README description, license, stars and latest release, read 2026-12-03 |
 
@@ -269,5 +296,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [teams-2610]: https://arxiv.org/abs/2610.17471
 [rci-2611]: https://arxiv.org/abs/2611.32606
 [hf-swarms]: https://huggingfaceswarms-scaling-swarms.hf.space/
+[hf-smolswarm-blog]: https://huggingface.co/blog/smolswarm
+[hf-smolswarm-repo]: https://github.com/huggingface/smol-swarm
+[hf-smolswarm-model]: https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B
+[hf-legion]: https://github.com/huggingface/legion
 [oinc]: https://github.com/OrchestratorInc/agent-orchestrator
 [orca-gh]: https://github.com/stablyai/orca
