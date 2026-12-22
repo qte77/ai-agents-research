@@ -158,10 +158,10 @@ team, as independent agents and as serial agents.
 - **Card table (Team@4, base vs trained).** AoPS 67.7% vs 76.0%; SmallMath (600 problems not used in training)
   80.5% vs 85.2%. With a token-matched serial single agent the gap closes on AoPS (65.5% vs 65.0%) and is small
   on SmallMath (78.8% vs 80.3%), so most of the gain shows up when the agents work as a team.
-- **Caveats.** Maths only, on the authors' own benchmark sets, and not reproduced by us. The sources disagree on
-  details: the blog gives 69.8% for the base team on AoPS where the card gives 67.7%, and the blog lists one B300
-  GPU for about 13 hours while the README's default job uses eight H200s for 2 to 3 hours (about 13 B300
-  GPU-hours). SmallMath derives from MathArena data under CC-BY-NC-SA-4.0, so it is not free for commercial reuse.
+- **Caveats.** Maths only, and not reproduced by us. AoPS-400 is the authors' own held-out split; SmallMath derives
+  from MathArena data under CC-BY-NC-SA-4.0, so it is not free for commercial reuse. The blog gives 69.8% for the
+  base team on AoPS where the card gives 67.7%. The training compute agrees across sources: the blog's one B300
+  for about 13 hours and the README's eight H200s for 2 to 3 hours both come to about 13 B300 GPU-hours.
 
 Read against PyBot: PyBot scaled out with more agents and Git controls, while SmolSwarm claims part of that gain
 can be trained into fewer, cheaper agents.

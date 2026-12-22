@@ -689,7 +689,7 @@ A long-running build skill for Claude Code, Codex, Cursor, OpenCode, Pi and Grok
 
 ## RinDig/icm-architect (Interpretable Context Methodology)
 
-**Repo**: [RinDig/icm-architect][icmarch] | **Stars**: 14,704 (`gh api` read 2026-12-22) | **License**: MIT (LICENSE via `gh api` 2026-12-22) | **Version**: no releases or tags; no push since 2026-10-24 (checked 2026-12-22)
+**Repo**: [RinDig/icm-architect][icmarch] | **Stars**: 14,735 (`gh api` read 2026-12-22) | **License**: MIT (LICENSE via `gh api` 2026-12-22) | **Version**: no releases or tags; no push since 2026-10-24 (checked 2026-12-22)
 
 An Agent Skills `SKILL.md` that designs a process into a folder workspace, or restructures an existing folder into one. ICM, as its README defines it, is the Interpretable Context Methodology: numbered folders carry sequencing, folder hierarchy carries context scope and plain markdown files carry state, so one agent reading the right files does the work a multi-agent framework would. The README names the paper [arXiv 2603.16021][icmpaper] (Van Clief and McDermott, v2 of 2026-03-18; abstract page and HTML read 2026-12-14). Its title and HTML body call the method Interpretable Context Methodology, while the abstract still calls it Model Workspace Protocol (MWP); the abstract describes it as filesystem-structured orchestration for sequential, human-reviewed workflows. The skill has two modes (build, restructure), builds workspaces with `AGENTS.md` as the entry file, ends every step in a check (person, script or small model) and validates with a "walk test" in which an agent with no memory must orient from the files alone. The README lists install paths for Codex, Gemini CLI, Hermes Agent, Claude Code and Cursor; we did not run it. Evidence level: documented design, vendor-described benefit; the paper's abstract reports no measured comparison, and we did not assess the paper body's implementations or find any independent user. Passes the pruning rule on stars (above the 1,000-star bar), liveness and a usable artifact; the star count shows popularity, not adoption. Our reading: it is a skill-shaped version of the file-as-state pattern, relevant to this repo's own plan-and-notes conventions.
 
@@ -872,7 +872,8 @@ deadlines and sources against the originals, and clearing real client material i
 
 | Repo | Jurisdiction | Licence | Stars | Note |
 |---|---|---|---|---|
-| [zhou210712/claude-for-legal-ZH][legal-zh] | China | Apache-2.0 | 262 | Chinese-law adaptation of claude-for-legal; created and last pushed 2026-05-15 |
+| [CSlawyer1985/claude-for-legal-ZH][legal-zh-orig] | China | Apache-2.0 | 974 | GitHub fork of claude-for-legal adapted to Chinese legal practice; created 2026-05-13, last push 2026-09-28 |
+| [zhou210712/claude-for-legal-ZH][legal-zh] | China | Apache-2.0 | 262 | Chinese-law work layer; its README links the 974-star repo above; created and last pushed 2026-05-15 |
 | [fedec65/bettercallclaude][bettercall] | Switzerland | AGPL-3.0 | 54 | Plugin for Swiss legal work; last push 2026-12-21 |
 
 A GitHub search on 2026-12-22 found no UK, French, Austrian or EU-wide legal skill pack with more than a
@@ -990,7 +991,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
 | [scottduncanai/pid-to-knowledge-graph][pidkg-repo] | P&ID-to-knowledge-graph Claude skill (431 stars, MIT, created and last pushed 2026-11-08; `gh api` checked 2026-11-26) |
 | [BBuf/AI-Infra-Auto-Driven-SKILLS][bbuf-skills] | LLM-serving performance skills and evidence rules (1,224 stars, no licence, read 2026-12-08) |
-| [Klotzkette/claude-fuer-deutsches-recht][kk-recht] · [claude-for-legal-ZH][legal-zh] · [bettercallclaude][bettercall] | Legal skill packs: README, NOTICE, LICENSE files and `gh api` stars, dates and contributors (read 2026-12-22) |
+| [Klotzkette/claude-fuer-deutsches-recht][kk-recht] · [claude-for-legal-ZH][legal-zh-orig] and [zhou210712's version][legal-zh] · [bettercallclaude][bettercall] | Legal skill packs: README, NOTICE, LICENSE files and `gh api` stars, dates and contributors (read 2026-12-22) |
 
 [agent-skills]: https://github.com/addyosmani/agent-skills
 [gstack]: https://github.com/garrytan/gstack
@@ -1063,4 +1064,5 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [sf-skills]: https://github.com/forcedotcom/sf-skills
 [kk-recht]: https://github.com/Klotzkette/claude-fuer-deutsches-recht
 [legal-zh]: https://github.com/zhou210712/claude-for-legal-ZH
+[legal-zh-orig]: https://github.com/CSlawyer1985/claude-for-legal-ZH
 [bettercall]: https://github.com/fedec65/bettercallclaude

@@ -100,8 +100,9 @@ is justified by a rule about behaviour rather than by one failed trace; a memory
 from. Per the paper's own tables, RHE beat the initial harness on all six model and benchmark pairs, for example
 SWE-bench Verified with GPT-5 61.4% to 68.7% and AppWorld with GLM-5 75.0% to 92.2% (backbones GPT-5, GLM-5 and
 MiniMax-M2.5; baselines include AHE, ReasoningBank and ACE). Rubrics learned on SWE-bench Verified carried over to
-AppWorld, but only a selected few helped: six hand-picked rubrics raised MiniMax-M2.5 from 63.6% to 64.4%, while
-importing all 40 lowered it to 61.8%. No code link or release statement appears on the abstract page, the full
+AppWorld, but only a selected few helped: six rubrics the authors picked by hand against criteria fixed in advance raised MiniMax-M2.5 from 63.6% to 64.4% (eight picked by an LLM judge gave 64.1%), while
+importing all 40 lowered it to 61.8%. Each figure is a mean of three runs, which the authors say does not
+establish statistical significance. No code link or release statement appears on the abstract page, the full
 HTML version or the Hugging Face papers page, and a GitHub search found none (checked 2026-12-22); the numbers are
 the authors' own and unreproduced.
 
