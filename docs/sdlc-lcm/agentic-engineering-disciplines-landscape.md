@@ -654,7 +654,7 @@ catalogue (Spain) and did not check Dutch publishers.
 | [cobusgreyling/loop-engineering][loop-eng] | Concrete loop-engineering reference — production patterns, readiness/scaffold/cost CLIs, CC/Grok/Codex starter kits |
 | [GitHub Spec-Kit][spec-kit] · [OpenSpec][openspec] · [BMAD-METHOD][bmad] · [Kiro specs][kiro] | SDD frameworks |
 | [qte77/open-agentic-coding-harness][oach] | Reference implementation (sibling repo) |
-| [qte77 operating model][qte77-opmodel] · [STATUS.md][qte77-status] · [polyforge-orchestrator][polyforge] · [office-forge-orchestrator][office-forge] | Estate engineering: our own steering model and its dev/office loops; goals still empty (read 2026-11-29) |
+| [qte77 operating model][qte77-opmodel] · [STATUS.md][qte77-status] · [polyforge-orchestrator][polyforge] · [office-forge-orchestrator][office-forge] | Estate engineering: our own steering model and its dev/office loops; goals still empty (read 2026-12-23) |
 | [MindStudio, loop of loops][mindstudio-lol] · [TrueFoundry, loop engineering fleet][truefoundry-fleet] | Nearest outside framings of many loops run together (vendor blogs, read 2026-11-29) |
 | [SEBoK, Systems of Systems][sebok-sos] · [ISO/IEC/IEEE 21839][iso-21839] · [21840][iso-21840] · [21841][iso-21841] | System-of-systems definition, Maier's two distinguishing characteristics, the four SoS types and the standards, for the system-of-estates level (read 2026-11-30) |
 | [AvePoint, AI agent management][avepoint-estate] · [Microsoft Agent 365][ms-agent365] · [Spotify, Honk part 1][spotify-honk] · [Rezolve, agent estate][rezolve-estate] · [qte77/qte77#109][qte77-109] | Prior art for "agent estate", the agent control plane and fleet-wide agent changes across repos (vendor and engineering blogs, read 2026-11-30) |

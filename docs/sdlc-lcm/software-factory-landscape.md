@@ -300,14 +300,14 @@ qte77 repo set, our own and public (read 2026-12-23). The mapping onto this page
 
 | Factory part (this page) | Across many repos | qte77 mechanism | Evidence |
 |---|---|---|---|
-| Pinned skills and packages (Meppiel's contract) | Distributed as versioned plugins, not copied by hand | A [plugin marketplace][ccp-market] with a version per local plugin; a [check][ccp-vercheck] fails a PR that changes a plugin without a version change | Check's latest runs passed (2026-12-18) |
-| Verification | One CI definition, called by each repo | [Reusable workflows][qte-gh] that callers pin to a commit, such as [the plugin repo's lint caller][ccp-lint] | Caller's latest runs passed (2026-12-18) |
-| One gate at merge | Rulesets and a written standard | qte77 is a personal account, so the rulesets read are set per repo ([this repo's][aar-rules], [the plugin repo's][ccp-rules]); [estate standards][qte-standards] describe the target, not the state | Rulesets active; standard documented |
-| Intake and work orders | One prompt or goal fanned out to several repos | The orchestrators and goal file under [estate engineering](agentic-engineering-disciplines-landscape.md#above-the-loop-estate-engineering-our-extension) | Scripts at HEAD, run not observed; goals dormant |
-| Measurement | A status view across repos | [`estate-status.sh`][qte-status-sh], a read-only sweep of PRs, issues, alerts and CI | Script read, not run |
-| Feedback | Learnings leave the repo they came from | A weekly [aggregator][aar-learn] mirrors `AGENT_LEARNINGS.md` files into this repo by pull request; a [digest](../learnings/cross-repo-digest.md) is distilled by hand | Latest runs passed (2026-12-21) |
+| Context layer (freeCodeCamp), pinned skills (Meppiel) | Distributed as versioned plugins, not copied by hand | A [plugin marketplace][ccp-market] with a version per local plugin; a [check][ccp-vercheck] fails a PR that changes a plugin without a version change | Check's latest runs passed (2026-12-18) |
+| Verification stage (Augment) | One CI definition, called by each repo | [Reusable workflows][qte-gh] that callers pin to a commit, such as [the plugin repo's lint caller][ccp-lint] | Caller's latest runs passed (2026-12-18) |
+| One gate at merge (Meppiel) | Rulesets and a written standard | qte77 is a personal account, so the rulesets read are set per repo ([this repo's][aar-rules], [the plugin repo's][ccp-rules]); [estate standards][qte-standards] describe the target, not the state | Rulesets active; standard documented |
+| Intake stage (Augment) | One prompt or goal fanned out to several repos | The orchestrators and goal file under [estate engineering](agentic-engineering-disciplines-landscape.md#above-the-loop-estate-engineering-our-extension) | Scripts at HEAD, run not observed; goals dormant |
+| Status across repos (our addition) | A status view across repos | [`estate-status.sh`][qte-status-sh], a read-only sweep of PRs, issues, alerts and CI | Script read, not run |
+| Learnings flow (our addition) | Learnings leave the repo they came from | A weekly [aggregator][aar-learn] mirrors `AGENT_LEARNINGS.md` files into this repo by pull request; a [digest](../learnings/cross-repo-digest.md) is distilled by hand | Latest runs passed (2026-12-21) |
 
-**Drift is the part a single-repo factory does not have.** Seen on 2026-12-23:
+**Drift between repos is what a one-repo factory does not have** (our reading). Seen on 2026-12-23:
 
 - **Workflow pins differ.** The plugin repo's lint caller pins the v0.1.4 commit; [polyfetch-scrape's][pf-lint] pins a
   commit dated 2026-04-27; this repo's [lint workflow][aar-lint] runs its own jobs.
@@ -319,7 +319,8 @@ qte77 repo set, our own and public (read 2026-12-23). The mapping onto this page
 
 So across a repo set the "factory version" is a set of pins, and it can differ per repo (our reading).
 
-**Outside comparators.** Spotify's Fleet Management applies code changes across all its repositories (cited under
+**Outside comparators.** Spotify calls Fleet Management a framework for applying code transformations across all of
+its repositories (cited under
 [estate engineering](agentic-engineering-disciplines-landscape.md#above-the-loop-estate-engineering-our-extension)). A
 single-author preprint ([Zhang, arXiv 2611.38501v1][zhang-sf], abstract page read 2026-12-23) reports a factory carrying
 written rules across 6 repositories: 104 rules, 123 ported copies, no recorded recurrence of a ported rule in its new
