@@ -53,8 +53,8 @@ The person and the agent work on the same thing at the same time.
 - **Gemini intelligent eyewear** (Google, Samsung, Gentle Monster, Warby Parker; shipped, read 2026-12-23).
   Glasses with cameras, microphones and open-ear speakers (the I/O post calls these audio glasses) on sale in the
   US and Korea from December 2026, with translation, directions and Google app
-  tasks by voice; a dictated reply to an urgent text is confirmed before sending ([Google][google-eyewear];
-  [Samsung][samsung-eyewear]). Background multi-step tasks with a final user confirmation, and display glasses,
+  tasks by voice; a dictated reply to an urgent text is confirmed before sending ([Google][google-eyewear]).
+  Background multi-step tasks with a final user confirmation, and display glasses,
   were announced at Google I/O 2026 and were not found on the launch page ([I/O post][google-io]). Why it
   matters: confirmation by voice, without a screen.
 - **Be My AI** (Be My Eyes; shipped, read 2026-12-23). AI visual descriptions for blind and low-vision users
@@ -166,7 +166,6 @@ Our own working rules, drawn only partly from the entries above.
 | [Meta Ray-Ban Display launch][meta-display] | Glasses, wristband, US sale date |
 | [Meta Connect 2026][meta-connect] | Muse on glasses announcement, new countries |
 | [Google eyewear launch][google-eyewear] | Features, confirmation before sending, markets |
-| [Samsung eyewear release][samsung-eyewear] | December 2026 availability and partners |
 | [Android XR at I/O 2026][google-io] | Announced display glasses and background tasks |
 | [Apple accessibility announcement][apple-a11y] | VoiceOver, Voice Control, wheelchair control |
 | [Be My AI][be-my-ai] | AI descriptions with volunteer fallback |
@@ -180,7 +179,7 @@ Our own working rules, drawn only partly from the entries above.
 | [Synchron news][synchron-news] | Release headlines |
 | [NCT05035823][nct-command] · [NCT07543367][nct-intent] · [NCT07446114][nct-syn-ca] | Synchron study records |
 | [FDA K242618][fda-k242618] | Precision 510(k) decision |
-| [Precision release][precision-release] | Scope of the clearance |
+| [Precision release][precision-release] | Scope of the clearance (company release, BioSpace copy) |
 | [Precision Neuroscience][precision] | Company figures |
 | [Paradromics IDE][par-ide] · [first implant][par-first] · [expansion][par-nation] · [speech][par-speech] | Study milestones |
 | [NCT07357428][nct-par] | Connect-One record |
@@ -198,7 +197,6 @@ Our own working rules, drawn only partly from the entries above.
 [meta-display]: https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/
 [meta-connect]: https://about.fb.com/news/2026/09/the-biggest-news-from-connect-2026/
 [google-eyewear]: https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/
-[samsung-eyewear]: https://news.samsung.com/us/samsung-announces-u-s-release-intelligent-eyewear-bringing-smart-way-world/
 [google-io]: https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026/
 [apple-a11y]: https://www.apple.com/newsroom/2026/05/apple-unveils-new-accessibility-features-and-updates-with-apple-intelligence/
 [be-my-ai]: https://www.bemyeyes.com/bme-ai/
@@ -214,7 +212,7 @@ Our own working rules, drawn only partly from the entries above.
 [nct-intent]: https://clinicaltrials.gov/study/NCT07543367
 [nct-syn-ca]: https://clinicaltrials.gov/study/NCT07446114
 [fda-k242618]: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K242618
-[precision-release]: https://www.globenewswire.com/news-release/2025/04/17/3063418/0/en/Precision-Neuroscience-Receives-FDA-Clearance-for-High-Resolution-Cortical-Electrode-Array.html
+[precision-release]: https://www.biospace.com/press-releases/precision-neuroscience-receives-fda-clearance-for-high-resolution-cortical-electrode-array
 [precision]: https://precisionneuro.io/
 [par-ide]: https://paradromics.com/news/paradromics-receives-fda-approval-for-the-connect-one-clinical-study-with-the-connexus-brain-computer-interface/
 [par-first]: https://paradromics.com/news/paradromics-completes-first-human-brain-computer-interface-bci-implantation/
