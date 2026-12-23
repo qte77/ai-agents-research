@@ -2,7 +2,7 @@
 title: AG-UI / A2UI / OpenGenerativeUI Landscape
 purpose: Disambiguates the agent-interoperability Protocol Triangle (AG-UI/A2UI frontend, A2A agent-to-agent, MCP model-to-tools) plus the AGNTCY stack, and tracks 2026 ecosystem adoption.
 created: 2026-04-24
-updated: 2026-12-08
+updated: 2026-12-23
 status: research
 ---
 
@@ -30,15 +30,15 @@ Core primitives ([spec][a2a-spec]):
 - **Agent Card** — JSON discovery doc at `/.well-known/agent-card.json` (renamed from `agent.json` in v0.3.0): name, service URL, capabilities (streaming, push), auth schemes (Bearer / OAuth2 / mTLS / OIDC), skills; digitally signable.
 - **Task** — stateful unit of work with a lifecycle (`submitted → working → input-required / auth-required → completed / failed / canceled / rejected`).
 - **Message / Artifact / Part** — conversational turns, generated outputs, and the content container (text, bytes, URLs, structured JSON).
-- **Transport** — JSON-RPC 2.0 over HTTP(S); SSE for streaming; gRPC for high-throughput. v1.0.0 modernized auth to OAuth 2.0 (PKCE / device code).
+- **Transport** — JSON-RPC 2.0 over HTTP(S); SSE for streaming; gRPC and HTTP+JSON (REST) bindings ([agent transports](agent-transports-ipc-landscape.md)). v1.0.0 modernized auth to OAuth 2.0 (PKCE / device code).
 
 Complementary to MCP, not competing: "encapsulating an agent as a simple [tool] is fundamentally limiting" ([spec][a2a-spec]) — MCP is agent↔tools, A2A is agent↔agent.
 
-**Status, re-checked 2026-10-24:**
+**Status, re-checked 2026-12-23:**
 
 - **Release:** `v1.0.1` (published 2026-05-28) is still the latest GitHub release; its notes include
-  "prefer `application/a2a+json` in HTTP binding" ([releases][a2a-releases]). The spec site still shows
-  "**Latest Released Version** `1.0.0`" ([spec][a2a-spec]).
+  "prefer `application/a2a+json` in HTTP binding" ([releases][a2a-releases], read 2026-12-23). The spec site still shows
+  "**Latest Released Version** `1.0.0`" ([spec][a2a-spec], read 2026-12-23).
 - **Governance:** A2A was "accepted as a Growth Stage project at the Agentic AI Foundation (AAIF)"
   ([2026-08-27][a2a-aaif]), and its technical steering committee now "has nine seats" — Bloomberg was
   added on 2026-10-20 ([GOVERNANCE.md][a2a-governance]).
@@ -47,8 +47,9 @@ Complementary to MCP, not competing: "encapsulating an agent as a simple [tool] 
 - **In progress, not released** (merged to the `dev-1.1` branch): `SendLiveMessage` for bidirectional
   interaction ([#2153][a2a-2153], 2026-10-19), and an AI Catalog at `/.well-known/ai-catalog.json` "as the
   preferred discovery mechanism, while keeping `/.well-known/agent-card.json` as a valid option"
-  ([#2240][a2a-2240], 2026-10-21).
-- **Vendors lag the spec:** Copilot Studio's A2A page still points to "`/.well-known/agent.json`" and
+  ([#2240][a2a-2240], 2026-10-21). Later `dev-1.1` work refines live streaming and task timestamps
+  ([`dev-1.1` commits][a2a-dev11], read 2026-12-23).
+- **Vendors lag the spec** (last checked 2026-10-24): Copilot Studio's A2A page still points to "`/.well-known/agent.json`" and
   uses `"method": "message/send"` (v0.x naming) ([Copilot Studio][a2a-copilot-studio]); AWS Bedrock
   AgentCore runs A2A servers on port 9000 with Agent Cards at `/.well-known/agent-card.json` and SigV4 or
   OAuth 2.0, but its sample pins `a2a-sdk[all]~=0.3.26` ([AgentCore][a2a-agentcore]); Google ADK's A2A
@@ -57,21 +58,54 @@ Complementary to MCP, not competing: "encapsulating an agent as a simple [tool] 
 
 ## AGNTCY ("Internet of Agents")
 
-An open-source **infrastructure stack beneath** the semantic protocols — discovery, identity, messaging, observability — rather than a task-semantics protocol itself. Initiated by **Cisco (Outshift)** in 2026-03, donated to the **Linux Foundation** by 2026-07 (75+ orgs) (unverified: agntcy.org, checked 2026-11-26, says only "a Series of LF Projects, LLC"). Components ([agntcy.org][agntcy]):
+An open-source **infrastructure stack beneath** the semantic protocols — discovery, identity, messaging, observability — rather than a task-semantics protocol itself. Cisco first open sourced it in March 2025, with LangChain and Galileo, and the **Linux Foundation** welcomed
+it as a project on 2025-07-29, with Cisco, Dell Technologies, Google Cloud, Oracle and Red Hat as formative
+members ([press release][agntcy-lf], read 2026-12-23). Components ([agntcy.org][agntcy], repositories read 2026-12-23):
 
 | Component | Role | Status |
 |---|---|---|
-| **OASF** (Open Agentic Schema Framework) | Agent-description schema (OCSF-inspired); carries A2A agent cards + MCP server descriptions | v1.0.0 (2026-02) |
-| **Agent Directory** | Federated, synchronized agent registry | active |
-| **SLIM** (Secure Low-latency Interactive Messaging) | Transport (gRPC/HTTP2 + MLS E2E encryption); carries A2A/MCP as payload | IETF draft |
-| **Identity** | Agent/MCP identity via W3C Verifiable Credentials + DIDs | v0.0.x |
-| **ACP** (Agent Connect Protocol) | REST interface to invoke remote agents | **archived** (the `agntcy/acp-spec` repo is archived; the 2026-04 date is unverified) |
+| **OASF** (Open Agentic Schema Framework) | Agent-description schema (OCSF-inspired); carries A2A agent cards + MCP server descriptions | [v1.2.0][oasf-repo] (2026-12-17) |
+| **Agent Directory** | Federated, synchronized agent registry | [v1.9.2][dir-repo] (2026-11-25) |
+| **SLIM** (Secure Low-Latency Interactive Messaging) | Transport (gRPC/HTTP2 + MLS E2E encryption); carries A2A/MCP as payload | [v3.6.1][slim-repo] (2026-12-21); individual [IETF draft][slim-draft] |
+| **Identity** | Agent/MCP identity via W3C Verifiable Credentials + DIDs | [v0.0.26][identity-repo] (2026-09-29) |
+| **ACP** (Agent Connect Protocol) | REST interface to invoke remote agents | **archived** ([`agntcy/acp-spec`][acp-connect], last push 2025-05-23) |
 
 Positioned as complementary infra *below* the semantic protocols (SLIM transports A2A/MCP; OASF and the Directory index both). Overlap with A2A's coordination role exists at different stack layers; independent overlap analysis is limited (vendor framing). Note: "AGP" (Agent Gateway Protocol) is informal naming — **SLIM** is the actual transport component.
 
+## ANP (Agent Network Protocol)
+
+An open-source protocol for agent-to-agent communication across the open internet, which "aims to become the
+HTTP of the Agentic Web era" (the project's own aim). It layers identity based on decentralized identifiers
+(DIDs, methods `did:wba` and `did:web`) and encrypted communication under application protocols for agent
+description and discovery, on top of ordinary HTTP, DNS and TLS (Transport Layer Security)
+([repository][anp-repo] · [site][anp-site], read 2026-12-23).
+
+- **Status**: the site lists ANP 1.2 as latest; the repository is Apache-2.0, not archived, with 1,504 stars
+  (read 2026-12-23). The meta-protocol part is still a draft.
+- **Adoption**: we read no named independent adopter. Treat it as a specification to watch.
+
+## IBM Agent Communication Protocol (BeeAI)
+
+A REST-based agent-to-agent protocol that IBM Research launched in March 2025 for its BeeAI platform and
+donated to the Linux Foundation. On 2025-08-29 the LF AI & Data Foundation announced that it is **merging into
+A2A**: the team is winding down separate development and BeeAI uses A2A instead ([announcement][lfai-acp]).
+The [repository][ibm-acp] is archived; its last release is v1.0.3 (2025-08-21) (read 2026-12-23). Do not
+start new work on it.
+
+## ACP: Four Protocols, One Acronym
+
+Write the full name on first use. All four were checked at their owner's source on 2026-12-23.
+
+| Name | Owner | Connects | Status |
+|---|---|---|---|
+| **Agent Client Protocol** | Its own GitHub organization ([repository][acp-client]); started by [Zed](../coding-agents/zed-analysis.md) | Code editors to coding agents ([transports](agent-transports-ipc-landscape.md#transports-and-their-documented-users)) | Active; stable protocol version 1 |
+| **Agent Communication Protocol** | IBM Research (BeeAI), then the Linux Foundation | Agent to agent | Merged into A2A; [archived][ibm-acp] |
+| **Agent Connect Protocol** | AGNTCY | Callers to remote agents | [Archived][acp-connect] |
+| **Agentic Commerce Protocol** | OpenAI and Stripe ([repository][acp-commerce]) | Buyers' agents to merchant checkout ([agentic payments](agentic-payments-landscape.md)) | Beta |
+
 ## MCP as a Protocol Spec
 
-The **model ↔ tools** leg ([modelcontextprotocol.io][mcp]). Spec revisions are date-stamped `YYYY-MM-DD`; the current protocol version is **2026-07-28** ([versioning][mcp-versioning], checked 2026-11-26; every request declares its version in `_meta` and `server/discover` is a mandatory RPC), and **2025-11-25** is a past handshake-based revision. Key additions of the 2025-11-25 revision over **2025-06-18** ([changelog][mcp-changelog]):
+The **model ↔ tools** leg ([modelcontextprotocol.io][mcp]). Its stdio and Streamable HTTP transports are described in [agent-transports-ipc-landscape.md](agent-transports-ipc-landscape.md#mcp-transports). Spec revisions are date-stamped `YYYY-MM-DD`; the current protocol version is **2026-07-28** ([versioning][mcp-versioning], checked 2026-11-26; every request declares its version in `_meta` and `server/discover` is a mandatory RPC), and **2025-11-25** is a past handshake-based revision. Key additions of the 2025-11-25 revision over **2025-06-18** ([changelog][mcp-changelog]):
 
 - **Tasks** (experimental) — durable requests with polling + deferred result retrieval (mirrors A2A's Task lifecycle at the tool layer).
 - **Auth** — OpenID Connect Discovery, OAuth Client ID Metadata Documents, incremental scope consent via `WWW-Authenticate`.
@@ -257,7 +291,13 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Ralph TUI][ralph-tui] | "AI Agent Loop Orchestrator" — no first-party HUD framing |
 | [Nous Research — Hermes Agent][hermes-nous] | Self-improving agent — no HUD / "heads-up display" framing |
 | [A2A protocol][a2a] · [spec][a2a-spec] | Agent-to-agent interop (Google → Linux Foundation), v1.0.1 |
-| [AGNTCY][agntcy] | "Internet of Agents" infra stack (Cisco → Linux Foundation): OASF, Directory, SLIM, Identity |
+| [AGNTCY][agntcy] | "Internet of Agents" infra stack (Cisco → Linux Foundation, 2025): OASF, Directory, SLIM, Identity |
+| [LF AGNTCY press release][agntcy-lf] · [SLIM IETF draft][slim-draft] | AGNTCY launch dates and members; SLIM draft |
+| [OASF][oasf-repo] · [Directory][dir-repo] · [SLIM][slim-repo] · [Identity][identity-repo] · [acp-spec][acp-connect] | AGNTCY releases and archive status |
+| [A2A `dev-1.1` commits][a2a-dev11] | Unreleased A2A changes |
+| [ANP repository][anp-repo] · [site][anp-site] | ANP layers, version and status |
+| [LF AI & Data: ACP joins A2A][lfai-acp] · [i-am-bee/acp][ibm-acp] | IBM protocol history and archive |
+| [Agent Client Protocol][acp-client] · [Agentic Commerce Protocol][acp-commerce] | Owners and status of the other two "ACP"s |
 | [MCP spec][mcp] · [versioning][mcp-versioning] · [2025-11-25 changelog][mcp-changelog] | Model↔tools protocol; current revision 2026-07-28, 2025-11-25 revision cited for its feature list |
 | [a2ui-project/a2ui][a2ui-repo] · [versions.json][a2ui-versions] | Licence, stars, per-package releases, version statuses (read 2026-12-04) |
 | [A2UI v1.0 evolution guide][a2ui-v1] · [renderers page][a2ui-renderers] | v1.0 change summary; no release date given; renderer list not read (2026-12-04) |
@@ -291,6 +331,20 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [a2a-agentcore]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-a2a.html
 [a2a-adk]: https://adk.dev/a2a/
 [agntcy]: https://agntcy.org/
+[agntcy-lf]: https://www.linuxfoundation.org/press/linux-foundation-welcomes-the-agntcy-project-to-standardize-open-multi-agent-system-infrastructure-and-break-down-ai-agent-silos
+[oasf-repo]: https://github.com/agntcy/oasf
+[dir-repo]: https://github.com/agntcy/dir
+[slim-repo]: https://github.com/agntcy/slim
+[slim-draft]: https://datatracker.ietf.org/doc/draft-mpsb-agntcy-slim/
+[identity-repo]: https://github.com/agntcy/identity
+[acp-connect]: https://github.com/agntcy/acp-spec
+[a2a-dev11]: https://github.com/a2aproject/A2A/commits/dev-1.1
+[anp-repo]: https://github.com/agent-network-protocol/AgentNetworkProtocol
+[anp-site]: https://agent-network-protocol.com/
+[lfai-acp]: https://lfaidata.foundation/communityblog/2025/08/29/acp-joins-forces-with-a2a-under-the-linux-foundations-lf-ai-data/
+[ibm-acp]: https://github.com/i-am-bee/acp
+[acp-client]: https://github.com/agentclientprotocol/agent-client-protocol
+[acp-commerce]: https://github.com/agentic-commerce-protocol/agentic-commerce-protocol
 [mcp]: https://modelcontextprotocol.io/
 [mcp-changelog]: https://modelcontextprotocol.io/specification/2025-11-25
 [mcp-versioning]: https://modelcontextprotocol.io/specification/versioning
