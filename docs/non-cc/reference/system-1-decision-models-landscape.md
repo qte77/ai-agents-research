@@ -2,7 +2,7 @@
 title: System-1 Decision Models Landscape
 purpose: "Jev-style typed decision models (one forward pass, no free text) for agent routing and guardrails: use cases, the October 2026 vendor models and a third-party benchmark."
 created: 2026-09-30
-updated: 2026-12-17
+updated: 2026-12-23
 status: assess
 ---
 
@@ -676,8 +676,8 @@ already cited above for Perplexity. A partial, non-exhaustive search of that Spa
 `index.json` (roughly 40% of its 1.6M-character file sampled across its length, 2026-10-11) found
 no `clef` entry, consistent with "internal run," but the file was not checked exhaustively. A
 *different*, independently-run benchmark — Artificial Analysis's unrelated "Decision Index," below
-— does score Clef and Clef-Omni directly: on its version 2.1 (read 2026-12-17) both are below Jev 1.14,
-as they were on version 1.0. See § Artificial Analysis
+— does score Clef and Clef-Omni directly: on its version 2.1 both are below Jev 1.14 (read 2026-12-17 and 2026-12-23),
+as they were on version 1.0, and below the newer Jev 1.16 (read 2026-12-23). See § Artificial Analysis
 Decision Index below; this corpus did not check the two benchmarks for eval-set overlap, so this is
 not treated as a reproduction or rebuttal of the "internal run" claim above, only a separately-run
 benchmark with its own result.
@@ -1051,7 +1051,7 @@ DeepInfra-hosted endpoint, so its times can't be compared with the community boa
 
 | Board (third-party run) | Nemotron 3.5 Decision | Jev 1.14 | Reading |
 |---|---|---|---|
-| [Artificial Analysis index v2.1][aa-decision-index-leaderboard] | not copied | 66.2 | About equal, less than one point apart |
+| [Artificial Analysis index v2.1][aa-decision-index-leaderboard] | not copied | 66.2 | About equal, less than one point apart. Jev 1.16, added by 2026-12-23, has 73.3, about seven points ahead |
 | [Community Decision Index 0.4.1][decision-index-space], Full score | 56.53 | 60.24 | Behind; 14th of the 55 models with 5B to 10B parameters |
 | Same board, private tasks that test the same skills as the public ones (before rescaling) | 62.44 | 59.28 | Ahead |
 | Same board, private tasks from new domains (before rescaling) | 36.85 | 48.26 | Clearly behind |
@@ -1213,19 +1213,20 @@ middling result**, and scores run higher than in version 1.0. AA-Symmetry has it
 shows an accuracy average: each test's headline results (all-pass rate, accuracy, non-hallucination rate) with the
 same weights. A declined question counts as wrong for its accuracy part.
 
-**Main findings ([leaderboard][aa-decision-index-leaderboard] by Artificial Analysis, read 2026-12-17).** It tracks 35
+**Main findings ([leaderboard][aa-decision-index-leaderboard] by Artificial Analysis, read 2026-12-23).** It tracks 37
 decision models and, for comparison, four LLM configurations. Their [terms][aa-terms] don't allow copying the site, so
 this section names a few results only; the leaderboard has every score, cost and time.
 
 - **Jev no longer leads.** Salesforce's Koa Decisions preview is first with 80.6, ahead of Fastino's GLiDE v1.3 and
-  Google's Gemini Decision 2. Jev 1.14 has 66.2, behind 15 of the other rows shown by default.
+  Google's Gemini Decision 2. Jev 1.16, one of two models added since 2026-12-17, has 73.3, behind nine other rows
+  shown by default; Jev 1.14 (66.2) is no longer shown by default. The other addition is Liquid AI's d1.3.
 - **Open weights are close to the top.** The best open model, Baseten's Bison 31B, has 75.9.
 - **LLMs come near the leaders only at maximum effort.** Claude Haiku 5.5 and GPT-6 Luna then have the two highest
   accuracy averages on the board, but they take 11 seconds or more per task and cost several times as much as decision
   models with similar scores, which answer in under half a second.
 - **Speed still favours the small models:** Celeris-1.1, Elephant 9B, Jev and Nemotron all answer in under 100 ms.
 
-**Not on this index (checked against the same data of 2026-12-17):** Laya, kev, CLM, RuVector, GLiNER2.5-Decide, JevK5,
+**Not on this index (checked against the same data of 2026-12-17 and 2026-12-23):** Laya, kev, CLM, RuVector, GLiNER2.5-Decide, JevK5,
 SemIf and AnyJev, all covered in [open-decision-models-landscape.md](open-decision-models-landscape.md).
 
 **Version 1.0 (October to November 2026), for reading the older claims above.** It had four tests at 25% each
@@ -1234,7 +1235,7 @@ Don't compare its scores with version 2.1. The launch article's finding that dec
 models are overconfident also dates from then.
 
 **The two indexes can disagree.** In October, GLiDE led Jev on the community index by its maker's own account (64.81
-vs 57.91) and trailed it here. On version 2.1 GLiDE v1.3 is well ahead of Jev. Whether
+vs 57.91) and trailed it here. On version 2.1 GLiDE v1.3 is ahead of both Jev 1.14 and Jev 1.16. Whether
 the two share test data was not checked. Check both boards, and the version and date of each score, before choosing
 a model.
 
@@ -1309,7 +1310,7 @@ a model.
 | [Liquid AI blog — d1-ultra][liquid-d1-ultra-blog] | d1-ultra launch (2026-10-15, same day as this check): base-model framing, pricing, API shape, self-reported "outperforms Jev 1.14" and "at least 8 points" above other models on the Artificial Analysis Decision Index; fetched via WebFetch 2026-10-15 |
 | [Artificial Analysis — Decision Index launch article][aa-decision-index-article] | Launch date, version 1.0 composition and the overconfidence finding; fetched 2026-10-15 |
 | [Artificial Analysis — Decision Index methodology][aa-decision-index-methodology] | Version 2.1 tests, weights, Decision Score and version history; read 2026-12-17 (version 1.0 read 2026-10-15) |
-| [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | The few results named in the text; read 2026-12-17 (version 1.0 read 2026-10-15) |
+| [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | The few results named in the text; read 2026-12-17 and 2026-12-23 (version 1.0 read 2026-10-15) |
 | [Artificial Analysis — Terms of Use][aa-terms] | No copying of the site, no scripted access (revised 2026-09-15); read 2026-12-17 |
 | [NVIDIA Nemotron 3.5 Decision model card][nemotron-decision-hf] | Size, modes, context, benchmark limits, training data and the repo's `LICENSE`; read 2026-12-17 |
 | [NVIDIA developer blog, Nemotron 3.5 Decision][nemotron-decision-blog] | Launch date, latency claim and partner results (vendor-published); read 2026-12-17 |
