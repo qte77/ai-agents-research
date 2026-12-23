@@ -31,7 +31,7 @@ OpenHarness (HKUDS) is an **open-source Python agent harness framework** — inf
 ## Multi-Provider Support
 
 - **Anthropic format** (default): Claude, Moonshot/Kimi, Vertex, Bedrock
-- **OpenAI format** (`--api-format openai`): OpenAI, DeepSeek, DashScope, GitHub Models, Groq, Ollama
+- **OpenAI format** (`--api-format openai`): OpenAI, DeepSeek, DashScope, GitHub Models (retired by GitHub on 2026-07-30), Groq, Ollama
 
 ## Adoption Considerations
 

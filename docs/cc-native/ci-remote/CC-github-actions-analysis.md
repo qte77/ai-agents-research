@@ -3,7 +3,7 @@ title: CC GitHub Actions — claude-code-action & Claude GitHub App
 source: https://code.claude.com/docs/en/github-actions
 purpose: Evaluate Claude Code GitHub Actions for PR automation, code review, issue triage, and scheduled workflows — setup, capabilities, limitations, and cost.
 created: 2026-03-12
-updated: 2026-12-18
+updated: 2026-12-23
 status: research
 ---
 
@@ -635,7 +635,7 @@ No solution in the landscape provides all four as a single GHA-native action. Cl
 
 ### qte77/gha-issue-triage
 
-A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-triage][gha-issue-triage]. Uses `gh` CLI for GitHub API access, `difflib.SequenceMatcher` for fuzzy matching, and GitHub Models API (default) or Anthropic API for LLM analysis. Follows the [gha-biorxiv-stats-action][gha-biorxiv] pattern (composite action, `uv`, pytest TDD).
+A Python composite GHA addressing all four gaps lives at [qte77/gha-issue-triage][gha-issue-triage]. Uses `gh` CLI for GitHub API access, `difflib.SequenceMatcher` for fuzzy matching, and an OpenAI-compatible endpoint or the Anthropic API for LLM analysis (read 2026-12-23). Its default model ID still points at GitHub Models, which GitHub retired on 2026-07-30: the playground, catalog, inference API and bring-your-own-key were switched off for all customers, with Microsoft Foundry and Copilot named as the alternatives ([changelog][gh-models-retired]). Follows the [gha-biorxiv-stats-action][gha-biorxiv] pattern (composite action, `uv`, pytest TDD).
 
 ## Cross-References
 
@@ -704,5 +704,6 @@ A Python composite GHA addressing all four gaps is planned at [qte77/gha-issue-t
 [devin]: https://devin.ai
 [axiotree]: https://github.com/marketplace/actions/ai-issue-resolver-ai-generated-pr-updates
 [gha-issue-triage]: https://github.com/qte77/gha-issue-triage
+[gh-models-retired]: https://github.blog/changelog/2026-07-30-github-models-is-now-retired/
 [gha-biorxiv]: https://github.com/qte77/gha-biorxiv-stats-action
 [deprecations]: https://platform.claude.com/docs/en/about-claude/model-deprecations
