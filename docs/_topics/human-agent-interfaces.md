@@ -6,7 +6,7 @@ hiring or paying people, and brain-computer interfaces (BCIs). Pointers only; se
 
 | Doc / section | What it covers | Bucket |
 |---|---|---|
-| [human-agent-interfaces-landscape.md](../non-cc/protocols/human-agent-interfaces-landscape.md) | The map: where the person stands relative to the agent, with status levels per entry | non-cc |
+| [human-agent-interfaces-landscape.md](../non-cc/protocols/human-agent-interfaces-landscape.md) | The map: where the person stands relative to the agent, with a status level for each vendor and trial entry | non-cc |
 | [human-agent-interfaces-landscape.md § Human above the agent](../non-cc/protocols/human-agent-interfaces-landscape.md#human-above-the-agent-approval-and-escalation) | Approval gates, interrupts and escalation to a person | non-cc |
 | [human-agent-interfaces-landscape.md § Human beside the agent](../non-cc/protocols/human-agent-interfaces-landscape.md#human-beside-the-agent-voice-glasses-accessibility) | Voice, smart glasses and accessibility tools | non-cc |
 | [human-agent-interfaces-landscape.md § Human below the agent](../non-cc/protocols/human-agent-interfaces-landscape.md#human-below-the-agent-agents-hiring-or-paying-people) | Agents that hire or pay people for tasks | non-cc |

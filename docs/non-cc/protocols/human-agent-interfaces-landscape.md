@@ -10,8 +10,9 @@ status: research
 
 A human-agent interface is any channel through which a person and an agent exchange intent, approval or work.
 This page sorts them by where the person stands relative to the agent, plus brain-computer interfaces (BCIs) as a
-separate input path. Statuses use these levels: documented (in the vendor's or a specification's own docs),
+separate input path. Vendor and trial entries carry one of these status levels: documented (in the vendor's or a specification's own docs),
 announced, shipped, registry (a trial record), and vendor claim. Documented also covers a regulator's own record.
+Cross-references carry their status in the linked doc.
 
 ## Human above the agent: approval and escalation
 
@@ -56,15 +57,15 @@ The person and the agent work on the same thing at the same time.
   tasks by voice; a dictated reply to an urgent text is confirmed before sending ([Google][google-eyewear]).
   Background multi-step tasks with a final user confirmation, and display glasses,
   were announced at Google I/O 2026 and were not found on the launch page ([I/O post][google-io]). Why it
-  matters: confirmation by voice, without a screen.
+  matters: confirmation without a screen.
 - **Be My AI** (Be My Eyes; shipped, read 2026-12-23). AI visual descriptions for blind and low-vision users
   inside the Be My Eyes app, with human support on hand for tougher requests ([Be My AI][be-my-ai]). Why it matters:
   an agent as assistive technology with a human fallback.
 - **Accessibility checks by agents**: skills and plugins that review interfaces against WCAG (Web Content
   Accessibility Guidelines) are listed in the
-  community skills landscape, under
+  community skills landscape: the [agent-skills](../../cc-community/CC-community-skills-landscape.md#agent-skills-addy-osmani) `frontend-ui-engineering` skill names WCAG 2.1 AA, and the
   [reference checklists](../../cc-community/CC-community-skills-landscape.md#agent-personas-3-and-reference-checklists-4)
-  and [UI and design skills](../../cc-community/CC-community-skills-landscape.md#ui-and-design-skills), and in the
+  and [UI and design skills](../../cc-community/CC-community-skills-landscape.md#ui-and-design-skills) sections list accessibility reviews; also in the
   official plugins landscape, where the Cowork `design` plugin (WCAG 2.1 AA audits) is set apart from
   [Frontend Design](../../cc-native/plugins-ecosystem/CC-official-plugins-landscape.md#frontend-design).
 
@@ -77,7 +78,7 @@ The agent sets the task and a person carries it out.
   [agents paying people](agentic-payments-landscape.md#agents-paying-people-rentahuman). Abuse findings:
   [agents that hire humans](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md#agents-that-hire-humans-abuse-on-a-live-marketplace-added-2026-12-16).
 
-No second entry passed the
+Neither of the other two candidates we checked passed the
 [well-known, performance-optimised filter](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter);
 see [Not included](#not-included).
 
@@ -94,12 +95,12 @@ This section makes no claim about safety or benefit.
   ([HID reference][apple-bci]). Why it matters: a documented route from a BCI
   to an on-device assistant.
 - **Neuralink** (levels: registry, vendor claim; read 2026-12-23).
-  - FDA (US Food and Drug Administration) approval to start the LINK pivotal study, posted 2026-11-25; the
-    company calls it the first pivotal trial for an implantable BCI in the US (vendor claim)
-    ([updates][nl-updates]). Registry: [NCT07990801][nct-link] recruiting, estimated 20 participants.
+  - The company reports FDA (US Food and Drug Administration) approval to start the LINK pivotal study, posted
+    2026-11-25, and calls it the first pivotal trial for an implantable BCI in the US (both vendor claims)
+    ([post][nl-pivotal]). Registry: [NCT07990801][nct-link] recruiting, estimated 20 participants.
   - Over 30 implanted participants across feasibility studies in the US, Canada and the UK, per the 2026-11-25
-    post ([updates][nl-updates]); the company's 2026-01-28 post had said 21 ([two years][nl-2y]).
-  - Breakthrough Device designations (not an approval) for speech restoration and Blindsight
+    post ([post][nl-pivotal]); the company's 2026-01-28 post had said 21 ([two years][nl-2y]).
+  - Breakthrough Device designations, as the company reports them (not an approval), for speech restoration and Blindsight
     ([updates][nl-updates]).
   - Agent integration (company post of 2026-10-29): a hackathon prototype in which one speech-study participant
     starts a Grok computer-use agent by imagining "Hey Neuralink" and a task. The post describes no confirmation
@@ -115,8 +116,9 @@ This section makes no claim about safety or benefit.
 - **Precision Neuroscience** (levels: documented for the clearance, vendor claim for counts; read 2026-12-23). FDA 510(k) clearance for the Layer 7 cortical electrode
   array, covering recording, monitoring and stimulation on the brain surface for up to 30 days; the company says
   its full wireless BCI is still in development ([release][precision-release]). The FDA record K242618, for the
-  applicant's "Layer 7-T", shows a decision date of 2025-03-30 ([FDA record][fda-k242618]); the release does not
-  cite the number, so the match is by applicant and date. It reports 100+ implanted clinical study patients (vendor claim,
+  applicant's "Layer 7-T", shows a decision date of 2025-03-30 ([FDA record][fda-k242618]); the release is dated
+  2025-04-17, names the "Layer 7 Cortical Interface" and does not cite the number, so the match is by applicant
+  and timing only. It reports 100+ implanted clinical study patients (vendor claim,
   [site][precision]). No LLM (large language model) or agent integration was found in these pages.
 - **Paradromics** (levels: registry, announced, vendor claim; read 2026-12-23). Investigational Device Exemption (IDE: permission to run a study) for the
   Connect-One early feasibility study, announced 2025-11-20 ([IDE release][par-ide]); first long-term implant
@@ -168,10 +170,11 @@ Our own working rules, drawn only partly from the entries above.
 | [Google eyewear launch][google-eyewear] | Features, confirmation before sending, markets |
 | [Android XR at I/O 2026][google-io] | Announced display glasses and background tasks |
 | [Apple accessibility announcement][apple-a11y] | VoiceOver, Voice Control, wheelchair control |
-| [Be My AI][be-my-ai] | AI descriptions with volunteer fallback |
+| [Be My AI][be-my-ai] | AI descriptions with human support for tougher requests |
 | [Apple BCI HID reference][apple-bci] | BCI input protocol and actions |
 | [ClinicalTrials.gov][ct] | Trial registry |
-| [Neuralink updates][nl-updates] | Pivotal study approval, designations |
+| [Neuralink: LINK pivotal study approval][nl-pivotal] | Pivotal study approval, participant count |
+| [Neuralink updates][nl-updates] | Breakthrough designations |
 | [Neuralink: two years of Telepathy][nl-2y] | Participant count |
 | [Neuralink: 72-hour hackathon][nl-hack] | Grok agent prototype, call greeting |
 | [NCT07990801][nct-link] | Neuralink pivotal study record |
@@ -203,6 +206,7 @@ Our own working rules, drawn only partly from the entries above.
 [apple-bci]: https://developer.apple.com/documentation/accessibility/brain-computer-interface-hid-reference-for-connecting-to-apple-platforms
 [ct]: https://clinicaltrials.gov/
 [nl-updates]: https://neuralink.com/updates/
+[nl-pivotal]: https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/
 [nl-2y]: https://neuralink.com/updates/two-years-of-telepathy/
 [nl-hack]: https://neuralink.com/updates/72-hour-voice-hackathon/
 [nct-link]: https://clinicaltrials.gov/study/NCT07990801
