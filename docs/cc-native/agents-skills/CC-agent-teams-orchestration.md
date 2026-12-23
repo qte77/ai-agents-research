@@ -4,7 +4,7 @@ source: https://code.claude.com/docs/en/agent-teams
 purpose: Analysis of Claude Code Agent Teams for parallel code review, cross-layer implementation, and adversarial debugging.
 test_run: 2026-02-11 (parallel code review with 3 teammates)
 created: 2026-02-08
-updated: 2026-12-05
+updated: 2026-12-23
 status: trial
 ---
 
@@ -363,31 +363,15 @@ Each task is tracked in its own JSON file:
 - **Agent Teams traces** (CC orchestration): `~/.claude/teams/` + `~/.claude/tasks/`, file-based JSON
 - **Unified approach**: Application-level tracing for the MAS layer, CC artifact files for the orchestration layer; cross-reference by timestamps
 
-## UDS Inbox — Inter-Session IPC (Unreleased)
+<a id="uds-inbox--inter-session-ipc-unreleased"></a> <!-- markdownlint-disable-line MD033 -->
 
-> **Re-check (2026-11-18)**: the shipped feature is documented as [cross-session messaging][cc-xsession-doc] (see the correction below). The documented UDS detail that matches this section: an inbox socket per session (`/status` shows it as `Peer address`, prefixed `uds:`; exported to hooks and Bash as `CLAUDE_CODE_MESSAGING_SOCKET`), a Unix domain socket on macOS and Linux and a named pipe on native Windows. The `ListPeers` tool and the `bridge:` addressing from the leak analysis do not appear in the current docs; the tools are `ListAgents` and `SendMessage`.
+## UDS Inbox — Inter-Session IPC (Shipped As Cross-Session Messaging)
+
+> **Re-check (2026-12-23)**: the per-session inbox socket is documented and shipped as part of [cross-session messaging][cc-xsession-doc], a Unix domain socket (UDS) on macOS and Linux and a named pipe on native Windows. For its mechanics and permissions see [CC-cross-session-messaging-analysis.md § The Inbox Socket And Messaging Env Vars](CC-cross-session-messaging-analysis.md#the-inbox-socket-and-messaging-env-vars). The docs do not confirm the leaked tool names or addressing below, so treat the two as related, not identical.
 >
 > **Correction (2026-09-23)**: this section describes a pre-release mechanism reverse-engineered from a leaked sourcemap. The underlying feature has since shipped, officially documented, as **cross-session messaging** (v2.1.224+) — an independent-session channel distinct from Agent Teams/Coordinator Mode. The shipped tools are **`ListAgents`** and **`SendMessage`** (`ListPeers` below never shipped under that name — it is retained as historical leak-analysis provenance, not current API). See [CC-cross-session-messaging-analysis.md](CC-cross-session-messaging-analysis.md) for the documented feature: delivery/trust model, `crossSessionInbound`, `isolatePeerMachines`, `notify_when_idle`, cross-machine transport, and version gates.
 
-Unix Domain Socket messaging layer for local inter-session communication between CC instances. This is the networking substrate underneath Coordinator Mode and Agent Teams.
-
-**Provenance**: Sourced from `@anthropic-ai/claude-code@2.1.88` npm sourcemap exposure ([2026-03-31][register-leak]). Not officially documented by Anthropic.
-
-### Architecture
-
-- UDS messaging server starts automatically at session launch (skipped in `--bare` mode)
-- Socket location: `~/.claude/sessions/`
-- **Dual addressing**: local paths (`uds:/.../sock`) and remote endpoints (`bridge:...`)
-
-### Core Tools
-
-| Tool | Purpose |
-|------|---------|
-| `SendMessage` | Inter-session data exchange |
-| `ListPeers` | Discover active CC sessions on the machine |
-| Coordinator dispatch | Route tasks to worker agents |
-
-Workers respond via XML-based `<task-notification>` protocol with fields for status, summary, token usage, and duration.
+**Leak-only claims (unconfirmed)**: a `ListPeers` discovery tool, `bridge:` remote addressing, and this layer sitting under Coordinator Mode with workers replying through XML `<task-notification>` messages. Source: `@anthropic-ai/claude-code@2.1.88` npm sourcemap exposure ([2026-03-31][register-leak]).
 
 ### Transport Layer Comparison
 
@@ -395,7 +379,7 @@ Workers respond via XML-based `<task-notification>` protocol with fields for sta
 |-----------|-----------|---------|----------|
 | IDE WebSocket | IDE ↔ Claude | Editor integration (selection, diff, file context) | WebSocket JSON-RPC 2.0 (MCP) |
 | Channels | External → Claude | Push events from Telegram, Discord, iMessage | Model Context Protocol (MCP) over channel adapters |
-| **UDS Inbox** | Claude ↔ Claude | Inter-session IPC on same machine | Unix Domain Sockets |
+| **UDS Inbox** | Claude ↔ Claude | Inter-session IPC on same machine | Unix domain socket; named pipe on native Windows |
 
 Cross-ref: [CC-ide-integration-protocol.md](../configuration/CC-ide-integration-protocol.md) — WebSocket IDE protocol; [CC-channels-analysis.md](../plugins-ecosystem/CC-channels-analysis.md) — external push channels
 
@@ -404,6 +388,8 @@ Community coverage of leaked/hidden features referenced in this section: [Techsy
 ## Coordinator Mode — Internal Orchestration (Unreleased)
 
 > **Re-check (2026-11-18)**: still unreleased as far as first-party sources show. The [agent teams docs][cc-teams-docs], the [env-vars reference][cc-env-vars] (no `CLAUDE_CODE_COORDINATOR_MODE` entry in the alphabetical table) and the [Claude Code CHANGELOG][cc-changelog] (checked through v2.1.327; the only "coordinator" hit is v2.1.309 moving the `/claude-api` skill's Managed Agents guidance off a `coordinator` setup) show no Coordinator Mode. This is an absence in those sources on this date, not proof the code path is gone. The documented lead-and-teammates design is Agent Teams; for a script-held plan see [CC-dynamic-workflows-analysis.md](CC-dynamic-workflows-analysis.md).
+>
+> **Re-check (2026-12-23)**: no change. The [env-vars reference][cc-env-vars] has no `CLAUDE_CODE_COORDINATOR_MODE` entry, and the [CHANGELOG][cc-changelog] through v2.1.357 announces no Coordinator Mode.
 
 Multi-agent orchestration mode activated via `CLAUDE_CODE_COORDINATOR_MODE=1`. Transforms CC from a single agent into a coordinator that spawns and manages multiple worker agents in parallel. The coordinator itself has **no filesystem/shell tools** — it is a pure management layer that relies on UDS Inbox for all worker communication.
 
@@ -451,9 +437,9 @@ Cross-ref: [CC-community-reimplementations-landscape.md](../../cc-community/CC-c
 | [Agent Teams Guide][claudefast] | Community | Multi-session orchestration guide |
 | [Porting to OpenCode][dev-opencode] | Uenyioha | Architecture comparison |
 | [C Compiler with 16 Agents][compiler-case] | Anthropic/Register | 2,000 sessions, 100k-line compiler |
-| [Cross-session messaging docs][cc-xsession-doc] | Anthropic | Inbox socket, `ListAgents` / `SendMessage` (re-check 2026-11-18) |
-| [Environment variables reference][cc-env-vars] | Anthropic | No Coordinator Mode variable (re-check 2026-11-18) |
-| [Claude Code CHANGELOG][cc-changelog] | Anthropic | Checked through v2.1.332 (re-check 2026-11-26) |
+| [Cross-session messaging docs][cc-xsession-doc] | Anthropic | Inbox socket, `ListAgents` / `SendMessage` (re-check 2026-12-23) |
+| [Environment variables reference][cc-env-vars] | Anthropic | No Coordinator Mode variable (re-check 2026-12-23) |
+| [Claude Code CHANGELOG][cc-changelog] | Anthropic | Checked through v2.1.357 (re-check 2026-12-23) |
 
 [cc-teams-docs]: https://code.claude.com/docs/en/agent-teams
 [cc-xsession-doc]: https://code.claude.com/docs/en/cross-session-messaging
