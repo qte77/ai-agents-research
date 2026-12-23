@@ -2,7 +2,7 @@
 title: Glossary and concept owners
 purpose: Where each recurring term and abbreviation is defined in this corpus, so a doc links its owner instead of defining it again.
 created: 2026-11-21
-updated: 2026-12-14
+updated: 2026-12-23
 status: reference
 ---
 
@@ -19,6 +19,8 @@ definition first; if one exists, link it, and if not, add the term here with its
 | A2A | Agent-to-Agent Protocol | [ag-ui-protocol-landscape.md § A2A][a2a] |
 | AG-UI | Agent-User Interaction Protocol | [ag-ui-protocol-landscape.md § AG-UI][ag-ui] |
 | MCP | Model Context Protocol | [ag-ui-protocol-landscape.md § MCP as a Protocol Spec][mcp] |
+| ACP (four protocols share the acronym; write the full name on first use) | — | [ag-ui-protocol-landscape.md § ACP: Four Protocols, One Acronym][acp] |
+| IPC, UDS | Inter-process communication; Unix domain socket | [agent-transports-ipc-landscape.md § What It Is][transports] |
 | Copilot (brand) | GitHub Copilot (CLI, cloud agent, VS Code Copilot Chat) versus the Microsoft 365 Copilot family | [microsoft-365-copilot-analysis.md][copilot-m365] (disambiguation note at the top; also separates Microsoft Copilot Cowork from Claude Cowork); GitHub's CLI versus its cloud agent: [non-cc README § Backlog status][copilot-gh] |
 | Prompt, context, harness, loop, graph, flow and spec engineering | — | [agentic-engineering-disciplines-landscape.md § 1][disciplines-1] |
 | Agent identity, delegated authorization | — | [agent-identity-auth-landscape.md § 1][identity-1] and [§ 2][identity-2] |
@@ -115,6 +117,8 @@ This page cites only corpus docs; each owner section carries its own sources.
 [a2a]: non-cc/protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol
 [ag-ui]: non-cc/protocols/ag-ui-protocol-landscape.md#ag-ui-agent-user-interaction-protocol
 [mcp]: non-cc/protocols/ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec
+[acp]: non-cc/protocols/ag-ui-protocol-landscape.md#acp-four-protocols-one-acronym
+[transports]: non-cc/protocols/agent-transports-ipc-landscape.md#what-it-is
 [copilot-m365]: non-cc/agents/microsoft-365-copilot-analysis.md
 [decision-model]: non-cc/reference/system-1-decision-models-landscape.md#what-it-is
 [icm]: cc-community/CC-community-skills-landscape.md#rindigicm-architect-interpretable-context-methodology
