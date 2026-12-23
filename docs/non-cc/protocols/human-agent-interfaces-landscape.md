@@ -11,29 +11,24 @@ status: research
 A human-agent interface is any channel through which a person and an agent exchange intent, approval or work.
 This page sorts them by where the person stands relative to the agent, plus brain-computer interfaces (BCIs) as a
 separate input path. Statuses use these levels: documented (in the vendor's or a specification's own docs),
-announced, shipped, registry (a trial record), and vendor claim.
+announced, shipped, registry (a trial record), and vendor claim. Documented also covers a regulator's own record.
 
 ## Human above the agent: approval and escalation
 
 The person decides whether the agent may go on.
 
-- **Model Context Protocol (MCP) elicitation** (MCP specification; documented, read 2026-12-23). A server asks
-  the user for input through the client, with a form or a URL. The user can accept, decline or cancel. Form mode
-  must not be used for passwords, API keys, tokens or payment credentials. In URL mode, "accept" records consent
-  to open the link, not completion of what happens there ([elicitation spec][mcp-elicit]). Why it matters: a
-  standard place for a tool server to stop and ask a person.
-- **Agent2Agent (A2A) protocol interrupted task states** (A2A project; documented, read 2026-12-23). A task can enter
-  `TASK_STATE_INPUT_REQUIRED` or `TASK_STATE_AUTH_REQUIRED`, both defined as interrupted states
-  ([A2A specification][a2a-spec]). Why it matters: a calling agent can tell "waiting for a person or a credential"
-  apart from "still working".
-- **Framework pause and resume** (OpenAI; LangChain; documented, read 2026-12-23). The OpenAI Agents SDK
-  (software development kit) marks tools with `needs_approval`, returns pending calls as interruptions and resumes
-  after approve or reject; serialized run state should be loaded only from trusted storage
-  ([human-in-the-loop guide][oai-hitl]). LangGraph's `interrupt()` saves state through a checkpointer and resumes
-  with `Command(resume=...)`; the node restarts from its beginning, so side effects before the interrupt must be
-  safe to repeat ([interrupts guide][lg-interrupts]). Why it matters: an approval gate is a durability problem,
-  not only a prompt.
-- **HumanLayer** approval gates: see
+- **Model Context Protocol (MCP) elicitation** (documented, read 2026-12-23): a server asks the user for input
+  through the client, who can accept, decline or cancel ([elicitation spec][mcp-elicit]); see
+  [MCP as a protocol spec](ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec).
+- **Agent2Agent (A2A) protocol interrupted states** (documented, read 2026-12-23): input-required and
+  auth-required task states mark a wait for a person or credential ([A2A specification][a2a-spec]); see
+  [A2A (Agent-to-Agent Protocol)](ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol).
+- **Framework pause and resume** (documented, read 2026-12-23): the OpenAI Agents SDK (software development kit)
+  holds tools marked `needs_approval` until approved or rejected ([human-in-the-loop guide][oai-hitl]); for
+  LangGraph's `interrupt()` see
+  [durable execution](../frameworks/workflow-frameworks-landscape.md#durable-execution-the-layer-the-catalog-omits).
+- **HumanLayer**, a former approval-gate SDK: inactive, last PyPI upload 2025-06-03, and a company shutdown was
+  reported in a spoken statement from one source (read 2026-12-18); see
   [harness patterns, lifecycle hooks](../../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#12-deterministic-lifecycle-hooks)
   and [multi-agent design principles](../../sdlc-lcm/mas-design-principles.md).
 - **Remote approval from a chat channel** (Claude Code): see the permission relay in
@@ -45,12 +40,10 @@ The person decides whether the agent may go on.
 
 The person and the agent work on the same thing at the same time.
 
-- **Speech-to-speech APIs** (OpenAI; Google; documented, read 2026-12-23). OpenAI's Realtime API runs models
-  that work on audio directly, with interruption ("barge-in") and tool calling ([Realtime guide][oai-realtime]).
-  Google's Gemini Live API offers turn-based and full-duplex models with asynchronous tool calls; the full-duplex
-  one is released on the `v1beta` API ([Live API docs][gemini-live]). Why it matters: the user can cut in while
-  the agent talks or works. Voice input in coding agents:
-  [input by harness](../coding-agents/coding-agents-comparison-landscape.md#input-by-harness).
+- **Speech-to-speech APIs** (documented, read 2026-12-23): OpenAI's [Realtime API][oai-realtime] and Google's
+  [Gemini Live API][gemini-live] let the user cut in while the agent talks; see the realtime voice entries under
+  [LLM orchestration and routing](../frameworks/agent-frameworks-infrastructure-landscape.md#2-llm-orchestration--routing)
+  and, for coding agents, [input by harness](../coding-agents/coding-agents-comparison-landscape.md#input-by-harness).
 - **Meta Ray-Ban Display and Meta Neural Band** (Meta; shipped, read 2026-12-23). Glasses with an in-lens
   display and Meta AI, controlled with a wristband that reads muscle signals (electromyography, EMG). This is not
   a brain-computer interface. On sale in the US from 2025-09-30 ([launch post][meta-display]); expansion to the
@@ -64,10 +57,6 @@ The person and the agent work on the same thing at the same time.
   [Samsung][samsung-eyewear]). Background multi-step tasks with a final user confirmation, and display glasses,
   were announced at Google I/O 2026 and were not found on the launch page ([I/O post][google-io]). Why it
   matters: confirmation by voice, without a screen.
-- **Apple accessibility features** (Apple; announced for later in 2026, availability not verified, read
-  2026-12-23). Follow-up questions about images in VoiceOver and Magnifier, natural-language Voice Control, and
-  eye-tracking wheelchair control on Vision Pro with named drive systems
-  ([Apple announcement][apple-a11y]). Why it matters: the same "describe it, then act" loop agents use.
 - **Be My AI** (Be My Eyes; shipped, read 2026-12-23). AI visual descriptions for blind and low-vision users
   inside the Be My Eyes app, with human support on hand for tougher requests ([Be My AI][be-my-ai]). Why it matters:
   an agent as assistive technology with a human fallback.
@@ -88,7 +77,9 @@ The agent sets the task and a person carries it out.
   [agents paying people](agentic-payments-landscape.md#agents-paying-people-rentahuman). Abuse findings:
   [agents that hire humans](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md#agents-that-hire-humans-abuse-on-a-live-marketplace-added-2026-12-16).
 
-No second entry passed the filter; see [Not included](#not-included).
+No second entry passed the
+[well-known, performance-optimised filter](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter);
+see [Not included](#not-included).
 
 ## Brain-computer interfaces
 
@@ -96,13 +87,13 @@ A BCI reads neural signals to control a device. The Neuralink, Synchron and Para
 investigational. Trial figures come from [ClinicalTrials.gov][ct] records, where enrolment can be an estimate.
 This section makes no claim about safety or benefit.
 
-- **Apple BCI HID** (human interface device) protocol (Apple; documented, read 2026-12-23). An operating-system
+- **Apple BCI HID** (human interface device) protocol (Apple; level: documented; read 2026-12-23). An operating-system
   input path for third-party BCI hardware on iOS, iPadOS and visionOS 26.0 and later, working with Switch Control
   and AssistiveTouch. Its input actions include invoking the assistant and toggling dictation, and the descriptor
   can support two-way communication, with Switch Control scan information sent back to the device
   ([HID reference][apple-bci]). Why it matters: a documented route from a BCI
   to an on-device assistant.
-- **Neuralink** (read 2026-12-23).
+- **Neuralink** (levels: registry, vendor claim; read 2026-12-23).
   - FDA (US Food and Drug Administration) approval to start the LINK pivotal study, posted 2026-11-25; the
     company calls it the first pivotal trial for an implantable BCI in the US (vendor claim)
     ([updates][nl-updates]). Registry: [NCT07990801][nct-link] recruiting, estimated 20 participants.
@@ -113,7 +104,7 @@ This section makes no claim about safety or benefit.
   - Agent integration (company post of 2026-10-29): a hackathon prototype in which one speech-study participant
     starts a Grok computer-use agent by imagining "Hey Neuralink" and a task. The post describes no confirmation
     step ([hackathon post][nl-hack]). A prototype on an investigational device, not a product.
-- **Synchron** (read 2026-12-23). The Stentrode, placed through the jugular vein, is investigational and "not
+- **Synchron** (levels: registry, vendor claim; read 2026-12-23). The Stentrode, placed through the jugular vein, is investigational and "not
   currently approved for commercial use in any geography" ([company site][synchron]). Registry: the COMMAND study
   ([NCT05035823][nct-command]) and INTENT ([NCT07543367][nct-intent]) are active, not recruiting; a Canadian
   study ([NCT07446114][nct-syn-ca]) is terminated for insufficient recruitment. The company's news page
@@ -121,19 +112,19 @@ This section makes no claim about safety or benefit.
   Chiral (2025-03-19, "world's first" is the vendor's claim) and Apple's BCI HID protocol (2025-08-04)
   ([news page][synchron-news]); only the headlines were read. Why it matters: one headline names an OpenAI-powered
   chat feature for an implant; the release body was not read.
-- **Precision Neuroscience** (read 2026-12-23). FDA 510(k) clearance for the Layer 7 cortical electrode
+- **Precision Neuroscience** (levels: documented for the clearance, vendor claim for counts; read 2026-12-23). FDA 510(k) clearance for the Layer 7 cortical electrode
   array, covering recording, monitoring and stimulation on the brain surface for up to 30 days; the company says
   its full wireless BCI is still in development ([release][precision-release]). The FDA record K242618, for the
   applicant's "Layer 7-T", shows a decision date of 2025-03-30 ([FDA record][fda-k242618]); the release does not
   cite the number, so the match is by applicant and date. It reports 100+ implanted clinical study patients (vendor claim,
   [site][precision]). No LLM (large language model) or agent integration was found in these pages.
-- **Paradromics** (read 2026-12-23). Investigational Device Exemption (IDE: permission to run a study) for the
+- **Paradromics** (levels: registry, announced, vendor claim; read 2026-12-23). Investigational Device Exemption (IDE: permission to run a study) for the
   Connect-One early feasibility study, announced 2025-11-20 ([IDE release][par-ide]); first long-term implant
   announced 2026-06-17 ([release][par-first]); recruitment widened to the whole US 2026-10-26
   ([release][par-nation]). The company reported real-time speech by the first participant on 2026-09-14,
   including a live phone call (vendor claim, [release][par-speech]). Registry: [NCT07357428][nct-par] recruiting.
   Control of AI models is described as a future use, not a feature.
-- **Blackrock Neurotech** (read 2026-12-23). Its home page reports "19+ years of human studies" and more than
+- **Blackrock Neurotech** (levels: vendor claim, registry for the academic study; read 2026-12-23). Its home page reports "19+ years of human studies" and more than
   1000 labs equipped (vendor claims, [site][blackrock]); that page gave no trial or clearance status and no LLM
   or agent integration. A separate academic study at the Technical University of Munich registers
   control of "AI-based neuro-assistants" (robotic assistive devices) using Blackrock arrays or another electrode
@@ -141,7 +132,7 @@ This section makes no claim about safety or benefit.
 
 ## Principles
 
-Our own working rules, drawn from the entries above.
+Our own working rules, drawn only partly from the entries above.
 
 - **Consent.** Ask at the point of action, show who is asking and what will happen, and make "no" and "not now"
   as easy as "yes". Agreeing to open something is not agreeing to what it does next.
@@ -151,7 +142,7 @@ Our own working rules, drawn from the entries above.
 - **Latency and attention.** Every interrupt spends the person's attention: ask rarely, batch what can wait, and
   keep state so a slow answer loses nothing. Re-check the world after a long pause before acting on an old
   approval.
-- **Failure and abuse.** Treat silence as no. Make corrections cheap where input is noisy (voice, gaze, neural
+- **Failure and abuse.** Treat silence as no. Make corrections cheap where input is noisy (voice, neural
   decoding), and require confirmation before irreversible actions. Threats, including agents that hire people,
   are in the [vulnerability landscape](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md).
 
@@ -159,8 +150,9 @@ Our own working rules, drawn from the entries above.
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Amazon Mechanical Turk | Home page states the service permanently closed on 2026-09-30. Reassess: the service reopens. | 2026-12-23 | [mturk.com][mturk] |
-| Payman | Home page now offers AI agents that handle money for banks and credit unions; it shows no agents paying people for tasks, and the docs host docs.paymanai.com did not resolve. Reassess: its docs describe agents paying people for work. | 2026-12-23 | [paymanai.com][payman] |
+| Amazon Mechanical Turk | Fails "alive": the home page states the service permanently closed on 2026-09-30. Reassess: the service reopens. | 2026-12-23 | [mturk.com][mturk] |
+| Payman | Fails "usable artifact" for this section: the home page offers AI agents that handle money for banks and credit unions and shows no product through which agents pay people; docs.paymanai.com did not resolve. Reassess: a product you can sign up for lets agents pay people for work. | 2026-12-23 | [paymanai.com][payman] |
+| Apple accessibility features announced for 2026 (image follow-up questions, natural-language Voice Control, eye-tracking wheelchair control) | Fails "usable artifact": announced for later in 2026, availability not verified. Reassess: Apple's release notes or support pages show them shipped. | 2026-12-23 | [Apple announcement][apple-a11y] |
 
 ## Sources
 
@@ -169,7 +161,6 @@ Our own working rules, drawn from the entries above.
 | [MCP elicitation][mcp-elicit] | Form and URL modes, user actions, credential rule |
 | [A2A specification][a2a-spec] | Input-required and auth-required task states |
 | [OpenAI Agents SDK: human in the loop][oai-hitl] | Tool approval, interruptions, resume |
-| [LangGraph interrupts][lg-interrupts] | Pause, checkpoint and resume behaviour |
 | [OpenAI Realtime guide][oai-realtime] | Speech-to-speech models and tools |
 | [Gemini Live API][gemini-live] | Turn-based and full-duplex voice models |
 | [Meta Ray-Ban Display launch][meta-display] | Glasses, wristband, US sale date |
@@ -202,7 +193,6 @@ Our own working rules, drawn from the entries above.
 [mcp-elicit]: https://modelcontextprotocol.io/specification/latest/client/elicitation
 [a2a-spec]: https://a2a-protocol.org/latest/specification/
 [oai-hitl]: https://openai.github.io/openai-agents-python/human_in_the_loop/
-[lg-interrupts]: https://docs.langchain.com/oss/python/langgraph/interrupts
 [oai-realtime]: https://developers.openai.com/api/docs/guides/realtime
 [gemini-live]: https://aistudio.google.com/docs/live-api
 [meta-display]: https://about.fb.com/news/2025/09/meta-ray-ban-display-ai-glasses-emg-wristband/
