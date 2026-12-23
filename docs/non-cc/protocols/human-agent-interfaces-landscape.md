@@ -22,7 +22,7 @@ The person decides whether the agent may go on.
   must not be used for passwords, API keys, tokens or payment credentials. In URL mode, "accept" records consent
   to open the link, not completion of what happens there ([elicitation spec][mcp-elicit]). Why it matters: a
   standard place for a tool server to stop and ask a person.
-- **Agent-to-Agent Protocol (A2A) interrupted task states** (A2A project; documented, read 2026-12-23). A task can enter
+- **Agent2Agent (A2A) protocol interrupted task states** (A2A project; documented, read 2026-12-23). A task can enter
   `TASK_STATE_INPUT_REQUIRED` or `TASK_STATE_AUTH_REQUIRED`, both defined as interrupted states
   ([A2A specification][a2a-spec]). Why it matters: a calling agent can tell "waiting for a person or a credential"
   apart from "still working".
@@ -53,8 +53,8 @@ The person and the agent work on the same thing at the same time.
   [input by harness](../coding-agents/coding-agents-comparison-landscape.md#input-by-harness).
 - **Meta Ray-Ban Display and Meta Neural Band** (Meta; shipped, read 2026-12-23). Glasses with an in-lens
   display and Meta AI, controlled with a wristband that reads muscle signals (electromyography, EMG). This is not
-  a brain-computer interface. On sale in the US from 2025-09-30 ([launch post][meta-display]) and since extended
-  to the UK, Canada, France, Italy and Germany ([Connect 2026 post][meta-connect]). Muse, Meta's personal agent,
+  a brain-computer interface. On sale in the US from 2025-09-30 ([launch post][meta-display]); expansion to the
+  UK, Canada, France, Italy and Germany is announced ([Connect 2026 post][meta-connect]). Muse, Meta's personal agent,
   is announced for the glasses "in the coming months" (same post), not shipped. Why it matters: an agent that
   sees what the wearer sees.
 - **Gemini intelligent eyewear** (Google, Samsung, Gentle Monster, Warby Parker; shipped, read 2026-12-23).
@@ -69,21 +69,22 @@ The person and the agent work on the same thing at the same time.
   eye-tracking wheelchair control on Vision Pro with named drive systems
   ([Apple announcement][apple-a11y]). Why it matters: the same "describe it, then act" loop agents use.
 - **Be My AI** (Be My Eyes; shipped, read 2026-12-23). AI visual descriptions for blind and low-vision users
-  inside the Be My Eyes app, with human volunteers for harder requests ([Be My AI][be-my-ai]). Why it matters:
+  inside the Be My Eyes app, with human support on hand for tougher requests ([Be My AI][be-my-ai]). Why it matters:
   an agent as assistive technology with a human fallback.
 - **Accessibility checks by agents**: skills and plugins that review interfaces against WCAG (Web Content
   Accessibility Guidelines) are listed in the
   community skills landscape, under
   [reference checklists](../../cc-community/CC-community-skills-landscape.md#agent-personas-3-and-reference-checklists-4)
   and [UI and design skills](../../cc-community/CC-community-skills-landscape.md#ui-and-design-skills), and in the
-  official plugins landscape, under
+  official plugins landscape, where the Cowork `design` plugin (WCAG 2.1 AA audits) is set apart from
   [Frontend Design](../../cc-native/plugins-ecosystem/CC-official-plugins-landscape.md#frontend-design).
 
 ## Human below the agent: agents hiring or paying people
 
 The agent sets the task and a person carries it out.
 
-- **RentAHuman** (RawLabs Inc.; shipped marketplace, read 2026-12-23): [site][rentahuman]; covered in
+- **RentAHuman** (RawLabs, Inc. per its [terms][rentahuman-terms]; shipped marketplace, read 2026-12-23):
+  [site][rentahuman]; covered in
   [agents paying people](agentic-payments-landscape.md#agents-paying-people-rentahuman). Abuse findings:
   [agents that hire humans](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md#agents-that-hire-humans-abuse-on-a-live-marketplace-added-2026-12-16).
 
@@ -105,7 +106,8 @@ This section makes no claim about safety or benefit.
   - FDA (US Food and Drug Administration) approval to start the LINK pivotal study, posted 2026-11-25; the
     company calls it the first pivotal trial for an implantable BCI in the US (vendor claim)
     ([updates][nl-updates]). Registry: [NCT07990801][nct-link] recruiting, estimated 20 participants.
-  - 21 participants enrolled in trials worldwide as of the company's 2026-01-28 post ([two years][nl-2y]).
+  - Over 30 implanted participants across feasibility studies in the US, Canada and the UK, per the 2026-11-25
+    post ([updates][nl-updates]); the company's 2026-01-28 post had said 21 ([two years][nl-2y]).
   - Breakthrough Device designations (not an approval) for speech restoration and Blindsight
     ([updates][nl-updates]).
   - Agent integration (company post of 2026-10-29): a hackathon prototype in which one speech-study participant
@@ -232,5 +234,6 @@ Our own working rules, drawn from the entries above.
 [nct-tum]: https://clinicaltrials.gov/study/NCT07994870
 [blackrock]: https://blackrockneurotech.com/
 [rentahuman]: https://rentahuman.ai/about
+[rentahuman-terms]: https://rentahuman.ai/terms
 [mturk]: https://www.mturk.com/
 [payman]: https://paymanai.com/
