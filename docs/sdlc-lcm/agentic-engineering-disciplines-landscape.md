@@ -367,7 +367,8 @@ rests on SEBoK.
   parallel fan-out → eval-gated PRs → exception review.
 - [polyforge-orchestrator][polyforge] (dev loop): `cc-parallel.sh` runs one Claude Code prompt across
   many repos in parallel; `learnings-sync.sh` is written to distil local session data into learnings committed to this
-  research repo, where its target folder has no commits; `estate-status.sh`
+  research repo, where its target folder `docs/learnings/cc-bigpicture/` has no commits (the separate weekly
+  aggregator that mirrors each repo's `AGENT_LEARNINGS.md` into `docs/learnings/per-repo/` does run); `estate-status.sh`
   is a read-only sweep of open PRs, issues, alerts and CI across the estate. `contributions.schema.json` calls itself
   cross-project task state written by `cc-parallel.sh`, but that script does not mention the file, and the state file's
   last commit is from 2026-05-16.
@@ -375,7 +376,7 @@ rests on SEBoK.
   session per managed project.
 - **Caveat:** the apex is not live. `goals.json` holds no goals, and [STATUS.md][qte77-status] calls the
   rails "dormant-but-ready". The fan-out and status-sweep scripts are in the repos (read, not run); the task state
-  file is not being updated and the learnings sync has no committed output here; goal-directed steering is designed,
+  file is not being updated and the learnings sync has no committed output here (the weekly aggregator does); goal-directed steering is designed,
   not shipped.
 
 ## §2. The "-driven development" ladder
