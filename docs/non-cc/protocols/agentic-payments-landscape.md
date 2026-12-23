@@ -21,7 +21,7 @@ Mandates *are* the authorization primitive) and the security angle in
 | Protocol | Backer / governance | Mechanism | Settlement | Maturity |
 |---|---|---|---|---|
 | **x402** | Coinbase-originated → **x402 Foundation** under the Linux Foundation (read 2026-12-23) | HTTP `402` challenge/response; signed payment header | Several chains, including Base and Solana (EIP-3009 / Permit2 on EVM chains) | Live; Apify's 20k+ tools figure is a vendor claim |
-| **Google AP2** | Google (`google-agentic-commerce`) | **Mandates** (W3C VC): Intent→Cart→Payment, ECDSA/P-256 — an authorization layer, not a rail | Payment-method-agnostic | Early (v0.2.0, 2026-04-28) |
+| **Google AP2** | Google (`google-agentic-commerce`); donation to the FIDO Alliance announced 2026-04-28 | **Mandates** (W3C VC): Intent→Cart→Payment, ECDSA/P-256 — an authorization layer, not a rail | Payment-method-agnostic | Early (v0.2.0, 2026-04-28) |
 | **Stripe MPP** | Stripe + Tempo (Machine Payments Protocol) | HTTP `402` challenge; agent authorizes, retries, gets the resource plus a receipt | Cards via Shared Payment Tokens; USDC.e on Tempo, USDC on Solana | Documented in Stripe's docs |
 | **L402** | Lightning Labs | HTTP `402` + `WWW-Authenticate: L402 macaroon=…, invoice=…`; credential = macaroon + invoice preimage | Bitcoin Lightning | Spec + reference repo (no maturity label) |
 | **ACP** (Agentic Commerce Protocol — disambiguation below) | **OpenAI + Stripe** | Programmatic buyer→agent→business commerce flows | Stripe Shared Payment Token (underlying rail not specified) | Beta per its repository; ChatGPT is the first implementing platform |
@@ -48,9 +48,9 @@ marketplace payable via x402 without API keys — an agent funds a **Coinbase Ag
 with USDC on Base, buys a **prepaid token balance** (`npx awal x402 pay`, $1 minimum, acts as a hard
 spending cap), and each Actor run draws it down. The blog also lists USDC and USDT on Solana as payment
 options. It embeds Apify's own post of 2026-06-30 claiming **20,000+** tools buyable over x402, up from
-about 2,000 (vendor claim; the article text says only "thousands of Actors" and the docs give no count), and
-says a prepaid token runs any Actor that uses limited permissions, while Actors needing full permissions
-return an error (read 2026-12-23).
+about 2,000 (vendor claim; the article text says only "thousands of Actors" and the docs give no count,
+read 2026-12-23). Per the docs, a prepaid token runs any Actor that uses limited permissions, while Actors
+needing full permissions return an error (read 2026-12-23).
 A prior community RFC to gate payments *inside the MCP server* per-tool-call
 ([apify-mcp-server#626][x402-mcp-issue], via a `@tomopay/gateway` supporting both x402 and Stripe MPP)
 was **closed as superseded** by this platform-level integration — i.e., agent payments are landing at
@@ -67,8 +67,8 @@ human" primitive, AP2 sits at the seam of payments and **agent identity/auth** �
 [../sdlc-lcm/agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md).
 Release history from the repo's tags: `v0.1.0` on 2025-09-16, `v0.2.0` on 2026-04-28, whose notes say
 "This is the second release of AP2. It focuses on providing Human Not Present flows."
-([release][ap2-v020]). Still the latest release as of 2026-12-23. On 2026-04-29 the FIDO Alliance, a
-standards body, reported that Google had donated AP2 to it ([FIDO Alliance][ap2-fido], read 2026-12-23).
+([release][ap2-v020]). Still the latest release as of 2026-12-23. On 2026-04-28 Google announced that it is donating AP2 to the FIDO
+Alliance, a standards body ([Google][ap2-fido], read 2026-12-23).
 
 ### Stripe MPP (Machine Payments Protocol)
 
@@ -271,7 +271,7 @@ above.
 |---|---|
 | [x402 (x402 Foundation, Linux Foundation)][x402-repo] | x402 protocol home; canonical repo moved from coinbase/x402 (now a fork) to x402-foundation/x402 |
 | [LF x402 Foundation launch][x402-lf] · [`exact` EVM scheme][x402-exact-evm] | Governance and members; EIP-3009 and Permit2 (read 2026-12-23) |
-| [FIDO Alliance on AP2][ap2-fido] | AP2 donation (2026-04-29; read 2026-12-23) |
+| [Google: AP2 to the FIDO Alliance][ap2-fido] | Donation announcement (2026-04-28; read 2026-12-23) |
 | [ACP repository][acp-repo] | Maintainers, beta status, spec versions (read 2026-12-23) |
 | [Apify: introducing x402][x402-apify-blog] · [Apify x402 docs][x402-apify-docs] | Live x402 integration + case study |
 | [apify-mcp-server#626][x402-mcp-issue] | Closed RFC: MCP-level payment gating (x402 + Stripe MPP) |
@@ -296,7 +296,7 @@ above.
 [x402-mcp-issue]: https://github.com/apify/apify-mcp-server/issues/626
 [x402-lf]: https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications
 [x402-exact-evm]: https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_evm.md
-[ap2-fido]: https://fidoalliance.org/google-donates-agent-payments-protocol-to-fido-alliance/
+[ap2-fido]: https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/
 [acp-repo]: https://github.com/agentic-commerce-protocol/agentic-commerce-protocol
 [ap2]: https://github.com/google-agentic-commerce/AP2
 [acp]: https://agenticcommerce.dev

@@ -98,7 +98,7 @@ Write the full name on first use. All four were checked at their owner's source 
 
 | Name | Owner | Connects | Status |
 |---|---|---|---|
-| **Agent Client Protocol** | Its own GitHub organization ([repository][acp-client]); started by [Zed](../coding-agents/zed-analysis.md) | Code editors to coding agents ([transports](agent-transports-ipc-landscape.md#transports-and-their-documented-users)) | Active; stable protocol version 1 |
+| **Agent Client Protocol** | Its own GitHub organization ([repository][acp-client]); moved there from Zed's organization ([Zed analysis](../coding-agents/zed-analysis.md#agent-client-protocol-acp)) | Code editors to coding agents ([transports](agent-transports-ipc-landscape.md#transports-and-their-documented-users)) | Active; stable protocol version 1 |
 | **Agent Communication Protocol** | IBM Research (BeeAI), then the Linux Foundation | Agent to agent | Merged into A2A; [archived][ibm-acp] |
 | **Agent Connect Protocol** | AGNTCY | Callers to remote agents | [Archived][acp-connect] |
 | **Agentic Commerce Protocol** | OpenAI and Stripe ([repository][acp-commerce]) | Buyers' agents to merchant checkout ([agentic payments](agentic-payments-landscape.md)) | Beta |

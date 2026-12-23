@@ -64,7 +64,7 @@ separate messaging layer for carrying A2A and MCP traffic, not covered in detail
 - **Loopback (127.0.0.1)**: binding to loopback keeps other machines out, but not other local processes,
   so an authentication token still matters. Claude Code's VS Code integration binds to `127.0.0.1` and
   sends a random token in a request header ([settings page][vscode-settings], checked in the linked doc).
-  Codex rejects WebSocket requests that carry an `Origin` header, and warns that its non-loopback
+  Codex's WebSocket listener (`ws://`) rejects requests that carry an `Origin` header, and its docs warn that non-loopback
   WebSocket listeners currently accept unauthenticated connections by default
   ([docs][codex-app-server], read 2026-12-23).
 - **DNS (Domain Name System) rebinding**: a web page can use it to reach a local server. The MCP
