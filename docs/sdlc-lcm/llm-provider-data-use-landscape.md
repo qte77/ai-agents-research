@@ -20,7 +20,7 @@ platforms that resell them (Azure, AWS, Google Vertex AI), routers and open-mode
 Together AI, Fireworks AI, Hugging Face Inference Providers) and two assistant products agents are built on
 or beside (GitHub Copilot, Perplexity).
 
-**How to read it:** every cell was read at the provider's own page on 2026-12-14 and is what that page says,
+**How to read it:** every cell was read at the provider's own page on 2026-12-14 (the GitHub Copilot row on 2026-12-23) and is what that page says,
 not an audit of what the provider does. Contract terms (a data processing agreement or an enterprise order
 form) can override these pages. Not legal advice. Where a page gives no answer, the cell says "not stated"
 and the [Not verified](#not-verified) section lists what was read.
@@ -39,7 +39,7 @@ and the [Not verified](#not-verified) section lists what was read.
 | OpenRouter | n/a | No (OpenRouter itself) | Metadata only, unless you opt in or content is flagged as potential CSAM | Per request, per account or in guardrails |
 | Mistral | Yes, opt-out | Free Studio: may train; pay-as-you-go: opt-out | API: 30 rolling days for abuse monitoring | Pay-as-you-go, stateless calls, by request |
 | xAI (SpaceXSI) | May train, with a user setting; default not stated | No | API: 30 days | Team-wide toggle |
-| GitHub Copilot | Free, Pro, Pro+, Max: yes since 2026-04-24, opt-out | Business, Enterprise: no, by contract | Business, Enterprise: IDE, CLI and Copilot app prompts not kept by default; other surfaces kept for the life of the account | Through GitHub's agreements with model hosts, with named Anthropic exceptions; no customer switch found |
+| GitHub Copilot | Free, Pro, Pro+, Max: yes since 2026-04-24, opt-out | Business, Enterprise: no, by contract | Business, Enterprise, per the Trust Center: IDE, CLI and Copilot app prompts not kept by default; other surfaces kept for the life of the account (cloud agent chat on Actions: 28 days, see below) | Through GitHub's agreements with model hosts, with named Anthropic exceptions; no customer switch found |
 | Meta | Not verified | Standard tier: no; discounted tier: may | No fixed period stated | Qualified teams, via sales |
 | DeepSeek | Policy lists training as a purpose; opt-out right listed | Not stated for the API | "As long as necessary" | Not stated |
 | Groq | n/a | No (services agreement) | Inference data not retained; logs up to 30 days | Console setting |
@@ -176,21 +176,22 @@ xAI's docs and legal pages now appear under the SpaceXSI name.
   you have given us documented instructions to do so" (terms linked from the [Trust Center FAQ][gh-trust]). Individual plans fall under section J of
   the Terms of Service, which grants GitHub a license to train on Inputs and Outputs unless the user opts out or a
   customer or volume licensing agreement governs the use ([ToS][gh-tos], effective 2026-04-27).
-- **Retention (Business and Enterprise):** the Trust Center FAQ says prompts and outputs from the IDE, the Copilot
+- **Retention:** for Business and Enterprise, the Trust Center FAQ says prompts and outputs from the IDE, the Copilot
   app and Copilot CLI are "Not retained by default", though GitHub may keep them for a limited period to
   investigate confirmed violations of its policies or to protect its services; prompts and outputs from other
   Copilot access are "Retained for the life of the account"; user engagement data is kept two years
-  ([Trust Center][gh-trust], read 2026-12-23). GitHub's cloud agent docs give a separate figure for chat data from
-  agent sessions: 28 days when the session runs on GitHub Actions, the life of the account in a cloud sandbox
+  ([Trust Center][gh-trust], read 2026-12-23). GitHub's cloud agent docs give a separate figure, not tied to a plan,
+  for chat data from agent sessions: 28 days when the session runs on GitHub Actions, the life of the account in a
+  cloud sandbox
   ([Copilot on GitHub][gh-surfaces], read 2026-12-23). The two pages don't say how these fit together.
 - **Model hosts:** GitHub holds ZDR agreements with some model hosts, such as OpenAI, and with Anthropic for
   generally available Anthropic features; the pages read show no ZDR switch for customers. Re-read 2026-12-23: with
   Claude Fable 5.1, Fable 5.2 and Opus 5.6, Anthropic keeps prompts and outputs by default to run safety
   classifiers. Eligible enterprises can ask for ZDR on the Fable models under an exemption that runs to the end of
-  2026, on condition that they use the model only internally; on Opus 5.6, certain eligible Business and
-  Enterprise customers may be approved for ZDR ([model hosting][gh-host]).
+  2026; on Opus 5.6, certain eligible Business and Enterprise customers may be approved for ZDR. Either way, the
+  customer agrees to use the model only for internal operations ([model hosting][gh-host]).
 - **Sub-processors:** GitHub's list covers services to Enterprise customers under its data protection agreement and
-  gives 30 days' notice of new names. Under "AI Inference and AI Services" it lists Amazon Web Services, Anthropic,
+  gives at least 30 days' notice of new names. Under "AI Inference and AI Services" it lists Amazon Web Services, Anthropic,
   Cerebras, Fireworks AI, Google Cloud, Microsoft Azure, OpenAI and xAI ([sub-processors][gh-subproc], read
   2026-12-23).
 

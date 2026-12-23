@@ -57,8 +57,9 @@ Plans, per [GitHub's plans][plans] (read 2026-11-27):
 unauthorized access, reselling Actions as a commercial service, remote desktops, or a disproportionate burden on
 GitHub's servers (a content delivery network or part of a serverless application are the examples). A sixth
 limit applies only to GitHub-hosted runners: "any other activity unrelated to the production, testing,
-deployment, or publication of the software project associated with the repository". So a hosted runner is for
-the repository's own software work; a self-hosted runner drops that limit but keeps the other five. Misuse can
+deployment, or publication of the software project associated with the repository". The same section also
+says, with no runner condition, "You may only access and use GitHub Actions to develop and test your
+application(s)". So neither runner type opens Actions to work other than software development. Misuse can
 lead to stopped jobs, disabled repositories or a suspended account ([terms][actions-terms]). Whether a given agent
 workload counts as the repository's software work is a reading of these terms, not something the page decides.
 

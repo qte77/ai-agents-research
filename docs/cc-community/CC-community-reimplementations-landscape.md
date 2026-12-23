@@ -3,7 +3,7 @@ title: CC Community Reimplementations Landscape
 purpose: Survey of community reimplementations and educational deconstructions of Claude Code — cleanroom rebuilds, spec-derived ports, educational courses, and leak-derived alternatives.
 status: research
 created: 2026-04-04
-updated: 2026-12-08
+updated: 2026-12-23
 ---
 
 ## Summary
