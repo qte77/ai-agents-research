@@ -301,10 +301,10 @@ qte77 repo set, our own and public (read 2026-12-23). The mapping onto this page
 | Factory part (this page) | Across many repos | qte77 mechanism | Evidence |
 |---|---|---|---|
 | Context layer (freeCodeCamp), pinned skills (Meppiel) | Distributed as versioned plugins, not copied by hand | A [plugin marketplace][ccp-market] with a version per local plugin; a [check][ccp-vercheck] fails a PR that changes a plugin without a version change | Check's latest runs passed (2026-12-18) |
-| Verification stage (Augment) | One CI definition, called by each repo | [Reusable workflows][qte-gh] that callers pin to a commit, such as [the plugin repo's lint caller][ccp-lint] | Caller's latest runs passed (2026-12-18) |
+| Verification stage (Augment) | Shared CI definitions that repos can call | [Reusable workflows][qte-gh] that callers pin to a commit, such as [the plugin repo's lint caller][ccp-lint] | Caller's latest runs passed (2026-12-18) |
 | One gate at merge (Meppiel) | Rulesets and a written standard | qte77 is a personal account, so the rulesets read are set per repo ([this repo's][aar-rules], [the plugin repo's][ccp-rules]); [estate standards][qte-standards] describe the target, not the state | Rulesets active; standard documented |
 | Intake stage (Augment) | One prompt or goal fanned out to several repos | The orchestrators and goal file under [estate engineering](agentic-engineering-disciplines-landscape.md#above-the-loop-estate-engineering-our-extension) | Scripts at HEAD, run not observed; goals dormant |
-| Status across repos (our addition) | A status view across repos | [`estate-status.sh`][qte-status-sh], a read-only sweep of PRs, issues, alerts and CI | Script read, not run |
+| Status across repos (our addition) | A status view across repos | [`estate-status.sh`][qte-status-sh] (described under estate engineering) | Script read, not run |
 | Learnings flow (our addition) | Learnings leave the repo they came from | A weekly [aggregator][aar-learn] mirrors `AGENT_LEARNINGS.md` files into this repo by pull request; a [digest](../learnings/cross-repo-digest.md) is distilled by hand | Latest runs passed (2026-12-21) |
 
 **Drift between repos is what a one-repo factory does not have** (our reading). Seen on 2026-12-23:
