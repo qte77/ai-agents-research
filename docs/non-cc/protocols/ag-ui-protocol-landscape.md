@@ -34,7 +34,7 @@ Core primitives ([spec][a2a-spec]):
 
 Complementary to MCP, not competing: "encapsulating an agent as a simple [tool] is fundamentally limiting" ([spec][a2a-spec]) — MCP is agent↔tools, A2A is agent↔agent.
 
-**Status, re-checked 2026-12-23:**
+**Status** (release and `dev-1.1` work re-checked 2026-12-23; other bullets carry their own dates):
 
 - **Release:** `v1.0.1` (published 2026-05-28) is still the latest GitHub release; its notes include
   "prefer `application/a2a+json` in HTTP binding" ([releases][a2a-releases], read 2026-12-23). The spec site still shows

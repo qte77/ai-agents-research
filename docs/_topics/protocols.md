@@ -22,11 +22,11 @@ inter-process communication (IPC) channels that carry them. Pointers only; see
 | [ag-ui-protocol-landscape.md](../non-cc/protocols/ag-ui-protocol-landscape.md) | The protocol landscape: A2A, AGNTCY, ANP, MCP, AG-UI, A2UI | non-cc |
 | [ag-ui-protocol-landscape.md § A2A](../non-cc/protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol) | Agent-to-agent tasks, agent cards and task states | non-cc |
 | [ag-ui-protocol-landscape.md § ACP: Four Protocols, One Acronym](../non-cc/protocols/ag-ui-protocol-landscape.md#acp-four-protocols-one-acronym) | The four protocols named ACP, told apart | non-cc |
-| [ag-ui-protocol-landscape.md § MCP as a Protocol Spec](../non-cc/protocols/ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec) | MCP as a specification and its governance | non-cc |
+| [ag-ui-protocol-landscape.md § MCP as a Protocol Spec](../non-cc/protocols/ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec) | MCP as a specification and its revisions | non-cc |
 | [ag-ui-protocol-landscape.md § AG-UI](../non-cc/protocols/ag-ui-protocol-landscape.md#ag-ui-agent-user-interaction-protocol) | Agent-to-user event streaming for front ends | non-cc |
-| [zed-analysis.md § Agent Client Protocol (ACP)](../non-cc/coding-agents/zed-analysis.md#agent-client-protocol-acp) | The editor-to-agent protocol Zed created | non-cc |
+| [zed-analysis.md § Agent Client Protocol (ACP)](../non-cc/coding-agents/zed-analysis.md#agent-client-protocol-acp) | The editor-to-agent protocol, started under Zed's GitHub organization | non-cc |
 | [goose-analysis.md § ACP](../non-cc/agents/goose-analysis.md#acp-agent-client-protocol) | Goose's Agent Client Protocol support | non-cc |
 | [browser-agents-landscape.md § WebMCP](../non-cc/agents/browser-agents-landscape.md#webmcp) | Web pages exposing tools to in-browser agents | non-cc |
-| [agentic-payments-landscape.md § x402](../non-cc/protocols/agentic-payments-landscape.md#x402-the-anchor) | HTTP 402 payments by agents, and the other payment protocols that follow it | non-cc |
+| [agentic-payments-landscape.md § x402](../non-cc/protocols/agentic-payments-landscape.md#x402-the-anchor) | HTTP 402 payments by agents (x402) | non-cc |
 | [agent-plugins-standard-analysis.md](../non-cc/protocols/agent-plugins-standard-analysis.md) | An open standard for packaging skills and MCP servers as plugins | non-cc |
 | [openai-apps-plugins-analysis.md](../non-cc/protocols/openai-apps-plugins-analysis.md) | OpenAI's plugin system for ChatGPT and Codex | non-cc |

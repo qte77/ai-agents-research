@@ -20,7 +20,7 @@ Mandates *are* the authorization primitive) and the security angle in
 
 | Protocol | Backer / governance | Mechanism | Settlement | Maturity |
 |---|---|---|---|---|
-| **x402** | Coinbase-originated → **x402 Foundation** under the Linux Foundation (read 2026-12-23) | HTTP `402` challenge/response; signed payment header | Several chains, including Base and Solana (EIP-3009 / Permit2 on EVM chains) | Live; Apify's 20k+ tools figure is a vendor claim |
+| **x402** | Coinbase-originated → **x402 Foundation** under the Linux Foundation (read 2026-12-23) | HTTP `402` challenge/response; signed payment header | Several networks, including Base, Solana and Bitcoin Lightning (EIP-3009, Permit2 or ERC-7710 on EVM chains) | Live; Apify's 20k+ tools figure is a vendor claim |
 | **Google AP2** | Google (`google-agentic-commerce`); donation to the FIDO Alliance announced 2026-04-28 | **Mandates** (W3C VC): Intent→Cart→Payment, ECDSA/P-256 — an authorization layer, not a rail | Payment-method-agnostic | Early (v0.2.0, 2026-04-28) |
 | **Stripe MPP** | Stripe + Tempo (Machine Payments Protocol) | HTTP `402` challenge; agent authorizes, retries, gets the resource plus a receipt | Cards via Shared Payment Tokens; USDC.e on Tempo, USDC on Solana | Documented in Stripe's docs |
 | **L402** | Lightning Labs | HTTP `402` + `WWW-Authenticate: L402 macaroon=…, invoice=…`; credential = macaroon + invoice preimage | Bitcoin Lightning | Spec + reference repo (no maturity label) |
@@ -38,7 +38,8 @@ authorization, retries with a payment header, and the server verifies/settles. O
 **Coinbase**, it moved to the **x402 Foundation** under the Linux Foundation, whose operational launch was
 announced on 2026-07-14 with 40 members, among them AWS, Cloudflare, Google, Mastercard, Stripe and Visa
 ([press release][x402-lf], read 2026-12-23) — a real maturity signal (single-vendor → neutral governance).
-It is no longer tied to one network: the repository has scheme implementations for many chains, and its
+It is no longer tied to one network: the repository has scheme implementations for many networks (read 2026-12-23), among them an `exact`
+scheme on Bitcoin Lightning with asset BTC ([Lightning scheme][x402-exact-ln]), and its
 schemes include `exact` (fixed price) and `upto` (capped variable price). On Ethereum-compatible (EVM)
 chains, `exact` uses **EIP-3009 `TransferWithAuthorization`** (recommended), **Permit2** (fallback) or **ERC-7710** (smart-account option)
 ([`exact` EVM scheme][x402-exact-evm], read 2026-12-23).
@@ -107,7 +108,7 @@ itself warns that the scheme is "not considered to be a secure method of user au
 TLS, since the credential is "passed over the network as cleartext." Lightning Labs positions it for
 agents: "L402 allows services to charge for API endpoints in a way that is easy for AI agents to
 participate" ([overview][l402-overview]). The fetched pages don't compare it with x402; the overlap
-(both use 402, both target agents) and the difference (L402 is Lightning-only; x402 spans several chains, including Lightning) are our reading.
+(both use 402, both target agents) and the difference (L402 is Lightning-only; x402 spans several networks, including Lightning) are our reading.
 
 ### UCP (Universal Commerce Protocol) and Shopify
 

@@ -9,9 +9,9 @@ status: research
 ## What It Is
 
 The channels that carry messages between agents, tool servers and clients: inter-process communication
-(IPC) on one machine, and network transports between machines. This doc is about the **pipe**, not the
-protocol on top of it. Most of the protocols below carry [JSON-RPC][jsonrpc] (JSON remote procedure
-call) messages, so the same message format can travel over several transports.
+(IPC) on one machine, such as Unix domain sockets (UDS) and named pipes, and network transports between machines. This doc is about the **pipe**, not the
+protocol on top of it. Several of the protocols below (MCP, ACP and A2A's JSON-RPC binding) carry
+[JSON-RPC][jsonrpc] (JSON remote procedure call) messages, so the same message format can travel over several transports.
 
 This doc owns the description of the Model Context Protocol (MCP) transports. For the protocols themselves, see
 [ag-ui-protocol-landscape.md § MCP as a Protocol Spec](ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec)
@@ -39,7 +39,7 @@ All entries read 2026-12-23. "Documented" means the vendor or specification says
 |---|---|---|---|---|
 | **stdio** (standard streams of a child process) | The client starts the server or agent itself, on the same machine | [MCP][mcp-stdio]; [ACP][acp-transports] (editor launches the agent); [Codex app-server][codex-app-server] (default) | Documented | No listening port or socket file to protect |
 | **Unix domain socket** | Separate, already running processes on one machine | [Claude Code cross-session messaging](../../cc-native/agents-skills/CC-cross-session-messaging-analysis.md#the-inbox-socket-and-messaging-env-vars) (macOS, Linux, WSL 2); [Codex app-server][codex-app-server] (`--listen unix://`) | Shipped | Access can be limited by operating-system user |
-| **Named pipe** (Windows) | The same role on native Windows | [Claude Code cross-session messaging](../../cc-native/agents-skills/CC-cross-session-messaging-analysis.md#the-inbox-socket-and-messaging-env-vars) | Shipped | The Windows counterpart needs its own authentication check |
+| **Named pipe** (Windows) | The same role on native Windows | [Claude Code cross-session messaging](../../cc-native/agents-skills/CC-cross-session-messaging-analysis.md#the-inbox-socket-and-messaging-env-vars) | Shipped | The Windows counterpart needs its own authentication check (our reading) |
 | **WebSocket on loopback** | A two-way channel to a local editor or app process | [Claude Code IDE integration](../../cc-native/configuration/CC-ide-integration-protocol.md) (VS Code); [Codex app-server][codex-app-server] (`ws://`, experimental and unsupported) | Shipped; experimental in Codex | Any local process, and possibly a web page, can try to connect |
 | **HTTP on loopback** | A local server that several clients connect to | [MCP Streamable HTTP][mcp-http] run locally | Documented | Exposed to DNS rebinding unless the server checks `Origin` |
 | **HTTP across machines** | Remote tool servers and remote agents | [MCP Streamable HTTP][mcp-http]; [A2A][a2a-spec] JSON-RPC and HTTP+JSON (REST) bindings | Documented | Passes ordinary web infrastructure; needs TLS and authentication |
@@ -59,8 +59,9 @@ separate messaging layer for carrying A2A and MCP traffic, not covered in detail
   above).
 - **Unix domain sockets and named pipes**: Claude Code restricts its inbox socket to the operating-system
   user on macOS and Linux, refuses a socket directory it cannot accept, and on native Windows requires each
-  connection to authenticate with a key only that user can read ([docs][cc-xsm], read 2026-12-23). File
-  and pipe permissions separate users, not processes of the same user.
+  connection to authenticate with a key only that user can read ([docs][cc-xsm], read 2026-12-23; details in
+  [cross-session messaging](../../cc-native/agents-skills/CC-cross-session-messaging-analysis.md#the-inbox-socket-and-messaging-env-vars)). File and pipe permissions separate users, not processes of the same user
+  (our reading).
 - **Loopback (127.0.0.1)**: binding to loopback keeps other machines out, but not other local processes,
   so an authentication token still matters. Claude Code's VS Code integration binds to `127.0.0.1` and
   sends a random token in a request header ([VS Code settings page][vscode-settings], read 2026-12-23).
