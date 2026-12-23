@@ -32,7 +32,7 @@
     "quote": "GA date: October CY2026",
     "ms_date": null
   },
-  "https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview": {
+  "https://learn.microsoft.com/en-us/copilot/managed-runtime/overview": {
     "quote": "All four paths produce the same kind of artifact",
     "ms_date": "2026-12-14T00:00:00Z"
   },
@@ -40,7 +40,7 @@
     "quote": "Makers who build in Lovable and deploy to your tenant",
     "ms_date": "2026-12-02T00:00:00Z"
   },
-  "https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/managed-runtime-security-governance": {
+  "https://learn.microsoft.com/en-us/copilot/managed-runtime/managed-runtime-security-governance": {
     "quote": "App code runs inside a sandboxed iframe within the managed host",
     "ms_date": "2026-12-14T00:00:00Z"
   },
