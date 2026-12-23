@@ -116,7 +116,7 @@ This section makes no claim about safety or benefit.
 - **Precision Neuroscience** (levels: documented for the clearance, vendor claim for counts; read 2026-12-23). FDA 510(k) clearance for the Layer 7 cortical electrode
   array, covering recording, monitoring and stimulation on the brain surface for up to 30 days; the company says
   its full wireless BCI is still in development ([release][precision-release]). The FDA record K242618, for the
-  applicant's "Layer 7-T", shows a decision date of 2025-03-30 ([FDA record][fda-k242618]); the release is dated
+  applicant's "Layer 7-T", shows a decision date of 2025-03-30 ([openFDA record][fda-k242618]); the release is dated
   2025-04-17, names the "Layer 7 Cortical Interface" and does not cite the number, so the match is by applicant
   and timing only. It reports 100+ implanted clinical study patients (vendor claim,
   [site][precision]). No LLM (large language model) or agent integration was found in these pages.
@@ -181,7 +181,7 @@ Our own working rules, drawn only partly from the entries above.
 | [Synchron][synchron] | Investigational status |
 | [Synchron news][synchron-news] | Release headlines |
 | [NCT05035823][nct-command] · [NCT07543367][nct-intent] · [NCT07446114][nct-syn-ca] | Synchron study records |
-| [FDA K242618][fda-k242618] | Precision 510(k) decision |
+| [FDA K242618 (openFDA record)][fda-k242618] | Precision 510(k) decision, read 2026-12-23 |
 | [Precision release][precision-release] | Scope of the clearance (company release, BioSpace copy) |
 | [Precision Neuroscience][precision] | Company figures |
 | [Paradromics IDE][par-ide] · [first implant][par-first] · [expansion][par-nation] · [speech][par-speech] | Study milestones |
@@ -215,7 +215,7 @@ Our own working rules, drawn only partly from the entries above.
 [nct-command]: https://clinicaltrials.gov/study/NCT05035823
 [nct-intent]: https://clinicaltrials.gov/study/NCT07543367
 [nct-syn-ca]: https://clinicaltrials.gov/study/NCT07446114
-[fda-k242618]: https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K242618
+[fda-k242618]: https://api.fda.gov/device/510k.json?search=k_number:K242618
 [precision-release]: https://www.biospace.com/press-releases/precision-neuroscience-receives-fda-clearance-for-high-resolution-cortical-electrode-array
 [precision]: https://precisionneuro.io/
 [par-ide]: https://paradromics.com/news/paradromics-receives-fda-approval-for-the-connect-one-clinical-study-with-the-connexus-brain-computer-interface/
