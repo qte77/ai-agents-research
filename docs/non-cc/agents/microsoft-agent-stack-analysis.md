@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-22
+updated: 2026-12-23
 status: assess
 ---
 
@@ -598,6 +598,64 @@ agent, so the actions look legitimate.
 **Claude Code:** Defender discovers it on Windows, macOS and Linux (preview), and for runtime protection on Windows
 (preview) reads its events through Claude Code's own hooks. The matrix warns that a supported agent isn't thereby a protected one:
 audit or block mode has to be set up on the device [defender-agent-matrix].
+
+### Local agents named in the support matrix (read 2026-12-23)
+
+The matrix [defender-agent-matrix] (updated 2026-12-16) names 66 local agents and VS Code extensions, each
+with a vendor. Only the combinations it lists are supported. The vendor names are Microsoft's, and no row
+gives a link or a version, so a name alone doesn't pin down a product. For example, it lists Goose under the
+Agentic AI Foundation and Windsurf under Cognition. It also lists Cursor (Anysphere) and Grok Build (SpaceXAI)
+as separate agents, although Cursor's changelog announced "Cursor is now Grok Build"
+([cursor-analysis.md § Rename](../coding-agents/cursor-analysis.md#rename-cursor-is-now-grok-build)).
+
+Platforms: W = Windows and M = macOS, both GA; M\* = macOS in preview; S = Windows Subsystem for Linux and
+L = Linux, both preview. Runtime protection exists only on Windows, in preview: *events* means Defender reads
+the agent's own event interface (its hooks); *network* means Defender inspects traffic to well-known
+inference services, which doesn't cover agents that use certificate pinning or HTTP/3. For the marked VS
+Code extensions, discovery comes from the Defender client's inventory of installed extensions; finding MCP
+server configurations still needs antivirus active mode and real-time protection.
+
+| Vendor (as the matrix names it) | Agents and platforms | Runtime protection | Covered here |
+|---|---|---|---|
+| Agentic AI Foundation | Goose CLI (W, M, S, L); Goose Desktop (W, M, S, L) | None | [goose-analysis.md](goose-analysis.md) |
+| Alibaba Cloud | Qwen Code (W, M, S, L); Qwen Code Desktop (W, S, L); Qwen Studio (W, M) | None | Qwen Code: rows in [coding-agents-comparison-landscape.md](../coding-agents/coding-agents-comparison-landscape.md); Qwen Code Desktop, Qwen Studio: none yet |
+| Amazon | Kiro CLI (W, M, S, L); Kiro IDE (W, M, S, L) | None | [kiro-analysis.md](../coding-agents/kiro-analysis.md) |
+| Amp | Amp CLI (W, M, S, L) | None | [amp-analysis.md](../coding-agents/amp-analysis.md) |
+| Anomaly | OpenCode (W, M, S, L) | None | [opencode-analysis.md](../coding-agents/opencode-analysis.md) |
+| Anthropic | Claude Code (W, M, S, L); Claude Desktop (W, M, S, L); VSCode Claude Code Extension (W, M\*) | Claude Code: events; Claude Desktop: events Code mode; VSCode Claude Code Extension: events | The whole corpus; [cc-native/](../../cc-native/README.md) |
+| Anysphere | Cursor (W, M, S, L) | None | [cursor-analysis.md](../coding-agents/cursor-analysis.md) |
+| Block | Buzz (W, M, S, L) | None | None yet |
+| ByteDance | Trae IDE (W, M, S, L) | None | [trae-analysis.md](../coding-agents/trae-analysis.md) |
+| Claw | Nanobot (W, M, S, L); ZeroClaw (W, M, S, L) | None | Name only: nanobot and ZeroClaw rows in [always-on-teammate-agents-landscape.md](always-on-teammate-agents-landscape.md) |
+| Cline | Cline CLI (W, M, S, L); VSCode Cline Extension (W, M\*) | None | [cline-analysis.md](../coding-agents/cline-analysis.md) |
+| Cognition | Devin CLI (W, M, S, L); Devin Desktop (W, M, S, L); Windsurf (W, M, S, L) | None | [devin-cli-analysis.md](../coding-agents/devin-cli-analysis.md), [windsurf-analysis.md](../coding-agents/windsurf-analysis.md) |
+| DeepSeek | DeepSeek Harness (W, M, S, L) | None | [deepseek-harness-analysis.md](../coding-agents/deepseek-harness-analysis.md) |
+| Earendil Works | Pi Coder (W, M, S, L) | None | [pi-analysis.md](../coding-agents/pi-analysis.md) (Pi's npm packages moved to the `@earendil-works` scope) |
+| Element Labs | LM Studio (W, M, S, L); LM Studio Bionic (W, M) | None | LM Studio: rows in [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md); LM Studio Bionic: none yet |
+| Factory | Droid CLI (W); Factory App (W) | None | None yet |
+| GitHub | GitHub Copilot App (W, M, S, L); GitHub Copilot CLI (W, M, S, L); VSCode GitHub Copilot Extension (W, M\*, S, L) | GitHub Copilot App: events; GitHub Copilot CLI: events; VSCode GitHub Copilot Extension: events | [github-copilot-cli-analysis.md](github-copilot-cli-analysis.md), [github-copilot-cloud-agent-analysis.md](github-copilot-cloud-agent-analysis.md) |
+| Google | Antigravity CLI (W, M, S, L); Antigravity Desktop (W, M, S, L); Antigravity IDE (W, M, S, L); Gemini CLI (W, M, S, L); VSCode Gemini Code Assist Extension (W, M\*) | None | [antigravity-analysis.md](../coding-agents/antigravity-analysis.md), [gemini-cli-analysis.md](../coding-agents/gemini-cli-analysis.md) |
+| JetBrains | Junie CLI (W, M, S, L) | None | None yet (Junie is only mentioned) |
+| Kilo Code | Kilo CLI (W, M, S, L) | None | [kilo-code-analysis.md](../coding-agents/kilo-code-analysis.md) |
+| Microsoft | Clawpilot (W, M); Foundry Local (W, M); Microsoft Scout (W, M); VS Code AI Foundry Extension (W); VS Code Windows AI Studio Extension (W) | None | None yet |
+| Moonshot AI | Kimi Code CLI (W, M, S, L); Kimi Work (W); VSCode Kimi Code Extension (W, M\*) | None | Kimi Code: [kimi-code-analysis.md](../coding-agents/kimi-code-analysis.md); Kimi Work: none yet |
+| Nous Research | Hermes Agent (W, M, S, L) | None | [hermes-agent-analysis.md](hermes-agent-analysis.md) |
+| Ollama | Ollama Desktop (W, M, S, L) | Ollama Desktop: network | Rows in [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md) |
+| OpenAI | ChatGPT Classic (W, M); ChatGPT Desktop (W, M, S, L); Codex CLI (W, M, S, L); Codex Desktop (W, M); VSCode Codex Extension (W, M\*) | ChatGPT Classic: network; ChatGPT Desktop: network Chat mode | Codex CLI: [codex-cli-analysis.md](../coding-agents/codex-cli-analysis.md); ChatGPT Classic, ChatGPT Desktop, Codex Desktop: none yet |
+| OpenClaw Foundation | OpenClaw (W, M, S, L) | OpenClaw: network | [always-on-teammate-agents-landscape.md](always-on-teammate-agents-landscape.md) |
+| Perplexity | Perplexity Desktop (W, M) | None | None yet (only mentioned) |
+| Quora | Poe Desktop (W, M) | None | None yet |
+| Replit | Replit Agent (W) | None | Rows in [coding-agents-comparison-landscape.md](../coding-agents/coding-agents-comparison-landscape.md) |
+| Roo Code | VSCode Roo Code Extension (W, M\*) | None | Only mentioned, in [kilo-code-analysis.md](../coding-agents/kilo-code-analysis.md) |
+| Snowflake | CoCo CLI (W, M, S, L); CoCo Desktop (W, M) | None | None yet |
+| SpaceXAI | Grok Bot (W, M, S, L); Grok Build (W, M, S, L) | None | Grok Build: [cursor-analysis.md § Rename](../coding-agents/cursor-analysis.md#rename-cursor-is-now-grok-build); Grok Bot: [always-on-teammate-agents-landscape.md](always-on-teammate-agents-landscape.md) |
+| Stencil | Oh My Pi (W, M, S, L) | None | [pi-analysis.md § Fork: omp](../coding-agents/pi-analysis.md#fork-omp-oh-my-pi) |
+| Tencent | QClaw (W, M) | None | None yet (only mentioned) |
+| Warp | Warp (W, M, S, L) | None | Rows in [coding-agents-comparison-landscape.md](../coding-agents/coding-agents-comparison-landscape.md) |
+| Z.ai | ZCode (W, M, S, L) | None | None yet |
+
+"Name only" means a doc covers a product of that name, but the matrix gives nothing to confirm it is the
+same one. The agents with no coverage yet are tracked as plan rows N423 to N427.
 
 **Hunting:** agent activity is in `CloudAppEvents`, inventory in `AgentsInfo`, rule hits in `BehaviorInfo` and
 `BehaviorEntities`, alerts in `AlertInfo` and `AlertEvidence` [defender-detect]. `AgentsInfo` keeps several
