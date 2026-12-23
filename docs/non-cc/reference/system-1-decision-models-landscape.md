@@ -676,8 +676,8 @@ already cited above for Perplexity. A partial, non-exhaustive search of that Spa
 `index.json` (roughly 40% of its 1.6M-character file sampled across its length, 2026-10-11) found
 no `clef` entry, consistent with "internal run," but the file was not checked exhaustively. A
 *different*, independently-run benchmark — Artificial Analysis's unrelated "Decision Index," below
-— does score Clef and Clef-Omni directly: on its version 2.1 (read 2026-12-17 and 2026-12-23) both are below Jev 1.14 and the newer Jev 1.16,
-as they were on version 1.0. See § Artificial Analysis
+— does score Clef and Clef-Omni directly: on its version 2.1 both are below Jev 1.14 (read 2026-12-17 and 2026-12-23),
+as they were on version 1.0, and below the newer Jev 1.16 (read 2026-12-23). See § Artificial Analysis
 Decision Index below; this corpus did not check the two benchmarks for eval-set overlap, so this is
 not treated as a reproduction or rebuttal of the "internal run" claim above, only a separately-run
 benchmark with its own result.
@@ -1310,7 +1310,7 @@ a model.
 | [Liquid AI blog — d1-ultra][liquid-d1-ultra-blog] | d1-ultra launch (2026-10-15, same day as this check): base-model framing, pricing, API shape, self-reported "outperforms Jev 1.14" and "at least 8 points" above other models on the Artificial Analysis Decision Index; fetched via WebFetch 2026-10-15 |
 | [Artificial Analysis — Decision Index launch article][aa-decision-index-article] | Launch date, version 1.0 composition and the overconfidence finding; fetched 2026-10-15 |
 | [Artificial Analysis — Decision Index methodology][aa-decision-index-methodology] | Version 2.1 tests, weights, Decision Score and version history; read 2026-12-17 (version 1.0 read 2026-10-15) |
-| [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | The few results named in the text; read 2026-12-17 (version 1.0 read 2026-10-15) |
+| [Artificial Analysis — Decision Index live leaderboard][aa-decision-index-leaderboard] | The few results named in the text; read 2026-12-17 and 2026-12-23 (version 1.0 read 2026-10-15) |
 | [Artificial Analysis — Terms of Use][aa-terms] | No copying of the site, no scripted access (revised 2026-09-15); read 2026-12-17 |
 | [NVIDIA Nemotron 3.5 Decision model card][nemotron-decision-hf] | Size, modes, context, benchmark limits, training data and the repo's `LICENSE`; read 2026-12-17 |
 | [NVIDIA developer blog, Nemotron 3.5 Decision][nemotron-decision-blog] | Launch date, latency claim and partner results (vendor-published); read 2026-12-17 |
