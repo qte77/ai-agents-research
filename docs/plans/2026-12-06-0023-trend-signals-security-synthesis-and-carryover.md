@@ -242,7 +242,7 @@ or on data; their defaults are in
 | N407 | `docs/non-cc/reference/system-1-decision-models-landscape.md`, `docs/non-cc/reference/open-decision-models-landscape.md` | Artificial Analysis Decision Index leaderboard, one read on 2026-12-23 | Shipped |
 | N408 | `docs/non-cc/infrastructure/jev-analysis.md`, `docs/non-cc/reference/system-1-decision-models-landscape.md` | TypeSafe models page, one read on 2026-12-23 | Shipped |
 | N409 | `docs/non-cc/agents/microsoft-365-copilot-agents-analysis.md`, `docs/non-cc/agents/microsoft-365-copilot-analysis.md`, `.github/state/m365-drift-state.json` | Learn's canonical link on the overview and security pages, read 2026-12-23 | Shipped |
-| N410 | `docs/non-cc/reference/system-1-decision-models-landscape.md` | Liquid AI hosted d1 models page (last updated 2026-12-11), read 2026-12-23 | Shipped |
+| N410 | `docs/non-cc/reference/system-1-decision-models-landscape.md` | Liquid AI hosted d1 models page (last updated 2026-12-11), read 2026-12-23; d1.3 score from the Artificial Analysis Decision Index, read 2026-12-23 | Shipped |
 | N359 | `docs/sdlc-lcm/industrial-ot-security-standards-landscape.md` | ISA's series page, IEC store abstracts and an archived IEC page; the joint guidance for AI in OT and for agentic AI; NIST, ETSI, BSI, MITRE and European Commission pages; arXiv abstracts | Shipped |
 | N340 | `docs/cc-native/configuration/`, `docs/cc-native/sandboxing/`; `docs/non-cc/coding-agents/coding-agents-comparison-landscape.md` | <https://code.claude.com/docs/en/hooks>; each agent's docs or source at a release tag | Shipped |
 | N341 | `docs/non-cc/reference/ai-trend-signals-landscape.md` | <https://info.arxiv.org/help/api/user-manual.html> | Shipped |

@@ -948,9 +948,10 @@ successor d1.3-ultra is no longer first; see § Artificial Analysis Decision Ind
 audio with a 65,536-token input limit per question. The ultra models cost $0.042 per 1M input tokens and the other two
 $0.02; only input tokens are billed. The page describes d1.3-ultra as the most capable and d1.3 as "Faster and lower
 cost". Both d1.3 models add question types the d1.2 models lack: ranking options, reading numbers and dates from
-images and audio, and finding moments in audio. Liquid marks d1, d1.1 and d1-ultra deprecated, with d1.2 replacing d1 and d1.1, and d1.3-ultra replacing
-d1-ultra. The page gives no release date or parameter count. On Artificial Analysis's Decision Index (read
-2026-12-23), d1.3 scores a little below d1.3-ultra (74.7 vs. 76.4).
+images and audio, and finding moments in audio. Liquid marks d1, d1.1 and d1-ultra deprecated, with d1.2
+replacing d1 and d1.1, and d1.3-ultra replacing d1-ultra. The page gives no release date or parameter count. On
+Artificial Analysis's [Decision Index][aa-decision-index-leaderboard], d1.3 scores 74.7 (read 2026-12-23), a little
+below the 76.4 d1.3-ultra had when read on 2026-12-17.
 
 **d1-2B and d1-Omni-2B (documented, model cards updated 2026-12-02; read 2026-12-17)**: two smaller open
 models under the LFM Open License v1.0. [d1-2B][liquid-d1-2b-hf] (1.92B parameters, 128K-token context, text,
