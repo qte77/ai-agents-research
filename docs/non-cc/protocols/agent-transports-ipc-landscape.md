@@ -15,7 +15,7 @@ call) messages, so the same message format can travel over several transports.
 
 This doc owns the description of the Model Context Protocol (MCP) transports. For the protocols themselves, see
 [ag-ui-protocol-landscape.md § MCP as a Protocol Spec](ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec)
-and [§ A2A](ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol). "ACP" below means the Agent Client
+and [§ A2A (Agent-to-Agent Protocol)](ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol). "ACP" below means the Agent Client
 Protocol; [four protocols share that acronym](ag-ui-protocol-landscape.md#acp-four-protocols-one-acronym).
 
 ## MCP Transports
@@ -49,7 +49,7 @@ All entries read 2026-12-23. "Documented" means the vendor or specification says
 **Coverage limits**: the A2A v1.0.1 specification text defines JSON-RPC, gRPC, HTTP+JSON and custom
 bindings, and we found no stdio or Unix socket binding in it ([spec][a2a-spec], read 2026-12-23). The ACP
 page lists stdio, says a Streamable HTTP transport is still being drafted, and allows custom transports
-([transports][acp-transports], read 2026-12-23). AGNTCY's [SLIM](ag-ui-protocol-landscape.md#agntcy) is a
+([transports][acp-transports], read 2026-12-23). AGNTCY's [SLIM](ag-ui-protocol-landscape.md#agntcy-internet-of-agents) is a
 separate messaging layer for carrying A2A and MCP traffic, not covered in detail here.
 
 ## Security Properties
