@@ -306,7 +306,7 @@ v1.1 (Perplexity): 643 of 669 right
 on the board, and under Apache-2.0 a hospital can run it on its own servers." The same post:
 "GPT-6 Luna (OpenAI), through its new Decisions API: 637 of 669, tied at #1, and the only top model
 with zero severe misses"; "Mistral Large 4: 617 of 669, also zero severe misses, and the best
-triage score on the board (238 of 240)"; and "Jev 1.13, at 345 ms a decision" (Jev 1.14.0 is the newest version listed at docs.typesafe.ai/models on 2026-11-26). Mistral Large 4
+triage score on the board (238 of 240)"; and "Jev 1.13, at 345 ms a decision" (Jev 1.14.0 is the newest version listed at docs.typesafe.ai/models on 2026-11-26; on 2026-12-23 the page also lists Jev 1.16.0, launched 2026-12-16, with 1.14.0 still the `jev-latest` default). Mistral Large 4
 appears on the post only as a scored entrant on the leaderboard, not as a vendor shipping its own
 Jev-style decision API — this corpus found no first-party Mistral page describing one, so it gets
 no section here.
