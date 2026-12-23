@@ -173,7 +173,7 @@ xAI's docs and legal pages now appear under the SpaceXSI name.
   policy page, re-read 2026-12-23, also names the Max plan, and says Business and Enterprise data is not used.
 - **Which terms apply:** Business and Enterprise bought from GitHub fall under the GitHub Generative AI Services
   Terms (version March 2026), which say GitHub "will not use Inputs or Outputs to train generative AI models, unless
-  you have given us documented instructions to do so" ([terms][gh-genai]). Individual plans fall under section J of
+  you have given us documented instructions to do so" (terms linked from the [Trust Center FAQ][gh-trust]). Individual plans fall under section J of
   the Terms of Service, which grants GitHub a license to train on Inputs and Outputs unless the user opts out or a
   customer or volume licensing agreement governs the use ([ToS][gh-tos], effective 2026-04-27).
 - **Retention (Business and Enterprise):** the Trust Center FAQ says prompts and outputs from the IDE, the Copilot
@@ -297,7 +297,7 @@ Read on 2026-12-14; each item says what was tried.
 | [Mistral training][mis-train], [opt-out][mis-optout], [ZDR help][mis-zdrhelp], [ZDR docs][mis-zdr] | Mistral |
 | [SpaceXSI security FAQ][xai-sec], [consumer FAQ][xai-faq], [regions][xai-reg] | xAI |
 | [GitHub blog][gh-blog], [manage policies][gh-pol], [model hosting][gh-host] | GitHub Copilot |
-| [Generative AI Services Terms][gh-genai], [Terms of Service § J][gh-tos], [Copilot Trust Center FAQ][gh-trust], [Copilot on GitHub][gh-surfaces], [sub-processors][gh-subproc] | GitHub Copilot terms, retention and sub-processors (read 2026-12-23) |
+| Generative AI Services Terms (linked from the Trust Center FAQ), [Terms of Service § J][gh-tos], [Copilot Trust Center FAQ][gh-trust], [Copilot on GitHub][gh-surfaces], [sub-processors][gh-subproc] | GitHub Copilot terms, retention and sub-processors (read 2026-12-23) |
 | [Meta commitments][meta-commit], [ZDR][meta-zdr], [Llama and Model API][meta-llama] | Meta |
 | [DeepSeek privacy policy][ds-priv], [Open Platform terms][ds-tos] | DeepSeek |
 | [Groq your data][groq-data], [services agreement][groq-msa], [Together privacy][tog-priv], [Together ZDR][tog-zdr], [Fireworks privacy][fw-priv], [Fireworks data handling][fw-data], [Hugging Face security][hf-sec] | Inference hosts |
@@ -333,7 +333,6 @@ Read on 2026-12-14; each item says what was tried.
 [gh-blog]: https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
 [gh-pol]: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
 [gh-host]: https://docs.github.com/en/copilot/reference/ai-models/model-hosting
-[gh-genai]: https://github.com/customer-terms/github-generative-ai-services-terms
 [gh-tos]: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#j-ai-features-training-and-your-data
 [gh-trust]: https://copilot.github.trust.page/faq
 [gh-surfaces]: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
