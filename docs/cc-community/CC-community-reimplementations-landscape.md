@@ -3,7 +3,7 @@ title: CC Community Reimplementations Landscape
 purpose: Survey of community reimplementations and educational deconstructions of Claude Code — cleanroom rebuilds, spec-derived ports, educational courses, and leak-derived alternatives.
 status: research
 created: 2026-04-04
-updated: 2026-12-08
+updated: 2026-12-23
 ---
 
 ## Summary
@@ -95,7 +95,7 @@ Comprehensive educational project teaching "harness engineering" — building in
 
 Open-source multi-provider CLI derived from the March 2026 Claude Code source exposure. Strips telemetry and adds provider-agnostic functionality.
 
-**Multi-provider support**: Anthropic (Bedrock/Vertex), OpenAI and OpenAI-compatible endpoints, Google Gemini, GitHub Models, DeepSeek, Groq, Mistral, Ollama, Xiaomi MiMo, OpenCode Zen/Go. Provider selection via `/provider` command or environment variables.
+**Multi-provider support**: Anthropic (Bedrock/Vertex), OpenAI and OpenAI-compatible endpoints, Google Gemini, GitHub Models (retired by GitHub on 2026-07-30), DeepSeek, Groq, Mistral, Ollama, Xiaomi MiMo, OpenCode Zen/Go. Provider selection via `/provider` command or environment variables.
 
 **Features**: Bash/file tools, grep/glob, slash commands, MCP integration, web search (DuckDuckGo/Firecrawl), per-task agent routing for cost optimization, and a headless gRPC server mode for embedding in other apps.
 

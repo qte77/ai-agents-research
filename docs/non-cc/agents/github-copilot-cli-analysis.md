@@ -3,7 +3,7 @@ title: GitHub Copilot CLI Analysis
 source: https://github.com/github/copilot-cli
 purpose: Analysis of GitHub Copilot CLI as a terminal coding agent sharing the agentic harness of the Copilot coding agent, distinct from its cloud surface, plus the Copilot SDK that embeds the same engine.
 created: 2026-06-11
-updated: 2026-12-14
+updated: 2026-12-23
 status: assess
 ---
 
@@ -51,6 +51,7 @@ Select via `/agent` or `--agent=<name>`.
 | Instructions | `.github/copilot-instructions.md`, `.github/instructions/**/*.instructions.md`, `AGENTS.md`, `CLAUDE.md` (also `.claude/CLAUDE.md`), `GEMINI.md`, plus `$HOME/.copilot/` and `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` ([custom instructions][copilot-cli-instructions]) |
 | Settings | `settings.json` in `~/.copilot` (override path via `COPILOT_HOME`) |
 | LSP | `~/.copilot/lsp-config.json` (user) or `.github/lsp.json` (repo) |
+| Agent Client Protocol (ACP) server | `copilot --acp`, over stdio by default or TCP with `--port`; public preview, "subject to change" ([ACP server][copilot-acp], read 2026-12-23) |
 
 **Updated 2026-10-24:** the CLI now reads `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` alongside
 `copilot-instructions.md` ([custom instructions][copilot-cli-instructions]), so the earlier
@@ -215,6 +216,7 @@ the hook and ends the turn anyway" ([hooks][goal-copilot-hooks]).
 | [GA changelog 2026-02-25][copilot-cli-ga] | GA date, eligible plans, headline features |
 | [Copilot CLI custom instructions][copilot-cli-instructions] | Instruction files incl. AGENTS.md / CLAUDE.md / GEMINI.md (checked 2026-10-24) |
 | [Using Copilot CLI][copilot-cli-use] | AI Credits in `/usage` (checked 2026-10-24) |
+| [ACP server reference][copilot-acp] | `--acp`, stdio and TCP transports, preview status (read 2026-12-23) |
 | [microsoft/copilot-sdk][copilot-sdk] | README, MIT licence, languages, auth and BYOK, rename notice, releases (2026-11-20; releases re-read 2026-12-04) |
 | [Changelog: decision models][cl-decision], [programmatic tool calling][cl-ptc], [server-to-server auth GA][cl-s2s] | December 2026 additions (read 2026-12-14) |
 | [Copilot SDK 2.0 post][copilot-sdk-2] | v2.0 architecture changes, breaking changes, vendor benchmark (2026-11-17, read 2026-12-04) |
@@ -233,6 +235,7 @@ the hook and ends the turn anyway" ([hooks][goal-copilot-hooks]).
 [copilot-agent]: https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent
 [copilot-cli-instructions]: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions
 [copilot-cli-use]: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli
+[copilot-acp]: https://docs.github.com/en/copilot/reference/copilot-cli-reference/acp-server
 [goal-copilot-cmds]: https://docs.github.com/en/copilot/reference/cli-command-reference
 [goal-copilot-hooks]: https://docs.github.com/en/copilot/reference/hooks-configuration
 [copilot-legacy-requests]: https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/copilot-requests

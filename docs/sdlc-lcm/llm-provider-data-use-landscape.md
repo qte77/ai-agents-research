@@ -2,7 +2,7 @@
 title: LLM Provider Data Use and Training Controls Landscape
 purpose: How 17 model providers use prompts and outputs for training, how long they keep them, how zero data retention is obtained, and where data is processed.
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-23
 status: assess
 ---
 
@@ -20,7 +20,7 @@ platforms that resell them (Azure, AWS, Google Vertex AI), routers and open-mode
 Together AI, Fireworks AI, Hugging Face Inference Providers) and two assistant products agents are built on
 or beside (GitHub Copilot, Perplexity).
 
-**How to read it:** every cell was read at the provider's own page on 2026-12-14 and is what that page says,
+**How to read it:** every cell was read at the provider's own page on 2026-12-14 (the GitHub Copilot row on 2026-12-23) and is what that page says,
 not an audit of what the provider does. Contract terms (a data processing agreement or an enterprise order
 form) can override these pages. Not legal advice. Where a page gives no answer, the cell says "not stated"
 and the [Not verified](#not-verified) section lists what was read.
@@ -39,7 +39,7 @@ and the [Not verified](#not-verified) section lists what was read.
 | OpenRouter | n/a | No (OpenRouter itself) | Metadata only, unless you opt in or content is flagged as potential CSAM | Per request, per account or in guardrails |
 | Mistral | Yes, opt-out | Free Studio: may train; pay-as-you-go: opt-out | API: 30 rolling days for abuse monitoring | Pay-as-you-go, stateless calls, by request |
 | xAI (SpaceXSI) | May train, with a user setting; default not stated | No | API: 30 days | Team-wide toggle |
-| GitHub Copilot | Free, Pro, Pro+: yes since 2026-04-24, opt-out | Business, Enterprise: not affected by the change | Not stated first-party | Through GitHub's agreements with model hosts; no customer switch found |
+| GitHub Copilot | Free, Pro, Pro+, Max: yes since 2026-04-24, opt-out | Business, Enterprise: no, by contract | Business, Enterprise, per the Trust Center: IDE, CLI and Copilot app prompts not kept by default; other surfaces kept for the life of the account (cloud agent chat on Actions: 28 days, see below) | Through GitHub's agreements with model hosts, with named Anthropic exceptions; no customer switch found |
 | Meta | Not verified | Standard tier: no; discounted tier: may | No fixed period stated | Qualified teams, via sales |
 | DeepSeek | Policy lists training as a purpose; opt-out right listed | Not stated for the API | "As long as necessary" | Not stated |
 | Groq | n/a | No (services agreement) | Inference data not retained; logs up to 30 days | Console setting |
@@ -169,9 +169,31 @@ xAI's docs and legal pages now appear under the SpaceXSI name.
 
 - **Individual plans:** from 2026-04-24, interaction data from Copilot Free, Pro and Pro+ is used for training
   unless the user opts out; Business and Enterprise are not affected ([GitHub blog][gh-blog], 2026-03-25). The
-  opt-out is the **Allow GitHub to use my data for AI model training** setting ([manage policies][gh-pol]).
-- **Model hosts:** GitHub holds ZDR agreements with some model hosts, such as OpenAI; the pages read show no
-  ZDR switch for customers ([model hosting][gh-host]).
+  opt-out is the **Allow GitHub to use my data for AI model training** setting ([manage policies][gh-pol]). The
+  policy page, re-read 2026-12-23, also names the Max plan, and says Business and Enterprise data is not used.
+- **Which terms apply:** Business and Enterprise bought from GitHub fall under the GitHub Generative AI Services
+  Terms (version March 2026), which say GitHub "will not use Inputs or Outputs to train generative AI models, unless
+  you have given us documented instructions to do so" (terms linked from the [Trust Center FAQ][gh-trust]). Individual plans fall under section J of
+  the Terms of Service, which grants GitHub a license to train on Inputs and Outputs unless the user opts out or a
+  customer or volume licensing agreement governs the use ([ToS][gh-tos], effective 2026-04-27).
+- **Retention:** for Business and Enterprise, the Trust Center FAQ says prompts and outputs from the IDE, the Copilot
+  app and Copilot CLI are "Not retained by default", though GitHub may keep them for a limited period to
+  investigate confirmed violations of its policies or to protect its services; prompts and outputs from other
+  Copilot access are "Retained for the life of the account"; user engagement data is kept two years
+  ([Trust Center][gh-trust], read 2026-12-23). GitHub's cloud agent docs give a separate figure, not tied to a plan,
+  for chat data from agent sessions: 28 days when the session runs on GitHub Actions, the life of the account in a
+  cloud sandbox
+  ([Copilot on GitHub][gh-surfaces], read 2026-12-23). The two pages don't say how these fit together.
+- **Model hosts:** GitHub holds ZDR agreements with some model hosts, such as OpenAI, and with Anthropic for
+  generally available Anthropic features; the pages read show no ZDR switch for customers. Re-read 2026-12-23: with
+  Claude Fable 5.1, Fable 5.2 and Opus 5.6, Anthropic keeps prompts and outputs by default to run safety
+  classifiers. Eligible enterprises can ask for ZDR on the Fable models under an exemption that runs to the end of
+  2026; on Opus 5.6, certain eligible Business and Enterprise customers may be approved for ZDR. Either way, the
+  customer agrees to use the model only for internal operations ([model hosting][gh-host]).
+- **Sub-processors:** GitHub's list covers services to Enterprise customers under its data protection agreement and
+  gives at least 30 days' notice of new names. Under "AI Inference and AI Services" it lists Amazon Web Services, Anthropic,
+  Cerebras, Fireworks AI, Google Cloud, Microsoft Azure, OpenAI and xAI ([sub-processors][gh-subproc], read
+  2026-12-23).
 
 ### Meta
 
@@ -246,8 +268,9 @@ Read on 2026-12-14; each item says what was tried.
 - **Gemini API:** the number of days paid-tier prompts are logged. The terms page is script-rendered, so these
   cells rest on a model-extracted reading of it.
 - **xAI consumer Grok:** the default state of the training setting.
-- **GitHub Copilot:** prompt and suggestion retention, and residency. A 28-day figure for Copilot Chat on
-  GitHub appears in search results but was not read on a GitHub page.
+- **GitHub Copilot:** residency, and retention periods for individual plans (the Trust Center answer read on
+  2026-12-23 covers Business and Enterprise). The 28-day figure is now read on a GitHub page, for agent sessions
+  run on GitHub Actions only; the Trust Center FAQ does not give it.
 - **Llama API:** the date Meta wound it down; the notice page now redirects.
 - **Mistral residency:** its "where is my data stored" help article returns 404.
 - **Azure:** the abuse-monitoring retention period.
@@ -275,6 +298,7 @@ Read on 2026-12-14; each item says what was tried.
 | [Mistral training][mis-train], [opt-out][mis-optout], [ZDR help][mis-zdrhelp], [ZDR docs][mis-zdr] | Mistral |
 | [SpaceXSI security FAQ][xai-sec], [consumer FAQ][xai-faq], [regions][xai-reg] | xAI |
 | [GitHub blog][gh-blog], [manage policies][gh-pol], [model hosting][gh-host] | GitHub Copilot |
+| Generative AI Services Terms (linked from the Trust Center FAQ), [Terms of Service § J][gh-tos], [Copilot Trust Center FAQ][gh-trust], [Copilot on GitHub][gh-surfaces], [sub-processors][gh-subproc] | GitHub Copilot terms, retention and sub-processors (read 2026-12-23) |
 | [Meta commitments][meta-commit], [ZDR][meta-zdr], [Llama and Model API][meta-llama] | Meta |
 | [DeepSeek privacy policy][ds-priv], [Open Platform terms][ds-tos] | DeepSeek |
 | [Groq your data][groq-data], [services agreement][groq-msa], [Together privacy][tog-priv], [Together ZDR][tog-zdr], [Fireworks privacy][fw-priv], [Fireworks data handling][fw-data], [Hugging Face security][hf-sec] | Inference hosts |
@@ -310,6 +334,10 @@ Read on 2026-12-14; each item says what was tried.
 [gh-blog]: https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
 [gh-pol]: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
 [gh-host]: https://docs.github.com/en/copilot/reference/ai-models/model-hosting
+[gh-tos]: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#j-ai-features-training-and-your-data
+[gh-trust]: https://copilot.github.trust.page/faq
+[gh-surfaces]: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
+[gh-subproc]: https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors
 [meta-commit]: https://dev.meta.ai/legal/commitments
 [meta-zdr]: https://dev.meta.ai/help/policies-and-privacy/zero-data-retention
 [meta-llama]: https://dev.meta.ai/help/about-model-api/llama-and-model-api

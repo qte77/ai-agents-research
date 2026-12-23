@@ -1,0 +1,3 @@
+### Changed
+
+- GitHub Copilot and Actions terms, read at GitHub's own pages (N371): the platform doc gains the Actions terms of use (Actions only for developing and testing software on any runner; hosted runners further limited to the repository's own project); the data-use doc gains which Copilot terms apply, Trust Center retention, the Anthropic model exceptions and the sub-processor list; the GitHub Models retirement (2026-07-30) is noted where it is still listed as a backend; Copilot CLI gains its ACP server mode; the comparison doc records that Claude Code, Codex and Gemini CLI docs don't describe Copilot as a backend.

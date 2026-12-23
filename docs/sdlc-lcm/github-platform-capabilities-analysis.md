@@ -2,7 +2,7 @@
 title: GitHub Platform Capabilities (Actions, Dev Environments, Rules, Org and Enterprise)
 purpose: Map of what the GitHub platform itself offers around code hosting for teams and agents, with the plan tier of each feature, from GitHub's own docs.
 created: 2026-11-27
-updated: 2026-12-14
+updated: 2026-12-23
 status: reference
 ---
 
@@ -51,6 +51,17 @@ Plans, per [GitHub's plans][plans] (read 2026-11-27):
 | [Concurrency][conc] | `concurrency` groups; by default one pending run per group, newer pending runs cancel older; queuing is opt-in | No plan gate stated on the page read |
 | [Merge queue][mq] | Tests each pull request against the latest base plus queued changes; workflows must also trigger on `merge_group`; cannot be combined with wildcard branch patterns | Public repositories owned by an organization, and private repositories owned by organizations on Enterprise Cloud |
 | [Artifact attestations][att] | Signed build provenance (SLSA v1.0 Build Level 2 on their own), verified with `gh attestation verify`; uses Sigstore | Public repositories on Free, Pro, Team; private and internal need Enterprise Cloud |
+
+**Terms of use (read 2026-12-23).** GitHub's additional product terms (effective 2026-08-27) say that,
+"regardless of whether an Action is using self-hosted runners", Actions should not be used for cryptomining,
+unauthorized access, reselling Actions as a commercial service, remote desktops, or a disproportionate burden on
+GitHub's servers (a content delivery network or part of a serverless application are the examples). A sixth
+limit applies only to GitHub-hosted runners: "any other activity unrelated to the production, testing,
+deployment, or publication of the software project associated with the repository". The same section also
+says, with no runner condition, "You may only access and use GitHub Actions to develop and test your
+application(s)". So neither runner type opens Actions to work other than software development. Misuse can
+lead to stopped jobs, disabled repositories or a suspended account ([terms][actions-terms]). Whether a given agent
+workload counts as the repository's software work is a reading of these terms, not something the page decides.
 
 December 2026 changelog entries (read 2026-12-14):
 
@@ -196,6 +207,7 @@ What an agent can drive without a browser:
 | [Reusable workflows][reuse], [custom actions][custom] | Reuse limits, action types |
 | [Deployments and environments][env] | Protection rules and plan gating |
 | [OIDC][oidc], [concurrency][conc], [merge queue][mq], [artifact attestations][att] | Actions security and flow control |
+| [Terms for additional products, § Actions][actions-terms] | Prohibited uses of Actions, hosted and self-hosted (read 2026-12-23) |
 | [Supply chain security][sc], [dependency graph][depgraph], [dependency review][deprev], [immutable releases][immut], [dependency submission API][depsub] | Supply chain features and their stated gates (overview read 2026-12-10) |
 | [Codespaces][cs], [billing][csbill], [org cost management][csorg], [prebuilds][prebuild], [dev containers][dcintro], [spec repo][devcspec] | Dev environments |
 | [About rulesets][rulesets], [available rules][avail], [organization rulesets][orgrules], [protected branches][protected], [code owners][owners], [signature verification][signed], [custom properties][props] | Rules and enforcement |
@@ -220,6 +232,7 @@ What an agent can drive without a browser:
 [conc]: https://docs.github.com/en/actions/concepts/workflows-and-actions/concurrency
 [mq]: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue
 [att]: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
+[actions-terms]: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#actions
 [sc]: https://docs.github.com/en/code-security/concepts/supply-chain-security/supply-chain-security
 [depgraph]: https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph
 [deprev]: https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-review
