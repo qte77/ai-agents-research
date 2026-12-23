@@ -2,7 +2,7 @@
 title: Jev (TypeSafe AI) — System-One Decision Model
 purpose: What Jev is (question types, pricing, limits) and the qte77/feelings measured pilot using it as a pre-CI code-review gate.
 created: 2026-09-30
-updated: 2026-12-16
+updated: 2026-12-23
 status: trial
 ---
 
@@ -19,6 +19,8 @@ three question types, verified at [docs.typesafe.ai/api][typesafe-api] on 2026-0
 | `choice` | Pick one option from a list | `choice` (highest-probability option), `probabilities` (every option, sums to 1), `confidence` |
 | `score` | Score the state on a rubric | `score` (probability-weighted, can land between levels), `legend`, `probabilities`, `confidence` |
 
+TypeSafe's [models page][typesafe-models] lists a fourth type, Box, for Jev 1.14 and 1.16 ("Box questions require Jev 1.14 or later", read 2026-12-23); this doc has not checked what it returns.
+
 TypeSafe's own fit guidance: Jev works best for atomic questions, composed in code —
 well-scoped, single-factor evaluations. For a complex decision, decompose it into several
 atomic questions and combine the results in application logic, rather than asking Jev to
@@ -26,11 +28,11 @@ weigh multiple factors in one call.
 
 ## Pricing and Limits
 
-Verified at [docs.typesafe.ai/models][typesafe-models] on 2026-09-30 and re-checked 2026-11-26 — re-check before
+Verified at [docs.typesafe.ai/models][typesafe-models] on 2026-09-30 and re-checked 2026-11-26 and 2026-12-23 — re-check before
 relying on these:
 
-- Model: `jev-1.14.0` (available from 2026-10-14); `jev-1.13.0` is still listed and pinnable. The `jev-latest` and `jev-preview` aliases both point to `jev-1.14.0` (no preview build exists right now).
-- Input tokens cost $0.042 per million ($42 per billion); output tokens are free.
+- Models: `jev-1.16.0` (launched 2026-12-16), `jev-1.14.0` (available from 2026-10-14, read 2026-11-26) and `jev-1.13.0`, all listed and pinnable. Jev 1.16 is TypeSafe's first "LTSafe" (long-term support) model: TypeSafe guarantees it through at least 2028-12-16 and promises at least 12 months' notice before retiring it. The `jev-latest` alias, the default in TypeSafe's client SDKs, still points to `jev-1.14.0`; `jev-preview` now points to `jev-1.16.0` (read 2026-12-23).
+- Input tokens cost $0.042 per million ($42 per billion); output tokens are free. Jev 1.16 costs half that, $0.021 per million, through 2026-12-31 (UTC); the standard rate applies from 2027-01-01 (read 2026-12-23).
 - 64k tokens per request (the `state` plus every question combined); 32k tokens for the
   `state` plus the single longest question. A `TypeSafe-Danger-Zone-Long-Context: true` header raises both limits to 262k tokens (slower and less accurate).
 - Independent check of the limit: the [patdown probe][patdown-limits] (2026-09-18, `jev-1.13.0`) had a
@@ -138,7 +140,7 @@ classifier API, not a persistent store, so **Shared** and **Versionable** are ma
 
 | Shared | Distributed | Reproducible | Adaptable | Versionable | Traceable |
 |---|---|---|---|---|---|
-| n/a (stateless per-request API; no shared store for multiple agents to read/write) [docs.typesafe.ai/api][typesafe-api] | partial (hosted multi-tenant service (a "very large volume of demand" statement is not on the current models page, unverified) but no documented multi-node deployment for a self-run client) [docs.typesafe.ai/models][typesafe-models] | partial (a pinnable versioned model, `jev-1.14.0` (current; `jev-1.13.0` also listed), but the default `jev-latest`/`jev-preview` aliases drift, and no decoding-determinism guarantee is documented) [docs.typesafe.ai/models][typesafe-models] | yes (three question types — `noul`/`choice`/`score` — cover yes/no, multi-option and rubric-scored decisions without a schema rewrite) [docs.typesafe.ai/api][typesafe-api] | n/a (no persistent user-owned state to snapshot, diff or roll back; only the model release itself is versioned) [docs.typesafe.ai/models][typesafe-models] | no (returns a probability/confidence, not a citation or audit trail; self-reported confidence is not traceability) [docs.typesafe.ai/api][typesafe-api] |
+| n/a (stateless per-request API; no shared store for multiple agents to read/write) [docs.typesafe.ai/api][typesafe-api] | partial (hosted multi-tenant service (a "very large volume of demand" statement is not on the current models page, unverified) but no documented multi-node deployment for a self-run client) [docs.typesafe.ai/models][typesafe-models] | partial (a pinnable versioned model, `jev-1.14.0` (the `jev-latest` default; `jev-1.16.0`, which `jev-preview` points to, and `jev-1.13.0` also listed, read 2026-12-23), but the `jev-latest`/`jev-preview` aliases drift, and no decoding-determinism guarantee is documented) [docs.typesafe.ai/models][typesafe-models] | yes (three question types — `noul`/`choice`/`score`, plus Box on Jev 1.14 and later — cover yes/no, multi-option and rubric-scored decisions without a schema rewrite) [docs.typesafe.ai/api][typesafe-api] | n/a (no persistent user-owned state to snapshot, diff or roll back; only the model release itself is versioned) [docs.typesafe.ai/models][typesafe-models] | no (returns a probability/confidence, not a citation or audit trail; self-reported confidence is not traceability) [docs.typesafe.ai/api][typesafe-api] |
 
 `scored 2026-09-30`
 
