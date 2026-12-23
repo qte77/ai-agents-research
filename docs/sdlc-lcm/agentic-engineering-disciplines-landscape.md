@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-22
+updated: 2026-12-23
 status: assess
 ---
 
@@ -337,6 +337,8 @@ decommissioning and billing. Neither names a discipline.
 - **Five-layer stack:** not a sixth layer. The stack describes how the work in each repo is done;
   estate engineering is the part of Feedback and Compound (Layers 4–5) that crosses repos, plus the
   goals that direct it.
+- **Software factory:** what one factory serving these repos consists of (shared versions, gates, drift) is in
+  [software-factory-landscape.md § Estate factory](software-factory-landscape.md#estate-factory-the-factory-across-a-repo-set).
 
 **One level up: a system of estates (our working term, 2026-11-30).** Estate engineering steers one
 estate: one owner, one set of guardrails and KPIs. Steering several estates that each keep their own
@@ -357,21 +359,24 @@ evidence or learnings. In SEBoK's terms, separately owned estates would be ackno
 Maier's paper itself was not read (the publisher blocked automated fetches), so the Maier attribution
 rests on SEBoK.
 
-**Reference implementation (ours, partly dormant; read 2026-11-29).**
+**Reference implementation (ours, partly dormant; read 2026-12-23).**
 
 - [qte77/qte77 operating model][qte77-opmodel]: one human steers from the top (goals, a few approval
   gates) while evidence flows back up, intervening by exception; "two loops, one apex" places a dev loop
   and an office loop under one `goals.json`, with the intended flow goal → plan tagged with a goal ID →
   parallel fan-out → eval-gated PRs → exception review.
 - [polyforge-orchestrator][polyforge] (dev loop): `cc-parallel.sh` runs one Claude Code prompt across
-  many repos in parallel; `contributions.schema.json` describes itself as the cross-project task state that script writes;
-  `learnings-sync.sh` distils local session data into learnings committed to this repo; `estate-status.sh`
-  is a read-only sweep of open PRs, issues, alerts and CI across the estate.
+  many repos in parallel; `learnings-sync.sh` is written to distil local session data into learnings committed to this
+  research repo, where its target folder has no commits; `estate-status.sh`
+  is a read-only sweep of open PRs, issues, alerts and CI across the estate. `contributions.schema.json` calls itself
+  cross-project task state written by `cc-parallel.sh`, but that script does not mention the file, and the state file's
+  last commit is from 2026-05-16.
 - [office-forge-orchestrator][office-forge] (office loop): `sessions.sh` opens one parallel Claude Code
   session per managed project.
 - **Caveat:** the apex is not live. `goals.json` holds no goals, and [STATUS.md][qte77-status] calls the
-  rails "dormant-but-ready". What runs today is fan-out, shared task state, learnings sync and status
-  sweeps; goal-directed steering is designed, not shipped.
+  rails "dormant-but-ready". The fan-out and status-sweep scripts are in the repos (read, not run); the task state
+  file is not being updated and the learnings sync has no committed output here; goal-directed steering is designed,
+  not shipped.
 
 ## §2. The "-driven development" ladder
 
