@@ -22,7 +22,7 @@ The person decides whether the agent may go on.
   must not be used for passwords, API keys, tokens or payment credentials. In URL mode, "accept" records consent
   to open the link, not completion of what happens there ([elicitation spec][mcp-elicit]). Why it matters: a
   standard place for a tool server to stop and ask a person.
-- **A2A (Agent2Agent) interrupted task states** (A2A project; documented, read 2026-12-23). A task can enter
+- **Agent-to-Agent Protocol (A2A) interrupted task states** (A2A project; documented, read 2026-12-23). A task can enter
   `TASK_STATE_INPUT_REQUIRED` or `TASK_STATE_AUTH_REQUIRED`, both defined as interrupted states
   ([A2A specification][a2a-spec]). Why it matters: a calling agent can tell "waiting for a person or a credential"
   apart from "still working".
@@ -58,7 +58,8 @@ The person and the agent work on the same thing at the same time.
   is announced for the glasses "in the coming months" (same post), not shipped. Why it matters: an agent that
   sees what the wearer sees.
 - **Gemini intelligent eyewear** (Google, Samsung, Gentle Monster, Warby Parker; shipped, read 2026-12-23).
-  Audio glasses on sale in the US and Korea from December 2026, with translation, directions and Google app
+  Glasses with cameras, microphones and open-ear speakers (the I/O post calls these audio glasses) on sale in the
+  US and Korea from December 2026, with translation, directions and Google app
   tasks by voice; a dictated reply to an urgent text is confirmed before sending ([Google][google-eyewear];
   [Samsung][samsung-eyewear]). Background multi-step tasks with a final user confirmation, and display glasses,
   were announced at Google I/O 2026 and were not found on the launch page ([I/O post][google-io]). Why it
@@ -72,14 +73,17 @@ The person and the agent work on the same thing at the same time.
   an agent as assistive technology with a human fallback.
 - **Accessibility checks by agents**: skills and plugins that review interfaces against WCAG (Web Content
   Accessibility Guidelines) are listed in the
-  [community skills landscape](../../cc-community/CC-community-skills-landscape.md#agent-personas-3-and-reference-checklists-4)
-  and the [official plugins landscape](../../cc-native/plugins-ecosystem/CC-official-plugins-landscape.md).
+  community skills landscape, under
+  [reference checklists](../../cc-community/CC-community-skills-landscape.md#agent-personas-3-and-reference-checklists-4)
+  and [UI and design skills](../../cc-community/CC-community-skills-landscape.md#ui-and-design-skills), and in the
+  official plugins landscape, under
+  [Frontend Design](../../cc-native/plugins-ecosystem/CC-official-plugins-landscape.md#frontend-design).
 
 ## Human below the agent: agents hiring or paying people
 
 The agent sets the task and a person carries it out.
 
-- **RentAHuman** (RawLabs Inc.; shipped marketplace): covered in
+- **RentAHuman** (RawLabs Inc.; shipped marketplace, read 2026-12-23): [site][rentahuman]; covered in
   [agents paying people](agentic-payments-landscape.md#agents-paying-people-rentahuman). Abuse findings:
   [agents that hire humans](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md#agents-that-hire-humans-abuse-on-a-live-marketplace-added-2026-12-16).
 
@@ -87,14 +91,15 @@ No second entry passed the filter; see [Not included](#not-included).
 
 ## Brain-computer interfaces
 
-A BCI reads neural signals to control a device. All devices below except Precision's cleared electrode array are
+A BCI reads neural signals to control a device. The Neuralink, Synchron and Paradromics devices below are
 investigational. Trial figures come from [ClinicalTrials.gov][ct] records, where enrolment can be an estimate.
 This section makes no claim about safety or benefit.
 
 - **Apple BCI HID** (human interface device) protocol (Apple; documented, read 2026-12-23). An operating-system
   input path for third-party BCI hardware on iOS, iPadOS and visionOS 26.0 and later, working with Switch Control
-  and AssistiveTouch. Its input actions include invoking the assistant and toggling dictation, and the host sends
-  screen context back to the device ([HID reference][apple-bci]). Why it matters: a documented route from a BCI
+  and AssistiveTouch. Its input actions include invoking the assistant and toggling dictation, and the descriptor
+  can support two-way communication, with Switch Control scan information sent back to the device
+  ([HID reference][apple-bci]). Why it matters: a documented route from a BCI
   to an on-device assistant.
 - **Neuralink** (read 2026-12-23).
   - FDA (US Food and Drug Administration) approval to start the LINK pivotal study, posted 2026-11-25; the
@@ -112,21 +117,23 @@ This section makes no claim about safety or benefit.
   study ([NCT07446114][nct-syn-ca]) is terminated for insufficient recruitment. The company's news page
   lists releases on a chat feature powered by OpenAI (2024-07-11), NVIDIA Holoscan (2025-01-14), a model called
   Chiral (2025-03-19, "world's first" is the vendor's claim) and Apple's BCI HID protocol (2025-08-04)
-  ([news page][synchron-news]); only the headlines were read. Why it matters: the closest listed link between an
-  implant and an LLM (large language model) chat.
-- **Precision Neuroscience** (read 2026-12-23). FDA 510(k) clearance, decision date 2025-03-30, for the Layer 7
-  cortical electrode array ([FDA record][fda-k242618]), covering recording, monitoring and stimulation on the
-  brain surface for up to 30 days; the company says its full wireless BCI is still in development
-  ([release][precision-release]). It reports 100+ implanted clinical study patients (vendor claim,
-  [site][precision]). No LLM or agent integration was found in these pages.
+  ([news page][synchron-news]); only the headlines were read. Why it matters: one headline names an OpenAI-powered
+  chat feature for an implant; the release body was not read.
+- **Precision Neuroscience** (read 2026-12-23). FDA 510(k) clearance for the Layer 7 cortical electrode
+  array, covering recording, monitoring and stimulation on the brain surface for up to 30 days; the company says
+  its full wireless BCI is still in development ([release][precision-release]). The FDA record K242618, for the
+  applicant's "Layer 7-T", shows a decision date of 2025-03-30 ([FDA record][fda-k242618]); the release does not
+  cite the number, so the match is by applicant and date. It reports 100+ implanted clinical study patients (vendor claim,
+  [site][precision]). No LLM (large language model) or agent integration was found in these pages.
 - **Paradromics** (read 2026-12-23). Investigational Device Exemption (IDE: permission to run a study) for the
   Connect-One early feasibility study, announced 2025-11-20 ([IDE release][par-ide]); first long-term implant
   announced 2026-06-17 ([release][par-first]); recruitment widened to the whole US 2026-10-26
   ([release][par-nation]). The company reported real-time speech by the first participant on 2026-09-14,
   including a live phone call (vendor claim, [release][par-speech]). Registry: [NCT07357428][nct-par] recruiting.
   Control of AI models is described as a future use, not a feature.
-- **Blackrock Neurotech** (read 2026-12-23). Supplies research implants; reports "19+ years of human studies"
-  (vendor claim, [site][blackrock]). A separate academic study at the Technical University of Munich registers
+- **Blackrock Neurotech** (read 2026-12-23). Its home page reports "19+ years of human studies" and more than
+  1000 labs equipped (vendor claims, [site][blackrock]); that page gave no trial or clearance status and no LLM
+  or agent integration. A separate academic study at the Technical University of Munich registers
   control of "AI-based neuro-assistants" (robotic assistive devices) using Blackrock arrays or another electrode
   type ([NCT07994870][nct-tum], recruiting, estimated 5); the record names no LLM or agent.
 
@@ -151,7 +158,7 @@ Our own working rules, drawn from the entries above.
 | Name | Reason | Date | Link |
 |---|---|---|---|
 | Amazon Mechanical Turk | Home page states the service permanently closed on 2026-09-30. Reassess: the service reopens. | 2026-12-23 | [mturk.com][mturk] |
-| Payman | Home page now offers AI agents that handle money for banks and credit unions; it shows no agents paying people for tasks. Reassess: its docs describe agents paying people for work. | 2026-12-23 | [paymanai.com][payman] |
+| Payman | Home page now offers AI agents that handle money for banks and credit unions; it shows no agents paying people for tasks, and the docs host docs.paymanai.com did not resolve. Reassess: its docs describe agents paying people for work. | 2026-12-23 | [paymanai.com][payman] |
 
 ## Sources
 
@@ -186,6 +193,7 @@ Our own working rules, drawn from the entries above.
 | [NCT07357428][nct-par] | Connect-One record |
 | [Blackrock Neurotech][blackrock] | Company figures |
 | [NCT07994870][nct-tum] | Munich study of AI-based neuro-assistants |
+| [RentAHuman][rentahuman] | Marketplace for agents and people hiring humans |
 | [Amazon Mechanical Turk][mturk] | Closure notice |
 | [Payman][payman] | Current product |
 
@@ -223,5 +231,6 @@ Our own working rules, drawn from the entries above.
 [nct-par]: https://clinicaltrials.gov/study/NCT07357428
 [nct-tum]: https://clinicaltrials.gov/study/NCT07994870
 [blackrock]: https://blackrockneurotech.com/
+[rentahuman]: https://rentahuman.ai/about
 [mturk]: https://www.mturk.com/
 [payman]: https://paymanai.com/
