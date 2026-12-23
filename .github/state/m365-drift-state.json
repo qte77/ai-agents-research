@@ -89,8 +89,7 @@
     "ms_date": "2025-12-15T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/credentials/certifications/ai-agent-builder-associate/": {
-    "quote": "The English language version of this certification will be updated on December 18, 2026.",
-    "ms_date": null,
-    "due": "2026-12-18"
+    "quote": "As a candidate for this Microsoft Certification, you're a professional developer or advanced builder who builds, extends, and integrates custom agents for enterprise-grade solutions.",
+    "ms_date": null
   }
 }
