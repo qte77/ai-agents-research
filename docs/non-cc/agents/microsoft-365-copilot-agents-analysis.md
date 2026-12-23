@@ -2,7 +2,7 @@
 title: Microsoft 365 Copilot Agents Analysis — Cowork, Copilot Code, Managed Runtime, Declarative Agents
 purpose: First-party read of the agent surfaces in Microsoft 365 Copilot (Cowork, the new Copilot, Managed Runtime, declarative agents, Researcher and Analyst) and the paths for building on them.
 created: 2026-12-03
-updated: 2026-12-14
+updated: 2026-12-23
 status: assess
 ---
 
@@ -157,8 +157,9 @@ security page [managed-runtime-security]).
 security page and licensing FAQ, plus the nine under [Admin pages](#admin-pages-read-2026-11-28)) showed a
 preview notice in the page body or "During preview" in the rendered text or the raw HTML, which fits the
 announcement, though the security-and-compliance admin page still has "(preview)" in its title
-[managed-runtime-security-compliance]; no page states "generally available" for the host, so GA stays announced, not
-documented. This section's heading keeps "(preview)" because sub-features still carry it:
+[managed-runtime-security-compliance]; no page then stated "generally available" for the host. On 2026-12-23 the overview
+(dated 2026-12-14) says "Copilot Managed Runtime itself remains generally available" [managed-runtime-overview], so
+GA is now documented on Learn, not only announced. This section's heading keeps "(preview)" because sub-features still carry it:
 Monitor metrics and alerts [managed-runtime-monitoring], [managed-runtime-inventory], the Fabric
 backend integration and Power Platform role-based access control (RBAC) for the admin center [managed-runtime-governance]
 [managed-runtime-roles]. GA of the host does not make every build path GA: app creation in Copilot
@@ -166,7 +167,10 @@ Studio is still "in preview" [studio-overview], and Cowork's App skill is still 
 [cowork-whats-new].
 
 "All four paths produce the same kind of artifact: an app that runs in Copilot Managed Runtime"
-[managed-runtime-overview]:
+[managed-runtime-overview]. The overview (read 2026-12-23) also offers a CLI-only preview: "CLI users can also try
+projects and application lifecycle management (preview) for test and production releases and deployment
+approvals"; project authoring and management are not supported in Copilot experiences yet
+[managed-runtime-overview].
 
 | Path | Who it's for | Default enablement |
 |---|---|---|
@@ -197,6 +201,14 @@ access but leaves deployed apps in place [managed-runtime-lovable].
 - **Sandboxed iframe:** "App code runs inside a sandboxed iframe within the managed host. This
   setup separates the app code from the surrounding host and keeps host-managed authentication
   tokens out of the app code's reach" [managed-runtime-security] (2026-11-02).
+- **Build and push protections (read 2026-12-23, page dated 2026-12-14):** apps live in
+  platform-managed Git repositories by default; Microsoft-managed builds there run in a sandbox that
+  restricts network access, and each build maps to a source commit. Each push to such a repository is
+  scanned for credentials and rejected if one is found; exceptions go in an allow-list file kept in the
+  repository. Neither protection covers apps that use an external GitHub repository, and externally
+  built artifacts, which admins must allow separately, bypass the Microsoft-managed build system. The
+  same page warns that organization-only share links can include guest users when guest sharing is
+  allowed [managed-runtime-security].
 - **Entra ID, default governance:** "Each developer works in a personal, Microsoft-managed
   sandbox"; "Every app uses Microsoft Entra ID—no extra identity configuration needed"; and
   "Conditional access, data loss prevention (DLP), advanced connector policies, sharing limits, and
