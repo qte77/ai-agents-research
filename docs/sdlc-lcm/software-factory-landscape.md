@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-22
+updated: 2026-12-23
 status: assess
 ---
 
@@ -290,6 +290,44 @@ machine-checkable form, and it answers the evidence section's warning that a gre
 the checks part of a signed record rather than something the agent itself reports. It is one practitioner's draft with
 no adoption shown yet; APM, the packaging half, is the part with measurable uptake (the stars above).
 
+### Estate factory: the factory across a repo set
+
+**Estate factory** is this corpus's own term, not an industry one, for one factory serving many repos; the engineering
+layer around it is [estate engineering](agentic-engineering-disciplines-landscape.md#above-the-loop-estate-engineering-our-extension).
+Two web searches on 2026-12-23 found no such definition (search only, not proof); one public repo with no stars calls
+itself [Agent Estate Factory][jwgale-aef] for a one-box agent suite, a different thing. The worked example is the
+qte77 repo set, our own and public (read 2026-12-23). The mapping onto this page's parts is our reading.
+
+| Factory part (this page) | Across many repos | qte77 mechanism | Evidence |
+|---|---|---|---|
+| Context layer (freeCodeCamp), pinned skills (Meppiel) | Distributed as versioned plugins, not copied by hand | A [plugin marketplace][ccp-market] with a version per local plugin; a [check][ccp-vercheck] fails a PR that changes a plugin without a version change | Check's latest runs passed (2026-12-18) |
+| Verification stage (Augment) | Shared CI definitions that repos can call | [Reusable workflows][qte-gh] that callers pin to a commit, such as [the plugin repo's lint caller][ccp-lint] | Caller's latest runs passed (2026-12-18) |
+| One gate at merge (Meppiel) | Rulesets and a written standard | qte77 is a personal account, so the rulesets read are set per repo ([this repo's][aar-rules], [the plugin repo's][ccp-rules]); [estate standards][qte-standards] describe the target, not the state | Rulesets active; standard documented |
+| Intake stage (Augment) | One prompt or goal fanned out to several repos | The orchestrators and goal file under [estate engineering](agentic-engineering-disciplines-landscape.md#above-the-loop-estate-engineering-our-extension) | Scripts at HEAD, run not observed; goals dormant |
+| Status across repos (our addition) | A status view across repos | [`estate-status.sh`][qte-status-sh] (described under estate engineering) | Script read, not run |
+| Learnings flow (our addition) | Learnings leave the repo they came from | A weekly [aggregator][aar-learn] mirrors `AGENT_LEARNINGS.md` files into this repo by pull request; a [digest](../learnings/cross-repo-digest.md) is distilled by hand | Latest runs passed (2026-12-21) |
+
+**Drift between repos is what a one-repo factory does not have** (our reading). Seen on 2026-12-23:
+
+- **Workflow pins differ.** The plugin repo's lint caller pins the v0.1.4 commit; [polyfetch-scrape's][pf-lint] pins
+  the next commit (2026-12-14, a README change only), while its inline comment still reads 2026-04-27, left from an
+  older pin; this repo's [lint workflow][aar-lint] runs its own jobs. Pins and their labels drift even when the
+  workflow code does not.
+- **Gates differ.** This repo's ruleset requires CodeFactor and CodeQL on an up-to-date branch; the plugin repo's
+  requires CodeFactor only, although the estate standard asks for CodeQL on every repo with code.
+- **Copies go stale.** The `workspace-setup` plugin's [hook][ccp-setup] copies rule files only where none exists, so a
+  plugin update leaves an existing copy unchanged. For templates derived from a shared original, a weekly
+  [drift check][ccp-canon] opens an issue on mismatch.
+
+So across a repo set the "factory version" is a set of pins, and it can differ per repo (our reading).
+
+**Outside comparators.** Spotify calls Fleet Management a framework for applying code transformations across all of
+its repositories (cited under
+[estate engineering](agentic-engineering-disciplines-landscape.md#above-the-loop-estate-engineering-our-extension)). A
+single-author preprint ([Zhang, arXiv 2611.38501v1][zhang-sf], abstract page read 2026-12-23) reports a factory carrying
+written rules across 6 repositories: 104 rules, 123 ported copies, no recorded recurrence of a ported rule in its new
+repository against 5 of 104 where written; the author calls this weak, self-reported support for transfer.
+
 ### A practitioner account: two humans, a Claude agent team, a harness the agents cannot edit
 
 In a LinkedIn post (`linkedin.com/posts/bastianbuch_agentic-factory-ugcPost-7536029459649458176-oY4O`, plain text
@@ -492,6 +530,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [CodeScene: CodeHealth MCP server][codescene-mcp] | Commercial product page, named by Tornhill (read 2026-12-10) |
 | [Meppiel: Agent Contracts and Receipts][meppiel-contracts] | Practitioner essay, 2026-11-04: contract, receipt and merge-gate design (read 2026-12-09) |
 | [microsoft/apm][ms-apm] | README, licence, stars and latest release via `gh api` (2026-12-09) |
+| [jwgale/agent-estate-factory][jwgale-aef] | Outside use of the words "estate factory": repo description, README and `gh api` stars (read 2026-12-23) |
+| qte77 public repos: [marketplace][ccp-market], [version check][ccp-vercheck], [lint caller][ccp-lint], [setup hook][ccp-setup], [drift check][ccp-canon], [reusable workflows][qte-gh], [polyfetch-scrape caller][pf-lint], [lint workflow][aar-lint], rulesets ([this repo][aar-rules], [plugins][ccp-rules]), [estate standards][qte-standards], [status sweep][qte-status-sh], [aggregator][aar-learn] | Worked example of the estate factory: files at HEAD, run results and rules via `gh api` (read 2026-12-23) |
+| [Zhang, arXiv 2611.38501v1][zhang-sf] | Single-author preprint: rules carried across 6 repositories; abstract page only (read 2026-12-23) |
 
 Cross-refs: [agentic-sdlc-patterns.md](agentic-sdlc-patterns.md) (the "no review agent" gap this
 convergence bears on), [mas-design-principles.md](mas-design-principles.md) (12-Factor Agents /
@@ -586,3 +627,18 @@ HumanLayer's separate approval-gate SDK),
 [entire]: https://entire.com/blog/the-git-forge-for-agent-human-collaboration
 [roast]: https://github.com/Shopify/roast
 [ofs]: https://github.com/warpdotdev/open-factory-spec
+[jwgale-aef]: https://github.com/jwgale/agent-estate-factory
+[ccp-market]: https://github.com/qte77/claude-code-plugins/blob/main/.claude-plugin/marketplace.json
+[ccp-vercheck]: https://github.com/qte77/claude-code-plugins/blob/main/.github/workflows/check-plugin-versions.yaml
+[ccp-lint]: https://github.com/qte77/claude-code-plugins/blob/main/.github/workflows/lint-md-links.yml
+[ccp-setup]: https://github.com/qte77/claude-code-plugins/blob/main/plugins/workspace-setup/hooks/scripts/setup-workspace.sh
+[ccp-canon]: https://github.com/qte77/claude-code-plugins/blob/main/.github/workflows/canon-drift.yaml
+[ccp-rules]: https://github.com/qte77/claude-code-plugins/rules/13102523
+[qte-gh]: https://github.com/qte77/.github/blob/main/README.md
+[qte-standards]: https://github.com/qte77/qte77/blob/main/docs/estate-standards.md
+[qte-status-sh]: https://github.com/qte77/polyforge-orchestrator/blob/main/scripts/estate-status.sh
+[pf-lint]: https://github.com/qte77/polyfetch-scrape/blob/main/.github/workflows/lint-md-links.yml
+[aar-lint]: https://github.com/qte77/ai-agents-research/blob/main/.github/workflows/lint.yaml
+[aar-rules]: https://github.com/qte77/ai-agents-research/rules/13630270
+[aar-learn]: https://github.com/qte77/ai-agents-research/blob/main/.github/workflows/learnings-aggregator.yaml
+[zhang-sf]: https://arxiv.org/abs/2611.38501v1

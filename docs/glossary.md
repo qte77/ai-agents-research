@@ -25,6 +25,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 | Copilot (brand) | GitHub Copilot (CLI, cloud agent, VS Code Copilot Chat) versus the Microsoft 365 Copilot family | [microsoft-365-copilot-analysis.md][copilot-m365] (disambiguation note at the top; also separates Microsoft Copilot Cowork from Claude Cowork); GitHub's CLI versus its cloud agent: [non-cc README § Backlog status][copilot-gh] |
 | Prompt, context, harness, loop, graph, flow and spec engineering | — | [agentic-engineering-disciplines-landscape.md § 1][disciplines-1] |
 | Agent identity, delegated authorization | — | [agent-identity-auth-landscape.md § 1][identity-1] and [§ 2][identity-2] |
+| Estate engineering, estate factory (our terms) | — | [agentic-engineering-disciplines-landscape.md § Above the loop][estate-eng] and [software-factory-landscape.md § Estate factory][estate-factory] |
 
 ## Harness
 
@@ -128,6 +129,8 @@ This page cites only corpus docs; each owner section carries its own sources.
 [identity-1]: sdlc-lcm/agent-identity-auth-landscape.md#1-authenticate-the-agent-agent-as-a-first-class-principal
 [identity-2]: sdlc-lcm/agent-identity-auth-landscape.md#2-authorize-the-agent-on-behalf-of-a-human-delegated-scoped-auditable
 [disciplines-1]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#1-the--engineering-ladder
+[estate-eng]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#above-the-loop-estate-engineering-our-extension
+[estate-factory]: sdlc-lcm/software-factory-landscape.md#estate-factory-the-factory-across-a-repo-set
 [memory]: cc-community/CC-memory-tooling-landscape.md#memory-taxonomy
 [rag]: non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#rag-patterns-at-a-glance
 [graphrag]: non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#graphrag-family
