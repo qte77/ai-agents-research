@@ -27,6 +27,7 @@ lives in the linked docs. For where a term is defined, see the [glossary](../glo
 | [model-internals.md](model-internals.md) | Interpretability and hidden-state research: what activations reveal, monitoring and detection uses |
 | [dev-platforms.md](dev-platforms.md) | Code forges, CI/CD and runners, dev environments, repository rules and enterprise features |
 | [protocols.md](protocols.md) | Agent protocols (MCP, A2A, ACP, AG-UI, payments) and the transports and local IPC under them |
+| [human-agent-interfaces.md](human-agent-interfaces.md) | Where people and agents meet: approval, voice, glasses, accessibility, agents hiring people, brain-computer interfaces |
 
 To score the tools behind these hubs, use the [agent substrate rubric](../sdlc-lcm/agent-substrate-rubric.md) (shared, distributed, reproducible, adaptable, versionable, traceable).
 The scored rows are read together in the [agent substrate reference architecture](../sdlc-lcm/agent-substrate-reference-architecture.md) (evidence matrix per subject and property, layers, open cells).
