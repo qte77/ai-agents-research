@@ -125,7 +125,7 @@
           <button type="button" class="chip" data-mode="folder" aria-pressed="false">folder</button>
           <button type="button" class="chip" data-mode="age" aria-pressed="false">age</button>
         </div>
-        <select id="age-date" aria-label="Age colour date" hidden><option value="updated" selected>Updated</option><option value="created">Created</option></select>
+        <select id="age-date" aria-label="Age colour date" autocomplete="off" hidden><option value="updated" selected>Updated</option><option value="created">Created</option></select>
         <p class="legend" id="legend"></p>
         <h3>Filters</h3>
         <div id="facets"></div>
@@ -577,17 +577,19 @@
         // Age bands: about a fifth of the dated docs each, cut only between distinct dates.
         // Reason: dates are skewed (most docs were updated in the last weeks), so bands of equal
         // length in time would paint nearly every doc the newest colour; a date never spans two bands.
-        // Each band takes a fair share of the docs not yet banded, so one busy date that overfills a
-        // band does not leave the next band with a handful of docs (N416).
+        // Each band aims at a fair share of the docs not yet banded and ends at the date boundary
+        // nearest that share: a date that would overshoot by more than half its docs starts the next
+        // band instead (N416).
         function makeBands(key) {
-          var count = {}, total = 0, out = [], run = 0, done = 0, cur = null;
+          var count = {}, total = 0, out = [], done = 0, cur = null;
           docs.forEach(function (n) { if (n[key]) { count[n[key]] = (count[n[key]] || 0) + 1; total++; } });
+          function share() { return (total - done) / (BANDS - out.length); }
           Object.keys(count).sort().forEach(function (d) {
+            var c = count[d];
+            if (cur && out.length < BANDS - 1 && cur.n + c / 2 > share()) { out.push(cur); done += cur.n; cur = null; }
             cur = cur || { from: d, to: d, n: 0 };
-            cur.to = d; cur.n += count[d]; run += count[d];
-            if (out.length < BANDS - 1 && run - done >= (total - done) / (BANDS - out.length)) {
-              out.push(cur); cur = null; done = run;
-            }
+            cur.to = d; cur.n += c;
+            if (out.length < BANDS - 1 && cur.n >= share()) { out.push(cur); done += cur.n; cur = null; }
           });
           if (cur) { out.push(cur); }
           return out;
