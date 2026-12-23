@@ -151,7 +151,7 @@ agentic applications" [managed-runtime-admin]; it is still an app host, not a ru
 agents for you. Up to the 2026-11-18 read, every page in this cluster carried a preview notice ("This is a
 preview feature" on three of them [managed-runtime-overview], "This feature is in preview" on the
 security page [managed-runtime-security]).
-**GA announced; the Learn notices are gone (read 2026-11-28):** Microsoft's Ignite post of
+**GA announced, documented on Learn by 2026-12-23 (read 2026-11-28 and 2026-12-23):** Microsoft's Ignite post of
 2026-11-17 says apps are hosted "with the Copilot Managed Runtime, generally available today"
 [ignite-2026-blog]. On 2026-11-28 none of the thirteen cluster pages read (the overview, admin overview,
 security page and licensing FAQ, plus the nine under [Admin pages](#admin-pages-read-2026-11-28)) showed a
@@ -569,9 +569,9 @@ for new projects [spfx-1-24-release].
 | [Copilot Studio blog — Copilot Managed Runtime][managed-runtime-blog] | David Blyth, 2026-09-25: Managed Runtime host and SDK "introduced in public preview" |
 | [Use Copilot Code (Frontier)][code-use] | Local/cloud execution, Managed Runtime publishing |
 | [Copilot Code — application card][code-app-card] | Model list (Claude + GPT), subprocessor posture, entitlement metering |
-| [What is Copilot Managed Runtime][managed-runtime-overview] | Four build paths, apps-not-agents framing |
+| [What is Copilot Managed Runtime][managed-runtime-overview] | Four build paths, apps-not-agents framing; "remains generally available" and the CLI-only projects preview (read 2026-12-23) |
 | [Copilot Managed Runtime overview for admins][managed-runtime-admin] | Entra ID, default governance, enablement defaults by path |
-| [Security and governance in the Managed Runtime][managed-runtime-security] | Sandboxed iframe |
+| [Security and governance in the Managed Runtime][managed-runtime-security] | Sandboxed iframe; build sandbox, push-time secret scanning and share-link scope (read 2026-12-23) |
 | [Copilot Managed Runtime licensing FAQ][managed-runtime-licensing-faq] | Credit rate, harness rename, build/run billing split |
 | [Set up Copilot Managed Runtime for Lovable][managed-runtime-lovable] | Lovable relation, consent, two environment settings |
 | [Copilot Managed Runtime default governance settings][managed-runtime-governance] | Default environment group, allow lists, sharing, CSP |
