@@ -309,8 +309,10 @@ qte77 repo set, our own and public (read 2026-12-23). The mapping onto this page
 
 **Drift between repos is what a one-repo factory does not have** (our reading). Seen on 2026-12-23:
 
-- **Workflow pins differ.** The plugin repo's lint caller pins the v0.1.4 commit; [polyfetch-scrape's][pf-lint] pins a
-  commit dated 2026-04-27; this repo's [lint workflow][aar-lint] runs its own jobs.
+- **Workflow pins differ.** The plugin repo's lint caller pins the v0.1.4 commit; [polyfetch-scrape's][pf-lint] pins
+  the next commit (2026-12-14, a README change only), while its inline comment still reads 2026-04-27, left from an
+  older pin; this repo's [lint workflow][aar-lint] runs its own jobs. Pins and their labels drift even when the
+  workflow code does not.
 - **Gates differ.** This repo's ruleset requires CodeFactor and CodeQL on an up-to-date branch; the plugin repo's
   requires CodeFactor only, although the estate standard asks for CodeQL on every repo with code.
 - **Copies go stale.** The `workspace-setup` plugin's [hook][ccp-setup] copies rule files only where none exists, so a
