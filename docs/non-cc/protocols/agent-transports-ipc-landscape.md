@@ -63,10 +63,10 @@ separate messaging layer for carrying A2A and MCP traffic, not covered in detail
   and pipe permissions separate users, not processes of the same user.
 - **Loopback (127.0.0.1)**: binding to loopback keeps other machines out, but not other local processes,
   so an authentication token still matters. Claude Code's VS Code integration binds to `127.0.0.1` and
-  sends a random token in a request header ([settings page][vscode-settings], checked in the linked doc).
-  Codex's WebSocket listener (`ws://`) rejects requests that carry an `Origin` header, and its docs warn that non-loopback
-  WebSocket listeners currently accept unauthenticated connections by default
-  ([docs][codex-app-server], read 2026-12-23).
+  sends a random token in a request header ([VS Code settings page][vscode-settings], read 2026-12-23).
+  The health-probe section of the Codex docs says requests with an `Origin` header are rejected with HTTP 403.
+  The same docs warn that non-loopback WebSocket listeners currently accept unauthenticated connections by
+  default ([docs][codex-app-server], read 2026-12-23).
 - **DNS (Domain Name System) rebinding**: a web page can use it to reach a local server. The MCP
   specification says servers **MUST** validate the `Origin` header and answer an invalid one with HTTP 403;
   local servers **SHOULD** bind only to 127.0.0.1, and servers **SHOULD** authenticate connections
@@ -86,7 +86,7 @@ separate messaging layer for carrying A2A and MCP traffic, not covered in detail
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| Shared memory and memory-mapped files (mmap) | Our web search found no agent framework documenting it as an agent-to-agent or agent-to-tool channel. Reassess: a framework or protocol spec documents it | 2026-12-23 | (none) |
+| Shared memory and memory-mapped files (mmap) | We found no framework that documents it as an agent-to-agent or agent-to-tool channel (one web search for agent framework documentation on shared memory or memory-mapped IPC between agents). Reassess: a framework or protocol spec documents it | 2026-12-23 | (none) |
 
 ## Sources
 

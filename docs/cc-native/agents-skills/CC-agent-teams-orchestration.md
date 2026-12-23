@@ -363,15 +363,29 @@ Each task is tracked in its own JSON file:
 - **Agent Teams traces** (CC orchestration): `~/.claude/teams/` + `~/.claude/tasks/`, file-based JSON
 - **Unified approach**: Application-level tracing for the MAS layer, CC artifact files for the orchestration layer; cross-reference by timestamps
 
-<a id="uds-inbox--inter-session-ipc-unreleased"></a> <!-- markdownlint-disable-line MD033 -->
-
 ## UDS Inbox — Inter-Session IPC (Shipped As Cross-Session Messaging)
 
-> **Re-check (2026-12-23)**: the per-session inbox socket is documented and shipped as part of [cross-session messaging][cc-xsession-doc], a Unix domain socket (UDS) on macOS and Linux and a named pipe on native Windows. For its mechanics and permissions see [CC-cross-session-messaging-analysis.md § The Inbox Socket And Messaging Env Vars](CC-cross-session-messaging-analysis.md#the-inbox-socket-and-messaging-env-vars). The docs do not confirm the leaked tool names or addressing below, so treat the two as related, not identical.
+> **Re-check (2026-12-23)**: the per-session inbox socket is documented and shipped as part of [cross-session messaging][cc-xsession-doc], a Unix domain socket (UDS) on macOS and Linux and a named pipe on native Windows. For its mechanics and permissions see [CC-cross-session-messaging-analysis.md § The Inbox Socket And Messaging Env Vars](CC-cross-session-messaging-analysis.md#the-inbox-socket-and-messaging-env-vars). In the docs, `/status` shows the socket as `Peer address`, prefixed `uds:`, and hooks and Bash get it as `CLAUDE_CODE_MESSAGING_SOCKET`. The `ListPeers` tool and the `bridge:` addressing from the leak analysis do not appear in them, so treat the two as related, not identical.
 >
 > **Correction (2026-09-23)**: this section describes a pre-release mechanism reverse-engineered from a leaked sourcemap. The underlying feature has since shipped, officially documented, as **cross-session messaging** (v2.1.224+) — an independent-session channel distinct from Agent Teams/Coordinator Mode. The shipped tools are **`ListAgents`** and **`SendMessage`** (`ListPeers` below never shipped under that name — it is retained as historical leak-analysis provenance, not current API). See [CC-cross-session-messaging-analysis.md](CC-cross-session-messaging-analysis.md) for the documented feature: delivery/trust model, `crossSessionInbound`, `isolatePeerMachines`, `notify_when_idle`, cross-machine transport, and version gates.
 
-**Leak-only claims (unconfirmed)**: a `ListPeers` discovery tool, `bridge:` remote addressing, and this layer sitting under Coordinator Mode with workers replying through XML `<task-notification>` messages. Source: `@anthropic-ai/claude-code@2.1.88` npm sourcemap exposure ([2026-03-31][register-leak]).
+### Historical Leak Analysis (Pre-Release, Not Current Behavior)
+
+**Provenance**: Sourced from `@anthropic-ai/claude-code@2.1.88` npm sourcemap exposure ([2026-03-31][register-leak]). Not officially documented by Anthropic.
+
+The leak analysis described a UDS messaging layer for local communication between CC instances, and claimed it was the networking substrate underneath Coordinator Mode and Agent Teams.
+
+- The UDS messaging server starts automatically at session launch (skipped in `--bare` mode)
+- Socket location: `~/.claude/sessions/`
+- **Dual addressing**: local paths (`uds:/.../sock`) and remote endpoints (`bridge:...`)
+
+| Tool | Purpose |
+|------|---------|
+| `SendMessage` | Inter-session data exchange |
+| `ListPeers` | Discover active CC sessions on the machine |
+| Coordinator dispatch | Route tasks to worker agents |
+
+Workers respond via an XML-based `<task-notification>` protocol with fields for status, summary, token usage, and duration.
 
 ### Transport Layer Comparison
 

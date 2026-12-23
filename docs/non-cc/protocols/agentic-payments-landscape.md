@@ -40,7 +40,7 @@ announced on 2026-07-14 with 40 members, among them AWS, Cloudflare, Google, Mas
 ([press release][x402-lf], read 2026-12-23) — a real maturity signal (single-vendor → neutral governance).
 It is no longer tied to one network: the repository has scheme implementations for many chains, and its
 schemes include `exact` (fixed price) and `upto` (capped variable price). On Ethereum-compatible (EVM)
-chains, `exact` uses **EIP-3009** (recommended) or **Permit2** (fallback)
+chains, `exact` uses **EIP-3009 `TransferWithAuthorization`** (recommended), **Permit2** (fallback) or **ERC-7710** (smart-account option)
 ([`exact` EVM scheme][x402-exact-evm], read 2026-12-23).
 
 **Apify case study** ([blog][x402-apify-blog] · [docs][x402-apify-docs]): Apify made its Actor
@@ -107,7 +107,7 @@ itself warns that the scheme is "not considered to be a secure method of user au
 TLS, since the credential is "passed over the network as cleartext." Lightning Labs positions it for
 agents: "L402 allows services to charge for API endpoints in a way that is easy for AI agents to
 participate" ([overview][l402-overview]). The fetched pages don't compare it with x402; the overlap
-(both use 402, both target agents) and the difference (Lightning vs stablecoins) are our reading.
+(both use 402, both target agents) and the difference (L402 is Lightning-only; x402 spans several chains, including Lightning) are our reading.
 
 ### UCP (Universal Commerce Protocol) and Shopify
 
@@ -184,7 +184,8 @@ feed, orders, authentication, MCP) and labels the specification beta (read 2026-
 `API-Version: 2025-12-12`) ([source][acp-changelog]).
 
 **This is a different protocol from the other "ACP"s** (Agent Client Protocol, Agent Communication
-Protocol, Agent Connect Protocol); see
+Protocol, Agent Connect Protocol); the Agent Client Protocol is the one Goose and Zed implement
+([goose-analysis.md § ACP](../agents/goose-analysis.md#acp-agent-client-protocol)). See
 [the four-way disambiguation](ag-ui-protocol-landscape.md#acp-four-protocols-one-acronym).
 
 ### Agents paying people: RentAHuman
@@ -253,7 +254,7 @@ above.
   adoption of x402/MPP/UCP/ACP/AP2 across 2,370 companies (2026-10-22) — useful as an external signal,
   though it is self-scored by its own operator with no independent audit, and 0 companies clear its
   top evidence tier.
-- **HTTP 402 is the shared pattern:** x402 (stablecoins), MPP (cards and stablecoins) and L402
+- **HTTP 402 is the shared pattern:** x402 (stablecoins, or BTC over Lightning), MPP (cards and stablecoins) and L402
   (Lightning) all answer a request with 402 and accept a retry carrying payment proof; Stripe accepts
   both MPP and x402, and `mppx` can serve both from one endpoint.
 - **Two layers, not one race (our reading):** API-call payment rails (x402, MPP, L402) sit beside commerce/checkout
@@ -270,7 +271,8 @@ above.
 | Source | Content |
 |---|---|
 | [x402 (x402 Foundation, Linux Foundation)][x402-repo] | x402 protocol home; canonical repo moved from coinbase/x402 (now a fork) to x402-foundation/x402 |
-| [LF x402 Foundation launch][x402-lf] · [`exact` EVM scheme][x402-exact-evm] | Governance and members; EIP-3009 and Permit2 (read 2026-12-23) |
+| [LF x402 Foundation launch][x402-lf] · [`exact` EVM scheme][x402-exact-evm] | Governance and members; EIP-3009, Permit2 and ERC-7710 (read 2026-12-23) |
+| [`exact` Lightning scheme][x402-exact-ln] | x402 on Bitcoin Lightning, asset BTC (read 2026-12-23) |
 | [Google: AP2 to the FIDO Alliance][ap2-fido] | Donation announcement (2026-04-28; read 2026-12-23) |
 | [ACP repository][acp-repo] | Maintainers, beta status, spec versions (read 2026-12-23) |
 | [Apify: introducing x402][x402-apify-blog] · [Apify x402 docs][x402-apify-docs] | Live x402 integration + case study |
@@ -296,6 +298,7 @@ above.
 [x402-mcp-issue]: https://github.com/apify/apify-mcp-server/issues/626
 [x402-lf]: https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications
 [x402-exact-evm]: https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_evm.md
+[x402-exact-ln]: https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_lnbtc.md
 [ap2-fido]: https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/
 [acp-repo]: https://github.com/agentic-commerce-protocol/agentic-commerce-protocol
 [ap2]: https://github.com/google-agentic-commerce/AP2

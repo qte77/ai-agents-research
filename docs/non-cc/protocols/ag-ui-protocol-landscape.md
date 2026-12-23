@@ -58,15 +58,15 @@ Complementary to MCP, not competing: "encapsulating an agent as a simple [tool] 
 
 ## AGNTCY ("Internet of Agents")
 
-An open-source **infrastructure stack beneath** the semantic protocols — discovery, identity, messaging, observability — rather than a task-semantics protocol itself. Cisco first open sourced it in March 2025, with LangChain and Galileo, and the **Linux Foundation** welcomed
+An open-source **infrastructure stack beneath** the semantic protocols — discovery, identity, messaging, observability — rather than a task-semantics protocol itself. **Cisco (Outshift)** first open sourced it in March 2025, with LangChain and Galileo, and the **Linux Foundation** welcomed
 it as a project on 2025-07-29, with Cisco, Dell Technologies, Google Cloud, Oracle and Red Hat as formative
-members ([press release][agntcy-lf], read 2026-12-23). Components ([agntcy.org][agntcy], repositories read 2026-12-23):
+members; the release counts more than 65 supporting companies ([press release][agntcy-lf], read 2026-12-23). Components ([agntcy.org][agntcy], repositories read 2026-12-23):
 
 | Component | Role | Status |
 |---|---|---|
 | **OASF** (Open Agentic Schema Framework) | Agent-description schema (OCSF-inspired); carries A2A agent cards + MCP server descriptions | [v1.2.0][oasf-repo] (2026-12-17) |
 | **Agent Directory** | Federated, synchronized agent registry | [v1.9.2][dir-repo] (2026-11-25) |
-| **SLIM** (Secure Low-Latency Interactive Messaging) | Transport (gRPC/HTTP2 + MLS E2E encryption); carries A2A/MCP as payload | [v3.6.1][slim-repo] (2026-12-21); individual [IETF draft][slim-draft] |
+| **SLIM** (Secure Low-Latency Interactive Messaging) | Transport (gRPC over HTTP/2, or WebSocket; optional MLS E2E encryption); carries A2A/MCP as payload | [v3.6.1][slim-repo] (2026-12-21); individual [IETF draft][slim-draft] |
 | **Identity** | Agent/MCP identity via W3C Verifiable Credentials + DIDs | [v0.0.26][identity-repo] (2026-09-29) |
 | **ACP** (Agent Connect Protocol) | REST interface to invoke remote agents | **archived** ([`agntcy/acp-spec`][acp-connect], last push 2025-05-23) |
 
