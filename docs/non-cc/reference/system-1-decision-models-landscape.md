@@ -943,6 +943,15 @@ charts are images). This roughly matched Artificial Analysis's leaderboard at
 the time (version 1.0), where d1-ultra led Jev 1.13 by just under 8 points. On version 2.1 its
 successor d1.3-ultra is no longer first; see § Artificial Analysis Decision Index below.
 
+**d1.3 and d1.3-ultra (documented; read 2026-12-23)**: Liquid's [hosted d1 models page][liquid-d1-docs]
+(last updated 2026-12-11) lists four hosted models, d1.3-ultra, d1.3, d1.2-ultra and d1.2, all taking text, images and
+audio with a 65,536-token input limit per question. The ultra models cost $0.042 per 1M input tokens and the other two
+$0.02; only input tokens are billed. The page describes d1.3-ultra as the most capable and d1.3 as "Faster and lower
+cost". Both d1.3 models add question types the d1.2 models lack: ranking options, reading numbers and dates from
+images and audio, and finding moments in audio. Liquid marks d1, d1.1 and d1-ultra deprecated, with d1.2 replacing d1 and d1.1, and d1.3-ultra replacing
+d1-ultra. The page gives no release date or parameter count. On Artificial Analysis's Decision Index (read
+2026-12-23), d1.3 scores a little below d1.3-ultra (74.7 vs. 76.4).
+
 **d1-2B and d1-Omni-2B (documented, model cards updated 2026-12-02; read 2026-12-17)**: two smaller open
 models under the LFM Open License v1.0. [d1-2B][liquid-d1-2b-hf] (1.92B parameters, 128K-token context, text,
 pictures and video) beats the larger d1-3B in Liquid's own runs: 51.1 vs 49.0 on the community Decision
@@ -1303,6 +1312,7 @@ a model.
 | [Liquid AI blog — d1 hosted API][liquid-d1-blog] | Hosted `d1` launch: question types, API shape, pricing, "first model to rival Jev" sentence; fetched via WebFetch 2026-10-15 |
 | [Liquid AI blog — open d1][liquid-d1-open-blog] | d1-3B/d1-omni-600M release: modalities, "without restrictions" wording, per-device latency table; fetched via WebFetch 2026-10-15 |
 | [LiquidAI/d1-2B][liquid-d1-2b-hf] · [LiquidAI/d1-Omni-2B][liquid-d1-omni-2b-hf] | Model cards and d1-2B's `LICENSE`: size, context, latency, benchmark tables; read 2026-12-17 |
+| [Liquid AI docs — hosted d1 models][liquid-d1-docs] | d1.3, d1.3-ultra, d1.2, d1.2-ultra: inputs, input prices, input limit, added question types, deprecations; read 2026-12-23 |
 | [Hugging Face model card — LiquidAI/d1-3B][liquid-d1-hf] | License tag (`lfm1.0`, HF-API `other`), parameters, architecture, Decision Index 0.2.1 sub-scores; fetched via WebFetch 2026-10-15 |
 | [Inception Labs docs — Decisions (Mercury Decide)][inception-decide-docs] | API shape (`/v1/decisions`, `noul`/`choice`/`score`), homepage card description, no streaming/tool-calling; fetched via WebFetch 2026-10-15 |
 | [Inception Labs docs — Models & Pricing][inception-pricing] | $0.02/1M input (50% off $0.04), free output, no context-window figure; fetched via WebFetch 2026-10-15 |
@@ -1398,6 +1408,7 @@ a model.
 [liquid-d1-open-blog]: https://www.liquid.ai/blog/d1-open
 [liquid-d1-ultra-blog]: https://www.liquid.ai/blog/d1-ultra
 [liquid-d1-hf]: https://huggingface.co/LiquidAI/d1-3B
+[liquid-d1-docs]: https://docs.liquid.ai/lfm/models/d1
 [liquid-d1-2b-hf]: https://huggingface.co/LiquidAI/d1-2B
 [liquid-d1-omni-2b-hf]: https://huggingface.co/LiquidAI/d1-Omni-2B
 [inception-decide-docs]: https://docs.inceptionlabs.ai/capabilities/decisions
