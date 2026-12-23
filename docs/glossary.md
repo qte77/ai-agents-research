@@ -21,6 +21,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 | MCP | Model Context Protocol | [ag-ui-protocol-landscape.md § MCP as a Protocol Spec][mcp] |
 | ACP (four protocols share the acronym; write the full name on first use) | — | [ag-ui-protocol-landscape.md § ACP: Four Protocols, One Acronym][acp] |
 | IPC, UDS | Inter-process communication; Unix domain socket | [agent-transports-ipc-landscape.md § What It Is][transports] |
+| BCI | Brain-computer interface | [human-agent-interfaces-landscape.md § Brain-computer interfaces][bci] |
 | Copilot (brand) | GitHub Copilot (CLI, cloud agent, VS Code Copilot Chat) versus the Microsoft 365 Copilot family | [microsoft-365-copilot-analysis.md][copilot-m365] (disambiguation note at the top; also separates Microsoft Copilot Cowork from Claude Cowork); GitHub's CLI versus its cloud agent: [non-cc README § Backlog status][copilot-gh] |
 | Prompt, context, harness, loop, graph, flow and spec engineering | — | [agentic-engineering-disciplines-landscape.md § 1][disciplines-1] |
 | Agent identity, delegated authorization | — | [agent-identity-auth-landscape.md § 1][identity-1] and [§ 2][identity-2] |
@@ -119,6 +120,7 @@ This page cites only corpus docs; each owner section carries its own sources.
 [mcp]: non-cc/protocols/ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec
 [acp]: non-cc/protocols/ag-ui-protocol-landscape.md#acp-four-protocols-one-acronym
 [transports]: non-cc/protocols/agent-transports-ipc-landscape.md#what-it-is
+[bci]: non-cc/protocols/human-agent-interfaces-landscape.md#brain-computer-interfaces
 [copilot-m365]: non-cc/agents/microsoft-365-copilot-analysis.md
 [decision-model]: non-cc/reference/system-1-decision-models-landscape.md#what-it-is
 [icm]: cc-community/CC-community-skills-landscape.md#rindigicm-architect-interpretable-context-methodology
