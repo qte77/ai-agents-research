@@ -2,7 +2,7 @@
 title: Open Decision Models Landscape — Community Jev Alternatives, Training, Serving and Tools
 purpose: "Open-weight and research Jev alternatives, training and serving your own decision model, and tools built on Jev, scored against the agent substrate rubric."
 created: 2026-12-03
-updated: 2026-12-17
+updated: 2026-12-23
 status: assess
 ---
 
@@ -348,7 +348,7 @@ scores 66.60 vs Jev's 60.24, Drex v2.0 52.76 and Drex v1.5 45.78 (read 2026-12-1
 over Jev, but Max is not the top of that board: 54 models rank above it. **Not** the
 Artificial Analysis Decision Index tracked above. Drex was not on that one on 2026-10-15; its
 [v2.1][aa-decision-index] now lists Drex Max v2 well above Jev 1.14 and Drex 2.0 below it
-(read 2026-12-17).
+(read 2026-12-17; on 2026-12-23 both still hold, and Drex Max v2 is also above the newer Jev 1.16).
 
 **License and openness (observed, mixed within the family)**: the abstract states "All four models
 are open source," which this corpus does not repeat as a blanket claim. The
