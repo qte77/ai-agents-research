@@ -3,17 +3,17 @@ title: opencode Analysis
 source: https://github.com/anomalyco/opencode
 purpose: Analysis of opencode as a provider-agnostic, open-source terminal coding agent with TUI, desktop, and headless modes.
 created: 2026-06-16
-updated: 2026-12-16
+updated: 2026-12-24
 status: trial
 ---
 
-**Details:** **License**: MIT | **Latest release**: v2.5.1 (2026-12-09) | **Stars**: ~232 k (anomalyco/opencode, checked 2026-12-11). Also runs on or integrates with: `terminal`, `desktop`, `ide`, `web`, `headless`.
+**Details:** **License**: MIT | **Latest release**: v2.6.7 (2026-12-22) | **Stars**: ~236 k (anomalyco/opencode, checked 2026-12-24). Also runs on or integrates with: `terminal`, `desktop`, `ide`, `web`, `headless`.
 
 ## What It Is
 
 opencode is an **open-source, provider-agnostic AI coding agent** built for the
 terminal. It combines a rich TUI (Terminal User Interface) with a headless
-`opencode run` mode, a desktop application (macOS/Windows/Linux; no longer labelled beta on first-party pages as of 2026-11-26), and IDE
+`opencode run` mode, a desktop application (macOS/Windows/Linux; built on Rune instead of Electron since v2.6.0, which also retired the `beta` desktop channel), and IDE
 extensions — all driven by the same engine and `opencode.json` configuration.
 
 The project originated inside [SST][sst] (the Serverless Stack infra framework
@@ -107,7 +107,7 @@ aligned with the emerging cross-editor AGENTS.md standard.
 - **Image input**: drag-and-drop images into the terminal to include visual
   references (design mockups, screenshots) in the prompt.
 - **`/share`**: publishes a session as a shareable link for async team review.
-- **Rune (announced, not shipped):** Anomaly, the company behind opencode, is building [Rune][rune], an MIT-licensed native GPU-rendered Rust UI framework (no releases yet, 2026-11-09). Its plan calls recreating OpenCode Desktop in Rune "the flagship test", and every Rune app can run headless so an agent can render it to PNG, dump the element tree and drive it with scripted input. Whether OpenCode Desktop will move to it is not stated as shipped.
+- **Desktop on Rune (shipped in v2.6.0):** Anomaly, the company behind opencode, builds [Rune][rune], an MIT-licensed native GPU-rendered Rust UI framework. Every Rune app can run headless so an agent can render it to PNG, dump the element tree and drive it with scripted input. [v2.6.0][release-260] (2026-12-17) moved OpenCode Desktop and the embedded Web UI from Electron and SolidJS to Rune, retired the `beta` desktop channel and moved GUI plugins to a plain-JavaScript runtime, so existing GUI plugins need an update. The release notes claim up to 100× faster, "as low as 40 MB CPU / 90 MB GPU in Windows Task Manager" and up to 40% smaller installers; these are vendor figures, not measured here. Rune's own [memory table][rune-mem] (22.2 MB on Intel Iris Xe, 69.6 MB on an RTX 3080 Ti, 9.5 MB CPU-only) measures a bare one-window example, not OpenCode. Rune itself has published no releases (14,394 stars, read 2026-12-24).
 
 ### Install
 
@@ -122,12 +122,12 @@ See the [Cross-Harness Matrix](../../cc-native/agents-skills/CC-agentic-harness-
 
 ## Adoption Decision
 
-**Trial** — opencode is real, active, and already at significant scale (~232 k
-stars, v2.5.1 in December 2026). The MIT license, 200+ provider support, and full
+**Trial** — opencode is real, active, and already at significant scale (~236 k
+stars, v2.6.7 in December 2026). The MIT license, 200+ provider support, and full
 headless mode make it immediately deployable without a vendor subscription.
 Two concerns prevent **Adopt** today:
 
-1. The desktop application was labelled **beta** on opencode.ai in June 2026; the label is gone as of 2026-11-26 ([opencode.ai][home]), but stability for the GUI surface is unvalidated.
+1. The desktop application was labelled **beta** on opencode.ai in June 2026; the label is gone as of 2026-11-26 ([opencode.ai][home]) and v2.6.0 retired the `beta` channel while moving the app to Rune, but stability for the GUI surface is unvalidated.
 2. Managed tiers (Zen, Go) are new commercial offerings with limited public
    track record — BYOK path remains solid but SLA details are not
    disclosed on first-party pages. Go is priced "from $10/month" (opencode.ai, checked 2026-11-26); Zen is not mentioned there (unverified).
@@ -140,7 +140,7 @@ ready to trial. Gate full adoption on desktop GA and production mileage reports.
 - [ ] Run `opencode run` in a sample repo to validate headless CI integration.
 - [ ] Benchmark context consumption with the GitHub MCP server enabled (MCP
       docs warn this can exhaust limits).
-- [ ] Track whether a desktop GA is announced — the beta label is gone but no GA statement was seen.
+- [ ] Track whether a desktop GA is announced — the beta label and channel are gone (v2.6.0) but no GA statement was seen.
 - [ ] Evaluate OpenCode Zen/Go managed tiers (Go pricing is public; Zen is unverified).
 - [ ] Verify AGENTS.md compatibility with CC and Copilot CLI harnesses
       (cross-tool portability).
@@ -149,17 +149,19 @@ ready to trial. Gate full adoption on desktop GA and production mileage reports.
 
 | Source | Content |
 |---|---|
-| [anomalyco/opencode GitHub repo][gh-repo] | License (MIT), star count (~232 k), v2.5.1 release date, install methods; accessed 2026-06-16, star count and release rechecked 2026-12-11 |
+| [anomalyco/opencode GitHub repo][gh-repo] | License (MIT), star count (~236 k), v2.6.7 release date, install methods; accessed 2026-06-16, star count and release rechecked 2026-12-24 |
 | [opencode.ai home][home] | Product overview, desktop status, 200+ providers claim; checked 2026-11-26 |
 | [opencode.ai/docs][docs] | TUI features, plan mode, /undo, /share, AGENTS.md, image input; accessed 2026-06-16 |
 | [opencode.ai/docs/providers][providers-doc] | Full provider list, Zen/Go tiers, /connect + /models workflow; accessed 2026-06-16 |
 | [opencode.ai/docs/config][config-doc] | Configuration layers, MCP key, tool/permission/snapshot options; accessed 2026-06-16 |
 | [opencode.ai/docs/mcp-servers][mcp-doc] | Local/remote MCP, OAuth, token budget warning; accessed 2026-06-16 |
 | [opencode.ai/docs/cli][cli-doc] | `opencode run`, `serve`, `web`, `attach`, `--format json`; accessed 2026-06-16 |
-| [GitHub release v2.5.1][release] | Latest release, 2026-12-09 |
+| [GitHub release v2.6.7][release] | Latest release, 2026-12-22 |
+| [GitHub release v2.6.0][release-260] | Desktop and Web UI on Rune, `beta` channel retired, vendor speed and memory figures; 2026-12-17, read 2026-12-24 |
 | [V1 to V2 migration guide][oc-migrate] | V2 config key renames |
 | [GitHub Copilot CLI analysis][gh-copilot-cli] | Proprietary peer comparison |
-| [anomalyco/rune][rune] | README, PLAN.md, LICENSE (MIT), no releases; `gh api` 2026-11-09 |
+| [anomalyco/rune][rune] | README, PLAN.md, LICENSE (MIT), no releases, stars; `gh api` 2026-11-09, rechecked 2026-12-24 |
+| [Rune ELECTRON.md][rune-mem] | Memory and startup table for the one-window `hello-floor` example on Windows 11; read 2026-12-24 |
 
 [gh-repo]: https://github.com/anomalyco/opencode
 [home]: https://opencode.ai/
@@ -168,10 +170,12 @@ ready to trial. Gate full adoption on desktop GA and production mileage reports.
 [config-doc]: https://opencode.ai/docs/config
 [mcp-doc]: https://opencode.ai/docs/mcp-servers
 [cli-doc]: https://opencode.ai/docs/cli
-[release]: https://github.com/anomalyco/opencode/releases/tag/v2.5.1
+[release]: https://github.com/anomalyco/opencode/releases/tag/v2.6.7
+[release-260]: https://github.com/anomalyco/opencode/releases/tag/v2.6.0
 [oc-migrate]: https://opencode.ai/docs/migrate-v1/
 [models-dev]: https://models.dev
 [sst]: https://sst.dev
 [gh-copilot-cli]: ../agents/github-copilot-cli-analysis.md
 [rune]: https://github.com/anomalyco/rune
+[rune-mem]: https://github.com/anomalyco/rune/blob/main/ELECTRON.md#memory-and-startup-footprint
 [oc-permissions]: https://github.com/anomalyco/opencode/blob/v2.5.1/services/site/src/docs/content/permissions.mdx
