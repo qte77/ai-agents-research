@@ -2,7 +2,7 @@
 title: CC Prompt Caching Behavior — Server-Side Mechanism and Session Economics
 purpose: How Anthropic's server-side prompt caching works in CC sessions — what's cached, matching, TTL, hit rates, and cost impact.
 created: 2026-03-27
-updated: 2026-12-02
+updated: 2026-12-24
 status: adopt
 ---
 
@@ -58,11 +58,11 @@ Source: [prompt caching docs][caching], "How automatic prefix checking works" se
 
 ### Minimum cacheable prefix
 
-The cacheable prefix is model-dependent (re-verified against the [caching docs][caching], 2026-10-15; Fable 5.2 and Mythos 5.2 added to the 512-token row after re-reading the page on 2026-11-23). On the Claude API, Claude Platform on AWS, Google Cloud, and Microsoft Foundry:
+The cacheable prefix is model-dependent (re-verified against the [caching docs][caching], 2026-10-15; Fable 5.2 and Mythos 5.2 added to the 512-token row after re-reading the page on 2026-11-23; Opus 5.6 and Sonnet 5.6 added 2026-12-24). On the Claude API, Claude Platform on AWS, Google Cloud, and Microsoft Foundry:
 
 | Minimum tokens | Models |
 |---|---|
-| 512 | Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Sonnet 5.5, Haiku 5.5 |
+| 512 | Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.6, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5, Haiku 5.5 |
 | 1,024 | Opus 4.8, Sonnet 5, Sonnet 4.6, Sonnet 4.5 (deprecated), Opus 4.1, Opus 4, Sonnet 4 (the last three retired on Anthropic-operated platforms but still listed) |
 | 2,048 | Opus 4.7, Mythos Preview |
 | 4,096 | Opus 4.6, Opus 4.5, Haiku 4.5 |
