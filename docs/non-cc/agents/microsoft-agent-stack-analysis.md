@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-24
 status: assess
 ---
 
@@ -651,10 +651,10 @@ server configurations still needs antivirus active mode and real-time protection
 | JetBrains | Junie CLI (W, M, S, L) | None | None yet (Junie is only mentioned) |
 | Kilo Code | Kilo CLI (W, M, S, L) | None | [kilo-code-analysis.md](../coding-agents/kilo-code-analysis.md) |
 | Microsoft | Clawpilot (W, M); Foundry Local (W, M); Microsoft Scout (W, M); VS Code AI Foundry Extension (W); VS Code Windows AI Studio Extension (W) | None | Microsoft Scout: name only, Autopilot was previously called Scout ([microsoft-365-copilot-agents-analysis.md § The new Copilot](microsoft-365-copilot-agents-analysis.md#the-new-copilot-2026-09-25-home-copilot-code-autopilot)); Foundry Local: only mentioned, in [coding-agents-comparison-landscape.md](../coding-agents/coding-agents-comparison-landscape.md); the rest: none yet |
-| Moonshot AI | Kimi Code CLI (W, M, S, L); Kimi Work (W); VSCode Kimi Code Extension (W, M\*) | None | Kimi Code CLI and VSCode Kimi Code Extension: [kimi-code-analysis.md](../coding-agents/kimi-code-analysis.md); Kimi Work: none yet |
+| Moonshot AI | Kimi Code CLI (W, M, S, L); Kimi Work (W); VSCode Kimi Code Extension (W, M\*) | None | Kimi Code CLI: [kimi-code-analysis.md](../coding-agents/kimi-code-analysis.md), which only mentions the VS Code extension; Kimi Work: none yet |
 | Nous Research | Hermes Agent (W, M, S, L) | None | [hermes-agent-analysis.md](hermes-agent-analysis.md) |
 | Ollama | Ollama Desktop (W, M, S, L) | Ollama Desktop: network | Rows in [CC-model-provider-configuration.md](../../cc-native/configuration/CC-model-provider-configuration.md) |
-| OpenAI | ChatGPT Classic (W, M); ChatGPT Desktop (W, M, S, L); Codex CLI (W, M, S, L); Codex Desktop (W, M); VSCode Codex Extension (W, M\*) | ChatGPT Classic: network; ChatGPT Desktop: network (Chat mode) | Codex CLI and VSCode Codex Extension: [codex-cli-analysis.md](../coding-agents/codex-cli-analysis.md); Codex Desktop: its background computer use in [computer-use-agents-landscape.md § Closed products compared](computer-use-agents-landscape.md#closed-products-compared-read-2026-12-18); ChatGPT Desktop: only mentioned, in [browser-agents-landscape.md](browser-agents-landscape.md); ChatGPT Classic: none yet |
+| OpenAI | ChatGPT Classic (W, M); ChatGPT Desktop (W, M, S, L); Codex CLI (W, M, S, L); Codex Desktop (W, M); VSCode Codex Extension (W, M\*) | ChatGPT Classic: network; ChatGPT Desktop: network (Chat mode) | Codex CLI: [codex-cli-analysis.md](../coding-agents/codex-cli-analysis.md), which only mentions the IDE extension; Codex Desktop: its background computer use in [computer-use-agents-landscape.md § Closed products compared](computer-use-agents-landscape.md#closed-products-compared-read-2026-12-18); ChatGPT Desktop: only mentioned, in [browser-agents-landscape.md](browser-agents-landscape.md); ChatGPT Classic: none yet |
 | OpenClaw Foundation | OpenClaw (W, M, S, L) | OpenClaw: network | [always-on-teammate-agents-landscape.md](always-on-teammate-agents-landscape.md) |
 | Perplexity | Perplexity Desktop (W, M) | None | None yet (only mentioned) |
 | Quora | Poe Desktop (W, M) | None | None yet |
@@ -665,7 +665,7 @@ server configurations still needs antivirus active mode and real-time protection
 | Stencil | Oh My Pi (W, M, S, L) | None | [pi-analysis.md § Fork: omp](../coding-agents/pi-analysis.md#fork-omp-oh-my-pi) |
 | Tencent | QClaw (W, M) | None | None yet (only mentioned) |
 | Warp | Warp (W, M, S, L) | None | Rows in [coding-agents-comparison-landscape.md](../coding-agents/coding-agents-comparison-landscape.md) |
-| Z.ai | ZCode (W, M, S, L) | None | Only mentioned, in cc-community docs |
+| Z.ai | ZCode (W, M, S, L) | None | Name only: a list of supported agents in [CC-community-tooling-landscape.md](../../cc-community/CC-community-tooling-landscape.md) |
 
 "Name only" means a doc covers a product of that name, but the matrix gives nothing to confirm it is the
 same one. Plan rows N423 to N426 track the agents with no coverage here yet, by vendor group; N427 checks the
