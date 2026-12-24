@@ -17,9 +17,9 @@ Star counts are popularity signals only, not quality or usage.
 
 - **The category:** an agent with its own computer or virtual machine (VM), which people reach through the chat apps they
   already use, and which mostly also has memory, routines and approval gates. Not every product states all of these.
-- **Hosted products** (xAI Grok Bot, Meta Muse, Anthropic Claude Duet, OpenAI dots, Manus Cue, Cognition
-  Devin Bots): Grok Bot, Claude Duet and dots are bundled into existing paid plans; Muse has a free tier;
-  Cue states no price, and we did not read Devin Bots' plan details.
+- **Hosted products** (xAI Grok Bot, Meta Muse, Anthropic Claude Duet and Claude Tag, OpenAI dots, Manus Cue,
+  Cognition Devin Bots): Grok Bot, Claude Duet and dots are bundled into existing paid plans; Muse has a free tier;
+  Cue and Claude Tag state no price, and we did not read Devin Bots' plan details.
 - **Open projects** centre on [OpenClaw](#openclaw) (MIT, 396,620 stars, read 2026-12-22, run by a
   501(c)(3) foundation). Ten more projects in the table pass 12,000 stars, led by Hermes (275,448).
 - **Safety defaults differ.** OpenClaw ships with sandboxing off. The openbot-hub OpenBot runs its agents with full

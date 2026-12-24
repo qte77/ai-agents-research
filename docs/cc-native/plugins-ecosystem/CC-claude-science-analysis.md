@@ -7,14 +7,14 @@ updated: 2026-12-24
 status: assess
 ---
 
-**Details:** beta inside Claude on Pro, Max, Ultra, Team and Enterprise plans; the standalone desktop app ended on 2026-12-16 (Enterprise: 2027-01-08) (docs, read 2026-12-24); the app sections below were fetched 2026-10-03 to 2026-11-26
+**Details:** beta inside Claude on Pro, Max, Ultra, Team and Enterprise plans; the standalone desktop app ended on 2026-12-16 and ends on 2027-01-08 on Enterprise (docs, read 2026-12-24); the app sections below were fetched 2026-10-03 to 2026-11-26
 
 ## Moved into Claude (read 2026-12-24)
 
 "Claude Science has moved from the standalone Claude Science desktop app into Claude." Access to the standalone app ended on December 16, 2026, and on Enterprise it ends on January 8, 2027 ([docs][overview], [migration FAQ][migration]). The docs page that used to be the overview is now titled "Claude Science desktop app".
 
-- **Plans and status:** Claude Science in Claude is in beta on Pro, Max, Ultra, Team and Enterprise plans; on Team and Enterprise an Owner turns it on. "It isn’t available to some Enterprise organizations yet, or to organizations whose data and compliance configuration isn’t supported yet", and it is not HIPAA eligible ([in Claude][in-claude]).
-- **Saved work:** the app kept work on the computer or server where it ran, so it is not deleted but "won’t move automatically"; users add it to Claude themselves, also after their access ends ([migration FAQ][migration]). The in-Claude docs, in their HIPAA section, say members can add work from the standalone app until March 31, 2027 ([in Claude][in-claude]). Older file versions, files over 250 MB, files that look like credentials and saved credentials that no plugin lists do not come over ([migration FAQ][migration]).
+- **Plans and status:** Claude Science in Claude is in beta on Pro, Max, Ultra, Team and Enterprise plans; on Team and Enterprise an Owner turns it on. "It isn’t available to some Enterprise organizations yet, or to organizations whose data and compliance configuration isn’t supported yet", and it is not HIPAA eligible ([in Claude][in-claude]). The migration FAQ says it "isn’t available to some Team and Enterprise organizations yet" ([migration FAQ][migration]).
+- **Saved work:** the app kept work on the computer or server where it ran, so it is not deleted but "won’t move automatically"; users add it to Claude themselves, also after their access ends ([migration FAQ][migration]). Only organizations with HIPAA compliance enabled have a cut-off: they "can’t add work after March 31, 2027" ([migration FAQ][migration]). Older file versions, files over 250 MB, files that look like credentials and saved credentials that no plugin lists do not come over ([migration FAQ][migration]).
 - **Reviewer:** "The Reviewer runs on demand by default"; auto-review can be turned on ([migration FAQ][migration]).
 - **Remote compute:** "It now connects over HTTPS with remote control, which we recommend, or over SSH." Code reached by remote control runs in a sandbox by default; over SSH, "As in the standalone app, shell commands run without a sandbox" ([migration FAQ][migration]).
 
@@ -71,8 +71,8 @@ Cross-ref: [research-agents-landscape.md](../../non-cc/knowledge-management/rese
 | [Claude Science product page][product] | Product page |
 | [Artifacts in Claude Science][artifacts] | Provenance tabs, versions, Download / Export Metadata / Export to Cloud |
 | [Use Claude Science on more than one computer][multi] | No cloud sync; per-computer projects; Export session not loadable elsewhere |
-| [Claude Science in Claude][in-claude] | Plans, beta status, unsupported organizations, HIPAA, add-work deadline (read 2026-12-24) |
-| [Claude Science migration FAQ][migration] | End dates of the standalone app, what moves, Reviewer default, remote control and SSH (read 2026-12-24) |
+| [Claude Science in Claude][in-claude] | Plans, beta status, unsupported organizations, HIPAA (read 2026-12-24) |
+| [Claude Science migration FAQ][migration] | End dates of the standalone app, what moves, HIPAA add-work cut-off, Reviewer default, remote control and SSH (read 2026-12-24) |
 | [Claude Science changelog][changelog] | 0.1.14 public launch (Jun 30), 0.1.16 Pro auto-review off by default, 0.1.43 bubblewrap fix, 0.1.47 Windows (Sep 10) |
 
 [overview]: https://claude.com/docs/claude-science/overview

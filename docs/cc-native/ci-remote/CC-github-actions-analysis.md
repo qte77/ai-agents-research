@@ -394,7 +394,7 @@ billing. The local `/code-review` plugin is in [CC-official-plugins-landscape.md
 The vendor groups the managed Code Review with two newer GitHub pull-request agents under the name
 Claude Ship ([overview][cs-ship], read 2026-12-11). All three run through Claude GitHub Apps rather than in your own
 workflow runners, unlike the action above (PR Steward can also run in a self-hosted environment, see
-[PR Steward](#pr-steward)), and all three are documented, not tested here. The [product page][ship-product] (read 2026-12-24) calls Claude Ship as a whole beta ("Claude Ship is available in beta to Claude Team and Enterprise plans"), while the docs page says Code Review is generally available.
+[PR Steward](#pr-steward)), and all three are documented, not tested here. The [product page][ship-product] (read 2026-12-24) calls Claude Ship as a whole beta ("Claude Ship is available in beta to Claude Team and Enterprise plans"), while the docs page says Code Review is generally available; on the product page only PR Steward and Approvals carry a Beta label.
 
 | Agent | What it does on a pull request | Status (read 2026-12-11) | Turned on by |
 |---|---|---|---|
