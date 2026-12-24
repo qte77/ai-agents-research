@@ -101,8 +101,8 @@ exams the AI tests map to:
 
 ## Learning resources around the Claude credentials (not credentials)
 
-Anthropic's free learning material sits beside the Claude Academy row above; none of it awards a
-credential (read 2026-12-24).
+These are Anthropic's learning resources, listed beside the Claude Academy row above as learning
+material rather than credentials (read 2026-12-24).
 
 - **Cookbook.** The [Claude Cookbook][claude-cookbook] publishes "practical guides and code examples
   for building with Claude" from the [anthropics/claude-cookbooks][claude-cookbooks-repo] repository
@@ -110,15 +110,17 @@ credential (read 2026-12-24).
   code review on Claude Managed Agents (December 2026) and on the Claude Agent SDK (November 2026).
 - **Webinars.** Registration is by form, and two of the three are on demand. The
   [agent security webinar][webinar-secure-agents] (live 2027-01-20) covers three layers: the model and
-  its safeguards, the controls you run, and monitoring. It plans sandboxes, egress allowlists,
-  single-purpose agent identities, risk-tiered review agents and sending every agent action to a SIEM.
-  The [November 2026 roadmap review][webinar-rearview] looks back at a month's launches for admins.
+  its safeguards, the controls you run, and monitoring. The page lists sandboxes, egress allowlists,
+  single-purpose agent identities, tiering code by risk with narrow independent review agents, and
+  sending every agent action to a SIEM.
+  The [November 2026 roadmap review][webinar-rearview] looks back at what shipped and what each change means for admins and
+  users.
   The [Microsoft Foundry session][webinar-foundry] covers lowering Claude cost in Foundry (model
   choice, effort, prompt caching, shorter instructions) and where the Claude apps Gateway adds per-user
   identity and spend caps; Microsoft processes that registration.
 - **Community.** The [community page][claude-community] counts 33 countries and 67 cities. Its events
-  are hosted by Claude Community Ambassadors and listed on a [Luma calendar][claude-community-luma]
-  "supported by Anthropic". It also names an Ambassador programme, a Campus programme for students, a
+  are hosted by Claude Community Ambassadors and listed on a [Luma calendar][claude-community-luma],
+  which says they are "supported by Anthropic". It also names an Ambassador programme, a Campus programme for students, a
   Discord server and the r/ClaudeAI subreddit.
 
 ## Dated timeline (first-party dates only)
