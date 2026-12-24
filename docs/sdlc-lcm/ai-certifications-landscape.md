@@ -2,7 +2,7 @@
 title: AI and Agent Certifications Landscape
 purpose: What certification bodies and platform vendors now test about AI agents, by credential, domain weights and dated launches, with a labelled inference on where the market is heading.
 created: 2026-11-29
-updated: 2026-12-21
+updated: 2026-12-24
 status: reference
 ---
 
@@ -76,8 +76,11 @@ Its [page][jerimy-it-page] states no licence, so it is linked, not copied (read 
 | Anthropic Developer: Foundations (CCDV-F), Associate: Foundations (CCAO-F), Architect: Professional (CCAR-P) | Partner-only proctored; marked "New" in the 2026-07-23 article. Pearson VUE delivery; $125, $99 and $175. The Associate exam "Does not count toward Claude Partner Network tier eligibility"; [Pearson VUE][pearson-anthropic] says the Developer and Architect exams count toward it (both read 2026-12-21) | Developer track includes the Claude API, tool use and agent development; Professional covers integration architecture, governance and evaluation | None published |
 | Anthropic Claude Certified Developer: Professional (CCDV-P) | Listed as a fifth exam on [Pearson VUE's Anthropic page][pearson-anthropic] (page dated 2026-12-10). Anthropic's partner certifications page listed only the four exams above, with no price for this one (both read 2026-12-21) | Not stated on the pages read | None published |
 | OpenAI Academy courses | Course badges and certificates of completion, which OpenAI states "are not certifications" | Courses include Agents and Workflows and Design and Build Agentic Systems | None; 80% pass on each course assessment |
+| Claude Academy courses (Anthropic) | Free courses ("Free courses on Claude and AI, from Anthropic.", [home][claude-academy]); the catalogue counts 314 resources across courses, tutorials and use cases ([all][claude-academy-all], read 2026-12-24). Of the 32 course pages read, 10 offer a completion badge, some after a final assessment or course quiz, and 5, including Introduction to subagents and Introduction to agent skills, state "No completion badge"; none is a proctored exam, unlike the partner certifications below | Agent-related titles include Introduction to subagents, Building effective human-agent teams (beta), Introduction to agent skills, Build an MCP server, Introduction to evals and Claude Code in action (home page and [Build with Claude][claude-academy-build] collection) | None stated |
 | OpenAI Certifications | Announced 2025-12-09 as a path from the AI Foundations course toward a fuller credential; the Certified app is invite-only for ChatGPT Enterprise and Edu workspaces | No agent topic stated for the credential itself | None published |
 | Hugging Face Agents Course certificates | Course certificates, not proctored | The Unit 1 certificate needs the unit completed and 80% on its final quiz | None |
+
+Anthropic also publishes two partner directories on claude.com (read 2026-12-24): the [service partners][claude-svc-partners] marketplace ("Bring in certified experts to roll Claude out across your entire organization.") lists 437 partners, and [Powered by Claude][claude-powered], "A curated list of businesses that use Claude", lists 66 partners.
 
 ## Practice-test vendors
 
@@ -104,7 +107,7 @@ exams the AI tests map to:
 | 2025-12-09 | OpenAI announces its first Certifications courses | [OpenAI][openai-certs] |
 | 2026-02-02 | IAPP AIGP Body of Knowledge v2.1 in effect | [IAPP][iapp-bok] |
 | 2026-02-17 | CompTIA SecAI+ launches | [CompTIA][secai] |
-| 2026-03-12 | Claude Certified Architect: Foundations available to partners | [Anthropic][anthropic-network] |
+| 2026-03-12 | Claude Partner Network launched with an initial $100 million commitment for 2026, membership free of charge; Claude Certified Architect: Foundations available to partners | [Anthropic][anthropic-network] |
 | 2026-03-27 | CSA TAISE Agentic body of knowledge draft | [CSA draft][csa-agentic] |
 | 2026-04-10 | GIAC GASAE exam version with 70% pass mark | [GIAC][gasae] |
 | 2026-04-16 | Microsoft AI-103 skills-measured version | [Microsoft][ms-ai103] |
@@ -199,10 +202,12 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 | [NVIDIA NCP-AAI][nvidia-aai] | Status and blueprint |
 | [Databricks Context Engineer][db-ctx], [GenAI Engineer][db-genai] | Content and weights |
 | [Anthropic certifications article][anthropic-four], [Partner Network][anthropic-network] | Programme, roles, partner-only access, dates |
+| [Service partners][claude-svc-partners], [Powered by Claude][claude-powered] | Partner counts and the certified-experts line (read 2026-12-24) |
 | [Anthropic partner certifications][anthropic-partner-certs], [Pearson VUE: Anthropic][pearson-anthropic] | Exam codes, prices, tier eligibility, delivery, CCDV-P listing (read 2026-12-21) |
 | [MeasureUp AI practice tests][mu-ai], [all products][mu-all] | Third-party practice tests: counts per platform, exam codes covered, badge rule, catalogue size (read 2026-12-21) |
 | [Microsoft AI-901][ms-ai901], [AI-300][ms-ai300], [OpenAI Partner Network][openai-partner-network] | Credential names and page dates; partner tiers and planned specializations (read 2026-12-21) |
 | [OpenAI Academy courses][openai-academy], [Certifications launch][openai-certs], [Certified app][openai-app] | Badge status, announcement, app access |
+| [Claude Academy home][claude-academy], [catalogue][claude-academy-all], [Build with Claude][claude-academy-build] | Free-course statement, resource count, course titles and completion badges (read 2026-12-24) |
 | [Hugging Face Agents Course][hf-cert] | Certificate criteria |
 | [Security Certification Roadmap][jerimy-site], [repo][jerimy-repo] | Broader security-cert chart, licence and last push |
 | [IT Career Roadmap page][jerimy-it-page], [image][jerimy-it-png] | General IT career chart (2020 edition, October 2019; anecdotal by its own note): tracks, salary axis, no AI roles |
@@ -245,6 +250,8 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 [db-genai]: https://www.databricks.com/learn/certification/genai-engineer-associate
 [anthropic-four]: https://claude.com/resources/articles/four-role-based-claude-certifications
 [anthropic-network]: https://www.anthropic.com/news/claude-partner-network
+[claude-svc-partners]: https://claude.com/marketplace/service-partners
+[claude-powered]: https://claude.com/partners/powered-by-claude
 [anthropic-partner-certs]: https://anthropic-partners.skilljar.com/page/partner-certifications
 [pearson-anthropic]: https://www.pearsonvue.com/us/en/anthropic.html
 [mu-ai]: https://www.measureup.com/ai-practice-tests
@@ -253,6 +260,9 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 [ms-ai300]: https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/
 [openai-partner-network]: https://openai.com/index/introducing-openai-partner-network/
 [openai-academy]: https://help.openai.com/en/articles/20001270-openai-academy-courses
+[claude-academy]: https://academy.claude.com/
+[claude-academy-all]: https://academy.claude.com/all
+[claude-academy-build]: https://academy.claude.com/collections/build-with-claude
 [openai-certs]: https://openai.com/index/openai-certificate-courses/
 [openai-app]: https://help.openai.com/en/articles/20001151-openai-certified-app
 [hf-cert]: https://huggingface.co/learn/agents-course/en/unit1/get-your-certificate
