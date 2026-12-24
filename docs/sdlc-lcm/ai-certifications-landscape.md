@@ -99,6 +99,28 @@ exams the AI tests map to:
 | OpenAI (10) | Practice tests for the "OpenAI Partner Network learning tracks" (consulting, ChatGPT, Codex, API and cybersecurity). MeasureUp says these tracks have no exam codes; labels such as OAI-101 and CYB-301 on its page are its own | Not found on the one OpenAI page read: its [Partner Network announcement][openai-partner-network] (2026-06-14) names three partner tiers, a goal of "300,000 certified consultants by the end of 2026" and planned specializations such as Codex, cybersecurity and agents, but no track names or codes. MeasureUp says these tests do not lead to an OpenAI credential directly |
 | Gemini Enterprise (6) | Practice tests for Google's Gemini Enterprise learning paths; a seventh (Professional Agentic Architect, Beta) is "Coming next" | Not found on the one Google page read: the Gemini Enterprise agents page MeasureUp links names no learning path or exam |
 
+## Learning resources around the Claude credentials (not credentials)
+
+Anthropic's free learning material sits beside the Claude Academy row above; none of it awards a
+credential (read 2026-12-24).
+
+- **Cookbook.** The [Claude Cookbook][claude-cookbook] publishes "practical guides and code examples
+  for building with Claude" from the [anthropics/claude-cookbooks][claude-cookbooks-repo] repository
+  (MIT licence, 56,723 stars, last push 2026-12-22). Its newest recipes are agent patterns, for example
+  code review on Claude Managed Agents (December 2026) and on the Claude Agent SDK (November 2026).
+- **Webinars.** Registration is by form, and two of the three are on demand. The
+  [agent security webinar][webinar-secure-agents] (live 2027-01-20) covers three layers: the model and
+  its safeguards, the controls you run, and monitoring. It plans sandboxes, egress allowlists,
+  single-purpose agent identities, risk-tiered review agents and sending every agent action to a SIEM.
+  The [November 2026 roadmap review][webinar-rearview] looks back at a month's launches for admins.
+  The [Microsoft Foundry session][webinar-foundry] covers lowering Claude cost in Foundry (model
+  choice, effort, prompt caching, shorter instructions) and where the Claude apps Gateway adds per-user
+  identity and spend caps; Microsoft processes that registration.
+- **Community.** The [community page][claude-community] counts 33 countries and 67 cities. Its events
+  are hosted by Claude Community Ambassadors and listed on a [Luma calendar][claude-community-luma]
+  "supported by Anthropic". It also names an Ambassador programme, a Campus programme for students, a
+  Discord server and the r/ClaudeAI subreddit.
+
 ## Dated timeline (first-party dates only)
 
 | Date | Event | Source |
@@ -208,6 +230,7 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 | [Microsoft AI-901][ms-ai901], [AI-300][ms-ai300], [OpenAI Partner Network][openai-partner-network] | Credential names and page dates; partner tiers and planned specializations (read 2026-12-21) |
 | [OpenAI Academy courses][openai-academy], [Certifications launch][openai-certs], [Certified app][openai-app] | Badge status, announcement, app access |
 | [Claude Academy home][claude-academy], [catalogue][claude-academy-all], [Build with Claude][claude-academy-build] | Free-course statement, resource count, course titles and completion badges (read 2026-12-24) |
+| [Claude Cookbook][claude-cookbook], [repo][claude-cookbooks-repo], [agent security webinar][webinar-secure-agents], [roadmap review][webinar-rearview], [Foundry webinar][webinar-foundry], [community][claude-community], [Luma calendar][claude-community-luma] | Cookbook description and recipes, licence and stars; webinar dates, formats and topics; community counts and programmes (read 2026-12-24) |
 | [Hugging Face Agents Course][hf-cert] | Certificate criteria |
 | [Security Certification Roadmap][jerimy-site], [repo][jerimy-repo] | Broader security-cert chart, licence and last push |
 | [IT Career Roadmap page][jerimy-it-page], [image][jerimy-it-png] | General IT career chart (2020 edition, October 2019; anecdotal by its own note): tracks, salary axis, no AI roles |
@@ -263,6 +286,13 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 [claude-academy]: https://academy.claude.com/
 [claude-academy-all]: https://academy.claude.com/all
 [claude-academy-build]: https://academy.claude.com/collections/build-with-claude
+[claude-cookbook]: https://platform.claude.com/cookbook/
+[claude-cookbooks-repo]: https://github.com/anthropics/claude-cookbooks
+[webinar-secure-agents]: https://claude.com/resources/webinars/how-anthropic-secures-its-agents
+[webinar-rearview]: https://claude.com/resources/webinars/claude-rearview-roadmap-review-november-2026
+[webinar-foundry]: https://claude.com/resources/webinars/claude-in-microsoft-foundry-control-the-cost-prove-the-value
+[claude-community]: https://claude.com/community
+[claude-community-luma]: https://luma.com/claudecommunity
 [openai-certs]: https://openai.com/index/openai-certificate-courses/
 [openai-app]: https://help.openai.com/en/articles/20001151-openai-certified-app
 [hf-cert]: https://huggingface.co/learn/agents-course/en/unit1/get-your-certificate
