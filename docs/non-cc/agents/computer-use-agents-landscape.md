@@ -37,7 +37,7 @@ hosted browser sandboxes only to compare them with agent desktops.
   your real desktop, so pausing, stopping and confirming replace isolation (see
   [Skydive and similar desktop agents](#skydive-and-similar-desktop-agents)).
 - Hosted machines for agents: Microsoft's Windows 365 for Agents and AWS's WorkSpaces for AI agents give agents a
-  full cloud desktop (AWS says its agents inherit the identity and network controls of human users); Google Cloud and AWS also sell
+  full cloud desktop (AWS says its agents inherit the identity and network controls of human users); Google Cloud and AWS also offer
   browser-only sandboxes; Hetzner sells servers but no agent desktop on the pages read (see
   [Agent desktops across clouds](#agent-desktops-and-browser-sandboxes-across-clouds-read-2026-12-24)).
 - For the API tools, every vendor says the same about safety: isolate the environment, treat screen
@@ -130,27 +130,30 @@ status, so this table makes no claim about them.
 ### Agent desktops and browser sandboxes across clouds (read 2026-12-24)
 
 Where a hosted agent gets a screen to work on, by cloud. Microsoft's products are covered in depth in
-[Microsoft agent stack, Computer-using agents][ms-cua] and only summarised here; AWS's AgentCore services are
-listed in [AWS agent stack](aws-agent-stack-analysis.md#build-and-deploy-agentcore-services). Each row is from the
-vendor's own page; "not on the page" means the page read doesn't say.
+[Microsoft agent stack, Computer-using agents][ms-cua] and only summarised here; those rows were not re-read and
+carry that doc's read dates (mostly 2026-12-21 and 2026-12-22). AWS's AgentCore services, Browser included, are
+listed in [AWS agent stack](aws-agent-stack-analysis.md#what-each-name-is). The other rows are from the
+vendor's own pages; "not on the page" means the page read doesn't say.
 
 | Vendor | Product | What the agent gets | Status | Billing | Isolation and identity |
 | ------ | ------- | ------------------- | ------ | ------- | ---------------------- |
-| Microsoft | Windows 365 for Agents | Windows or Linux Cloud PCs checked out of a pool per task; an MCP server for desktop and browser control | MCP server GA since June 2026; the product pages give no status for the service | Hourly pay-as-you-go, plus a monthly charge per always-available Cloud PC | "Agent 365 governs the agent", per the product page |
-| Microsoft | Copilot Studio Cloud PC pools | Windows 11 Cloud PCs for Copilot Studio computer use, up to five pools per environment, 10 Cloud PCs each | Preview | Azure meters; two pools per tenant without a Windows 365 for Agents plan | Entra-joined, Intune-enrolled Cloud PCs; runs as the Entra user who owns the computer use connection |
+| Microsoft | Windows 365 for Agents | Windows or Linux Cloud PCs checked out of a pool per task; an MCP server for desktop and browser control | MCP server GA since June 2026, per Copilot Studio's What's new; the product pages give no status for the service | Hourly pay-as-you-go, plus a monthly charge per always-available Cloud PC | "Agent 365 governs the agent", per the product page |
+| Microsoft | Copilot Studio Cloud PC pools | Windows 11 Cloud PCs for Copilot Studio computer use, up to five pools per environment, 10 Cloud PCs each | Preview | Azure meters; up to two pools per tenant work without a Windows 365 for Agents billing plan | Entra-joined, Intune-enrolled Cloud PCs; runs as the Entra user who owns the computer use connection |
 | Microsoft | Project Opal | A Microsoft Edge browser inside a Windows 365 for Agents Cloud PC | Frontier early access | Needs a Microsoft Copilot subscription | An Entra-joined, Intune-enrolled Windows 365 for Agents Cloud PC |
-| AWS | [WorkSpaces for AI agents][aws-ws-ga] | A full cloud desktop: Windows Server, and since [2026-11-03][aws-ws-linux] Windows 11 and Linux (root access on Linux); agents connect through MCP from any framework | "Now generally available" (2026-06-30) | [MCP session fee per second of active session, plus the instance by the hour][aws-ws-faq]; 10 free session hours per region each month | "Agents inherit the same identity controls, network isolation, and compliance boundaries as human users" ([FAQ][aws-ws-faq]) |
+| AWS | [WorkSpaces for AI agents][aws-ws-ga] | A full cloud desktop: Windows Server, and since [2026-11-03][aws-ws-linux] Windows 11 and Linux (root access on Linux); agents connect through MCP from any framework | "now generally available" (2026-06-30) | [MCP session fee per second of active session, plus the instance by the hour][aws-ws-faq]; 10 free session hours per region each month | "Agents inherit the same identity controls, network isolation, and compliance boundaries as human users" ([FAQ][aws-ws-faq]) |
 | AWS | [Bedrock AgentCore Browser][aws-agentcore-browser] | A managed browser | Not on the page read | Not on the page read | "It runs in a containerized environment"; sessions time out after 15 minutes by default, 8 hours at most; Live View for a person to watch; session recording for custom browsers |
 | AWS | [Nova Act][aws-nova-act] | Agents that "automate browser-based UI workflows" ([product page][aws-nova-act-page]) | GA 2025-12-02, in US East (N. Virginia) at launch | [USD 4.75 per agent hour][aws-nova-pricing], each parallel agent billed | Not on the pages read |
-| Google Cloud | [Computer Use sandbox][gcp-cu-sandbox] (Gemini Enterprise Agent Platform) | A "secure, isolated browser environment" in a container; live VNC view | No label on the page | Not on the page read | The page links VPC Service Controls and customer-managed keys but states no defaults |
-| Google Cloud | [Agent Compute Engine][gcp-ace] | A "hardware-isolated runtime sandbox" for agents | Announced 2026-10-22, "available in preview in the coming months" (not rechecked since) | Not stated | Hardware isolation, per the announcement |
-| Google Cloud | [Cloud Workstations][gcp-workstations] | Managed developer workstations | Its overview doesn't mention agents (the only AI it names is Gemini Code Assist) | n/a | n/a |
-| Hetzner | None found | Servers only: the [home page][hetzner-home], [Cloud page][hetzner-cloud], [Inference API page][hetzner-inference-api] and [docs index][hetzner-docs] list no agent desktop or browser sandbox; the nearest is RustDesk, a remote-desktop one-click app on a regular cloud server | n/a | n/a | Whatever you build yourself |
+| Google Cloud | [Computer Use sandbox][gcp-cu-sandbox] (Gemini Enterprise Agent Platform) | A "secure, isolated browser environment" in a containerized environment; live VNC view | No label on the page | Not on the page read | The page links VPC Service Controls and customer-managed keys but states no defaults |
+| Google Cloud | [Agent Compute Engine][gcp-ace] | A "hardware-isolated runtime sandbox" for agents | Announced 2026-10-22, "available in preview in the coming months" (we have not checked whether the preview has opened) | Not stated | Hardware isolation, per the announcement |
+| Google Cloud | [Cloud Workstations][gcp-workstations] | Managed developer workstations | Its overview doesn't mention agents (the only AI it names is Gemini Code Assist) | Not checked | Not checked |
+| Hetzner | None found | Servers only: the [home page][hetzner-home], [Cloud page][hetzner-cloud], [Inference API page][hetzner-inference-api] and [docs index][hetzner-docs] list no agent desktop or browser sandbox; the nearest is RustDesk, which the Cloud page lists as a one-click app (remote-desktop software on a regular cloud server) | n/a | n/a | None found |
 
 Two shapes emerge (our reading). Windows 365 for Agents and WorkSpaces for AI agents both give the
-agent a real desktop managed like a staff machine, reached through MCP. AgentCore Browser, Nova Act,
+agent a real desktop managed like a staff machine, reached through MCP; Copilot Studio Cloud PC pools give a
+full desktop to Copilot Studio agents. AgentCore Browser, Nova Act,
 Google's Computer Use sandbox and Project Opal give a browser only. Google announced a hardware-isolated
-agent sandbox for preview on 2026-10-22, and Hetzner leaves the sandbox to you.
+agent sandbox on 2026-10-22, preview "in the coming months"; no Hetzner agent sandbox turned up on the
+pages read.
 
 ## Skydive and similar desktop agents
 
