@@ -3,7 +3,7 @@ title: CC Model & Provider Configuration
 source: https://code.claude.com/docs/en/env-vars
 purpose: Reference for configuring Claude Code with alternative models, endpoints, API keys, third-party providers, local models and LLM gateway proxies.
 created: 2026-03-07
-updated: 2026-12-15
+updated: 2026-12-24
 status: reference
 ---
 
@@ -212,6 +212,19 @@ Scaleway pages read 2026-12-07 with a browser fetcher, given as plain text and n
 Hetzner's FAQ lists an Anthropic-style `/v1/messages` endpoint, so in principle `ANTHROPIC_BASE_URL` could point CC at it. We have not tested this, and the models are not Claude models (GLM, Kolibri), so CC's behaviour and tool use on them are unknown. Mistral's main pricing page (read 2026-12-07) gives only one example price in running text, but its [developer docs pricing page][mistral-docs-pricing] (read 2026-12-08) has a per-model table per 1M tokens, in USD with a EUR switch: Mistral Large 4 USD 0.70 / 2.10, Mistral Small 4 USD 0.15 / 0.60, and third-party models such as GLM-5.4 USD 1.40 / 4.40. It also offers "global or EU inference endpoints for supported models", with regional inference labelled "+10%". We leave Mistral out of the table because EU processing is an option there (labelled +10%), while the table lists clouds that host the inference in Europe.
 
 Two more providers were read on 2026-12-08 and stay out of the table. [Nebius Token Factory's public model catalogue][nebius-catalogue] lists per-model prices per 1M tokens, for example `google/gemma-3-27b-it` 0.10 / 0.30 in region `eu-north1` (country code FI), but it names no currency. Reassess: a pricing page that states the currency. [Berget AI's pricing page][berget-pricing] showed a "Model pricing" heading with no table under it when fetched on 2026-12-08 (the table may be drawn by script); it lists Serverless Inference plans from EUR 0 (trial) to "From €500 / month" (Enterprise), each with credits. Reassess: the per-model table readable.
+
+**European open-weight models (read 2026-12-24).** Models built in Europe that the providers above serve, or that an organisation can run itself. Facts are from each model's own page; "gated" means Hugging Face asks you to accept conditions before the files download.
+
+| Model (maker) | Sizes | Licence (as the page states it) | Context | Notes |
+| --- | --- | --- | --- | --- |
+| [Apertus 1.5][apertus-hf] (Swiss AI; [EPFL post][apertus-epfl] dated 2026-07-24) | 8B and 70B | Apache-2.0, gated | 262,144 tokens by default per the model card; [Infomaniak](#infomaniak-ai-swiss-hosted-openai-compatible) lists 100K max input | Image, audio and text in, text out; the card calls it a fully open model with open weights, data and training recipes (its own claim). Proton's Lumo lists it among its models ([enterprise OS matrix](../../non-cc/frameworks/agentic-enterprise-os-landscape.md#microsoft-365-alternatives-and-their-ai-assistants)). The EPFL post also announces Apertus Mini, 16 compact models |
+| [EuroLLM-22B-Instruct-2512][eurollm-hf] (Instituto Superior Técnico, Unbabel, University of Edinburgh and others; EU-funded) | 22B | Apache License 2.0, gated | 32,768 tokens | 35 languages |
+| [Prelude 9B][prelude] (OpenEuroLLM; page undated) | 9B, dense, text only | Apache 2.0 | Extended to 256k tokens | 35 languages; a base model that "has not been instruction-tuned, aligned, or safety-filtered", so not an agent model yet; an instruct version is announced |
+| [Teuken-7B-instruct-v0.6][teuken-hf] (Fraunhofer, Forschungszentrum Jülich, TU Dresden, DFKI) | 7B | CC BY-NC 4.0 (non-commercial) | 4,096-token training sequence; no context figure | 24 EU languages |
+| [Mistral Large 4][mistral-large-4] (Mistral AI; page undated) | 1 trillion parameters | Mistral Ecosystem Open-Weight licence, a modified MIT licence | Not on the page | Weights on Hugging Face; a Model-as-a-Service business needs a separate commercial licence |
+| [GPT-NL 1.0][gpt-nl] (TNO, NFI and SURF; 2026-12-14) | Not on the page | Licence from TNO, on-premise only | Not on the page | Dutch base model; free for research, professional use by application to TNO; no public download |
+
+None of these is a Claude model, so pointing CC at them through a gateway carries the same untested-tool-use caveat as the Hetzner note above.
 
 **As replacements for AWS, GCP and Azure AI work.** On the product pages read, these vendors cover token-priced inference APIs for open-weight models, GPU (graphics processing unit) compute and managed Kubernetes in navigation or product pages (OVHcloud, Scaleway, IONOS and Infomaniak; STACKIT lists GPU virtual machines, and for Hetzner only a GPU server line was seen; Kubernetes was not checked there). None lists proprietary frontier models of the Claude, GPT or Gemini kind in the catalogs read. Agent-runtime products are mostly absent: OVHcloud's AI Agents (an agent harness with Model Context Protocol (MCP) connectors, memory, schedules and approvals) is listed in OVHcloud Labs as coming soon, with an alpha announced for December 2026 and free apart from AI Endpoints token usage, so it is pre-GA ([Labs page][ovh-agents]); no agent platform was seen on the Scaleway, IONOS, STACKIT, Hetzner or Infomaniak pages read.
 
@@ -584,6 +597,7 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 - [Infomaniak — AI Services][infomaniak-ai], [Open-Source AI Models][infomaniak-models] and [Prices][infomaniak-prices] (read 2026-11-23)
 - [models.dev — Infomaniak provider][infomaniak-modelsdev] (third-party catalog)
 - EU-hosted inference providers (read 2026-12-07): [OVHcloud AI Endpoints catalog][ovh-catalog] and [product page][ovh-ai], [OVHcloud AI Agents (Labs)][ovh-agents], Scaleway pricing, Generative APIs product page and quickstart (plain-text URLs under the table), [IONOS AI Model Hub][ionos-hub], [STACKIT AI Model Serving][stackit-ams] and [docs][stackit-docs], [Hetzner Inference API][hetzner-inference]
+- European open-weight models (read 2026-12-24): [Apertus 1.5 model card][apertus-hf] and [EPFL post][apertus-epfl], [EuroLLM-22B][eurollm-hf], [Prelude 9B][prelude], [Teuken-7B][teuken-hf], [Mistral Large 4][mistral-large-4], [GPT-NL 1.0][gpt-nl]
 - Re-read 2026-12-08, kept out of the EU table: [Mistral docs pricing][mistral-docs-pricing], [Nebius Token Factory model catalogue][nebius-catalogue] (JSON), [Berget AI pricing][berget-pricing]
 - Rate-limit pages re-checked 2026-11-23: [Gemini API][rl-gemini], [Cerebras][rl-cerebras], [Groq][rl-groq], [OpenRouter][rl-openrouter]
 - [OpenCode + Infomaniak AI Tools setup (janikvonrotz)][infomaniak-opencode]
@@ -630,6 +644,13 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 [stackit-ams]: https://stackit.com/en/products/data-ai/stackit-ai-model-serving
 [stackit-docs]: https://docs.stackit.cloud/products/data-and-ai/ai-model-serving/basics/service-description/
 [hetzner-inference]: https://www.hetzner.com/ai/inference-api/
+[apertus-hf]: https://huggingface.co/swiss-ai/Apertus-v1.5-70B
+[apertus-epfl]: https://ai.epfl.ch/apertus-1-5-building-the-next-generation-of-open-ai-infrastructure/
+[eurollm-hf]: https://huggingface.co/utter-project/EuroLLM-22B-Instruct-2512
+[prelude]: https://openeurollm.eu/blog/prelude-announcement
+[teuken-hf]: https://huggingface.co/openGPT-X/Teuken-7B-instruct-v0.6
+[mistral-large-4]: https://mistral.ai/news/mistral-large-4-oss/
+[gpt-nl]: https://www.tno.nl/en/newsroom/2026/12/gpt-nl-version-1-0-available-on-premise/
 [rl-gemini]: https://aistudio.google.com/docs/rate-limits
 [rl-cerebras]: https://inference-docs.cerebras.ai/support/rate-limits
 [rl-groq]: https://console.groq.com/docs/rate-limits
