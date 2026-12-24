@@ -248,7 +248,7 @@ The [statusline][statusline] receives pre-aggregated cost/usage JSON via stdin o
 - **When:** December 21, 2026, 11am PT to January 3, 2027, 4pm PT. During it, "what you use counts half as much toward your five-hour and weekly limits".
 - **Who:** Pro, Max, Ultra, Team and seat-based Enterprise, for accounts or organizations created before December 21, 10am PT. Not included: Free, usage-based Enterprise, HIPAA-enabled Enterprise, and Enterprise for government agencies, public schools and public universities. It does not apply to the API, to usage or other credits, or to Claude through Amazon Bedrock, Claude Platform on AWS, Google Cloud or Microsoft Foundry.
 - **Fable:** on Max, Ultra and premium seats Fable usage also counts half; on Pro and standard seats Fable stays on usage credits.
-- **A one-time reset:** for plans started and seats added before the cutoff (not HIPAA-enabled organizations), to be used by December 24, 11:59pm PT. For this reset the article says "It clears your five-hour and weekly usage", which fits the owner observation above better than the general reset article does.
+- **A one-time reset:** for plans started and seats added before the cutoff (not HIPAA-enabled organizations), to be used by December 24, 11:59pm PT. For this reset the article says "It clears your five-hour and weekly usage".
 
 **UNVERIFIED**: per-plan usage amounts (e.g., token or message counts for Pro/Max/Team) and the weekly limit's size. None of the articles cited above state either; [limit-reset][limit-reset] confirms that a weekly usage limit exists.
 
