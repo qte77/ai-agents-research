@@ -13,6 +13,89 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.44.0] - 2026-12-23
+
+### Added
+
+- Always-on teammate agents landscape: hosted products, OpenClaw and open peers with licences and stars read 2026-12-22, OpenClaw's security model and published advisories, use cases, shared principles and 2026-H2 trends. The Hermes analysis keeps a pointer; inbound links repointed.
+
+- Rattle (Anthropic's verified Rust-like language, research preview), Agensh (Microsoft's
+  orchestrator-free multi-agent harness) and puppyone Cloud (Git-backed project hosting for agents),
+  each from the repo README, LICENSE and `gh api` read 2026-12-22 (N374, N376, N380). kagent and Agent
+  Substrate stars and v1.1.0 releases refreshed, with one count per file (N382).
+
+- Computer-use landscape: NVIDIA NOCA (research harness around a separate target machine, Apache-2.0); remote-access landscape: Switch (coding agents driven from team chat, source-available under Apache-2.0 plus a Commons Clause); vulnerability landscape: OpenHack (local source scanner and pentest harness, AGPL-3.0), all from first-party pages read 2026-12-22 (N375, N377, N378).
+
+- Skills landscape: TiElixir/blender-anything (phone video to a measured Blender scene), N381. Tooling landscape: Siddhant-K-code/agent-trace listed under Not included (301 stars, no measured benefit), N379. Archify figures refreshed and the Meta Ontology Lean README now read in the Ontology Anything analysis (N382), all from GitHub records and READMEs read 2026-12-22.
+
+- Skills research landscape: Agent Instruction Protocol (AIP, arXiv:2606.04781 and zach-blumenfeld/aip) added with its vendor-adjacent, self-reported SkillsBench result (N386). Helix Foundry figures refreshed to one read in the HelixDB and semantic-layers docs, with the Helix MCP and agent-key grants noted (N383). Read 2026-12-22 from GitHub records, READMEs and the arXiv pages.
+
+- Inkling 2 Mini (Thinking Machines Lab), Chronos-3 (Amazon) and EpICL (tabular uncertainty model) in
+  the agent-frameworks landscape, from their model cards, arXiv page and repo read 2026-12-22 (N385,
+  N387, N389). agentgateway credential injection on egress, with the individual Internet-Draft it
+  cites, in the gateways landscape (N384).
+
+- CC community skills landscape: new "Domain skills: legal" section with the German-law adaptation of
+  claude-for-legal; packs for China and Switzerland and two general legal packs go in the not-included
+  table (N395).
+- Orchestrators landscape: SmolSwarm-9B, Hugging Face's recipe for training a small model to work in
+  a team, with its blog, recipe and model-card figures and where they disagree (N397).
+- Agentic engineering disciplines landscape: RHE, a paper on evolving agent harnesses from written
+  behavioural rubrics; no code released (N398).
+
+- Agentic engineering disciplines landscape: a books reading list of 19 titles on the principles of
+  AI-assisted and agentic software engineering, from German, US, Japanese, Italian and French publishers,
+  with dates and ISBNs from the publishers' catalogue pages (not reviewed by us); publishers that block
+  automated readers are named (N399).
+
+- Trend signals: an agent hackathons section with four 2026 events, the themes seen at both organisers and the ones seen at only one (N405).
+
+- Add an agent transports and local IPC landscape; re-check A2A, AGNTCY, x402 and AP2, add ANP, IBM ACP and a four-way ACP disambiguation, and retitle the Claude Code UDS inbox section as shipped.
+
+- Human-agent interfaces landscape: approval and escalation, voice, glasses and accessibility, agents hiring people, and brain-computer interfaces (N413).
+
+- Software factory landscape: "Estate factory" subsection (the factory across a repo set, with a qte77 worked example), linked both ways with estate engineering, whose reference-implementation notes are re-read (N414).
+
+### Changed
+
+- Hermes counts refreshed (v1.0.8). GoClaw described as a Go rebuild of OpenClaw, not its successor.
+
+- Prosus and Revolut cost cases re-read at source: Prosus savings split and missing baseline, and
+  Revolut's invoice-only comparison, now stated (N388). agentgateway stars and latest release refreshed.
+
+- Software factory landscape: Uber cost per 1,000 model requests added (N391; Bending Spoons release re-read, no change, N390). HashiCorp HCSEC-2026-64 updated with the 12-15 restore and 12-17 close-out, link moved to the current bulletin, and Antigravity remote-agent, Automations and `/swarm` plan wording refreshed from the docs (N392), all read 2026-12-22. arXiv 2612.08318 affiliations re-checked, no change (N392).
+
+- Microsoft agent stack analysis: Windows 365 for Agents product and plans pages read 2026-12-22 —
+  distinct offering, governance split with Agent 365, Windows and Linux, billing model and trial terms;
+  rates are left to Microsoft's plans page, in line with the doc's no-prices scope (N393).
+
+- icm-architect and claude-for-legal entries: stars, licence and push dates re-read 2026-12-22 (N396).
+
+- Microsoft agent stack analysis: Copilot Studio computer use human supervision, credential options and
+  unsupported app types; Cloud PC pool limitations and known issues; Microsoft's naming guidance for
+  topics and tools; the Windows 365 for Agents pricing model from its Microsoft Learn page, without
+  rates (N400).
+
+- Agentic-AI vulnerability landscape: CyberStrikeAI subsection (a withdrawn open-source agentic pentest platform, later swapped for a rebranded ARTEX on the same servers) and ARTEX's search of public code for exposed secrets, from Microsoft's threat-intelligence posts (N401).
+
+- Code-tooling landscape: CodeGraph (a local, auto-synced code graph for coding agents) and SpannerCG, its team-shared variant served from Cloud Spanner; computer-use landscape: NOCA row refreshed with current stars, the new pre-release and the README's other benchmark results (N402, N403).
+
+- Permissions analysis: mode table, cloud-provider model row, `permissions.disableBypassPermissionsMode` and classifier inputs corrected against the live permission-modes docs; added the February 16, 2027 auto-mode requirement, the classifier-model rules, the `--label` lookup and an owner-observed block prompt (N404).
+
+- GitHub Copilot and Actions terms, read at GitHub's own pages (N371): the platform doc gains the Actions terms of use (Actions only for developing and testing software on any runner; hosted runners further limited to the repository's own project); the data-use doc gains which Copilot terms apply, Trust Center retention, the Anthropic model exceptions and the sub-processor list; the GitHub Models retirement (2026-07-30) is noted where it is still listed as a backend; Copilot CLI gains its ACP server mode; the comparison doc records that Claude Code, Codex and Gemini CLI docs don't describe Copilot as a backend.
+
+- Microsoft 365 Copilot docs: drift re-read of 2026-12-23. Copilot Managed Runtime GA is now stated on Learn, AB-620 was updated on 2026-12-18, and the Foundry workflow retirement and Copilot Studio model retirements were re-checked (N406).
+
+- Decision models: the weekly Artificial Analysis Decision Index check of 2026-12-23 adds Jev 1.16 and Liquid AI's d1.3 to the main findings and updates the places that compare against Jev (N407).
+
+- Jev: version 1.16 (TypeSafe's first long-term-support model), the current aliases and its launch price through 2026-12-31 (N408).
+
+- M365: Copilot Managed Runtime overview and security links and drift-monitor keys now use Learn's new canonical path (N409).
+
+- Decision models: Liquid d1.3 and d1.3-ultra (hosted models, input prices, input limit, added question types, deprecations) from Liquid's docs, plus d1.3's Decision Index score (N410).
+
+- Doc graph: the age colour has its own date picker beside the Colour by chips, starting on `updated`, and the legend names the date in use; the timeline keeps its own picker. Each age band now aims at a fair share of the docs not yet banded and ends at the nearest date boundary, so the bands come out more even (N416).
+
 ## [0.43.0] - 2026-12-22
 
 ### Added
