@@ -169,7 +169,7 @@ or on data; their defaults are in
 | N327 | `docs/non-cc/agents/computer-use-agents-landscape.md`; `docs/non-cc/reference/intro-autonomous-robots-analysis.md` | <https://openai.com/index/meet-skydive/>; DeepSeek API docs; arXiv 2612.06021 | Shipped |
 | N328 | `docs/sdlc-lcm/agent-identity-auth-landscape.md`; `docs/sdlc-lcm/ai-security-governance-analysis.md` | WorkOS docs; the SR 26-2 letter and attachment; the UK transparency standard hub and the ICO notice | Shipped |
 | N329 | `docs/non-cc/infrastructure/kv-cache-serving-landscape.md` | The papers' arXiv pages; NVIDIA's H100 page; the model config | Shipped |
-| N330 | `docs/non-cc/orchestrators/orchestrators-landscape.md`; `docs/non-cc/frameworks/workflow-frameworks-landscape.md` | arXiv 2612.18082; <https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them> | Shipped |
+| N330 | `docs/non-cc/orchestrators/orchestrators-landscape.md`; `docs/non-cc/frameworks/workflow-frameworks-landscape.md` | arXiv 2612.18082; <https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them> | Shipped |
 | N331 | `docs/non-cc/agents/microsoft-agent-stack-analysis.md` | Microsoft's blog and Azure Architecture Center | Shipped |
 | N332 | `docs/non-cc/context-memory/`; `docs/cc-community/CC-memory-tooling-landscape.md`; `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md`; the web-scraping landscape | Each vendor's own pages; papers or library docs for chunking | Shipped |
 | N333 | `docs/non-cc/protocols/agent-observability-methods-analysis.md`; `docs/sdlc-lcm/agent-evaluation-metrics-landscape.md` | Sentry and TigerData pages; <https://github.com/rtrvr-ai/habit>; arXiv 2612.08483 | Shipped |

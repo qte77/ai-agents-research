@@ -181,7 +181,7 @@ Four October 2026 preprints, abstract pages read 2026-11-18; all single-source a
 | [LangGraph][langgraph] · [CrewAI][crewai] · [Langflow][langflow] · [Mastra][mastra] · [Burr][burr] · [Conductor (OSS)][conductor] | Workflow / orchestration frameworks (stars via `gh api`, 2026-11-26) |
 
 [anthropic-bea]: https://www.anthropic.com/research/building-effective-agents
-[anthropic-mas-guide]: https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them
+[anthropic-mas-guide]: https://claude.com/resources/articles/building-multi-agent-systems-when-and-how-to-use-them
 [anthropic-mars]: https://www.anthropic.com/engineering/multi-agent-research-system
 [arx-multiagent]: https://arxiv.org/abs/2612.05071
 [zenodo-multiagent]: https://doi.org/10.5281/zenodo.24770819
