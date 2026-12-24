@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Monitor native/Anthropic sources for Claude Code updates.
 
-Polls Anthropic Blog, GitHub Issues (enhancement), and GitHub Discussions
-(feature-request) for new entries not yet covered by existing native docs.
-Pure HTML/JSON parsing lives in lib/native_sources.py.
+Polls Anthropic Blog, the Claude changelog RSS feed, GitHub Issues (enhancement),
+and GitHub Discussions (feature-request) for new entries not yet covered by
+existing native docs. Pure HTML/RSS/JSON parsing lives in lib/native_sources.py.
 
 Usage:
     python native-sources-monitor.py --native-docs-dir PATH [--state-file PATH]
@@ -30,6 +30,7 @@ from lib.native_sources import (
     extract_blog_entries,
     extract_discussions,
     extract_issues,
+    extract_rss_items,
     feature_category_id,
 )
 
@@ -44,6 +45,13 @@ SOURCES: list[dict[str, str]] = [
         "type": "html",
         "auth": "none",
         "description": "Anthropic Blog — announcements and product updates",
+    },
+    {
+        "name": "claude-changelog",
+        "url": "https://claude.com/changelog/rss.xml",
+        "type": "rss",
+        "auth": "none",
+        "description": "Claude changelog — new features, improvements and fixes across Claude",
     },
     {
         "name": "cc-issues-enhancement",
@@ -158,6 +166,8 @@ def fetch_and_extract(source: dict[str, str]) -> list[dict[str, str]]:
 
     if source_type == "html":
         return extract_blog_entries(fetch_text(source["url"]))
+    if source_type == "rss":
+        return extract_rss_items(fetch_text(source["url"]), heading="Claude changelog")
     if source_type == "github_rest":
         return extract_issues(fetch_github_rest_pages(source["url"], token))
     if source_type == "github_graphql":

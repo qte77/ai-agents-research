@@ -7,6 +7,12 @@ from __future__ import annotations
 
 import re
 
+# Reason: xml.etree.ElementTree.fromstring parses a first-party Anthropic feed
+# (claude.com/changelog/rss.xml) fetched over HTTPS in CI, not arbitrary input;
+# stdlib is the repo convention (CONTRIBUTING.md) and the parser resolves no
+# external entities, as in lib/changelog.py.
+import xml.etree.ElementTree as ET
+
 from .monitor_utils import strip_html_noise
 
 
@@ -22,6 +28,25 @@ def extract_blog_entries(html: str) -> list[dict[str, str]]:
             continue
         seen.add(url)
         entries.append({"name": title, "url": url, "description": title, "heading": "Anthropic Blog"})
+    return entries
+
+
+def extract_rss_items(xml: str, heading: str) -> list[dict[str, str]]:
+    """Extract RSS 2.0 items (title + link) deduped by URL; a malformed feed raises ParseError."""
+    seen: set[str] = set()
+    entries: list[dict[str, str]] = []
+    for item in ET.fromstring(xml).iter("item"):
+        title = (item.findtext("title") or "").strip()
+        url = (item.findtext("link") or "").strip()
+        if not title or not url or url in seen:
+            continue
+        seen.add(url)
+        entries.append({
+            "name": title,
+            "url": url,
+            "description": (item.findtext("pubDate") or "").strip(),
+            "heading": heading,
+        })
     return entries
 
 
