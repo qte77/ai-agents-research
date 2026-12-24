@@ -156,11 +156,11 @@
         ["unfiled", "Unfiled", "Content docs in no topic hub and not exempt. make check_coverage " +
           "counts these against its ratchet; a hub row or an owner-approved exemption removes one."],
         ["exempt", "Exempt by rule", "In no hub by design (D6): files at the docs/ root, single-product " +
-          "profiles (non-cc coding-agents, agents, orchestrators, reference), framework analyses, " +
-          "specs and runbooks; plus the owner's X2 list (learnings notes, Claude Code reference indexes, " +
+          "profiles (non-cc coding-agents, agents, orchestrators, reference), single-product framework " +
+          "analyses, specs and runbooks (never landscapes); plus the owner's X2 list (learnings notes, Claude Code reference indexes, " +
           "the agent-substrate pair, two single-case analyses)."],
         ["not-hub-content", "Not hub content", "Never expected in a hub: folder README indexes " +
-          "(including the hub index), example files, plans and research notes."]];
+          "(including the hub index), example files, plans, research notes and archived docs."]];
       // Top-level folder -> colour token; anything else (root files, plans, learnings) is muted.
       var FOLDERS = [["cc-native", "--data-positive"], ["non-cc", "--data-caution"],
                      ["cc-community", "--data-negative"], ["sdlc-lcm", "--data-alt"],
@@ -308,9 +308,8 @@
         var boxes = [];
         var panel = document.getElementById("hubs");
         var filingPanel = document.getElementById("filing");
-        function box(key, text, cls, why, on, into, swatch) {
+        function box(key, text, cls, on, into, swatch) {
           var label = el("label"), input = el("input");
-          if (why) { label.title = why; }
           input.type = "checkbox";
           input.checked = on !== false;
           input.dataset.key = key;
@@ -322,12 +321,15 @@
           return input;
         }
         var all = box("", "Select all", "all");
-        hubs.forEach(function (h) { checked[h.id] = true; boxes.push(box(h.id, hubLabel(h), "", "", true, panel, topicColour[h.id])); });
+        hubs.forEach(function (h) { checked[h.id] = true; boxes.push(box(h.id, hubLabel(h), "", true, panel, topicColour[h.id])); });
         FILING.forEach(function (f) {
           checked[f[0]] = false; // docs in no hub start hidden; tick to show them
-          boxes.push(box(f[0], f[1] + " (" + (count[f[0]] || 0) + ")", "", "", false, filingPanel));
+          var input = box(f[0], f[1] + " (" + (count[f[0]] || 0) + ")", "", false, filingPanel);
+          boxes.push(input);
           var why = el("p", f[2]);
           why.className = "why";
+          why.id = "why-" + f[0];
+          input.setAttribute("aria-describedby", why.id);
           filingPanel.appendChild(why);
         });
 
