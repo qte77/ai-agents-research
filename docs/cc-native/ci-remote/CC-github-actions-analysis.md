@@ -3,7 +3,7 @@ title: CC GitHub Actions — claude-code-action & Claude GitHub App
 source: https://code.claude.com/docs/en/github-actions
 purpose: Evaluate Claude Code GitHub Actions for PR automation, code review, issue triage, and scheduled workflows — setup, capabilities, limitations, and cost.
 created: 2026-03-12
-updated: 2026-12-23
+updated: 2026-12-24
 status: research
 ---
 
@@ -379,7 +379,7 @@ the plan's included usage ([setup article][hc-code-review], read 2026-11-29).
 | Triggers | Per repository: once after PR creation, after every push, or manual (`@claude review` as a top-level PR comment at its start, by a user with owner, member or collaborator access, on an open non-draft PR). The first manual comment also opts that PR into later push-triggered reviews (changed: the vendor's docs read 2026-12-11 say a July 2026 update stopped this, and `@claude review always` now subscribes a PR; comment commands also run on drafts and need write, maintain or admin permission on the repository) |
 | How it reviews | Several agents analyze the diff in parallel, a verification step filters false positives, findings are deduplicated and ranked, then posted as inline comments |
 | Severities | Normal (fix before merge), Nit, Pre-existing (bug not introduced by the PR). The docs read 2026-12-11 label the first one Important |
-| Stated cost and time | "20 minutes on average"; "averages $15–25", scaling with PR size and complexity; every-push triggers multiply the cost per push. The costs page read 2026-12-11 states no flat per-review price and no dollar average (cost scales with review level, change size and push count) |
+| Stated cost and time | "20 minutes on average"; "averages $15–25", scaling with PR size and complexity; every-push triggers multiply the cost per push. The costs page read 2026-12-11 states no flat per-review price and no dollar average (cost scales with review level, change size and push count). The [product page][cr-product] read 2026-12-24 gives a different time, "Most reviews finish in 6 to 10 minutes"; the docs page behind the 20-minute figure was not re-read, so both stay dated |
 | Guidance files | `CLAUDE.md` files (new violations flagged as nits) and a `REVIEW.md` at the repository root for review-only rules; both are additive to the default correctness checks |
 | Controls | A monthly spend cap for the Code Review service under Organization settings > Usage; an analytics dashboard (PRs reviewed, weekly cost, auto-resolved comments); not grantable through a custom role |
 | Authority | Reviews don't approve or block a PR |
@@ -394,7 +394,7 @@ billing. The local `/code-review` plugin is in [CC-official-plugins-landscape.md
 The vendor groups the managed Code Review with two newer GitHub pull-request agents under the name
 Claude Ship ([overview][cs-ship], read 2026-12-11). All three run through Claude GitHub Apps rather than in your own
 workflow runners, unlike the action above (PR Steward can also run in a self-hosted environment, see
-[PR Steward](#pr-steward)), and all three are documented, not tested here.
+[PR Steward](#pr-steward)), and all three are documented, not tested here. The [product page][ship-product] (read 2026-12-24) calls Claude Ship as a whole beta ("Claude Ship is available in beta to Claude Team and Enterprise plans"), while the docs page says Code Review is generally available; on the product page only PR Steward and Approvals carry a Beta label.
 
 | Agent | What it does on a pull request | Status (read 2026-12-11) | Turned on by |
 |---|---|---|---|
@@ -656,6 +656,8 @@ A Python composite GHA addressing all four gaps lives at [qte77/gha-issue-triage
 - [Aikido wfx-loot post][aikido-wfx] — vendor-reported credential-theft campaign (2026-11-12, updated 2026-11-24)
 
 [cs-ship]: https://code.claude.com/docs/en/claude-ship
+[cr-product]: https://claude.com/product/code-review
+[ship-product]: https://claude.com/product/claude-ship
 [cs-approvals]: https://code.claude.com/docs/en/approvals
 [cs-appr-setup]: https://code.claude.com/docs/en/approvals-setup
 [cs-appr-policy]: https://code.claude.com/docs/en/approvals-policy
