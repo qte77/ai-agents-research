@@ -2,11 +2,11 @@
 title: CC Advisor Tool Analysis
 purpose: First-party analysis of Anthropic's advisor tool — a server-executed API beta that lets an executor model consult a stronger advisor model mid-request — and its Claude Code /advisor surface.
 created: 2026-10-26
-updated: 2026-12-19
+updated: 2026-12-24
 status: assess
 ---
 
-**Details:** Anthropic API feature, beta; behavior, pricing, and availability may change. Claude Code 2.1.353 can show a notice that the advisor is deprecated and turns off on a set date; no Anthropic page states it yet (see [Deprecation notice](#deprecation-notice-observed-2026-12-19)).
+**Details:** Anthropic API feature, beta; behavior, pricing, and availability may change. The Claude changelog states that the experimental advisor turns off in Claude Code on January 5, 2027, when Claude Code is used through Anthropic's own API and apps (Claude Enterprise in AWS Marketplace excepted), with an environment variable to turn it back on for now ([advisor-off], dated 2026-12-21, read 2026-12-24; see [Deprecation notice](#deprecation-notice-observed-2026-12-19)).
 
 ## What It Is
 
@@ -80,10 +80,11 @@ Setting `CLAUDE_CODE_DISABLE_ADVISOR_TOOL=1` disables the advisor entirely: `/ad
 
 - **What was seen:** on 2026-12-19 the Claude Code interface showed the owner of this repo the notice "Advisor is deprecated and turns off on January 5 · /advisor". The notice gives no year; 2027 is inferred, because it was seen in December 2026.
 - **What the binary shows:** the 2.1.353 binary carries the start of that notice ("Advisor is deprecated and turns off on "), a status line beginning "Advisor (deprecated) is on and", and an `advisor_deprecated_notice` event name. The 2.1.352 binary has none of them (string extraction, CC 2.1.352 and 2.1.353). No date follows that text in the binary, so the date is probably supplied at run time (inferred); the binary still carries the "experimental" notice beside the "deprecated" one, so which notice a user sees is likely decided by a fetched flag (inferred).
-- **What no source states (all read 2026-12-19):** the Claude Code changelog through 2.1.353 ([changelog]) has no advisor deprecation; its latest advisor entry is a 2.1.347 cache-accounting fix. Neither the Claude Code advisor page ([advisor-cc], still "experimental", no end date) nor the API page ([advisor-tool-api], still beta, read in full) mentions a deprecation, and neither does the API [model deprecations][model-deprecations] page.
-- **Unknown:** whether the API beta tool (`advisor_20260301`) ends too, any replacement, and the reason. Read this as a Claude Code notice only.
-- **Not related:** the changelog's only "January 5, 2027" entry (2.1.352) is about request paths behind proxies, not the advisor.
-- **Recheck:** the weekly changelog monitor, and the docs pages after January 5. Until a source confirms the notice, the rest of this section describes the advisor as it still works in 2.1.353.
+- **Now stated (read 2026-12-24):** a Claude changelog entry dated 2026-12-21 ([advisor-off]) says: "Starting January 5, 2027, the experimental advisor feature turns off in the Claude Code CLI, Claude Desktop, and VS Code when you use Claude Code through Anthropic's own API and apps, except Claude Enterprise in AWS Marketplace." Its reason: "Models have become much more capable since we introduced the advisor"; for a second opinion it suggests asking Claude to use a subagent with the stronger model. "For now, you can turn the advisor back on with an environment variable"; the entry does not name it in its text, and we did not read the docs page it links. It says nothing about the API beta tool. This settles the year left open above.
+- **What no source stated at the time (all read 2026-12-19):** the Claude Code changelog through 2.1.353 ([changelog]) has no advisor deprecation; its latest advisor entry is a 2.1.347 cache-accounting fix. Neither the Claude Code advisor page ([advisor-cc], still "experimental", no end date) nor the API page ([advisor-tool-api], still beta, read in full) mentions a deprecation, and neither does the API [model deprecations][model-deprecations] page.
+- **Unknown:** whether the API beta tool (`advisor_20260301`) ends too, and the name of the environment variable that turns the Claude Code advisor back on. The Claude changelog entry covers Claude Code only. The Claude Code changelog ([changelog]) had no advisor turn-off entry through 2.1.358 (read 2026-12-24).
+- **Not related:** the Claude Code changelog's only "January 5, 2027" entry (2.1.352) is about request paths behind proxies, not the advisor.
+- **Recheck:** the docs pages after January 5, 2027. Until then, the rest of this section describes the advisor as it still works.
 
 **Compare with related features**: the advisor runs at decision points Claude itself chooses, mid-task. `opusplan` instead runs the stronger model only during plan mode (subject to the account's `availableModels` allowlist), then switches to Sonnet for execution. A subagent with its own `model` set runs the stronger model for the entire delegated subtask. `/model` switches the main model outright, from the next request onward. See [CC-model-provider-configuration.md](CC-model-provider-configuration.md) for `opusplan` and subagent model selection.
 
@@ -112,13 +113,15 @@ The two pages now agree: Claude Platform on AWS supports the tool at the API lev
 | [Fable 5.2 migration guide][fable52-migration] and [announcement][fable52-intro] | Fable 5.2 / Mythos 5.2 executor-advisor pairing rule, encrypted advice, Advisor/Orchestrator role (read 2026-11-23); the advisor page's compatibility table and result-variants section re-read the same day |
 | [Claude Code on Claude Platform on AWS][cc-cpoaws] | Provider page: features that need the fetched feature flag are off by default; it no longer says the advisor is unavailable (checked 2026-11-26) |
 | [Escalate hard decisions with the advisor tool — Claude Code docs][advisor-cc] | `/advisor` command, `advisorModel` setting, `--advisor` flag, version gates, disable env var, cache interaction (accessed 2026-10-26); no deprecation text (read 2026-12-19) |
-| [Claude Code changelog][changelog] · [Model deprecations][model-deprecations] | No advisor deprecation through 2.1.353 or on the deprecations page (read 2026-12-19) |
+| [Claude Code changelog][changelog] · [Model deprecations][model-deprecations] | No advisor deprecation through 2.1.353 or on the deprecations page (read 2026-12-19); no advisor turn-off entry through 2.1.358 (read 2026-12-24) |
+| [The experimental advisor in Claude Code turns off in January][advisor-off] | Claude changelog entry dated 2026-12-21: turn-off date, surfaces, the AWS Marketplace exception, the reason, the environment-variable opt-back (read 2026-12-24) |
 | Claude Code 2.1.352 and 2.1.353 binaries (string extraction) | Deprecation notice strings present in 2.1.353 only, without a date (checked 2026-12-19) |
 
 Cross-ref: [CC-tools-inventory.md](CC-tools-inventory.md), [CC-cli-reference.md](CC-cli-reference.md), [CC-env-vars-reference.md](CC-env-vars-reference.md), [CC-model-provider-configuration.md](CC-model-provider-configuration.md) (opusplan/subagent comparison), [CC-community-reimplementations-landscape.md](../../cc-community/CC-community-reimplementations-landscape.md) (leaked `advisor-tool` beta header)
 
 [advisor-tool-api]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool
 [advisor-cc]: https://code.claude.com/docs/en/advisor
+[advisor-off]: https://claude.com/changelog/claude-code-advisor-turns-off-by-default
 [fable52-migration]: https://platform.claude.com/docs/en/models/fable-5-2/migration-guide
 [fable52-intro]: https://www.anthropic.com/claude-fable-and-mythos-5-2
 [cc-cpoaws]: https://code.claude.com/docs/en/claude-platform-on-aws
