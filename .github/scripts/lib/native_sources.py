@@ -32,10 +32,17 @@ def extract_blog_entries(html: str) -> list[dict[str, str]]:
 
 
 def extract_rss_items(xml: str, heading: str) -> list[dict[str, str]]:
-    """Extract RSS 2.0 items (title + link) deduped by URL; a malformed feed raises ParseError."""
+    """Extract RSS 2.0 items (title + link) deduped by URL.
+
+    Raises ParseError on malformed XML and ValueError on XML that isn't RSS, so the
+    monitor reports a failed fetch instead of saving an empty seen state.
+    """
+    root = ET.fromstring(xml)
+    if root.tag != "rss" or root.find("channel") is None:
+        raise ValueError(f"not an RSS 2.0 feed (root <{root.tag}>)")
     seen: set[str] = set()
     entries: list[dict[str, str]] = []
-    for item in ET.fromstring(xml).iter("item"):
+    for item in root.iter("item"):
         title = (item.findtext("title") or "").strip()
         url = (item.findtext("link") or "").strip()
         if not title or not url or url in seen:

@@ -79,6 +79,12 @@ class ExtractRssItemsTests(unittest.TestCase):
         with self.assertRaises(ET.ParseError):
             ns.extract_rss_items("<html>not a feed", heading="Claude changelog")
 
+    def test_well_formed_non_rss_raises(self):
+        # Reason: returning [] would overwrite the seen state with nothing.
+        atom = '<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>T</title></entry></feed>'
+        with self.assertRaises(ValueError):
+            ns.extract_rss_items(atom, heading="Claude changelog")
+
 
 class GraphQLNavigationTests(unittest.TestCase):
     def test_feature_category_id(self):

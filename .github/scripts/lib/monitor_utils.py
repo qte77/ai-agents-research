@@ -241,21 +241,22 @@ def _process_source(
     """
     entries = fetch_fn(source)
     fingerprints = [entry_fingerprint(e) for e in entries]
-    # Reason: a source marked "seen-only" (a changelog whose short titles always
-    # match doc keywords) reports every entry once; others also drop covered ones.
-    keyword_filter = source.get("coverage") != "seen-only"
+    # Reason: "seen-only" marks a fixed-length feed (the Claude changelog, whose short
+    # titles always match doc keywords): report each entry once, and warn when no
+    # entry seen last run is still listed, since entries may have rolled off unseen.
+    # Other sources keep the keyword filter and get no gap check (cc-issues turns
+    # over all 300 entries every week, so the warning would fire on every run).
+    seen_only = source.get("coverage") == "seen-only"
     new_entries = [
         e for e, fp in zip(entries, fingerprints)
-        if fp not in seen and not (keyword_filter and is_covered(e, doc_keywords))
+        if fp not in seen and (seen_only or not is_covered(e, doc_keywords))
     ]
     result = {
         "name": source["name"],
         "description": source["description"],
         "total": len(entries),
         "new_entries": new_entries,
-        # Reason: if nothing seen last run is still listed, entries may have rolled
-        # off a fixed-length feed between runs unseen.
-        "gap": bool(seen) and bool(entries) and seen.isdisjoint(fingerprints),
+        "gap": seen_only and bool(seen) and bool(entries) and seen.isdisjoint(fingerprints),
     }
     return result, fingerprints
 
