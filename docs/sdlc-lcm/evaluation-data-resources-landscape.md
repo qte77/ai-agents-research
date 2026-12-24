@@ -3,7 +3,7 @@ title: Evaluation & Data Resources Landscape
 purpose: Catalog of agent/LLM evaluation frameworks, agentic benchmarks, and evaluation datasets — the tools, benchmarks, and data behind the metrics defined in the evaluation-metrics landscape.
 status: research
 created: 2026-06-14
-updated: 2026-12-13
+updated: 2026-12-24
 ---
 
 Catalog of the **tools, benchmarks, and datasets** for evaluating agents and LLMs — the companion to [agent-evaluation-metrics-landscape.md](agent-evaluation-metrics-landscape.md), which defines the *metrics* themselves. Folded in from `docs/archive/landscape-evaluation-data-resources.md` (archived 2026-04-23) and distilled; project-specific boilerplate dropped. Tool/benchmark facts are a **February–March 2026 snapshot** — verify before relying. Web-scraping, browser-automation, and enterprise-infrastructure sections from the source are out of scope here (see [CC-web-scraping-plugins-analysis.md](../cc-native/plugins-ecosystem/CC-web-scraping-plugins-analysis.md) for scraping).
@@ -14,10 +14,8 @@ The tools below serve **eval-driven development (EDD)** — evals authored *befo
 
 ### Operationalizing EDD: `/claude-api build-eval` and `/claude-api hillclimb`
 
-claude.dev — Anthropic's own developer blog, though the post itself never states the publisher by name;
-it links `anthropics/skills` and an Anthropic engineering post, which is the only signal tying it to
-Anthropic (same hedge this corpus already applies to claude.dev in
-[CC-mods-function-hooks-analysis.md][mods-claudedev]) — published "Automating eval design and
+claude.dev — Anthropic's developer blog: claude.com's navigation and footer link it as "Developer blog",
+and its page metadata names Anthropic as publisher (read 2026-12-24) — published "Automating eval design and
 hillclimbing with Claude" (Lance Martin, 2026-09-28), which gives the `claude-api` skill two commands
 that operationalize the EDD loop above inside Claude Code itself ([source][claude-api-hillclimb]):
 
@@ -326,7 +324,6 @@ EDD-methodology sources:
 [husain-evals]: https://hamel.dev/blog/posts/evals
 [shankar-site]: https://www.sh-reya.com/
 [claude-api-hillclimb]: https://claude.dev/blog/automating-eval-design-and-hillclimbing/
-[mods-claudedev]: ../cc-native/plugins-ecosystem/CC-mods-function-hooks-analysis.md#the-other-built-in-mods-and-a-sample-set
 [tb-maintenance]: https://arxiv.org/abs/2611.08417
 [tb21]: https://github.com/harbor-framework/terminal-bench-2-1
 [osworld-paper]: https://arxiv.org/abs/2404.07972

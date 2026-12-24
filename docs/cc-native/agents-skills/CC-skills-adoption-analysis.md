@@ -3,7 +3,7 @@ title: Claude Code Skills Adoption - Implementation Summary
 purpose: Implementation summary of adopting Claude Code Skills for modular agent capabilities, including format analysis and ecosystem context.
 status: adopt
 created: 2026-01-11
-updated: 2026-12-09
+updated: 2026-12-24
 ---
 
 **Version:** 2.0.0
@@ -336,7 +336,10 @@ adapter; Codex CLI reads it natively): see the compatibility matrix in
 now ships a `prompt-audit` procedure (`skills/claude-api/shared/prompt-audit.md`,
 invoked via `/claude-api prompt-audit`) for finding and removing prompt/skill
 instructions tuned to older, less-instruction-following models — framed as
-"every token earns its place"; "make it short" is not the goal.
+"every token earns its place"; "make it short" is not the goal. Anthropic's
+[Unhobbling agent harnesses][unhobbling] post (claude.dev, 2026-12-08, read 2026-12-24)
+pairs it with `/claude-api harness-audit`, which checks the harness code itself for
+anti-patterns; in Claude Code the prompt check runs as `/doctor prompt-audit`.
 
 **`anthropics/skills` — layout and licensing (checked 2026-11-09).** The repo has
 19 skill folders under `skills/`. Its `.claude-plugin/marketplace.json`
@@ -567,3 +570,4 @@ Update `.claude/settings.json` to adopt Skills:
 [aiw-memory-skills]: https://github.com/ai-that-works/ai-that-works/tree/main/2026-10-06-building-a-memory-pipeline
 [claude-md-growth]: https://arxiv.org/abs/2608.11095
 [khatri-context-ablation]: https://arxiv.org/abs/2607.27250
+[unhobbling]: https://claude.dev/blog/unhobbling-agent-harnesses/
