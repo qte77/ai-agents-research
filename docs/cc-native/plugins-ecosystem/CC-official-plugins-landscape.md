@@ -147,7 +147,7 @@ product (Enterprise plan) that the same page mentions.
 
 Status, read 2026-12-24: the [product page][claude-security-product] says "The Claude Security plugin is now available in beta for all
 Claude Code users" and that the managed product is "Available in public beta for Claude Enterprise". It adds that "Scans powered by
-Claude Mythos models are only available in the Claude Security app on Claude.ai"; the plugin uses the models of the Claude Code session.
+Claude Mythos models are only available in the Claude Security app on Claude.ai"; the plugin "uses the models available in your Claude Code account".
 The [Academy tutorial][claude-security-academy] calls the managed product "a beta feature available to Claude Enterprise accounts" and
 says "Scans are charged at direct token cost, with no additional platform fee."
 
