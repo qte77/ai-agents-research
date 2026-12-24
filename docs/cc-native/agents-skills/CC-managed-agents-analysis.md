@@ -2,7 +2,7 @@
 title: Claude Managed Agents Analysis
 purpose: Claude Managed Agents, Anthropic's beta API for a hosted agent harness: concepts, sandbox and tools, multi-agent limits, availability and data handling.
 created: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-24
 status: assess
 ---
 
@@ -80,6 +80,9 @@ the same name), covered in
 
 ## Availability and data handling
 
+- **Bedrock status differs by page (read 2026-12-24).** The [product page][ma-product] FAQ says "It’s in public preview on
+  Amazon Bedrock, and in beta on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed)"; the
+  overview's platform table lists Amazon Bedrock as Beta ([overview]).
 - **Platforms.** The overview lists the Claude API, Amazon Bedrock, Claude Platform on AWS and Claude
   Models on Google Cloud (Anthropic managed), all beta; Microsoft Foundry is not on that list
   ([overview]). On Bedrock, web fetch and web search are not available ([tools]), and "the agent's
@@ -120,6 +123,7 @@ no ZDR (outside self-hosted Legacy ZDR) or HIPAA eligibility, and Microsoft Foun
 | [Docs llms.txt][llms-txt] | Endpoint list (read 2026-12-03) |
 
 [overview]: https://platform.claude.com/docs/en/managed-agents/overview
+[ma-product]: https://claude.com/platform/claude-managed-agents
 [launch]: https://claude.com/resources/articles/claude-managed-agents
 [environments]: https://platform.claude.com/docs/en/managed-agents/environments
 [tools]: https://platform.claude.com/docs/en/managed-agents/tools

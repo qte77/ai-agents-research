@@ -1,15 +1,26 @@
 ---
 title: Claude Science Analysis
 source: https://claude.com/docs/claude-science/overview
-purpose: Record what Anthropic's Claude Science desktop workbench is, how it runs analyses, and how its provenance and reviewer features relate to Claude Code and Cowork.
+purpose: Record what Anthropic's Claude Science is (a desktop workbench until December 2026, now a beta inside Claude), how it runs analyses, and how its provenance and reviewer features relate to Claude Code and Cowork.
 created: 2026-10-03
-updated: 2026-11-26
+updated: 2026-12-24
 status: assess
 ---
 
-**Details:** beta; Pro, Max, Ultra, Team and Enterprise plans; separate desktop app (docs, fetched 2026-10-03)
+**Details:** beta inside Claude on Pro, Max, Ultra, Team and Enterprise plans; the standalone desktop app ended on 2026-12-16 (Enterprise: 2027-01-08) (docs, read 2026-12-24); the app sections below were fetched 2026-10-03 to 2026-11-26
 
-## What It Is
+## Moved into Claude (read 2026-12-24)
+
+"Claude Science has moved from the standalone Claude Science desktop app into Claude." Access to the standalone app ended on December 16, 2026, and on Enterprise it ends on January 8, 2027 ([docs][overview], [migration FAQ][migration]). The docs page that used to be the overview is now titled "Claude Science desktop app".
+
+- **Plans and status:** Claude Science in Claude is in beta on Pro, Max, Ultra, Team and Enterprise plans; on Team and Enterprise an Owner turns it on. "It isn’t available to some Enterprise organizations yet, or to organizations whose data and compliance configuration isn’t supported yet", and it is not HIPAA eligible ([in Claude][in-claude]).
+- **Saved work:** the app kept work on the computer or server where it ran, so it is not deleted but "won’t move automatically"; users add it to Claude themselves, also after their access ends ([migration FAQ][migration]). The in-Claude docs, in their HIPAA section, say members can add work from the standalone app until March 31, 2027 ([in Claude][in-claude]). Older file versions, files over 250 MB, files that look like credentials and saved credentials that no plugin lists do not come over ([migration FAQ][migration]).
+- **Reviewer:** "The Reviewer runs on demand by default"; auto-review can be turned on ([migration FAQ][migration]).
+- **Remote compute:** "It now connects over HTTPS with remote control, which we recommend, or over SSH." Code reached by remote control runs in a sandbox by default; over SSH, "As in the standalone app, shell commands run without a sandbox" ([migration FAQ][migration]).
+
+The sections below describe the standalone app as documented up to 2026-11-26.
+
+## What It Is (the standalone app)
 
 Claude Science is "a desktop application that pairs Claude with an analysis environment on your computer" ([docs][overview]). Anthropic's launch post (Jun 30, 2026) calls it "an AI workbench for scientists" ([news][news]). It is installed separately from the Claude desktop app ([docs][overview]).
 
@@ -38,7 +49,7 @@ Linux also needs socat, bubblewrap 0.8.0 or later and unprivileged user namespac
 
 ## Relation to Claude Code and Cowork
 
-Claude Science shares plan limits with Claude Code and Cowork but is a separate app with its own sandbox, connectors and skills ([docs][overview]). Its sandboxed execution plus a versioned, provenance-recorded artifact store and a reviewer that checks claims against the execution record makes it a first-party agent workbench that keeps the run record next to the result.
+As a standalone app, Claude Science shared plan limits with Claude Code and Cowork but was a separate app with its own sandbox, connectors and skills ([docs][overview]). Its sandboxed execution plus a versioned, provenance-recorded artifact store and a reviewer that checks claims against the execution record makes it a first-party agent workbench that keeps the run record next to the result.
 
 **Export, sharing and replay** (documented):
 
@@ -60,6 +71,8 @@ Cross-ref: [research-agents-landscape.md](../../non-cc/knowledge-management/rese
 | [Claude Science product page][product] | Product page |
 | [Artifacts in Claude Science][artifacts] | Provenance tabs, versions, Download / Export Metadata / Export to Cloud |
 | [Use Claude Science on more than one computer][multi] | No cloud sync; per-computer projects; Export session not loadable elsewhere |
+| [Claude Science in Claude][in-claude] | Plans, beta status, unsupported organizations, HIPAA, add-work deadline (read 2026-12-24) |
+| [Claude Science migration FAQ][migration] | End dates of the standalone app, what moves, Reviewer default, remote control and SSH (read 2026-12-24) |
 | [Claude Science changelog][changelog] | 0.1.14 public launch (Jun 30), 0.1.16 Pro auto-review off by default, 0.1.43 bubblewrap fix, 0.1.47 Windows (Sep 10) |
 
 [overview]: https://claude.com/docs/claude-science/overview
@@ -69,3 +82,5 @@ Cross-ref: [research-agents-landscape.md](../../non-cc/knowledge-management/rese
 [artifacts]: https://claude.com/docs/claude-science/artifacts
 [multi]: https://claude.com/docs/claude-science/multiple-computers
 [changelog]: https://claude.com/docs/claude-science/changelog
+[in-claude]: https://claude.com/docs/claude-science-in-claude/overview
+[migration]: https://claude.com/docs/claude-science/migration-faq
