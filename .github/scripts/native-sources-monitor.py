@@ -51,6 +51,7 @@ SOURCES: list[dict[str, str]] = [
         "url": "https://claude.com/changelog/rss.xml",
         "type": "rss",
         "auth": "none",
+        "coverage": "seen-only",
         "description": "Claude changelog — new features, improvements and fixes across Claude",
     },
     {
