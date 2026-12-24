@@ -3,7 +3,7 @@ title: CC Models Reference
 source: https://platform.claude.com/docs/en/about-claude/models/overview
 purpose: Descriptive reference for Claude Code's primary agentic model, the 5.x lifecycle and the per-model pricing table; the model facts behind CC-model-provider-configuration.md, which owns provider facts.
 created: 2026-06-14
-updated: 2026-12-19
+updated: 2026-12-24
 status: reference
 ---
 
@@ -13,7 +13,7 @@ status: reference
 
 Claude Fable 5 (`claude-fable-5`) — Anthropic's most capable widely released model, built for complex, long-running agentic work — is selectable in CC via `/model` or `ANTHROPIC_MODEL=claude-fable-5`. Generally available on the Claude API and major clouds since 2026-06-09 ([source][fable5-intro]).
 
-**Claude Fable 5.2** (`claude-fable-5-2`) has since superseded it as Anthropic's current flagship, listed first under "Latest models" on the models overview page — "now the default Fable model," per the CC changelog, selectable via `/model` or `ANTHROPIC_MODEL=claude-fable-5-2` as of **CC v2.1.321+** ([source][changelog]). The models page recommends it "for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short" ([source][models-overview]). **Claude Mythos 5.2** ships alongside it but — like Mythos 5 and 5.1 before it — stays limited-availability, gated behind Anthropic's verification programs such as the Cyber Verification Program ([source][models-overview]); Fable 5.1 and 5.2 are both generally available, not limited. The announcement says Fable and Mythos are the same underlying model: Fable carries cybersecurity and biology safeguards that let it ship to all users, and organizations pursuing cybersecurity or biomedical research can apply for Mythos through the Life Sciences and Cyber Verification Programs ([source][fable52-intro], read 2026-11-23). The same post says Fable 5.2's safeguards "will block most cybersecurity-related tasks" and that blocked queries get a response from Opus 4.8 (cyber) or Opus 5 (biology).
+**Claude Fable 5.2** (`claude-fable-5-2`) has since superseded it as the current Fable model, listed first under "Latest models" on the models overview page — "now the default Fable model," per the CC changelog, selectable via `/model` or `ANTHROPIC_MODEL=claude-fable-5-2` as of **CC v2.1.321+** ([source][changelog]). Since the 5.6 launch the models page says "If you’re unsure which model to use, start with Claude Opus 5.6 for most workloads", and keeps Fable 5.2 "for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short" ([source][models-overview], read 2026-12-24; see [Opus 5.6 and Sonnet 5.6](#opus-56-and-sonnet-56-2026-12-21)). **Claude Mythos 5.2** ships alongside it but — like Mythos 5 and 5.1 before it — stays limited-availability, gated behind Anthropic's verification programs such as the Cyber Verification Program ([source][models-overview]); Fable 5.1 and 5.2 are both generally available, not limited. The announcement says Fable and Mythos are the same underlying model: Fable carries cybersecurity and biology safeguards that let it ship to all users, and organizations pursuing cybersecurity or biomedical research can apply for Mythos through the Life Sciences and Cyber Verification Programs ([source][fable52-intro], read 2026-11-23). The same post says Fable 5.2's safeguards "will block most cybersecurity-related tasks" and that blocked queries get a response from Opus 4.8 (cyber) or Opus 5 (biology).
 
 Anthropic's announcement ([source][fable52-intro], 2026-11-09) claims (vendor benchmark claims, not independently verified here) that Fable 5.2 and Mythos 5.2 are "a step above Opus 5.5 in almost all the capabilities we evaluated." Figures stated directly in the post's text (not read off its comparison table, whose column alignment this doc does not reproduce): a RoboDojo Sim score of 64.9% at Max effort (vs. 27.6% for Fable 5.1 and 29.8% for GPT-6 Astra), a BenchCAD 2.1 score of 83.5 at Max effort (vs. 65.3 for Opus 5.5 and 44.4 for Fable 5.1), and — for Mythos 5.2 — "10.2% more vulnerabilities than Claude Opus 5.5 and 14.4% more than Claude Mythos 5.1" on its internal CVE-rediscovery benchmark. The post's own table also lines Fable 5.2 up against GPT-6 Astra and Gemini 4 Carbon on a wider benchmark set; read it directly for that full matrix.
 
@@ -37,19 +37,21 @@ CC-relevant caveats ([source][fable5-intro]):
 
 ## Claude 5.x lifecycle, defaults and Fable 5.2 breaking changes
 
-Documented on the per-model overview pages, the Fable 5.2 migration guide and the model-deprecations page, all read 2026-11-23 ([Fable 5.2][fable52-overview], [Opus 5.5][opus55-overview], [Sonnet 5.5][sonnet55-overview], [migration guide][fable52-migration], [deprecations][deprecations]). All three models list a 1M-token context window, 128K max output and a Jun 2026 knowledge cutoff. The Haiku 5.5 row comes from its [overview page][haiku55-overview] and the deprecations page, read 2026-12-11; the overview page also lists a 1M-token window and 128K max output.
+Documented on the per-model overview pages, the Fable 5.2 migration guide and the model-deprecations page, all read 2026-11-23 ([Fable 5.2][fable52-overview], [Opus 5.5][opus55-overview], [Sonnet 5.5][sonnet55-overview], [migration guide][fable52-migration], [deprecations][deprecations]). All three models list a 1M-token context window, 128K max output and a Jun 2026 knowledge cutoff. The Haiku 5.5 row comes from its [overview page][haiku55-overview] and the deprecations page, read 2026-12-11; the overview page also lists a 1M-token window and 128K max output. The Opus 5.6 and Sonnet 5.6 rows come from their overview pages and the deprecations page, read 2026-12-24 ([Opus 5.6][opus56-overview], [Sonnet 5.6][sonnet56-overview]); both list a 1M-token window, 128K max output and an Oct 2026 knowledge cutoff.
 
 | Model | Released | Retirement | Default effort | Thinking | Batch output (beta) |
 | --- | --- | --- | --- | --- | --- |
 | Claude Fable 5.2 (`claude-fable-5-2`) | 2026-11-09 | not sooner than 2027-11-09 | high | adaptive, always on | not listed on its page |
+| Claude Opus 5.6 (`claude-opus-5-6`) | 2026-12-21 | not sooner than 2027-12-21 | medium | adaptive, always on | not listed on its page |
+| Claude Sonnet 5.6 (`claude-sonnet-5-6`) | 2026-12-21 | not sooner than 2027-12-21 | medium | adaptive, always on | not listed on its page |
 | Claude Opus 5.5 (`claude-opus-5-5`) | 2026-09-22 | not sooner than 2027-09-22 | medium | adaptive, always on | 300K tokens |
 | Claude Sonnet 5.5 (`claude-sonnet-5-5`) | 2026-09-28 | not sooner than 2027-09-28 | high | adaptive; lowest setting `between_tools` (no up-front thinking), usable at high effort or below | 300K tokens |
 | Claude Haiku 5.5 (`claude-haiku-5-5`) | 2026-10-07 | not sooner than 2027-10-07 | medium | adaptive, on by default | 300K tokens |
 
-- **300K batch output** needs the `output-300k-2026-03-24` beta header on the Message Batches API; the Opus 5.5, Sonnet 5.5 and Haiku 5.5 pages state it.
-- **Cache minimum**: 512 tokens on Opus 5.5 and Sonnet 5.5 (their pages), and on Fable 5.2 and Mythos 5.2 per the [caching docs][caching-docs] (see [CC-prompt-caching-behavior.md](../context-memory/CC-prompt-caching-behavior.md#minimum-cacheable-prefix)).
+- **300K batch output** needs the `output-300k-2026-03-24` beta header on the Message Batches API; the Opus 5.5, Sonnet 5.5 and Haiku 5.5 pages state it. The Opus 5.6 and Sonnet 5.6 pages do not mention it (read 2026-12-24).
+- **Cache minimum**: 512 tokens on Opus 5.5 and Sonnet 5.5 (their pages), and on Fable 5.2, Mythos 5.2, Opus 5.6 and Sonnet 5.6 per the [caching docs][caching-docs] (5.6 read 2026-12-24) (see [CC-prompt-caching-behavior.md](../context-memory/CC-prompt-caching-behavior.md#minimum-cacheable-prefix)).
 - **Fable 5.2 pricing re-read**: the overview page matches the [pricing table below](#model-pricing-current-lineup). Batch is $4 / $20 and fast mode (up to 2.5x token generation speed, per the announcement) is $16 / $80 per MTok (what's-new page, 2026-11-23). Opus 5.5 and Sonnet 5.5 rows also match their pages.
-- **Data retention**: Fable 5.2 and Mythos 5.2 require 30-day retention and are not available under zero data retention unless Anthropic expressly authorizes it; on the Claude API a request from an org or workspace without 30-day retention returns a 400. Priority Tier is not supported on either.
+- **Data retention**: Fable 5.2 and Mythos 5.2 require 30-day retention and are not available under zero data retention unless Anthropic expressly authorizes it; on the Claude API a request from an org or workspace without 30-day retention returns a 400. Priority Tier is not supported on either. Opus 5.6 also "requires 30-day data retention unless your organization is eligible to use it with zero data retention", and on the Claude API a request that doesn't meet this returns a 400 ([Opus 5.6 page][opus56-overview], read 2026-12-24); the Sonnet 5.6 page states no such requirement.
 - **Rate limits**: Fable 5.2 has its own limit, separate from the one Fable 5.1 and Fable 5 share; Mythos 5.2 shares one combined limit with Mythos 5.1 and Mythos 5.
 
 **Breaking changes from Fable 5.1 (documented, migration guide).** Four can break code:
@@ -61,7 +63,15 @@ Documented on the per-model overview pages, the Fable 5.2 migration guide and th
 
 Settings unchanged from Fable 5.1 per the guide: thinking cannot be disabled (`disabled` and manual `budget_tokens` return 400), assistant prefill returns 400, `temperature`, `top_p` and `top_k` should be omitted, and forced `tool_choice` (`any` or `tool`) returns 400 (relative to Fable 5 this one is breaking). Behavior notes from the same guide (Anthropic's own testing): prompt lines asking for less thinking do not stop thinking at medium effort and above, and at xhigh or max in an agentic coding product the model was seen starting subagents to review its own work. Permitted refusal-fallback targets for Fable 5.2 are Opus 4.8 and Opus 5.
 
-**Deprecations (deprecations page, 2026-11-23).** `claude-sonnet-4-5-20250929` (and the undated `claude-sonnet-4-5`) retires 2026-11-30, with `claude-sonnet-5-5` as the recommended replacement. `claude-mythos-preview` is listed as deprecated since 2026-06-09 with its retirement date "to be announced"; it has no announced end-of-life date on that page. The same page has a 2026-11-23 entry deprecating `claude-opus-4-5-20251101` (and the undated `claude-opus-4-5`), retiring 2027-01-22, with `claude-opus-5-5` as the recommended replacement (checked 2026-11-26). Claude Code 2.1.353 warns that Claude Opus 4.1 retires on Bedrock on 2027-01-08 (it was retired on Vertex on 2026-09-14) and points to `/model` ([changelog][changelog], read 2026-12-19).
+**Deprecations (deprecations page, 2026-11-23).** `claude-sonnet-4-5-20250929` (and the undated `claude-sonnet-4-5`) retired 2026-11-30; the page now names `claude-sonnet-5-6` as the replacement (read 2026-12-24). `claude-mythos-preview` is listed as deprecated since 2026-06-09 with its retirement date "to be announced"; it has no announced end-of-life date on that page. The same page has a 2026-11-23 entry deprecating `claude-opus-4-5-20251101` (and the undated `claude-opus-4-5`), retiring 2027-01-22; the page now names `claude-opus-5-6` or `claude-opus-5-5` as the replacement (read 2026-12-24). Claude Code 2.1.353 warns that Claude Opus 4.1 retires on Bedrock on 2027-01-08 (it was retired on Vertex on 2026-09-14) and points to `/model` ([changelog][changelog], read 2026-12-19).
+
+### Opus 5.6 and Sonnet 5.6 (2026-12-21)
+
+- **Claude Code:** v2.1.354 makes them "the default Opus model" and "the default Sonnet model on most plans and providers". Opus 5.5 and Sonnet 5.5 picks saved to an account move to 5.6, while model IDs in settings stay; `/model claude-opus-5-5` goes back. Effort starts at medium on both, and a level or auto-compact window saved for the 5.5 models does not carry over. On Enterprise plans the 5.6 models are off until an admin turns them on, and "the default stays on Opus 5.5 for now". New default Opus requires data retention unless the org is confirmed for zero data retention; `ANTHROPIC_DEFAULT_OPUS_MODEL` keeps Opus 5.5 ([changelog][changelog], read 2026-12-24). The same entry changes defaults per provider (Bedrock regions and Mantle, Foundry, Google Cloud, the Claude apps gateway); those belong in [CC-model-provider-configuration.md](CC-model-provider-configuration.md).
+- **Claude apps:** "both models are available on all paid plans and surfaces, and free users have access to Sonnet 5.6 by default" ([announcement][opus56-intro], read 2026-12-24). The [Opus page][opus-page] lists Opus 5.6 for Pro, Max, Ultra and Team, and for Enterprise where the organization has turned it on.
+- **Fast mode:** Opus 5.6 fast mode costs $8 / $40 per MTok ([pricing page][models-pricing]). The Opus page says it is available on Claude Models on Google Cloud (Anthropic managed and Google managed) and "coming soon to the Claude Platform" (read 2026-12-24); CC 2.1.354 keeps fast-mode sessions on Opus 5.5 where Opus 5.6 can't run fast. See [CC-fast-mode-analysis.md](CC-fast-mode-analysis.md).
+- **Safeguards:** they cover biology, cybersecurity, LLM pretraining research and cryptography; "in most cases, the safeguards will redirect certain requests to an earlier model", and Anthropic held back the general release of Opus 5.6 to strengthen some of them ([announcement][opus56-intro]). The model pages say a flagged request may fall back to "a previous Opus model" (Sonnet 5.6: "a previous Sonnet model") and name no model.
+- **Benchmarks:** the announcement compares both models with Opus 5.5 and Sonnet 5.5 at each effort level; these are vendor claims, not reproduced here.
 
 ## Model Pricing (current lineup)
 
@@ -75,12 +85,14 @@ Per-model USD pricing from the [pricing page][models-pricing] (checked 2026-11-2
 | Claude Mythos 5.1 (limited availability) | $10 | $12.50 | $20 | $0.25 (0.025x) | $50 |
 | Claude Fable 5 | $10 | $12.50 | $20 | $1 (0.1x) | $50 |
 | Claude Mythos 5 (limited availability) | $10 | $12.50 | $20 | $1 (0.1x) | $50 |
+| Claude Opus 5.6 (read 2026-12-24) | $4 | $5 | $8 | $0.20 (0.05x) | $20 |
 | Claude Opus 5.5 | $4 | $5 | $8 | $0.20 (0.05x) | $20 |
 | Claude Opus 5 | $5 | $6.25 | $10 | $0.50 (0.1x) | $25 |
 | Claude Opus 4.8 | $5 | $6.25 | $10 | $0.50 (0.1x) | $25 |
 | Claude Opus 4.7 | $5 | $6.25 | $10 | $0.50 (0.1x) | $25 |
 | Claude Opus 4.6 | $5 | $6.25 | $10 | $0.50 (0.1x) | $25 |
 | Claude Opus 4.5 (deprecated 2026-11-23, retires 2027-01-22) | $5 | $6.25 | $10 | $0.50 (0.1x) | $25 |
+| Claude Sonnet 5.6 (read 2026-12-24) | $2 | $2.50 | $4 | $0.10 (0.05x) | $10 |
 | Claude Sonnet 5.5 | $2 | $2.50 | $4 | $0.10 (0.05x) | $10 |
 | Claude Sonnet 5 | $2 | $2.50 | $4 | $0.20 (0.1x) | $10 |
 | Claude Sonnet 4.6 | $3 | $3.75 | $6 | $0.30 (0.1x) | $15 |
@@ -89,7 +101,7 @@ Per-model USD pricing from the [pricing page][models-pricing] (checked 2026-11-2
 | Claude Haiku 5.5 (>100,000-token prompts) | $0.50 | $0.625 | $1 | $0.05 (0.1x) | $2.50 |
 | Claude Haiku 4.5 | $1 | $1.25 | $2 | $0.10 (0.1x) | $5 |
 
-Cache-hit multiplier is 0.025x base input on Fable 5.2/Mythos 5.2/Fable 5.1/Mythos 5.1, 0.05x on Opus 5.5/Sonnet 5.5, and the standard 0.1x on every other model above.
+Cache-hit multiplier is 0.025x base input on Fable 5.2/Mythos 5.2/Fable 5.1/Mythos 5.1, 0.05x on Opus 5.6/Sonnet 5.6/Opus 5.5/Sonnet 5.5, and the standard 0.1x on every other model above.
 
 **Claude Sonnet 5's $2/$10 per-MTok input/output price is now the standard rate, not introductory pricing.** Per the pricing page's footnote, this rate was "announced at launch as introductory pricing through August 31, 2026, is now the standard price. The previously scheduled increase to $3/$15 per million input/output tokens on September 1, 2026 will not occur."
 
@@ -108,6 +120,7 @@ Moved 2026-11-23: provider facts (endpoints, auth, free tiers, which models each
 - [Anthropic — Models Overview][models-overview]
 - [Anthropic — Claude Fable 5.2 overview][fable52-overview], [Opus 5.5 overview][opus55-overview], [Sonnet 5.5 overview][sonnet55-overview], [Haiku 5.5 overview][haiku55-overview] (read 2026-12-11), [Fable 5.2 migration guide][fable52-migration] and [Model deprecations][deprecations] (read 2026-11-23)
 - [Anthropic — Pricing][models-pricing]
+- [Anthropic — Introducing Claude Opus 5.6 and Sonnet 5.6][opus56-intro], [Claude Opus page][opus-page], [Opus 5.6 overview][opus56-overview] and [Sonnet 5.6 overview][sonnet56-overview] (read 2026-12-24)
 - [Claude Code CHANGELOG.md][changelog] — `v2.1.321` adds `claude-fable-5-2` as the default Fable model
 - [Anthropic — Measuring model capabilities for pacing the frontier (Kaplan, 2026-12-04)][kaplan-loss]; [OpenAI — Introducing GPT-6.3 Astra][astra] (vendor-reported benchmark table, read 2026-12-14)
 - [Anthropic PBC — Form S-1/A (SEC EDGAR, filed 2026-11-10)][s1a] — multi-chip compute approach, fungible compute pool
@@ -120,6 +133,10 @@ Moved 2026-11-23: provider facts (endpoints, auth, free tiers, which models each
 [opus55-overview]: https://platform.claude.com/docs/en/models/opus-5-5/overview
 [sonnet55-overview]: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
 [haiku55-overview]: https://platform.claude.com/docs/en/models/haiku-5-5/overview
+[opus56-overview]: https://platform.claude.com/docs/en/models/opus-5-6/overview
+[sonnet56-overview]: https://platform.claude.com/docs/en/models/sonnet-5-6/overview
+[opus56-intro]: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+[opus-page]: https://www.anthropic.com/claude/opus
 [fable52-migration]: https://platform.claude.com/docs/en/models/fable-5-2/migration-guide
 [deprecations]: https://platform.claude.com/docs/en/about-claude/model-deprecations
 [caching-docs]: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
