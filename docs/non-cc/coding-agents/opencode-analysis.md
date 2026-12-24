@@ -107,7 +107,7 @@ aligned with the emerging cross-editor AGENTS.md standard.
 - **Image input**: drag-and-drop images into the terminal to include visual
   references (design mockups, screenshots) in the prompt.
 - **`/share`**: publishes a session as a shareable link for async team review.
-- **Desktop on Rune (shipped in v2.6.0):** Anomaly, the company behind opencode, builds [Rune][rune], an MIT-licensed native GPU-rendered Rust UI framework. Every Rune app can run headless so an agent can render it to PNG, dump the element tree and drive it with scripted input. [v2.6.0][release-260] (2026-12-17) moved OpenCode Desktop and the embedded Web UI from Electron and SolidJS to Rune, retired the `beta` desktop channel and moved GUI plugins to a plain-JavaScript runtime, so existing GUI plugins need an update. The release notes claim up to 100× faster, "as low as 40 MB CPU / 90 MB GPU in Windows Task Manager" and up to 40% smaller installers; these are vendor figures, not measured here. Rune's own [memory table][rune-mem] (22.2 MB on Intel Iris Xe, 69.6 MB on an RTX 3080 Ti, 9.5 MB CPU-only) measures a bare one-window example, not OpenCode. Rune itself has published no releases (14,394 stars, read 2026-12-24).
+- **Desktop on Rune (shipped in v2.6.0):** Anomaly, the company behind opencode, builds [Rune][rune], an MIT-licensed native GPU-rendered Rust UI framework. Every Rune app can run headless so an agent can render it to PNG, dump the element tree and drive it with scripted input. [v2.6.0][release-260] (2026-12-17) moved OpenCode Desktop and the embedded Web UI from Electron and SolidJS to Rune, retired the `beta` desktop channel and moved GUI plugins to Psychoscript, an experimental zero-build plain-JavaScript plugin runtime, so existing GUI plugins need an update. The release notes claim up to 100× faster, "as low as 40 MB CPU / 90 MB GPU in Windows Task Manager" and up to 40% smaller installers; the memory figures are UI RAM with CPU or GPU rendering and exclude the separate `opencode` server process. These are vendor figures, not measured here. Rune's own [memory table][rune-mem] (default GPU window: 22.2 MB on Intel Iris Xe, 69.6 MB on an RTX 3080 Ti; CPU-only: 9.5 MB and 9.7 MB) measures a minimal one-window example, not OpenCode. Rune itself has published no releases (14,394 stars, read 2026-12-24).
 
 ### Install
 
@@ -140,7 +140,7 @@ ready to trial. Gate full adoption on desktop GA and production mileage reports.
 - [ ] Run `opencode run` in a sample repo to validate headless CI integration.
 - [ ] Benchmark context consumption with the GitHub MCP server enabled (MCP
       docs warn this can exhaust limits).
-- [ ] Track whether a desktop GA is announced — the beta label and channel are gone (v2.6.0) but no GA statement was seen.
+- [ ] Track whether a desktop GA is announced — the beta label is gone (2026-11-26) and v2.6.0 retired the beta channel, but no GA statement was seen.
 - [ ] Evaluate OpenCode Zen/Go managed tiers (Go pricing is public; Zen is unverified).
 - [ ] Verify AGENTS.md compatibility with CC and Copilot CLI harnesses
       (cross-tool portability).
@@ -177,5 +177,5 @@ ready to trial. Gate full adoption on desktop GA and production mileage reports.
 [sst]: https://sst.dev
 [gh-copilot-cli]: ../agents/github-copilot-cli-analysis.md
 [rune]: https://github.com/anomalyco/rune
-[rune-mem]: https://github.com/anomalyco/rune/blob/main/ELECTRON.md#memory-and-startup-footprint
+[rune-mem]: https://github.com/anomalyco/rune/blob/dev/ELECTRON.md#memory-and-startup-footprint
 [oc-permissions]: https://github.com/anomalyco/opencode/blob/v2.5.1/services/site/src/docs/content/permissions.mdx
