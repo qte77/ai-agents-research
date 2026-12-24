@@ -339,7 +339,8 @@ instructions tuned to older, less-instruction-following models — framed as
 "every token earns its place"; "make it short" is not the goal. Anthropic's
 [Unhobbling agent harnesses][unhobbling] post (claude.dev, 2026-12-08, read 2026-12-24)
 pairs it with `/claude-api harness-audit`, which checks the harness code itself for
-anti-patterns; in Claude Code the prompt check runs as `/doctor prompt-audit`.
+anti-patterns. Both run in a Claude Code session; `/doctor prompt-audit` audits Claude
+Code's own instructions (CLAUDE.md, skills) rather than a custom harness.
 
 **`anthropics/skills` — layout and licensing (checked 2026-11-09).** The repo has
 19 skill folders under `skills/`. Its `.claude-plugin/marketplace.json`

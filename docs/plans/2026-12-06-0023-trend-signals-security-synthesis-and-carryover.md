@@ -3,7 +3,7 @@ title: Trend signals, security landscape synthesis and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-06
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 Tracking issue: #1071 (kept from plan 0022). Successor to
