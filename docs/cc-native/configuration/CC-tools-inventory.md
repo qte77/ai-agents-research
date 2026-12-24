@@ -2,7 +2,7 @@
 title: CC Tools Inventory
 purpose: Point-in-time snapshot of all CC built-in tools, slash commands, and configuration surfaces with permission requirements and categories.
 created: 2026-03-27
-updated: 2026-12-19
+updated: 2026-12-24
 status: adopt
 ---
 
@@ -146,7 +146,7 @@ Commands extracted via `grep -oP` from CLI binary. **Documented** commands are l
 
 | Command | Purpose | Source |
 |---|---|---|
-| `/advisor` | Set or clear the advisor model (`/advisor off`) that the advisor tool — a server-executed API tool — consults mid-task; 2.1.353 can show a deprecation notice that no Anthropic page states yet; see [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) | [advisor-cc][advisor-cc] |
+| `/advisor` | Set or clear the advisor model (`/advisor off`) that the advisor tool — a server-executed API tool — consults mid-task; it turns off in Claude Code on January 5, 2027, per the [Claude changelog][advisor-off] (read 2026-12-24); see [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) | [advisor-cc][advisor-cc] |
 | `/autofix-pr [prompt]` | Start a cloud session that watches the current branch's pull request and pushes fixes for failed checks and review comments; needs `gh`. See [Auto-fix](../ci-remote/CC-github-actions-analysis.md#auto-fix-a-cloud-session-that-watches-one-pull-request) | [commands][commands] (read 2026-12-18) |
 | `/clear` | Clear conversation | [cli-ref][cli-ref] |
 | `/code-review` | Review the current diff, a PR, a branch, or a path for correctness bugs; `ultra` escalates to a cloud multi-agent review. Alias: `/review`. Formerly named `/simplify` before v2.1.147. See [details below](#code-review-review-simplify-and-ultrareview) | [commands][commands], [code-review-local][code-review-local] |
@@ -375,6 +375,7 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
 | [Cloudflare Code Mode post][cf-code-mode] | Disambiguation: a different, third-party mechanism (2025-09-26, read 2026-11-18) |
 
 [advisor-cc]: https://code.claude.com/docs/en/advisor
+[advisor-off]: https://claude.com/changelog/claude-code-advisor-turns-off-by-default
 [tools-ref]: https://code.claude.com/docs/en/tools-reference
 [tools-q]: https://code.claude.com/docs/en/tools-reference#question-auto-continue-timeout
 [settings-q]: https://code.claude.com/docs/en/settings-reference#askuserquestiontimeout
