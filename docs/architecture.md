@@ -82,11 +82,13 @@ Four of the scheduled workflows are content monitors: they poll external sources
 | Monitor | Source | Output | Schedule |
 |---|---|---|---|
 | CC status monitor | Anthropic status page | `triage/status-monitor/` | Monday 09:00 UTC |
-| CC changelog + native sources | CC release notes + GH issues/discussions + Anthropic blog | `triage/cc-changelog/` | Monday 09:00 UTC |
+| CC changelog + native sources | CC release notes + GH issues/discussions + Anthropic blog + Claude changelog RSS | `triage/cc-changelog/` | Monday 09:00 UTC |
 | Community monitor | GitHub awesome-lists | `triage/community/` | Monday 10:00 UTC |
 | ArXiv paper eval | `qte77/gha-rxiv-feed-action` CSVs → decision-model relevance gate (Clef via `decide()`), chat-LLM fallback for uncertain papers | `triage/rxiv/` | Tuesday 09:00 UTC |
 
 A content source whose fetch fails is listed as skipped, with the reason, in the report, the triage PR and the run summary (#811). A run in which no source returns any entries exits 2 and fails the job instead of opening an empty triage PR (#916).
+
+The Claude changelog feed holds only its latest 50 items, so the native-sources monitor reports each item once by fingerprint and skips the keyword coverage check, which every short changelog title passed when tested (N438). A source whose previously seen entries have all left the listing gets a warning in the report that entries may have been missed, and the warning alone opens the triage PR.
 
 Each monitor commits its state-fingerprint file in `.github/state/` alongside the triage PR for content-stable dedup across runs. The rxiv eval skips PR creation when the assembled report fingerprint matches the prior emission for the same `(server, year, week)` key. The CC changelog monitor's trigger uses `releases.atom` entry ids as its dedup ledger for feed-covered versions, falling back to the scan-doc version cutoff for any version the feed doesn't cover (a gap, or the feed being unavailable entirely) — `CHANGELOG.md` stays the sole content source either way (#410). It also records which version the `latest` and `stable` release channels serve, as one line in its report and step summary; that line never triggers a PR (plan 0023 row N298).
 
