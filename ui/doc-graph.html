@@ -46,6 +46,7 @@
     #tl-window { font: inherit; font-size: 0.75rem; margin-bottom: 4px; }
     #info p { margin: 0 0 var(--unit); }
     #hubs label, #filing label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 2px 0; }
+    #filing .why { margin: 0 0 6px 22px; font-size: 0.75rem; }
     #hubs .all { font-weight: 600; color: var(--text); }
     #hubs label .sw { flex: none; }
     #hubs[data-mode]:not([data-mode="topic"]) .sw { visibility: hidden; }
@@ -150,7 +151,7 @@
       var REPO = "https://github.com/qte77/ai-agents-research/blob/main/";
       var HUB_INDEX = "docs/_topics/README.md";
       // A doc in no hub is split the way check_coverage splits it (plan 0015 N4).
-      // Third field: the hover text saying why a doc lands there (lib/doc_coverage.py rules).
+      // Third field: the caption under the checkbox saying why a doc lands there (lib/doc_coverage.py rules).
       var FILING = [
         ["unfiled", "Unfiled", "Content docs in no topic hub and not exempt. make check_coverage " +
           "counts these against its ratchet; a hub row or an owner-approved exemption removes one."],
@@ -324,7 +325,10 @@
         hubs.forEach(function (h) { checked[h.id] = true; boxes.push(box(h.id, hubLabel(h), "", "", true, panel, topicColour[h.id])); });
         FILING.forEach(function (f) {
           checked[f[0]] = false; // docs in no hub start hidden; tick to show them
-          boxes.push(box(f[0], f[1] + " (" + (count[f[0]] || 0) + ")", "", f[2], false, filingPanel));
+          boxes.push(box(f[0], f[1] + " (" + (count[f[0]] || 0) + ")", "", "", false, filingPanel));
+          var why = el("p", f[2]);
+          why.className = "why";
+          filingPanel.appendChild(why);
         });
 
         // Facet chips (status, doc type, platform): OR within a group, AND across groups and with
