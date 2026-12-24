@@ -1,7 +1,7 @@
 ---
 title: Claude Science Analysis
 source: https://claude.com/docs/claude-science/overview
-purpose: Record what Anthropic's Claude Science is (a desktop workbench until December 2026, now a beta inside Claude), how it runs analyses, and how its provenance and reviewer features relate to Claude Code and Cowork.
+purpose: Record what Anthropic's Claude Science is (desktop app until 2026-12, now a beta in Claude), how it runs analyses, and how its provenance and reviewer relate to Claude Code.
 created: 2026-10-03
 updated: 2026-12-24
 status: assess
