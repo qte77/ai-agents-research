@@ -105,5 +105,64 @@ class GraphQLNavigationTests(unittest.TestCase):
         self.assertEqual(ns.discussion_page(None), ([], {}))
 
 
+class CollectPagesSinceTests(unittest.TestCase):
+    """Follow `next` links until a page reaches items created before the cutoff."""
+
+    CUTOFF = "2026-12-17T09:00:00Z"
+
+    @staticmethod
+    def fetcher(pages):
+        """Fake page fetcher over a list of item lists; records the URLs it is asked for."""
+        calls = []
+
+        def fetch(url):
+            calls.append(url)
+            i = int(url)
+            nxt = str(i + 1) if i + 1 < len(pages) else None
+            return pages[i], nxt
+        return fetch, calls
+
+    def test_stops_at_first_page_reaching_the_cutoff(self):
+        pages = [
+            [{"created_at": "2026-12-25T00:00:00Z"}, {"created_at": "2026-12-20T00:00:00Z"}],
+            [{"created_at": "2026-12-18T00:00:00Z"}, {"created_at": "2026-12-16T00:00:00Z"}],
+            [{"created_at": "2026-12-10T00:00:00Z"}],
+        ]
+        fetch, calls = self.fetcher(pages)
+        got, truncated = ns.collect_pages_since(fetch, "0", self.CUTOFF, max_pages=20)
+        self.assertEqual(got, pages[:2])
+        self.assertEqual(calls, ["0", "1"])
+        self.assertFalse(truncated)
+
+    def test_stops_when_no_next_link(self):
+        pages = [[{"created_at": "2026-12-25T00:00:00Z"}]]
+        fetch, _ = self.fetcher(pages)
+        got, truncated = ns.collect_pages_since(fetch, "0", self.CUTOFF, max_pages=20)
+        self.assertEqual(got, pages)
+        self.assertFalse(truncated)
+
+    def test_reports_truncation_when_page_cap_runs_out_inside_the_window(self):
+        pages = [[{"created_at": "2026-12-25T00:00:00Z"}]] * 5
+        fetch, calls = self.fetcher(pages)
+        got, truncated = ns.collect_pages_since(fetch, "0", self.CUTOFF, max_pages=2)
+        self.assertEqual(len(got), 2)
+        self.assertEqual(calls, ["0", "1"])
+        self.assertTrue(truncated)
+
+    def test_cap_reached_exactly_at_last_page_is_not_truncation(self):
+        pages = [[{"created_at": "2026-12-25T00:00:00Z"}]] * 2
+        fetch, _ = self.fetcher(pages)
+        _, truncated = ns.collect_pages_since(fetch, "0", self.CUTOFF, max_pages=2)
+        self.assertFalse(truncated)
+
+    def test_empty_page_ends_collection(self):
+        pages = [[], [{"created_at": "2026-12-25T00:00:00Z"}]]
+        fetch, calls = self.fetcher(pages)
+        got, truncated = ns.collect_pages_since(fetch, "0", self.CUTOFF, max_pages=20)
+        self.assertEqual(got, [[]])
+        self.assertEqual(calls, ["0"])
+        self.assertFalse(truncated)
+
+
 if __name__ == "__main__":
     unittest.main()
