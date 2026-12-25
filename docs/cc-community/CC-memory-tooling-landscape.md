@@ -328,7 +328,7 @@ Rust tool that indexes past coding-agent sessions, sub-agent transcripts include
 
 ### Architecture
 
-- Retrieval: hybrid vector and BM25 keyword search, then a cross-encoder reranks the pool, with pinned local embedding and reranking models ([recall docs][funes-recall])
+- Retrieval: hybrid vector and BM25 keyword search, then a cross-encoder reranks the pool ([recall docs][funes-recall]); the embedding and reranking models are pinned and run locally ([README][funes])
 - Read-only tools (`recall`, `get`, `sessions`, `sketch`, `scan`, `status`) served by `funes mcp`, a Model Context Protocol (MCP) server ([add docs][funes-add])
 - A memory can be published to a Hugging Face dataset repository and recalled from another machine or by a teammate ([push docs][funes-push])
 
@@ -342,14 +342,14 @@ Rust tool that indexes past coding-agent sessions, sub-agent transcripts include
 - Repositories funes creates are private; an existing repository keeps its visibility ([add docs][funes-add])
 - The remote is append-only and a published session cannot be retracted by funes. For a leaked credential the security policy says to rotate it, delete the dataset repository and push a scrubbed memory again
 - Recalled passages enter the agent's context, so a cloud model sees them, and the security policy treats a memory published by someone else as untrusted input (prompt injection)
-- Requests to the Hub carry the funes version, OS and a random install id, also counting local-only installs; `DO_NOT_TRACK=1` or `FUNES_NO_TELEMETRY=1` drops the id and OS ([README][funes]). The hook script also adds the agent name and Claude Code version
-- The integration runs as your user with access to your session history. `funes add` and `funes update` bring it to the newest release. The installer is a piped shell script, and its docs note that the checksum does not prove where the binary comes from ([installation docs][funes-install])
+- Requests to the Hub carry the funes version, OS and a random install id, also counting local-only installs; `DO_NOT_TRACK=1` or `FUNES_NO_TELEMETRY=1` drops the id and OS ([README][funes]). The hook script also adds the agent name and Claude Code version, and does not check those two variables first (whether the binary strips the tags was not checked)
+- The hooks read your session transcripts with your user's access (our reading of the hook design; the docs do not say it). `funes add` and `funes update` bring it to the newest release. The installer is a piped shell script, and its docs note that the checksum does not prove where the binary comes from ([installation docs][funes-install])
 
 ### Adoption Considerations
 
 **Strengths**: Verbatim passages with session and turn provenance; no LLM cost at ingest; one memory across agents; local by default, with sharing as an explicit binding.
 
-**Risks**: Overlaps with CC's built-in memory and the other stores in this doc. No write-time supersession, so the reader has to judge which of two conflicting passages is current. No recall-quality number in the README or `benchmark/README.md`, which point to scores kept on Hugging Face (not opened).
+**Risks**: Overlaps with CC's built-in memory and the other stores in this doc. No write-time supersession, so the reader has to judge which of two conflicting passages is current. No recall-quality number in the README or `benchmark/README.md`; the latter points to scores kept on Hugging Face (not opened).
 
 Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md) — CC's native memory for comparison
 
