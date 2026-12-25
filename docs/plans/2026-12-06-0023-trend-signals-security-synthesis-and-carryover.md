@@ -223,7 +223,7 @@ or on data; their defaults are in
 | N388 | `docs/non-cc/infrastructure/llm-routers-gateways-landscape.md` | Prosus article, Revolut talk page | Shipped |
 | N389 | `docs/non-cc/frameworks/agent-frameworks-infrastructure-landscape.md` | <https://arxiv.org/abs/2612.04473> | Shipped |
 | N390 | `docs/sdlc-lcm/software-factory-landscape.md` | Bending Spoons Q3 2026 results release | Checked, no change |
-| N391 | `docs/sdlc-lcm/software-factory-landscape.md` | <https://www.uber.com/us/en/blog/efficient-software-factory/> | Shipped |
+| N391 | `docs/sdlc-lcm/software-factory-landscape.md` | <https://www.uber.com/us/en/blog/efficient-software-factory/> (capture 2026-12-25: <https://web.archive.org/web/20261225175007/https://www.uber.com/us/en/blog/efficient-software-factory/>) | Shipped |
 | N392 | `docs/cc-native/plugins-ecosystem/CC-business-api-integrations.md`, `docs/non-cc/coding-agents/antigravity-analysis.md`, `docs/non-cc/frameworks/agent-skill-evolution-research-landscape.md` | HCSEC-2026-64 bulletin, Antigravity docs, arXiv 2612.08318 HTML | Shipped |
 | N393 | `docs/non-cc/agents/microsoft-agent-stack-analysis.md` | <https://www.microsoft.com/en-us/windows-365/agents>, <https://www.microsoft.com/en-us/windows-365/agents/compare-plans-pricing> | Shipped |
 | N394 | `docs/non-cc/agents/always-on-teammate-agents-landscape.md` (new; Hermes section moved) | <https://docs.openclaw.ai/start/why-openclaw>, <https://grok.com/product/bot>, <https://openai.com/index/introducing-dots/>, <https://claude.com/product/claude-duet> and the repos in the doc | Shipped |
