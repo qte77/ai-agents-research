@@ -3,7 +3,7 @@ title: opencode Analysis
 source: https://github.com/anomalyco/opencode
 purpose: Analysis of opencode as a provider-agnostic, open-source terminal coding agent with TUI, desktop, and headless modes.
 created: 2026-06-16
-updated: 2026-12-24
+updated: 2026-12-25
 status: trial
 ---
 
@@ -108,6 +108,7 @@ aligned with the emerging cross-editor AGENTS.md standard.
   references (design mockups, screenshots) in the prompt.
 - **`/share`**: publishes a session as a shareable link for async team review.
 - **Desktop on Rune (shipped in v2.6.0):** Anomaly, the company behind opencode, builds [Rune][rune], an MIT-licensed native GPU-rendered Rust UI framework. Every Rune app can run headless so an agent can render it to PNG, dump the element tree and drive it with scripted input. [v2.6.0][release-260] (2026-12-17) moved OpenCode Desktop and the embedded Web UI from Electron and SolidJS to Rune, retired the `beta` desktop channel and moved GUI plugins to Psychoscript, an experimental zero-build plain-JavaScript plugin runtime, so existing GUI plugins need an update. The release notes claim up to 100× faster, "as low as 40 MB CPU / 90 MB GPU in Windows Task Manager" and up to 40% smaller installers; the memory figures are UI RAM with CPU or GPU rendering and exclude the separate `opencode` server process. These are vendor figures, not measured here. Rune's own [memory table][rune-mem] (default GPU window: 22.2 MB on Intel Iris Xe, 69.6 MB on an RTX 3080 Ti; CPU-only: 9.5 MB and 9.7 MB) measures a minimal one-window example, not OpenCode. Rune itself has published no releases (14,394 stars, read 2026-12-24).
+- **Blood (related project):** Anomaly also publishes Blood, an MIT-licensed systems language in early pre-alpha (release v0.0.23 on 2026-12-25, read 2026-12-25); see the [engineering disciplines landscape](../../sdlc-lcm/agentic-engineering-disciplines-landscape.md) beside Rattle.
 
 ### Install
 

@@ -2,7 +2,7 @@
 title: AI Trend Signals Landscape
 purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive, a publisher feed trial and agent hackathons; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-22
+updated: 2026-12-25
 status: assess
 ---
 
@@ -266,6 +266,13 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 - Record the read date and, for markets, the settlement source and rule next to every figure.
 - Compare like with like: a price change over weeks on the same contract, or the same RFS theme across
   seasons, rather than one reading.
+- A personal news digest can collect leads but is not a signal of its own. [Horizon][horizon-repo] (MIT,
+  17,819 stars, release v2.0.0 on 2026-12-24; `gh api` and README read 2026-12-25) gathers Hacker News,
+  RSS, Reddit, Telegram, X, GitHub events and releases and news searches, has a language model score each
+  item against a 0–10 rubric the user can define in profiles, and publishes a daily briefing as Markdown, a GitHub Pages site,
+  email or webhooks; it supports several model providers, including local models through Ollama, and
+  exposes its stages over MCP. Its ranking is a rubric applied by a model, so treat what it
+  surfaces as leads to check against the signals above.
 
 ## Sources
 
@@ -288,6 +295,7 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 | [How Claude's text watermark works][claude-watermark-news] | Vendor announcement (2026-08-14) | 2026-12-20 |
 | AI Agents Berlin: [27 November recap][aib-nov], [x402 recap][aib-x402], [season page][aib-season] | Organiser (first-party) | 2026-12-22 |
 | [AI Agents Summit 2026 hackathon][ais-hack] | Organiser (first-party) | 2026-12-22 |
+| [Thysrael/Horizon][horizon-repo] | Project repository: README, LICENSE, releases (first-party) | 2026-12-25 |
 | [AI Nights Hamburg event page][ainights-hh] | Organiser (first-party) | 2026-12-22 |
 | AI Agents Berlin challenge briefs, 27 November: [Norma][brief-norma], [Affinidi][brief-affinidi], [Stackgini][brief-stackgini], [idealo][brief-idealo] | Organiser (first-party, PDF) | 2026-12-22 |
 
@@ -311,6 +319,7 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 [gh-aup]: https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies
 [findarepo]: https://findarepo.com/categories/ai-agents/
 [findarepo-method]: https://findarepo.com/about/methodology/
+[horizon-repo]: https://github.com/Thysrael/Horizon
 [gharchive]: https://www.gharchive.org/
 [gharchive-repo]: https://github.com/igrigorik/gharchive.org
 [oreilly-radar-feed]: https://www.oreilly.com/radar/feed/
