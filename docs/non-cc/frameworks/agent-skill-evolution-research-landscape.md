@@ -259,7 +259,7 @@ SkillNet builds, rates and links skills (`SKILL.md` folders). Per the README (re
 the SDK and CLI search a public catalog, download and create skills, rate them on safety, completeness,
 executability, maintainability and cost awareness, then index a local library and recommend skills for a task. Its
 evaluation command reviews instructions and files without running the scripts. It offers Claude Code as a host for its
-own skill and as one routing backend (`[graph,claude]`), beside Codex and DeepSeek Harness. The public search
+own skill, and a `claude` routing extra (`[graph,claude]`) beside `codex` and `dsh` (DeepSeek Harness). The public search
 endpoint the README documents is plain HTTP, so send it nothing private.
 
 Catalog size depends on the source and date: the [v1 abstract][skillnet-v1] says over 200,000 skills, the v3 abstract over
@@ -267,9 +267,9 @@ Catalog size depends on the source and date: the [v1 abstract][skillnet-v1] says
 deduplication; all read 2026-12-25). Do not quote one without its source.
 
 Per the v3 abstract (the authors' own, not replicated by us): on ALFWorld, WebShop and ScienceWorld, agents using
-SkillNet averaged 40% higher rewards and 30% fewer steps than the ReAct baseline (read 2026-12-25). The README says
-each environment used its own skill collection distilled from expert trajectories, so this measures reuse of prepared
-skills, not of the public catalog. The paper's limitations section names incomplete coverage, many skills without
+SkillNet averaged 40% higher rewards and 30% fewer steps (read 2026-12-25); the README's chart compares against
+ReAct. The README says each environment used its own skill collection distilled from expert trajectories, so, in our
+reading, this measures reuse of prepared skills, not of the public catalog. The paper's limitations section names incomplete coverage, many skills without
 rigorous assessment (its safety rating cannot fully stop poisoned skills) and no end-to-end pipeline from a
 requirement to a working agent (HTML version, partly read, 2026-12-25).
 
