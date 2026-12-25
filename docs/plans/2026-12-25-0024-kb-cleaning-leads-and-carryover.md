@@ -17,7 +17,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
-- **Order:** N458; N461, then N459 and N462 by topic; N451 once its link answers again, then N452 and N455;
+- **Order:** N458; N461, then N459 and N462 by topic; N451 once `lex.lab.i.ai.gov.uk` answers again (connection reset on 2026-12-25), then N452 and N455;
   N457; the other agent rows; N460 and N225 on their dates.
 - **Rules:** one PR per topic, the owner's merge OK for each PR, and the merge pinned to the reviewed head commit.
 
@@ -29,7 +29,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 | 13-A5 | `.github/workflows/issue-triage.yaml` | `qte77/gha-issue-triage` | Once about 50 shadowed issues carry the shadow section, sweep `hi` against the labels |
 | 13-O5 | None | The Codespace's devcontainer secrets | Owner rebuilds the Codespace |
 
-Other carried rows name their files in the Item column.
+Other carried rows have no source-map line.
 
 ## Remaining work
 
@@ -65,7 +65,7 @@ Other carried rows name their files in the Item column.
 | 13-A5 | Labels from `decide()` in issue triage at a measured threshold. Recount 2026-12-07: 7 issues carry the bot's shadow section (5 in this repo, 2 in `qte77/gha-issue-triage`); the 2026-12-05 figure of 13 was a search count that also matched PRs that only mention the heading | data | About 50 shadowed issues carry the shadow section; `hi` swept against the labels the existing triage set, and decided |
 | 13-O5 | Stale `GH_TOKEN` from an expired secret mapping in the Codespace environment; the full fix is a container rebuild. `GITHUB_TOKEN` stays: the commit signer uses it | owner (deferred 2026-11-22, again 2026-12-02 and 2026-12-05) | Owner has rebuilt the Codespace |
 | N457 | `make audit`: a report-only KB audit script (stdlib, built test-first) (owner, 2026-12-23, "Audit script only") | agent, around 2026-12-29 | The target and its tests are merged; it reports and changes nothing |
-| N458 | KB facts (owner, 2026-12-25): GitHub Enterprise Cloud trial, data residency and managed users in `github-platform-capabilities-analysis.md`; the holiday usage promotion in `CC-session-cost-analysis.md`; claude-for-legal dates in `CC-office-document-skills.md`. Facts only: no sign-up and no trial | agent | Each fact is checked at its first-party page and merged |
+| N458 | KB facts (owner, 2026-12-25): GitHub Enterprise Cloud trial, data residency and managed users in `github-platform-capabilities-analysis.md`; facts the holiday usage promotion section of `CC-session-cost-analysis.md` still lacks (eligibility, plan switches, reset and expiry, guest pass); claude-for-legal dates in `CC-office-document-skills.md`. Facts only: no sign-up and no trial | agent | Each fact is checked at its first-party page and merged |
 | N459 | Leads from the inbox_2 screenshots of 2026-12-23 and 2026-12-25 (owner, 2026-12-25): one PR per topic, a reason for each lead left out | agent | Every lead is placed in the KB or closed with a reason |
 | N460 | Deprecation rechecks due 2027-01-04 to 2027-01-08 | dated | Each recheck is done and the doc updated |
 | N461 | Agent memory leads (owner, 2026-12-25): `huggingface/funes` and arXiv 2612.37536 (MemoraX), placed in the existing agent memory coverage | agent | Both are checked at source and placed, or closed with a reason |
