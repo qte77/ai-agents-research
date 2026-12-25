@@ -130,6 +130,6 @@ def collect_pages_since(
             return pages, True
         items, url = fetch_page(url)
         pages.append(items)
-        if not items or min(i.get("created_at", "") for i in items) < cutoff:
+        if not items or min(i.get("created_at") or "" for i in items) < cutoff:
             break
     return pages, False

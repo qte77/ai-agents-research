@@ -141,6 +141,24 @@ class CollectPagesSinceTests(unittest.TestCase):
         self.assertEqual(got, pages)
         self.assertFalse(truncated)
 
+    def test_item_exactly_at_cutoff_keeps_paging(self):
+        pages = [
+            [{"created_at": "2026-12-25T00:00:00Z"}, {"created_at": "2026-12-17T09:00:00Z"}],
+            [{"created_at": "2026-12-10T00:00:00Z"}],
+        ]
+        fetch, calls = self.fetcher(pages)
+        got, _ = ns.collect_pages_since(fetch, "0", self.CUTOFF, max_pages=20)
+        self.assertEqual(got, pages)
+        self.assertEqual(calls, ["0", "1"])
+
+    def test_missing_or_null_created_at_stops_without_error(self):
+        for item in ({}, {"created_at": None}):
+            pages = [[{"created_at": "2026-12-25T00:00:00Z"}, item], [{"created_at": "2026-12-24T00:00:00Z"}]]
+            fetch, calls = self.fetcher(pages)
+            got, truncated = ns.collect_pages_since(fetch, "0", self.CUTOFF, max_pages=20)
+            self.assertEqual(calls, ["0"])
+            self.assertFalse(truncated)
+
     def test_reports_truncation_when_page_cap_runs_out_inside_the_window(self):
         pages = [[{"created_at": "2026-12-25T00:00:00Z"}]] * 5
         fetch, calls = self.fetcher(pages)
