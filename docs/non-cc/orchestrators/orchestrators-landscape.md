@@ -233,7 +233,8 @@ What follows is evidence from papers and the corpus, with each source's own scop
     scored 55.5%).
   - *Where more agents helped.* Apart from that pair, significant MAS wins over the best SAS came on the older or weaker
     Sonnet 4.6 and Qwen3-235B. In document search at four times the base budget, the communicating MAS led a single
-    continuing agent by 15.8 points on Qwen3-235B, 5.4 on Sonnet 4.6, 1.6 on Sonnet 5 and -0.3 on Gemini 3.8 Flash. On
+    continuing agent by 15.8 points on Qwen3-235B, 5.4 on Sonnet 4.6, 1.6 on Sonnet 5 and -0.3 on Gemini 3.8 Flash (the
+    last two intervals include zero). On
     Sonnet 5 and Gemini 3.8 Flash at two and four times the budget it cost 1.2 to 1.6 times as much, with
     90th-percentile latency 0.68 to 0.88 times the single agent's.
   - *Claude Code.* On SWE-bench Lite, Claude Code CLI v2.1.299 with Sonnet 5 and subagent tools enabled matched a single
