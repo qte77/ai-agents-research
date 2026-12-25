@@ -3,7 +3,7 @@ title: CC Code-Analysis Tooling Landscape
 purpose: Code-understanding tools that integrate with Claude Code (knowledge graphs, semantic LSP, structural search, repo packers) and cross-harness evidence on grep vs. semantic search.
 status: research
 created: 2026-06-14
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 Code-analysis and code-context tools for Claude Code: knowledge-graph builders, live-LSP semantic toolkits, structural search/rewrite, and one-shot repository packers. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). They split along **precompute-a-graph** (Graphify, AxiomCode Graph, Graphicle, Code-Review-Graph, codebase-memory-mcp) vs. **live-LSP** (Serena) vs. **on-demand structural search** (ast-grep MCP) vs. **trigram-indexed text search** (tgrep) vs. **local hybrid lexical+semantic search** (zg, XERJ) vs. **embedded semantic search** (cocoindex-code) vs. **one-shot export** (Repomix, code2prompt).
@@ -145,7 +145,8 @@ Cross-ref: [repo-to-docs-tools-landscape.md](../non-cc/knowledge-management/repo
 
 **Cross-repo review**: [docs.qodo.ai governance][qodo-crr]
 
-A code-review platform whose cross-repo review feature is relevant here. Its two open repos (`open-aware`, `agents`) are under [Not included](#not-included).
+A code-review platform, formerly CodiumAI (the Qodo name was announced on 2024-09-30 in a [rename post][qodo-rename] whose footer still names CodiumAI Inc.,
+read 2026-12-25), whose cross-repo review feature is relevant here. Its two open repos (`open-aware`, `agents`) are under [Not included](#not-included).
 
 | Feature | What it is |
 |---|---|
@@ -576,6 +577,7 @@ before native reads"). Aider's repo map and LSP tools were not tested. Code:
 [repomix]: https://github.com/yamadashy/repomix
 [code2prompt]: https://github.com/mufeedvh/code2prompt
 [qodo-crr]: https://docs.qodo.ai/governance/cross-repo-code-review
+[qodo-rename]: https://www.qodo.ai/blog/introducing-qodo-a-new-name-the-same-commitment-to-quality/
 [tgrep]: https://github.com/microsoft/tgrep
 [zvec-grep]: https://github.com/zvec-ai/zvec-grep
 [zvec]: https://github.com/alibaba/zvec
