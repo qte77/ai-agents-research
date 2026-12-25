@@ -65,7 +65,7 @@ Anthropic's per-model minimums verified against the [prompt-caching docs][anthro
 
 - **FP8 KV cache** ([vLLM][vllm-fp8] · [TensorRT-LLM][trtllm-quant]) — 8-bit K/V, hardware-native on
   Hopper/Ada+. **Shipped** production knob. TensorRT-LLM also lists an NVFP4 KV cache for Blackwell (sm100/103) and,
-  with restrictions, Rubin (sm107); it needs offline quantization with NVIDIA Model Optimizer first
+  with restrictions, Rubin (sm107), for selected models (LLaMA-v2, LLaMA 3, Qwen-3, DeepSeek-R1); it needs offline quantization with NVIDIA Model Optimizer first
   ([docs][trtllm-quantdoc], read 2026-12-25).
 - **KIVI** ([arXiv 2402.02750][kivi]), **KVQuant** ([arXiv 2401.18079][kvquant]) — tuning-free 2-bit /
   outlier-aware low-bit for long context. **Research** (not mainline defaults). KVQuant is cited as a
@@ -81,8 +81,8 @@ Anthropic's per-model minimums verified against the [prompt-caching docs][anthro
 
 #### Quantization formats and where they run
 
-Names that travel together but are different kinds of thing: a file container, calibration methods, number formats and
-a kernel. Most concern model weights (and activations), not the KV cache. Each cell comes from that project's own
+Names that travel together but are different kinds of thing: a file container, quantization types, methods, number
+formats, quantizers and a kernel. Most concern model weights (and activations), not the KV cache. Each cell comes from that project's own
 README, docs or paper (read 2026-12-25); an unlisted runtime was not checked, not ruled out. GPTQ and SmoothQuant have
 paper rows in [Which bottleneck each paper removes](#which-bottleneck-each-paper-removes).
 
@@ -94,11 +94,11 @@ paper rows in [Which bottleneck each paper removes](#which-bottleneck-each-paper
 | [AWQ][awq] (Activation-aware Weight Quantization) | Weight-only method | Uses activation statistics to find the most important weight channels and scales them before low-bit quantization | vLLM ([docs][vllm-quant]), SGLang ([docs][sglang-quant]), TensorRT-LLM ([docs][trtllm-quantdoc]) |
 | GPTQ | Weight-only method | See the paper row linked above | vLLM, SGLang (`gptq_marlin` on NVIDIA), TensorRT-LLM (same three docs) |
 | FP8 | Number format | 8-bit floating point in E4M3 and E5M2 encodings ([paper][fp8-paper]) | vLLM, SGLang, TensorRT-LLM (same three docs) |
-| MXFP4 | Number format | [Open Compute Project (OCP) Microscaling (MX)][ocp-mx] 1.0: 4-bit floating-point (FP4) elements in E2M1 form (2 exponent bits, 1 mantissa bit) sharing one power-of-two E8M0 scale per block of 32 | vLLM, SGLang, TensorRT-LLM (Blackwell) (same three docs); a `mx.quantize` mode in [MLX][mlx-quantize] |
-| NVFP4 | Number format (NVIDIA) | E2M1 elements with an E4M3 scale per 16 values and an FP32 scale per tensor, about 4.5 bits per value ([NVIDIA][nvfp4]) | TensorRT-LLM (Blackwell); SGLang (`modelopt_fp4`); vLLM (compressed-tensors checkpoints); a `mx.quantize` mode |
+| MXFP4 | Number format | [Open Compute Project (OCP) Microscaling (MX)][ocp-mx] 1.0: 4-bit floating-point (FP4) elements in E2M1 form (2 exponent bits, 1 mantissa bit) sharing one power-of-two E8M0 scale per block of 32 | vLLM, SGLang, TensorRT-LLM on Blackwell and Rubin (same three docs); a `mx.quantize` mode in [MLX][mlx-quantize] |
+| NVFP4 | Number format (NVIDIA) | E2M1 elements with an E4M3 scale per 16 values and an FP32 scale per tensor, about 4.5 bits per value ([NVIDIA][nvfp4]) | TensorRT-LLM on Blackwell and Rubin; SGLang (`modelopt_fp4`); vLLM (compressed-tensors and [ModelOpt][vllm-modelopt] checkpoints) (same three docs); a `mx.quantize` mode in [MLX][mlx-quantize] |
 | MLX quantization | Framework quantizer | `mx.quantize` has an affine mode (1 to 6 and 8 bits) besides `mxfp4`, `mxfp8` and `nvfp4` ([docs][mlx-quantize]) | MLX; [mlx-lm][mlx-lm] converts and quantizes models on Apple silicon |
-| EXL3 | Format of one library | ExLlamaV3's weight format, based on QTIP ([README][exllamav3]) | ExLlamaV3 on NVIDIA (CUDA) and AMD (ROCm) GPUs |
-| Marlin | Kernel, not a format | FP16 x INT4 matrix-multiply kernel; the original repository targets Ampere and Ada and is not yet tuned for Hopper ([README][marlin]) | vLLM and SGLang use Marlin kernels for GPTQ and AWQ, among others (same docs) |
+| EXL3 | Format of one library | ExLlamaV3's weight format, based on QTIP ([README][exllamav3]) | ExLlamaV3 on NVIDIA (CUDA) and AMD RDNA (ROCm) GPUs; AMD CDNA (Instinct) is not supported |
+| Marlin | Kernel, not a format | FP16 x INT4 matrix-multiply kernel; the original repository targets Ampere and Ada and is not yet tuned for Hopper ([README][marlin]) | vLLM ([docs][vllm-quant]) and SGLang ([docs][sglang-quant]) use Marlin kernels for GPTQ and AWQ, among others |
 
 ### Eviction / sparsity (mostly research)
 
@@ -329,7 +329,7 @@ compute side (inferred here). Check it against your own model, precision and har
 | [SGLang / RadixAttention][sglang] · [docs][radix] | Radix-tree prefix reuse + HiCache |
 | [FP8 KV (vLLM)][vllm-fp8] · [TensorRT-LLM][trtllm-quant] · [KIVI][kivi] · [KVQuant][kvquant] ([repo][kvquant-repo], last push 2024-08) · [UltraQuant][ultraquant] | Quantization |
 | [GGUF][gguf] · [llama-quantize][llamacpp-quantize] · [llama-imatrix][llamacpp-imatrix] · [Ollama import][ollama-import] · [MLX quantize][mlx-quantize] · [mlx-lm][mlx-lm] · [ExLlamaV3][exllamav3] · [Marlin][marlin] | Quantization formats and tools (READMEs and docs, read 2026-12-25) |
-| [vLLM][vllm-quant] ([GGUF][vllm-gguf]) · [SGLang][sglang-quant] · [TensorRT-LLM][trtllm-quantdoc] | Runtime support for quantization formats (docs, read 2026-12-25) |
+| [vLLM][vllm-quant] ([GGUF][vllm-gguf] · [ModelOpt][vllm-modelopt]) · [SGLang][sglang-quant] · [TensorRT-LLM][trtllm-quantdoc] | Runtime support for quantization formats (docs, read 2026-12-25) |
 | [AWQ][awq] · [FP8][fp8-paper] · [OCP MX 1.0][ocp-mx] · [NVIDIA on NVFP4][nvfp4] | Method and format definitions (paper abstracts, spec, vendor blog; read 2026-12-25) |
 | [H2O][h2o] ([repo][h2o-repo], last push 2024-08) · [StreamingLLM][streamingllm] · [SnapKV][snapkv] · [Scissorhands][scissorhands] · [AKV][akv] ([repo][akv-repo]) | Eviction/sparsity; agent-controlled KV drop |
 | [MQA][mqa] · [GQA][gqa] · [MLA][mla] · [CLA][cla] | Architectural KV reduction |
@@ -366,6 +366,7 @@ compute side (inferred here). Check it against your own model, precision and har
 [marlin]: https://github.com/IST-DASLab/marlin
 [vllm-quant]: https://docs.vllm.ai/en/latest/features/quantization/
 [vllm-gguf]: https://docs.vllm.ai/en/latest/features/quantization/gguf/
+[vllm-modelopt]: https://docs.vllm.ai/en/latest/features/quantization/modelopt/
 [sglang-quant]: https://docs.sglang.io/docs/advanced_features/quantization
 [trtllm-quantdoc]: https://nvidia.github.io/TensorRT-LLM/features/quantization.html
 [awq]: https://arxiv.org/abs/2306.00978
