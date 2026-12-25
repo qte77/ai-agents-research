@@ -324,7 +324,7 @@ Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-
 
 **Repo**: [huggingface/funes][funes] | **Stars**: 996 (read 2026-12-25; created 2026-06-18) | **License**: Apache-2.0 (the `funes` repo) | **Version**: v1.15.0, released 2026-12-09 (read 2026-12-25)
 
-Rust tool that indexes past coding-agent sessions, sub-agent transcripts included, so any added agent can recall earlier decisions, rationale and findings ([README][funes]). Its [rationale][funes-rationale] puts no large language model (LLM) in the ingest path: transcripts are parsed, chunked and embedded into an append-only [Lance](https://lancedb.github.io/lance/) dataset of verbatim passages, and recall is something the model calls rather than text injected into its context.
+Rust tool that indexes past coding-agent sessions, sub-agent transcripts included, so any added agent can recall earlier decisions, rationale and findings ([README][funes]). Its [rationale][funes-rationale] puts no large language model (LLM) in the ingest path: transcripts are parsed, chunked and embedded into an append-only Lance dataset of verbatim passages, and recall is something the model calls rather than text injected into its context.
 
 ### Architecture
 
