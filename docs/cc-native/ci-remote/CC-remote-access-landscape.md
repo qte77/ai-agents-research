@@ -229,7 +229,6 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 ## References
 
 - [CC Remote Control docs][cc-rc] — native feature
-- [TailRemote GitHub][tailremote] — remote desktop host (AGPL-3.0); README, `SKILL.md` and `LICENSE` read 2026-12-25
 - [Happy Coder][happy] — free, open-source, E2E encrypted mobile client
 - [Happy Coder GitHub][happy-gh] — MIT-licensed source
 - [Happy Coder (HN launch)][happy-hn] — community discussion
@@ -244,6 +243,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [Omnara pricing][omnara-pricing] — current pricing tiers
 - [CC Cloud Sessions docs][cc-cloud] — Anthropic cloud execution
 - [Zilliz mobile CC guide][zilliz] — comparison + supporting tools
+- [TailRemote GitHub][tailremote] — remote desktop host (AGPL-3.0); README, `SKILL.md` and `LICENSE` read 2026-12-25
 
 [cc-rc]: https://code.claude.com/docs/en/remote-control
 [happy]: https://happy.engineering
