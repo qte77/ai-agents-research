@@ -22,11 +22,13 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.monitor_utils import fetch_text, run_monitor
 from lib.native_sources import (
+    collect_pages_since,
     discussion_page,
     extract_blog_entries,
     extract_discussions,
@@ -38,6 +40,13 @@ from lib.native_sources import (
 CC_REPO_OWNER = "anthropics"
 CC_REPO_NAME = "claude-code"
 MAX_PAGES = 3
+# Reason: the monitor runs weekly, and 300 issues covered only about 3 to 4 days of
+# enhancement filings (492 to 813 a week in December 2026). Read every issue opened
+# in the last 8 days instead (a day of overlap; the seen state drops repeats), with a
+# page cap (2000 issues, over twice the busiest week) that warns if it is reached.
+# A fixed window keeps no extra state; a failed week is not made up the next week.
+ISSUE_WINDOW_DAYS = 8
+ISSUE_MAX_PAGES = 20
 
 SOURCES: list[dict[str, str]] = [
     {
@@ -59,7 +68,7 @@ SOURCES: list[dict[str, str]] = [
         "name": "cc-issues-enhancement",
         "url": (
             f"https://api.github.com/repos/{CC_REPO_OWNER}/{CC_REPO_NAME}"
-            "/issues?labels=enhancement&state=open&per_page=100"
+            "/issues?labels=enhancement&state=open&sort=created&direction=desc&per_page=100"
         ),
         "type": "github_rest",
         "auth": "github_token",
@@ -83,18 +92,35 @@ def github_headers(token: str) -> dict[str, str]:
     }
 
 
+def fetch_github_rest_page(url: str, token: str) -> tuple[list[dict], str | None]:
+    """Fetch one GitHub REST API page; return its items and the next page's URL."""
+    req = urllib.request.Request(url, headers=github_headers(token))
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        items = json.loads(resp.read().decode("utf-8"))
+        next_match = re.search(r'<([^>]+)>;\s*rel="next"', resp.headers.get("Link", ""))
+    return items, next_match.group(1) if next_match else None
+
+
 def fetch_github_rest_pages(url: str, token: str) -> list[list[dict]]:
-    """Fetch paginated GitHub REST API results (up to MAX_PAGES)."""
-    pages: list[list[dict]] = []
-    current_url: str | None = url
-    for _ in range(MAX_PAGES):
-        if current_url is None:
-            break
-        req = urllib.request.Request(current_url, headers=github_headers(token))
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            pages.append(json.loads(resp.read().decode("utf-8")))
-            next_match = re.search(r'<([^>]+)>;\s*rel="next"', resp.headers.get("Link", ""))
-            current_url = next_match.group(1) if next_match else None
+    """Fetch every issue page back to ISSUE_WINDOW_DAYS ago (up to ISSUE_MAX_PAGES)."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=ISSUE_WINDOW_DAYS)).strftime(
+        "%Y-%m-%dT%H:%M:%SZ"
+    )
+    pages, truncated = collect_pages_since(
+        lambda u: fetch_github_rest_page(u, token), url, cutoff, ISSUE_MAX_PAGES,
+    )
+    if truncated:
+        msg = (
+            f"cc-issues-enhancement: stopped after {ISSUE_MAX_PAGES} pages before reaching "
+            f"{cutoff}; older issues in the window were not read"
+        )
+        print(f"::warning::{msg}", file=sys.stderr)
+        # Reason: stdout is the report; the step summary keeps the warning visible
+        # beside the job log.
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as f:
+                f.write(f"- Warning: {msg}\n")
     return pages
 
 

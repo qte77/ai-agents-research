@@ -244,8 +244,8 @@ def _process_source(
     # Reason: "seen-only" marks a fixed-length feed (the Claude changelog, whose short
     # titles always match doc keywords): report each entry once, and warn when no
     # entry seen last run is still listed, since entries may have rolled off unseen.
-    # Other sources keep the keyword filter and get no gap check (cc-issues turns
-    # over all 300 entries every week, so the warning would fire on every run).
+    # Other sources keep the keyword filter and get no gap check (cc-issues reads a
+    # dated window and warns itself when its page cap cuts the window short).
     seen_only = source.get("coverage") == "seen-only"
     new_entries = [
         e for e, fp in zip(entries, fingerprints)
