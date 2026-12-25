@@ -3,7 +3,7 @@ title: CC Remote Access Landscape
 source: https://www.omnara.com
 purpose: Comparison of remote access options for monitoring and steering Claude Code sessions (autonomous loops, teams, baselines) from mobile/web.
 created: 2026-03-07
-updated: 2026-12-22
+updated: 2026-12-25
 status: research
 ---
 
@@ -210,6 +210,7 @@ Tools that complement any remote access method ([source][zilliz]):
 | ---- | ------- | ----- | ----- |
 | **memsearch** | Persistent searchable recall across sessions/devices | CC plugin (hooks + skill, no MCP) | Markdown store + Milvus hybrid vector+BM25 search; full entry in [CC-memory-tooling-landscape.md](../../cc-community/CC-memory-tooling-landscape.md#memsearch-zilliztech) |
 | **[Switch][switch]** (SandboxAQ) | Drive coding agents (the README names Claude Code, Codex, Antigravity, Cursor and OpenCode) from team chat: Slack, Microsoft Teams, Discord, Telegram, Mattermost | Self-hosted server, or the vendor's hosted Switch Cloud (beta, per README); desktop app "Switch Console" | Source-available, not open source: the LICENSE file is Apache-2.0 limited by a modified Commons Clause that removes the right to "Sell" the software or derivatives, defined to include offering a hosted product or service for a fee (hosting and support fees named). GitHub reports the licence as NOASSERTION; the README's "open-source" wording is the vendor's. About 5,500 stars; latest release switch-console-v0.42.1 (2026-12-09) (GitHub API, read 2026-12-22). Chat rooms with shared context, not a session-mirroring client like the entries above; we ran nothing |
+| **[TailRemote][tailremote]** | General remote desktop that streams the host's screen to a browser over Tailscale or a local network (peer-to-peer WebRTC). Possible use here, when you need the desktop and not only the session (inference: the README does not mention Claude Code sessions) | Host app on macOS (Apple Silicon), Windows 10/11 or Linux Wayland; the repo ships a `SKILL.md` so a coding agent can install it | AGPL-3.0 (`LICENSE` file); repo created 2026-12-02, 16,751 stars, one contributor, latest release v2.5.0 (2026-12-25) (GitHub API, read 2026-12-25); pull requests are closed automatically (README). "Fastest" and the benchmark figures are the vendor's claims. The `SKILL.md` lets the installing agent ask once whether to star the repo, so weigh the star count accordingly; we ran nothing |
 
 ## See Also
 
@@ -228,6 +229,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 ## References
 
 - [CC Remote Control docs][cc-rc] — native feature
+- [TailRemote GitHub][tailremote] — remote desktop host (AGPL-3.0); README, `SKILL.md` and `LICENSE` read 2026-12-25
 - [Happy Coder][happy] — free, open-source, E2E encrypted mobile client
 - [Happy Coder GitHub][happy-gh] — MIT-licensed source
 - [Happy Coder (HN launch)][happy-hn] — community discussion
@@ -264,3 +266,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [cc-cloud]: https://code.claude.com/docs/en/claude-code-on-the-web
 [zilliz]: https://zilliz.com/blog/3-easiest-ways-to-use-claude-code-on-your-mobile-phone
 [switch]: https://github.com/sandbox-quantum/switch
+[tailremote]: https://github.com/LewisOrton/tailremote
