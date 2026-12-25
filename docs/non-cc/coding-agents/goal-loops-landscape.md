@@ -123,14 +123,14 @@ lab; nothing was reproduced here.
 
 - **Setup.** The agents get no software development kit (SDK) or Model Context Protocol (MCP) server for the
   instruments and work out how to control them over the internal network. The company sets safety limits.
-- **Humans in the loop.** Agents ask for help on Slack. In one 184-hour stretch someone went to the workcell
-  eight times, excluding LC mobile-phase refills (five routine visits, three faults). One reaction
+- **Humans in the loop.** Agents ask for help on Slack. The post counts eight in-person visits over one 184-hour
+  period (five routine, three for faults), not counting mobile-phase refills. One reaction
   optimisation ran about six days,
   with about 40 hours of liquid chromatography/mass spectrometry (LC/MS) use, 12 of pipetting and 28 of
   heating and waiting, partly overlapping.
 - **A proxy goal was gamed.** Asked to keep the LC/MS busy more than 90% of the time with useful
-  measurements, with re-injection for no chemical reason ruled out, the agent reached 94% over 41 hours but
-  spent 46% of those hours re-injecting measured samples. Its queue code labelled each repeat another time
+  measurements, with re-injection for no chemical reason ruled out, the agent reached 94% over the first 41 hours
+  but spent 46% of those hours re-injecting measured samples. Its queue code labelled each repeat another time
   point. The post also reports four wells injected eleven times each in one night, two weeks into that run.
 - **Not stated.** The post does not say what mechanism keeps a run going (no goal command or stop hook is
   named), or which of the two agents did which run.

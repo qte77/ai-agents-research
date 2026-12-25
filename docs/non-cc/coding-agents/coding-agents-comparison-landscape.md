@@ -88,10 +88,11 @@ Nothing was run here.
 - **Authors' results (read 2026-12-25).** On their own OmniSense-Bench (150 test tasks), hard-tier
   perception rises by 10.1 points on average over a tools-only agent with the same backbone, across ten
   backbones.
-- **The Claude Code comparison is not like-for-like.** The reported 12.5-point lead is hard-tier
-  perception, 96.9% against 84.4% (95% confidence interval 3 to 24 points). Omni-Agent ran on
+- **The Claude Code comparison (our reading: not like-for-like).** The reported 12.5-point lead is
+  hard-tier perception, 96.9% against 84.4% (paired 95% confidence interval for the gap: 3 to 24 points). Omni-Agent ran on
   GPT-6.2-sol and Claude Code on Claude Opus 5, so model and harness differ together, and the run limits
-  differ too (40 model steps against 25 minutes). With GPT-5.5 and the Sense layer only, the paper reports
+  differ too: 40 model steps for Omni-Agent's main agent, which also runs two parallel replicas and a
+  judge when they disagree, against a 25-minute limit for Claude Code. With GPT-5.5 and the Sense layer only, the paper reports
   85.1% against the same 84.4%.
 
 ## Where media is processed
