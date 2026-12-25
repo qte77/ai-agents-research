@@ -2,7 +2,7 @@
 title: CC Session Cost Analysis from Transcript JSONL
 purpose: Extract per-session cost and token usage from CC transcript files using jq.
 created: 2026-03-27
-updated: 2026-12-24
+updated: 2026-12-25
 status: adopt
 ---
 
@@ -249,6 +249,8 @@ The [statusline][statusline] receives pre-aggregated cost/usage JSON via stdin o
 - **Who:** Pro, Max, Ultra, Team and seat-based Enterprise, for accounts or organizations created before December 21, 10am PT. Not included: Free, usage-based Enterprise, HIPAA-enabled Enterprise, and Enterprise for government agencies, public schools and public universities. It does not apply to the API, to usage or other credits, or to Claude through Amazon Bedrock, Claude Platform on AWS, Google Cloud or Microsoft Foundry.
 - **Fable:** on Max, Ultra and premium seats Fable usage also counts half; on Pro and standard seats Fable stays on usage credits.
 - **A one-time reset:** for plans started and seats added before the cutoff (not HIPAA-enabled organizations), to be used by December 24, 11:59pm PT. For this reset the article says "It clears your five-hour and weekly usage".
+- **Holiday letter and stickers** (added to the article by the re-read of 2026-12-25): "Claude Code's holiday letter offers a free sticker pack with Pro, Max, Ultra or Team, including trials and new subscribers." Brilliant, a separate company, takes the orders and ships; order by January 3, 2027, and only where Brilliant ships. Owner observation, 2026-12-25: the Claude Code CLI showed "You've got mail · a letter from the Claude Code team · /letter to open". The article does not name the `/letter` command, and the Claude Code changelog has no entry for it through version 2.1.358 (read 2026-12-25).
+- **Extra guest passes** (same re-read): 1 for Max and 2 for Ultra subscribers who have subscribed for at least 31 days, pay on the web and are not billed in the countries the article excludes; the Guest Pass Terms apply.
 
 **UNVERIFIED**: per-plan usage amounts (e.g., token or message counts for Pro/Max/Team) and the weekly limit's size. None of the articles cited above state either; [limit-reset][limit-reset] confirms that a weekly usage limit exists.
 
@@ -367,7 +369,7 @@ The Message Batches API runs large request volumes asynchronously. This section 
 | [Manage usage credits for paid Claude plans][usage-credits] | Five-hour reset timing; Settings > Usage dashboard location; usage credits cover both chat and Claude Code |
 | [Models, usage, and limits in Claude Code][cc-usage-metering] | Sign-in-based metering table: Enterprise seat pool vs API key pay-per-token |
 | [Claude Fable models on your plan][fable-plan] | Fable 50% weekly sub-cap drawing from the regular weekly limits (Max/premium); usage credits on Pro/standard; CC version gates |
-| [Holiday 2026 usage promotion][holiday-promo] | Dates, eligible plans, exclusions, the half-count rule and the one-time reset (read 2026-12-24) |
+| [Holiday 2026 usage promotion][holiday-promo] | Dates, eligible plans, exclusions, the half-count rule and the one-time reset (read 2026-12-24); holiday letter stickers and extra guest passes (re-read 2026-12-25) |
 | [What is a limit reset?][limit-reset] | Redeemable limit resets: which limit they refill, expiry, "Reset for free" flow, no button in CC terminal/IDE |
 | [Claude Code CHANGELOG][cc-changelog] (through 2.1.283, checked 2026-09-27) | No reset-redemption entry; auto-continue at limit reset (2.1.234, 2.1.271) |
 | claude.ai Settings > Usage (German UI), observed 2026-09-27 | Resets section text (conflicts with the help-center article on which limits a reset refills) |
