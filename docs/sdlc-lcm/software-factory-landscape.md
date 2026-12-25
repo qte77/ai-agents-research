@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-23
+updated: 2026-12-25
 status: assess
 ---
 
@@ -498,6 +498,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [wsff.md, HumanLayer][wsff] | "Why Software Factories Fail" — dissent on lights-off automation |
 | [Stripe: Minions][minions] · [Part 2][minions2] | Unattended one-shot coding agents; weekly merged PRs (Part 1 "over a thousand", Part 2 "over 1,300"), human-reviewed; vendor claim |
 | [Uber: efficient software factory][uber-sf] | Vendor claims, 2026-08-27: cost per session -52% from June peak, spend stable since April, uReview on all PRs |
+| [Uber: efficient software factory, Wayback capture][uber-sf-capture] | Capture we made on 2026-12-25, kept beside the live link because uber.com often answers automated link checkers with HTTP 406 while the page loads in a browser; the quoted cost figures above were re-checked against it |
 | [Uber PortCon deck][uber-portcon] · [talk][uber-portcon-talk] | Conference slides, November 2026: five named feedback loops, review rules (beta), UberBench method; company claims, slides only (read 2026-12-11); talk video not watched |
 | [Bending Spoons Q3 2026 results][bsp-q3] | Earnings release, 2026-11-19: PRs per engineer more than fourfold, inference cost per PR roughly halved and down over 90% from the mid-year peak, open-weight models for most tasks (read 2026-12-08) |
 | [Vercel: agentic infrastructure][vercel-agentic] | Vendor claim: share of Vercel deployments initiated by coding agents, over 30% at writing (2026-04-09), more than 50% as of September 2026 (read 2026-12-03) |
@@ -595,6 +596,7 @@ HumanLayer's separate approval-gate SDK),
 [eve]: https://github.com/vercel-labs/eve-software-factory-template
 [minions2]: https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2
 [uber-sf]: https://www.uber.com/us/en/blog/efficient-software-factory/
+[uber-sf-capture]: https://web.archive.org/web/20261225175007/https://www.uber.com/us/en/blog/efficient-software-factory/
 [uber-portcon]: https://eng.uber.com/slides/portcon/deck.html
 [uber-portcon-talk]: https://youtu.be/EBh4TtQi7Qs
 [bsp-q3]: https://bendingspoons.com/documents/financials/2026/bsp_ex99-1-20261119-210314.pdf
