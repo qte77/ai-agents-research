@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents and harnesses compared from their own docs: input, media, configuration, CLI surface, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 status: assess
 ---
 
@@ -504,6 +504,11 @@ searched, not read, in [goal loops](goal-loops-landscape.md).
   site-and-business builder aimed at small businesses, with Free, Basic, Premium and Platinum plans
   ([site][hb], [pricing][hb-price]). The pages read give no usage or adoption figure, so it is noted
   here rather than given a table row.
+- **Name and owner changes.** v0's domain moved from v0.dev to v0.app on 2025-08-11, when Vercel began
+  calling it agentic ([Vercel blog][v0-app-blog]). Replit announced a USD 400M raise at a USD 9B valuation
+  together with Agent 4 on 2026-03-11 ([Replit blog][rep-raise]), and on 2026-12-16 announced that it had
+  acquired Cline, which it says will remain open source under Apache 2.0 ([Replit news][rep-cline]; see the
+  [Cline analysis](cline-analysis.md)). All read 2026-12-25.
 - **Not read:** the Replit pricing page returned 403 to the fetcher, so Replit plan names come from its
   billing docs.
 
@@ -577,7 +582,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | con (`nowledge-co/con-terminal`) | Criterion 3: terminal with an agent panel; 651 stars (`gh api` 2026-12-08), latest release v0.1.0-beta.213 (2026-12-08), and no named independent users found. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][con-repo] |
 | uniTerm (`itsharex/uniterm`) | Criterion 3: terminal with an autonomous agent; 0 stars, no release, last push 2026-11-25 (`gh api` 2026-12-08). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][uniterm-repo] |
 | KAi (`Omodaka9375/kai`) | Criterion 3: AI-native terminal; 6 stars, latest release v3.6.7 (2026-12-07) (`gh api` 2026-12-08). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][kai-repo] |
-| Open Terminal Agent (`yujieco/open-terminal-agent`) | Criterion 3: terminal agent with an approval gate; 0 stars (`gh api` 2026-12-08); its README says "phase 2 in progress"; first releases v0.2.0 and v0.2.1 on 2026-11-25. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][ota-repo] |
+| Open Terminal Agent (`yujieco/open-terminal-agent`) | Criterion 3: terminal agent with an approval gate; 0 stars (`gh api` 2026-12-08); its README says "phase 2 in progress"; first releases v0.2.0 and v0.2.1 on 2026-11-25. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | repo `yujieco/open-terminal-agent` returned 404 on 2026-12-25, no Wayback capture |
 
 ## Sources
 
@@ -732,6 +737,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [bolt.new][bolt-repo], [bolt.diy][boltdiy-repo] repos | MIT licence, last push, fork in StackBlitz Labs |
 | [v0 docs, pricing][v0-docs] | Stack, databases, GitHub, models, plans |
 | [Replit docs][rep-docs] | Agent overview, database, Git, model tiers, plans |
+| [Vercel: v0.dev to v0.app][v0-app-blog], [Replit raise][rep-raise], [Replit acquires Cline][rep-cline] | Rename, funding and Agent 4, Cline acquisition (read 2026-12-25) |
 | [Firebase Studio][fbs] | Sunset date and migration targets |
 | [HeyBoss][hb] | Positioning and plan names; no adoption figure |
 | [Warp docs and pricing][warp-docs] | Agent description, plan names, BYO key rule, free-plan usage |
@@ -740,7 +746,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [Wave AI docs][wave-ai], [waveterm repo][wave-repo] | Approval, providers, BYOK, beta status; licence, stars, release |
 | [iTerm2 documentation][it2-docs], [iTerm2 repo][it2-repo] | AI plugin, consent, toggles, key storage; licence, stars |
 | [Plandex][plandex-repo] | Stale-line facts: stars, push, release, README on cloud wind-down (read 2026-12-08) |
-| [con][con-repo], [uniTerm][uniterm-repo], [KAi][kai-repo], [Open Terminal Agent][ota-repo] | Candidates failing the adoption bar |
+| [con][con-repo], [uniTerm][uniterm-repo], [KAi][kai-repo], Open Terminal Agent (repo gone, 404 on 2026-12-25) | Candidates failing the adoption bar |
 | [Stack Overflow Developer Survey 2023: AI][so-2023] | AI usage, Copilot, Tabnine, CodeWhisperer shares (read 2026-11-29) |
 | [Stack Overflow Developer Survey 2024: AI][so-2024] | Usage, sentiment, accuracy trust (read 2026-11-29) |
 | [Stack Overflow Developer Survey 2025: AI][so-2025] | Usage, daily use, sentiment, trust, agent-user tool shares (read 2026-11-29) |
@@ -927,6 +933,9 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [v0-gh]: https://v0.app/docs/github
 [v0-price]: https://v0.app/pricing
 [rep-docs]: https://docs.replit.com/features/agent/overview
+[v0-app-blog]: https://vercel.com/blog/v0-app
+[rep-raise]: https://replit.com/blog/replit-raises-400-million-dollars
+[rep-cline]: https://replit.com/news/replit-acquires-cline
 [rep-db]: https://docs.replit.com/features/data-and-storage/sql-database
 [rep-code]: https://docs.replit.com/build/code/code-with-replit
 [rep-models]: https://docs.replit.com/features/agent/model-selector
@@ -950,7 +959,6 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [uniterm-repo]: https://github.com/itsharex/uniterm
 [kai-repo]: https://github.com/Omodaka9375/kai
 [plandex-repo]: https://github.com/plandex-ai/plandex
-[ota-repo]: https://github.com/yujieco/open-terminal-agent
 [cli-codex-cmds]: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 [cli-codex-exec]: https://learn.chatgpt.com/docs/non-interactive-mode
 [cli-codex-sec]: https://learn.chatgpt.com/docs/agent-approvals-security
