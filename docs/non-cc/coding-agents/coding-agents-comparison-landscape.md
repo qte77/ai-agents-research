@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents and harnesses compared from their own docs: input, media, configuration, CLI surface, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-23
+updated: 2026-12-25
 status: assess
 ---
 
@@ -504,6 +504,11 @@ searched, not read, in [goal loops](goal-loops-landscape.md).
   site-and-business builder aimed at small businesses, with Free, Basic, Premium and Platinum plans
   ([site][hb], [pricing][hb-price]). The pages read give no usage or adoption figure, so it is noted
   here rather than given a table row.
+- **Name and owner changes.** v0's domain moved from v0.dev to v0.app on 2025-08-11, when Vercel began
+  calling it agentic ([Vercel blog][v0-app-blog]). Replit announced a USD 400M raise at a USD 9B valuation
+  together with Agent 4 on 2026-03-11 ([Replit blog][rep-raise]), and on 2026-12-16 announced that it had
+  acquired Cline, which it says will remain open source under Apache 2.0 ([Replit news][rep-cline]; see the
+  [Cline analysis](cline-analysis.md)). All read 2026-12-25.
 - **Not read:** the Replit pricing page returned 403 to the fetcher, so Replit plan names come from its
   billing docs.
 
@@ -732,6 +737,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [bolt.new][bolt-repo], [bolt.diy][boltdiy-repo] repos | MIT licence, last push, fork in StackBlitz Labs |
 | [v0 docs, pricing][v0-docs] | Stack, databases, GitHub, models, plans |
 | [Replit docs][rep-docs] | Agent overview, database, Git, model tiers, plans |
+| [Vercel: v0.dev to v0.app][v0-app-blog], [Replit raise][rep-raise], [Replit acquires Cline][rep-cline] | Rename, funding and Agent 4, Cline acquisition (read 2026-12-25) |
 | [Firebase Studio][fbs] | Sunset date and migration targets |
 | [HeyBoss][hb] | Positioning and plan names; no adoption figure |
 | [Warp docs and pricing][warp-docs] | Agent description, plan names, BYO key rule, free-plan usage |
@@ -927,6 +933,9 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [v0-gh]: https://v0.app/docs/github
 [v0-price]: https://v0.app/pricing
 [rep-docs]: https://docs.replit.com/features/agent/overview
+[v0-app-blog]: https://vercel.com/blog/v0-app
+[rep-raise]: https://replit.com/blog/replit-raises-400-million-dollars
+[rep-cline]: https://replit.com/news/replit-acquires-cline
 [rep-db]: https://docs.replit.com/features/data-and-storage/sql-database
 [rep-code]: https://docs.replit.com/build/code/code-with-replit
 [rep-models]: https://docs.replit.com/features/agent/model-selector
