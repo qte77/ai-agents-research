@@ -145,7 +145,7 @@ Cross-ref: [repo-to-docs-tools-landscape.md](../non-cc/knowledge-management/repo
 
 **Cross-repo review**: [docs.qodo.ai governance][qodo-crr]
 
-A code-review platform, formerly CodiumAI (renamed to Qodo on 2024-09-30 per its [rename post][qodo-rename],
+A code-review platform, formerly CodiumAI (the Qodo name was announced on 2024-09-30 in a [rename post][qodo-rename] whose footer still names CodiumAI Inc.,
 read 2026-12-25), whose cross-repo review feature is relevant here. Its two open repos (`open-aware`, `agents`) are under [Not included](#not-included).
 
 | Feature | What it is |

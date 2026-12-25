@@ -106,9 +106,10 @@ action" — distinct from the agent. It runs continuously in the IDE background.
 **Supermaven lineage.** Cursor announced on 2024-11-12 that Supermaven, Jacob Jackson's fast
 autocomplete, was joining it, with the Supermaven plugin still maintained but Cursor the core focus
 ([Cursor blog][cur-supermaven]). Supermaven's sunset post of 2025-11-21 says its features were brought
-to Cursor Tab, refunds remaining usage, keeps free autocomplete for existing customers "for the
-foreseeable future", ends agent conversations and recommends VS Code users move to Cursor
-([archived post][supermaven-sunset]; the live page returned HTTP 402; read 2026-12-25).
+to Cursor Tab, refunds remaining usage, keeps free autocomplete for existing Neovim and JetBrains customers (a
+headline bullet adds "for the foreseeable future"), ends agent conversations and recommends VS Code users move to Cursor
+([archived post][supermaven-sunset], read 2026-11-22, the capture date; the live page at
+`https://supermaven.com/blog/sunsetting-supermaven` returned HTTP 402 on 2026-12-25).
 
 ### CLI (`agent`)
 
@@ -214,7 +215,7 @@ user message, up to `loop_limit` (default 5) times ([hooks][goal-cursor-hooks]).
 |---|---|
 | [Cloud Agents API][grok-cloud-api] | v1 public beta, `POST /v1/agents`, auth, webhooks status (read 2026-12-13) |
 | [Cursor: Supermaven joins Cursor][cur-supermaven] | Announcement of 2024-11-12, plugin kept maintained (read 2026-12-25) |
-| [Sunsetting Supermaven, Wayback capture of 2026-11-22][supermaven-sunset] | Sunset terms of 2025-11-21 (read 2026-12-25) |
+| [Sunsetting Supermaven, Wayback capture of 2026-11-22][supermaven-sunset] | Sunset terms of 2025-11-21 (read 2026-11-22, capture date; live page HTTP 402 on 2026-12-25) |
 | [Cursor homepage][cursor-home] | Product description, agent features, adoption stats (2026-06-16) |
 | [Cursor pricing][cursor-pricing] | Plan tiers, prices, feature matrix (2026-06-16) |
 | [Cursor agent docs][cursor-agent-docs] | Agent mode, tool set, checkpoints, queued messages (2026-06-16) |
