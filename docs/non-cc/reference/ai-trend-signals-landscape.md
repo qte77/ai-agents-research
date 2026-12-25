@@ -269,9 +269,9 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 - A personal news digest can collect leads but is not a signal of its own. [Horizon][horizon-repo] (MIT,
   17,819 stars, release v2.0.0 on 2026-12-24; `gh api` and README read 2026-12-25) gathers Hacker News,
   RSS, Reddit, Telegram, X, GitHub events and releases and news searches, has a language model score each
-  item against a rubric the user writes, and publishes a daily briefing as Markdown, a GitHub Pages site,
+  item against a 0–10 rubric the user can define in profiles, and publishes a daily briefing as Markdown, a GitHub Pages site,
   email or webhooks; it supports several model providers, including local models through Ollama, and
-  exposes its stages over MCP. Its ranking is the user's rubric applied by a model, so treat what it
+  exposes its stages over MCP. Its ranking is a rubric applied by a model, so treat what it
   surfaces as leads to check against the signals above.
 
 ## Sources
