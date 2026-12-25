@@ -226,8 +226,8 @@ What follows is evidence from papers and the corpus, with each source's own scop
   budgets and shared per-task limits on reasoning, business-automation, document-research and coding benchmarks, mainly
   with Claude Sonnet 4.6 and 5, Gemini 3.8 Flash and Qwen3-235B. All figures here are the authors' own (read
   2026-12-25).
-  - *Result.* With Sonnet 5 and Gemini 3.8 Flash, no optimized MAS significantly outperforms the best SAS; the abstract
-    says the SAS matches or beats every MAS, usually more cheaply, by up to three times in cost (list prices) and in
+  - *Result.* With Sonnet 5 and Gemini 3.8 Flash, the best SAS is not significantly beaten by any optimized MAS;
+    per the abstract the SAS matches or beats every MAS, usually more cheaply, by up to three times in cost and in
     median latency. One selected pair goes the other way: on AutomationBench with Gemini 3.8 Flash the MAS scored 56.0%
     against 47.2%, which the authors put down to the SAS overfitting validation (the MAS workflow run in one context
     scored 55.5%).
@@ -239,11 +239,11 @@ What follows is evidence from papers and the corpus, with each source's own scop
     90th-percentile latency 0.68 to 0.88 times the single agent's.
   - *Claude Code.* On SWE-bench Lite, Claude Code CLI v2.1.299 with Sonnet 5 and subagent tools enabled matched a single
     run of the authors' SAS (73.3% against 73.7%) at higher cost (US$0.43 against US$0.33 per task), but spawned
-    subagents on none of 300 runs, so this says nothing about subagents in use.
-  - *Limits.* The authors call this no broad case against MAS: parallel subagents can cut tail latency, and their
-    test of a strong coordinator with cheaper workers covers one pairing only. Our reading adds that this is a v1
-    preprint, the hand-designed systems on both sides are the authors' own, and the newer-model finding was shown for
-    two models and these benchmarks only. No code or project link on the abstract page or in the PDF, and a GitHub search
+    subagents on none of 300 runs, so, in our reading, this says nothing about subagents in use.
+  - *Limits.* The authors call this no broad case against MAS: parallel subagents can cut tail latency on some tasks, and
+    their test of a strong coordinator with cheaper workers covers one pairing only. Besides automated optimizers and
+    their own designs, they also test published MAS built by those systems' authors (section 5). Our reading adds
+    that this is a v1 preprint and the newer-model finding was shown for two models and these benchmarks only. No code or project link on the abstract page or in the PDF, and a GitHub search
     on the ID and title found no repository from the authors (2026-12-25; Hugging Face not checked).
 - **Silent failure compounds in multi-step runs.** The corpus's [silent-failure taxonomy][silent] (a single
   production runtime, 22 incidents) names error swallowing and chained fabrication as classes; it is a case study
