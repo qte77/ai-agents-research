@@ -52,7 +52,7 @@ A semantic model describes tables and metrics, an ontology describes types and r
 - **Graph.** Dozens of "enrichers" turn telemetry, logs and incident discussion into typed triples, stored in QuipuDB, their in-house RDF database.
 - **Identity.** An application is checked against a software catalog of roughly 49,000 entries before the entity is created.
 - **Correlation.** An engine proposes causal chains with a confidence score and the records behind them.
-- **Agents.** AutoRCA, their internal root cause analysis system, coordinates specialist agents that share findings through the ontology's vocabulary.
+- **Agents.** AutoRCA, which the post calls their "internal agentic AI solution", coordinates specialist agents that share findings through the ontology's vocabulary.
 
 The post says "We are early enough that the ranked hypotheses are sometimes wrong" and lists automated remediation as future work. It links no code for QuipuDB or AutoRCA, and the Netflix GitHub organisation had no repository by either name (`gh api`, 2026-12-25). The same engineers' [QCon London talk][netflix-obs-qcon] (2026-03-17) uses other names in its abstract: E2EGraph for the graph and AutoSRE for the analysis system.
 
