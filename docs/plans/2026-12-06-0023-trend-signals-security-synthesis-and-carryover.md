@@ -1,10 +1,13 @@
 ---
 title: Trend signals, security landscape synthesis and owner-gated carry-over
-status: approved
+status: superseded
 issue: "#1071"
 created: 2026-12-06
-updated: 2026-12-24
+updated: 2026-12-25
 ---
+
+Superseded 2026-12-25 by [plan 0024](2026-12-25-0024-kb-cleaning-leads-and-carryover.md): its 29 open rows moved
+there with their IDs and wording.
 
 Tracking issue: #1071 (kept from plan 0022). Successor to
 [plan 0022](2026-12-05-0022-otel-falsify-enrich-and-carryover.md): its open rows moved here with their IDs,
