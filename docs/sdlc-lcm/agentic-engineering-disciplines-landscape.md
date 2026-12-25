@@ -2,7 +2,7 @@
 title: Agentic Engineering Disciplines & Methodologies Landscape
 purpose: Credo-framed synthesis of the "-engineering" disciplines and "-driven development" methodologies that keep an agentic coding fleet compounding, with a five-layer stack and a reference implementation.
 created: 2026-06-23
-updated: 2026-12-24
+updated: 2026-12-25
 status: assess
 ---
 
@@ -260,6 +260,19 @@ The outlook is the authors' forecast, not evidence: none of these directions is 
   | [Kani][kani-repo] | Kani is "a bit-precise model checker for Rust": it checks undefined behaviour, panics, overflows and function contracts | MIT and Apache-2.0 | 3,985 |
   | [Creusot][creusot-repo] | A "deductive verifier for Rust code"; translates Rust to Coma, a language of the Why3 platform | LGPL-2.1 | 2,035 |
   | [Aeneas][aeneas-repo] | MIR, via Charon, to a pure lambda calculus; backends for F\*, Coq, HOL4 and Lean | Apache-2.0 | 1,578 |
+
+  **Blood: a fast check loop instead of proofs.** [Blood][blood-repo] (MIT per its LICENSE file, copyright
+  Anomaly, the company behind OpenCode; 11,205 stars, created 2026-12-12, release v0.0.23 on 2026-12-25;
+  `gh api` and README read 2026-12-25) is a new systems language that compiles to native code and
+  WebAssembly. Where Rattle proves, Blood tests: functions declare the services they use (file system,
+  clock) so tests can swap them, its libraries add property-based testing and model checking of finite
+  models, and `blood check` and `blood test` reuse earlier results. The README reports a one-line compiler
+  change checked in about 0.2 seconds across Blood's own 3.6 million lines; that is a vendor figure we did
+  not rerun. It ships a skill for coding agents in the repo and suggests installing it by prompting one.
+  The README opens with "early pre-alpha", no backward compatibility before 1.0, known gaps in the
+  ownership checker and unaudited cryptography, and the project takes no outside pull requests. In our
+  reading it is a bet on fast feedback for agents rather than on verification; its star count after two
+  weeks says it drew attention, not that anyone uses it.
 
   **exotic-s4** ([kim-em/exotic-s4][exotic-s4], Apache-2.0, 8 stars, created 2026-12-05; `gh api` and `PLAN.md` read 2026-12-08) applies the same Level-4 gate to mathematics. It is a race to formalise in Lean a recently claimed disproof of the smooth four-dimensional Poincaré conjecture; the mathematical claim is not assessed here. `PLAN.md` splits the target theorem into a 110-node blueprint DAG. `sorry` appears only in `Prop` positions, never in a definition, so an open theorem node "can be handed out now" as it stands. An owners table assigns directories to named agents (a certificate agent, a topology agent and others). In our reading the proof checker is the judge no contributor can edit, which is what lets the nodes run in parallel. Of the latest 100 commits, 45 carry a Claude co-author trailer. That shows AI co-authorship, not how autonomous the work is. The repository is three days old, so read it as a pattern rather than a result.
 
@@ -677,6 +690,7 @@ catalogue (Spain) and did not check Dutch publishers.
 | [anthropics/rattle][rattle-repo] · [threat model][rattle-threat] | README, LICENSE and threat model of the verified Rust-like language (research preview, not maintained); `gh api` metadata (stars and commits rechecked 2026-12-24); no Anthropic post found on the news and research listings (read 2026-12-22) |
 | [rattle.fast][rattle-fast] · [prover comparison][rattle-fast-provers] · [audits][rattle-fast-audits] · [den][rattle-den] | Independent guide to Rattle by Dr. Alexy Khrabrov, not Anthropic; secondary (read 2026-12-24) |
 | [Verus][verus-repo] · [Anneal][anneal-repo] · [Kani][kani-repo] · [Creusot][creusot-repo] · [Aeneas][aeneas-repo] | Verified-Rust tools: README, license files and `gh api` metadata (read 2026-12-24) |
+| [anomalyco/blood][blood-repo] | README (pre-alpha warning, features, 0.2 s check figure), LICENSE (MIT, Anomaly) and `gh api` metadata (read 2026-12-25) |
 
 [anthropic-ce]: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 [lc-ce-late26]: https://www.langchain.com/blog/context-engineering-challenges-late-2026
@@ -783,6 +797,7 @@ catalogue (Spain) and did not check Dutch publishers.
 [kani-repo]: https://github.com/model-checking/kani
 [creusot-repo]: https://github.com/creusot-rs/creusot
 [aeneas-repo]: https://github.com/AeneasVerif/aeneas
+[blood-repo]: https://github.com/anomalyco/blood
 [vericontest]: https://arxiv.org/abs/2605.08553
 [rust-prover]: https://arxiv.org/abs/2610.03994
 [vacuous]: https://arxiv.org/abs/2611.05590
