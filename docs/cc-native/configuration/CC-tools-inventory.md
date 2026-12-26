@@ -102,10 +102,10 @@ In some sessions Claude does not call `WebFetch` itself. It passes the URL and a
 `web-fetch`, a subagent built into Claude Code, which calls `WebFetch`, reads the page and returns
 the answer ([tools reference][tools-ref-wfs]):
 
-- **Who gets it.** Sessions signed in with a claude.ai account on Claude Code v2.1.287 or later. It
-  is off when turned off by the deny rule below, behind an LLM gateway on v2.1.330 or later, and when
-  Claude Code doesn't fetch feature flags (for example on Amazon Bedrock or with `DISABLE_TELEMETRY`
-  set). Without it, Claude calls `WebFetch` directly.
+- **Who gets it.** Sessions signed in with a claude.ai account on Claude Code v2.1.287 or later. The
+  docs list setups where it is off, among them: turned off by the deny rule below, behind an LLM
+  gateway on v2.1.330 or later, or when Claude Code doesn't fetch feature flags (for example on Amazon
+  Bedrock or with `DISABLE_TELEMETRY` set). Without it, Claude calls `WebFetch` directly.
 - **No `WebFetch` in the main conversation.** Where the subagent is in use, the main conversation,
   forks and teammates have no `WebFetch` tool of their own; other subagents started with the Agent
   tool can still call it ([sub-agents][subagents-tools]). In `claude -p` and the Agent SDK, the
@@ -113,18 +113,17 @@ the answer ([tools reference][tools-ref-wfs]):
 - **Model.** The model the `haiku` alias points to, or the model of the conversation that started it
   when the subagent can't use that one.
 - **Rules and hooks.** `WebFetch` permission rules and `PreToolUse`/`PostToolUse` hooks matching
-  `WebFetch` still apply to its fetches. The subagent starts without any CLAUDE.md file, the
-  organization's managed one included, and a `PreToolUse` hook that blocks `Agent` calls stops the
-  fetch.
+  `WebFetch` still apply to its fetches, but a `PostToolUse` hook then sees the page text, not
+  Claude's answer. The subagent starts without any CLAUDE.md file, the organization's managed one
+  included, and a `PreToolUse` hook that blocks `Agent` calls stops the fetch.
 - **Turn it off.** Add `Agent(web-fetch)` to `permissions.deny` in a settings file, or in managed
   settings for an organization ([tools reference][tools-ref-wfs-off]); with
   `allowManagedPermissionRulesOnly` set, only the managed rule counts.
 - **Changelog.** v2.1.347 fixed `WebFetch` allow rules not covering pages read through a subagent;
   v2.1.353 shows a web fetch as a single tool call, without a subagent row ([CHANGELOG][changelog]).
 
-Observed (CC 2.1.358, Linux devcontainer, 2026-12-26): a direct `WebFetch` call in the main
-conversation failed with "No such tool available", and the error pointed to the `web-fetch`
-subagent.
+Observed (CC 2.1.358, 2026-12-26): the main conversation's tool list had no `WebFetch`, and the
+Agent tool offered a `web-fetch` agent type.
 
 ### Other
 
@@ -404,7 +403,7 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
 | [Claude Code CHANGELOG.md][changelog] | `v2.1.317`/`v2.1.321` account-email-in-outbound-request guardrail, read in full via `gh api repos/anthropics/claude-code/git/blobs/<sha>`, 2026-11-12 (the contents API refuses this file over 1 MB) |
 | [Tools reference: the web-fetch subagent][tools-ref-wfs], [sub-agents: available tools][subagents-tools] | Who gets the `web-fetch` subagent, its model, rules and hooks, how to turn it off; no `WebFetch` in the main conversation (read 2026-12-26) |
 | [Claude Code CHANGELOG.md][changelog], v2.1.347 and v2.1.353 | Subagent fetches under `WebFetch` allow rules; a web fetch shown as one tool call (read 2026-12-26) |
-| CC 2.1.358, Linux devcontainer, 2026-12-26 | `WebFetch` missing from the main conversation (observed) |
+| CC 2.1.358, 2026-12-26 | `WebFetch` missing from the main conversation, `web-fetch` offered as an agent type (observed) |
 | `gh api repos/anthropics/claude-code/issues/107757`, 2026-11-12 | Open issue reporting the account email sent in a `User-Agent` header during web searches |
 | [CC Code Mode page](https://code.claude.com/docs/en/code-mode) | Code Mode requirements, enablement, permission checks (accessed 2026-11-17, re-read 2026-11-18) |
 | [Cloudflare Code Mode post][cf-code-mode] | Disambiguation: a different, third-party mechanism (2025-09-26, read 2026-11-18) |
