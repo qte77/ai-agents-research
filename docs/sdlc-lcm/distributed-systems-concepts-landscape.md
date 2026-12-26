@@ -24,7 +24,7 @@ failure modes apply to it unchanged:
 |---|---|
 | Model API call from a harness | Remote call with timeouts, retries, partial failure |
 | Tool call to a Model Context Protocol ([MCP][mcp-spec]) server | Request/response over stdio or Streamable HTTP, with a schema contract |
-| Agent-to-agent call (Agent-to-Agent Protocol, [A2A][a2a-spec]) | Cross-trust-boundary RPC between independently run services |
+| Agent-to-agent call (Agent2Agent Protocol, [A2A][a2a-spec]) | Cross-trust-boundary RPC between independently run services |
 | Remote or cloud sandbox ([cloud sessions](../cc-native/ci-remote/CC-cloud-sessions-analysis.md)) | Failure domain and trust boundary behind a network link |
 | Parallel subagents, shared files or queues | Concurrent writers with no shared clock; message passing |
 | Long task with side effects (deploys, payments) | Multi-step transaction needing compensation, not rollback |

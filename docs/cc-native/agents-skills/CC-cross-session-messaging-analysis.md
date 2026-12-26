@@ -163,7 +163,8 @@ Two more cases ([cross-session-messaging][cc-xsm], read 2026-12-19):
 
 ## The Inbox Socket And Messaging Env Vars
 
-Claude Code binds an inbox socket per session with messaging enabled — a Unix domain socket on macOS/Linux (including WSL2) or a named pipe on native Windows — where other local sessions deliver messages. `/status` shows it in a `Peer address` row (prefixed `uds:`), or `unavailable` with a reason if Claude Code couldn't set one up.
+Claude Code binds an inbox socket per session with messaging enabled — a Unix domain socket on macOS/Linux (including WSL2) or a named pipe on native Windows — where other local sessions deliver messages. `/status` shows it in a `Peer address` row (prefixed `uds:`), or `unavailable` with a reason if Claude Code couldn't set one up. For Unix domain sockets and named pipes
+beside other agent transports, see [agent-transports-ipc-landscape.md](../../non-cc/protocols/agent-transports-ipc-landscape.md#transports-and-their-documented-users).
 
 Two environment variables expose the same channel to hooks and Bash commands, exported before any hook runs (including `SessionStart`), each session exporting its own value rather than inheriting a parent's:
 

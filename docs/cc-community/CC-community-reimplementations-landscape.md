@@ -152,6 +152,7 @@ Cross-ref: [CC-reverse-engineering-landscape.md](CC-reverse-engineering-landscap
 - [CC-tools-inventory.md](../cc-native/configuration/CC-tools-inventory.md) — internal/gated tools appendix (sourced from CLAURST)
 - [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md) — Auto-Dream section
 - [CC-agent-teams-orchestration.md](../cc-native/agents-skills/CC-agent-teams-orchestration.md) — UDS Inbox and Coordinator Mode
+- [agent-transports-ipc-landscape.md](../non-cc/protocols/agent-transports-ipc-landscape.md#transports-and-their-documented-users) — Unix domain sockets, named pipes and the IDE WebSocket beside other agent transports
 - [CC-plans-as-skill-rule-templates.md](../cc-native/agents-skills/CC-plans-as-skill-rule-templates.md) — UltraPlan section
 
 ## Not included

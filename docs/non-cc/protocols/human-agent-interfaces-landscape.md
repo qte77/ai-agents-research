@@ -23,7 +23,7 @@ The person decides whether the agent may go on.
   [MCP as a protocol spec](ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec).
 - **Agent2Agent (A2A) protocol interrupted states** (documented, read 2026-12-23): input-required and
   auth-required task states mark a wait for a person or credential ([A2A specification][a2a-spec]); see
-  [A2A (Agent-to-Agent Protocol)](ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol).
+  [A2A (Agent2Agent Protocol)](ag-ui-protocol-landscape.md#a2a-agent2agent-protocol).
 - **Framework pause and resume** (documented, read 2026-12-23): the OpenAI Agents SDK (software development kit)
   holds tools marked `needs_approval` until approved or rejected ([human-in-the-loop guide][oai-hitl]); for
   LangGraph's `interrupt()` see
