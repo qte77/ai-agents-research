@@ -795,30 +795,30 @@ A Claude Code plugin and agent skill, plus plain Python scripts, that turns a ph
 
 ### NVlabs/nanolize: Nano Code2Video
 
-**Repo**: [NVlabs/nanolize][nanolize] | **Stars**: 3,586 (`gh api` read 2026-12-26) | **License**: Apache-2.0 (`gh api` read 2026-12-26) | **Version**: no GitHub releases; the harness's own `VERSION` file reads 0.1.0 (read 2026-12-26)
+**Repo**: [NVlabs/nanolize][nanolize] | **Stars**: 3,589 (`gh api` read 2026-12-26) | **License**: Apache-2.0 (`gh api` read 2026-12-26) | **Version**: no GitHub releases; the harness's own `VERSION` file reads 0.1.0 (read 2026-12-26)
 
 The repository, in NVIDIA's NVlabs GitHub organization, has three parts (README read 2026-12-26):
 
-- the **nanolize** engine that shrinks an existing repository, already covered in [agentic legacy migration § nanolize][nanolize-migration];
+- the **nanolize** engine that shrinks an existing repository, already covered in [agentic legacy migration § Ports and Rewrites][nanolize-migration];
 - a general **nano-coding** skill for lean code from the first pass;
 - **Nano Code2Video**, which turns a written brief into a film.
 
 Code2Video ships two ways:
 
 - a single-agent skill that writes code to build 3D scenes, animate cameras and sync sound;
-- a multi-agent [harness][nanolize-harness]. It splits a brief into shot requirements (a "shot contract"), has agents build the shots as Python code and Blender scenes in parallel, renders previews for review and sends the chosen version of each shot to a Slurm render farm.
+- a multi-agent [harness][nanolize-harness]. It splits a brief into shot requirements (a "shot contract"), has builder agents work on separate assets as Python code and Blender files, which an integrator combines into one scene, renders previews for review and sends the chosen version of each shot to a Slurm render farm.
 
-Before a decision, the harness ties each preview to the exact code version and file checksums that produced it, and it pauses when a required file is missing or has changed.
+Before a decision, the harness ties each preview to the specific candidate version that produced it, with recorded checksums, and the scheduler pauses the decision when a required file is missing or has changed.
 
 Install options:
 
-- copy either SKILL.md into an agent's `skills/` folder;
+- copy the nano-coding `SKILL.md` into an agent's `skills/` folder, or copy the whole Code2Video `skill/` folder, since its skill loads files from `references/` and `assets/` beside it;
 - add the engine as a Claude Code plugin from the repository's own marketplace;
 - use the Codex plugin.
 
 The engine also runs as an MCP server, and the README names codegraph (see the [code-tooling landscape][codegraph-section]) as the builder of its repository structure index.
 
-**Cost, as reported by the project.** The full example needs "one node with four CUDA GPUs" and paid model sessions, with sign-in to both Codex CLI and Claude Code. A CPU smoke test runs with stand-in agents and needs no model logins. The README lists seven productions: from two 15-second shorts (172 and 181 agents, $376.60 and $358.44 in model cost) up to the 232-second Apollo 11 film (14,271 agents, about 23.4 billion tokens, $14,660.39, 500.43 GPU hours). The README marks these as estimates at historical rates: costs exclude GPU charges, GPU hours count allocated capacity, and productions spanned several runs with manual edits.
+**Cost, as reported by the project.** The full example needs "one node with four CUDA GPUs" and paid model sessions, with sign-in to both Codex CLI and Claude Code. A CPU smoke test runs with stand-in agents and needs no model logins, but it still uses cluster CPU time and the Codex CLI directory set in the site configuration. The README lists seven productions. They run from two 15-second shorts (172 and 181 agents, $376.60 and $358.44 in model cost) to the 232-second Apollo 11 film, the largest by length, agents, tokens and cost (14,271 agents, about 23.4 billion tokens, $14,660.39, 500.43 GPU hours). The most GPU hours went to the 40-second Rally in the Rain (731.30). The README gives the model costs as estimates at historical rates that exclude GPU charges, counts GPU hours as allocated capacity, and says a production may span multiple runs and manual edits and can need external assets and human input.
 
 **Limitations, stated by the harness itself** ([LIMITATIONS][nanolize-limits], read 2026-12-26):
 
@@ -826,7 +826,7 @@ The engine also runs as an MCP server, and the README names codegraph (see the [
 - concurrency limits do not cap model spending;
 - end-to-end verification with real sessions is still pending for the public preview.
 
-**Idea to reuse:** tie every review decision to a checksummed artifact, so an agent cannot approve one version and ship another. Adoption check: created 2026-12-04, so three weeks old; stars are popularity, not proof of effect. No named independent users were found in the README.
+**Idea to reuse:** tie every review decision to a checksummed candidate version, so the version reviewed is the version rendered. LIMITATIONS still asks the user to check the delivered resolution and notes that some motion data can lock before review. Adoption check: created 2026-12-04, so three weeks old; stars are popularity, not proof of effect. No named independent users were found in the README.
 
 ### HKUDS/Game-Anything
 
@@ -1080,7 +1080,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [nanolize]: https://github.com/NVlabs/nanolize
 [nanolize-harness]: https://github.com/NVlabs/nanolize/tree/main/nano-code2video/harness
 [nanolize-limits]: https://github.com/NVlabs/nanolize/blob/main/nano-code2video/harness/docs/LIMITATIONS.md
-[nanolize-migration]: ../sdlc-lcm/agentic-legacy-migration-validation-analysis.md
+[nanolize-migration]: ../sdlc-lcm/agentic-legacy-migration-validation-analysis.md#ports-and-rewrites-checked-against-a-frozen-original-added-2026-12-14
 [codegraph-section]: CC-code-tooling-landscape.md#codegraph-colbymchenry-and-spannercg
 [gameanything]: https://github.com/HKUDS/Game-Anything
 [x100]: https://github.com/DeadInternetStudios/100x-engineer-skill
