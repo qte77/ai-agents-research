@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462). Next free ID: N463.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 added 2026-12-26. Next free ID: N464.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -70,3 +70,4 @@ Other carried rows have no source-map line.
 | N460 | Deprecation rechecks due 2027-01-04 to 2027-01-08 | dated | Each recheck is done and the doc updated |
 | ~~N461~~ | ~~Agent memory leads (owner, 2026-12-25): `huggingface/funes` and arXiv 2612.37536 (MemoraX), placed in the existing agent memory coverage~~ | agent | Shipped in #1614 (funes section in the CC memory tooling landscape; MemoraX in the agent frameworks landscape, figures checked against the paper PDF; both in the memory hub) |
 | ~~N462~~ | ~~Leads from the seven inbox_2 screenshots of 2026-12-25 from 21:02 (owner, 2026-12-25)~~ | agent | Shipped in #1616 (quantization formats and where they run) and #1617 (SkillNet; single vs multi-agent comparison); the two agent memory leads went to N461 (#1614); FLiTo routed to agentic-cax-gauge (owner, 2026-12-25); the Grand Prix event page names no tracks or technologies, so no KB edit |
+| N463 | Fold-ins (owner, 2026-12-26, "Rows for all leads"): check the claim that AGENTS.md works from Claude Code 2.1.281 on when telemetry is off; the ContextCon hackathon page and its HackerEarth post; yugabyte.com; five pasted notes that arrived only as placeholders; the inbox_2 folder | agent | The claim is checked at source, each lead is placed or given a reason, and the pasted notes are re-pasted or dropped by the owner |
