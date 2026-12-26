@@ -40,7 +40,7 @@ Python client with `reasoningEngines` still in IAM permission names.
 | **Agent Registry** | Catalog of agents, Model Context Protocol (MCP) servers, tools and endpoints; comparison in [Agent registries compared][registries], not repeated | GA per release note of 2026-06-18 (standalone skills Preview; cross-cloud registration Limited Preview) |
 | **Managed Agents API** | Config-driven REST API for agents in a managed sandbox; not Anthropic's Claude Managed Agents ([CC-managed-agents-analysis.md](../../cc-native/agents-skills/CC-managed-agents-analysis.md)) | Preview, released 2026-05-19 per [release notes][relnotes] |
 | **Gemini Enterprise** | Business product: search, assistant, no-code agents, agent marketplace ([overview][ge-overview]) | Editions below; no-code agent builder labelled preview in the editions table |
-| **A2A** | Open agent-to-agent protocol; facts, governance and version caveats (including ADK's "Experimental" A2A badge) are in [ag-ui-protocol-landscape.md § A2A][a2a-corpus], not restated | Agent Runtime lists A2A as a supported way to use agents |
+| **A2A** | Open Agent2Agent Protocol; facts, governance and version caveats (including ADK's "Experimental" A2A badge) are in [ag-ui-protocol-landscape.md § A2A][a2a-corpus], not restated | Agent Runtime lists A2A as a supported way to use agents |
 
 Note for the registry comparison: [that table][registries] records no product-level label for Google's
 registry on the two pages it read; the release notes (2026-06-18) do state GA.
@@ -163,7 +163,7 @@ processing follows the model endpoint's location.
 [ge-overview]: https://docs.cloud.google.com/gemini/enterprise/docs/overview
 [ge-editions]: https://docs.cloud.google.com/gemini/enterprise/docs/editions
 [adk]: https://github.com/google/adk-python
-[a2a-corpus]: ../protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol
+[a2a-corpus]: ../protocols/ag-ui-protocol-landscape.md#a2a-agent2agent-protocol
 [gemini-cli]: ../coding-agents/gemini-cli-analysis.md
 [antigravity]: ../coding-agents/antigravity-analysis.md
 [agents-cli]: ../frameworks/agents-cli-analysis.md
