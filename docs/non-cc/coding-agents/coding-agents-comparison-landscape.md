@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents and harnesses compared from their own docs: input, media, configuration, CLI surface, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-25
+updated: 2026-12-26
 status: assess
 ---
 
@@ -518,6 +518,15 @@ searched, not read, in [goal loops](goal-loops-landscape.md).
   `bolt.diy` (`stackblitz-labs`, MIT) is a fork of `bolt.new` hosted in the StackBlitz Labs GitHub organization, started by Cole Medin
   per its README, that lets you pick any model; it is active (pushed 2026-11-21) ([bolt.new repo][bolt-repo],
   [bolt.diy repo][boltdiy-repo]).
+- **Local alternatives: Onlook and Dyad.** Both run on your own computer rather than in the vendor's cloud, so
+  they sit between the table above and the terminal harnesses. Onlook (`onlook-dev/onlook`, Apache-2.0,
+  28,705 stars, v2.0.2 released 2026-11-19; read 2026-12-26) is a local-first desktop design canvas: it opens a
+  Git repository on your machine, runs your own dev server and passes chat requests to the Claude Code or
+  ChatGPT/Codex account you connect ("We don't ship our own model"). Its README names Figma, V0 and Replit Agent
+  among the tools it replaces ([Onlook repo][onlook-repo]). Dyad (`dyad-sh/dyad`, 22,711 stars, v1.26.0
+  released 2026-12-14; read 2026-12-26) is a local AI app builder that its README compares to Lovable, v0 and
+  Bolt. Code outside `src/pro` is Apache-2.0; `src/pro` is under the Functional Source License 1.1
+  ([Dyad repo][dyad-repo]).
 - **Firebase Studio is not a current peer.** Google's docs say it sunsets on 2027-03-22, with new
   workspaces and signups disabled since 2026-06-22, and point to Google AI Studio and Google Antigravity
   ([Firebase docs][fbs]). Deployed apps keep running.
@@ -953,6 +962,8 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [bolt-price]: https://bolt.new/pricing
 [bolt-repo]: https://github.com/stackblitz/bolt.new
 [boltdiy-repo]: https://github.com/stackblitz-labs/bolt.diy
+[onlook-repo]: https://github.com/onlook-dev/onlook
+[dyad-repo]: https://github.com/dyad-sh/dyad
 [v0-docs]: https://v0.app/docs
 [v0-db]: https://v0.app/docs/databases
 [v0-gh]: https://v0.app/docs/github
