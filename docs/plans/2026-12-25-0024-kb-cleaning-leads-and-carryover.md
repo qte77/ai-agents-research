@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N466 added 2026-12-26. Next free ID: N467.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26. Next free ID: N468.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -74,3 +74,4 @@ Other carried rows have no source-map line.
 | ~~N464~~ | ~~Fold-ins (owner, 2026-12-26): NVlabs/nanolize, colbymchenry/codegraph, arXiv 2612.38570 (Memory as Program), Qiskit/rustworkx with NetworkX (owner: "we need them alongside and refed with the other graph packages"), context-dot-dev/blood-browser~~ | agent | Shipped in #1632 (nanolize), #1633 (codegraph), #1634 (MemAP), #1635 (Blood Browser) and #1636 (in-memory graph analysis libraries) |
 | ~~N465~~ | ~~The web-fetch subagent (owner, 2026-12-26, "Add plan row + PR"): a note in `CC-tools-inventory.md` on Claude Code's built-in `web-fetch` subagent (in sessions that use it, the main conversation has no `WebFetch` tool of its own), who gets it and how to turn it off; every sentence re-read word for word at the Claude Code docs and CHANGELOG~~ | agent | Shipped in #1638 |
 | N466 | CAx split with agentic-cax-gauge (owner, 2026-12-26, "Split by topic"): agent-integration facts (vendor MCP servers, app bridges, world models) stay in this repo; CAx domain depth (solvers, BIM vendors, CAD benchmarks) lives in `qte77/agentic-cax-gauge`; link both ways, no copies; add links to its reference docs and any vendor MCP rows it confirms at source once its plan 008 PRs merge | agent, after those PRs merge | Open |
+| N467 | Horizon trial (owner, 2026-12-26, "Plan row: 1-week trial"): Thysrael/Horizon, already a lead source in `ai-trend-signals-landscape.md`; first a security review of its code, dependencies and install steps, then one week outside every repo with a spend-capped LLM API key; compare its digest with the inbox and weekly trending leads (overlap, new leads, cost) and report before any adoption | owner: API key, budget and security-check method | Open |
