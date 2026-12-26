@@ -21,7 +21,7 @@ Three frequently-confused names occupy the agent↔user frontend layer in 2026: 
 
 Source: [CopilotKit — AG-UI vs A2UI][ag-vs-a2]
 
-## A2A (Agent-to-Agent Protocol)
+## A2A (Agent2Agent Protocol)
 
 The **agent ↔ agent** leg. Open protocol for interoperability between *opaque* agentic apps — agents on different frameworks discover each other, delegate tasks, and exchange results without exposing internal logic. Originally **Google**, donated to the **Linux Foundation** (2025; TSC spans AWS, Cisco, Google, IBM, Microsoft, Salesforce, SAP, ServiceNow). Spec at [a2a-protocol.org][a2a]; current **v1.0.1** (2026-05; v1.0.0 in 2026-03 broke from the v0.x line).
 
