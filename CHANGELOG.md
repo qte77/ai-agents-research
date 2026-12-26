@@ -13,6 +13,132 @@ How to add an entry (a `changelog.d/` fragment) and cut a release: [CONTRIBUTING
 
 <!-- scriv-insert-here -->
 
+## [0.45.0] - 2026-12-26
+
+### Added
+
+- Microsoft agent stack: the 66 local agents and VS Code extensions in Defender's AI agent support matrix, by vendor, with platforms, runtime protection and links to this corpus's coverage; plan rows N423 to N429 for the uncovered agents, agent desktops across clouds and sovereign models (N422).
+
+- Agent desktops and browser sandboxes across clouds (Microsoft, AWS, Google Cloud, Hetzner) in the computer-use agents landscape (N428)
+
+- European-built models table (Apertus 1.5, EuroLLM-22B, Prelude 9B, Teuken-7B, Mistral Large 4, GPT-NL 1.0) in the model provider configuration doc; Proton Lumo's model list in the enterprise OS matrix (N429)
+
+- AI certifications: a short section on Anthropic's learning resources beside the Claude credentials, covering the Claude Cookbook, three webinars (agent security, the November 2026 roadmap review, Claude in Microsoft Foundry) and the Claude Community with its Luma events calendar (N435).
+
+- Native-sources monitor: polls the Claude changelog RSS feed and reports each new item once; its state is seeded with the 50 items listed on 2026-12-24, and the report warns when none of the feed's previously seen items is still listed (N438).
+
+- Agentic-AI vulnerability landscape: Krebs's 2026-12-15 report of ARTEX agents searching employees' public commits for API keys, beside the ARTEX secrets bullet, with TruffleHog's `--include-members` and `--results=verified` as the defender's check (N443).
+
+- Engineering disciplines landscape: Blood, Anomaly's pre-alpha systems language built around fast incremental checks and testable services, beside Rattle; a pointer from the OpenCode analysis.
+- AI trend signals landscape: Horizon, a self-hosted news digest that scores items with a model against a rubric the user can define, noted as a lead source, not a signal.
+
+- Omni-Agent add-on perception harness (preprint) in the coding agents comparison, and onepot's agent-run chemistry workcells as a long-running example in the goal loops landscape (N459)
+
+- Semantic layers landscape: Netflix's observability ontology as a practitioner example, and its unlicensed third-party rebuild under Not included. Remote access landscape: TailRemote as a supporting tool.
+
+- funes (Hugging Face) session memory in the CC memory tooling landscape and the MemoraX W1 memory-writer paper in the agent memory infrastructure section (N461)
+
+- KV-cache serving landscape: a table of LLM quantization formats, methods and kernels (GGUF, K-quants, imatrix, AWQ, GPTQ, FP8, MXFP4, NVFP4, MLX, EXL3, Marlin) and where they run, with the NVFP4 KV cache note updated (N462).
+
+- Agent skill evolution research landscape: SkillNet (arXiv:2603.04448, `zjunlp/SkillNet`), with its catalog-size figures attributed to their sources (N462).
+- Orchestrators landscape, multi-agent failure modes: a controlled single- versus multi-agent comparison (arXiv:2612.28759), with its exceptions and limits (N462).
+
+- Coding agents comparison: Onlook and Dyad as local alternatives to the prompt-to-app builders (N459).
+- Orchestrators landscape: OpenHands, whose main repository became the Agent Canvas control center on 2026-07-27, with a harness-hub row (N459).
+
+- KV-cache serving landscape: "Batching and scheduling" section (Orca's iteration-level scheduling, FriendliAI's "iteration batching (a.k.a. continuous batching)", and the related vLLM and TensorRT-LLM terms), a cost-hub row, and a "Not included" table with USTM-1 (N459).
+
+- AG-UI landscape: OpenTag, CopilotKit's Slack and Teams starter on its Channels SDK, as a sibling of OpenBot; it is not listed in the always-on landscape (under 5,000 stars, no computer of its own by default) (N459).
+
+- AI trend signals: dated snapshot of seven open-source app alternatives from social lists, as a table (Open WebUI, OpenCut, Voicebox, Handy, Meetily, OpenSEO, OpenWhispr), facts from each repository, recorded as a lead (N459).
+
+- Research agents landscape: Open Notebook (self-hosted NotebookLM alternative) beside NotebookLM, and openai/math (manuscripts from an internal OpenAI model; vendor claims, with its own caveats and withdrawals) as a "Results, not a tool" paragraph before the measured-results evidence (N459).
+
+- Web scraping landscape: Blood Browser, a headless browser built from scratch and public since 2026-12-25, as a dated row and paragraph beside Lightpanda and moli, with its benchmarks marked self-reported (N464).
+
+- Graph databases landscape: in-memory graph analysis libraries section (NetworkX, rustworkx), linked from the docs that mention NetworkX and from the knowledge-graphs hub (N464).
+
+- Memory as Program (MemAP, arXiv 2612.38570) in the agent memory section of the agent frameworks landscape, with its caveats, and a memory hub pointer (N464).
+
+- Skills landscape: NVlabs/nanolize Nano Code2Video skill and harness, with the project's own cost table caveats and stated limitations; migration analysis star count refreshed (N464).
+
+- CC tools inventory: the built-in `web-fetch` subagent (who gets it, no `WebFetch` in the main conversation, model, rules and hooks, how to turn it off), checked against the Claude Code docs and CHANGELOG (N465).
+
+### Changed
+
+- Doc graph: under "Not in a topic hub", each group (Unfiled, Exempt by rule, Not hub content) now shows a visible caption saying which rule puts a doc there; before, the reason was only in hover text (N430).
+
+- AGENT_LEARNINGS: the bot-PR Lint `action_required` note now cites GitHub's documented rule (PRs opened with `GITHUB_TOKEN` start their `pull_request` runs in an approval-required state), the 30-day expiry of waiting runs, and the App-token fix tracked in qte77/.github#70 (N432).
+
+- CC models reference: Claude Opus 5.6 and Sonnet 5.6 (released 2026-12-21) added to the lifecycle and pricing tables, with Claude Code 2.1.354's new defaults and Enterprise exception, Claude app availability, Opus 5.6 fast mode and data retention, and the safeguard fallback; the models-page recommendation and the Sonnet 4.5 and Opus 4.5 replacements updated to the current pages (N433).
+
+- Claude Science: the standalone desktop app ended on 2026-12-16 (on Enterprise it ends on 2027-01-08) and the workbench is now a beta inside Claude; the analysis gains a "Moved into Claude" section and the two summary lines follow (N434).
+- Claude product pages read 2026-12-24 (N434): Code Review's product page time figure beside the older docs figure, Claude Ship's beta label, the Claude Security plugin and managed-product status with Academy billing, the Managed Agents Bedrock status that differs by page, Duet's default model, and a Claude Tag row in the always-on teammate landscape.
+
+- claude.dev is now described as Anthropic's developer blog on the evidence of claude.com's navigation and the page metadata, replacing a hedge in the evaluation resources landscape (N435).
+- Unhobbling agent harnesses: the token-budget countdown result and the `harness-audit` and `prompt-audit` commands, in the disciplines landscape and the skills adoption analysis (N435).
+- AI certifications: the Claude Partner Network's initial $100 million commitment and free membership in the timeline, a Claude Academy courses row, and the service-partner and Powered by Claude directory counts (N435).
+
+- Advisor: the Claude changelog now states that the experimental advisor turns off on January 5, 2027, when Claude Code is used through Anthropic's own API and apps, with an environment variable to turn it back on for now; the advisor analysis and the tools inventory cite it (N436).
+- Session cost: the holiday 2026 usage promotion (dates, plans, exclusions, half-count rule, one-time reset) (N436).
+- Memory: claude.ai memory import, marked as app memory rather than Claude Code memory (N436).
+
+- Agentic engineering disciplines landscape: Rattle's star count refreshed, rattle.fast added as a labelled secondary guide (its den registry and audits page), and a short table of tools that verify Rust today (Verus, Anneal, Kani, Creusot, Aeneas), each read from its own repo (N437).
+
+- opencode: the desktop app and Web UI run on Rune since v2.6.0 (2026-12-17), replacing the "announced, not shipped" line; vendor speed and memory figures labelled as such, Rune's own memory table attributed to a bare window; version v2.6.7 and stars refreshed (N447).
+
+- Session cost analysis: the holiday letter sticker pack and the extra guest passes from the holiday promotion article, with the owner's observation of the `/letter` notice (N449).
+
+- Plan 0023: rows N453 (browser agents) and N456 (general AI tools) checked and closed with a status and reason per name; nothing added to the docs.
+
+- Cursor analysis: Supermaven's move into Cursor (2024) and its sunset (2025) under Tab autocomplete.
+- Coding agents comparison: v0's rename to v0.app, Replit's 2026 raise with Agent 4 and its acquisition of Cline.
+- Cline analysis: owner change to Replit (announced 2026-12-16); Cline stays Apache-2.0.
+- Code tooling landscape: Qodo noted as formerly CodiumAI.
+
+- GitHub Enterprise Cloud trial limits, managed user restrictions and data residency regions; holiday 2026 usage promotion eligibility and reset behaviour; claude-for-legal repository figures re-read (N458).
+
+- Plan 0024: rows N458 (Enterprise Cloud, holiday promotion and claude-for-legal facts, #1613) and N461 (funes and MemoraX, #1614) struck as shipped.
+- kb-papers feed refreshed: 31 newly cited arXiv papers, MemoraX (2612.37536) among them.
+
+- Domyn Agents listed under Not included in the coding agents comparison (below the adoption criterion) (N459)
+
+- fast-anything refreshed to v4.0.1 and NVIDIA Auto Ontology to v1.5.0, with its authentication cautions re-quoted and its contribution policy corrected.
+
+- Plans: plan 0024 opened (29 open rows carried from plan 0023 plus N457 to N462); plan 0023 superseded.
+
+- Link-rot issue #865: repointed three failing links. CAP paper → dated Wayback capture (title page checked); HUMAN AgentCore release → Wayback capture made 2026-12-26 and read, so the row is now "Announced" with the release date; CodeBuddy v2.0 → PingWest report in place of the unreachable EEWorld mirror; Lex API rows → the i-dot-ai/lex GitHub repo (the site resets every connection; the repo is active and its README confirms the listed features).
+
+- VS Code Copilot Chat: the plans table is re-read from GitHub (2026-12-26), with Student and Copilot access rows added; the April 2026 sign-up pause notice is no longer on GitHub's plans page (N418).
+- GitHub Actions: the Copilot coding agent cost is dated, with a note that GitHub's plans docs contradict themselves on whether Copilot Free includes it (N417).
+
+- Six Claude Code docs that discuss Unix domain sockets, named pipes or inter-process messaging now link the
+  agent transports and IPC landscape (N419).
+
+- A2A is now spelled "Agent2Agent" across 22 docs, the name the A2A project itself uses; the A2A section anchor moved to `#a2a-agent2agent-protocol` and every link to it was updated; generic "agent-to-agent" wording is unchanged (N420).
+
+- CC memory tooling landscape, Meko: Yugabyte's home page token claims (93% fewer input tokens against the whole datapack, 3–5x cheaper tokens), the pairing with YugabyteDB AMP, and refreshed repo stats (N459).
+
+- Plan 0024: row N462 (inbox_2 leads of 2026-12-25 from 21:02: quantization formats #1616, SkillNet and single vs multi-agent comparison #1617) struck as shipped.
+
+- CC code-analysis tooling landscape, CodeGraph: the 53% faster headline figure, the CLI block in both benchmark arms, the re-index speed claim, freshness caveats, nanolize's use of it, and refreshed repo stats (N464).
+
+- `research-agents-landscape.md`: the Coscientist link points at its PubMed Central copy, and the OpenScientist Nature Medicine reference cites its Europe PMC index record (title, journal, date), because both nature.com pages answered HTTP 503 to every link check on 2026-12-26.
+
+- Plan 0024: rows N463 (2026-12-26 fold-ins: Meko and Yugabyte in #1625, the AGENTS.md claim checked) and N464 (nanolize #1632, codegraph #1633, MemAP #1634, Blood Browser #1635, graph analysis libraries #1636) struck as shipped; rows N465 (web-fetch subagent note) and N466 (CAx split with agentic-cax-gauge) added; the lead issue #1541 cited in rows N440 to N446 is now in backticks, so the plan check reads it as context; next free ID N467.
+
+- Plan 0024: row N463 for the owner's 2026-12-26 fold-ins; next free ID N464.
+
+### Fixed
+
+- Anthropic's multi-agent systems article moved from `claude.com/blog/` to `claude.com/resources/articles/`; the workflow frameworks landscape and plan 0023 now link the new URL.
+
+- Native-sources monitor: the Claude Code enhancement issues source now reads every open issue created in the last 8 days instead of the newest 300, which covered only about 3 to 4 days of a week's filings; a 2000-issue page cap warns in the job log and step summary if reached.
+
+- Software factory landscape: a dated Wayback capture beside the Uber cost post, which intermittently answers the link checker with HTTP 406.
+
+- LLM gateways: the dead Portkey Claude Code product page is replaced by Portkey's Claude Code docs page.
+
 ## [0.44.0] - 2026-12-23
 
 ### Added
