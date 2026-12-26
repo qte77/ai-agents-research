@@ -82,15 +82,15 @@ this entry adds only the harness-agnostic fleet-management framing. Evidence lev
 ## OpenHands Agent Canvas (OpenHands/OpenHands)
 
 [OpenHands][openhands-gh] (formerly OpenDevin; the `OpenDevin/OpenDevin` and `All-Hands-AI/OpenHands` names both
-resolve to this repository) is no longer the agent codebase that most of the KB's passing mentions refer to. A commit
-on 2026-07-27 cleared the repository for "Agent Canvas", and the earlier code moved to the archived `OpenHands/legacy`
-repository. The README now calls it "The self-hosted developer control center for coding agents and automations":
+resolve to this repository) no longer holds the agent code that earlier mentions of OpenHands (for example in benchmarks) usually mean. A
+[commit][openhands-clear] on 2026-07-27 cleared the repository for "Agent Canvas", and the earlier code moved to the
+archived [`OpenHands/legacy`][openhands-legacy] repository. The README now calls it "The self-hosted developer control center for coding agents and automations":
 a local web interface for starting conversations and scheduled automations that "runs the open source OpenHands
 agent out-of-the-box, but can use third-party agents such as Claude Code, Codex, Gemini CLI, Pi, and OpenCode". The
-agent itself and its server live in the [Software Agent SDK][openhands-sdk] (MIT, 1,559 stars). The README's default
-install runs the agent server directly on your machine and warns that the agent then has full access to your
-filesystem; a Docker option runs each conversation in its own container. The standalone CLI's README says it is no
-longer actively maintained. OpenHands Enterprise is a separate repository under the PolyForm Free Trial licence,
+agent itself and its server live in the [Software Agent SDK][openhands-sdk] (MIT, 1,559 stars, read 2026-12-26). The README's first
+install option runs the agent server directly on your machine and warns that the agent then has full access to your
+filesystem; a Docker option runs each conversation in its own container. The standalone [CLI][openhands-cli]'s README says it is no
+longer actively maintained. [OpenHands Enterprise][openhands-ent] is a separate repository under the PolyForm Free Trial licence,
 which its README says is "**not** an open source license", limited to 30 days a year without a commercial licence.
 
 - MIT; 96,419 stars, latest release `v1.60.0` published 2026-12-24, last push 2026-12-26 (`gh api` and READMEs, read
@@ -312,7 +312,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Scaling Swarms to Thousands of Agents][hf-swarms] | Hugging Face PyBot field report: 1,000-agent run, scaling and Git lessons (read 2026-11-27) |
 | [SmolSwarm blog][hf-smolswarm-blog] · [smol-swarm][hf-smolswarm-repo] · [SmolSwarm-9B card][hf-smolswarm-model] · [Legion][hf-legion] | Recipe, training data size, benchmark table, hardware; repo licence, stars and dates via `gh api` (read 2026-12-22) |
 | [stablyai/orca][orca-gh] | README features, LICENSE, `gh api` stars, forks, release, read 2026-12-04 |
-| [OpenHands/OpenHands][openhands-gh] · [Software Agent SDK][openhands-sdk] | Agent Canvas README, migration commit, licences, `gh api` stars and release, read 2026-12-26 |
+| [OpenHands/OpenHands][openhands-gh] · [migration commit][openhands-clear] · [Software Agent SDK][openhands-sdk] · [legacy][openhands-legacy] · [CLI][openhands-cli] · [Enterprise][openhands-ent] | Agent Canvas README, migration commit, licences, `gh api` stars and release, read 2026-12-26 |
 | [OrchestratorInc/agent-orchestrator][oinc] | README description, license, stars and latest release, read 2026-12-03 |
 
 [air]: air-analysis.md
@@ -353,3 +353,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [orca-gh]: https://github.com/stablyai/orca
 [openhands-gh]: https://github.com/OpenHands/OpenHands
 [openhands-sdk]: https://github.com/OpenHands/software-agent-sdk
+[openhands-clear]: https://github.com/OpenHands/OpenHands/commit/cb9138ca
+[openhands-legacy]: https://github.com/OpenHands/legacy
+[openhands-cli]: https://github.com/OpenHands/OpenHands-CLI
+[openhands-ent]: https://github.com/OpenHands/enterprise
