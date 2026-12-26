@@ -132,7 +132,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Pro² Agent (arXiv 2611.25357)][pro2] | Abstract page and HTML: MLE-Bench and PostTrainBench results, no code link (2026-12-04) |
 | [PaperOrchestra (arXiv 2604.05018)][paperorchestra] | Abstract page: system, benchmark, human-eval margins (2026-12-04) |
 | [openscientist-io/openscientist][openscientist] | README, license, stars via `gh api` (2026-12-04) |
-| [OpenScientist Nature Medicine article, Europe PMC index record][openscientist-nm] | Title, journal and date only; the article page was unreadable (login redirect on 2026-12-04, HTTP 503 on 2026-12-26), so its content is unverified |
+| [OpenScientist Nature Medicine article, Europe PMC index record][openscientist-nm] | Title, journal, date and PMID only (read 2026-12-26); the article page was unreadable (login redirect on 2026-12-04, HTTP 503 on 2026-12-26), so its content is unverified |
 | [alphaXiv AI track][alphaxiv-ai-track] · [AgentAlphaXiv dataset][agentalphaxiv-ds] | Track page and dataset card: counts, license, snapshot date (2026-12-04) |
 | [Agentic Search in the Wild (arXiv 2601.17617)][agentic-search-wild] · [logs][agentic-search-logs] | SIGIR 2026 log study of agent search sessions; CC-BY-4.0 dataset |
 | [AI-Researcher (HKUDS)][ai-researcher] · [paper][ai-researcher-paper] | Literature→manuscript pipeline + Scientist-Bench |
