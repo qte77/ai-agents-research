@@ -138,19 +138,24 @@ elementalsouls/Claude-BugHunter 8,163; kunkundi/crossdesk 2,930; cathrynlavery/d
 adding any of these to the corpus, check them under the
 [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter).
 
-**Snapshot, open-source alternatives lists seen 2026-12-23 to 2026-12-25.** Social posts that list open-source
-replacements for commercial apps named these seven; the facts below are from each repository (`gh api`, read
-2026-12-26), not from the posts. [Open WebUI][alt-openwebui], a chat interface for Ollama and OpenAI-compatible
-APIs: 162,158 stars, v0.14.3 released 2026-12-18, under its own licence, BSD-style plus a clause that forbids
-removing its branding in deployments with more than 50 end users in 30 days unless the licensee has written
-permission or an enterprise licence. [OpenCut][alt-opencut], "The open-source CapCut alternative": 101,127
-stars, MIT, last push 2026-09-24. [Voicebox][alt-voicebox], a voice cloning and dictation studio: 63,786 stars,
-MIT, last push 2026-12-16. [Handy][alt-handy], offline speech-to-text: 43,944 stars, MIT, last push 2026-12-22.
-[Meetily][alt-meetily], a local meeting note taker: 33,747 stars, MIT, last push 2026-12-25.
-[OpenSEO][alt-openseo], "Open source alternative to Semrush and Ahrefs": 31,476 stars, MIT, last push
-2026-12-24. [OpenWhispr][alt-openwhispr], dictation with local or bring-your-own-key cloud models: 14,200 stars,
-MIT, last push 2026-12-25. They are end-user apps, not agent tooling; read them as a sign of demand for local,
-self-hosted AI apps, and check any of them under the pruning rule before adding it elsewhere.
+**Snapshot, open-source alternatives lists seen 2026-12-23 to 2026-12-25 (posts not cited).** Social posts that
+list open-source replacements for commercial apps named the seven apps below. The facts come from each repository
+(README, LICENSE, `gh api`, read 2026-12-26), not from the posts. This list is not from GitHub Trending, and the
+star counts are all-time totals, not weekly gains.
+
+| App | What it is | Stars | Licence | Last push | Caveat |
+| --- | --- | --- | --- | --- | --- |
+| [Open WebUI][alt-openwebui] | Chat interface for Ollama and OpenAI-compatible APIs; v0.14.3 released 2026-12-18 | 162,158 | Own licence: BSD-style plus a branding clause | 2026-12-25 | The clause forbids altering, removing, hiding or replacing its branding in any deployment or distribution, unless no more than 50 people use it in any rolling 30 days or the licensee has written permission or an enterprise licence; so not a plain open-source licence |
+| [OpenCut][alt-opencut] | "The open-source CapCut alternative", a video editor | 101,127 | MIT | 2026-09-24 | README says it is being rewritten from the ground up and points users to the previous version, whose repository is now archived |
+| [Voicebox][alt-voicebox] | Local-first voice cloning, speech and dictation studio | 63,786 | MIT | 2026-12-16 | Agents can speak through it via its MCP server |
+| [Handy][alt-handy] | Offline speech-to-text | 43,944 | MIT | 2026-12-22 | |
+| [Meetily][alt-meetily] | Local meeting transcription and notes | 33,747 | MIT | 2026-12-25 | API, MCP and team features are in the paid Meetily PRO |
+| [OpenSEO][alt-openseo] | "Open source alternative to Semrush and Ahrefs" | 31,476 | MIT | 2026-12-24 | Ships an MCP server and Agent Skills; data needs your own paid DataForSEO API key |
+| [OpenWhispr][alt-openwhispr] | Dictation with local or bring-your-own-key cloud models | 14,200 | MIT | 2026-12-25 | Also sells paid cloud plans |
+
+Most are apps for people first, though several also connect to AI agents (OpenSEO and Voicebox through MCP). Read
+the list as a lead on interest in open-source, often local, alternatives, not as evidence of demand or use, and
+check any of them under the pruning rule before adding it elsewhere.
 
 ## Research papers (arXiv)
 
