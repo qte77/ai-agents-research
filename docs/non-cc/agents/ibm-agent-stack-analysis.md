@@ -30,7 +30,7 @@ ADK docs site and the pricing page were readable.
 
 - **Native agents** combine an LLM, instructions, tools, collaborator agents, optional knowledge and
   optional scheduling; **external agents** are integrated from other platforms (watsonx.ai,
-  Salesforce Agentforce, third-party frameworks) through protocols such as `external_chat` or Agent-to-Agent Protocol (A2A)
+  Salesforce Agentforce, third-party frameworks) through protocols such as `external_chat` or Agent2Agent Protocol (A2A)
   (documented, [agents overview][adk-agents]).
 - ADK 2.20.0 (2026-11-11 per the [release notes][adk-release]) adds live-agent escalation, registering
   external agents for the **control plane only**, PKCE for OAuth 2.0 authorization-code connections and
