@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 ## Summary
@@ -793,6 +793,41 @@ A Claude Code plugin and agent skill, plus plain Python scripts, that turns a ph
 
 **Idea to reuse:** make the agent separate what it measured from what it guessed, and give it a known size to anchor scale, instead of letting it invent dimensions. Adoption check: created 2026-12-16, so under a week old; 147 forks; the README names no independent users. It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity, not on proven benefit. For driving Blender's own scripting API through an MCP (Model Context Protocol) server instead, see [App bridges instead of screens: Blender and Bonsai](../non-cc/agents/computer-use-agents-landscape.md#app-bridges-instead-of-screens-blender-and-bonsai-checked-2026-11-24); for a modelling engine built for agents, see [wrong-nebula/sculta](#wrong-nebulasculta) above.
 
+### NVlabs/nanolize: Nano Code2Video
+
+**Repo**: [NVlabs/nanolize][nanolize] | **Stars**: 3,589 (`gh api` read 2026-12-26) | **License**: Apache-2.0 (`gh api` read 2026-12-26) | **Version**: no GitHub releases; the harness's own `VERSION` file reads 0.1.0 (read 2026-12-26)
+
+The repository, in NVIDIA's NVlabs GitHub organization, has three parts (README read 2026-12-26):
+
+- the **nanolize** engine that shrinks an existing repository, already covered in [agentic legacy migration § Ports and Rewrites][nanolize-migration];
+- a general **nano-coding** skill for lean code from the first pass;
+- **Nano Code2Video**, which turns a written brief into a film.
+
+Code2Video ships two ways:
+
+- a single-agent skill that writes code to build 3D scenes, animate cameras and sync sound;
+- a multi-agent [harness][nanolize-harness]. It splits a brief into shot requirements (a "shot contract"), has builder agents work on separate assets as Python code and Blender files, which an integrator combines into one scene, renders previews for review and sends the chosen version of each shot to a Slurm render farm.
+
+Before a decision, the harness ties each preview to the specific candidate version that produced it, with recorded checksums, and the scheduler pauses the decision when a required file is missing or has changed.
+
+Install options:
+
+- copy the nano-coding `SKILL.md` into an agent's `skills/` folder, or copy the whole Code2Video `skill/` folder, since its skill loads files from `references/` and `assets/` beside it;
+- add the engine as a Claude Code plugin from the repository's own marketplace;
+- use the Codex plugin.
+
+The engine also runs as an MCP server, and the README names codegraph (see the [code-tooling landscape][codegraph-section]) as the builder of its repository structure index.
+
+**Cost, as reported by the project.** The full example needs "one node with four CUDA GPUs" and paid model sessions, with sign-in to both Codex CLI and Claude Code. A CPU smoke test runs with stand-in agents and needs no model logins, but it still uses cluster CPU time and the Codex CLI directory set in the site configuration. The README lists seven productions. They run from two 15-second shorts (172 and 181 agents, $376.60 and $358.44 in model cost) to the 232-second Apollo 11 film, the largest by length, agents, tokens and cost (14,271 agents, about 23.4 billion tokens, $14,660.39, 500.43 GPU hours). The most GPU hours went to the 40-second Rally in the Rain (731.30). The README gives the model costs as estimates at historical rates that exclude GPU charges, counts GPU hours as allocated capacity, and says a production may span multiple runs and manual edits and can need external assets and human input.
+
+**Limitations, stated by the harness itself** ([LIMITATIONS][nanolize-limits], read 2026-12-26):
+
+- it is a research preview, and results can vary with identical settings;
+- concurrency limits do not cap model spending;
+- end-to-end verification with real sessions is still pending for the public preview.
+
+**Idea to reuse:** tie every review decision to a checksummed candidate version, so the version reviewed is the version rendered. LIMITATIONS still asks the user to check the delivered resolution and notes that some motion data can lock before review. Adoption check: created 2026-12-04, so three weeks old; stars are popularity, not proof of effect. No named independent users were found in the README.
+
 ### HKUDS/Game-Anything
 
 **Repo**: [HKUDS/Game-Anything][gameanything] | **Stars**: 8,022 (`gh api` read 2026-12-16) | **License**: MIT (LICENSE file read 2026-12-16) | **Version**: v0.1.3 (2026-12-14)
@@ -984,6 +1019,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Vincentwei1021/video-shotcraft][shotcraft] · [JuneYaooo/rea-video][reavideo] · [lemomo-ai/lemo-opuscar][lemoopuscar] · [nexu-io/opengame][opengame] | Video, film-style and game-making skills (stars, licences, READMEs; `gh api` and LICENSE files read 2026-12-08) |
 | [wrong-nebula/sculta][sculta] · [HKUDS/Game-Anything][gameanything] | 3D modelling engine and learning-game harness (READMEs, LICENSE files and `gh api` read 2026-12-16) |
 | [TiElixir/blender-anything][blender-anything] | Video-to-Blender skill: README, LICENSE, releases and `gh api` (read 2026-12-22) |
+| [NVlabs/nanolize][nanolize] · [harness LIMITATIONS][nanolize-limits] | Code2Video skill and harness: README, harness README and limitations, `gh api` record (read 2026-12-26) |
 | [DeadInternetStudios/100x-engineer-skill][x100] | Long-running build-and-review skill (5,572 stars, MIT; README read 2026-12-08) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
 | [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, jakubkrehel/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
@@ -1041,6 +1077,11 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [opengame]: https://github.com/nexu-io/opengame
 [sculta]: https://github.com/wrong-nebula/sculta
 [blender-anything]: https://github.com/TiElixir/blender-anything
+[nanolize]: https://github.com/NVlabs/nanolize
+[nanolize-harness]: https://github.com/NVlabs/nanolize/tree/main/nano-code2video/harness
+[nanolize-limits]: https://github.com/NVlabs/nanolize/blob/main/nano-code2video/harness/docs/LIMITATIONS.md
+[nanolize-migration]: ../sdlc-lcm/agentic-legacy-migration-validation-analysis.md#ports-and-rewrites-checked-against-a-frozen-original-added-2026-12-14
+[codegraph-section]: CC-code-tooling-landscape.md#codegraph-colbymchenry-and-spannercg
 [gameanything]: https://github.com/HKUDS/Game-Anything
 [x100]: https://github.com/DeadInternetStudios/100x-engineer-skill
 [emil]: https://github.com/emilkowalski/skills
