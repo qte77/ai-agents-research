@@ -349,6 +349,7 @@ Cross-ref: [CC-agent-teams-orchestration.md](../agents-skills/CC-agent-teams-orc
 - [CC-env-vars-reference.md](CC-env-vars-reference.md) — `BASH_DEFAULT_TIMEOUT_MS`, `BASH_MAX_OUTPUT_LENGTH`
 - [CC-binary-architecture.md](CC-binary-architecture.md) — Binary analysis methodology
 - [CC RE landscape](../../cc-community/CC-reverse-engineering-landscape.md) — Community RE tools
+- [agent-transports-ipc-landscape.md](../../non-cc/protocols/agent-transports-ipc-landscape.md#transports-and-their-documented-users) — Unix domain sockets (the UDS Inbox listed above) beside other agent transports
 
 ## Sources
 

@@ -102,7 +102,8 @@ URL: [ghuntley][ghuntley]
 
 Interactive visual documentation of CC internals built from the `@anthropic-ai/claude-code@2.1.88` npm sourcemap exposure (2026-03-31; the site itself says only "based on publicly available source code" and names neither version nor sourcemap, so that attribution is unverified at this source). Created by autocracy101 (`github.com/zackautocracy`) within hours of the leak using AI-assisted development.
 
-**Sections**: Architecture Explorer (color-coded codebase tiles linking to source files), Agent Loop (message processing from `TextInput.tsx` through response), Tool Systems (40+ tools categorized by function), Command Catalog (50+ slash commands), Hidden Features (Buddy, Kairos, UltraPlan (since removed), Coordinator Mode, Bridge, Daemon Mode, UDS Inbox, Auto-Dream).
+**Sections**: Architecture Explorer (color-coded codebase tiles linking to source files), Agent Loop (message processing from `TextInput.tsx` through response), Tool Systems (40+ tools categorized by function), Command Catalog (50+ slash commands), Hidden Features (Buddy, Kairos, UltraPlan (since removed), Coordinator Mode, Bridge, Daemon Mode, UDS Inbox, Auto-Dream). UDS stands for Unix domain socket; see
+[agent-transports-ipc-landscape.md][transports] for how it compares with other agent transports.
 
 **Companion repo**: zackautocracy/claude-code *(now redirects to razakiau/claude-code; 1,047 stars, last push 2026-03-31, `gh api` 2026-11-22)* — read-only source snapshot the site navigates. No license. Described as maintained for *"educational, defensive security research, and software supply-chain analysis."*
 
@@ -207,6 +208,7 @@ Tracking issue: [qte77/ai-agents-research#70][tracking-issue]
 [cl4r1t4s]: https://github.com/elder-plinius/CL4R1T4S
 [binary-arch]: ../cc-native/configuration/CC-binary-architecture.md
 [tools-inv]: ../cc-native/configuration/CC-tools-inventory.md
+[transports]: ../non-cc/protocols/agent-transports-ipc-landscape.md#transports-and-their-documented-users
 [env-ref]: ../cc-native/configuration/CC-env-vars-reference.md
 [tracking-issue]: https://github.com/qte77/ai-agents-research/issues/70
 [ccunpacked]: https://ccunpacked.dev/
