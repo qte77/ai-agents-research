@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-12-25
+updated: 2026-12-26
 status: reference
 ---
 
@@ -36,6 +36,24 @@ Anthropic's per-model minimums verified against the [prompt-caching docs][anthro
 [CC-prompt-caching-behavior.md](../../cc-native/context-memory/CC-prompt-caching-behavior.md).
 
 ## 2. Serving-engine internals
+
+### Batching and scheduling
+
+How a server groups requests decides how long each KV cache stays in memory, so it comes before the cache sections below.
+
+- **Orca** ([paper][orca], OSDI '22, 2022-07; FriendliAI and Seoul National University). With request-level
+  batching, a finished request waits for the whole batch and a new one waits for the next batch. Orca's
+  *iteration-level scheduling* runs the model one iteration at a time on the batch, so requests can leave and join
+  between iterations. *Selective batching* batches only some operations, because requests at different stages give the
+  others tensors of different shapes, which cannot be merged into one batch. Authors' headline number: 36.9x throughput at the same latency against NVIDIA FasterTransformer on
+  GPT-3 175B (PDF abstract, read 2026-12-26).
+- **Names for the same idea.** FriendliAI, the Orca authors' company, calls it "iteration batching (a.k.a. continuous
+  batching)" and says it came out of the Orca paper ([blog][friendli-iter], 2023-09-27, read 2026-12-26). vLLM lists
+  "continuous batching of incoming requests" ([docs][vllm-docs]) and TensorRT-LLM calls it in-flight batching
+  ([overview][trtllm-overview]); the PagedAttention paper cites Orca for iteration-level scheduling. A vendor's batching
+  label can therefore cover the same mechanism.
+- **Next step:** Sarathi-Serve's chunked prefills let new requests join without stalling decodes; see its row in
+  [Which bottleneck each paper removes](#which-bottleneck-each-paper-removes).
 
 ### Memory management / paging
 
@@ -318,10 +336,17 @@ compute side (inferred here). Check it against your own model, precision and har
   is small by construction (MLA/GQA/CLA)" + "treat the KV cache as a first-class distributed/tiered
   storage system (Mooncake/LMCache/disaggregation)."
 
+## Not included
+
+| Name | Reason | Date | Link |
+|---|---|---|---|
+| USTM-1 (`Mingaycat/USTM-1`) | Criterion 3: a 155,472-parameter chatbot stored in MXFP4 that runs on a Casio fx-9750GIII calculator; 55 stars, last push 2026-12-22 (`gh api` 2026-12-26), and no named users or measured benefit. The format itself is in [Quantization formats](#quantization-formats-and-where-they-run). Reassess: 1,000 stars or a named independent user | 2026-12-26 | [repo][ustm1] |
+
 ## Sources
 
 | Source | Content |
 |---|---|
+| [Orca][orca] · [FriendliAI on iteration batching][friendli-iter] · [vLLM docs][vllm-docs] · [TensorRT-LLM overview][trtllm-overview] | Batching and scheduling (read 2026-12-26) |
 | [Anthropic prompt caching][anthropic-caching] | Per-model minimums, TTL, pricing (verified 2026-07-08) |
 | [OpenAI prompt caching][openai-caching] · [Gemini caching][gemini-caching] | Vendor prefix/context caching |
 | [PagedAttention][paged] · [vLLM APC][vllm-apc] | Paged memory + prefix caching |
@@ -348,6 +373,11 @@ compute side (inferred here). Check it against your own model, precision and har
 [openai-caching]: https://developers.openai.com/api/docs/guides/prompt-caching
 [gemini-caching]: https://aistudio.google.com/docs/caching
 [paged]: https://arxiv.org/abs/2309.06180
+[orca]: https://www.usenix.org/conference/osdi22/presentation/yu
+[friendli-iter]: https://friendli.ai/blog/llm-iteration-batching
+[vllm-docs]: https://docs.vllm.ai/en/latest/
+[trtllm-overview]: https://nvidia.github.io/TensorRT-LLM/overview.html
+[ustm1]: https://github.com/Mingaycat/USTM-1
 [transformer]: https://arxiv.org/abs/1706.03762
 [flashattn]: https://arxiv.org/abs/2205.14135
 [flashattn2]: https://arxiv.org/abs/2307.08691
