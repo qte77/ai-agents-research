@@ -3,7 +3,7 @@ title: Graph Databases & Query Languages — Agent Landscape
 source: https://opencypher.org/
 purpose: A thin dated table of graph query languages, graph databases relevant to agents, text-to-query evidence and graph MCP servers, linking the per-tool analyses. Facts as of 2026-11-19.
 created: 2026-11-19
-updated: 2026-12-08
+updated: 2026-12-26
 status: assess
 ---
 
@@ -79,7 +79,7 @@ An n-ary fact is one relation among three or more things (a purchase: buyer, sel
 | [pymnet][pymnet] | Multilayer networks in the Kivelä formalism, Python; JOSS paper | GPL-3.0 (`LICENSE.txt`) | 169 · last push 2024-07-24 (no push for about 28 months, no GitHub release) |
 | [HyperGraphDB][hgdb] | Embeddable Java hypergraph store; the site title reads "A Graph Database" and its README gives no data-model detail, so hyperedge semantics are **not verified here** | Apache-2.0 (`LICENSE.txt`) | 252 · 2026-10-25 (commits resumed 2026-10) · tag v1.3, no GitHub release |
 
-Left out: further hypergraph or multilayer Python packages that were not checked (adoption unknown); pymnet and HyperGraphDB are kept with their caveats because they are the named multilayer and hypergraph-store references, not because they are recommended.
+Left out: further hypergraph or multilayer Python packages that were not checked (adoption unknown); pymnet and HyperGraphDB are kept with their caveats because they are the named multilayer and hypergraph-store references, not because they are recommended. General-purpose graph libraries are in [In-memory graph analysis libraries](#in-memory-graph-analysis-libraries).
 
 **[rete][rete]** (Apache-2.0, 74 stars, created 2026-06-05, v0.7.8 on 2026-11-22; read 2026-11-27) stores an RDF graph in one immutable file queried with SPARQL over HTTP range requests, with no server. Its README calls it "highly experimental" and says it is not a database (immutable files, no writes or transactions). Evidence level: small, young project; relevant here only as a way to publish a read-only RDF graph (and its named graphs) for an agent to query.
 
@@ -140,6 +140,19 @@ switch (not on the experimental server), and Neptune none (use IAM). The Neo4j R
 read-only classification can be bypassed, so a switch is a convenience, not a boundary. For role,
 branch and injection controls see [Write safety][adb-ws] in Agentic Database Access.
 
+## In-memory graph analysis libraries
+
+NetworkX and rustworkx run graph algorithms on a graph held in the process's memory. They are libraries, not databases: they sit beside the [graph databases](#graph-databases-relevant-to-agents) above, not in place of them.
+
+| Library | License | Stars · latest release | Language | Role |
+|---|---|---|---|---|
+| [NetworkX][networkx] | 3-clause BSD (`LICENSE.txt`; the GitHub API gives no SPDX id) | 17,489 · 3.7, 2026-09-21 (read 2026-12-26) | Python | "a Python package for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks" (README) |
+| [rustworkx][rustworkx] (Qiskit) | Apache-2.0 (`LICENSE`) | 1,849 · 0.18.1, 2026-07-29 (read 2026-12-26) | Rust, with a Python API | "A high-performance, general-purpose graph library for Python, written in Rust" (README) |
+
+**Trade-off (authors' claim).** rustworkx's guide for NetworkX users says "the goal of the project is to provide a similar level of functionality and utility to what networkx offers but with much faster performance" ([guide][rx-nx]); its documentation also says it "is not a drop-in replacement for NetworkX" ([docs home][rx-docs]).
+
+**In agent tooling.** NetworkX appears in this corpus in code and knowledge graphs ([Graphify](../../cc-community/CC-code-tooling-landscape.md#graphify-safishamsi), [Docling Graph](web-scraping-extraction-landscape.md), a [P&ID knowledge-graph skill](../../cc-community/CC-community-skills-landscape.md#scottduncanaipid-to-knowledge-graph)) and in [agent coordination analysis](../../sdlc-lcm/agent-evaluation-metrics-landscape.md). We found no link to AI agents in the rustworkx pages read for this section (README, docs home, NetworkX guide), and no other mention of it in this corpus. For multiway relations see the [hypergraph and multilayer libraries](#higher-order-and-layered-relationships).
+
 ## Not Verified
 
 - Native n-ary support was read first-party for TypeDB (roles) and HyperGraphDB only at title level; Neo4j, Memgraph, FalkorDB, Kuzu, AGE, NebulaGraph, Neptune, HelixDB, LatticeDB and Minigraf were not checked for hyperedges or multilayer queries (the property-graph row above rests on the Neo4j concepts page). Retrieval and memory evidence is in the [frameworks doc][fw-hyper].
@@ -169,6 +182,7 @@ Entries below fail the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-w
 | [N-ary relations note][nary] · [Multilayer networks][kivela] · [TypeDB docs][typedb-docs] · [hypergraphdb.org][hgdb-site] | W3C note (2006), arXiv abstract page, TypeDB entities-relations-attributes page, site title |
 | [typedb][typedb] · [HyperNetX][hnx] · [xgi][xgi] · [pymnet][pymnet] · [hypergraphdb][hgdb] · [rete][rete] | Repo metadata, LICENSE and README via `gh api`, 2026-11-27 |
 | [open-ontologies][open-ontologies] | Repo metadata, LICENSE, README and releases, read 2026-12-04 |
+| [NetworkX][networkx] · [rustworkx][rustworkx] · rustworkx [docs home][rx-docs] and [NetworkX guide][rx-nx] | Repo metadata, LICENSE files, README and latest release via `gh api`; docs pages, read 2026-12-26 |
 | [Text2Cypher][t2c] · [SPARQL-LLM][sparqlllm] · [SPARQL-LLM 2026][sparqlllm26] | arXiv abstract pages |
 | [neo4j/mcp][neo4j-mcp] · [mcp-neo4j][neo4j-labs] · [FalkorDB-MCPServer][falkordb-mcp] · [ai-toolkit][memgraph-ai] · [Neptune MCP][neptune-mcp] | MCP tools, read-only controls, licences |
 
@@ -220,3 +234,7 @@ Entries below fail the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-w
 [hgdb-site]: https://hypergraphdb.org/
 [rete]: https://github.com/caviri/rete
 [open-ontologies]: https://github.com/fabio-rovai/open-ontologies
+[networkx]: https://github.com/networkx/networkx
+[rustworkx]: https://github.com/Qiskit/rustworkx
+[rx-docs]: https://www.rustworkx.org/
+[rx-nx]: https://www.rustworkx.org/networkx.html
