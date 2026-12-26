@@ -74,6 +74,27 @@ and image token cost in
 - **Windsurf docs moved.** `docs.windsurf.com` redirects to `docs.devin.ai`; no image page was found
   there, so its image cell stays undocumented rather than inferred.
 
+### Add-on perception layer: Omni-Agent (preprint, read 2026-12-25)
+
+The tables above record what each harness documents for itself. [Omni-Agent][omni-paper] (Fei et al.,
+University of Oxford and National University of Singapore, arXiv 2612.35524, 2026-12-21) is a research
+harness for other file types (medical volumes, physiological signals, radar, 3D scans and more): its
+"Sense" layer adds operators for eleven data forms, and its "Mind" layer re-measures the files when
+independent attempts disagree. The [repo][omni-repo] is MIT-licensed per its LICENSE file, with 10 stars,
+created 2026-12-07, last push 2026-12-23, tags up to v0.3.0 (`gh api` read 2026-12-25). Its README also
+offers a Claude Code plugin and a Model Context Protocol (MCP) server for Codex, Cursor and other clients.
+Nothing was run here.
+
+- **Authors' results (read 2026-12-25).** On their own OmniSense-Bench (150 test tasks), hard-tier
+  perception rises by 10.1 points on average over a tools-only agent with the same backbone, across ten
+  backbones.
+- **The Claude Code comparison (our reading: not like-for-like).** The reported 12.5-point lead is
+  hard-tier perception, 96.9% against 84.4% (paired 95% confidence interval for the gap: 3 to 24 points). Omni-Agent ran on
+  GPT-6.2-sol and Claude Code on Claude Opus 5, so model and harness differ together, and the run limits
+  differ too: 40 model steps for Omni-Agent's main agent, which also runs two parallel replicas and a
+  judge when they disagree, against a 25-minute limit for Claude Code. With GPT-5.5 and the Sense layer only, the paper reports
+  85.1% against the same 84.4%.
+
 ## Where media is processed
 
 [Input by harness](#input-by-harness) and [Input notes](#input-notes) say what each harness accepts.
@@ -583,6 +604,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | uniTerm (`itsharex/uniterm`) | Criterion 3: terminal with an autonomous agent; 0 stars, no release, last push 2026-11-25 (`gh api` 2026-12-08). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][uniterm-repo] |
 | KAi (`Omodaka9375/kai`) | Criterion 3: AI-native terminal; 6 stars, latest release v3.6.7 (2026-12-07) (`gh api` 2026-12-08). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | [repo][kai-repo] |
 | Open Terminal Agent (`yujieco/open-terminal-agent`) | Criterion 3: terminal agent with an approval gate; 0 stars (`gh api` 2026-12-08); its README says "phase 2 in progress"; first releases v0.2.0 and v0.2.1 on 2026-11-25. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-02 | repo `yujieco/open-terminal-agent` returned 404 on 2026-12-25, no Wayback capture |
+| Domyn Agents (`DomynAI/domyn-agents`) | Criterion 3: open-source (Apache-2.0 per its LICENSE file) command line harness that runs commands in a container and asks approval before writes and commands (documented in its README); 106 stars, latest release v0.5.10 (2026-12-21) (`gh api` 2026-12-25); its README and docs index name no independent user and report no benchmark. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-25 | [repo][domyn-repo] |
 
 ## Sources
 
@@ -758,6 +780,9 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [Freebuff docs: CLI, models, skills and integrations, where it runs; repository: CLI arguments, agents and tools][cli-fb-cli] | CLI surface: Freebuff column, read 2026-12-11; npm registry entries for `codebuff` and `freebuff` read with `npm view` |
 | [Antigravity docs: CLI reference, headless, sandbox, MCP, skills, subagents, hooks, slash commands, plugins, Claude Code migration][cli-agy-ref] | CLI surface: Antigravity CLI column, read 2026-12-11 |
 | [GitHub releases API: openai/codex, google-gemini/gemini-cli, anomalyco/opencode, github/copilot-cli, cline/cline, google-antigravity/antigravity-cli][cli-codex-rel] | CLI surface: latest release row, read 2026-12-11 |
+| [Omni-Agent paper, arXiv 2612.35524][omni-paper] ([full text][omni-html]) | Affiliations, design, OmniSense-Bench results, Claude Code comparison and its limits |
+| [Omni-Agent repo][omni-repo] | MIT LICENSE, README, Claude Code plugin and MCP server, stars, tags |
+| [Domyn Agents repo][domyn-repo] | README, docs index, LICENSE, stars and releases |
 
 [cc-workflows]: https://code.claude.com/docs/en/common-workflows
 [cc-tools]: https://code.claude.com/docs/en/tools-reference
@@ -1029,3 +1054,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [cli-agy-plugins]: https://antigravity.google/docs/plugins/
 [cli-agy-migrate]: https://antigravity.google/docs/migration/claude-code/
 [cli-agy-rel]: https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.29
+[omni-paper]: https://arxiv.org/abs/2612.35524
+[omni-html]: https://arxiv.org/html/2612.35524v1
+[omni-repo]: https://github.com/Omni-Verses/Omni-Agent
+[domyn-repo]: https://github.com/DomynAI/domyn-agents
