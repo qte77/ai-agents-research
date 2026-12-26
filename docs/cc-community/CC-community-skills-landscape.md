@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 ## Summary
@@ -633,7 +633,7 @@ The README presents it as one layer of a chemical-manufacturing "context layer" 
   is informative, not a certified DEXPI export.
 - **Install and use.** Copy `skills/pid-to-kg` into `~/.claude/skills/` and open the folder in Claude Code
   (desktop or terminal); the repo also has a `.claude-plugin/plugin.json`. The README documents Claude Code
-  only. Needs Python 3.10+ and `pypdfium2`, `pillow`, `pydantic`, `duckdb`, `networkx`.
+  only. Needs Python 3.10+ and `pypdfium2`, `pillow`, `pydantic`, `duckdb`, [`networkx`][graph-libs].
 - **Stated limits (the author's own).** Quality depends on scan legibility; logic that lives only in
   control narratives is not captured; flow direction is sometimes inferred and marked; the graph must be
   reviewed by a qualified engineer before design, operations or safety-study use. The changelog says it was
@@ -1062,3 +1062,4 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [mutator]: https://github.com/unclebob/mutator
 [sf-skills]: https://github.com/forcedotcom/sf-skills
 [kk-recht]: https://github.com/Klotzkette/claude-fuer-deutsches-recht
+[graph-libs]: ../non-cc/infrastructure/graph-databases-query-languages-landscape.md#in-memory-graph-analysis-libraries

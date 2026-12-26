@@ -2,7 +2,7 @@
 title: "Agent Evaluation Metrics Landscape"
 purpose: Survey of agent evaluation metrics and methodologies — task completion, reasoning quality, tool use, safety.
 created: 2025-08-24
-updated: 2026-12-19
+updated: 2026-12-26
 status: assess
 ---
 
@@ -637,7 +637,7 @@ Caveats: Claude Code's own permissions page says deny and ask rules cover the fo
 
 *For network analysis capabilities, see [Graph Analysis & Network Tools](evaluation-data-resources-landscape.md)*
 
-- **NetworkX**: Centrality measures and coordination pattern analysis
+- **[NetworkX][graph-libs]**: Centrality measures and coordination pattern analysis
 - **LangGraph**: Stateful agent workflow orchestration with conditional logic
 - **PyTorch Geometric**: Graph neural networks for agent behavior modeling
 - **NetworKit**: High-performance graph analysis with parallel processing
@@ -783,3 +783,4 @@ Metric definitions are sourced from the research papers and tool docs cited inli
 [grok-perm]: https://docs.grok.com/build/agents-window/reference/permissions
 [grok-sandbox]: https://docs.grok.com/build/agents-window/reference/sandbox
 [copilot-cli]: https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli
+[graph-libs]: ../non-cc/infrastructure/graph-databases-query-languages-landscape.md#in-memory-graph-analysis-libraries

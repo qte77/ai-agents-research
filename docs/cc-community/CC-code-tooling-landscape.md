@@ -3,7 +3,7 @@ title: CC Code-Analysis Tooling Landscape
 purpose: Code-understanding tools that integrate with Claude Code (knowledge graphs, semantic LSP, structural search, repo packers) and cross-harness evidence on grep vs. semantic search.
 status: research
 created: 2026-06-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Code-analysis and code-context tools for Claude Code: knowledge-graph builders, live-LSP semantic toolkits, structural search/rewrite, and one-shot repository packers. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). They split along **precompute-a-graph** (Graphify, AxiomCode Graph, Graphicle, Code-Review-Graph, codebase-memory-mcp) vs. **live-LSP** (Serena) vs. **on-demand structural search** (ast-grep MCP) vs. **trigram-indexed text search** (tgrep) vs. **local hybrid lexical+semantic search** (zg, XERJ) vs. **embedded semantic search** (cocoindex-code) vs. **one-shot export** (Repomix, code2prompt).
@@ -12,7 +12,7 @@ Code-analysis and code-context tools for Claude Code: knowledge-graph builders, 
 
 **Repo**: [Graphify-Labs/graphify][graphify] (formerly `safishamsi/graphify`; the old URL still resolves) | **Stars**: 160,900 | **License**: Apache-2.0 (`LICENSE` file) | **Version**: v0.9.130 (2026-12-13); stars and version checked 2026-12-14
 
-Transforms codebases, documentation, papers, and images into queryable knowledge graphs. Two-pass architecture: AST extraction via tree-sitter (local, deterministic) then LLM-powered semantic extraction (parallel subagents). Results merge into a NetworkX graph, clustered via Leiden community detection, exported as interactive HTML, JSON, and markdown reports.
+Transforms codebases, documentation, papers, and images into queryable knowledge graphs. Two-pass architecture: AST extraction via tree-sitter (local, deterministic) then LLM-powered semantic extraction (parallel subagents). Results merge into a [NetworkX][graph-libs] graph, clustered via Leiden community detection, exported as interactive HTML, JSON, and markdown reports.
 
 ### CC Integration
 
@@ -617,3 +617,4 @@ Each tool cites its repository/docs inline via the reference-style link definiti
 [ptc-kinds]: ../non-cc/protocols/programmatic-tool-calling-analysis.md#tool-use-across-model-kinds
 [on-device]: ../non-cc/context-memory/on-device-semantic-search-landscape.md
 [code-maps-repo]: https://github.com/MelikaSepidband/How-Should-Agents-See-Code
+[graph-libs]: ../non-cc/infrastructure/graph-databases-query-languages-landscape.md#in-memory-graph-analysis-libraries
