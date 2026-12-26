@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-18
+updated: 2026-12-26
 status: reference
 ---
 
@@ -66,6 +66,7 @@ See [CC Web Scraping Plugins Analysis](../../cc-native/plugins-ecosystem/CC-web-
 | [Lightpanda](https://lightpanda.io) | AGPL-3.0 | None built-in | Built from scratch in Zig — not a Chromium/WebKit fork; CDP-compatible drop-in for Puppeteer/Playwright |
 | [polyfetch-scrape][polyfetch-repo] | Apache-2.0 | Via Patchright tier (headed option) | Tiered httpx / curl_cffi / Patchright fetch plus `render_session` scripting API; see subsection below |
 | [moli](https://github.com/lexmount/moli) | MIT/Apache-2.0 (dual) | None built-in | Built from scratch in Rust — not a Chromium fork; CLI/CDP/WebDriver Classic/BiDi from one binary; ships agent "skills" (`moli-webfetch`, `moli-websearch`) |
+| [Blood Browser][blood-browser] | MIT | None built-in (it names itself; bot-blocking sites block it) | Built from scratch in the Blood language as one 26 MB binary; CLI, CDP for Playwright and Puppeteer, WebDriver for Selenium, built-in MCP server; one day old, benchmarks self-reported |
 
 **When to use what**: Playwright for JS rendering without anti-bot. Patchright or Nodriver when detection is an issue. Botasaurus for the hardest targets. Magnitude when selector maintenance (dynamic UIs, canvas, drag-and-drop) is the pain point and you can afford per-step vision-model cost.
 
@@ -84,6 +85,12 @@ See [CC Web Scraping Plugins Analysis](../../cc-native/plugins-ecosystem/CC-web-
 - **Moving fast:** 24.5k★ and `v1.1.27` (2026-11-20) as of 2026-11-26, so expect API churn.
 
 At most an optional, experimental CDP backend for low-fidelity, structure-first crawling, and only after a spike shows that console and network events, full-page screenshots and typed input work over `connect_over_cdp()`. The verdict is unchanged; note that "console events" is a criterion Patchright itself fails for page-script output (see the polyfetch subsection below), so the spike should compare against that baseline, not against full Playwright behaviour.
+
+**Blood Browser — a third from-scratch engine, one day old.** [Blood Browser][blood-browser] (MIT, 1,892★, 117 forks, 5 contributors, created 2026-12-25, v0.1.3 released 2026-12-26; `gh api`, read 2026-12-26) is a headless browser from Context.dev, which built it to run its own web crawler, written in the new Blood language (see [agentic engineering disciplines § loop engineering][blood-lang]). It ships as one 26 MB file and covers HTML, Markdown, screenshots and PDFs from the command line, Playwright and Puppeteer over CDP, Selenium over WebDriver, and a built-in MCP server (`blood-browser mcp`) for Claude Code, Codex and Cursor. Install is a script piped into the shell (`curl … | sh`), a Windows PowerShell script, or `npx`.
+
+- **Benchmarks are self-reported, not reproduced here** (read 2026-12-26): against `chrome-headless-shell` 151, the README reports a 933-page crawl in 29 MB of memory vs 1,011 MB and 3.8 s vs 14.5 s, and 20 ms vs 144 ms from launch to a screenshot of a small page. The same README says the gap is biggest on light pages and that on heavy sites "Chrome wins some"; the method is in [its benchmark doc][blood-browser-bench].
+- **Limits, per its README:** "It's early, and it's moving fast." Audio and video don't play, very heavy web apps can be slow, Windows has only an experimental native build, and "It hasn't had a security audit", so it should not open untrusted pages on a machine with secrets. It does not hide automation: sites that block bots will block it too.
+- **Adoption is unproven:** the repository and its first release are one day old, so the star count says nothing yet about real use. Like moli, it is at most a candidate CDP backend for structure-first crawling, after a spike.
 
 ### Accessibility-tree page representation
 
@@ -408,3 +415,6 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [fc-alex-site]: https://alexandria.firecrawl.dev/
 [fc-claude-integration]: https://www.firecrawl.dev/integrations/claude
 [apify-server]: https://docs.apify.com/platform/actors/running/standby
+[blood-browser]: https://github.com/context-dot-dev/blood-browser
+[blood-browser-bench]: https://github.com/context-dot-dev/blood-browser/blob/main/docs/BENCHMARKS.md
+[blood-lang]: ../../sdlc-lcm/agentic-engineering-disciplines-landscape.md#loop-engineering-in-practice
