@@ -163,7 +163,7 @@ processing follows the model endpoint's location.
 [ge-overview]: https://docs.cloud.google.com/gemini/enterprise/docs/overview
 [ge-editions]: https://docs.cloud.google.com/gemini/enterprise/docs/editions
 [adk]: https://github.com/google/adk-python
-[a2a-corpus]: ../protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol
+[a2a-corpus]: ../protocols/ag-ui-protocol-landscape.md#a2a-agent2agent-protocol
 [gemini-cli]: ../coding-agents/gemini-cli-analysis.md
 [antigravity]: ../coding-agents/antigravity-analysis.md
 [agents-cli]: ../frameworks/agents-cli-analysis.md

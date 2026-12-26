@@ -15,7 +15,7 @@ protocol on top of it. Several of the protocols below (MCP, ACP and A2A's JSON-R
 
 This doc owns the description of the Model Context Protocol (MCP) transports. For the protocols themselves, see
 [ag-ui-protocol-landscape.md § MCP as a Protocol Spec](ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec)
-and [§ A2A (Agent-to-Agent Protocol)](ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol). "ACP" below means the Agent Client
+and [§ A2A (Agent2Agent Protocol)](ag-ui-protocol-landscape.md#a2a-agent2agent-protocol). "ACP" below means the Agent Client
 Protocol; [four protocols share that acronym](ag-ui-protocol-landscape.md#acp-four-protocols-one-acronym).
 
 ## MCP Transports

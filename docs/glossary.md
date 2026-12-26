@@ -16,7 +16,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 
 | Term | Expansion | Owner |
 |---|---|---|
-| A2A | Agent-to-Agent Protocol | [ag-ui-protocol-landscape.md § A2A][a2a] |
+| A2A | Agent2Agent Protocol | [ag-ui-protocol-landscape.md § A2A][a2a] |
 | AG-UI | Agent-User Interaction Protocol | [ag-ui-protocol-landscape.md § AG-UI][ag-ui] |
 | MCP | Model Context Protocol | [ag-ui-protocol-landscape.md § MCP as a Protocol Spec][mcp] |
 | ACP (four protocols share the acronym; write the full name on first use) | — | [ag-ui-protocol-landscape.md § ACP: Four Protocols, One Acronym][acp] |
@@ -116,7 +116,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 
 This page cites only corpus docs; each owner section carries its own sources.
 
-[a2a]: non-cc/protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol
+[a2a]: non-cc/protocols/ag-ui-protocol-landscape.md#a2a-agent2agent-protocol
 [ag-ui]: non-cc/protocols/ag-ui-protocol-landscape.md#ag-ui-agent-user-interaction-protocol
 [mcp]: non-cc/protocols/ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec
 [acp]: non-cc/protocols/ag-ui-protocol-landscape.md#acp-four-protocols-one-acronym
