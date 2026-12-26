@@ -212,15 +212,17 @@ A self-hosted template (MIT app; the memory service is separately licensed, belo
 
 **License**: MIT for the app; CopilotKit Intelligence (memory, threads) is **separately licensed** (free local license for personal use, paid for production, per the README). **Stars**: about 13.6K (`gh api` 2026-11-26; 13,018 on 2026-11-20, 5,483 on 2026-09-24). Latest release v1.2.0 (2026-11-25). Self-hosted (clone-and-customize, with Helm charts, a team edition with Slack/Teams and desktop installers per the README); no managed service was found in the README. It sits in the same "self-hostable alternative to closed always-on bots" class as the projects in [Always-on teammate agents landscape](../agents/always-on-teammate-agents-landscape.md).
 
-**Sibling: OpenTag.** [CopilotKit/OpenTag][opentag-repo] is a smaller, chat-only starter: a self-hosted
+**Sibling: OpenTag.** [CopilotKit/OpenTag][opentag-repo] is a smaller starter: a self-hosted
 knowledge-work bot for Slack and Microsoft Teams, built on CopilotKit's [Channels SDK][channels-sdk] (which brings
 any AG-UI agent into chat apps) with a Python LangGraph agent and a Node runtime. Per its README, writes to Linear
-and Notion wait for a human approval in the thread, and Discord, Telegram and WhatsApp are "coming soon". The quick
-start needs a CopilotKit account, because a managed CopilotKit Intelligence channel handles delivery, state and
+and Notion wait for a human approval in the thread, and Discord, Telegram and WhatsApp are "coming soon" (read 2026-12-26). The quick
+start needs a CopilotKit account and an OpenAI API key, because a managed CopilotKit Intelligence channel handles delivery, state and
 concurrency (free plan available); the other path is to run your own channel runner on the open-source SDK. MIT;
-1,349 stars, v0.4.1 released 2026-08-18, last push 2026-12-22 (`gh api` 2026-12-26). The Channels SDK is MIT with
-964 stars (same date). It doesn't give the agent its own computer and has under 5,000 stars, so it falls outside
-the always-on landscape's inclusion bar.
+1,349 stars, v0.4.1 released 2026-08-18, last push 2026-12-22 (`gh api`, read 2026-12-26). The Channels SDK is MIT
+with 964 stars (`gh api`, read 2026-12-26). By default the agent has no computer of its own; an optional coding
+subagent edits code in a Daytona sandbox and opens a draft PR after approval. It has under 5,000 stars and we do not
+count it as a major vendor's product, so it is not listed in the
+[always-on teammate landscape](../agents/always-on-teammate-agents-landscape.md).
 
 ## OpenUI (Thesys — Generative UI Language and Renderers)
 
@@ -294,7 +296,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Microsoft Learn — AG-UI Integration][ms-learn-agui] | Microsoft Agent Framework integration |
 | [CopilotKit/OpenIntelligentUI][ogui-repo] (formerly OpenGenerativeUI) | Reference framework |
 | [CopilotKit/openbot][openbot-repo] · [site][openbot-site] | Governed AI-coworker template — CEL policy gateway, container isolation, AG-UI-agnostic |
-| [CopilotKit/OpenTag][opentag-repo] · [Channels SDK][channels-sdk] | Slack/Teams starter on the Channels SDK: README, licence, release, stars (2026-12-26) |
+| [CopilotKit/OpenTag][opentag-repo] · [Channels SDK][channels-sdk] | Slack/Teams starter on the Channels SDK: README, licence, release, stars (read 2026-12-26) |
 | [thesysdev/openui][openui-repo] | OpenUI Lang, renderers, AG-UI and A2UI packages, self-reported token benchmark |
 | [Salesforce Agentforce 360][sf-agentforce] | Salesforce protocol strategy (MCP, not AG-UI) |
 | [Devin Desktop FAQ][devin-faq] | "Agent Command Center" framing (Kanban for local + cloud agents) |
