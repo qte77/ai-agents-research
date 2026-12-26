@@ -3,7 +3,7 @@ title: Research Agents & Discovery Platforms Landscape
 purpose: Catalog of autonomous research agents, scientific-domain models and literature platforms for research automation, mapped to Claude Code's bundled /deep-research harness.
 status: research
 created: 2026-06-14
-updated: 2026-12-08
+updated: 2026-12-26
 ---
 
 Survey of agents and platforms for autonomous scientific discovery, literature search, and paper analysis. Restored from `docs/archive/landscape-research-agents.md` (archived 2026-04-23) and trimmed to the durable catalog; project-specific integration notes were dropped. For agent *frameworks* and infrastructure see [agent-frameworks-infrastructure-landscape.md](../frameworks/agent-frameworks-infrastructure-landscape.md); for evaluation tooling see [evaluation-data-resources-landscape.md](../../sdlc-lcm/evaluation-data-resources-landscape.md).
@@ -65,6 +65,10 @@ Literature search, paper analysis, and discovery (assistive, not autonomous cond
 - [SciSpace][scispace] — Copilot reading assistant over 270M+ papers, 100+ languages.
 - [Perplexity Academic][perplexity-academic] — academic deep research generating 100+ cited studies in minutes.
 - [NotebookLM][notebooklm] — Gemini 3 research assistant with Deep Research, data tables, multimodal sources.
+- [Open Notebook (lfnovo)][open-notebook] — self-hosted open-source alternative to NotebookLM (Python, Next.js,
+  SurrealDB, LangChain; runs with Docker). Its README lists 20+ model providers, cloud or local (Ollama, LM Studio,
+  any OpenAI-compatible server), and podcast generation with 1–4 speakers. MIT, 43,287 stars, v1.16.0 released
+  2026-11-29 (README and `gh api`, read 2026-12-26).
 - [Web of Science Research Assistant][wos-research-assistant] — agentic reviews over the WoS Core Collection (institutional).
 - [ResearchRabbit][researchrabbit] — free citation-network visualization + recommendations, Zotero integration.
 - [Litmaps][litmaps] — interactive citation maps from Microsoft Academic Graph + Semantic Scholar.
@@ -103,6 +107,17 @@ Claude Code ships one bundled workflow, [`/deep-research`](../../cc-native/agent
 
 **Field evidence on agent search behaviour.** [Agentic Search in the Wild][agentic-search-wild] (Ning, Coelho et al., CMU and Lisbon; arXiv 2601.17617, accepted at SIGIR 2026) analyses 14.44M search requests in 3.97M sessions that external agent clients sent to the DeepResearchGym search API (June–December 2025). Nearly half (47.77%) of sessions are a single query. In fact-seeking ("Declarative") sessions, repeated queries rise to 42.68% by step 9, a candidate stall signal. A new metric, CTAR, finds that 54.35% of newly introduced query terms already appear in earlier retrieved evidence. The authors flag that the logs carry no success labels and no client-side prompts or memory, so these are behaviour patterns, not quality results. For a `/deep-research`-style loop they point at repetition-aware stopping and carrying evidence across steps. The anonymized logs are on [Hugging Face][agentic-search-logs] (CC-BY-4.0).
 
+**Results, not a tool: openai/math.** [openai/math][openai-math] (OpenAI) is not an agent you can run but a
+repository of mathematical manuscripts and proof artifacts. Its README says that for the vast majority of results
+"an unnamed internal OpenAI model" was given about 4,000 problems and used about three hours of ChatGPT Pro
+thinking compute per result on average, and it names exceptions, such as the zeta zero-free region work. It counts
+756 manuscripts in 381 families, with about 42% of top-line results formalized in Lean, and warns that "Some of
+the unformalized results could have issues". The [history][openai-math-history] log records that on 2026-10-07 a
+sign error led to three manuscripts being withdrawn. Its 2026-12-19 entry adds manuscripts that it says prove the
+Birch and Swinnerton-Dyer rank conjecture for every elliptic curve over ℚ, a result that "leaves the leading
+coefficient undetermined in general". Vendor claim; the proofs are not checked here. Apache-2.0, 22,067 stars,
+created 2026-10-06, last push 2026-12-20 (README and `gh api`, read 2026-12-26).
+
 **Measured, not built: how far agents get on scientific ML.** [Agent4Sci][agent4sci] (Zhong, Li, Carlini, Jagielski; arXiv 2610.28763, v1 2026-10-20; the abstract page lists no affiliations) is a testbed of 20 scientific ML benchmarks across 11 domains that asks how far frontier coding agents can push the published best model. Author-reported (abstract, read 2026-12-04): agents beat the published best on every benchmark, Claude Opus by 10.4% relative on average, and the gains come mostly from ML-engineering tricks rather than research-level insight; trajectory analysis names three limits (novelty miscalibration, resource under-utilisation, collapse into local engineering sweeps). Lightweight plug-in skills for ideation, experiment management and scheduled checklists raised Claude Opus to 20.1% and Codex from 4.4% to 8.1%. Code: [maszhongming/agent4sci][agent4sci-gh] (Apache-2.0; 122 stars, last push 2026-10-22, `gh api` read 2026-12-04); data on [Hugging Face][agent4sci-data].
 
 ## Cross-References
@@ -131,6 +146,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [DeepResearch (Alibaba-NLP)][deepresearch-alibaba] | Long-horizon information-seeking agent |
 | [Pro² Agent (arXiv 2611.25357)][pro2] | Abstract page and HTML: MLE-Bench and PostTrainBench results, no code link (2026-12-04) |
 | [PaperOrchestra (arXiv 2604.05018)][paperorchestra] | Abstract page: system, benchmark, human-eval margins (2026-12-04) |
+| [Open Notebook repo][open-notebook] | README: providers, podcast speakers, stack; licence and release (2026-12-26) |
+| [openai/math README][openai-math] · [history][openai-math-history] | Manuscript and family counts, Lean share, method, withdrawals, 2026-12-19 entry (2026-12-26) |
 | [openscientist-io/openscientist][openscientist] | README, license, stars via `gh api` (2026-12-04) |
 | [OpenScientist Nature Medicine article][openscientist-nm] | Linked from the README; page unreadable (login redirect), content unverified (2026-12-04) |
 | [alphaXiv AI track][alphaxiv-ai-track] · [AgentAlphaXiv dataset][agentalphaxiv-ds] | Track page and dataset card: counts, license, snapshot date (2026-12-04) |
@@ -240,6 +257,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [scispace]: https://scispace.com/
 [perplexity-academic]: https://www.perplexity.ai/academic
 [notebooklm]: https://notebooklm.google/
+[open-notebook]: https://github.com/lfnovo/open-notebook
+[openai-math]: https://github.com/openai/math
+[openai-math-history]: https://github.com/openai/math/blob/main/history.md
 [wos-research-assistant]: https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/web-of-science-research-assistant/
 [researchrabbit]: https://researchrabbitapp.com/
 [litmaps]: https://www.litmaps.com/
