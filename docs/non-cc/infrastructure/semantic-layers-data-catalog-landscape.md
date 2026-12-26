@@ -47,14 +47,14 @@ Three terms come up when giving an agent governed meaning, and they sit at diffe
 
 A semantic model describes tables and metrics, an ontology describes types and rules, and a knowledge graph holds the entities (inference). The enterprise-context products below combine two or three of them, for example [Helix Foundry](#agent-native-ontology-tools-2026-mcp-wave), whose agent drafts an ontology and loads it as a graph. Abbreviations and the cheapest-rung advice: [docs/glossary.md](../../glossary.md) and [Choosing a Structure](#choosing-a-structure).
 
-**Practitioner example: Netflix's observability ontology** (vendor self-description of an early internal system; no measured outcome published). In a [Netflix Tech Blog post][netflix-obs-blog] (2026-10-16, read 2026-12-25), two Netflix engineers describe an ontology on RDF, OWL, SHACL and SPARQL that acts as the schema, rule set and shared agreement across telemetry, alerting, incident, deployment and chat tools that name the same thing differently. They use it in four ways:
+**Practitioner example: Netflix's observability ontology** (Netflix's own account of an early internal system; no measured outcome published). In a [QCon London talk][netflix-obs-talk] (2026-03-17; transcript published by InfoQ 2026-10-09, read 2026-12-26), two Netflix engineers describe an ontology on RDF, OWL, SHACL and SPARQL that acts as the schema, rule set and shared agreement across telemetry, alerting, incident, deployment and chat tools that name the same thing differently. [InfoQ's report][netflix-obs-infoq] (2026-11-13, read 2026-12-26) on their later Netflix Tech Blog post adds detail. The system has four parts:
 
-- **Graph.** Dozens of "enrichers" turn telemetry, logs and incident discussion into typed triples, stored in QuipuDB, their in-house RDF database.
-- **Identity.** An application is checked against a software catalog of roughly 49,000 entries before the entity is created.
-- **Correlation.** An engine proposes causal chains with a confidence score and the records behind them.
-- **Agents.** AutoRCA, which the post calls their "internal agentic AI solution", coordinates specialist agents that share findings through the ontology's vocabulary.
+- **Graph.** "Enrichers" turn telemetry, logs and incident chat into typed triples, stored in QuipuDB, their in-house RDF database (per InfoQ, distributed and built on Rust's redb storage engine).
+- **Identity.** Entities are checked against Netflix's software catalog before they are created.
+- **Correlation.** An engine examines 13 types of signals and proposes ranked causal hypotheses; in the talk, the model attaches its own confidence to each chain.
+- **Agents.** AutoRCA, which InfoQ calls Netflix's internal agentic AI system for root-cause analysis, is built on the graph.
 
-The post says "We are early enough that the ranked hypotheses are sometimes wrong" and lists automated remediation as future work. It links no code for QuipuDB or AutoRCA, and the Netflix GitHub organisation had no repository by either name (`gh api`, 2026-12-25). The same engineers' [QCon London talk][netflix-obs-qcon] (2026-03-17) uses other names in its abstract: E2EGraph for the graph and AutoSRE for the analysis system.
+Per InfoQ, humans keep approval authority over proposed changes and remediation, and automated remediation is a later goal; the talk also lists auto-remediation as future work. Neither source links code for QuipuDB or AutoRCA, and the Netflix GitHub organisation had no repository by either name (`gh api`, 2026-12-25). The talk's abstract on the [QCon session page][netflix-obs-qcon] uses other names: E2EGraph for the graph and AutoSRE for the analysis system. The Tech Blog post itself (2026-10-16) refuses automated link checks, so it is cited through InfoQ's report, which links to it.
 
 ## Semantic / Metrics Layers
 
@@ -249,7 +249,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [schema.org getting started][schema-org-gs] · [Google structured data intro][google-sd] | schema.org syntaxes (Microdata, RDFa, JSON-LD); Google's JSON-LD recommendation and `<script>` embedding (read 2026-11-09) |
 | [Ontology Generation using LLMs (arXiv:2503.05388)][ontogenia-paper] · [Feng et al. (arXiv:2412.20942)][wikidata-kgc] · [Text2KGBench (arXiv:2308.02357)][text2kgbench] | LLM ontology drafting, ontology-grounded KG construction, ontology-conformance benchmark (abstract pages read 2026-11-19) |
 | [Symbolic Separation (arXiv:2609.17107)][symbolic-separation] | Ontology-constrained Virtual Knowledge Graph + deterministic pre-execution validation for deep agents over operational telemetry |
-| [Netflix Tech Blog: ontology-driven observability][netflix-obs-blog] · [QCon London 2026 session][netflix-obs-qcon] | Netflix's own account: ontology stack, QuipuDB, enrichers, correlation engine, AutoRCA, stated limits; talk abstract (read 2026-12-25) |
+| [QCon London talk transcript (InfoQ)][netflix-obs-talk] · [InfoQ report on the Netflix Tech Blog post][netflix-obs-infoq] · [QCon London 2026 session][netflix-obs-qcon] | Netflix engineers' own account: ontology stack, QuipuDB, enrichers, correlation, future work; InfoQ's report: QuipuDB storage, AutoRCA, human approval, remediation plans; talk abstract (read 2026-12-26) |
 | [Helix Foundry README][helix-foundry] · [dbt semantic models docs source][dbt-sm] | Foundry's ontology agent, connectors, licence, agent keys and local security model (read 2026-12-22); dbt's semantic-model definition (read 2026-12-03) |
 | [Ontology Atlas README][ontology-atlas] | MCP-native, git-versioned Markdown ontology; MIT license and star count verified 2026-09-30 |
 | [open-ontologies README][open-ontologies] | Rust MCP server, Lean-4-certified ontology plan/apply/rollback; MIT license and star count verified 2026-09-30 |
@@ -274,7 +274,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Agent substrate rubric][rubric] | Six-property scoring rubric applied to the five ontology tools above |
 
 [pg-altertable]: https://www.postgresql.org/docs/current/sql-altertable.html
-[netflix-obs-blog]: https://netflixtechblog.com/ontology-driven-observability-building-an-end-to-end-knowledge-graph-at-netflix-scale-421392cf5adf
+[netflix-obs-talk]: https://www.infoq.com/presentations/netflix-observability-aiops-ontology-scale/
+[netflix-obs-infoq]: https://www.infoq.com/news/2026/11/netflix-ai-driven-observability/
 [netflix-obs-qcon]: https://qconlondon.com/presentation/mar2026/ontology-driven-observability-building-e2e-knowledge-graph-netflix-scale
 [netflix-obs-rebuild]: https://github.com/FareedKhan-dev/ontology-driven-observability
 [auto-ontology-140]: https://github.com/NVIDIA/auto-ontology/releases/tag/v1.4.0
