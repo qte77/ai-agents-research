@@ -102,7 +102,7 @@ In some sessions Claude does not call `WebFetch` itself. It passes the URL and a
 `web-fetch`, a subagent built into Claude Code, which calls `WebFetch`, reads the page and returns
 the answer ([tools reference][tools-ref-wfs]):
 
-- **Who gets it.** Sessions signed in with a claude.ai account on Claude Code v2.1.287 or later. The
+- **Who gets it.** Sessions signed in with a claude.ai account on Claude Code v2.1.287 or later can use it. The
   docs list setups where it is off, among them: turned off by the deny rule below, behind an LLM
   gateway on v2.1.330 or later, or when Claude Code doesn't fetch feature flags (for example on Amazon
   Bedrock or with `DISABLE_TELEMETRY` set). Without it, Claude calls `WebFetch` directly.
@@ -110,11 +110,11 @@ the answer ([tools reference][tools-ref-wfs]):
   forks and teammates have no `WebFetch` tool of their own; other subagents started with the Agent
   tool can still call it ([sub-agents][subagents-tools]). In `claude -p` and the Agent SDK, the
   `system/init` event then lists `web-fetch` under `agents` and leaves `WebFetch` out of `tools`.
-- **Model.** The model the `haiku` alias points to, or the model of the conversation that started it
-  when the subagent can't use that one.
+- **Model.** By default, the model the `haiku` alias points to, or the model of the conversation that
+  started it when the subagent can't use that one.
 - **Rules and hooks.** `WebFetch` permission rules and `PreToolUse`/`PostToolUse` hooks matching
-  `WebFetch` still apply to its fetches, but a `PostToolUse` hook then sees the page text, not
-  Claude's answer. The subagent starts without any CLAUDE.md file, the organization's managed one
+  `WebFetch` still apply to its fetches, but a `PostToolUse` hook then sees the page text, not an
+  answer to Claude's question. The subagent starts without any CLAUDE.md file, the organization's managed one
   included, and a `PreToolUse` hook that blocks `Agent` calls stops the fetch.
 - **Turn it off.** Add `Agent(web-fetch)` to `permissions.deny` in a settings file, or in managed
   settings for an organization ([tools reference][tools-ref-wfs-off]); with
