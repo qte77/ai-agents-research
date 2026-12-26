@@ -39,20 +39,23 @@ Anthropic's per-model minimums verified against the [prompt-caching docs][anthro
 
 ### Batching and scheduling
 
-How a server groups requests decides how long each KV cache stays in memory, so it comes before the cache sections below.
+How a server groups requests affects how long each KV cache stays in memory, so this comes before the cache sections.
 
-- **Orca** ([paper][orca], OSDI '22, 2022-07; FriendliAI and Seoul National University). With request-level
+- **Orca** ([paper][orca], OSDI '22, 2022-07; Seoul National University and FriendliAI). With request-level
   batching, a finished request waits for the whole batch and a new one waits for the next batch. Orca's
   *iteration-level scheduling* runs the model one iteration at a time on the batch, so requests can leave and join
-  between iterations. *Selective batching* batches only some operations, because requests at different stages give the
-  others tensors of different shapes, which cannot be merged into one batch. Authors' headline number: 36.9x throughput at the same latency against NVIDIA FasterTransformer on
-  GPT-3 175B (PDF abstract, read 2026-12-26).
-- **Names for the same idea.** FriendliAI, the Orca authors' company, calls it "iteration batching (a.k.a. continuous
+  between iterations. *Selective batching* batches the other operations but runs attention separately for each
+  request, because requests that have processed different numbers of tokens give attention inputs of different
+  shapes, which cannot be merged into one batch. Authors' headline number: 36.9x throughput at the same latency
+  against NVIDIA FasterTransformer on GPT-3 175B (PDF abstract, read 2026-12-26).
+- **Related names.** FriendliAI, where several Orca authors work, calls it "iteration batching (a.k.a. continuous
   batching)" and says it came out of the Orca paper ([blog][friendli-iter], 2023-09-27, read 2026-12-26). vLLM lists
-  "continuous batching of incoming requests" ([docs][vllm-docs]) and TensorRT-LLM calls it in-flight batching
-  ([overview][trtllm-overview]); the PagedAttention paper cites Orca for iteration-level scheduling. A vendor's batching
-  label can therefore cover the same mechanism.
-- **Next step:** Sarathi-Serve's chunked prefills let new requests join without stalling decodes; see its row in
+  "Continuous batching of incoming requests" ([docs][vllm-docs]) and TensorRT-LLM describes in-flight batching
+  ([overview][trtllm-overview]); the PagedAttention [paper][paged] cites Orca for iteration-level scheduling. The vLLM
+  and TensorRT-LLM pages do not say their feature is Orca's; reading them as the same kind of scheduling is our
+  inference.
+- **Later work:** Sarathi-Serve splits prefill (processing the prompt) into chunks, so new requests can join without
+  stalling decode (token-by-token generation); see its row in
   [Which bottleneck each paper removes](#which-bottleneck-each-paper-removes).
 
 ### Memory management / paging
@@ -340,7 +343,7 @@ compute side (inferred here). Check it against your own model, precision and har
 
 | Name | Reason | Date | Link |
 |---|---|---|---|
-| USTM-1 (`Mingaycat/USTM-1`) | Criterion 3: a 155,472-parameter chatbot stored in MXFP4 that runs on a Casio fx-9750GIII calculator; 55 stars, last push 2026-12-22 (`gh api` 2026-12-26), and no named users or measured benefit. The format itself is in [Quantization formats](#quantization-formats-and-where-they-run). Reassess: 1,000 stars or a named independent user | 2026-12-26 | [repo][ustm1] |
+| USTM-1 (`Mingaycat/USTM-1`) | Criterion 3: a 155,472-parameter chatbot that runs on a Casio fx-9750GIII calculator (149,504 of its parameters in MXFP4, the rest FP16); 55 stars, last push 2026-12-22 (`gh api` 2026-12-26); its README names no user and reports no comparison with an alternative. The format itself is in [Quantization formats](#quantization-formats-and-where-they-run). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-26 | [repo][ustm1] |
 
 ## Sources
 
