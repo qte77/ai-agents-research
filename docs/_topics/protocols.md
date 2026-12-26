@@ -20,7 +20,7 @@ inter-process communication (IPC) channels that carry them. Pointers only; see
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [ag-ui-protocol-landscape.md](../non-cc/protocols/ag-ui-protocol-landscape.md) | The protocol landscape: A2A, AGNTCY, ANP, MCP, AG-UI, A2UI | non-cc |
-| [ag-ui-protocol-landscape.md § A2A](../non-cc/protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol) | Agent-to-agent tasks, agent cards and task states | non-cc |
+| [ag-ui-protocol-landscape.md § A2A](../non-cc/protocols/ag-ui-protocol-landscape.md#a2a-agent2agent-protocol) | Agent-to-agent tasks, agent cards and task states | non-cc |
 | [ag-ui-protocol-landscape.md § ACP: Four Protocols, One Acronym](../non-cc/protocols/ag-ui-protocol-landscape.md#acp-four-protocols-one-acronym) | The four protocols named ACP, told apart | non-cc |
 | [ag-ui-protocol-landscape.md § MCP as a Protocol Spec](../non-cc/protocols/ag-ui-protocol-landscape.md#mcp-as-a-protocol-spec) | MCP as a specification and its revisions | non-cc |
 | [ag-ui-protocol-landscape.md § AG-UI](../non-cc/protocols/ag-ui-protocol-landscape.md#ag-ui-agent-user-interaction-protocol) | Agent-to-user event streaming for front ends | non-cc |

@@ -202,7 +202,7 @@ ask for is short:
 - **Natural-language endpoints over existing data.** [NLWeb][nlweb] (MIT; moved from `microsoft/NLWeb`
   to `nlweb-ai/NLWeb`; 6,259★; no releases or tags; last push 2026-08-11) turns a site's
   schema.org/RSS data into an `ask` endpoint: "It returns responses in JSON using Schema.org", and
-  "Every NLWeb instance also acts as an MCP server (and soon A2A)" (A2A = Agent-to-Agent Protocol). Microsoft announced it on
+  "Every NLWeb instance also acts as an MCP server (and soon A2A)" (A2A = Agent2Agent Protocol). Microsoft announced it on
   2025-05-19, crediting R.V. Guha ([announcement][nlweb-announce]).
 - **A connector agents can call.** Consumer marketplaces now ship MCP connectors: Checkatrade's
   Claude connector — "Find trusted local tradespeople and book fixed-price jobs — without leaving

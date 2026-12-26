@@ -50,7 +50,7 @@ its own first-party date and status.
   single-model framing as probably stale, not as the current admin-UI truth. Not resolved further in
   this pass — see [Unverified](#what-this-pass-did-not-settle).
 - **Salesforce's own documentation disagrees with itself on whether Agentforce agents have direct
-  Agent-to-Agent Protocol (A2A) support.** An architect.salesforce.com recipe states, as its premise, "In the absence of
+  Agent2Agent Protocol (A2A) support.** An architect.salesforce.com recipe states, as its premise, "In the absence of
   direct A2A support on Agentforce Agents" [agentic-patterns], and MuleSoft's own A2A-bridge
   documentation agrees: "Salesforce Agentforce agents and Microsoft Copilot Studio agents, aren't
   A2A-compliant on their own" [a2a-bridge]. But Salesforce's own Agentforce interoperability guide

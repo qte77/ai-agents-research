@@ -115,7 +115,7 @@ Oracle before assigning roles (see the caution above).
   remote MCP servers and can host agent applications built on MCP servers [oci-enterprise-ai].
 - **A2A:** AI Agent Studio documents agent cards and an agent registry (A2A "components" page, 26B),
   announced in the same Oct 2025 release [aas-a2a], [aas-oct25]. Whether OCI Generative AI Agents
-  speaks Agent-to-Agent Protocol (A2A) was not found.
+  speaks Agent2Agent Protocol (A2A) was not found.
 
 ## Regions
 
