@@ -146,12 +146,12 @@ NetworkX and rustworkx run graph algorithms on a graph held in the process's mem
 
 | Library | License | Stars · latest release | Language | Role |
 |---|---|---|---|---|
-| [NetworkX][networkx] | 3-clause BSD (`LICENSE.txt`; the GitHub API gives no SPDX id) | 17,489 · 3.7, 2026-09-21 (read 2026-12-26) | Python | "a Python package for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks" (README) |
+| [NetworkX][networkx] | 3-clause BSD (`LICENSE.txt`; the GitHub API reports `NOASSERTION`) | 17,489 · 3.7, 2026-09-21 (read 2026-12-26) | Python | "a Python package for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks" (README) |
 | [rustworkx][rustworkx] (Qiskit) | Apache-2.0 (`LICENSE`) | 1,849 · 0.18.1, 2026-07-29 (read 2026-12-26) | Rust, with a Python API | "A high-performance, general-purpose graph library for Python, written in Rust" (README) |
 
 **Trade-off (authors' claim).** rustworkx's guide for NetworkX users says "the goal of the project is to provide a similar level of functionality and utility to what networkx offers but with much faster performance" ([guide][rx-nx]); its documentation also says it "is not a drop-in replacement for NetworkX" ([docs home][rx-docs]).
 
-**In agent tooling.** NetworkX appears in this corpus in code and knowledge graphs ([Graphify](../../cc-community/CC-code-tooling-landscape.md#graphify-safishamsi), [Docling Graph](web-scraping-extraction-landscape.md), a [piping and instrumentation diagram (P&ID) knowledge-graph skill](../../cc-community/CC-community-skills-landscape.md#scottduncanaipid-to-knowledge-graph)) and in [agent coordination analysis](../../sdlc-lcm/agent-evaluation-metrics-landscape.md). We found no link to AI agents in the rustworkx pages read for this section (README, docs home, NetworkX guide), and no other mention of it in this corpus. For multiway relations see the [hypergraph and multilayer libraries](#higher-order-and-layered-relationships).
+**In agent tooling.** NetworkX appears in this corpus in code and knowledge graphs ([Graphify](../../cc-community/CC-code-tooling-landscape.md#graphify-safishamsi), [Docling Graph](web-scraping-extraction-landscape.md), a [piping and instrumentation diagram (P&ID) knowledge-graph skill](../../cc-community/CC-community-skills-landscape.md#scottduncanaipid-to-knowledge-graph)) in [agent coordination analysis](../../sdlc-lcm/agent-evaluation-metrics-landscape.md), and as a benchmark workload for [fast-anything](../../cc-community/CC-community-tooling-landscape.md). We found no link to AI agents in the rustworkx pages read for this section (README, docs home, NetworkX guide), and no other mention of it in this corpus. For multiway relations see the [hypergraph and multilayer libraries](#higher-order-and-layered-relationships).
 
 ## Not Verified
 
