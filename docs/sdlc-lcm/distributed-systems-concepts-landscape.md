@@ -2,7 +2,7 @@
 title: "Distributed Systems Concepts for Agent Systems — Landscape"
 purpose: Concept map of distributed systems (fallacies, papers, contracts, communication, topologies, architecture styles, patterns, releases) read through multi-agent systems, with first-party sources.
 created: 2026-11-27
-updated: 2026-12-10
+updated: 2026-12-26
 status: assess
 ---
 
@@ -231,7 +231,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | Source | Content |
 |---|---|
 | [Wikipedia fallacies][wiki-fallacies], [APNIC][apnic], [AlgoMaster][algomaster], Rotem-Gal-Oz PDF (plain-text URL above) | Fallacies list and history (secondary; PDF unread) |
-| [Lamport clocks][lamport-clocks], [Byzantine][byz], [Paxos][paxos], [End-to-end][e2e], [FLP][flp], [CAP][cap], [Dynamo][dynamo], [CRDT][crdt], [PACELC][pacelc], [Sagas][sagas-paper] | Papers (URL resolved; body not text-read) |
+| [Lamport clocks][lamport-clocks], [Byzantine][byz], [Paxos][paxos], [End-to-end][e2e], [FLP][flp], [CAP][cap], [Dynamo][dynamo], [CRDT][crdt], [PACELC][pacelc], [Sagas][sagas-paper] | Papers (URL resolved; body not text-read). CAP links a 2026-12-07 Wayback capture of `users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf`, whose host timed out on 2026-12-26; title page checked |
 | [Raft site][raft-site], [Raft paper][raft-paper] | Raft (site read) |
 | [Fowler bounded context][bc], [circuit breaker][cb], [event sourcing][evsrc] | Concept definitions |
 | [AWS backoff][aws-backoff], [AWS retries][aws-retries], [Azure bulkhead][bulkhead], [Azure circuit breaker][azure-cb], [saga][saga], [outbox][outbox] | Resilience and consistency patterns |
@@ -250,7 +250,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [paxos]: https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf
 [e2e]: https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf
 [flp]: https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf
-[cap]: https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf
+[cap]: https://web.archive.org/web/20261207181609/https://users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf
 [dynamo]: https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
 [crdt]: https://inria.hal.science/inria-00555588
 [pacelc]: https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf

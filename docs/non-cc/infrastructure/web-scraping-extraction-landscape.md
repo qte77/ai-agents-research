@@ -189,7 +189,7 @@ Apify's docs describe [Server Actors][apify-server] (the feature was called Acto
 | Tool | Target | License | Notes |
 |------|--------|---------|-------|
 | [legislation.gov.uk API](https://www.legislation.gov.uk/developer) | UK legislation | Free | Official REST API; XML/HTML; bypasses PDF download issues |
-| [Lex API](https://lex.lab.i.ai.gov.uk/) | UK legislation | Free | AI-oriented API with semantic search + MCP server |
+| [Lex API](https://github.com/i-dot-ai/lex) | UK legislation | Free | AI-oriented API with semantic search + MCP server |
 | [arXiv Bulk Access](https://info.arxiv.org/help/bulk_data.html) | arXiv | Free | Official S3/GCS bulk access to source + metadata |
 | [USPTO Open Data](https://developer.uspto.gov/) | US patents | Free | Bulk data, PatentsView API, full-text search |
 | [EPO Open Patent Services](https://www.epo.org/en/searching-for-patents/data/web-services/ops) | EU patents | Free (fair use) | REST API; bibliographic, legal, full-text data |
@@ -234,7 +234,7 @@ Most tools listed above offer both proper REST/SDK APIs and MCP servers. For pro
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | Python library | Yes |
 | [Bright Data](https://docs.brightdata.com/) | REST | Yes |
 | [Apify](https://docs.apify.com/api) | REST + Python/JS SDK | Yes |
-| [Lex API](https://lex.lab.i.ai.gov.uk/) | REST | Yes |
+| [Lex API](https://github.com/i-dot-ai/lex) | REST | Yes |
 
 ## Anti-Bot Bypass
 
@@ -268,7 +268,7 @@ Rows are vendor statements, with exceptions marked; none is an independent test 
 | Akamai | Agentic security framework in Bot & Agent Control: six components (identity and human attribution, user authentication, adaptive trust analysis, edge enforcement, monetization, visibility); partners include Visa, Skyfire, Experian, TollBit; availability not stated | Announced | 2026-06-15 | [press release][akamai-fw] |
 | DataDome | AI agent identification with strength levels: high (Web Bot Auth, token verification, trusted IP lists, reverse DNS), medium (network attribution, client fingerprinting), low (server fingerprinting); four categories (crawler, assistant, autonomous agent, agentic browser); an AI Agent Trust Score (calculation not described) | Documented | docs read 2026-11-18 | [DataDome docs][datadome-id] |
 | Kasada | "AI Agent Trust": directory of recognised crawlers, assistants and agents, per-agent policy, edge enforcement; designed to support Web Bot Auth; no GA details | Announced | 2026-01-21 | [Kasada release][kasada-ait] |
-| HUMAN | AgenticTrust within HUMAN Sightline; a newsroom release on cryptographic verification of Amazon Bedrock AgentCore browser traffic | Announced; unverified (page returned 403 to our fetch, body not read; launch 2025-07-30 and AgentCore release late 2025 come from search listings) | see Level | [HUMAN newsroom][human-agentcore] |
+| HUMAN | AgenticTrust within HUMAN Sightline; a newsroom release on cryptographic verification of Amazon Bedrock AgentCore browser traffic | Announced (release datelined 2025-12-03 and posted 2025-12-16, read 2026-12-26 in a Wayback capture made that day, since the live page `www.humansecurity.com/newsroom/human-delivers-cryptographic-verification-amazon-bedrock-agentcore-browser/` returns 403 to our fetch; the AgenticTrust launch on 2025-07-30 and its place "within HUMAN Sightline" come from search listings; the release does not mention Sightline, and the site navigation lists AgenticTrust beside "HUMAN Sightline Cyberfraud Defense", not under it) | 2025-12-03 | [HUMAN newsroom][human-agentcore] |
 
 Reading across the rows (our synthesis): the documented vendors converge on identity first (signatures, IP lists, directories) and policy second (allow, challenge or block per agent). For a scraping agent the practical question shifts from "can it get through" to "does it identify itself and follow the published rules". A signed identity is an input to a vendor decision, not an entitlement: Cloudflare's own docs say verified status can be revoked.
 
@@ -394,7 +394,7 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [akamai-fw]: https://www.akamai.com/newsroom/press-release/akamai-unveils-agentic-security-framework-to-power-trusted-ai-driven-interactions-and-commerce
 [datadome-id]: https://docs.datadome.co/docs/ai-agent-identification
 [kasada-ait]: https://www.kasada.io/kasada-launches-ai-agent-trust-to-secure-agentic-commerce/
-[human-agentcore]: https://www.humansecurity.com/newsroom/human-delivers-cryptographic-verification-amazon-bedrock-agentcore-browser/
+[human-agentcore]: https://web.archive.org/web/20261226225808/https://www.humansecurity.com/newsroom/human-delivers-cryptographic-verification-amazon-bedrock-agentcore-browser/
 [proxyway]: https://proxyway.com/research/web-scraping-api-report
 [aicc]: https://arxiv.org/abs/2511.16397
 [proskauer-hiq]: https://newmedialaw.proskauer.com/2022/12/08/hiq-and-linkedin-reach-proposed-settlement-in-landmark-scraping-case/

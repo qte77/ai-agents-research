@@ -3,7 +3,7 @@ title: Tencent Cloud CodeBuddy Analysis
 source: https://www.codebuddy.ai/
 purpose: Analysis of CodeBuddy as a Tencent Cloud AI coding agent spanning IDE plugin, standalone IDE, and CLI surfaces.
 created: 2026-06-16
-updated: 2026-11-26
+updated: 2026-12-26
 status: assess
 ---
 
@@ -36,8 +36,8 @@ CodeBuddy surfaces four autonomous tiers:
 
 ### Extensibility
 
-- **MCP protocol**: ACP protocol support added in v2.0 (early 2026); [plugin marketplace][codebuddy-plugins] distributes extensions via JSON manifests from local paths, GitHub repos, GitLab, or HTTP URLs — analogous to Claude Code's Model Context Protocol (MCP) server model.
-- **Skills**: A configurable skills system (added v2.0) lets teams define reusable agent capabilities.
+- **MCP protocol**: ACP protocol support, dated to v2.0 (early 2026; unverified: the v2.0 report we read does not name ACP); [plugin marketplace][codebuddy-plugins] distributes extensions via JSON manifests from local paths, GitHub repos, GitLab, or HTTP URLs — analogous to Claude Code's Model Context Protocol (MCP) server model.
+- **Skills**: A configurable skills system (dated to v2.0; unverified) lets teams define reusable agent capabilities.
 - **Rules / Hooks / Commands**: Plugin marketplace manifest supports Commands, Agents, Skills, Hooks, and MCP servers (Rules is not listed on the plugin-marketplace page) — a surface overlap with Claude Code's `AGENTS.md` / `.claude/` conventions.
 - **SDK**: Opened for external integration in v2.0.
 
@@ -47,7 +47,7 @@ VS Code, JetBrains (IntelliJ, PyCharm, and others via [JetBrains Marketplace plu
 
 ### Sandboxing
 
-v2.0 introduced a **secure code execution environment** based on an isolated sandbox (confirmed via [CLI news source][codebuddy-cli-news]).
+v2.0 introduced a **secure code execution environment** based on an isolated sandbox (reported by [PingWest][codebuddy-pingwest], a secondary source citing Tencent Cloud).
 
 ### Pricing (as of 2026-06-16)
 
@@ -78,7 +78,7 @@ Enterprise plans include 2,000 credits/user/month plus WorkBuddy office capabili
 | **Headless / CLI** | Yes — CodeBuddy Code CLI, launched September 2025 |
 | **Maturity** | GA (IDE v4.10.4 as of 2026-07-22); CLI launched 2025-09; active development |
 
-**Strengths**: Three-surface coverage (plugin/IDE/CLI) from one vendor is unusual at this maturity level. MCP/ACP + Skills + sandbox + parallel agents in v2.0 closes the gap with Claude Code and GitHub Copilot CLI architecturally. WeChat ecosystem depth is unmatched. Pro at $10.00/month with 2,000 credits is aggressive (checked 2026-11-26).
+**Strengths**: Three-surface coverage (plugin/IDE/CLI) from one vendor is unusual at this maturity level. MCP/ACP + Skills + sandbox + parallel agents (v2.0 dating of ACP and Skills unverified) close the gap with Claude Code and GitHub Copilot CLI architecturally. WeChat ecosystem depth is unmatched. Pro at $10.00/month with 2,000 credits is aggressive (checked 2026-11-26).
 
 **Risks**: Tencent Cloud vendor concentration and data-residency considerations matter for non-Chinese enterprises. Model selection is unverified against multi-provider peers (Copilot CLI, Kilo Code). The sharp May 2026 enterprise price hikes (~100–154%) signal pricing instability. CLI surface is newer and less documented than IDE surface. Not open source — no self-host path without enterprise contract.
 
@@ -105,7 +105,7 @@ Enterprise plans include 2,000 credits/user/month plus WorkBuddy office capabili
 | [Release notes][codebuddy-release-notes] | Version 4.10.4 (2026-07-22); Agents mode, Skills, MCP, sandbox |
 | [CLI launch article (aibase.com)][codebuddy-cli-news] | CLI agent description, WeChat ecosystem scope, September 2025 launch |
 | [Enterprise price hike (BigGo Finance)][codebuddy-pricing-news] | May 2026 RMB pricing changes (+100–154%); plan names |
-| [EEWorld / QbitAI article][codebuddy-eeworld] | v2.0 Plan Mode, ACP protocol, SDK, sandbox, Skills — fetched 2026-06-16 (page returned empty; facts corroborated via WebSearch) |
+| [PingWest report][codebuddy-pingwest] | v2.0 news item dated 2026-01-23, citing Tencent Cloud: Plan mode, SDK, standardized protocol output for agent capabilities, plugin marketplace, TencentOS sandbox and a sandboxed Bash tool; it names neither ACP nor Skills (read 2026-12-26; secondary source). It replaces an EEWorld/QbitAI mirror that was unreachable on 2026-12-26 and has no archived copy |
 
 [codebuddy-home]: https://www.codebuddy.ai/
 [codebuddy-pricing]: https://www.codebuddy.ai/docs/ide/Account/pricing
@@ -114,5 +114,5 @@ Enterprise plans include 2,000 credits/user/month plus WorkBuddy office capabili
 [codebuddy-jetbrains]: https://plugins.jetbrains.com/plugin/24379-tencent-cloud-codebuddy
 [codebuddy-cli-news]: https://www.aibase.com/news/21148
 [codebuddy-pricing-news]: https://finance.biggo.com/news/vQ5Y050BtCxy99G5l4m1
-[codebuddy-eeworld]: https://en.eeworld.com.cn/mp/QbitAI/a407551.jspx
+[codebuddy-pingwest]: https://www.pingwest.com/w/310949
 [github-copilot-cli-analysis]: ../agents/github-copilot-cli-analysis.md
