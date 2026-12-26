@@ -3,7 +3,7 @@ title: Research Agents & Discovery Platforms Landscape
 purpose: Catalog of autonomous research agents, scientific-domain models and literature platforms for research automation, mapped to Claude Code's bundled /deep-research harness.
 status: research
 created: 2026-06-14
-updated: 2026-12-08
+updated: 2026-12-26
 ---
 
 Survey of agents and platforms for autonomous scientific discovery, literature search, and paper analysis. Restored from `docs/archive/landscape-research-agents.md` (archived 2026-04-23) and trimmed to the durable catalog; project-specific integration notes were dropped. For agent *frameworks* and infrastructure see [agent-frameworks-infrastructure-landscape.md](../frameworks/agent-frameworks-infrastructure-landscape.md); for evaluation tooling see [evaluation-data-resources-landscape.md](../../sdlc-lcm/evaluation-data-resources-landscape.md).
@@ -41,6 +41,15 @@ Agents that conduct multi-step research and generate research outputs.
 - [local-deep-researcher (langchain-ai)][local-deep-researcher] — **distinct from the above** despite the near-identical name: LangChain's minimal LangGraph *reference* implementation of the search→summarize→reflect loop (Ollama/LMStudio, local-only by default) — the canonical starting pattern, not a full assistant. MIT, ~9.4k★ (checked 2026-11-26).
 - [Épi: Towards a Persistent, Self-Improving Agent for Autonomous Research][epi] — Huang, Xu, Luo, Liu, Li, Wang, Song, Ramos, Xie, Isayev, Liang, Dziri, Sun, Gao, Liu, Sra, Zhang, Pentland & Chen (19 authors; arXiv:2610.24944, submitted 2026-10; affiliations not listed on the abstract page). An autonomous research agent that "sustains investigations across model sessions and evolves its methods through accumulated experience," combining **hierarchical memory**, persistent research history, branching, and independent review by a fixed verifier — the abstract gives no structural detail on the memory hierarchy itself. Evaluated on mathematical/research problems (numerical bounds, constructions, a computer-assisted proof) and, via its coding variant Épi-turbo, on FrontierOR operations-research tasks. Self-reported: 120 record-setting results (20 numerical-bound records across 12 families, 100 construction records across 8 families), an n-queens-constant interval ~84× narrower than prior work, a quartic Feigenbaum-attractor-dimension interval >3.6M× narrower, exact dual certificates ruling out a sharp Cohn-Elkies bound in dimensions 10–11, a computer-assisted proof of Tuza's conjecture for a restricted split-graph case, and Épi-turbo achieving "a 5.4% higher total benchmark score than Codex" on 30 FrontierOR tasks at 64% of its model cost (same underlying model/reasoning effort) (paper claims; methodology not independently verified; no agent code found: the paper's HTML version and the Hugging Face papers page link no code repository other than the results repository [BakeLab/Epi-results](https://github.com/BakeLab/Epi-results), plus a [project page](https://bakelab.ai/research/articles/epi/) on the Hugging Face page; the results repository holds the released constructions and certificates and has no LICENSE file, so no reuse rights are stated; checked 2026-12-05, repository first seen with `gh api` 2026-11-22).
 - [Perplexity Computer][perplexity-computer] — Perplexity's general-purpose autonomous agent orchestrator (launched Feb 2026, MCP tool/connector calls; follows 2025's Comet browser agent). HBS+Perplexity production-data study ([paper][perplexity-computer-paper], Feb 27–May 27, 2026; 10,000 matched query pairs drawn from a pool of 100,000 dual-product users, multiple pairs per user permitted) finds 26min of autonomous machine work per session vs. 33s for Search, 55% lower per-query dissatisfaction (1.3% vs. 2.9%), -87%/-94% time/cost vs. Search+human workflows (79–92%/87–96% across 18 occupational domains), and +38% knowledge-domain scope per query (2.40 vs. 1.74 domains).
+- [openai/math (OpenAI)][openai-math] — not an agent you can run: a repository of mathematical manuscripts and proof
+  artifacts that its README says were produced by "an unnamed internal OpenAI model" posed about 4,000 open problems,
+  with about three hours of ChatGPT Pro thinking compute per result on average. The README counts 756 manuscripts in
+  381 families, about 42% of top-line results formalized in Lean, and warns that "Some of the unformalized results
+  could have issues". The history log records withdrawals: a sign error led to three manuscripts being withdrawn.
+  Its 2026-12-19 entry adds proofs of the Birch and Swinnerton-Dyer rank conjecture for elliptic curves over ℚ, where
+  the result "leaves the leading coefficient undetermined in general" ([history][openai-math-history]). Claim level: announced
+  by the vendor, not independently checked here. Apache-2.0, 22,067 stars, created 2026-10-06, last push
+  2026-12-20 (`gh api` 2026-12-26).
 
 **Domain-specific science agents**: [Coscientist (CMU, Nature)][coscientist] — GPT-4 chemistry agent driving cloud-lab experiments; [ChemCrow][chemcrow] — GPT-4 + 18 chemistry tools; [BioPlanner][bioplanner] — biology protocol generation (BIOPROT, 9K+ protocols); [BioChatter][biochatter] — privacy-preserving biomedical conversational-AI framework.
 
@@ -65,6 +74,10 @@ Literature search, paper analysis, and discovery (assistive, not autonomous cond
 - [SciSpace][scispace] — Copilot reading assistant over 270M+ papers, 100+ languages.
 - [Perplexity Academic][perplexity-academic] — academic deep research generating 100+ cited studies in minutes.
 - [NotebookLM][notebooklm] — Gemini 3 research assistant with Deep Research, data tables, multimodal sources.
+- [Open Notebook (lfnovo)][open-notebook] — self-hosted open-source alternative to NotebookLM (Python, Next.js,
+  SurrealDB, LangChain; runs with Docker). Its README lists 20+ model providers, cloud or local (Ollama, LM Studio,
+  any OpenAI-compatible server), and podcast generation with 1–4 speakers. MIT, 43,287 stars, v1.16.0 released
+  2026-11-29 (`gh api` 2026-12-26).
 - [Web of Science Research Assistant][wos-research-assistant] — agentic reviews over the WoS Core Collection (institutional).
 - [ResearchRabbit][researchrabbit] — free citation-network visualization + recommendations, Zotero integration.
 - [Litmaps][litmaps] — interactive citation maps from Microsoft Academic Graph + Semantic Scholar.
@@ -131,6 +144,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [DeepResearch (Alibaba-NLP)][deepresearch-alibaba] | Long-horizon information-seeking agent |
 | [Pro² Agent (arXiv 2611.25357)][pro2] | Abstract page and HTML: MLE-Bench and PostTrainBench results, no code link (2026-12-04) |
 | [PaperOrchestra (arXiv 2604.05018)][paperorchestra] | Abstract page: system, benchmark, human-eval margins (2026-12-04) |
+| [Open Notebook repo][open-notebook] | README: providers, podcast speakers, stack; licence and release (2026-12-26) |
+| [openai/math README][openai-math] · [history][openai-math-history] | Manuscript and family counts, Lean share, method, withdrawals, 2026-12-19 entry (2026-12-26) |
 | [openscientist-io/openscientist][openscientist] | README, license, stars via `gh api` (2026-12-04) |
 | [OpenScientist Nature Medicine article][openscientist-nm] | Linked from the README; page unreadable (login redirect), content unverified (2026-12-04) |
 | [alphaXiv AI track][alphaxiv-ai-track] · [AgentAlphaXiv dataset][agentalphaxiv-ds] | Track page and dataset card: counts, license, snapshot date (2026-12-04) |
@@ -240,6 +255,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [scispace]: https://scispace.com/
 [perplexity-academic]: https://www.perplexity.ai/academic
 [notebooklm]: https://notebooklm.google/
+[open-notebook]: https://github.com/lfnovo/open-notebook
+[openai-math]: https://github.com/openai/math
+[openai-math-history]: https://github.com/openai/math/blob/main/history.md
 [wos-research-assistant]: https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/web-of-science-research-assistant/
 [researchrabbit]: https://researchrabbitapp.com/
 [litmaps]: https://www.litmaps.com/
