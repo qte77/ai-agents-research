@@ -189,7 +189,7 @@ Apify's docs describe [Server Actors][apify-server] (the feature was called Acto
 | Tool | Target | License | Notes |
 |------|--------|---------|-------|
 | [legislation.gov.uk API](https://www.legislation.gov.uk/developer) | UK legislation | Free | Official REST API; XML/HTML; bypasses PDF download issues |
-| [Lex API](https://lex.lab.i.ai.gov.uk/) | UK legislation | Free | AI-oriented API with semantic search + MCP server |
+| [Lex API](https://github.com/i-dot-ai/lex) | UK legislation | Free | AI-oriented API with semantic search + MCP server |
 | [arXiv Bulk Access](https://info.arxiv.org/help/bulk_data.html) | arXiv | Free | Official S3/GCS bulk access to source + metadata |
 | [USPTO Open Data](https://developer.uspto.gov/) | US patents | Free | Bulk data, PatentsView API, full-text search |
 | [EPO Open Patent Services](https://www.epo.org/en/searching-for-patents/data/web-services/ops) | EU patents | Free (fair use) | REST API; bibliographic, legal, full-text data |
@@ -234,7 +234,7 @@ Most tools listed above offer both proper REST/SDK APIs and MCP servers. For pro
 | [Scrapling](https://github.com/D4Vinci/Scrapling) | Python library | Yes |
 | [Bright Data](https://docs.brightdata.com/) | REST | Yes |
 | [Apify](https://docs.apify.com/api) | REST + Python/JS SDK | Yes |
-| [Lex API](https://lex.lab.i.ai.gov.uk/) | REST | Yes |
+| [Lex API](https://github.com/i-dot-ai/lex) | REST | Yes |
 
 ## Anti-Bot Bypass
 
