@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-12-16
+updated: 2026-12-26
 status: reference
 ---
 
@@ -37,6 +37,27 @@ Anthropic's per-model minimums verified against the [prompt-caching docs][anthro
 
 ## 2. Serving-engine internals
 
+### Batching and scheduling
+
+How a server groups requests affects how long each KV cache stays in memory, so this comes before the cache sections.
+
+- **Orca** ([paper][orca], OSDI '22, 2022-07; Seoul National University and FriendliAI). With request-level
+  batching, a finished request waits for the whole batch and a new one waits for the next batch. Orca's
+  *iteration-level scheduling* runs the model one iteration at a time on the batch, so requests can leave and join
+  between iterations. *Selective batching* batches the other operations but runs attention separately for each
+  request, because requests that have processed different numbers of tokens give attention inputs of different
+  shapes, which cannot be merged into one batch. Authors' headline number: 36.9x throughput at the same latency
+  against NVIDIA FasterTransformer on GPT-3 175B (PDF abstract, read 2026-12-26).
+- **Related names.** FriendliAI, where several Orca authors work, calls it "iteration batching (a.k.a. continuous
+  batching)" and says it came out of the Orca paper ([blog][friendli-iter], 2023-09-27, read 2026-12-26). vLLM lists
+  "Continuous batching of incoming requests" ([docs][vllm-docs]) and TensorRT-LLM describes in-flight batching
+  ([overview][trtllm-overview]); the PagedAttention [paper][paged] cites Orca for iteration-level scheduling. The vLLM
+  and TensorRT-LLM pages do not say their feature is Orca's; reading them as the same kind of scheduling is our
+  inference.
+- **Later work:** Sarathi-Serve splits prefill (processing the prompt) into chunks, so new requests can join without
+  stalling decode (token-by-token generation); see its row in
+  [Which bottleneck each paper removes](#which-bottleneck-each-paper-removes).
+
 ### Memory management / paging
 
 - **PagedAttention** ([arXiv 2309.06180][paged] · [vLLM][vllm]) — KV cache as OS-style paged virtual
@@ -64,7 +85,9 @@ Anthropic's per-model minimums verified against the [prompt-caching docs][anthro
 ### Quantization
 
 - **FP8 KV cache** ([vLLM][vllm-fp8] · [TensorRT-LLM][trtllm-quant]) — 8-bit K/V, hardware-native on
-  Hopper/Ada+. **Shipped** production knob. NVFP4 KV emerging on Blackwell.
+  Hopper/Ada+. **Shipped** production knob. TensorRT-LLM also lists an NVFP4 KV cache for Blackwell (sm100/103) and,
+  with restrictions, Rubin (sm107), for selected models (LLaMA-v2, LLaMA 3, Qwen-3, DeepSeek-R1); it needs offline quantization with NVIDIA Model Optimizer first
+  ([docs][trtllm-quantdoc], read 2026-12-25).
 - **KIVI** ([arXiv 2402.02750][kivi]), **KVQuant** ([arXiv 2401.18079][kvquant]) — tuning-free 2-bit /
   outlier-aware low-bit for long context. **Research** (not mainline defaults). KVQuant is cited as a
   research concept, not an option to deploy: its [reference repo][kvquant-repo] was last pushed 2024-08-13
@@ -76,6 +99,27 @@ Anthropic's per-model minimums verified against the [prompt-caching docs][anthro
   (0.86x) in early "warm" rounds, so the gain is concentrated in the long-context/high-concurrency
   regime. **Research**; the paper (HTML version, appendix A.2, read 2026-11-22) says the Ultra-TQ decode
   kernel was upstreamed into vLLM mainline and the UltraQuant FP4 kernel is planned as a follow-up release.
+
+#### Quantization formats and where they run
+
+Names that travel together but are different kinds of thing: a file container, quantization types, methods, number
+formats, quantizers and a kernel. Most concern model weights (and activations), not the KV cache. Each cell comes from that project's own
+README, docs or paper (read 2026-12-25); an unlisted runtime was not checked, not ruled out. GPTQ and SmoothQuant have
+paper rows in [Which bottleneck each paper removes](#which-bottleneck-each-paper-removes).
+
+| Name | Kind | What it is | Where it runs |
+| ---- | ---- | ---------- | ------------- |
+| GGUF | File container | Binary model file for GGML-based executors; its tensor types include the `_K` family (K-quants), MXFP4 and NVFP4 ([spec][gguf]) | [llama.cpp][llamacpp-quantize]; Ollama imports it and does not quantize it on import ([docs][ollama-import]); SGLang loads it ([docs][sglang-quant]); vLLM through an out-of-tree plugin, marked highly experimental ([docs][vllm-gguf]) |
+| K-quants | Quantization types inside GGUF | `llama-quantize` mixes k-quant types within one model unless `--pure` is set ([README][llamacpp-quantize]) | llama.cpp |
+| imatrix | Calibration | Importance matrix computed from a calibration text ([README][llamacpp-imatrix]) and passed to `llama-quantize --imatrix` | llama.cpp |
+| [AWQ][awq] (Activation-aware Weight Quantization) | Weight-only method | Uses activation statistics to find the most important weight channels and scales them before low-bit quantization | vLLM ([docs][vllm-quant]), SGLang ([docs][sglang-quant]), TensorRT-LLM ([docs][trtllm-quantdoc]) |
+| GPTQ | Weight-only method | See the paper row linked above | vLLM, SGLang (`gptq_marlin` on NVIDIA), TensorRT-LLM (same three docs) |
+| FP8 | Number format | 8-bit floating point in E4M3 and E5M2 encodings ([paper][fp8-paper]) | vLLM, SGLang, TensorRT-LLM (same three docs) |
+| MXFP4 | Number format | [Open Compute Project (OCP) Microscaling (MX)][ocp-mx] 1.0: 4-bit floating-point (FP4) elements in E2M1 form (2 exponent bits, 1 mantissa bit) sharing one power-of-two E8M0 scale per block of 32 | vLLM, SGLang, TensorRT-LLM on Blackwell and Rubin (same three docs); a `mx.quantize` mode in [MLX][mlx-quantize] |
+| NVFP4 | Number format (NVIDIA) | E2M1 elements with an E4M3 scale per 16 values and an FP32 scale per tensor, about 4.5 bits per value ([NVIDIA][nvfp4]) | TensorRT-LLM on Blackwell and Rubin; SGLang (`modelopt_fp4`); vLLM (compressed-tensors and [ModelOpt][vllm-modelopt] checkpoints) (same three docs); a `mx.quantize` mode in [MLX][mlx-quantize] |
+| MLX quantization | Framework quantizer | `mx.quantize` has an affine mode (1 to 6 and 8 bits) besides `mxfp4`, `mxfp8` and `nvfp4` ([docs][mlx-quantize]) | MLX; [mlx-lm][mlx-lm] converts and quantizes models on Apple silicon |
+| EXL3 | Format of one library | ExLlamaV3's weight format, based on QTIP ([README][exllamav3]) | ExLlamaV3 on NVIDIA (CUDA) and AMD RDNA (ROCm) GPUs; AMD CDNA (Instinct) is not supported |
+| Marlin | Kernel, not a format | FP16 x INT4 matrix-multiply kernel; the original repository targets Ampere and Ada and is not yet tuned for Hopper ([README][marlin]) | vLLM ([docs][vllm-quant]) and SGLang ([docs][sglang-quant]) use Marlin kernels for GPTQ and AWQ, among others |
 
 ### Eviction / sparsity (mostly research)
 
@@ -295,16 +339,26 @@ compute side (inferred here). Check it against your own model, precision and har
   is small by construction (MLA/GQA/CLA)" + "treat the KV cache as a first-class distributed/tiered
   storage system (Mooncake/LMCache/disaggregation)."
 
+## Not included
+
+| Name | Reason | Date | Link |
+|---|---|---|---|
+| USTM-1 (`Mingaycat/USTM-1`) | Criterion 3: a 155,472-parameter chatbot that runs on a Casio fx-9750GIII calculator (149,504 of its parameters in MXFP4, the rest FP16); 55 stars, last push 2026-12-22 (`gh api` 2026-12-26); its README names no user and reports no comparison with an alternative. The format itself is in [Quantization formats](#quantization-formats-and-where-they-run). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-26 | [repo][ustm1] |
+
 ## Sources
 
 | Source | Content |
 |---|---|
+| [Orca][orca] · [FriendliAI on iteration batching][friendli-iter] · [vLLM docs][vllm-docs] · [TensorRT-LLM overview][trtllm-overview] | Batching and scheduling (read 2026-12-26) |
 | [Anthropic prompt caching][anthropic-caching] | Per-model minimums, TTL, pricing (verified 2026-07-08) |
 | [OpenAI prompt caching][openai-caching] · [Gemini caching][gemini-caching] | Vendor prefix/context caching |
 | [PagedAttention][paged] · [vLLM APC][vllm-apc] | Paged memory + prefix caching |
 | [kvcached][kvcached-repo] · [site][kvcached-site] | OS-style virtual-memory KV manager for elastic multi-LLM GPU sharing |
 | [SGLang / RadixAttention][sglang] · [docs][radix] | Radix-tree prefix reuse + HiCache |
 | [FP8 KV (vLLM)][vllm-fp8] · [TensorRT-LLM][trtllm-quant] · [KIVI][kivi] · [KVQuant][kvquant] ([repo][kvquant-repo], last push 2024-08) · [UltraQuant][ultraquant] | Quantization |
+| [GGUF][gguf] · [llama-quantize][llamacpp-quantize] · [llama-imatrix][llamacpp-imatrix] · [Ollama import][ollama-import] · [MLX quantize][mlx-quantize] · [mlx-lm][mlx-lm] · [ExLlamaV3][exllamav3] · [Marlin][marlin] | Quantization formats and tools (READMEs and docs, read 2026-12-25) |
+| [vLLM][vllm-quant] ([GGUF][vllm-gguf] · [ModelOpt][vllm-modelopt]) · [SGLang][sglang-quant] · [TensorRT-LLM][trtllm-quantdoc] | Runtime support for quantization formats (docs, read 2026-12-25) |
+| [AWQ][awq] · [FP8][fp8-paper] · [OCP MX 1.0][ocp-mx] · [NVIDIA on NVFP4][nvfp4] | Method and format definitions (paper abstracts, spec, vendor blog; read 2026-12-25) |
 | [H2O][h2o] ([repo][h2o-repo], last push 2024-08) · [StreamingLLM][streamingllm] · [SnapKV][snapkv] · [Scissorhands][scissorhands] · [AKV][akv] ([repo][akv-repo]) | Eviction/sparsity; agent-controlled KV drop |
 | [MQA][mqa] · [GQA][gqa] · [MLA][mla] · [CLA][cla] | Architectural KV reduction |
 | [DistServe][distserve] · [Mooncake][mooncake] · [LMCache][lmcache] | Offload / disaggregation |
@@ -322,6 +376,11 @@ compute side (inferred here). Check it against your own model, precision and har
 [openai-caching]: https://developers.openai.com/api/docs/guides/prompt-caching
 [gemini-caching]: https://aistudio.google.com/docs/caching
 [paged]: https://arxiv.org/abs/2309.06180
+[orca]: https://www.usenix.org/conference/osdi22/presentation/yu
+[friendli-iter]: https://friendli.ai/blog/llm-iteration-batching
+[vllm-docs]: https://docs.vllm.ai/en/latest/
+[trtllm-overview]: https://nvidia.github.io/TensorRT-LLM/overview.html
+[ustm1]: https://github.com/Mingaycat/USTM-1
 [transformer]: https://arxiv.org/abs/1706.03762
 [flashattn]: https://arxiv.org/abs/2205.14135
 [flashattn2]: https://arxiv.org/abs/2307.08691
@@ -330,6 +389,23 @@ compute side (inferred here). Check it against your own model, precision and har
 [specdec]: https://arxiv.org/abs/2211.17192
 [medusa]: https://arxiv.org/abs/2401.10774
 [sarathi]: https://arxiv.org/abs/2403.02310
+[gguf]: https://github.com/ggml-org/ggml/blob/master/docs/gguf.md
+[llamacpp-quantize]: https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md
+[llamacpp-imatrix]: https://github.com/ggml-org/llama.cpp/blob/master/tools/imatrix/README.md
+[ollama-import]: https://docs.ollama.com/import
+[mlx-quantize]: https://ml-explore.github.io/mlx/build/html/python/_autosummary/mlx.core.quantize.html
+[mlx-lm]: https://github.com/ml-explore/mlx-lm
+[exllamav3]: https://github.com/turboderp-org/exllamav3
+[marlin]: https://github.com/IST-DASLab/marlin
+[vllm-quant]: https://docs.vllm.ai/en/latest/features/quantization/
+[vllm-gguf]: https://docs.vllm.ai/en/latest/features/quantization/gguf/
+[vllm-modelopt]: https://docs.vllm.ai/en/latest/features/quantization/modelopt/
+[sglang-quant]: https://docs.sglang.io/docs/advanced_features/quantization
+[trtllm-quantdoc]: https://nvidia.github.io/TensorRT-LLM/features/quantization.html
+[awq]: https://arxiv.org/abs/2306.00978
+[fp8-paper]: https://arxiv.org/abs/2209.05433
+[ocp-mx]: https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf
+[nvfp4]: https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/
 [h100]: https://www.nvidia.com/en-us/data-center/h100/
 [llama-config]: https://huggingface.co/unsloth/Meta-Llama-3.1-70B/raw/main/config.json
 [vllm]: https://github.com/vllm-project/vllm

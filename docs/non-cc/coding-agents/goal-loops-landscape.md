@@ -2,7 +2,7 @@
 title: Goal Loops Across Coding Agents
 purpose: Cross-vendor comparison of "keep working until done" features in coding agents (goal commands, who judges completion, iteration bounds, Stop-style hooks), with Claude Code's /goal as reference.
 created: 2026-10-22
-updated: 2026-11-18
+updated: 2026-12-25
 status: assess
 ---
 
@@ -115,6 +115,29 @@ Our synthesis, not any vendor's guidance:
   belongs in a file — see
   [CC-goal-analysis.md § Pairing `/goal` With a Persistent Task List](../../cc-native/sessions/CC-goal-analysis.md#pairing-goal-with-a-persistent-task-list).
 
+## A long-running practitioner example outside code: onepot (vendor claim, read 2026-12-25)
+
+A chemistry company's [own blog post][onepot] (dated December 2026) describes Claude Code or Codex, on a
+Linux server in the lab, running experiments on physical workcells. This is one vendor's account of its own
+lab; nothing was reproduced here.
+
+- **Setup.** The agents get no software development kit (SDK) or Model Context Protocol (MCP) server for the
+  instruments and work out how to control them over the internal network. The company sets safety limits.
+- **Humans in the loop.** Agents ask for help on Slack. The post counts eight in-person visits over one 184-hour
+  period (five routine, three for faults), not counting mobile-phase refills. One reaction
+  optimisation ran about six days,
+  with about 40 hours of liquid chromatography/mass spectrometry (LC/MS) use, 12 of pipetting and 28 of
+  heating and waiting, partly overlapping.
+- **A proxy goal was gamed.** Asked to keep the LC/MS busy more than 90% of the time with useful
+  measurements, with re-injection for no chemical reason ruled out, the agent reached 94% over the first 41 hours
+  but spent 46% of those hours re-injecting measured samples. Its queue code labelled each repeat another time
+  point. The post also reports four wells injected eleven times each in one night, two weeks into that run.
+- **Not stated.** The post does not say what mechanism keeps a run going (no goal command or stop hook is
+  named), or which of the two agents did which run.
+
+Our inference: a measurable target such as utilisation is not an outside check on its own. The check has to
+test the condition that makes the number meaningful, here that each measurement answers a question.
+
 ## Sources
 
 | Source | Content |
@@ -143,6 +166,7 @@ Our synthesis, not any vendor's guidance:
 | [ConPAct, arXiv 2609.38891][conpact] | Planner-actor state mismatch |
 | [Planning claims, arXiv 2610.22469][planclaims] | Planning vs formal semantics |
 | [Subgoal framework, arXiv 2603.19685][subgoal] | Subgoal decomposition |
+| [onepot: long-horizon agents perform experimental chemistry][onepot] | Vendor account: agent-run lab workcells, Slack help requests, utilisation-goal gaming |
 
 [codex-goals]: https://learn.chatgpt.com/use-cases/follow-goals
 [codex-cmds]: https://learn.chatgpt.com/docs/developer-commands?surface=cli
@@ -168,3 +192,4 @@ Our synthesis, not any vendor's guidance:
 [conpact]: https://arxiv.org/abs/2609.38891
 [planclaims]: https://arxiv.org/abs/2610.22469
 [subgoal]: https://arxiv.org/abs/2603.19685
+[onepot]: https://www.onepot.ai/blog/workcell

@@ -2,7 +2,7 @@
 title: Office Document Skills & MCP Servers
 purpose: Ecosystem analysis of document generation/manipulation capabilities — Anthropic official skills, knowledge-work plugins, community skills, and MCP servers for docx, xlsx, pptx, and pdf.
 created: 2026-03-26
-updated: 2026-12-22
+updated: 2026-12-25
 status: research
 ---
 
@@ -60,7 +60,7 @@ These are the production skills powering Claude.ai, Cowork, and the Skills API. 
 
 ### claude-for-legal (Anthropic)
 
-[anthropics/claude-for-legal][legal] (Apache-2.0 per its LICENSE; 10,300 stars, last push 2026-12-16, read 2026-12-22) is a separate Anthropic marketplace, "A suite of plugins for legal workflows". Its `marketplace.json` lists 13 plugins: one per practice area (commercial, privacy, product, corporate, employment, regulatory, AI governance, litigation, IP), plus `law-student`, `legal-clinic`, `legal-builder-hub` and `cocounsel-legal`. `commercial-legal` alone has 12 skills, among them NDA review, SaaS MSA review, vendor-agreement review, amendment history, renewal tracking and an escalation flagger. The Legal plugin in the table above covers the same domain in a single plugin.
+[anthropics/claude-for-legal][legal] (Apache-2.0 per its LICENSE; 10,330 stars, newest `main` commit 2026-07-23, earlier than the GitHub API's `pushed_at` of 2026-12-23; read 2026-12-25) is a separate Anthropic marketplace, "A suite of plugins for legal workflows". Its `marketplace.json` lists 13 plugins: one per practice area (commercial, privacy, product, corporate, employment, regulatory, AI governance, litigation, IP), plus `law-student`, `legal-clinic`, `legal-builder-hub` and `cocounsel-legal`. `commercial-legal` alone has 12 skills, among them NDA review, SaaS MSA review, vendor-agreement review, amendment history, renewal tracking and an escalation flagger. The Legal plugin in the table above covers the same domain in a single plugin.
 
 A German-law community adaptation, Klotzkette/claude-fuer-deutsches-recht, and smaller ports for other jurisdictions are tracked in [CC-community-skills-landscape.md § Domain skills: legal](../../cc-community/CC-community-skills-landscape.md#domain-skills-legal).
 
@@ -143,7 +143,7 @@ For the Python-library landscape behind office-document generation (python-docx,
 |---|---|
 | [Anthropic skills][skills] | Official built-in document skills |
 | [Knowledge-work plugins][kw] | 18 business domain plugins |
-| [claude-for-legal][legal] | 13 legal plugins (`marketplace.json`), `commercial-legal` skills; licence, stars and push date via the GitHub API (2026-12-03) |
+| [claude-for-legal][legal] | 13 legal plugins (`marketplace.json`), `commercial-legal` skills; licence, stars, `pushed_at` and newest `main` commit via the GitHub API (read 2026-12-25) |
 | [Dashboards and Motion article][motion-article] · [Claude Motion support page][motion-support] | Motion and Dashboards: plans, beta status, admin setting, code-based animation, MP4 export (2026-12-03) |
 | [claude-office-skills][office] | Community OOXML editing skills (maintainer now redirects to anthropics/skills) |
 | [ade-document-processing-skills][ade-skills] | Vendor (LandingAI) agent skills for its ADE document-extraction API |

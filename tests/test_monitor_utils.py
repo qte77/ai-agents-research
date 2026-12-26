@@ -120,6 +120,39 @@ class ProcessSourceTests(unittest.TestCase):
         self.assertEqual([e["name"] for e in result["new_entries"]], ["Fresh subagent topic"])
         self.assertEqual(len(fingerprints), 3)
 
+    def test_seen_only_source_skips_keyword_coverage_but_not_seen(self):
+        source = {"name": "s", "description": "d", "coverage": "seen-only"}
+        entries = [
+            {"name": "covered thing", "url": "u3", "description": ""},
+            {"name": "Already seen", "url": "u2", "description": ""},
+        ]
+        seen = {mu.entry_fingerprint(entries[1])}
+        result, _ = mu._process_source(source, lambda _s: entries, seen, {"covered", "thing"})
+        self.assertEqual([e["name"] for e in result["new_entries"]], ["covered thing"])
+
+    def test_gap_when_no_seen_entry_is_still_listed(self):
+        source = {"name": "s", "description": "d", "coverage": "seen-only"}
+        old = {"name": "Old item", "url": "u0", "description": ""}
+        new = {"name": "New item", "url": "u1", "description": ""}
+        seen = {mu.entry_fingerprint(old)}
+        gap, _ = mu._process_source(source, lambda _s: [new], seen, set())
+        overlap, _ = mu._process_source(source, lambda _s: [old, new], seen, set())
+        first_run, _ = mu._process_source(source, lambda _s: [new], set(), set())
+        empty, _ = mu._process_source(source, lambda _s: [], seen, set())
+        self.assertTrue(gap["gap"])
+        self.assertFalse(overlap["gap"])
+        self.assertFalse(first_run["gap"])
+        self.assertFalse(empty["gap"])
+
+    def test_no_gap_check_for_keyword_filtered_sources(self):
+        # Reason: cc-issues-enhancement turns over all 300 entries weekly; a gap
+        # warning there would fire on every run (review of #1602).
+        source = {"name": "s", "description": "d"}
+        old = {"name": "Old item", "url": "u0", "description": ""}
+        new = {"name": "New item", "url": "u1", "description": ""}
+        result, _ = mu._process_source(source, lambda _s: [new], {mu.entry_fingerprint(old)}, set())
+        self.assertFalse(result["gap"])
+
 
 class BuildReportTests(unittest.TestCase):
     def _result(self, new_entries):
@@ -138,6 +171,14 @@ class BuildReportTests(unittest.TestCase):
     def test_no_new_content(self):
         _, has_new = mu.build_report([self._result([])], "T", "x.py")
         self.assertFalse(has_new)
+
+    def test_gap_is_named_and_surfaces_the_report(self):
+        # Reason: a possible roll-off must reach the report (exit 1), never pass as a quiet clean run.
+        result = dict(self._result([]), gap=True)
+        report, has_new = mu.build_report([result], "T", "x.py")
+        self.assertTrue(has_new)
+        self.assertIn("- Warning: no previously seen entry is still listed", report)
+        self.assertLess(report.index("- New uncovered: 0"), report.index("- Warning:"))
 
     def test_truncates_over_30(self):
         entries = [{"name": f"E{i}", "heading": "", "description": ""} for i in range(35)]

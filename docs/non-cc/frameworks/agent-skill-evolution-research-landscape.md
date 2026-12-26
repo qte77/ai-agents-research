@@ -2,7 +2,7 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-12-22
+updated: 2026-12-25
 status: assess
 ---
 
@@ -14,7 +14,8 @@ evolved, or compiled — rather than how it is packaged or distributed (see
 [CC-skills-adoption-analysis.md](../../cc-native/agents-skills/CC-skills-adoption-analysis.md) for the
 distribution side). SkillLift and Skill2Env were scored 2026-09-30 against the [agent substrate
 rubric][rubric]; Adaptive Skill Granularity (added 2026-11-12), CASD and EvolveTrade (both added 2026-12-03) and the simple-rewriting comparison (added 2026-12-09) are
-batch-triage additions, not rubric-scored. None ships a Claude Code integration; they are general agent-harness research
+batch-triage additions, not rubric-scored, as is SkillNet (added 2026-12-25). SkillNet's README documents a Claude Code route
+(see its section), as do skill-distill and NVIDIA SkillEvaluator; the paper-only entries ship none and are general agent-harness research
 (SkillLift's benchmarks, WildClawBench and SkillsBench, run on OpenClaw and OpenHands harnesses, not
 CC). Three paper-only entries were removed 2026-11-22 (see Not included).
 
@@ -246,6 +247,38 @@ For agents facing more than 10,000 tools, descriptions cannot all fit in context
 
 Not rubric-scored: a batch-triage addition.
 
+## SkillNet — a public skill catalog with a paper (added 2026-12-25)
+
+**Paper**: [arXiv:2603.04448][skillnet-paper] — "SkillNet: Create, Evaluate, and Connect AI Skills" (Liang, Zhong,
+Xu et al., 50 authors; v1 2026-02-26, v3 2026-08-23; read 2026-12-25). **Code**: [zjunlp/SkillNet][skillnet], MIT per
+its LICENSE file, 1,514 stars, 159 forks, created 2026-01-10, last push 2026-12-19, no GitHub releases or tags; the
+package is `skillnet-ai` 0.1.5 per `skillnet-ai/pyproject.toml` (`gh api`, read 2026-12-25). The README says external skills
+keep their own licences, so MIT covers SkillNet's code, not every skill its search returns.
+
+SkillNet builds, rates and links skills (`SKILL.md` folders). Per the README (read 2026-12-25; documented, not tested),
+the SDK and CLI search a public catalog, download and create skills, rate them on safety, completeness,
+executability, maintainability and cost awareness, then index a local library and recommend skills for a task. Its
+rating is static: it reads a skill's files and does not execute them. It offers Claude Code as a host for its
+own skill, and a `claude` routing extra (`[graph,claude]`) beside `codex` and `dsh` (DeepSeek Harness). The public search
+endpoint the README documents is plain HTTP, so send it nothing private.
+
+Catalog size depends on the source and date: the [v1 abstract][skillnet-v1] says over 200,000 skills, the v3 abstract over
+600,000, and the README's catalog figure is over 500,000 (news item of 2026-07-11, which also mentions improved
+deduplication; all read 2026-12-25). Do not quote one without its source.
+
+Per the v3 abstract (the authors' own, not replicated by us): on ALFWorld, WebShop and ScienceWorld, agents using
+SkillNet averaged 40% higher rewards and 30% fewer steps (read 2026-12-25); the README's chart compares against
+ReAct. The README says each environment used its own skill collection distilled from expert trajectories, so, in our
+reading, this measures reuse of prepared skills, not of the public catalog. The paper's limitations section names incomplete coverage, many skills without
+rigorous assessment (its safety rating cannot fully stop poisoned skills) and no end-to-end pipeline from a
+requirement to a working agent (HTML version, partly read, 2026-12-25).
+
+Two companion repos come with the v3 paper: [SkillNet-Gym][skillnet-gym], a benchmark for retrieving, using and
+combining skills (10 stars; Apache-2.0 per its LICENSE file, which GitHub does not detect, while the README badge says MIT), and [SkillNet-Fabric][skillnet-fabric], which routes a
+task to skills through a task-specific wiki (MIT, 12 stars; `gh api`, read 2026-12-25). `subject: skills`
+
+Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
+
 ## Cross-References
 
 - [docs/_topics/skills.md](../../_topics/skills.md) — topic hub pointer
@@ -280,9 +313,16 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [NVIDIA/SkillEvaluator][skilleval] | README, LICENSE (Apache-2.0), release and stars via `gh api` (2026-12-04) |
 | [EfficientSkill (arXiv:2611.19823)][efficientskill] | Abstract page and HTML: method, token and accuracy results, no code link (2026-12-04) |
 | [Tool selection (arXiv:2610.31483)][toolsel] | Abstract page: method and ToolBench claim; HTML Appendix C: artifacts not released (2026-12-04) |
+| [SkillNet (arXiv:2603.04448)][skillnet-paper] · [v1][skillnet-v1] | Abstract pages (v1, v3): catalog size, results, dates; HTML v3 partly read: limitations (2026-12-25) |
+| [zjunlp/SkillNet][skillnet] · [Gym][skillnet-gym] · [Fabric][skillnet-fabric] | README, LICENSE, `pyproject.toml`, repo metadata via `gh api` (2026-12-25) |
 | [Plan 0009][plan] | Lead list and rubric scope for this batch |
 
 [toolsel]: https://arxiv.org/abs/2610.31483
+[skillnet-paper]: https://arxiv.org/abs/2603.04448
+[skillnet-v1]: https://arxiv.org/abs/2603.04448v1
+[skillnet]: https://github.com/zjunlp/SkillNet
+[skillnet-gym]: https://github.com/zjunlp/SkillNet-Gym
+[skillnet-fabric]: https://github.com/zjunlp/SkillNet-Fabric
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
 [plan]: ../../plans/2026-09-27-0009-focus-shared-memory-context.md
 [skilllift-paper]: https://arxiv.org/abs/2609.15396

@@ -3,7 +3,7 @@ title: CC GitHub Actions — claude-code-action & Claude GitHub App
 source: https://code.claude.com/docs/en/github-actions
 purpose: Evaluate Claude Code GitHub Actions for PR automation, code review, issue triage, and scheduled workflows — setup, capabilities, limitations, and cost.
 created: 2026-03-12
-updated: 2026-12-24
+updated: 2026-12-26
 status: research
 ---
 
@@ -611,7 +611,7 @@ The CC GHA interactive mode supports `@claude` in issue comments, but the broade
 | Solution | Autonomous Issue→PR | Duplicate Detection | Auto-Triage | Feasibility / Solution Suggestion | OSS | Cost |
 |---|---|---|---|---|---|---|
 | [Claude Code Action][cc-action-repo] | Yes (`@claude` mention) | Via prompt | Via prompt | Via prompt | MIT | Pay-per-token |
-| [GitHub Copilot Coding Agent][copilot-agent] | Yes (assign issue) | No | No | Plans before coding | No | $10-39/mo |
+| [GitHub Copilot Coding Agent][copilot-agent] | Yes (assign issue) | No | No | Plans before coding | No | Copilot plan: $0 for verified students, $10-100/mo, or $19-39/seat/mo; AI credits (read 2026-12-26)¹ |
 | [OpenAI Codex Action][codex-action] | Yes (event triggers) | No | Via triggers | Yes | Yes | Pay-per-token |
 | [Sweep AI][sweep-repo] | Yes (label-triggered) | Basic | Label-based | Plans changes | Yes | Free-$480/mo |
 | [SWE-agent][swe-agent-repo] | Yes (wrappable) | No | No | Diagnoses + patches | MIT | Free (BYOK) |
@@ -619,6 +619,8 @@ The CC GHA interactive mode supports `@claude` in issue comments, but the broade
 | [Greptile][greptile] | No (PR review only) | No | No | Codebase-aware review | No | $30/dev/mo |
 | [Devin][devin] | Yes (full autonomous) | No | Basic | Full agent | No | $20/mo + ACUs |
 | [AI Issue Resolver][axiotree] | Yes (label-triggered) | No | Label-triggered | Generates PRs | MIT | Free (BYOK) |
+
+¹ GitHub's [plans docs][copilot-plans] contradict themselves on Copilot Free: a note says Copilot in the cloud is available on all plans including Free, while the same page's table and the [pricing page][copilot-pricing] show Free as not included and Student (free for verified students) as included. Paid individual plans run from Pro ($10/month) to Max ($100/month); Business and Enterprise are $19 and $39 per seat per month.
 
 **CLI vs cloud-agent surfaces.** The *GitHub Copilot Coding Agent* and *Devin* rows above are the autonomous **cloud** products (assign work, it opens a PR). They are distinct from the same brands' interactive **terminal/IDE** agents — [GitHub Copilot CLI][copilot-cli] (same agentic harness, run locally), VS Code Copilot Chat, and Devin CLI — which are tracked in the [non-CC coding-agent landscape](../../non-cc/README.md#coding-agents--ides), not as CI-native issue→PR automations.
 
@@ -697,6 +699,8 @@ A Python composite GHA addressing all four gaps lives at [qte77/gha-issue-triage
 [gha-setup]: https://github.com/anthropics/claude-code-action/blob/main/docs/setup.md
 [gha-examples]: https://github.com/anthropics/claude-code-action/blob/main/examples/
 [copilot-agent]: https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent
+[copilot-plans]: https://docs.github.com/en/copilot/get-started/plans
+[copilot-pricing]: https://github.com/features/copilot/plans
 [copilot-cli]: https://github.com/github/copilot-cli
 [codex-action]: https://github.com/openai/codex-action
 [sweep-repo]: https://github.com/sweepai/sweep

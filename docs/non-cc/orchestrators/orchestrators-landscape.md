@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-22
+updated: 2026-12-26
 status: assess
 ---
 
@@ -78,6 +78,26 @@ this entry adds only the harness-agnostic fleet-management framing. Evidence lev
 ## Orca (stablyai/orca)
 
 [Orca][orca-gh] (not the unrelated [OrcaReplay](../reference/orcareplay-analysis.md)) is an open-source desktop, mobile and remote-runtime workspace for running a fleet of coding agents on your own Claude Code, Codex or other CLI subscriptions. README-documented features: one parallel git worktree per agent workspace, a GitHub and Linear task view from which a workspace is started per task, hosted "bots" that take a request from Slack, Linear or GitHub and return a pull request, and a coordinator agent that drives worker agents through a CLI (README, read 2026-12-04). It sits in the same management-layer shape as [Orchestrator.inc](#orchestratorinc-agent-orchestrator). MIT (LICENSE file, copyright Lovecast Inc.), latest release `v1.4.290` published 2026-12-04, created 2026-03-17 (`gh api`, read 2026-12-04). `gh api` reports 155,413 stars against 186 watchers and 9,979 forks (read 2026-12-04); that star count is unusually high for a repo under nine months old and was not cross-checked, so treat it as an unverified adoption signal. Evidence level: README-documented, no independent benchmark read.
+
+## OpenHands Agent Canvas (OpenHands/OpenHands)
+
+[OpenHands][openhands-gh] (formerly OpenDevin; the `OpenDevin/OpenDevin` and `All-Hands-AI/OpenHands` names both
+resolve to this repository) no longer holds the agent code that earlier mentions of OpenHands (for example in benchmarks) usually mean. A
+[commit][openhands-clear] on 2026-07-27 cleared the repository for "Agent Canvas", and the earlier code moved to the
+archived [`OpenHands/legacy`][openhands-legacy] repository. The README now calls it "The self-hosted developer control center for coding agents and automations":
+a local web interface for starting conversations and scheduled automations that "runs the open source OpenHands
+agent out-of-the-box, but can use third-party agents such as Claude Code, Codex, Gemini CLI, Pi, and OpenCode". The
+agent itself and its server live in the [Software Agent SDK][openhands-sdk] (MIT, 1,559 stars, read 2026-12-26). The README's first
+install option runs the agent server directly on your machine and warns that the agent then has full access to your
+filesystem; a Docker option runs each conversation in its own container. The standalone [CLI][openhands-cli]'s README says it is no
+longer actively maintained. [OpenHands Enterprise][openhands-ent] is a separate repository under the PolyForm Free Trial licence,
+which its README says is "**not** an open source license", limited to 30 days a year without a commercial licence.
+
+- MIT; 96,419 stars, latest release `v1.60.0` published 2026-12-24, last push 2026-12-26 (`gh api` and READMEs, read
+  2026-12-26). The star count spans both the earlier agent codebase and Agent Canvas, so it says little about the
+  current product.
+- Same shape as Orca and Orchestrator.inc above: a workspace over several coding agents rather than a new agent.
+  Evidence level: README-documented, not run here.
 
 ## Claude Code Primitives vs Non-CC Equivalents
 
@@ -220,6 +240,31 @@ What follows is evidence from papers and the corpus, with each source's own scop
   alone explains many reported gains and that learning per generation shrinks. In its tests debate, DeLM and
   AOrchestra never beat the compute-matched vote, and on GPQA-Diamond blackboard and debate stayed at level 0. No code link on the abstract page
   (read 2026-11-29), the HTML version (partly read), the Hugging Face papers page or a GitHub search (2026-12-05). Our reading: the ladder is a usable test for any multi-agent claim in this corpus; ask which rung it beat.
+- **Optimize the single agent before adding more.** [What Do Additional Agents Buy?][sas-mas] (Ruiz Luyten, Duggal,
+  Pfister, van der Schaar and Yoon; University of Cambridge and Google Cloud AI Research; arXiv v1 2026-12-17; also in
+  the [December paper digest][rxiv-2612]) gives single-agent (SAS) and multi-agent systems (MAS) matched optimization
+  budgets and shared per-task limits on reasoning, business-automation, document-research and coding benchmarks, mainly
+  with Claude Sonnet 4.6 and 5, Gemini 3.8 Flash and Qwen3-235B. All figures here are the authors' own (read
+  2026-12-25).
+  - *Result.* With Sonnet 5 and Gemini 3.8 Flash, the best SAS is not significantly beaten by any optimized MAS;
+    per the abstract the SAS matches or beats every MAS, usually more cheaply, by up to three times in cost and in
+    median latency. One selected pair goes the other way: on AutomationBench with Gemini 3.8 Flash the MAS scored 56.0%
+    against 47.2%, which the authors put down to the SAS overfitting validation (the MAS workflow run in one context
+    scored 55.5%).
+  - *Where more agents helped.* Apart from that pair, significant MAS wins over the best SAS came on the older or weaker
+    Sonnet 4.6 and Qwen3-235B. In document search at four times the base budget, the communicating MAS led a single
+    continuing agent by 15.8 points on Qwen3-235B, 5.4 on Sonnet 4.6, 1.6 on Sonnet 5 and -0.3 on Gemini 3.8 Flash (the
+    last two intervals include zero). On
+    Sonnet 5 and Gemini 3.8 Flash at two and four times the budget it cost 1.2 to 1.6 times as much, with
+    90th-percentile latency 0.68 to 0.88 times the single agent's.
+  - *Claude Code.* On SWE-bench Lite, Claude Code CLI v2.1.299 with Sonnet 5 and subagent tools enabled matched a single
+    run of the authors' SAS (73.3% against 73.7%) at higher cost (US$0.43 against US$0.33 per task), but spawned
+    subagents on none of 300 runs, so, in our reading, this says nothing about subagents in use.
+  - *Limits.* The authors call this no broad case against MAS: parallel subagents can cut tail latency on some tasks, and
+    their test of a strong coordinator with cheaper workers covers one pairing only. Besides automated optimizers and
+    their own designs, they also test published MAS built by those systems' authors (section 5). Our reading adds
+    that this is a v1 preprint and the newer-model finding was shown for two models and these benchmarks only. No code or project link on the abstract page or in the PDF, and a GitHub search
+    on the ID and title found no repository from the authors (2026-12-25; Hugging Face not checked).
 - **Silent failure compounds in multi-step runs.** The corpus's [silent-failure taxonomy][silent] (a single
   production runtime, 22 incidents) names error swallowing and chained fabrication as classes; it is a case study
   of one system, so treat it as a failure catalogue, not a rate.
@@ -263,13 +308,17 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [MS-Eval][ms-eval] | Sub-agent delegation benchmark |
 | [Scaling Inference-Time Compute with Teams of Coding Agents][teams-2610] | Team compute allocation on ProgramBench |
 | [Recursive Collective Intelligence][rci-2611] | Equal-budget ladder (single agent, majority vote, pass@n), fact forwarding, hubs, label-free generations (read 2026-11-29) |
+| [What Do Additional Agents Buy?][sas-mas] | Single- vs multi-agent under matched budgets; abstract page and PDF, authors' own results (read 2026-12-25) |
 | [Scaling Swarms to Thousands of Agents][hf-swarms] | Hugging Face PyBot field report: 1,000-agent run, scaling and Git lessons (read 2026-11-27) |
 | [SmolSwarm blog][hf-smolswarm-blog] · [smol-swarm][hf-smolswarm-repo] · [SmolSwarm-9B card][hf-smolswarm-model] · [Legion][hf-legion] | Recipe, training data size, benchmark table, hardware; repo licence, stars and dates via `gh api` (read 2026-12-22) |
 | [stablyai/orca][orca-gh] | README features, LICENSE, `gh api` stars, forks, release, read 2026-12-04 |
+| [OpenHands/OpenHands][openhands-gh] · [migration commit][openhands-clear] · [Software Agent SDK][openhands-sdk] · [legacy][openhands-legacy] · [CLI][openhands-cli] · [Enterprise][openhands-ent] | Agent Canvas README, migration commit, licences, `gh api` stars and release, read 2026-12-26 |
 | [OrchestratorInc/agent-orchestrator][oinc] | README description, license, stars and latest release, read 2026-12-03 |
 
 [air]: air-analysis.md
 [deerflow]: deerflow-analysis.md
+[sas-mas]: https://arxiv.org/abs/2612.28759
+[rxiv-2612]: ../../research/rxiv-agentic-papers/2026-12.md
 [omnigent]: omnigent-analysis.md
 [qm]: qm-analysis.md
 [raven]: raven-analysis.md
@@ -302,3 +351,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [hf-legion]: https://github.com/huggingface/legion
 [oinc]: https://github.com/OrchestratorInc/agent-orchestrator
 [orca-gh]: https://github.com/stablyai/orca
+[openhands-gh]: https://github.com/OpenHands/OpenHands
+[openhands-sdk]: https://github.com/OpenHands/software-agent-sdk
+[openhands-clear]: https://github.com/OpenHands/OpenHands/commit/cb9138ca
+[openhands-legacy]: https://github.com/OpenHands/legacy
+[openhands-cli]: https://github.com/OpenHands/OpenHands-CLI
+[openhands-ent]: https://github.com/OpenHands/enterprise

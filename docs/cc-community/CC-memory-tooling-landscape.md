@@ -3,7 +3,7 @@ title: CC Memory Tooling Landscape
 purpose: Persistent cross-session memory tools for Claude Code (ByteRover, Claude-Mem, MemPalace, MemSearch, Roampal Core), cross-agent and procedural memory tools, and second-brain vault tools.
 status: research
 created: 2026-06-14
-updated: 2026-12-16
+updated: 2026-12-26
 ---
 
 Persistent-memory tools for Claude Code. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). For non-CC memory *infrastructure* (Mem0, Zep/Graphiti, Cognee, LangMem, A-MEM), see [agent-frameworks-infrastructure-landscape.md § Agent Memory Infrastructure](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure). CC's native memory: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md).
@@ -320,6 +320,41 @@ Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-
 
 ---
 
+## funes (huggingface)
+
+**Repo**: [huggingface/funes][funes] | **Stars**: 996 (read 2026-12-25; created 2026-06-18) | **License**: Apache-2.0 (the `funes` repo) | **Version**: v1.15.0, released 2026-12-09 (read 2026-12-25)
+
+Rust tool that indexes past coding-agent sessions, sub-agent transcripts included, so any added agent can recall earlier decisions, rationale and findings ([README][funes]). Its [rationale][funes-rationale] puts no large language model (LLM) in the ingest path: transcripts are parsed, chunked and embedded into an append-only Lance dataset of verbatim passages, and recall is something the model calls rather than text injected into its context.
+
+### Architecture
+
+- Retrieval: hybrid vector and BM25 keyword search, then a cross-encoder reranks the pool ([recall docs][funes-recall]); the embedding and reranking models are pinned and run locally ([README][funes])
+- Read-only tools (`recall`, `get`, `sessions`, `sketch`, `scan`, `status`) served by `funes mcp`, a Model Context Protocol (MCP) server ([add docs][funes-add])
+- A memory can be published to a Hugging Face dataset repository and recalled from another machine or by a teammate ([push docs][funes-push])
+
+### CC Integration
+
+`funes add claude` registers `funes mcp` at user scope, installs a plugin with a skill and hooks, and converts the existing Claude Code transcripts ([integration README][funes-claude]). `Stop` and `SubagentStop` index. With a memory bound, `SessionStart` and `SessionEnd` also publish it, and so does a turn once the last push is an hour old ([hook script][funes-hook]). With a Hugging Face token at a terminal and no memory named or bound, `funes add` offers to set up `<user>/funes-memory` ([add docs][funes-add]).
+
+### Security and privacy
+
+- The local memory keeps sessions as written, credentials included. A secret scan (TruffleHog) runs at push, redacts or withholds what it finds, and publishes nothing if the scanner is missing ([security policy][funes-security])
+- Repositories funes creates are private; an existing repository keeps its visibility ([add docs][funes-add])
+- The remote is append-only and a published session cannot be retracted by funes. For a leaked credential the security policy says to rotate it, delete the dataset repository and push a scrubbed memory again
+- Recalled passages enter the agent's context, so a cloud model sees them, and the security policy treats a memory published by someone else as untrusted input (prompt injection)
+- Requests to the Hub carry the funes version, OS and a random install id, also counting local-only installs; `DO_NOT_TRACK=1` or `FUNES_NO_TELEMETRY=1` drops the id and OS ([README][funes]). The hook script also adds the agent name and Claude Code version, and does not check those two variables first (whether the binary strips the tags was not checked)
+- The hooks read your session transcripts with your user's access (our reading of the hook design; the docs do not say it). `funes add` and `funes update` bring it to the newest release. The installer is a piped shell script, and its docs note that the checksum does not prove where the binary comes from ([installation docs][funes-install])
+
+### Adoption Considerations
+
+**Strengths**: Verbatim passages with session and turn provenance; no LLM cost at ingest; one memory across agents; local by default, with sharing as an explicit binding.
+
+**Risks**: Overlaps with CC's built-in memory and the other stores in this doc. No write-time supersession, so the reader has to judge which of two conflicting passages is current. No recall-quality number in the README or `benchmark/README.md`; the latter points to scores kept on Hugging Face (not opened).
+
+Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md) — CC's native memory for comparison
+
+---
+
 ## Leviathan (elstongun)
 
 **Repo**: [elstongun/leviathan][leviathan] | **Stars**: 886 (checked 2026-11-26; tagged release v0.3.0, 2026-10-29) | **License**: Apache-2.0 | **Version**: Rust 1.88+ (README badge), `gh api` 2026-11-12
@@ -356,11 +391,13 @@ Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-
 
 ## Meko (Yugabyte)
 
-**Repo**: [yugabyte/meko][meko-repo] | **Stars**: 25 | **License**: Apache-2.0 (licence field of `gh api`; repo created 2026-09-25; read 2026-12-16)
+**Repo**: [yugabyte/meko][meko-repo] | **Stars**: 30 | **License**: Apache-2.0 (licence field of `gh api`; repo created 2026-09-25, last push 2026-12-25; read 2026-12-26)
 
 Meko is a shared context layer that a database vendor built for multi-agent work. Yugabyte's [blog][meko-blog] calls it "agent-native data infrastructure for multi-agent AI": an app creates a datapack (a portable, multi-tenant store) and agents reach it through one MCP endpoint, so several agents and tools share memory, knowledge and decision traces (documented, blog read 2026-12-16). The [Kiro post][meko-kiro] describes a decision trace as a record of the chosen approach, the rejected alternatives and why, and which agent recorded it. [mekodata.ai][meko-site] offers the open-source build and a hosted Meko Cloud (free plan, then $25 per month at the time of reading). None of the pages read here says the product is generally available, and the repo dates from September 2026, so treat it as young.
 
-**Token claim, vendor only.** The site headline says "up to 90% input token savings" with no baseline beside it, and the benchmarks page covers recall on LoCoMo without token figures. The baseline is on the [hackathon page][contextcon]: 93% fewer tokens sent per search than sending a whole 78,000-token datapack, and 68% to 90% measured by pilot customers, credited to a Yugabyte briefing of October 2026. Sending the full store is the weakest alternative; a saving against a trimmed prompt would be smaller, and no independent test was found.
+**Token claim, vendor only.** The site headline says "up to 90% input token savings" with no baseline beside it, and the benchmarks page covers recall on LoCoMo without token figures. The baseline is on the [hackathon page][contextcon]: 93% fewer tokens sent per search than sending a whole 78,000-token datapack, and 68% to 90% measured by pilot customers, credited to a Yugabyte briefing of October 2026. Sending the full store is the weakest alternative; a saving against a trimmed prompt would be smaller, and no independent test was found. Yugabyte's [home page][yb-home] also gives "93%" "Fewer input tokens" (read 2026-12-26), explained as "Meko sends only the relevant subset, not the entire data pack", which is the same whole-datapack baseline, and with "3–5x" "Cheaper tokens", which it credits to right-sized context letting you pay small-model rates for "frontier-model quality". The page states no baseline or measurement beside the 3–5x figure.
+
+**Paired with a database product.** The same page presents Meko as one half of a platform with YugabyteDB AMP ("Agentic Multitenant Postgres"), its distributed Postgres for enterprise OLTP, "operated by agents", and says each includes the other: AMP comes with Meko-backed decision traces, and Meko includes PostgreSQL (read 2026-12-26).
 
 Yugabyte also sponsors a hackathon, ContextCon, on HackerEarth, with $10,000 in prizes and submissions open to 2027-01-17 ([event page][contextcon], read 2026-12-16).
 
@@ -559,11 +596,13 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [gbrain][gbrain] · [COG-second-brain][cog] | Second-brain vault tools (READMEs, `gh api`, 2026-11-17) |
 | [claude-mem][claude-mem] · [docs][claude-mem-docs] · [configuration][claude-mem-config] | Cross-agent memory plugin (README, releases, `gh api`, 2026-11-09) |
 | [claude-reflect][claude-reflect] | Correction/preference memory plugin for Claude Code |
-| [Meko repo][meko-repo] · [Yugabyte blog][meko-blog] · [Kiro post][meko-kiro] · [mekodata.ai][meko-site] · [ContextCon][contextcon] | Shared agent context layer, decision traces, token claim, hackathon (read 2026-12-16) |
+| [Meko repo][meko-repo] · [Yugabyte home page][yb-home] · [Yugabyte blog][meko-blog] · [Kiro post][meko-kiro] · [mekodata.ai][meko-site] · [ContextCon][contextcon] | Shared agent context layer, decision traces, token claim, hackathon (read 2026-12-16; home page and repo stats read 2026-12-26) |
 | [Core][core] · [benchmark repo][core-benchmark] | Self-hosted personal AI OS with CC/Codex delegation |
 | [CortexDB][cortexdb] | Go agent memory + RDF knowledge graph in one SQLite file (README, `gh api`, 2026-11-12) |
 | [deja-vu][deja-vu] · [security model][deja-vu-security] | Cross-agent session-history memory index |
 | [engrim][engrim] | Cross-agent episodic memory store (SQLite) |
+| [funes][funes] · [rationale][funes-rationale] · [add][funes-add] · [recall][funes-recall] · [push][funes-push] · [installation][funes-install] · [security policy][funes-security] | Verbatim cross-agent session memory: design, publishing, telemetry and security (README, docs, `gh api`, read 2026-12-25) |
+| [funes Claude Code integration][funes-claude] · [hook script][funes-hook] | Plugin, MCP registration and hooks (read 2026-12-25) |
 | [Leviathan][leviathan] | Deep memory + full-text index for agents over large datasets (README, `gh api`, 2026-11-12) |
 | [MemPalace][mempalace] | Agent memory tool |
 | [memsearch][memsearch] · [CC docs][memsearch-docs] | Zilliz memory search (CC integration) |
@@ -602,6 +641,15 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [deja-vu]: https://github.com/vshulcz/deja-vu
 [deja-vu-security]: https://github.com/vshulcz/deja-vu/blob/main/docs/SECURITY-MODEL.md
 [engrim]: https://github.com/timgordontg/engrim
+[funes]: https://github.com/huggingface/funes
+[funes-rationale]: https://github.com/huggingface/funes/blob/main/docs/RATIONALE.md
+[funes-add]: https://github.com/huggingface/funes/blob/main/docs/add.md
+[funes-recall]: https://github.com/huggingface/funes/blob/main/docs/recall.md
+[funes-push]: https://github.com/huggingface/funes/blob/main/docs/push.md
+[funes-install]: https://github.com/huggingface/funes/blob/main/docs/installation.md
+[funes-security]: https://github.com/huggingface/funes/blob/main/SECURITY.md
+[funes-claude]: https://github.com/huggingface/funes-integrations/blob/main/claude/README.md
+[funes-hook]: https://github.com/huggingface/funes-integrations/blob/main/claude/claude-plugin/funes/scripts/funes-index.sh
 [leviathan]: https://github.com/elstongun/leviathan
 [mempalace]: https://github.com/MemPalace/mempalace
 [longmemeval]: https://github.com/xiaowu0162/LongMemEval
@@ -625,5 +673,6 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [meko-blog]: https://www.yugabyte.com/blog/what-to-do-when-your-ai-agents-have-amnesia/
 [meko-kiro]: https://www.yugabyte.com/blog/kiro-writes-the-spec-and-meko-remembers-why/
 [meko-site]: https://mekodata.ai
+[yb-home]: https://www.yugabyte.com/
 [invalidate]: https://github.com/chopratejas/invalidate
 [contextcon]: https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/

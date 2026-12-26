@@ -3,7 +3,7 @@ title: CC Memory System Analysis
 source: https://code.claude.com/docs/en/memory
 purpose: Analysis of Claude Code's dual memory system (CLAUDE.md + auto memory) for optimizing agent instructions, cross-session learning, and headless CC workflow context management.
 created: 2026-03-07
-updated: 2026-12-18
+updated: 2026-12-24
 status: adopt
 ---
 
@@ -384,6 +384,8 @@ Four references situate CC's memory system against other enterprise agent-memory
 
 **Grounding Agent Memory** ([Suresh, Mak, Bhatnagar, Methani, Gutierrez Munoz — Microsoft Corporation, submitted 2026-09-10][grounding-agent-mem]) proposes environment-probing curation: a curator agent validates and refreshes stored memories using read-only tools against the live environment, requiring no model retraining. On the CLBench ([Continual Learning Bench][cl-bench-paper]) database-exploration task it reports pass rate improving from 39% to 73% and pass-discounted reward from 8.60 to 22.60, average queries per question dropping from 8.8 to 4.7, and per-task agent cost falling from $3.38 to $1.68; on a second benchmark (APEX, management consulting) all 18 memory comparisons showed positive results, with tool calls down 16–75%. Results held across Claude Sonnet 4.6 and Opus 4.7. The core idea — validate a memory against ground truth before trusting it — has no direct analog in CC's memory system today, where both CLAUDE.md and auto memory are trusted without runtime verification.
 
+**claude.ai memory import (the Claude apps, not Claude Code).** The [import page][claude-import-memory] offers to "Bring your preferences and context from other AI providers to Claude" in two steps: paste a supplied prompt into another assistant, then paste its answer into Claude's memory settings. Per the [help article][claude-memory-import-help] (read 2026-12-24), imports work on Free, Pro, Max, Ultra, Team and Enterprise plans on the web and in Claude Desktop, but not for Enterprise organizations on the legacy memory experience, go through Settings > Your Claude (or Settings > Memory) > Import, are "experimental and still in active development", and Claude "may not retain imported personal details unrelated to work". The import fills the apps' memory; the [Claude Code memory docs][cc-mem] do not mention it; "import" there means `@path` file imports in CLAUDE.md and the `/import` command, which brings another coding agent's configuration into Claude Code.
+
 ### Anthropic's Components of Agent Memory (2026-11-06)
 
 Anthropic's engineering post [The components of agent memory][anthropic-components] (Lance Martin, Engineering, 2026-11-06; read in full 2026-11-20) is Anthropic's own framing of agent memory layers; its experiments run on Managed Agents, not on CC. It separates four layers bottom to top: **transcripts**, **memory notes**, **memory representations** (for example linked wikis) and **injected context** (loaded every session), with "dreaming" as an offline pass that consolidates and corrects them. It excludes weight changes, in-context learning and compaction from "agent memory". CC's `MEMORY.md` is cited as an example of the small injected layer.
@@ -527,6 +529,7 @@ The mod mechanism itself (function hooks) is scored separately in [CC-mods-funct
 - [CC Skills docs][cc-skills]
 - [CC Settings docs][cc-settings]
 - [CC Subagent memory][cc-sub]
+- [Switch to Claude without starting over][claude-import-memory] and [Import and export your memory from Claude][claude-memory-import-help] — claude.ai app memory import, read 2026-12-24
 - [How Claude Code works in large codebases][cc-large] — Anthropic, 2026-05-14; vendor advice, read 2026-12-18
 - [Getting Claude to Actually Read Your CLAUDE.md][hlyr-claude-md] — hlyr.dev, Dex, 2026-03-17
 - [Advanced Context Engineering for Coding Agents][hlyr-ace] — hlyr.dev, Dex, 2025-08-29
@@ -565,6 +568,8 @@ The mod mechanism itself (function hooks) is scored separately in [CC-mods-funct
 [khatri-context-ablation]: https://arxiv.org/abs/2607.27250
 [cc-managed-mem]: https://platform.claude.com/docs/en/managed-agents/memory
 [anthropic-components]: https://www.anthropic.com/research/components-of-agent-memory
+[claude-import-memory]: https://claude.com/import-memory
+[claude-memory-import-help]: https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude
 [ms-copilot-mem]: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-manage-privacy
 [grounding-agent-mem]: https://arxiv.org/abs/2609.11060
 [cl-bench-paper]: https://arxiv.org/abs/2606.05661

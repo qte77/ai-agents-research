@@ -31,7 +31,7 @@ them today; AWS renames often.
 
 ## Build and deploy: AgentCore services
 
-- **Runtime** hosts agents and tools serverless with per-session isolation and supports MCP and A2A (Agent-to-Agent Protocol; A2A
+- **Runtime** hosts agents and tools serverless with per-session isolation and supports MCP and A2A (Agent2Agent Protocol; A2A
   governance and version caveats, including that AgentCore's sample pins an older `a2a-sdk` line:
   [ag-ui-protocol-landscape.md § A2A][a2a]); it names
   CrewAI, LangGraph, LlamaIndex, Google ADK, OpenAI Agents SDK and Strands Agents, and models including
@@ -213,7 +213,7 @@ AWS Control Tower is AWS's multi-account landing zone service (compared with the
 [kiro]: ../coding-agents/kiro-analysis.md
 [qdev]: ../coding-agents/amazon-q-developer-analysis.md
 [frameworks]: ../frameworks/agent-frameworks-infrastructure-landscape.md
-[a2a]: ../protocols/ag-ui-protocol-landscape.md#a2a-agent-to-agent-protocol
+[a2a]: ../protocols/ag-ui-protocol-landscape.md#a2a-agent2agent-protocol
 [cc-cpoaws]: https://code.claude.com/docs/en/claude-platform-on-aws
 [cc-advisor]: ../../cc-native/configuration/CC-advisor-tool-analysis.md
 [data-platforms]: ../infrastructure/data-platforms-lakehouse-landscape.md

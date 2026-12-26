@@ -2,7 +2,7 @@
 title: GitHub Platform Capabilities (Actions, Dev Environments, Rules, Org and Enterprise)
 purpose: Map of what the GitHub platform itself offers around code hosting for teams and agents, with the plan tier of each feature, from GitHub's own docs.
 created: 2026-11-27
-updated: 2026-12-23
+updated: 2026-12-25
 status: reference
 ---
 
@@ -160,6 +160,9 @@ Context: the October 2026 changelog entries add an agentic scanner next to CodeQ
 | Area | What it is | Gate (read 2026-11-27) |
 |---|---|---|
 | [Enterprise Managed Users][emu] | Accounts provisioned and authenticated from your identity provider (SAML or OIDC, SCIM); managed accounts cannot create public content or collaborate outside the enterprise | Enterprise Cloud |
+| [Managed user restrictions][emurules] | Write access is limited to the enterprise's private and internal repositories plus the account's own private ones; on GitHub.com the rest is read-only, with no forking, starring or watching outside the enterprise. No gists. No Copilot Pro or Free sign-up (access comes through Copilot Business or Enterprise), and no Copilot cloud agent in repositories the managed account owns. Copilot training and data-use terms: [llm-provider-data-use-landscape.md](llm-provider-data-use-landscape.md) | Enterprise Cloud with managed users (read 2026-12-25) |
+| [Data residency][residency] | Choose where code and data are stored; the enterprise sits on its own GHE.com subdomain and uses managed users. Regions: Australia, Brazil, EU (including Azure regions in Norway and Switzerland), India, Japan, US | Enterprise Cloud (read 2026-12-25) |
+| [Enterprise Cloud trial][ghectrial] | 30 days, up to 50 licences and 3,000 standard runner minutes, no payment method. Excludes Codespaces, Copilot, Sponsors, paid Marketplace apps, GitHub Connect, Git LFS, larger runners, extra Actions minutes and concurrency, and Enterprise Server. Secret Protection and Code Security come with GitHub.com trials only. Without managed users, linking an Azure subscription ends the trial and starts paid use; with managed users, linking one lets the trial go past the 3,000 minutes. An unconverted trial account is deleted 90 days after the trial ends | Free trial (read 2026-12-25) |
 | [Audit log streaming][auditstream] | Streams audit and Git events to a SIEM as compressed JSON; 7-day buffer when paused; at-least-once delivery. Streaming Copilot agent session events is in public preview, for enterprises with EMU on GitHub.com or data residency | Enterprise Cloud; configured by enterprise owners |
 | [Enterprise policies][policies] | One place to enforce or delegate organization-level settings; by default none are enforced | Enterprise accounts |
 | [Advanced Security products][ghas] | **Secret Protection** (secret scanning, push protection, AI-detected secrets, custom patterns, delegated bypass) and **Code Security** (code scanning, CodeQL CLI, Copilot Autofix, dependency review, security campaigns, Dependabot auto-triage rules) | Purchasable on Team or Enterprise; for private repositories you must buy the product |
@@ -212,6 +215,7 @@ What an agent can drive without a browser:
 | [Codespaces][cs], [billing][csbill], [org cost management][csorg], [prebuilds][prebuild], [dev containers][dcintro], [spec repo][devcspec] | Dev environments |
 | [About rulesets][rulesets], [available rules][avail], [organization rulesets][orgrules], [protected branches][protected], [code owners][owners], [signature verification][signed], [custom properties][props] | Rules and enforcement |
 | [Enterprise Managed Users][emu], [audit log streaming][auditstream], [enterprise policies][policies], [Advanced Security][ghas], [push protection][pushprot] | Enterprise and security |
+| [Managed user abilities and restrictions][emurules], [data residency][residency], [Enterprise Cloud trial][ghectrial] | Managed accounts, regions and trial limits (read 2026-12-25) |
 | [Changelog: pull_request_target][cl-prt], [workflow-log secret scanning][cl-logs], [PyPI firewall][cl-pypi], [npm 2FA bypass][cl-npm2fa], [AI usage tokens][cl-tokens] | December 2026 entries (read 2026-12-14) |
 | [Copilot policies][copol], [enterprise Copilot policies][copent] | Copilot governance |
 | [AI Scan][aiscan], [repositories][aiscan-repo], [pull requests][aiscan-pr], [AI push protection][aipush], [changelog][aipush-cl] | AI Scan and AI-detected push protection (read 2026-12-12) |
@@ -253,6 +257,9 @@ What an agent can drive without a browser:
 [signed]: https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification
 [props]: https://docs.github.com/en/organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization
 [emu]: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users
+[emurules]: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts
+[residency]: https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency
+[ghectrial]: https://docs.github.com/en/enterprise-cloud@latest/admin/overview/setting-up-a-trial-of-github-enterprise-cloud
 [auditstream]: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise
 [policies]: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/enterprise-policies
 [ghas]: https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security

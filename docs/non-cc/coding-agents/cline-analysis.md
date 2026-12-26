@@ -3,7 +3,7 @@ title: Cline — Autonomous Coding Agent (VS Code, CLI, SDK)
 source: https://github.com/cline/cline
 purpose: Evaluate Cline as an open-source autonomous coding agent for IDE, CLI, and CI/CD use cases.
 created: 2026-06-16
-updated: 2026-11-28
+updated: 2026-12-25
 status: adopt
 platform_scope: [cursor, windsurf]
 ---
@@ -13,6 +13,10 @@ platform_scope: [cursor, windsurf]
 ## What It Is
 
 [Cline][cline-gh] is an open-source autonomous coding agent by Cline Bot Inc., available as a VS Code extension, JetBrains plugin (the "early access" label is unverified; the README and pricing page no longer state it), CLI tool, and embeddable SDK. It operates with a plan-and-act loop: the agent proposes a strategy for human review, then executes edits, shell commands, and browser actions with approval checkpoints at each step. The project has 71.9k GitHub stars and 6.05M VS Code installs (GitHub and VS Marketplace, checked 2026-11-26) and is released under the [Apache 2.0 license][license].
+
+**Owner change.** Replit announced on 2026-12-16 that it had acquired Cline and that the whole Cline
+team joins Replit; the release says Cline will remain open source under the Apache 2.0 license, and the
+repo's license is still Apache-2.0 ([Replit news][rep-cline], `gh api`, both read 2026-12-25).
 
 ## How It Works
 
@@ -61,6 +65,7 @@ Considerations: JetBrains plugin source is not published (the [README][cline-gh]
 
 | Source | Content |
 |---|---|
+| [Replit acquires Cline][rep-cline] | Acquisition announcement of 2026-12-16, license statement (read 2026-12-25) |
 | [cline/cline GitHub][cline-gh] | Repo description, license, star count, feature list, provider matrix, headless docs; accessed 2026-06-16 |
 | [cline.bot][cline-website] | Product overview, deployment options, 8M+ installs claim; accessed 2026-06-16 |
 | [cline.bot/pricing][pricing] | Free/Enterprise plan details, BYOK model, inference-cost-only pricing; accessed 2026-06-16 |
@@ -68,6 +73,7 @@ Considerations: JetBrains plugin source is not published (the [README][cline-gh]
 | [CLI release v3.0.76][cli-release] | Latest CLI tag, release date 2026-11-26, changelog summary; checked 2026-11-26 |
 
 [cline-gh]: https://github.com/cline/cline
+[rep-cline]: https://replit.com/news/replit-acquires-cline
 [cline-website]: https://cline.bot/
 [pricing]: https://cline.bot/pricing
 [vscode-marketplace]: https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev
