@@ -3,7 +3,7 @@ title: CC Memory Tooling Landscape
 purpose: Persistent cross-session memory tools for Claude Code (ByteRover, Claude-Mem, MemPalace, MemSearch, Roampal Core), cross-agent and procedural memory tools, and second-brain vault tools.
 status: research
 created: 2026-06-14
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Persistent-memory tools for Claude Code. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). For non-CC memory *infrastructure* (Mem0, Zep/Graphiti, Cognee, LangMem, A-MEM), see [agent-frameworks-infrastructure-landscape.md § Agent Memory Infrastructure](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure). CC's native memory: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md).
@@ -391,11 +391,13 @@ Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-
 
 ## Meko (Yugabyte)
 
-**Repo**: [yugabyte/meko][meko-repo] | **Stars**: 25 | **License**: Apache-2.0 (licence field of `gh api`; repo created 2026-09-25; read 2026-12-16)
+**Repo**: [yugabyte/meko][meko-repo] | **Stars**: 30 | **License**: Apache-2.0 (licence field of `gh api`; repo created 2026-09-25, last push 2026-12-25; read 2026-12-26)
 
 Meko is a shared context layer that a database vendor built for multi-agent work. Yugabyte's [blog][meko-blog] calls it "agent-native data infrastructure for multi-agent AI": an app creates a datapack (a portable, multi-tenant store) and agents reach it through one MCP endpoint, so several agents and tools share memory, knowledge and decision traces (documented, blog read 2026-12-16). The [Kiro post][meko-kiro] describes a decision trace as a record of the chosen approach, the rejected alternatives and why, and which agent recorded it. [mekodata.ai][meko-site] offers the open-source build and a hosted Meko Cloud (free plan, then $25 per month at the time of reading). None of the pages read here says the product is generally available, and the repo dates from September 2026, so treat it as young.
 
-**Token claim, vendor only.** The site headline says "up to 90% input token savings" with no baseline beside it, and the benchmarks page covers recall on LoCoMo without token figures. The baseline is on the [hackathon page][contextcon]: 93% fewer tokens sent per search than sending a whole 78,000-token datapack, and 68% to 90% measured by pilot customers, credited to a Yugabyte briefing of October 2026. Sending the full store is the weakest alternative; a saving against a trimmed prompt would be smaller, and no independent test was found.
+**Token claim, vendor only.** The site headline says "up to 90% input token savings" with no baseline beside it, and the benchmarks page covers recall on LoCoMo without token figures. The baseline is on the [hackathon page][contextcon]: 93% fewer tokens sent per search than sending a whole 78,000-token datapack, and 68% to 90% measured by pilot customers, credited to a Yugabyte briefing of October 2026. Sending the full store is the weakest alternative; a saving against a trimmed prompt would be smaller, and no independent test was found. Yugabyte's [home page][yb-home] also gives "93%" "Fewer input tokens" (read 2026-12-26), explained as "Meko sends only the relevant subset, not the entire data pack", which is the same whole-datapack baseline, and with "3–5x" "Cheaper tokens", which it credits to right-sized context letting you pay small-model rates for "frontier-model quality". The page states no baseline or measurement beside the 3–5x figure.
+
+**Paired with a database product.** The same page presents Meko as one half of a platform with YugabyteDB AMP ("Agentic Multitenant Postgres"), its distributed Postgres for enterprise OLTP, "operated by agents", and says each includes the other: AMP comes with Meko-backed decision traces, and Meko includes PostgreSQL (read 2026-12-26).
 
 Yugabyte also sponsors a hackathon, ContextCon, on HackerEarth, with $10,000 in prizes and submissions open to 2027-01-17 ([event page][contextcon], read 2026-12-16).
 
@@ -594,7 +596,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [gbrain][gbrain] · [COG-second-brain][cog] | Second-brain vault tools (READMEs, `gh api`, 2026-11-17) |
 | [claude-mem][claude-mem] · [docs][claude-mem-docs] · [configuration][claude-mem-config] | Cross-agent memory plugin (README, releases, `gh api`, 2026-11-09) |
 | [claude-reflect][claude-reflect] | Correction/preference memory plugin for Claude Code |
-| [Meko repo][meko-repo] · [Yugabyte blog][meko-blog] · [Kiro post][meko-kiro] · [mekodata.ai][meko-site] · [ContextCon][contextcon] | Shared agent context layer, decision traces, token claim, hackathon (read 2026-12-16) |
+| [Meko repo][meko-repo] · [Yugabyte home page][yb-home] · [Yugabyte blog][meko-blog] · [Kiro post][meko-kiro] · [mekodata.ai][meko-site] · [ContextCon][contextcon] | Shared agent context layer, decision traces, token claim, hackathon (read 2026-12-16; home page and repo stats read 2026-12-26) |
 | [Core][core] · [benchmark repo][core-benchmark] | Self-hosted personal AI OS with CC/Codex delegation |
 | [CortexDB][cortexdb] | Go agent memory + RDF knowledge graph in one SQLite file (README, `gh api`, 2026-11-12) |
 | [deja-vu][deja-vu] · [security model][deja-vu-security] | Cross-agent session-history memory index |
@@ -671,5 +673,6 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [meko-blog]: https://www.yugabyte.com/blog/what-to-do-when-your-ai-agents-have-amnesia/
 [meko-kiro]: https://www.yugabyte.com/blog/kiro-writes-the-spec-and-meko-remembers-why/
 [meko-site]: https://mekodata.ai
+[yb-home]: https://www.yugabyte.com/
 [invalidate]: https://github.com/chopratejas/invalidate
 [contextcon]: https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/
