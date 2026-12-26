@@ -3,7 +3,7 @@ title: VS Code Copilot Chat (Agent Mode) Analysis
 source: https://github.com/microsoft/vscode-copilot-chat
 purpose: Analysis of VS Code Copilot Chat extension with focus on agent mode for autonomous multi-file coding tasks.
 created: 2026-06-16
-updated: 2026-12-01
+updated: 2026-12-26
 status: adopt
 ---
 
@@ -75,22 +75,29 @@ evaluation; paid tiers unlock higher limits and premium models.
 
 **Adopt** for teams already on VS Code. The open-source move (code now in
 [microsoft/vscode][vscode-main]) improves auditability. Primary risks are
-subscription dependency for meaningful throughput and the April 2026 pause
-on new Pro/Business sign-ups (pricing data as of 2026-06-16 — verify
-current availability before onboarding).
+subscription dependency for meaningful throughput and paid-plan availability
+(see the sign-up note below the table).
 
-### Subscription Tiers (as of 2026-06-16, [GitHub Copilot plans][gh-plans])
+### Subscription Tiers (read 2026-12-26, [GitHub Copilot plans][gh-plans], [pricing page][gh-pricing])
 
 | Plan | Price | Notes |
 |---|---|---|
-| Free | $0 | Monthly AI-credit allowance; agent mode included |
-| Pro | $10/month | 1,500 monthly AI credits (1,000 base + 500 flex); cloud agent; "unlimited completions" is unverified |
-| Pro+ | $39/month | 7,000 monthly AI credits; premium models |
-| Max | $100/month | 20,000 monthly AI credits; priority features (unverified) |
-| Business | $19/seat/month | 1,900 credits per user; org-level management, policy controls |
-| Enterprise | $39/seat/month | 3,900 credits per user; priority models, larger credit pool, enterprise features |
+| Free | $0 | Monthly AI-credit allowance; agent mode and Copilot CLI included |
+| Student | $0 (verified students) | AI-credit allowance; excludes third-party agents |
+| Pro | $10/month | 1,500 monthly AI credits (1,000 base + 500 flex); Copilot in the cloud and code review; unlimited code completions and next edit suggestions |
+| Pro+ | $39/month | 7,000 monthly AI credits (3,900 base + 3,100 flex); premium models |
+| Max | $100/month | 20,000 monthly AI credits (10,000 base + 10,000 flex); priority access to new models and features |
+| Business | $19/seat/month | 1,900 credits per user, added to a shared organization pool; org-level management, policy controls |
+| Enterprise | $39/seat/month | 3,900 credits per user, added to the shared pool; priority access to premium models; designed for GitHub Enterprise Cloud |
+| Copilot access | $0 with a GitHub Enterprise Cloud licence, otherwise $10/user/month (Copilot Standalone) | Same features and models as Enterprise, no included credits; all usage is metered |
 
-New Student/Pro/Pro+ sign-ups paused 2026-04-20 (Max not stated by the vendor; unverified); new self-serve Business sign-ups for organizations on GitHub Free and GitHub Team plans paused 2026-04-22. Verify availability before onboarding.
+One AI credit is $0.01, and usage beyond an allowance or pool is billed at that rate. The pricing
+page says flex allotments may change over time.
+
+**Sign-ups.** On 2026-06-16 the plans page announced that new Student/Pro/Pro+ sign-ups were paused
+from 2026-04-20, and new self-serve Business sign-ups for organizations on GitHub Free and GitHub
+Team from 2026-04-22. The page no longer carries that notice (read 2026-12-26), and it does not say
+whether sign-ups have reopened. Verify availability before onboarding.
 
 ## Action Items
 
@@ -116,7 +123,7 @@ like Claude Code's `/goal`.
 | [microsoft/vscode-copilot-chat (archived)][gh-repo] | MIT license, archived repo notice, feature list; accessed 2026-06-16 |
 | [VS Code Marketplace — GitHub Copilot Chat][marketplace] | v0.48.1 (inferred), 79.5M installs; checked 2026-11-26 |
 | [VS Code AI features cheat sheet][vscode-features] | Agent mode GA status and feature labels (read 2026-12-01); tool use and parallel sessions accessed 2026-06-16 at the former Copilot features page, which redirects here |
-| [GitHub Copilot plans][gh-plans] | Pricing tiers, sign-up pause notice; accessed 2026-06-16 |
+| [GitHub Copilot plans][gh-plans] · [pricing page][gh-pricing] | Plans, prices and AI credits (read 2026-12-26); the sign-up pause notice was there on 2026-06-16 and gone on 2026-12-26 |
 | [VS Code Copilot setup][vscode-setup] | Free tier details, plan pointers; accessed 2026-06-16 |
 
 [gh-repo]: https://github.com/microsoft/vscode-copilot-chat
@@ -124,6 +131,7 @@ like Claude Code's `/goal`.
 [marketplace]: https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat
 [vscode-features]: https://code.visualstudio.com/docs/agents/reference/ai-features-cheat-sheet
 [gh-plans]: https://docs.github.com/en/copilot/get-started/plans
+[gh-pricing]: https://github.com/features/copilot/plans
 [vscode-setup]: https://code.visualstudio.com/docs/copilot/setup
 [mcp]: https://modelcontextprotocol.io
 [copilot-cli-doc]: ../agents/github-copilot-cli-analysis.md
