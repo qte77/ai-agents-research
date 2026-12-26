@@ -43,7 +43,8 @@ Options for running a local VLM on a developer laptop. All four are MIT-licensed
 | [Ollama][ollama] | Multimodal models supported via library | Linux / macOS / Windows | HTTP REST API server; model management via CLI |
 | [mlx-vlm][mlx-vlm] / [MLX][mlx] | VLMs optimized for Apple Silicon | macOS only (Apple Silicon) | Python library; native Metal acceleration |
 
-The in-process Python path (llama-cpp-python) keeps everything in one process, at the cost of coupling your tool's runtime lifecycle to the model's. HTTP-server paths (Ollama, llama.cpp server, llama-cpp-python's bundled server) decouple model lifetime from callers at the cost of inter-process overhead. Pick per your constraint.
+The in-process Python path (llama-cpp-python) keeps everything in one process, at the cost of coupling your tool's runtime lifecycle to the model's. HTTP-server paths (Ollama, llama.cpp server, llama-cpp-python's bundled server) decouple model lifetime from callers at the cost of inter-process overhead. Pick per your constraint. For local transports between
+processes (HTTP on loopback, Unix domain sockets, stdio) see [agent-transports-ipc-landscape.md](../non-cc/protocols/agent-transports-ipc-landscape.md#transports-and-their-documented-users).
 
 ## Claude Code Image Token Economics
 
