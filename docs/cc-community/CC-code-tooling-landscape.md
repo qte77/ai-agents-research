@@ -200,13 +200,17 @@ Cross-ref: Graphify and Code-Review-Graph above — same code→graph category; 
 
 ## CodeGraph (colbymchenry) and SpannerCG
 
-**Repo**: [colbymchenry/codegraph][codegraph] | **Stars**: 80,859 (read 2026-12-22) | **License**: MIT (`LICENSE` file) | **Version**: v1.6.7 (2026-11-30; read 2026-12-22)
+**Repo**: [colbymchenry/codegraph][codegraph] | **Stars**: 81,225 (read 2026-12-26) | **License**: MIT (`LICENSE` file) | **Version**: v1.6.7 (2026-11-30; read 2026-12-26)
 
-A local code knowledge graph for coding agents. `codegraph init` builds a `.codegraph/` index for the project (a SQLite database, per the README), and a file watcher, on by default, updates it on every change. Agents query it over the Model Context Protocol (MCP); the README's benchmark has them use its `codegraph_explore` tool. `codegraph install` configures Claude Code, Cursor, Codex CLI, opencode, Gemini CLI, GitHub Copilot and other agents, and `codegraph uninstall` reverses that (README, read 2026-12-22).
+A local code knowledge graph for coding agents. `codegraph init` builds a `.codegraph/` index for the project (a SQLite database, per the README), and a file watcher, on by default, updates it on every change. Agents query it over the Model Context Protocol (MCP); the README's benchmark has them use its `codegraph_explore` tool. `codegraph install` configures Claude Code, Cursor, Codex CLI, opencode, Gemini CLI, GitHub Copilot and other agents, and `codegraph uninstall` reverses that (README, read 2026-12-22). The [nanolize][nanolize] README credits codegraph with building its repository structure index (§ Acknowledgement, read 2026-12-26).
 
-### Benchmarks (self-reported, README, read 2026-12-22)
+### Benchmarks (self-reported, README, read 2026-12-26)
 
-Claude Code, headless, on Claude Opus 4.8, answered one architecture question on each of seven open-source repositories, with and without the graph, at the median of four runs per arm (re-measured 2026-08-05). With the graph it averaged 88% fewer tool calls, 62% fewer tokens and 44% lower cost, and read no files. The spread is wide: 71% and 78% cheaper on VS Code and Excalidraw, 13% on Django, about even on Gin. The README also states the cost on the other side, from a separate campaign (three turns per session, Claude Sonnet 5, four runs per arm): CodeGraph left on average about 80% more retrieved text in the context window at the end, ranging from 7% to 276% more by repository (VS Code, the largest gap: 67k against 18k tokens), because each answer arrives as one large block that stays there.
+Claude Code, headless, on Claude Opus 4.8, answered one architecture question on each of seven open-source repositories, with and without the graph, at the median of four runs per arm (re-measured 2026-08-05). With the graph it averaged 88% fewer tool calls, 62% fewer tokens and 44% lower cost, and read no files. The README's headline line also claims 53% faster (wall-clock time). The spread is wide: 71% and 78% cheaper on VS Code and Excalidraw, 13% on Django, about even on Gin. The README also states the cost on the other side, from a separate campaign (three turns per session, Claude Sonnet 5, four runs per arm): CodeGraph left on average about 80% more retrieved text in the context window at the end, ranging, per its [linked measurement file][codegraph-residual], from 7% to 276% more by repository (VS Code, the largest gap: 67k against 18k tokens), because each answer arrives as one large block that stays there.
+
+The README says the `codegraph` CLI is blocked in both arms, by a sanitized `PATH` plus a `PreToolUse` hook, and that "without that block the control arm is not a control". On an unblocked harness, the authors report, the without-graph agent found the CLI and reached CodeGraph through Bash in 26 of 28 runs, distorting the comparison in both directions; earlier published figures were produced without the block. In the reported run all 28 without-graph runs tried the CLI and all 28 were blocked (read 2026-12-26).
+
+The README also claims that re-indexing on change is 2–7× faster than "the fastest competing indexer" on medium and larger repositories, across a benchmark of 31 repositories and 30 languages; that sentence does not name the competitor (read 2026-12-26).
 
 ### SpannerCG: one shared graph for a team
 
@@ -222,7 +226,7 @@ Claude Code, headless, on Claude Opus 4.8, answered one architecture question on
 
 **Strengths**: CodeGraph is widely adopted and states the limits of its own benchmark, including the context cost. SpannerCG serves one central graph to a whole team, with no local index, and controls access through Google Cloud Identity and Access Management (IAM).
 
-**Risks**: All benchmark numbers are the author's own; the headline figures use one question per repository on one model. The README's feature table says "100% Local" and "No data leaves your machine", yet the tool sends anonymous usage statistics that the installer asks about; per the README they exclude code, paths and queries, and `codegraph telemetry off`, `CODEGRAPH_TELEMETRY=0` or `DO_NOT_TRACK=1` turn them off. The first-listed install pipes a script into the shell (`curl … | sh`). SpannerCG is three weeks old with three contributors, its README names no users, and it needs a Spanner Enterprise edition instance or a local Spanner Omni container.
+**Risks**: All benchmark numbers are the author's own; the headline figures use one question per repository on one model. The README's feature table says "100% Local" and "No data leaves your machine", yet the tool sends anonymous usage statistics that the installer asks about; per the README they exclude code, paths and queries, and `codegraph telemetry off`, `CODEGRAPH_TELEMETRY=0` or `DO_NOT_TRACK=1` turn them off. On freshness, the README says "The index is never stale", yet it also describes a debounce window (default 2000 ms, set by `CODEGRAPH_WATCH_DEBOUNCE_MS`) during which tool responses flag still-pending files with a staleness banner. The README gives both 300 ms (after a lone save) and a 2000 ms default; the source shows the window is adaptive, 300 ms when at most two files are pending and the full debounce otherwise ([`src/sync/watcher.ts`][codegraph-watcher], v1.6.7, read 2026-12-26). It also says that on large TypeScript or Vue repositories some synthesized callback and event edges can lag further, with the rebuild interval set by `CODEGRAPH_SYNTH_MIN_INTERVAL_MS` (range 1 s to 24 h), and that "tool output doesn't say so" (read 2026-12-26). The first-listed install pipes a script into the shell (`curl … | sh`). SpannerCG was created on 2026-11-30 and has three contributors, its README names no users, and it needs a Spanner Enterprise edition instance or a local Spanner Omni container.
 
 Cross-ref: Graphify and codebase-memory-mcp above — same local code-to-graph category
 
@@ -570,6 +574,9 @@ before native reads"). Aider's repo map and LSP tools were not tested. Code:
 [cbm-preprint]: https://arxiv.org/abs/2603.27277
 [cocoindex-code]: https://github.com/cocoindex-io/cocoindex-code
 [codegraph]: https://github.com/colbymchenry/codegraph
+[codegraph-residual]: https://github.com/colbymchenry/codegraph/blob/main/docs/benchmarks/residual-context-occupancy.md
+[codegraph-watcher]: https://github.com/colbymchenry/codegraph/blob/v1.6.7/src/sync/watcher.ts
+[nanolize]: https://github.com/NVlabs/nanolize
 [spannercg]: https://github.com/cloudspannerecosystem/spannercg
 [serena]: https://github.com/oraios/serena
 [ast-grep-mcp]: https://github.com/ast-grep/ast-grep-mcp

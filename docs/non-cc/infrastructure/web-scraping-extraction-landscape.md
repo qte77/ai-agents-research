@@ -66,6 +66,7 @@ See [CC Web Scraping Plugins Analysis](../../cc-native/plugins-ecosystem/CC-web-
 | [Lightpanda](https://lightpanda.io) | AGPL-3.0 | None built-in | Built from scratch in Zig — not a Chromium/WebKit fork; CDP-compatible drop-in for Puppeteer/Playwright |
 | [polyfetch-scrape][polyfetch-repo] | Apache-2.0 | Via Patchright tier (headed option) | Tiered httpx / curl_cffi / Patchright fetch plus `render_session` scripting API; see subsection below |
 | [moli](https://github.com/lexmount/moli) | MIT/Apache-2.0 (dual) | None built-in | Built from scratch in Rust — not a Chromium fork; CLI/CDP/WebDriver Classic/BiDi from one binary; ships agent "skills" (`moli-webfetch`, `moli-websearch`) |
+| [Blood Browser][blood-browser] | MIT | None built-in (it names itself; bot-blocking sites block it) | Built from scratch in the Blood language as one file of about 26 MB on Linux; CLI, CDP for Playwright and Puppeteer, WebDriver for Selenium, built-in MCP server; public since 2026-12-25, benchmarks self-reported |
 
 **When to use what**: Playwright for JS rendering without anti-bot. Patchright or Nodriver when detection is an issue. Botasaurus for the hardest targets. Magnitude when selector maintenance (dynamic UIs, canvas, drag-and-drop) is the pain point and you can afford per-step vision-model cost.
 
@@ -84,6 +85,12 @@ See [CC Web Scraping Plugins Analysis](../../cc-native/plugins-ecosystem/CC-web-
 - **Moving fast:** 24.5k★ and `v1.1.27` (2026-11-20) as of 2026-11-26, so expect API churn.
 
 At most an optional, experimental CDP backend for low-fidelity, structure-first crawling, and only after a spike shows that console and network events, full-page screenshots and typed input work over `connect_over_cdp()`. The verdict is unchanged; note that "console events" is a criterion Patchright itself fails for page-script output (see the polyfetch subsection below), so the spike should compare against that baseline, not against full Playwright behaviour.
+
+**Blood Browser — a third from-scratch engine, public since 2026-12-25.** [Blood Browser][blood-browser] (MIT, 1,892★, 117 forks, 5 contributors, created 2026-12-25, v0.1.3 released 2026-12-26; `gh api`, read 2026-12-26) is a headless browser written in the new Blood language (see [agentic engineering disciplines § loop engineering][blood-lang]) by Context.dev, which built it for its own web crawler. It ships as one file of about 26 MB on Linux and covers HTML, Markdown, screenshots and PDFs from the command line, Playwright and Puppeteer over CDP, Selenium over WebDriver, and a built-in MCP server (`blood-browser mcp`) for Claude Code, Codex and Cursor; the native Windows build has no servers or MCP, which still need Unix process support. Install is a script piped into the shell (`curl … | sh`), a Windows PowerShell script, or `npx`.
+
+- **Benchmarks are self-reported, not reproduced here** (read 2026-12-26): against `chrome-headless-shell` 151, the README reports a 933-page crawl in 29 MB of memory vs 1,011 MB and 3.8 s vs 14.5 s (the public Lightpanda demo site, run without a network), 20 ms vs 144 ms from launch to a screenshot of a small page, and a smaller gap on real pages: 8.6 vs 4.7 pages per second for HTML from 240 of them. The runs are on v0.1.1, and the benchmark doc says its real-page tables can't be repeated from the repository. The same README says the gap is biggest on light pages and that on heavy sites "Chrome wins some"; the method is in [its benchmark doc][blood-browser-bench].
+- **Limits, per its README:** "It's early, and it's moving fast." Audio and video don't play, very heavy web apps can be slow, Windows has only an experimental native build, and "It hasn't had a security audit", so it should not open untrusted pages on a machine with secrets. It does not hide automation: sites that block bots will block it too.
+- **Adoption is unproven:** the public repository and its first release date from 2026-12-25, so the star count says nothing yet about real use. Like moli, it is at most a candidate CDP backend for crawling, after a spike.
 
 ### Accessibility-tree page representation
 
@@ -409,3 +416,6 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [fc-claude-integration]: https://www.firecrawl.dev/integrations/claude
 [apify-server]: https://docs.apify.com/platform/actors/running/standby
 [graph-libs]: graph-databases-query-languages-landscape.md#in-memory-graph-analysis-libraries
+[blood-browser]: https://github.com/context-dot-dev/blood-browser
+[blood-browser-bench]: https://github.com/context-dot-dev/blood-browser/blob/main/docs/BENCHMARKS.md
+[blood-lang]: ../../sdlc-lcm/agentic-engineering-disciplines-landscape.md#loop-engineering-in-practice
