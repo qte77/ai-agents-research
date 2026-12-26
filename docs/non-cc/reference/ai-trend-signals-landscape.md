@@ -2,7 +2,7 @@
 title: AI Trend Signals Landscape
 purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive, a publisher feed trial and agent hackathons; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-25
+updated: 2026-12-26
 status: assess
 ---
 
@@ -137,6 +137,25 @@ mvanhorn/last30days-skill 4,425; zhouxiaoka/autoclip 4,478; stablyai/orca 14,537
 elementalsouls/Claude-BugHunter 8,163; kunkundi/crossdesk 2,930; cathrynlavery/diagram-design 4,816. Before
 adding any of these to the corpus, check them under the
 [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter).
+
+**Snapshot, open-source alternatives lists seen 2026-12-23 to 2026-12-25 (posts not cited).** Social posts that
+list open-source replacements for commercial apps named the seven apps below. The facts come from each repository
+(README, LICENSE, `gh api`, read 2026-12-26), not from the posts. This list is not from GitHub Trending, and the
+star counts are all-time totals, not weekly gains.
+
+| App | What it is | Stars | Licence | Last push | Caveat |
+| --- | --- | --- | --- | --- | --- |
+| [Open WebUI][alt-openwebui] | Chat interface for Ollama and OpenAI-compatible APIs; v0.14.3 released 2026-12-18 | 162,158 | Own licence: BSD-style plus a branding clause | 2026-12-25 | The clause forbids altering, removing, hiding or replacing its branding in any deployment or distribution, unless no more than 50 people use it in any rolling 30 days or the licensee has written permission or an enterprise licence; so not a plain open-source licence |
+| [OpenCut][alt-opencut] | "The open-source CapCut alternative", a video editor | 101,127 | MIT | 2026-09-24 | README says it is being rewritten from the ground up and points users to the previous version, whose repository is now archived |
+| [Voicebox][alt-voicebox] | Local-first voice cloning, speech and dictation studio | 63,786 | MIT | 2026-12-16 | Agents can speak through it via its MCP server |
+| [Handy][alt-handy] | Offline speech-to-text | 43,944 | MIT | 2026-12-22 | |
+| [Meetily][alt-meetily] | Local meeting transcription and notes | 33,747 | MIT | 2026-12-25 | API, MCP and team features are in the paid Meetily PRO |
+| [OpenSEO][alt-openseo] | "Open source alternative to Semrush and Ahrefs" | 31,476 | MIT | 2026-12-24 | Ships an MCP server and Agent Skills; data needs your own paid DataForSEO API key |
+| [OpenWhispr][alt-openwhispr] | Dictation with local or bring-your-own-key cloud models | 14,200 | MIT | 2026-12-25 | Also sells paid cloud plans |
+
+Most are apps for people first, though several also connect to AI agents (OpenSEO and Voicebox through MCP). Read
+the list as a lead on interest in open-source, often local, alternatives, not as evidence of demand or use, and
+check any of them under the pruning rule before adding it elsewhere.
 
 ## Research papers (arXiv)
 
@@ -287,6 +306,7 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 | [Y Combinator Requests for Startups][yc-rfs] | Investor (first-party) | 2026-12-06 |
 | [Sequoia: 2026: This is AGI][sequoia-agi], [AI Ascent 2026][sequoia-ascent] | Investor (first-party) | 2026-12-06 |
 | [GitHub Trending][gh-trending] | Platform page | 2026-12-06 |
+| [Open WebUI][alt-openwebui], [OpenCut][alt-opencut], [Voicebox][alt-voicebox], [Handy][alt-handy], [Meetily][alt-meetily], [OpenSEO][alt-openseo], [OpenWhispr][alt-openwhispr] | Repositories: README, LICENSE, `gh api` stars, release and last push | 2026-12-26 |
 | [GitHub search API][gh-search-api], [searching for repositories][gh-search-repos], [Acceptable Use Policies][gh-aup] | Platform documentation | 2026-12-06 |
 | [arXiv API][arxiv-api], counts of titles and abstracts | Repository data (first-party) | 2026-12-16 |
 | [GH Archive][gharchive], [igrigorik/gharchive.org][gharchive-repo] | Project site and repository (first-party) | 2026-12-11 |
@@ -314,6 +334,13 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 [sequoia-agi]: https://www.sequoiacap.com/article/2026-this-is-agi
 [sequoia-ascent]: https://www.sequoiacap.com/article/ai-ascent-2026
 [gh-trending]: https://github.com/trending
+[alt-openwebui]: https://github.com/open-webui/open-webui
+[alt-opencut]: https://github.com/OpenCut-app/OpenCut
+[alt-voicebox]: https://github.com/jamiepine/voicebox
+[alt-handy]: https://github.com/cjpais/Handy
+[alt-meetily]: https://github.com/Zackriya-Solutions/meetily
+[alt-openseo]: https://github.com/every-app/open-seo
+[alt-openwhispr]: https://github.com/OpenWhispr/openwhispr
 [gh-search-api]: https://docs.github.com/en/rest/search/search
 [gh-search-repos]: https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories
 [gh-aup]: https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies
