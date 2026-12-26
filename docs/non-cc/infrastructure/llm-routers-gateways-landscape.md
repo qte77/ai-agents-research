@@ -163,7 +163,7 @@ Facts compiled from each tool's first-party page (1p-verified 2026-06-16). No th
 | [LiteLLM Agent evaluations blog][litellm-agent-eval] | `litellm.agent_eval` API shape and its preview status (2026-11-16) |
 | [LiteLLM Lens docs][litellm-lens] · [Lens CLI docs][litellm-lens-cli] · [Lens CLI blog][litellm-lens-blog] · [BerriAI/lens][lens-repo] | Lens status (early access), data paths, CLI scope (private preview) and metrics; repo licence and release from `gh api` (2026-11-23) |
 | [LiteLLM Customer Portal blog][litellm-portal] | Customer Portal announcement (2026-11-13), OSS vs Enterprise limits |
-| [Portkey Claude Code docs](https://docs.portkey.ai/docs/integrations/libraries/claude-code) | Portkey as the gateway for Claude Code (replaces the former product page, 404 on 2026-12-26) |
+| [Portkey Claude Code docs](https://portkey.ai/docs/integrations/libraries/claude-code) | Portkey as the gateway for Claude Code (replaces the former product page, 404 on 2026-12-26) |
 | [docs.requesty.ai/integrations/claude-code](https://docs.requesty.ai/integrations/claude-code) | Requesty CC integration |
 | [docs.withmartian.com/integrations/claude-code](https://docs.withmartian.com/integrations/claude-code) | Martian CC integration, pricing |
 | [vercel.com/docs/ai-gateway](https://vercel.com/docs/ai-gateway) | Vercel AI Gateway docs |
