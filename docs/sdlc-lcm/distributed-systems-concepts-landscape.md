@@ -231,7 +231,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | Source | Content |
 |---|---|
 | [Wikipedia fallacies][wiki-fallacies], [APNIC][apnic], [AlgoMaster][algomaster], Rotem-Gal-Oz PDF (plain-text URL above) | Fallacies list and history (secondary; PDF unread) |
-| [Lamport clocks][lamport-clocks], [Byzantine][byz], [Paxos][paxos], [End-to-end][e2e], [FLP][flp], [CAP][cap], [Dynamo][dynamo], [CRDT][crdt], [PACELC][pacelc], [Sagas][sagas-paper] | Papers (URL resolved; body not text-read). CAP links a 2026-12-07 Wayback capture of `users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf`, whose host timed out on 2026-12-26; title page checked |
+| [Lamport clocks][lamport-clocks], [Byzantine][byz], [Paxos][paxos], [End-to-end][e2e], [FLP][flp], [CAP][cap], [Dynamo][dynamo], [CRDT][crdt], [PACELC][pacelc], [Sagas][sagas-paper] | Papers (URL resolved; body not text-read, except CAP). CAP links a 2026-12-07 Wayback capture of `users.ece.cmu.edu/~adrian/731-sp04/readings/GL-cap.pdf`, whose host timed out on 2026-12-26; full text read 2026-12-26 (all 13 pages: the PODC 2000 talk and the impossibility proof as Theorem 1); the 2002 date is the ACM SIGACT News 33(2) publication of June 2002, from Crossref's record for DOI 10.1145/564585.564601 |
 | [Raft site][raft-site], [Raft paper][raft-paper] | Raft (site read) |
 | [Fowler bounded context][bc], [circuit breaker][cb], [event sourcing][evsrc] | Concept definitions |
 | [AWS backoff][aws-backoff], [AWS retries][aws-retries], [Azure bulkhead][bulkhead], [Azure circuit breaker][azure-cb], [saga][saga], [outbox][outbox] | Resilience and consistency patterns |
