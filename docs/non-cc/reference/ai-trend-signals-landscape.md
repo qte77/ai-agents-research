@@ -2,7 +2,7 @@
 title: AI Trend Signals Landscape
 purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive, a publisher feed trial and agent hackathons; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-25
+updated: 2026-12-26
 status: assess
 ---
 
@@ -137,6 +137,20 @@ mvanhorn/last30days-skill 4,425; zhouxiaoka/autoclip 4,478; stablyai/orca 14,537
 elementalsouls/Claude-BugHunter 8,163; kunkundi/crossdesk 2,930; cathrynlavery/diagram-design 4,816. Before
 adding any of these to the corpus, check them under the
 [pruning rule](../../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter).
+
+**Snapshot, open-source alternatives lists seen 2026-12-23 to 2026-12-25.** Social posts that list open-source
+replacements for commercial apps named these seven; the facts below are from each repository (`gh api`, read
+2026-12-26), not from the posts. [Open WebUI][alt-openwebui], a chat interface for Ollama and OpenAI-compatible
+APIs: 162,158 stars, v0.14.3 released 2026-12-18, under its own licence, BSD-style plus a clause that forbids
+removing its branding in deployments with more than 50 end users in 30 days unless the licensee has written
+permission or an enterprise licence. [OpenCut][alt-opencut], "The open-source CapCut alternative": 101,127
+stars, MIT, last push 2026-09-24. [Voicebox][alt-voicebox], a voice cloning and dictation studio: 63,786 stars,
+MIT, last push 2026-12-16. [Handy][alt-handy], offline speech-to-text: 43,944 stars, MIT, last push 2026-12-22.
+[Meetily][alt-meetily], a local meeting note taker: 33,747 stars, MIT, last push 2026-12-25.
+[OpenSEO][alt-openseo], "Open source alternative to Semrush and Ahrefs": 31,476 stars, MIT, last push
+2026-12-24. [OpenWhispr][alt-openwhispr], dictation with local or bring-your-own-key cloud models: 14,200 stars,
+MIT, last push 2026-12-25. They are end-user apps, not agent tooling; read them as a sign of demand for local,
+self-hosted AI apps, and check any of them under the pruning rule before adding it elsewhere.
 
 ## Research papers (arXiv)
 
@@ -287,6 +301,7 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 | [Y Combinator Requests for Startups][yc-rfs] | Investor (first-party) | 2026-12-06 |
 | [Sequoia: 2026: This is AGI][sequoia-agi], [AI Ascent 2026][sequoia-ascent] | Investor (first-party) | 2026-12-06 |
 | [GitHub Trending][gh-trending] | Platform page | 2026-12-06 |
+| [Open WebUI][alt-openwebui], [OpenCut][alt-opencut], [Voicebox][alt-voicebox], [Handy][alt-handy], [Meetily][alt-meetily], [OpenSEO][alt-openseo], [OpenWhispr][alt-openwhispr] | Repositories: README, LICENSE, `gh api` stars, release and last push | 2026-12-26 |
 | [GitHub search API][gh-search-api], [searching for repositories][gh-search-repos], [Acceptable Use Policies][gh-aup] | Platform documentation | 2026-12-06 |
 | [arXiv API][arxiv-api], counts of titles and abstracts | Repository data (first-party) | 2026-12-16 |
 | [GH Archive][gharchive], [igrigorik/gharchive.org][gharchive-repo] | Project site and repository (first-party) | 2026-12-11 |
@@ -314,6 +329,13 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 [sequoia-agi]: https://www.sequoiacap.com/article/2026-this-is-agi
 [sequoia-ascent]: https://www.sequoiacap.com/article/ai-ascent-2026
 [gh-trending]: https://github.com/trending
+[alt-openwebui]: https://github.com/open-webui/open-webui
+[alt-opencut]: https://github.com/OpenCut-app/OpenCut
+[alt-voicebox]: https://github.com/jamiepine/voicebox
+[alt-handy]: https://github.com/cjpais/Handy
+[alt-meetily]: https://github.com/Zackriya-Solutions/meetily
+[alt-openseo]: https://github.com/every-app/open-seo
+[alt-openwhispr]: https://github.com/OpenWhispr/openwhispr
 [gh-search-api]: https://docs.github.com/en/rest/search/search
 [gh-search-repos]: https://docs.github.com/en/search-github/searching-on-github/searching-for-repositories
 [gh-aup]: https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies
