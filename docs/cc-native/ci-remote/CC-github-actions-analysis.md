@@ -611,7 +611,7 @@ The CC GHA interactive mode supports `@claude` in issue comments, but the broade
 | Solution | Autonomous Issue→PR | Duplicate Detection | Auto-Triage | Feasibility / Solution Suggestion | OSS | Cost |
 |---|---|---|---|---|---|---|
 | [Claude Code Action][cc-action-repo] | Yes (`@claude` mention) | Via prompt | Via prompt | Via prompt | MIT | Pay-per-token |
-| [GitHub Copilot Coding Agent][copilot-agent] | Yes (assign issue) | No | No | Plans before coding | No | Copilot plan, $0-100/mo or $19-39/seat, metered AI credits (read 2026-12-26)¹ |
+| [GitHub Copilot Coding Agent][copilot-agent] | Yes (assign issue) | No | No | Plans before coding | No | Copilot plan: $0 for verified students, $10-100/mo, or $19-39/seat/mo; AI credits (read 2026-12-26)¹ |
 | [OpenAI Codex Action][codex-action] | Yes (event triggers) | No | Via triggers | Yes | Yes | Pay-per-token |
 | [Sweep AI][sweep-repo] | Yes (label-triggered) | Basic | Label-based | Plans changes | Yes | Free-$480/mo |
 | [SWE-agent][swe-agent-repo] | Yes (wrappable) | No | No | Diagnoses + patches | MIT | Free (BYOK) |
@@ -620,7 +620,7 @@ The CC GHA interactive mode supports `@claude` in issue comments, but the broade
 | [Devin][devin] | Yes (full autonomous) | No | Basic | Full agent | No | $20/mo + ACUs |
 | [AI Issue Resolver][axiotree] | Yes (label-triggered) | No | Label-triggered | Generates PRs | MIT | Free (BYOK) |
 
-¹ GitHub's two pages disagree on the low end: its [plans docs][copilot-plans] list Copilot in the cloud on every plan including Copilot Free, while its [pricing page][copilot-pricing] shows it from Pro ($10/month). Max is $100/month; Business and Enterprise are $19 and $39 per seat.
+¹ GitHub's [plans docs][copilot-plans] contradict themselves on Copilot Free: a note says Copilot in the cloud is available on all plans including Free, while the same page's table and the [pricing page][copilot-pricing] show Free as not included and Student (free for verified students) as included. Paid individual plans run from Pro ($10/month) to Max ($100/month); Business and Enterprise are $19 and $39 per seat per month.
 
 **CLI vs cloud-agent surfaces.** The *GitHub Copilot Coding Agent* and *Devin* rows above are the autonomous **cloud** products (assign work, it opens a PR). They are distinct from the same brands' interactive **terminal/IDE** agents — [GitHub Copilot CLI][copilot-cli] (same agentic harness, run locally), VS Code Copilot Chat, and Devin CLI — which are tracked in the [non-CC coding-agent landscape](../../non-cc/README.md#coding-agents--ides), not as CI-native issue→PR automations.
 

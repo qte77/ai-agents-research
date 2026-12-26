@@ -87,17 +87,18 @@ subscription dependency for meaningful throughput and paid-plan availability
 | Pro | $10/month | 1,500 monthly AI credits (1,000 base + 500 flex); Copilot in the cloud and code review; unlimited code completions and next edit suggestions |
 | Pro+ | $39/month | 7,000 monthly AI credits (3,900 base + 3,100 flex); premium models |
 | Max | $100/month | 20,000 monthly AI credits (10,000 base + 10,000 flex); priority access to new models and features |
-| Business | $19/seat/month | 1,900 credits per user, added to a shared organization pool; org-level management, policy controls |
+| Business | $19/seat/month | 1,900 credits per user, added to a shared pool; org-level management, policy controls |
 | Enterprise | $39/seat/month | 3,900 credits per user, added to the shared pool; priority access to premium models; designed for GitHub Enterprise Cloud |
-| Copilot access | $0 with a GitHub Enterprise Cloud licence, otherwise $10/user/month (Copilot Standalone) | Same features and models as Enterprise, no included credits; all usage is metered |
+| Copilot access | Eligible enterprises only: $0 with a GitHub Enterprise Cloud licence, otherwise $10/user/month (Copilot Standalone) | Same features and models as Enterprise; no included credits, so metered usage is billed from the first use |
 
-One AI credit is $0.01, and usage beyond an allowance or pool is billed at that rate. The pricing
-page says flex allotments may change over time.
+One AI credit is $0.01. Going past an allowance or pool costs that rate, but only if an individual has
+set a budget for additional usage, or a Business or Enterprise admin allows paid usage; otherwise
+Copilot pauses until the next cycle. The pricing page says flex allotments may change over time.
 
-**Sign-ups.** On 2026-06-16 the plans page announced that new Student/Pro/Pro+ sign-ups were paused
-from 2026-04-20, and new self-serve Business sign-ups for organizations on GitHub Free and GitHub
-Team from 2026-04-22. The page no longer carries that notice (read 2026-12-26), and it does not say
-whether sign-ups have reopened. Verify availability before onboarding.
+**Sign-ups.** When this doc read GitHub's plans docs page on 2026-06-16, it noted that new
+Student/Pro/Pro+ sign-ups were paused from 2026-04-20, and new self-serve Business sign-ups for
+organizations on GitHub Free and GitHub Team from 2026-04-22. Neither GitHub page cited here carries
+that notice now (read 2026-12-26), and neither says whether sign-ups have reopened. Verify availability before onboarding.
 
 ## Action Items
 
