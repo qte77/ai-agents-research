@@ -35,6 +35,7 @@ corpus. Pointers only; see [the hub index](README.md).
 | [CC-community-skills-landscape.md § kajisho5/ffmpeg-skill](../cc-community/CC-community-skills-landscape.md#kajisho5ffmpeg-skill) | FFmpeg video-editing skill plus MCP server (MIT); its stars show popularity, not measured effect | cc-community |
 | [CC-community-skills-landscape.md § BBuf/AI-Infra-Auto-Driven-SKILLS](../cc-community/CC-community-skills-landscape.md#bbufai-infra-auto-driven-skills) | LLM-serving performance skills (SGLang, vLLM, TensorRT-LLM) with evidence rules; no licence | cc-community |
 | [CC-community-skills-landscape.md § TiElixir/blender-anything](../cc-community/CC-community-skills-landscape.md#tielixirblender-anything) | Phone video to a Blender scene at real size, anchored on one known dimension; each object marked measured, estimated or guessed (MIT, pre-release) | cc-community |
+| [CC-community-skills-landscape.md § NVlabs/nanolize](../cc-community/CC-community-skills-landscape.md#nvlabsnanolize-nano-code2video) | Nano Code2Video: brief-to-film skill and multi-agent Blender harness; project-reported costs are estimates (Apache-2.0) | cc-community |
 | [CC-skills-adoption-analysis.md § Ecosystem Context](../cc-native/agents-skills/CC-skills-adoption-analysis.md#ecosystem-context) | Includes Uber's internal skill marketplace: growth, invocation volume and token figures, all Uber-reported | cc-native |
 
 Related hubs: [plugins.md](plugins.md), [harness.md](harness.md).
