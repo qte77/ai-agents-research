@@ -3,7 +3,7 @@ title: CC Official Plugins Landscape
 source: https://www.firecrawl.dev/blog/best-claude-code-plugins
 purpose: Catalog the official CC plugin ecosystem, assess coverage gaps in this research repo, and provide adoption guidance per plugin.
 created: 2026-03-12
-updated: 2026-12-19
+updated: 2026-12-24
 status: reference
 ---
 
@@ -144,6 +144,12 @@ The README names the classes covered as common web vulnerabilities: injection, X
 
 Read 2026-12-11 on the [vendor page][cc-claude-security]. A plugin, distinct from the managed Claude Security
 product (Enterprise plan) that the same page mentions.
+
+Status, read 2026-12-24: the [product page][claude-security-product] says "The Claude Security plugin is now available in beta for all
+Claude Code users" and that the managed product is "Available in public beta for Claude Enterprise". It adds that "Scans powered by
+Claude Mythos models are only available in the Claude Security app on Claude.ai"; the plugin "uses the models available in your Claude Code account".
+The [Academy tutorial][claude-security-academy] calls the managed product "a beta feature available to Claude Enterprise accounts" and
+says "Scans are charged at direct token cost, with no additional platform fee."
 
 - **What it does:** a multi-agent vulnerability scan with a verification step. Patches are written to a
   `patches/` directory and never applied automatically. Change scans (the diff, not the whole tree) can run at
@@ -376,6 +382,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [everything-cc]: https://github.com/affaan-m/everything-claude-code
 [design-cowork]: https://claude.com/plugins/design
 [cc-claude-security]: https://code.claude.com/docs/en/claude-security
+[claude-security-product]: https://claude.com/product/claude-security
+[claude-security-academy]: https://academy.claude.com/tutorials/getting-started-with-claude-security
 [sg-readme]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/README.md
 [sg-hooks]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/hooks.json
 [sg-hook-src]: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/security-guidance/hooks/security_reminder_hook.py
