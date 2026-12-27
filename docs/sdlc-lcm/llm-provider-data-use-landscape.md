@@ -180,8 +180,9 @@ xAI's docs and legal pages now appear under the SpaceXSI name.
   Terms, which GitHub marks deprecated effective 5 March 2026. The deprecation note and GitHub's terms update
   log tie the change to new subscriptions and renewals from that date, while section 1.D of the new terms says
   they replace the Product Specific Terms in effect before it; the pages read don't reconcile the two
-  ([Product Specific Terms][gh-pst]; [terms updates][gh-terms-upd]; [Generative AI Services Terms][gh-ai-terms];
-  read 2026-12-27). Copilot bought through Microsoft is outside these terms, which send such customers to the
+  (GitHub's customer terms pages `github.com/customer-terms/github-copilot-product-specific-terms`, `/updates`
+  and `/github-generative-ai-services-terms`, read 2026-12-27; not linked because the link checker gets HTTP 500
+  from them). Copilot bought through Microsoft is outside these terms, which send such customers to the
   Microsoft Product Terms for GitHub Offerings; those terms in turn apply the GitHub Data Protection Agreement
   and Privacy Statement "Notwithstanding anything to the contrary in Customer's volume licensing agreement"
   ([Product Terms: privacy and security][pt-privsec]). On infringement claims, section 4 of the new terms
@@ -310,8 +311,8 @@ Read on 2026-12-14; each item says what was tried.
 | [Mistral training][mis-train], [opt-out][mis-optout], [ZDR help][mis-zdrhelp], [ZDR docs][mis-zdr] | Mistral |
 | [SpaceXSI security FAQ][xai-sec], [consumer FAQ][xai-faq], [regions][xai-reg] | xAI |
 | [GitHub blog][gh-blog], [manage policies][gh-pol], [model hosting][gh-host] | GitHub Copilot |
-| [Generative AI Services Terms][gh-ai-terms], [Terms of Service § J][gh-tos], [Copilot Trust Center FAQ][gh-trust], [Copilot on GitHub][gh-surfaces], [sub-processors][gh-subproc] | GitHub Copilot terms, retention and sub-processors (read 2026-12-23) |
-| [Copilot Product Specific Terms][gh-pst], [terms updates][gh-terms-upd], [Microsoft Product Terms: privacy and security][pt-privsec] | Replaced Copilot terms and the Microsoft purchase channel (read 2026-12-27) |
+| Generative AI Services Terms (linked from the Trust Center FAQ), [Terms of Service § J][gh-tos], [Copilot Trust Center FAQ][gh-trust], [Copilot on GitHub][gh-surfaces], [sub-processors][gh-subproc] | GitHub Copilot terms, retention and sub-processors (read 2026-12-23) |
+| Copilot Product Specific Terms and terms updates (GitHub customer terms site, unlinked: see the GitHub Copilot notes), [Microsoft Product Terms: privacy and security][pt-privsec] | Replaced Copilot terms and the Microsoft purchase channel (read 2026-12-27) |
 | [Meta commitments][meta-commit], [ZDR][meta-zdr], [Llama and Model API][meta-llama] | Meta |
 | [DeepSeek privacy policy][ds-priv], [Open Platform terms][ds-tos] | DeepSeek |
 | [Groq your data][groq-data], [services agreement][groq-msa], [Together privacy][tog-priv], [Together ZDR][tog-zdr], [Fireworks privacy][fw-priv], [Fireworks data handling][fw-data], [Hugging Face security][hf-sec] | Inference hosts |
@@ -351,9 +352,6 @@ Read on 2026-12-14; each item says what was tried.
 [gh-trust]: https://copilot.github.trust.page/faq
 [gh-surfaces]: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
 [gh-subproc]: https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors
-[gh-ai-terms]: https://github.com/customer-terms/github-generative-ai-services-terms
-[gh-pst]: https://github.com/customer-terms/github-copilot-product-specific-terms
-[gh-terms-upd]: https://github.com/customer-terms/updates
 [pt-privsec]: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
 [meta-commit]: https://dev.meta.ai/legal/commitments
 [meta-zdr]: https://dev.meta.ai/help/policies-and-privacy/zero-data-retention
