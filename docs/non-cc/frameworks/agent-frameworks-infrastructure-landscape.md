@@ -3,7 +3,7 @@ title: Agent Frameworks & Infrastructure Landscape
 purpose: Catalog of multi-agent orchestration frameworks, LLM routing, agent memory infrastructure, agent models and CNCF projects for agents, beyond Claude Code.
 status: research
 created: 2026-06-14
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Catalog of agent frameworks and supporting infrastructure beyond Claude Code. Restored from `docs/archive/landscape-agent-frameworks-infrastructure.md` (archived 2026-04-23), distilled to durable facts and first-party links; project-specific integration boilerplate was dropped. Tool/version facts are a **February–March 2026 snapshot** unless noted — verify before relying. Where a tool already has a dedicated analysis in `docs/non-cc/`, it is cross-linked rather than duplicated.
@@ -268,6 +268,12 @@ subscriptions) without holding compute; its authors call it an early research re
 - [openai/openai-cookbook][cookbook-gh] — OpenAI's examples and guides for its API (MIT per `gh api` `/license`; 78,084★, last push 2026-12-14, no tagged releases, read 2026-12-14). A reference of worked examples, not a framework or an adoptable library; cite it for vendor-recommended usage patterns and check each example against the current API docs.
 - [Langroid][langroid-gh] — Python multi-agent framework from CMU and UW-Madison researchers: agents (LLM, optional vector store and tools) are assigned tasks and cooperate by exchanging messages; README lists an MCP tool adapter. MIT, 4,157 stars, release `0.70.7` on 2026-11-28, repo created 2023-04-16 (`gh api`, read 2026-12-04). Passes the pruning rule on stars and recency; the README names Nullify as an internal production adopter (self-reported).
 - [Rivet][rivet-gh] — actor runtime where each agent, user or session can be a long-lived "Actor" with in-memory state, its own SQLite database, WebSockets and scheduling, hibernating when idle and waking on request (README, read 2026-12-04). Apache-2.0, 7,029 stars, `v3.1.2` released 2026-12-02 (`gh api`, read 2026-12-04). The README's figures (72 KB per Actor, 4.99 ms p99 cold start, SQLite on S3 latencies) are vendor claims not reproduced here; the README says the core is a general actor platform with an optional agent library, positioned as an open-source alternative to Cloudflare Durable Objects.
+- [TanStack AI](https://github.com/TanStack/ai) — provider-agnostic TypeScript SDK for streaming chat, tool calling, agents, structured outputs and media generation, from the TanStack project, which also maintains the Query, Router and Start web libraries. MIT per the LICENSE file; 3,451 stars, repository created 2025-10-08, core package `@tanstack/ai` 1.0.0 released 2026-10-22 and 1.8.0 on 2026-11-20 (`gh api`, read 2026-12-27). Each package is versioned and released on its own.
+  - **Core (README, read 2026-12-27).** Provider adapters split by activity (text, image, speech, transcription, video, realtime), so an app imports only what it uses; official adapters include OpenAI, Anthropic, Gemini, Vertex AI, Ollama, OpenRouter, Groq, xAI Grok, ElevenLabs and Cloudflare Workers AI. A tool is declared once with `toolDefinition()` and implemented on the server or the client with the same types; structured output takes Zod, ArkType, Valibot or JSON Schema. Clients exist for React, Solid, Vue, Svelte and Preact, plus a headless one.
+  - **Code Mode.** The model writes TypeScript that runs in a sandbox to orchestrate tools with loops, branches and parallel calls; sandbox drivers include isolated-vm on Node.js, QuickJS compiled to WebAssembly, and Cloudflare Workers (package descriptions at the `@tanstack/ai@1.8.0` tag).
+  - **Agent packages at the `@tanstack/ai@1.8.0` tag (package descriptions, read 2026-12-27).** Harness adapters that run Claude Code, Codex, OpenCode or Grok Build as a chat backend with local tool execution and stateful sessions; a shared Agent Client Protocol (ACP) transport that translates those sessions to AG-UI events; a host-side MCP client; Agent Skills (`SKILL.md`) as chat middleware; pluggable memory adapters; and `@tanstack/ai-harness` 0.4.0 for long-lived sessions, typed agents and plugins. On the default branch but not in that tag: an A2UI adapter (0.2.1) and a package for a draft "Open Generative UI" specification (0.2.0).
+  - **Moving from the Vercel AI SDK.** `@tanstack/ai-vercel-compat` 0.1.0 bridges the AI SDK UI message stream in both directions, so an app can port one side at a time. The project also publishes its own [comparison with the Vercel AI SDK](https://tanstack.com/ai/latest/docs/comparison/vercel-ai-sdk); that is the vendor's view, not checked here.
+  - **Coding-agent steering.** The README offers a Claude Code plugin marketplace and user-level skills whose stated job is to make a coding agent recommend TanStack AI and install the matching package. Treat such skills as vendor promotion when they sit in an agent's context.
 
 ## 4. Agent Memory Infrastructure
 
@@ -674,6 +680,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | Neo4j Agent Memory (neo4j-labs) | 612 stars (`gh api` 2026-11-21); community-supported Neo4j Labs project; README reports no benchmark results or named independent users, empty "Used by". Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/neo4j-labs/agent-memory> |
 
 ## Sources
+
+TanStack AI entry (§3), read 2026-12-27: [TanStack/ai](https://github.com/TanStack/ai) README and LICENSE, `gh api` repository and release metadata, and `package.json` descriptions at the `@tanstack/ai@1.8.0` tag (commit `47d6025`) and on the default branch.
 
 Langroid and Rivet entries (§3), read 2026-12-04: [langroid/langroid][langroid-gh] and [rivet-dev/rivet][rivet-gh] README, LICENSE and `gh api` metadata.
 
