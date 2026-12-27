@@ -480,25 +480,33 @@ not legal advice.
   the term EDP isn't meant to limit the benefits offered under the DPA and Product Terms"
   ([enterprise data protection][m365-edp], updated 2026-12-09). The Learn pages now say "Microsoft Copilot";
   the Product Terms keep a section titled "Microsoft 365 Copilot and Microsoft 365 Copilot Chat"
-  ([Product Terms: Microsoft 365][pt-m365]).
+  ([Product Terms: Microsoft 365][pt-m365]). The exception is the opt-in "Anthropic models with Data
+  Retention" (posture 3 above), which the subprocessor page excludes from the Product Terms and DPA [eudb-subprocessor].
 - **Training.** The privacy page says "Prompts, responses, and data accessed through Microsoft Graph aren't
   used to train foundation LLMs, including those used by Microsoft Copilot" ([privacy][m365-priv], updated
   2026-12-09). The contract text, in the universal license terms of the Product Terms, says Microsoft
   Generative AI Services "will not use Customer Data to train any generative AI foundation model, except
   pursuant to Customer’s documented instructions" ([universal license terms][pt-universal]). Web search
-  queries are a separate case: the same terms say the DPA does not apply to Bing used as a connected service.
-- **Customer Copyright Commitment.** The universal license terms extend Microsoft's duty to defend against
-  third-party intellectual property claims to the Output Content of a "Covered Product", on five conditions:
-  the customer did not disable or evade the product's safety systems, did not knowingly use the output in an
-  infringing way, had the rights to its input, the claim is not a trademark claim, and, for products with
-  configurable safety systems, the published required mitigations were in place
-  ([universal license terms][pt-universal]). The glossary defines a Covered Product as "any Azure OpenAI
-  model in Microsoft Foundry Models or any Copilot (excluding free Previews)" that is paid for through
-  volume licensing or used with a paid Online Service subscription ([glossary][pt-glossary]). The
-  mitigations page names Microsoft Copilot Studio and GitHub Copilot as the only configurable services and
-  does not name Microsoft 365 Copilot ([required mitigations][ccc-mitigations]; its metadata says updated
+  queries are a separate case: the same terms say the DPA does not apply to Bing used as a connected service,
+  while the Microsoft 365 section adds its own terms for query data sent to Bing from Entra ID-authenticated
+  use of Copilot, including "Query Data is not used to train generative AI foundation models"
+  ([Product Terms: Microsoft 365][pt-m365]).
+- **Customer Copyright Commitment.** The universal license terms apply Microsoft's obligation, under the
+  customer's volume licensing agreement, to defend against third-party intellectual property claims, and lift
+  the customer's matching obligation, for claims based on the Output Content of a "Covered Product". Five
+  conditions apply: the customer did not disable, evade, disrupt or interfere with the product's content
+  filters, metaprompt restrictions or other safety systems; does not modify, use or distribute the output in a
+  way it knows, or should know, is likely to infringe or misappropriate a third party's rights; had sufficient
+  rights to its input; the claim is not about trademark or related rights; and, for products with configurable
+  safety systems, the published required mitigations were in place ([universal license terms][pt-universal]).
+  The glossary defines a Covered Product as "any Azure OpenAI model in Microsoft Foundry Models or any Copilot
+  (excluding free Previews)" that is available for a fee through Microsoft volume licensing or used with a
+  paid Online Service subscription ([glossary][pt-glossary]). Besides Azure OpenAI, the mitigations page
+  names Microsoft Copilot Studio and GitHub Copilot as the only configurable services and does not name
+  Microsoft 365 Copilot ([required mitigations][ccc-mitigations]; its metadata says updated
   2026-07-13, while its text mentions 2026-12-21).
-- **Not checked.** None of the Product Terms pages read show an effective date. Customer volume licensing
+- **Not checked.** The Product Terms pages offer an effective-date selector (newest entry 2026-12-15); the
+  text read was not tied to a specific entry. Customer volume licensing
   agreements were not read. Whether the commitment covers output from the Claude models in postures 2 and 3
   above was not researched.
 
