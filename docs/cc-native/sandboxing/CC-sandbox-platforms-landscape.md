@@ -322,9 +322,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [Blaxel pricing][blaxel-pricing]
 - [sandstorm, formerly forkd (GitHub)][forkd]
 - [OpenSandbox GitHub][opensandbox-gh]
-- OpenSandbox announcement (MarkTechPost): `https://www.marktechpost.com/2026/03/03/alibaba-releases-opensandbox-to-provide-software-developers-with-a-unified-secure-and-scalable-api-for-autonomous-ai-agent-execution/` (live address, not linked because it returns
-  HTTP 526 on 2026-12-27) · [archived copy of 2026-03-09][opensandbox-marktechpost]; release and
-  Apache 2.0 license only
+- OpenSandbox announcement (MarkTechPost): `https://www.marktechpost.com/2026/03/03/alibaba-releases-opensandbox-to-provide-software-developers-with-a-unified-secure-and-scalable-api-for-autonomous-ai-agent-execution/` (live address, not linked because it returned
+  HTTP 526 on 2026-12-27) · [archived copy of 2026-03-09][opensandbox-marktechpost]; release by Alibaba
+  and Apache 2.0 license only
 - [OpenSandbox secure-container guide][opensandbox-secure]
 - [E2B][e2b]
 - [E2B docs][e2b-docs]
