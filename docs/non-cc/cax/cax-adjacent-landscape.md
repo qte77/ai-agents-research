@@ -14,29 +14,29 @@ Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 <!-- markdownlint-disable-next-line MD001 -->
 ### 3.2 Adjacent projects
 
-| Project | What it does | Overlap with agentic-cax-gauge |
-|---|---|---|
-| [Zoo / KittyCAD][zoo] | Text-to-CAD to parametric B-rep, own KCL geometry engine, Design Studio OSS. Most mature commercial. Publicly discloses **no** formal render/solver/simulation verification loop — thumbs-up/down only | High on capability, low on verification |
-| [AdamCAD][adam] | YC W25, OSS CADAM (WASM/OpenSCAD backend), $4.1M seed | Medium |
-| [Backflip AI][backflip] | Scan-to-parametric-CAD, $30M raised, ex-Markforged | Medium, adjacent problem |
-| [CAD-Assistant][cadassistant] | Tool-augmented VLLM driving FreeCAD Python API | High conceptual overlap |
-| [cad-agent][cadagent] | build123d + Model Context Protocol (MCP), VTK-rendered PNG self-correction | **Highest overlap** |
-| [openscad-agent][openscadagent] | Claude-Code-powered generate/render/self-correct + STL manifold validation | **Highest overlap** |
-| [BlenderLLM][blenderllm] | Fine-tuned Qwen2.5-Coder-7B + CADBench | Low |
-| [ScadLM][scadlm] | Hackathon agentic text-to-OpenSCAD; authors report feedback approaches underperformed | Low, but a cautionary data point |
-| [MecAgent][mecagent] | Copilot app attached to an open CAD session, building native, editable features, assemblies and drawings from text, spec sheets, STEP files or PDF drawings. **Re-read 2026-11-14 (vendor pages):** only SolidWorks (2024–2026) is listed as available; Inventor, CATIA V5, 3DEXPERIENCE, Fusion, NX, Solid Edge, Onshape and Creo are listed as "soon"/end of 2026. Its home and about pages describe no check on generated geometry; no benchmark is cited | Medium |
-| [Leo AI][leoai] | Closed, enterprise-priced agent for mechanical engineers: answers questions with cited sources, generates parametric CAD from text, sketches or images, and reviews assemblies and STEP files (its "Inspector"). Its home page and FAQ list different CAD and PLM integrations (SolidWorks, Inventor, NX, Fusion and others). **Read at source 2026-11-24 (two LinkedIn posts, home page, FAQ, one blog guide):** a "Leo Simulation Agent" was announced that day for static, modal, buckling, harmonic and thermal analysis "within minutes", naming no solver and no validation, while the [FAQ][leofaq] still said Leo "does not run FEA or CFD simulation itself". A "96% accuracy" figure is a customer quote with no method. Its [own guide][leocheck] (2026-11-05) tells readers to grade an AI solver on 10 problems solved by hand, checking its output against four known-wrong results: the same move as the closed-form bands and known-bad controls in agentic-cax-gauge (plan §5 BENCH-3). A simulation result of this kind is information for a human, not a gate (plan §12 item 1) | Medium |
+| Project | What it does |
+|---|---|
+| [Zoo / KittyCAD][zoo] | Text-to-CAD to parametric B-rep, own KCL geometry engine, Design Studio OSS. Most mature commercial. Publicly discloses **no** formal render/solver/simulation verification loop — thumbs-up/down only |
+| [AdamCAD][adam] | YC W25, OSS CADAM (WASM/OpenSCAD backend), $4.1M seed |
+| [Backflip AI][backflip] | Scan-to-parametric-CAD, $30M raised, ex-Markforged |
+| [CAD-Assistant][cadassistant] | Tool-augmented VLLM driving FreeCAD Python API |
+| [cad-agent][cadagent] | build123d + Model Context Protocol (MCP), VTK-rendered PNG self-correction |
+| [openscad-agent][openscadagent] | Claude-Code-powered generate/render/self-correct + STL manifold validation |
+| [BlenderLLM][blenderllm] | Fine-tuned Qwen2.5-Coder-7B + CADBench |
+| [ScadLM][scadlm] | Hackathon agentic text-to-OpenSCAD; authors report feedback approaches underperformed |
+| [MecAgent][mecagent] | Copilot app attached to an open CAD session, building native, editable features, assemblies and drawings from text, spec sheets, STEP files or PDF drawings. **Re-read 2026-11-14 (vendor pages):** only SolidWorks (2024–2026) is listed as available; Inventor, CATIA V5, 3DEXPERIENCE, Fusion, NX, Solid Edge, Onshape and Creo are listed as "soon"/end of 2026. Its home and about pages describe no check on generated geometry; no benchmark is cited |
+| [Leo AI][leoai] | Closed, enterprise-priced agent for mechanical engineers: answers questions with cited sources, generates parametric CAD from text, sketches or images, and reviews assemblies and STEP files (its "Inspector"). Its home page and FAQ list different CAD and PLM integrations (SolidWorks, Inventor, NX, Fusion and others). **Read at source 2026-11-24 (two LinkedIn posts, home page, FAQ, one blog guide):** a "Leo Simulation Agent" was announced that day for static, modal, buckling, harmonic and thermal analysis "within minutes", naming no solver and no validation, while the [FAQ][leofaq] still said Leo "does not run FEA or CFD simulation itself". A "96% accuracy" figure is a customer quote with no method. Its [own guide][leocheck] (2026-11-05) tells readers to grade an AI solver on 10 problems solved by hand, checking its output against four known-wrong results: the same move as the closed-form bands and known-bad controls in agentic-cax-gauge (plan §5 BENCH-3). A simulation result of this kind is information for a human, not a gate (plan §12 item 1) |
 
 Added by the 2026-07-25 marketplace sweep. All of these ship as agent skills:
 
-| Project | What it does | Overlap with agentic-cax-gauge |
-|---|---|---|
-| [jdilla1277/agentcad][agentcad] | build123d/CadQuery CLI + MCP. OCCT validity + free-edge count, four-view PNG every run, human-only review viewer | **Highest — see §3.4** |
-| [flowful-ai/cad-skill][cadskill] | CadQuery skill; `--strict` fails on non-watertight via trimesh; 4-6 view PNG shown to the user before finalising | High |
-| drawing-agent.com | 2D drawing/DXF to build123d; 8-angle + cross-section render, Gemini compares render to source drawing, up to 10 auto-iterations. No documented watertight/mass check. *Marketing copy only — no public source. Link removed 2026-12-06: the site refused connections from the CI link check* | Medium |
-| [CADSmith][cadsmith] | Academic. OCCT bbox/volume/solid-validity checks **plus** an independent VLM "judge" for holistic assessment | Medium-high conceptually |
-| [rawwerks/VibeCAD][vibecad] · [mfranzon/render][mfrender] · [mitsuhiko/agent-stuff][mitsuhiko] | build123d/OpenSCAD skills with render-to-PNG visual verification; mitsuhiko's mandates human visual confirmation. None check watertight/volume | Medium |
-| [EdwinjJ1/3d-print-skill][printskill] | manifold3d watertight/normals/volume/degenerate/size checks — **and no render step at all**. The mirror image of the skills above | Low-medium |
+| Project | What it does |
+|---|---|
+| [jdilla1277/agentcad][agentcad] | build123d/CadQuery CLI + MCP. OCCT validity + free-edge count, four-view PNG every run, human-only review viewer |
+| [flowful-ai/cad-skill][cadskill] | CadQuery skill; `--strict` fails on non-watertight via trimesh; 4-6 view PNG shown to the user before finalising |
+| drawing-agent.com | 2D drawing/DXF to build123d; 8-angle + cross-section render, Gemini compares render to source drawing, up to 10 auto-iterations. No documented watertight/mass check. *Marketing copy only — no public source. Link removed 2026-12-06: the site refused connections from the CI link check* |
+| [CADSmith][cadsmith] | Academic. OCCT bbox/volume/solid-validity checks **plus** an independent VLM "judge" for holistic assessment |
+| [rawwerks/VibeCAD][vibecad] · [mfranzon/render][mfrender] · [mitsuhiko/agent-stuff][mitsuhiko] | build123d/OpenSCAD skills with render-to-PNG visual verification; mitsuhiko's mandates human visual confirmation. None check watertight/volume |
+| [EdwinjJ1/3d-print-skill][printskill] | manifold3d watertight/normals/volume/degenerate/size checks — **and no render step at all**. The mirror image of the skills above |
 
 **Honest read, corrected 2026-07-25.** The differentiator is now **one thing, and it is
 thin**: the epistemic framing. Generate-render-self-correct is commodity — `cad-agent`,
@@ -63,7 +63,7 @@ redundant tool, not just a weaker one. That project positions itself estate-firs
 **Added by the 2026-09-10 technique sweep** (specialized/fine-tuned LLMs and autoregressive
 generation, verified live against arXiv/GitHub — see §3.0):
 
-| Project | What it does | Overlap with agentic-cax-gauge |
+| Project | What it does | Notes |
 |---|---|---|
 | [microsoft/CADFusion][cadfusion] | ICML 2025. LLaMA3 SFT alternating with a visual-feedback model; text→CAD (`.step`/`.stl`/`.obj` + point clouds). MIT, 90★ | Generation-side. Its visual-feedback loop is train-time, same shape as the CADCodeVerify/Query2CAD auto-loop pattern (§2) — a second data point |
 | [CAD-Judge][cadjudge] | SFT + KTO preference-optimized model for *grading/verifying* text-to-CAD output, not generating it | First verification-side specialized model, i.e. the same lane as independent checking. Code/weight availability unconfirmed from the abstract |

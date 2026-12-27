@@ -1,6 +1,6 @@
 ---
 title: Landscape — CAx evidence, related tools, backends and upstream notes
-purpose: Evidence and related tools for AI-driven CAx, split from agentic-cax-gauge plan 001
+purpose: Evidence on AI-driven CAx: VLM spatial judgment, mitigations, related tools, code-CAD backends and upstream text-to-CAD state
 created: 2026-07-20
 updated: 2026-12-27
 status: reference
@@ -321,18 +321,18 @@ landed in [`cad-benchmarking-landscape.md`](cad-benchmarking-landscape.md) §2. 
 
 ### 3.1 Backends
 
-| Tool | Fit | Why |
-|---|---|---|
-| **build123d** | Strong | Apache-2.0, headless, Pythonic; the standard in both repos that agentic-cax-gauge serves |
-| **OpenSCAD** | Good | Headless CLI export; the fallback in `so101` |
-| CadQuery | Possible | Apache-2.0, larger LLM training corpus than build123d — revisit if codegen quality disappoints |
-| FreeCAD Python API | Possible | `FreeCADCmd --console` headless; verbose, less training data |
-| pythonocc-core | Possible | Low-level OCCT escape hatch |
-| Onshape API | Possible | REST is tool-calling friendly; FeatureScript is niche/proprietary |
-| Blender bpy | Limited | Mesh/procedural, not parametric BREP — wrong domain for manufacturing CAD. Headless is not the blocker (checked 2026-11-11, §3.2) |
-| Rhino (rhino3dm / Compute) | Limited | No free headless path: Rhino 8 does not support Linux, Compute is billed per core-hour (checked 2026-11-11, §3.2) |
-| SolidPython | Limited | Transpiles to OpenSCAD; no advantage over using build123d directly |
-| Fusion 360 API | Limited | Desktop-app dependent; new Automation API is metered and thin on training data |
+| Tool | Why |
+|---|---|
+| **build123d** | Apache-2.0, headless, Pythonic; the standard in both repos that agentic-cax-gauge serves |
+| **OpenSCAD** | Headless CLI export; the fallback in `so101` |
+| CadQuery | Apache-2.0, larger LLM training corpus than build123d — revisit if codegen quality disappoints |
+| FreeCAD Python API | `FreeCADCmd --console` headless; verbose, less training data |
+| pythonocc-core | Low-level OCCT escape hatch |
+| Onshape API | REST is tool-calling friendly; FeatureScript is niche/proprietary |
+| Blender bpy | Mesh/procedural, not parametric BREP — wrong domain for manufacturing CAD. Headless is not the blocker (checked 2026-11-11, §3.2) |
+| Rhino (rhino3dm / Compute) | No free headless path: Rhino 8 does not support Linux, Compute is billed per core-hour (checked 2026-11-11, §3.2) |
+| SolidPython | Transpiles to OpenSCAD; no advantage over using build123d directly |
+| Fusion 360 API | Desktop-app dependent; new Automation API is metered and thin on training data |
 
 Sources: [CadQuery][cadquery], [build123d][build123d], [OpenSCAD][openscad],
 [FreeCAD][freecad], [pythonocc][pythonocc], [Onshape][onshape], [bpy][bpy],

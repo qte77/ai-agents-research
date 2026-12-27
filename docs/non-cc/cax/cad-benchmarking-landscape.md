@@ -1,6 +1,6 @@
 ---
 title: Benchmark practice — what the literature and RDI ask of a CAD benchmark
-purpose: Benchmark principles and CAD benchmarks, with the agentic-cax-gauge bench state; plan §5 BENCH-3, 2026-11-13
+purpose: Benchmark principles and published CAD benchmarks, with ArchLang's evaluation as the most developed one found
 created: 2026-11-13
 updated: 2026-12-27
 status: reference
@@ -108,7 +108,7 @@ Figures are the authors' own.
   requirements. An agent built on that same model does the grading, a model as judge; the authors report 99.35% and 93.67% accuracy against human labels on
   two test sets.
 
-**Reading:** CADAgentBench's design tasks show the concern behind plan §3.1 in practice:
+**Reading:** CADAgentBench's design tasks show in practice a concern raised in agentic-cax-gauge's plan (§3.1 there):
 agents tune a part to the checks they can see. CAE-Bench shows something related but
 different, solvers that carry over poorly to new inputs. Both fit the held-out brief set
 planned in agentic-cax-gauge (BENCH-3, item 6). `bench/run.sh` already leaves a brief's bounds out of the
@@ -149,7 +149,7 @@ tier has written requirements but a model reads them.
   agreement on fine detail (0.55). MUSE checked its judge on 20 cases. agentic-cax-gauge allows
   no model verdict either way (`.claude/rules/verification-honesty.md`).
 - **Related ideas:** CADEngBench perturbs a part's parameters and checks that it still
-  behaves, which is near the agentic-cax-gauge plan's regenerated-part case (§3). Hephaestus-CCX states
+  behaves, which is near the regenerated-part case in agentic-cax-gauge's plan. Hephaestus-CCX states
   requirements as typed pass or fail items, much like a brief's bounds.
 
 Parametric CAD Bench (Apache-2.0) is a possible external task
@@ -158,29 +158,8 @@ set for `bench/` (agentic-cax-gauge BENCH-3), beside CADGenBench.
 **Testing the checker itself.** cad-agent's checker must pass all 30 references and reject 61
 deliberately broken copies, each for the expected reason. Workflow-CAD's README describes the
 same for its graders: each altered reference must fail exactly the items it was altered to
-fail. The known-bad controls of agentic-cax-gauge (§3) do this on a smaller scale. Workflow-CAD's code is
+fail. Workflow-CAD's code is
 PolyForm Noncommercial and its benchmark data CC BY-NC 4.0, so neither allows commercial reuse.
-
-## 3. State of the agentic-cax-gauge benchmark (2026-11-14)
-
-- **Met:**
-  - bounds are declared in each brief before any run, and are two-sided
-  - no model judges; the human labels blind (`bench/blind.py`)
-  - a fresh scratch directory per run; pinned model; spend caps
-  - each artifact is checked directly
-  - control parts on all 18 bounded briefs, known-good parts for 3 of them
-    (`tests/test_bench_controls.py`)
-  - a fixed review rubric (`bench/rubric.md`)
-  - every band recomputed from its closed form (`tests/test_bench_bands.py`)
-  - per-run provenance (`bench/provenance.py`), from the next run on
-- **Open:** construct and task validity (every brief states its dimensions), no held-out
-  briefs, no second rater, no uncertainty reported, no datasheet. The 30 pilot runs have no
-  provenance, and it can't be backfilled.
-- **An independent review (Fable, 2026-11-13)** judged the benchmark the wrong priority while
-  no labels exist. It also argued that the agentic-cax-gauge plan's own target case is a part regenerated
-  against a stable contract (plan §3.1 ICP), not one-shot briefs. Its sharpest point: blind
-  labelling hides the design source, yet the real defects so far were found by reading it.
-  Hence the rubric's `unsure`.
 
 ## 4. ArchLang's evaluation, the most developed one found (read 2026-11-15)
 
