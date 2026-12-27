@@ -2,7 +2,7 @@
 title: Microsoft 365 Copilot Analysis — SharePoint Skills, Copilot Studio, Work IQ, Agent 365
 purpose: First-party fact-check and practitioner how-to for the Microsoft 365 Copilot ecosystem, from SharePoint Skills and Copilot Studio to Agent 365, Cowork and Researcher.
 created: 2026-10-21
-updated: 2026-12-23
+updated: 2026-12-27
 status: assess
 ---
 
@@ -469,6 +469,39 @@ customer content, while "Anthropic models with Data Retention (such as Fable 5.0
 default for all scenarios" [eudb-subprocessor]. Check the posture of the exact model in use, not
 "Claude" in general.
 
+### Microsoft 365 Copilot's own terms
+
+What Microsoft's documents say about Copilot itself, read 2026-12-27. This describes the documents and is
+not legal advice.
+
+- **Governing documents.** Microsoft's enterprise data protection page says organisational use of Microsoft
+  Copilot and Copilot Chat "is covered by the terms of the Microsoft Products and Services Data Protection
+  Addendum (DPA) and Microsoft Product Terms, with Microsoft acting as a data processor", and that "The use of
+  the term EDP isn't meant to limit the benefits offered under the DPA and Product Terms"
+  ([enterprise data protection][m365-edp], updated 2026-12-09). The Learn pages now say "Microsoft Copilot";
+  the Product Terms keep a section titled "Microsoft 365 Copilot and Microsoft 365 Copilot Chat"
+  ([Product Terms: Microsoft 365][pt-m365]).
+- **Training.** The privacy page says "Prompts, responses, and data accessed through Microsoft Graph aren't
+  used to train foundation LLMs, including those used by Microsoft Copilot" ([privacy][m365-priv], updated
+  2026-12-09). The contract text, in the universal license terms of the Product Terms, says Microsoft
+  Generative AI Services "will not use Customer Data to train any generative AI foundation model, except
+  pursuant to Customer’s documented instructions" ([universal license terms][pt-universal]). Web search
+  queries are a separate case: the same terms say the DPA does not apply to Bing used as a connected service.
+- **Customer Copyright Commitment.** The universal license terms extend Microsoft's duty to defend against
+  third-party intellectual property claims to the Output Content of a "Covered Product", on five conditions:
+  the customer did not disable or evade the product's safety systems, did not knowingly use the output in an
+  infringing way, had the rights to its input, the claim is not a trademark claim, and, for products with
+  configurable safety systems, the published required mitigations were in place
+  ([universal license terms][pt-universal]). The glossary defines a Covered Product as "any Azure OpenAI
+  model in Microsoft Foundry Models or any Copilot (excluding free Previews)" that is paid for through
+  volume licensing or used with a paid Online Service subscription ([glossary][pt-glossary]). The
+  mitigations page names Microsoft Copilot Studio and GitHub Copilot as the only configurable services and
+  does not name Microsoft 365 Copilot ([required mitigations][ccc-mitigations]; its metadata says updated
+  2026-07-13, while its text mentions 2026-12-21).
+- **Not checked.** None of the Product Terms pages read show an effective date. Customer volume licensing
+  agreements were not read. Whether the commitment covers output from the Claude models in postures 2 and 3
+  above was not researched.
+
 ### Encryption: Customer Key vs. Double Key Encryption
 
 Microsoft documents two encryption mechanisms with opposite effects on Copilot access, worth
@@ -869,6 +902,7 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Microsoft 365 Copilot — Flex routing][flex-routing] | Default-on cutover date, older-tenant guidance, Multi-Geo scope |
 | [Claude in Microsoft Foundry][claude-foundry] | Deployment types, absence of an EU-region type |
 | [Claude in Microsoft Foundry — Data, privacy, and security][claude-foundry-privacy] | Processor role, hosting-option processing-location split |
+| [Enterprise data protection][m365-edp], [Microsoft Copilot privacy][m365-priv], Product Terms: [universal license terms][pt-universal], [glossary][pt-glossary], [Microsoft 365][pt-m365]; [Customer Copyright Commitment required mitigations][ccc-mitigations] | Copilot's governing documents, training commitment, Customer Copyright Commitment and Covered Product definition (read 2026-12-27) |
 | [Microsoft Foundry — Publish an agent to Copilot][foundry-publish-copilot] | Residency-boundary shift on publish |
 | [Microsoft Foundry — Workflows (preview)][foundry-workflow] | December 2026 retirement, YAML continuity, JSON Schema output format per agent step |
 | [Microsoft Agent Framework — Structured outputs][agent-framework-structured-outputs] | Refutes a "no structured output support" claim |
@@ -971,6 +1005,12 @@ re-checked even when Microsoft leaves the page unchanged.
 [claude-foundry]: https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry
 [code-mcp]: https://code.claude.com/docs/en/mcp
 [claude-foundry-privacy]: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/claude-models/data-privacy
+[m365-edp]: https://learn.microsoft.com/en-us/copilot/plan/enterprise-data-protection
+[m365-priv]: https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy
+[pt-universal]: https://www.microsoft.com/licensing/terms/product/ForOnlineServices/all
+[pt-glossary]: https://www.microsoft.com/licensing/terms/product/Glossary/all
+[pt-m365]: https://www.microsoft.com/licensing/terms/product/Microsoft365/all
+[ccc-mitigations]: https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/customer-copyright-commitment
 [foundry-publish-copilot]: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot
 [foundry-workflow]: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow
 [agent-framework-structured-outputs]: https://learn.microsoft.com/en-us/agent-framework/agents/structured-outputs
