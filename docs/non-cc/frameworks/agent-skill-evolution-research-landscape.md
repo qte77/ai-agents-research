@@ -302,7 +302,10 @@ cases where the agent fails to produce a correct skill, and hallucinated tasks a
 
 Why it matters here: it is an early design that keeps skills as code in a library (our reading), and later skill
 papers in this document cite it, among them [CASD](#casd--coding-agent-skill-distillation-added-2026-12-03) and
-[AIP](#aip--skills-as-typed-execution-graphs-added-2026-12-22). `subject: skills`
+[AIP](#aip--skills-as-typed-execution-graphs-added-2026-12-22). The closest memory design is
+[Memory as Program (MemAP)](agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure), which also
+makes experience executable but the other way round: Voyager grows a library of model-written programs, while MemAP
+keeps its programs fixed and updates the records and thresholds they run over (our reading). `subject: skills`
 
 Background entry, not rubric-scored: the reference repo has 7,398 stars but no commit on `main` since 2023-07-27. The name is
 unrelated to [OpenAI's Voyager partner program](../coding-agents/codex-cli-analysis.md#authentication-and-access),

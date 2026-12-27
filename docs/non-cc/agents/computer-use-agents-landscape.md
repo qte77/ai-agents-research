@@ -367,6 +367,20 @@ strongly as for screen agents. Vendor BIM servers (Archicad, Allplan, Vectorwork
 - **Evidence of the risk:** screen-borne injection is catalogued with benchmarks in the
   [agentic AI vulnerability landscape][vuln-landscape] (VPI-Bench, WASP); not repeated here.
 
+### Doublespeed: social accounts run by agents on real phones (read 2026-12-27)
+
+[Doublespeed][doublespeed-home] sells TikTok and Instagram automation on real US phones; its homepage also names Facebook. Its [docs][doublespeed-docs] say it "runs social accounts on real phones in the US and posts the content you give it": each account has a slot on a physical phone ("not a simulator or an emulator"), warms for 7 days, then posts, and "The phone does the scrolling, liking, following and posting." An account costs $150 a month (read 2026-12-27). The homepage says "Accounts scroll, swipe, comment, warm up, and engage like real users." and "AI does the heavy lifting, humans add the final 5% that makes platforms trust it's real."
+
+- **Agent interface:** a Model Context Protocol (MCP) server at `https://doublespeed.ai/api/mcp` with account sign-in and no API key; tool groups include trend research, media generation and posting, limited to 20 paid and 30 write calls per user per minute ([setup][doublespeed-mcp], [tools][doublespeed-mcp-tools]).
+- **Terms** ([last updated December 18, 2026][doublespeed-tos]): section 1(e) bars using the services for material that "constitutes spam, coordinated inauthentic behavior, artificial engagement, engagement farming, vote manipulation, or the purchase or sale of accounts, followers, likes, or engagement". Section 1(f) makes the customer "solely responsible for determining and satisfying all applicable disclosure, labeling, and transparency obligations", naming the US Federal Trade Commission (FTC) rules, platform labels and Article 50 of the EU AI Act among others.
+- **TikTok's rule** ([Integrity and Authenticity][tiktok-integrity], effective September 24, 2026): "We strictly prohibit automation tools, scripts, or other tricks designed to bypass our systems."
+- **Press reports** (their claims, not checked by us):
+  - 404 Media, [2025-10-24][doublespeed-404-launch]: described the pitch as an astroturfing bot service.
+  - 404 Media, [2025-12-17][doublespeed-404-hack]: a hacker gained control of a 1,100-phone farm; accounts promoted products "often without the required disclosure that these are advertisements".
+  - Observer, [2026-01-04][doublespeed-observer]: Andreessen Horowitz (a16z) invested $1m in October, per the piece; users pay up to $7,500 a month.
+  - 404 Media, [2026-04-13][doublespeed-404-hack2]: a hacker compromised a backend system, "at least the second time".
+  - Inc., [2026-07-02][doublespeed-inc]: the phones run from a house in Los Angeles.
+
 ## Paper leads
 
 | arXiv | Outcome |
@@ -432,6 +446,9 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [OSWorld-Science][osworld-science], [cua-speedrun][cua-speedrun], [Safe Autonomy][sacua], [VeriCUA][vericua] | 2026 paper leads |
 | [trycua/cua][cua] and `libs/cua-bench-s1` README | Repo facts, CUA-S1 description, closed-set benchmark design, author-run results table, read 2026-12-03 |
 | Agent desktops across clouds: AWS [WorkSpaces for AI agents GA][aws-ws-ga], [Linux and Windows 11][aws-ws-linux], [FAQ][aws-ws-faq], [AgentCore Browser][aws-agentcore-browser], [Nova Act GA][aws-nova-act] and [product page][aws-nova-act-page], [Nova pricing][aws-nova-pricing]; Google Cloud [Computer Use sandbox][gcp-cu-sandbox], [Agent Compute Engine][gcp-ace], [Cloud Workstations][gcp-workstations]; Hetzner [home][hetzner-home], [Cloud][hetzner-cloud], [Inference API][hetzner-inference-api], [docs][hetzner-docs] | Products, status, billing and isolation wording (read 2026-12-24) |
+| [Doublespeed home][doublespeed-home] · [docs][doublespeed-docs] · [MCP setup][doublespeed-mcp] · [MCP tools][doublespeed-mcp-tools] · [terms][doublespeed-tos] | Product, $150 a month per account, MCP endpoint and rate limits, terms 1(e) and 1(f) (read 2026-12-27) |
+| [TikTok Integrity and Authenticity][tiktok-integrity] | Rule against automation tools, effective September 24, 2026 (read 2026-12-27) |
+| 404 Media ([2025-10-24][doublespeed-404-launch], [2025-12-17][doublespeed-404-hack], [2026-04-13][doublespeed-404-hack2]) · [Observer][doublespeed-observer] · [Inc.][doublespeed-inc] | Press reports on Doublespeed; secondary, their claims (read 2026-12-27) |
 
 [claude-cu]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 [claude-release-notes]: https://support.claude.com/en/articles/12138966-release-notes
@@ -520,3 +537,14 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 [hetzner-cloud]: https://www.hetzner.com/cloud/
 [hetzner-inference-api]: https://www.hetzner.com/ai/inference-api/
 [hetzner-docs]: https://docs.hetzner.com/
+[doublespeed-home]: https://doublespeed.ai/
+[doublespeed-docs]: https://doublespeed.ai/docs
+[doublespeed-mcp]: https://docs.doublespeed.ai/mcp
+[doublespeed-mcp-tools]: https://docs.doublespeed.ai/mcp/tools
+[doublespeed-tos]: https://doublespeed.ai/tos
+[tiktok-integrity]: https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity
+[doublespeed-404-launch]: https://www.404media.co/a16z-backed-startup-sells-thousands-of-synthetic-influencers-to-manipulate-social-media-as-a-service/
+[doublespeed-404-hack]: https://www.404media.co/hack-reveals-the-a16z-backed-phone-farm-flooding-tiktok-with-ai-influencers/
+[doublespeed-observer]: https://observer.co.uk/news/business/article/1m-boost-for-bot-farm-shows-how-ai-startups-are-outpacing-regulators
+[doublespeed-404-hack2]: https://www.404media.co/hacker-compromises-a16z-backed-phone-farm-tries-to-post-memes-calling-a16z-the-antichrist
+[doublespeed-inc]: https://www.inc.com/jelinda-montes/never-pay-a-human-again-the-ai-bot-farm-that-wants-to-replace-creators-and-influencers/91368234
