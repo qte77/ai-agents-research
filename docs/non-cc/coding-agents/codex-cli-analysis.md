@@ -80,6 +80,8 @@ Codex detects the folder context automatically: version-controlled projects get 
 
 Codex CLI authenticates via ChatGPT account sign-in (Plus, Pro, Business, Edu, Enterprise plans) or via API key. Access dates back to the initial open-source release; the current access model was confirmed 2026-06-16 on [learn.chatgpt.com/docs][dev-codex].
 
+**OpenAI Voyager partner program (read 2026-12-27):** OpenAI's [Voyager page][openai-voyager] announces a program that gives companies and research organizations access to emerging capabilities and joint work with OpenAI, starting with a small group of them. The first model offered through it is GPT-Ada; the page says "Customers will be able to use it in Codex, through the OpenAI API, and through partner platforms", so this is stated as future, not shipped, and the page as read states no date or price for it. The model has its own [system card addendum][gpt-ada-card], published 2026-12-21. The page also links [openai/jillclimb][jillclimb], a JavaScript engine that it says GPT-Ada agents built in two days (Apache-2.0 per its LICENSE file, 927 stars, `gh api`, read 2026-12-27); under its pass-rate chart it notes that the final result includes work with several models. The program is not related, on the pages read, to the [Voyager Minecraft agent paper](../frameworks/agent-skill-evolution-research-landscape.md#voyager--a-skill-library-of-executable-code-2023-added-2026-12-27).
+
 ## Providers
 
 Checked 2026-11-23 against the vendor's [config reference][codex-config-ref] and [advanced configuration][codex-config-adv] (both now served from `learn.chatgpt.com`; the reference page was read for its first 100,000 of 166,138 characters plus a targeted second pass).
@@ -134,8 +136,12 @@ A `Stop` hook can return `"decision": "block"` to force another turn ([hooks][go
 | [Codex config reference][codex-config-ref] | `model_provider` / `model_providers` keys, built-in `amazon-bedrock` and `gcp` provider keys (2026-11-23) |
 | [Codex config source at `rust-v0.180.0`][codex-cfg-src] | Web search modes and how the mode is chosen (read 2026-12-27) |
 | [Codex advanced configuration][codex-config-adv] | Custom provider, Azure and Ollama examples (2026-11-23) |
+| [Introducing OpenAI Voyager][openai-voyager] · [GPT-Ada system card addendum][gpt-ada-card] · [openai/jillclimb][jillclimb] | Partner program, first model and where it will be usable; card date; repo licence and stars (2026-12-27) |
 
 [gh-codex]: https://github.com/openai/codex
+[openai-voyager]: https://openai.com/index/voyager/
+[gpt-ada-card]: https://deploymentsafety.openai.com/gpt-ada
+[jillclimb]: https://github.com/openai/jillclimb
 [codex-cfg-src]: https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs
 [dev-codex]: https://learn.chatgpt.com/docs
 [approvals]: https://learn.chatgpt.com/docs/agent-approvals-security
