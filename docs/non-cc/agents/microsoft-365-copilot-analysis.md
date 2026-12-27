@@ -455,8 +455,8 @@ assessment should confirm the path actually in use per workload before relying o
    2026-12-23) names Claude Fable 5, Claude Mythos 5 and Opus 5.6 as examples of these Data Retention
    models, which it groups as "Covered Models" (formerly Fable-class models), for internal use only. For
    "certain organizations" it says Fable models and Opus 5.6 run with Anthropic as a subprocessor under the
-   Microsoft Product Terms and DPA (posture 2) with no further opt-in; organisations not eligible for that
-   reach them only through this opt-in [eudb-subprocessor]. The page does not itself name which of
+   Microsoft Product Terms and DPA (posture 2), with no opt-in beyond the Anthropic subprocessor setting;
+   organisations not eligible for that can opt in to them through this setting [eudb-subprocessor]. The page does not itself name which of
    Anthropic's own terms then governs this variant. Copilot Cowork's own what's-new log gives a
    concrete, dated instance of this variant in practice: the preview "Claude Fable 5" model is "off
    by default; an admin turns it on in the Microsoft 365 admin center under Copilot settings," and
@@ -467,11 +467,12 @@ assessment should confirm the path actually in use per workload before relying o
 A direct Anthropic API relationship — outside this Microsoft-integrated family entirely — is a
 fourth, separate path with its own terms and is not covered by any of the three above.
 
-**Which posture applies is per model, not per vendor.** The same page says "for certain
-organizations, Fable 5.1 is available with Anthropic acting as a subprocessor", with no retention of
-customer content, while "Anthropic models with Data Retention (such as Fable 5.0)" are "off by
-default for all scenarios" [eudb-subprocessor]. Check the posture of the exact model in use, not
-"Claude" in general.
+**Which posture applies is per model and per organisation, not per vendor.** The same page says "for
+certain organizations, Fable models and Opus 5.6 are available with Anthropic acting as a subprocessor",
+where "Anthropic doesn't retain customer content (including prompts and responses)", while "Anthropic
+models with Data Retention" are "off by default for all scenarios" [eudb-subprocessor]. The same model can
+therefore sit in posture 2 or 3 depending on the organisation's eligibility. Check the posture of the exact
+model in use, not "Claude" in general.
 
 ### Microsoft 365 Copilot's own terms
 
@@ -909,7 +910,7 @@ re-checked even when Microsoft leaves the page unchanged.
 | [Microsoft 365 Copilot — Package Management API overview][package-api] | GA-shaped reads vs. preview writes, licence requirement |
 | [Microsoft Graph — agentRegistry (beta) resource][agent-registry-beta] | Legacy API replacement notice |
 | [Microsoft Graph — UTCM/TCM authentication setup][utcm-setup] | Public preview, service-principal (app-only) authentication |
-| [Claude models from Anthropic in Microsoft Online Services][eudb-subprocessor] (page revised 2026-11-04, re-read 2026-11-12; dated 2026-11-20 on 2026-11-23; dated 2026-12-11, re-read 2026-12-14) | EU Data Boundary coverage for Opus 5.5 and Sonnet 5.5 since 2026-12-09 and the within-EU model setting, subprocessor/Data-Retention postures, commercial-cloud default on, government clouds, retention periods |
+| [Claude models from Anthropic in Microsoft Online Services][eudb-subprocessor] (page revised 2026-11-04, re-read 2026-11-12; dated 2026-11-20 on 2026-11-23; dated 2026-12-11, re-read 2026-12-14; dated 2026-12-23, read 2026-12-27) | EU Data Boundary coverage for Opus 5.5 and Sonnet 5.5 since 2026-12-09 and the within-EU model setting, subprocessor/Data-Retention postures, commercial-cloud default on, government clouds, retention periods |
 | [The "All users for Microsoft 365 apps only" option for Claude models is now retired][eudb-apps-setting] (page dated 2026-11-20, read 2026-11-23; retitled and dated 2026-12-11, read 2026-12-14) | The 2026-12-09 retirement of the apps-only option (options, what no selection becomes) |
 | [Microsoft Copilot blog — Bringing Claude models in Microsoft Copilot into the EU Data Boundary (2026-11-05)][eudb-euboundary-blog] | The end-of-2026 announcement that preceded the 2026-12-09 change |
 | [Microsoft 365 Copilot — Flex routing][flex-routing] | Default-on cutover date, older-tenant guidance, Multi-Geo scope |
