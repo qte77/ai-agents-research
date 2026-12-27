@@ -34,19 +34,19 @@ Both Firecrawl and Playwright are available in **two forms**. The underlying MCP
 - Same backend as Claude.ai web search ([source][cc-plugins-docs])
 - Supports `allowed_domains` and `blocked_domains` filtering
 - Returns only titles and URLs — no page body content ([source][cc-webfetch-docs])
-- **US-only** availability per an older tool description ([source][cc-system-prompts]); the [tools reference][cc-tools-reference] states no region limit, only that WebSearch is not available on Amazon Bedrock (read 2026-12-27)
+- **US-only** per the tool's own description, which still says so (observed in a Claude Code session, 2026-12-27; also [source][cc-system-prompts]); the tools reference states no region limit; its availability note says WebSearch is not available on Amazon Bedrock and works on Google Cloud's Agent Platform with Opus 4, Sonnet 4, Haiku 4.5 and later models ([tools reference][cc-tools-reference], read 2026-12-27)
 - No additional cost beyond standard token pricing ([source][webfetch-api-docs])
 
 ### WebFetch
 
-**CC wrapper vs API tool**: CC's built-in WebFetch accepts a URL + question prompt and returns an answer, not the page: for most pages a separate model call reads the page and answers the question. Which model does that is covered in [The `web-fetch` subagent][cc-tools-inventory-wfs]. The API-level `web_fetch_20250910` tool (API behaviour, not Claude Code's) returns **full document content** (text or base64 PDF) with optional citations ([source][webfetch-api-docs]).
+**CC wrapper vs API tool**: CC's built-in WebFetch accepts a URL + question prompt and returns an answer, not the page: for most pages a separate model call reads the page and answers the question. With the `web-fetch` subagent, that is the subagent's model ([The `web-fetch` subagent][cc-tools-inventory-wfs]); without it, the model Claude Code uses for background tasks reads the page ([tools reference][cc-tools-reference], read 2026-12-27). The API-level `web_fetch_20250910` tool (API behaviour, not Claude Code's) returns **full document content** (text or base64 PDF) with optional citations ([source][webfetch-api-docs]).
 
-- **Architecture**: HTTP fetch → HTML-to-markdown conversion → LLM summarization ([source][cc-system-prompts]). Specific HTML-to-markdown library not disclosed; community reimplementations use Mozilla Readability + Turndown or html2text ([source][openclaude-gh])
+- **Architecture**: HTTP fetch → HTML-to-markdown conversion → a separate model answers the question for most pages ([source][cc-system-prompts]; [tools reference][cc-tools-reference]). Specific HTML-to-markdown library not disclosed; community reimplementations use Mozilla Readability + Turndown or html2text ([source][openclaude-gh])
 - **Security**: Claude cannot dynamically construct URLs — can only fetch URLs from user messages or prior search/fetch results ([source][webfetch-api-docs])
 - **Cache**: 15-minute self-cleaning cache ([source][cc-system-prompts]); the tools reference documents the 15 minutes, settable with `CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS`, and a download that fails after five minutes, settable with `CLAUDE_CODE_WEBFETCH_DEADLINE_MS` ([tools reference][cc-tools-reference], read 2026-12-27)
-- **Size limit**: `maxContentLength: 10485760` (10MB) per an issue report ([source][webfetch-pdf-issue]). The tools reference says WebFetch reads the first 100,000 (the unit is not stated), the `web-fetch` subagent reads pages of up to about 48,000 characters in full, and from v2.1.290 Claude can fetch the next part of a long page ([tools reference][cc-tools-reference], read 2026-12-27)
+- **Size limit**: `maxContentLength: 10485760` (10MB) per an issue report ([source][webfetch-pdf-issue]). The tools reference says WebFetch reads the first 100,000 characters when Claude calls it and the `web-fetch` subagent reads pages of up to about 48,000 characters in full; from v2.1.290 WebFetch says how much was unread and takes an `offset` to read on ([tools reference][cc-tools-reference], [changelog][cc-changelog], read 2026-12-27)
 - **HTTPS**: Automatic HTTP → HTTPS upgrade ([source][cc-system-prompts])
-- **PDF fetching**: API tool returns base64-encoded PDF data with automatic text extraction ([source][webfetch-api-docs]). **CC's wrapper had a reported bug**: it returned raw binary for PDFs, causing model hallucination from binary fragments ([source][webfetch-pdf-issue]). The issue was closed as not planned on 2026-04-04; the tools reference does not say how WebFetch handles a PDF today (read 2026-12-27). Workaround: `curl` + `pdftotext` + `Read`
+- **PDF fetching**: API tool returns base64-encoded PDF data with automatic text extraction ([source][webfetch-api-docs]). **CC's wrapper had a reported bug**: it returned raw binary for PDFs, causing model hallucination from binary fragments ([source][webfetch-pdf-issue]). The issue was closed as not planned on 2026-04-04. The tools reference does not describe WebFetch's PDF handling; the changelog records that WebFetch saves binary responses to disk (v2.1.69) and a fix for PDF text past 100,000 characters in Cowork cloud sessions (v2.1.314) ([changelog][cc-changelog], read 2026-12-27). Workaround: `curl` + `pdftotext` + `Read`
 - **Dynamic filtering** (`web_fetch_20260209`; the latest version is `web_fetch_20260318`, which adds `response_inclusion`, and `web_fetch_20260309` adds cache bypass): Claude can write and execute code to filter fetched content before it enters context, reducing token consumption. Requires code execution tool. Available with Claude 4.6 and later models and Claude Mythos Preview; Microsoft Foundry deployments on Azure support only `web_fetch_20250910` (checked 2026-11-26) ([source][webfetch-api-docs])
 - **No additional cost** beyond standard token pricing ([source][webfetch-api-docs]). Typical token usage: avg web page ~2,500 tokens, large doc ~25K, PDF ~125K ([source][webfetch-api-docs])
 
@@ -69,8 +69,8 @@ The built-in Read tool handles local PDFs and images natively:
 | No batch operations | One URL at a time |
 | Two-step workflow | Must search, then fetch each result separately |
 | Protected sites blocked | Anti-bot measures and CAPTCHAs block requests |
-| PDF via WebFetch in CC | Reported to return raw binary; issue closed as not planned, current behaviour undocumented ([#23694][webfetch-pdf-issue]) |
-| WebSearch region | US-only per an older tool description; the tools reference states only that it is not available on Amazon Bedrock (read 2026-12-27) |
+| PDF via WebFetch in CC | Reported to return raw binary; issue closed as not planned; PDF handling is not described in the tools reference ([#23694][webfetch-pdf-issue]) |
+| WebSearch region | US-only per the tool's own description (observed 2026-12-27); the tools reference states no region limit |
 
 ### Native web stack as a pair — and its constraint floor
 
@@ -78,13 +78,13 @@ WebSearch and WebFetch are a **pair**: WebSearch *discovers* (result blocks — 
 
 | Constraint (beyond the Limitations table above) | Detail | Source |
 |---|---|---|
-| No request-header control | Inputs are only `url` + `prompt` — no custom `User-Agent`, `Referer`, or `Accept`, so header/UA-gated blocks can't be coaxed past | [tools reference][cc-tools-reference] |
+| No request-header control | Inputs are a URL and a question, plus an `offset` from v2.1.290 ([changelog][cc-changelog]) — no custom `User-Agent`, `Referer`, or `Accept`, so header/UA-gated blocks can't be coaxed past | [tools reference][cc-tools-reference] |
 | No anti-bot bypass | Bot-protected sites return `403`; with no header control (and TLS/JA3 fingerprinting in play) there is no way around it | observed; [tools inventory][cc-tools-inventory] |
 | Auth/private URLs fail | Errors on authenticated/private URLs — use an authenticated tool (e.g. `gh`) instead | [tools reference][cc-tools-reference] |
 | Cross-host redirects not followed | A redirect that changes the host by more than adding or dropping `www.` returns the new URL and no content | [tools reference][cc-tools-reference] |
 | HTTP → HTTPS upgrade | Plain-HTTP URLs are auto-upgraded before fetch | [system prompt][cc-system-prompts] |
 
-WebSearch adds two of its own: no location control (the API `web_search` tool exposes a `user_location` parameter; the Claude Code built-in does not; an older tool description calls it US-only, which the tools reference does not state), and **domain filtering as the only operator** (`allowed_domains` / `blocked_domains`; no other query operators beyond the search string). The API parameters are per the [web search tool][websearch-api-docs] docs.
+WebSearch adds two of its own: no location control (the API `web_search` tool exposes a `user_location` parameter; the Claude Code built-in does not; the tool's own description calls it US-only, which the tools reference does not state), and **domain filtering as the only operator** (`allowed_domains` / `blocked_domains`; no other query operators beyond the search string). The API parameters are per the [web search tool][websearch-api-docs] docs.
 
 ## Firecrawl MCP Server
 
@@ -375,7 +375,7 @@ For event scraping across multiple sites:
 | **Privacy** | Content → Anthropic | Content → Firecrawl + Anthropic | Content → Anthropic |
 | **Self-QA (localhost)** | No (refuses `localhost` and hostnames without a dot) | No (cloud can't reach localhost) | Yes (local browser) |
 | **Test code generation** | No | No | Yes (--codegen) |
-| **Token efficiency** | Low (LLM-summarized) | Medium (clean markdown) | Good (accessibility tree) |
+| **Token efficiency** | Low (a model reads most pages) | Medium (clean markdown) | Good (accessibility tree) |
 
 ## Decision Framework
 
@@ -495,6 +495,7 @@ For the Python-library landscape behind web crawling and source connectors (poly
 - [WebFetch API Docs][webfetch-api-docs]
 - [Web Search API Docs][websearch-api-docs]
 - [CC Tools Reference][cc-tools-reference]
+- [CC Changelog][cc-changelog]
 - [CC Common Workflows — Images][cc-common-workflows]
 - [WebFetch PDF issue #23694][webfetch-pdf-issue]
 
@@ -542,6 +543,7 @@ For the Python-library landscape behind web crawling and source connectors (poly
 [cc-tools-reference]: https://code.claude.com/docs/en/tools-reference
 [websearch-api-docs]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
 [cc-tools-inventory]: ../configuration/CC-tools-inventory.md
+[cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 [cc-tools-inventory-wfs]: ../configuration/CC-tools-inventory.md#the-web-fetch-subagent-read-2026-12-26
 [firecrawl-claude-connector]: https://claude.com/connectors/firecrawl
 [firecrawl-claude-integration]: https://www.firecrawl.dev/integrations/claude

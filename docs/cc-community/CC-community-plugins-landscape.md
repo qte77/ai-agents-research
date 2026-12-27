@@ -112,7 +112,7 @@ The [RealtimeTTS][realtimetts] library provides sentence-boundary detection with
 
 ## STT / Voice Input (Community Alternatives)
 
-CC has native voice dictation via `/voice`, hold-to-talk by default or tap to start and stop — cloud-only, requires Claude.ai account, 20 languages, coding-tuned transcription. See [official voice dictation docs][voice-docs] for details. The community projects below address gaps: local/offline STT, continuous listening, and wake-word activation.
+CC has native voice dictation via `/voice`, hold-to-talk by default or tap to start and tap again to finish — cloud-only, requires Claude.ai account, 20 languages, coding-tuned transcription. See [official voice dictation docs][voice-docs] for details. The community projects below address gaps: local/offline STT, continuous listening, and wake-word activation.
 
 ### Local STT Engines
 
