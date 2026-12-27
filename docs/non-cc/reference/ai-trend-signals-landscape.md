@@ -2,7 +2,7 @@
 title: AI Trend Signals Landscape
 purpose: "AI trend signals: prediction markets, investor requests, arXiv counts, GitHub Trending, GH Archive, a publisher feed trial and agent hackathons; what each measures, how to read them, a dated snapshot."
 created: 2026-12-06
-updated: 2026-12-26
+updated: 2026-12-27
 status: assess
 ---
 
@@ -40,7 +40,7 @@ those leaderboards work, see
 [evaluation-data-resources-landscape.md § 2. Benchmarks](../../sdlc-lcm/evaluation-data-resources-landscape.md#2-benchmarks).
 
 **Series families the weekly watch reads.** Titles and settlement sources as the API's series records give
-them (read 2026-12-15); a selection, not the full list:
+them (read 2026-12-15; the capability-score, Arena-score, math-rank, market-share and app-download rows read 2026-12-27); a selection, not the full list:
 
 | Family | Series | Settles on |
 |---|---|---|
@@ -53,13 +53,19 @@ them (read 2026-12-15); a selection, not the full list:
 | Spend share | `KXANTHVSPEND`, `KXOPENVSPEND`, `KXGOOGVSPEND` | Vercel AI Gateway leaderboards |
 | Request share | `KXANTHVREQ`, `KXOPENVREQ`, `KXGOOGVREQ` | Vercel AI Gateway leaderboards |
 | Token volume | `KXTOKENUSEM` ("token usage in month") | OpenRouter model rankings |
+| Capability score | `KXAASCORE` ("Artificial Analysis intelligence score"), `KXEPOCHLEVEL` ("Highest Epoch AI capability score"), `KXMETRHORIZON` ("AI task-completion time horizon") | Artificial Analysis, Epoch AI and METR respectively |
+| Arena score | `KXARENASCORE` ("AI Arena Score"), `KXLLMH2H` ("AI model head-to-head") | Arena text leaderboard, style control removed |
+| Math model rank | `KXMATHAI` ("Top Math AI") | Arena text leaderboard, math category |
+| Market share | `KXANTHSHARE`, `KXOPENSHARE`, `KXGOOGSHARE`, `KXDEEPSHARE` | OpenRouter AI market share |
+| Market share | `KXOPENSOURCESHAREOR` ("Open-weight AI market share (OpenRouter)") | OpenRouter open and closed split |
+| App downloads | `KXCLAUDEAPP`, `KXGPTAPP`, `KXGEMINIAPP`, `KXGROKAPP` | Carbon Arc |
 
 Three cautions when reading them:
 
 - **Similar titles are different contracts.** "AI Coding" and "Best AI coding model" settle on different
   leaderboards, so their prices don't compare.
-- **The share series measure one gateway's traffic**, Vercel's, and only among the top labs; they say nothing
-  about the market as a whole.
+- **Each share series measures one gateway's traffic**: Vercel's for the spend and request series (top labs
+  only) and OpenRouter's for the market-share series. None says anything about the market as a whole.
 - **A last price of 0 probably means no trade yet.** In the market records sampled on 2026-12-15
   (`KXAIPARETO` and the first 40 of `KXBESTLLM`), a last price of 0 came with zero volume; the API reference
   defines the field only as the last traded price and doesn't say what an untraded market shows. So the
@@ -299,7 +305,7 @@ than one, and n8n was also a tooling partner of the event. This is one Berlin ev
 |---|---|---|
 | [Kalshi help centre][kalshi-help] | Venue (first-party) | 2026-12-06 |
 | [Kalshi API: market-data quick start][kalshi-quickstart], [series list reference][kalshi-api-series] | Venue documentation | 2026-12-06 |
-| [Kalshi API: get series][kalshi-api-one], [get markets][kalshi-api-markets], and the records of the series named above | Venue documentation and data | 2026-12-15 |
+| [Kalshi API: get series][kalshi-api-one], [get markets][kalshi-api-markets], and the records of the series named above | Venue documentation and data | 2026-12-15; rows added 2026-12-27 |
 | [EVDESK home][evdesk], [markets][evdesk-markets], [science and technology markets][evdesk-scitech] | Third-party front end for Kalshi | 2026-12-06 |
 | [Polymarket documentation][polymarket-docs] | Venue documentation | 2026-12-06 |
 | [Manifold AI topic][manifold-ai] | Venue | 2026-12-06 |
