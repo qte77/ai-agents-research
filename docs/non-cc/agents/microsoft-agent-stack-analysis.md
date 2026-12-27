@@ -711,6 +711,30 @@ tenant administration. Business Central's server is in
   read-only while Learn now lists Entra writes, and listed Dataverse only as `Local`, while Learn
   documents both the remote URL and the local proxy [ms-mcp-catalog] [dataverse-mcp-clients].
 
+### Process mining and its MCP server (read 2026-12-27)
+
+Power Automate's process mining builds process maps and metrics from an event log, which needs a
+case ID, an activity name and a timestamp for each event [pm-data]. Task mining is its desktop
+counterpart: it analyses recordings of what people do on their desktops [task-mining].
+
+- **Data in:** Power Query connectors, with a pointer to the general Power Query connector list. The
+  pages walk through Text/CSV, which needs OneDrive for Business, and Dataverse through OData
+  [pm-data]. Incremental refresh is documented from Azure Data Lake Storage Gen2 and Fabric OneLake
+  [pm-refresh].
+- **Copilot:** in Microsoft's words, Copilot "can support ingestion only in a process created through
+  Azure Data Lake as a source", and analysis only in the Process Mining desktop application
+  [pm-copilot-faq].
+- **MCP server:** "Process Mining MCP", added to a Copilot Studio agent through the Process Mining
+  connector. Its tools cover case-based and object-centric processes, and saving a change (a view,
+  a dashboard tab and the like) needs the user's explicit confirmation. Prerequisites include an
+  active Process Mining license and "Copilot Studio licensing that covers the Premium Process Mining
+  connector" [pm-mcp-agent] [pm-mcp-ref]. Neither page gives it a preview or GA label, and it isn't
+  among the catalog's 33 servers (above).
+- **Licences:** a 90-day trial. The per-user Power Automate Premium licence includes task mining and
+  adds 50 MB of process mining capacity to a tenant pool of up to 100 GB. Beyond that, the
+  tenant-wide Process Mining add-on adds 100 GB of capacity, 2 GB of Dataverse database and 1 TB of
+  Dataverse file capacity. The page links to pricing instead of stating prices [pm-licensing].
+
 ## Licences (2026-11-18)
 
 What a tenant needs, from Microsoft's pages as of 2026-11-18. Microsoft's licence pages call the
@@ -806,6 +830,9 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Dataverse MCP server][dataverse-mcp], [FAQ][dataverse-mcp-faq], [configure][dataverse-mcp-config], [other clients][dataverse-mcp-clients] | Remote URL, local proxy, clients, GA and preview endpoints, default client, billing (read 2026-12-27) |
 | [Microsoft MCP Server for IT Admins][graph-mcp-admins] | Rename and deprecated endpoint, scope, permissions, cost, limits (read 2026-12-27) |
 | [microsoft/mcp catalog][ms-mcp-catalog] | Licence, stars, catalog entries and labels (read 2026-12-27) |
+| [Process mining data][pm-data] (updated 2026-09-01), [data refresh][pm-refresh] (updated 2025-08-07), [licensing][pm-licensing] (updated 2026-09-01), [task mining][task-mining] (updated 2025-12-06) | Event log fields, connectors, refresh sources, licences and capacity (read 2026-12-27) |
+| [Copilot in process mining FAQ][pm-copilot-faq] (updated 2026-01-16) | Copilot's ingestion and analysis limits (read 2026-12-27) |
+| [Process Mining MCP agent][pm-mcp-agent], [server reference][pm-mcp-ref] (both updated 2026-11-30) | Connector, tools, confirmation of saves, prerequisites (read 2026-12-27) |
 | [Get started with Workflows in Microsoft 365 Copilot][workflows-agent-start] | Frontier early access, not GA |
 | [Microsoft Agent 365][agent365-pricing] | Pricing pointer; E7 (No Teams) $90.45 figure only (read 2026-12-03) |
 | [Work IQ general availability][work-iq-ga] | GA date, licensing model, "illustrative"-labelled pricing examples |
@@ -850,6 +877,13 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [dataverse-mcp-clients]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-other-clients
 [graph-mcp-admins]: https://learn.microsoft.com/en-us/graph/mcp-server/overview
 [ms-mcp-catalog]: https://github.com/microsoft/mcp
+[pm-data]: https://learn.microsoft.com/en-us/power-automate/process-mining-processes-and-data
+[pm-refresh]: https://learn.microsoft.com/en-us/power-automate/process-mining-data-source
+[pm-licensing]: https://learn.microsoft.com/en-us/power-automate/process-advisor-overview
+[task-mining]: https://learn.microsoft.com/en-us/power-automate/task-mining-overview
+[pm-copilot-faq]: https://learn.microsoft.com/en-us/power-automate/faqs-copilot-in-process-mining
+[pm-mcp-agent]: https://learn.microsoft.com/en-us/power-automate/process-mining-mcp-create-cps-agent
+[pm-mcp-ref]: https://learn.microsoft.com/en-us/power-automate/process-mining-mcp-server-reference
 [workflows-agent-start]: https://support.microsoft.com/topic/get-started-with-workflows-in-microsoft-365-copilot-8c6aba25-db31-443d-8319-bc79747b280a
 [agent365-pricing]: https://www.microsoft.com/en-us/microsoft-agent-365
 [work-iq-ga]: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
