@@ -3,7 +3,7 @@ title: CC Remote Access Landscape
 source: https://www.omnara.com
 purpose: Comparison of remote access options for monitoring and steering Claude Code sessions (autonomous loops, teams, baselines) from mobile/web.
 created: 2026-03-07
-updated: 2026-12-25
+updated: 2026-12-27
 status: research
 ---
 
@@ -211,6 +211,7 @@ Tools that complement any remote access method ([source][zilliz]):
 | **memsearch** | Persistent searchable recall across sessions/devices | CC plugin (hooks + skill, no MCP) | Markdown store + Milvus hybrid vector+BM25 search; full entry in [CC-memory-tooling-landscape.md](../../cc-community/CC-memory-tooling-landscape.md#memsearch-zilliztech) |
 | **[Switch][switch]** (SandboxAQ) | Drive coding agents (the README names Claude Code, Codex, Antigravity, Cursor and OpenCode) from team chat: Slack, Microsoft Teams, Discord, Telegram, Mattermost | Self-hosted server, or the vendor's hosted Switch Cloud (beta, per README); desktop app "Switch Console" | Source-available, not open source: the LICENSE file is Apache-2.0 limited by a modified Commons Clause that removes the right to "Sell" the software or derivatives, defined to include offering a hosted product or service for a fee (hosting and support fees named). GitHub reports the licence as NOASSERTION; the README's "open-source" wording is the vendor's. About 5,500 stars; latest release switch-console-v0.42.1 (2026-12-09) (GitHub API, read 2026-12-22). Chat rooms with shared context, not a session-mirroring client like the entries above; we ran nothing |
 | **[TailRemote][tailremote]** | General remote desktop that streams the host's screen to a browser over Tailscale or a local network (peer-to-peer WebRTC). Possible use here, when you need the desktop and not only the session (inference: the README does not mention Claude Code sessions) | Host app on macOS (Apple Silicon), Windows 10/11 or Linux Wayland; the repo ships a `SKILL.md` so a coding agent can install it | AGPL-3.0 (`LICENSE` file); repo created 2026-12-02, 16,751 stars, one contributor, latest release v2.5.0 (2026-12-25) (GitHub API, read 2026-12-25); pull requests are closed automatically (README). "Fastest" and the benchmark figures are the vendor's claims. The `SKILL.md` lets the installing agent ask once whether to star the repo, so weigh the star count accordingly; we ran nothing |
+| **[PhoneBox][phonebox]** | An Android phone as a desk panel for the computer: AI coding quotas with reset times and burn-rate forecasts (Claude, Codex, GitHub Copilot and others), local Claude Code, Codex, OpenCode and Cursor sessions with model and token details, and opt-in permission prompts answered Allow or Deny from the phone (Claude Code, Codex, OpenCode, Cursor, Pi and others) | Desktop agent on Windows, Linux or macOS plus the Android app, over USB or Wi-Fi; no PhoneBox account or cloud service (README) | MIT (licence API); repo created 2026-11-07, 20,126 stars, latest release v0.13.3 (2026-12-27) (GitHub API, read 2026-12-27). Windows release agents are unsigned until a code-signing certificate is issued, and the README warns that a copycat site served a modified download that installs a cryptocurrency miner, so take it only from the repo's releases page; we ran nothing |
 
 ## See Also
 
@@ -244,6 +245,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [CC Cloud Sessions docs][cc-cloud] — Anthropic cloud execution
 - [Zilliz mobile CC guide][zilliz] — comparison + supporting tools
 - [TailRemote GitHub][tailremote] — remote desktop host (AGPL-3.0); README, `SKILL.md` and `LICENSE` read 2026-12-25
+- [PhoneBox GitHub][phonebox] — phone desk panel with quotas, sessions and approval prompts (MIT); README and GitHub API read 2026-12-27
 
 [cc-rc]: https://code.claude.com/docs/en/remote-control
 [happy]: https://happy.engineering
@@ -267,3 +269,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [zilliz]: https://zilliz.com/blog/3-easiest-ways-to-use-claude-code-on-your-mobile-phone
 [switch]: https://github.com/sandbox-quantum/switch
 [tailremote]: https://github.com/LewisOrton/tailremote
+[phonebox]: https://github.com/ersinkoc/phonebox
