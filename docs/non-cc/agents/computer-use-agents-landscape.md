@@ -401,7 +401,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [Bonsai docs][bonsai-docs] · [IfcOpenShell][ifcopenshell] | Bonsai Studio as the IFC authoring add-on; licences from the `COPYING` files; release `bonsai-0.9.0` (GitHub API 2026-11-24) |
 | [Bonsai_mcp][bonsai-mcp] · [ifc-bonsai-mcp][ifc-bonsai-mcp] | Community IFC MCP bridges (READMEs; GitHub API 2026-11-24) |
 | [IFC-MCQ][ifc-mcq] | Multiple-choice benchmarks generated from IFC files for LLM agents (abstract, read 2026-11-24) |
-| [agentic-cax-gauge BIM landscape][cax-bim] | Estate CAD benchmark's BIM tools and benchmarks (read 2026-12-27) |
+| [agentic-cax-gauge BIM landscape][cax-bim] | BIM tools and benchmarks in the estate's CAx verification project (read 2026-12-27) |
 | [OpenAI computer use guide][openai-cu] | Loop, safety guidance |
 | [Gemini computer use][gemini-cu] | Actions, safety decisions |
 | [NOCA repository][noca] · [docs][noca-docs] | Licence from the LICENSE file, version, stars (GitHub API, read 2026-12-22); architecture, controllers, supported targets and the benchmark figures from the README and docs overview (read 2026-12-22); [arXiv 2612.29645][noca-paper] abstract page (read 2026-12-22) |
