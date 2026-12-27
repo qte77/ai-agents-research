@@ -30,3 +30,4 @@ inter-process communication (IPC) channels that carry them. Pointers only; see
 | [agentic-payments-landscape.md § x402](../non-cc/protocols/agentic-payments-landscape.md#x402-the-anchor) | HTTP 402 payments by agents (x402) | non-cc |
 | [agent-plugins-standard-analysis.md](../non-cc/protocols/agent-plugins-standard-analysis.md) | An open standard for packaging skills and MCP servers as plugins | non-cc |
 | [openai-apps-plugins-analysis.md](../non-cc/protocols/openai-apps-plugins-analysis.md) | OpenAI's plugin system for ChatGPT and Codex | non-cc |
+| [agent-frameworks-infrastructure-landscape.md §3](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#3-lightweight--specialized-frameworks) | TanStack AI: shared ACP transport with AG-UI translation (used by its Grok Build adapter and for other ACP agents), a host-side MCP client, and an A2UI adapter on its default branch | non-cc |

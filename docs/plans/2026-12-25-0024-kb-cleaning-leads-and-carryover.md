@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 on 2026-12-27. Next free ID: N469.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 and N469 on 2026-12-27. Next free ID: N470.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -76,3 +76,4 @@ Other carried rows have no source-map line.
 | N466 | CAx split with agentic-cax-gauge (owner, 2026-12-26, "Split by topic"): agent-integration facts (vendor MCP servers, app bridges, world models) stay in this repo; CAx domain depth (solvers, BIM vendors, CAD benchmarks) lives in `qte77/agentic-cax-gauge`; link both ways, no copies; add links to its reference docs and any vendor MCP rows it confirms at source once its plan 008 PRs merge | agent, after those PRs merge | Open |
 | N467 | Horizon trial (owner, 2026-12-26, "Plan row: 1-week trial"): Thysrael/Horizon, already a lead source in `ai-trend-signals-landscape.md`; first a security review of its code, dependencies and install steps, then one week outside every repo with a spend-capped LLM API key; compare its digest with the inbox and weekly trending leads (overlap, new leads, cost) and report before any adoption | owner: API key, budget and security-check method | Open |
 | N468 | Cross-harness web tools, voice and vision (owner, 2026-12-27, "Add plan row", then "update and enrich and falsify now"): new sections in `coding-agents-comparison-landscape.md` from source at release tags and first-party docs; then the stale Claude Code and Codex CLI statements found on the way (`CC-web-scraping-plugins-analysis.md`, `CC-tools-inventory.md`, `CC-community-plugins-landscape.md`, `CC-binary-architecture.md`, `codex-cli-analysis.md`) | agent | Open |
+| ~~N469~~ | ~~TanStack AI (owner, 2026-12-27, "do 1"): cover the TypeScript AI SDK in the agent frameworks landscape; the rest of TanStack gets one line of context~~ | agent | Shipped in #1645 (§3 entry, harness and protocols hub rows) |
