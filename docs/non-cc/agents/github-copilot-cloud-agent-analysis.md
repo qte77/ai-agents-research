@@ -218,9 +218,9 @@ Per [responsible use of agents][responsible]:
 
 Per [risks and mitigations][copilot-risks] (read 2026-12-27):
 
-- Commits are authored by Copilot with the person who assigned the task as co-author, and they are signed, so GitHub shows them as "Verified".
-- The agent "cannot mark its pull requests as "Ready for review" and cannot approve or merge a pull request".
-- A pull request it opens under its own app identity needs one more approval where approvals are required; the ruleset version of this rule is in public preview and on by default ([GitHub platform doc](../../sdlc-lcm/github-platform-capabilities-analysis.md#rules-and-enforcement)). A personal automation's actions are attributed to the person who created it, who can't approve its pull requests.
+- Commits are authored by Copilot with the developer who assigned the issue or requested the change as co-author, and they are signed, so GitHub shows them as "Verified".
+- The agent "cannot mark its pull requests as 'Ready for review' and cannot approve or merge a pull request" (inner quotes changed from the source's double quotes). The person who asked it to open a pull request can't approve that pull request either.
+- A pull request it opens under its own app identity needs one more approval where approvals are required. This always applies under branch protection rules; in rulesets it is in public preview and on by default, and administrators can turn it off ([GitHub platform doc](../../sdlc-lcm/github-platform-capabilities-analysis.md#rules-and-enforcement)). A personal automation's actions are attributed to the person who created it, who can't approve its pull requests.
 
 ## GitHub certifications
 
