@@ -40,7 +40,7 @@ those leaderboards work, see
 [evaluation-data-resources-landscape.md § 2. Benchmarks](../../sdlc-lcm/evaluation-data-resources-landscape.md#2-benchmarks).
 
 **Series families the weekly watch reads.** Titles and settlement sources as the API's series records give
-them (read 2026-12-15; the capability-score, Arena, market-share and app-download rows read 2026-12-27); a selection, not the full list:
+them (read 2026-12-15; the capability-score, Arena-score, math-rank, market-share and app-download rows read 2026-12-27); a selection, not the full list:
 
 | Family | Series | Settles on |
 |---|---|---|
@@ -54,8 +54,8 @@ them (read 2026-12-15; the capability-score, Arena, market-share and app-downloa
 | Request share | `KXANTHVREQ`, `KXOPENVREQ`, `KXGOOGVREQ` | Vercel AI Gateway leaderboards |
 | Token volume | `KXTOKENUSEM` ("token usage in month") | OpenRouter model rankings |
 | Capability score | `KXAASCORE` ("Artificial Analysis intelligence score"), `KXEPOCHLEVEL` ("Highest Epoch AI capability score"), `KXMETRHORIZON` ("AI task-completion time horizon") | Artificial Analysis, Epoch AI and METR respectively |
-| Arena rank | `KXARENASCORE` ("AI Arena Score"), `KXLLMH2H` ("AI model head-to-head") | Arena leaderboard, style control removed |
-| Arena rank | `KXMATHAI` ("Top Math AI") | Arena text leaderboard, math category |
+| Arena score | `KXARENASCORE` ("AI Arena Score"), `KXLLMH2H` ("AI model head-to-head") | Arena text leaderboard, style control removed |
+| Math model rank | `KXMATHAI` ("Top Math AI") | Arena text leaderboard, math category |
 | Market share | `KXANTHSHARE`, `KXOPENSHARE`, `KXGOOGSHARE`, `KXDEEPSHARE` | OpenRouter AI market share |
 | Market share | `KXOPENSOURCESHAREOR` ("Open-weight AI market share (OpenRouter)") | OpenRouter open and closed split |
 | App downloads | `KXCLAUDEAPP`, `KXGPTAPP`, `KXGEMINIAPP`, `KXGROKAPP` | Carbon Arc |
