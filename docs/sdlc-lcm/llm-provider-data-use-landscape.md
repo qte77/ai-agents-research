@@ -2,7 +2,7 @@
 title: LLM Provider Data Use and Training Controls Landscape
 purpose: How 17 model providers use prompts and outputs for training, how long they keep them, how zero data retention is obtained, and where data is processed.
 created: 2026-12-14
-updated: 2026-12-23
+updated: 2026-12-27
 status: assess
 ---
 
@@ -176,6 +176,21 @@ xAI's docs and legal pages now appear under the SpaceXSI name.
   you have given us documented instructions to do so" (terms linked from the [Trust Center FAQ][gh-trust]). Individual plans fall under section J of
   the Terms of Service, which grants GitHub a license to train on Inputs and Outputs unless the user opts out or a
   customer or volume licensing agreement governs the use ([ToS][gh-tos], effective 2026-04-27).
+- **Replaced terms and purchase channel:** the March 2026 terms replaced the GitHub Copilot Product Specific
+  Terms, which GitHub marks deprecated effective 5 March 2026. The deprecation note and GitHub's terms update
+  log tie the change to new subscriptions and renewals from that date, while section 1.D of the new terms says
+  they replace the Product Specific Terms in effect before it; the pages read don't reconcile the two. The
+  update log adds that the earlier commitments are included in the replacement terms
+  ([terms updates][gh-terms-upd]; the two terms pages, `github.com/customer-terms/github-copilot-product-specific-terms`
+  and `/github-generative-ai-services-terms`, are not linked because the link checker gets HTTP 500 from them;
+  read 2026-12-27). Copilot bought through Microsoft is outside these terms, which send such customers to the
+  Microsoft Product Terms for GitHub Offerings; the Privacy and Security Terms there apply the GitHub Data
+  Protection Agreement and Privacy Statement to GitHub Offerings "Notwithstanding anything to the contrary in
+  Customer's volume licensing agreement (including these Product Terms and the DPA)"
+  ([Product Terms: privacy and security][pt-privsec]). On infringement claims, section 4 of the new terms
+  applies the customer agreement's defence clause, if it has one, to Copilot use and Outputs. Microsoft's
+  Customer Copyright Commitment for paid Copilots is summarised in
+  [Microsoft 365 Copilot's own terms](../non-cc/agents/microsoft-365-copilot-analysis.md#microsoft-365-copilots-own-terms).
 - **Retention:** for Business and Enterprise, the Trust Center FAQ says prompts and outputs from the IDE, the Copilot
   app and Copilot CLI are "Not retained by default", though GitHub may keep them for a limited period to
   investigate confirmed violations of its policies or to protect its services; prompts and outputs from other
@@ -299,6 +314,7 @@ Read on 2026-12-14; each item says what was tried.
 | [SpaceXSI security FAQ][xai-sec], [consumer FAQ][xai-faq], [regions][xai-reg] | xAI |
 | [GitHub blog][gh-blog], [manage policies][gh-pol], [model hosting][gh-host] | GitHub Copilot |
 | Generative AI Services Terms (linked from the Trust Center FAQ), [Terms of Service § J][gh-tos], [Copilot Trust Center FAQ][gh-trust], [Copilot on GitHub][gh-surfaces], [sub-processors][gh-subproc] | GitHub Copilot terms, retention and sub-processors (read 2026-12-23) |
+| Copilot Product Specific Terms (GitHub customer terms site, unlinked: see the GitHub Copilot notes), [terms updates][gh-terms-upd], [Microsoft Product Terms: privacy and security][pt-privsec] | Replaced Copilot terms and the Microsoft purchase channel (read 2026-12-27) |
 | [Meta commitments][meta-commit], [ZDR][meta-zdr], [Llama and Model API][meta-llama] | Meta |
 | [DeepSeek privacy policy][ds-priv], [Open Platform terms][ds-tos] | DeepSeek |
 | [Groq your data][groq-data], [services agreement][groq-msa], [Together privacy][tog-priv], [Together ZDR][tog-zdr], [Fireworks privacy][fw-priv], [Fireworks data handling][fw-data], [Hugging Face security][hf-sec] | Inference hosts |
@@ -338,6 +354,8 @@ Read on 2026-12-14; each item says what was tried.
 [gh-trust]: https://copilot.github.trust.page/faq
 [gh-surfaces]: https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github
 [gh-subproc]: https://docs.github.com/en/site-policy/privacy-policies/github-subprocessors
+[gh-terms-upd]: https://github.com/customer-terms/updates
+[pt-privsec]: https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all
 [meta-commit]: https://dev.meta.ai/legal/commitments
 [meta-zdr]: https://dev.meta.ai/help/policies-and-privacy/zero-data-retention
 [meta-llama]: https://dev.meta.ai/help/about-model-api/llama-and-model-api
