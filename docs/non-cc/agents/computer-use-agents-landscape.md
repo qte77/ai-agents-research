@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-12-24
+updated: 2026-12-27
 status: reference
 ---
 
@@ -336,7 +336,7 @@ The same app-API route appears in [CLI-Anything][cli-anything] (a generated CLI 
 benchmarks from IFC files and tests two agent set-ups using tool- and code-based retrieval. Our
 reading: an app bridge gives exact, scriptable control without coordinate errors, but its main tool is
 code execution in the user's live session, so the [Safety](#safety) guidance applies at least as
-strongly as for screen agents.
+strongly as for screen agents. Vendor BIM servers (Archicad, Allplan, Vectorworks) are in [Business API integrations][cc-biz-eng]; the BIM tools and benchmarks in depth are in agentic-cax-gauge's [BIM landscape][cax-bim].
 
 ## Safety
 
@@ -401,6 +401,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [Bonsai docs][bonsai-docs] · [IfcOpenShell][ifcopenshell] | Bonsai Studio as the IFC authoring add-on; licences from the `COPYING` files; release `bonsai-0.9.0` (GitHub API 2026-11-24) |
 | [Bonsai_mcp][bonsai-mcp] · [ifc-bonsai-mcp][ifc-bonsai-mcp] | Community IFC MCP bridges (READMEs; GitHub API 2026-11-24) |
 | [IFC-MCQ][ifc-mcq] | Multiple-choice benchmarks generated from IFC files for LLM agents (abstract, read 2026-11-24) |
+| [agentic-cax-gauge BIM landscape][cax-bim] | Estate CAD benchmark's BIM tools and benchmarks (read 2026-12-27) |
 | [OpenAI computer use guide][openai-cu] | Loop, safety guidance |
 | [Gemini computer use][gemini-cu] | Actions, safety decisions |
 | [NOCA repository][noca] · [docs][noca-docs] | Licence from the LICENSE file, version, stars (GitHub API, read 2026-12-22); architecture, controllers, supported targets and the benchmark figures from the README and docs overview (read 2026-12-22); [arXiv 2612.29645][noca-paper] abstract page (read 2026-12-22) |
@@ -484,6 +485,8 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 [bonsai-mcp]: https://github.com/JotaDeRodriguez/Bonsai_mcp
 [ifc-bonsai-mcp]: https://github.com/Show2Instruct/ifc-bonsai-mcp
 [ifc-mcq]: https://arxiv.org/abs/2610.30533
+[cc-biz-eng]: ../../cc-native/plugins-ecosystem/CC-business-api-integrations.md#manufacturing-and-industrial-plm-mes-cmms-plc
+[cax-bim]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-bim.md
 [cli-anything]: ../../cc-native/agents-skills/CC-cli-anything-analysis.md
 [apple-9to5]: https://9to5mac.com/2026/11/19/report-apple-job-listings-detail-plans-for-autonomous-ai-agents/
 [apple-techtimes]: https://www.techtimes.com/articles/331158/20261120/apples-autonomous-ai-agents-coming-mac-2027-based-job-listings-says-analyst.htm
