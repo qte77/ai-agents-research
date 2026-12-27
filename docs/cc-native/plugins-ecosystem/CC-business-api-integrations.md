@@ -10,7 +10,7 @@ status: research
 
 ## Summary
 
-20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations) and several manufacturing software vendors also document MCP servers on their own pages; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Monitoring, infrastructure-as-code and hosting vendors are in [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting) (read 2026-12-08). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
+20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations, and Business Central, read 2026-12-27) and several manufacturing software vendors also document MCP servers on their own pages; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Monitoring, infrastructure-as-code and hosting vendors are in [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting) (read 2026-12-08). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
 
 ## Payments
 
@@ -98,6 +98,16 @@ No public MCP server found (2026-03-26). Accountable is a German freelancer acco
 - The "Dynamics 365 ERP MCP" server reads and writes: data tools "create, read, update, and delete data", form tools fill in and save forms, and action tools call custom API classes.
 - Other agent platforms can connect once an admin adds them on the Allowed MCP Clients page; licensing has a separate column for other agent clients.
 - Needs app version 10.0.47 (or 10.0.46 PQU-2, 10.0.45 PQU-7); not supported on cloud-hosted environments. The page doesn't say preview or GA. The page says the older static server with 13 tools "will be retired on October 1, 2026".
+
+### Microsoft Dynamics 365 Business Central (Official)
+
+**Source**: [Microsoft Learn][bc-mcp] (page dated 2026-11-11, read 2026-12-27) | [update 28.0 notes][bc-28]
+
+- One hosted endpoint for Business Central online, `https://mcp.businesscentral.dynamics.com`; HTTP headers pick the tenant, environment, company and server configuration.
+- The built-in default configuration is read-only: discovery tools over the API pages and API queries the signed-in user may use. Admins can enable create, modify, delete and API actions per configuration, or make another configuration the default.
+- Auth: OAuth 2.0 authorization code flow with PKCE, with Microsoft Entra ID as the authorization server.
+- Hosts named: VS Code with GitHub Copilot, Copilot Studio, and other MCP clients such as Claude, ChatGPT and MCP Inspector. VS Code and Copilot Studio use a preregistered application; other clients need their own app registration.
+- Status: the update 28.0 notes list "Create agentic experiences with enhanced MCP server (now from Visual Studio Code and other MCP-compliant clients)" as general availability, though the overview still marks its Data Query Tools as preview. The overview page says "Microsoft plans to introduce charges for Business Central MCP tools", with details to come.
 
 **SAP**: SAP's own GitHub orgs publish MCP servers for developer tooling, for example [cap-js/mcp-server](https://github.com/cap-js/mcp-server) and [SAP/mdk-mcp-server](https://github.com/SAP/mdk-mcp-server) (checked 2026-11-26); a first-party MCP server for SAP business data was not found as of 2026-03-26 (unverified).
 
@@ -259,7 +269,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | Accounting (global) | Xero official MCP | First-party XeroAPI, full CRUD |
 | Accounting (US) | QuickBooks community MCP | Draft-mode writes, P&L/BS reports |
 | CRM | HubSpot official (read/write) or Composio Salesforce (CRUD) | Depends on vendor |
-| ERP | NetSuite or Dynamics 365 finance and operations, both official | Both vendors document their own MCP server with record reads and writes |
+| ERP | NetSuite, Dynamics 365 finance and operations or Business Central, all official | Each documents its own MCP server with record reads and writes; Business Central starts read-only |
 | Infrastructure operations | The vendor's own server, with writes off where the server has that setting (see [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting)) | Monitoring and IaC vendors ship servers; for Hetzner, Proxmox and VMware vSphere only community servers were found |
 | Factory software | The vendor's own server, read-only first (see [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc)) | Coverage is patchy; several servers only answer questions about documents |
 | Multi-app | Composio Rube | about 1,900 toolkits, single setup |
@@ -284,6 +294,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | [USPTO patent MCP][patent] | Patent search, 65 tools (42 registered by default) |
 | [Salesforce Hosted MCP GA][sf-ga] | Salesforce's own hosted MCP server, GA April 2026 |
 | [Dynamics 365 ERP MCP][d365-mcp] | Tools, client allowlist, prerequisites, retirement of the static server (read 2026-12-05) |
+| [Business Central MCP server][bc-mcp] / [update 28.0][bc-28] | Endpoint, read-only default, auth, hosts, general availability in 28.0, planned charges (read 2026-12-27) |
 | [Windchill][windchill-mcp] · [Tulip][tulip-mcp-docs] · [Limble][limble-mcp] · [CODESYS][codesys-mcp] · [B&R][br-mcp] · [Infor][infor-mcp] · [Autodesk Fusion][fusion-mcp] · [WinCC OA][winccoa-mcp] · [AVEVA][aveva-mcp] · [MATLAB][matlab-mcp] · [Ansys common][ansys-common-mcp] · [PyFluent MCP][pyfluent-mcp] | Manufacturing MCP servers: tools and read or write as documented (read 2026-12-05; Infor, Autodesk, WinCC OA and AVEVA 2026-12-07; MathWorks and Ansys READMEs, LICENSE files and `gh api` 2026-12-09) |
 | [Bentley MCP][bentley-mcp] · [MicroStation blog][bentley-ms-blog] · [Archicad MCP][archicad-mcp] · [Archicad tools][archicad-mcp-tools] · [Archicad limits][archicad-mcp-limits] · [Archicad AI solutions][archicad-ai] · [Allplan AI Center][allplan-ai] · [Vectorworks][vectorworks-mcp] | BIM and infrastructure MCP servers: servers, status, access, limits (read 2026-12-27) |
 | agentic-cax-gauge reference docs: [vendor AI][cax-vendor-ai] · [CAD MCP][cax-cad-mcp] · [BIM][cax-bim] · [CAE][cax-cae] | Estate CAx verification project; CAD, CAE and BIM depth lives there, linked not copied (read 2026-12-27) |
@@ -301,6 +312,8 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [sf-ga]: https://developer.salesforce.com/blogs/2026/04/salesforce-hosted-mcp-servers-are-now-generally-available
 [sf-agentforce-analysis]: ../../non-cc/agents/salesforce-agentforce-analysis.md
 [d365-mcp]: https://learn.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp
+[bc-mcp]: https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/ai/mcp-overview
+[bc-28]: https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/whatsnew/whatsnew-update-28-0
 [windchill-mcp]: https://support.ptc.com/help/windchill/ai_plugin/en/Windchill_Help_Center/document_vault/WCAIAssistAIPluginMCPServer.html
 [tulip-mcp-docs]: https://support.tulip.co/docs/set-up-the-tulip-mcp
 [tulip-mcp]: https://github.com/tulip/tulip-mcp
