@@ -2,7 +2,7 @@
 title: Microsoft Agent Stack Analysis — Foundry, Copilot Studio, Agent 365, Frontier
 purpose: Map of the Microsoft agent stack (Foundry, Copilot Studio, Agent 365, Frontier, Microsoft IQ) with roles, identity, licences, Claude availability and community config checks; no prices.
 created: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-27
 status: assess
 ---
 
@@ -694,6 +694,22 @@ Windsurf). Roo Code, which this corpus only mentions, has no plan row.
 - **Azure Service Fabric is unrelated:** "a distributed systems platform" for "microservices and
   containers" [service-fabric], not part of the agent or data stack.
 
+### Microsoft's own MCP servers (read 2026-12-27)
+
+Besides Work IQ's remote MCP server (above), Microsoft documents MCP servers for Dataverse and for
+tenant administration. Business Central's server is in
+[CC-business-api-integrations.md § ERP](../../cc-native/plugins-ecosystem/CC-business-api-integrations.md#erp).
+
+| Server | Reaches | Status | Notes |
+|---|---|---|---|
+| Dataverse MCP server | Dataverse tables and records, remote at `https://{org}.crm.dynamics.com/api/mcp` [dataverse-mcp] | "The /api/mcp endpoint provides the generally available set of Dataverse MCP tools"; `/api/mcp_preview` adds preview tools once an admin enables them [dataverse-mcp-faq] | Copilot Studio is enabled by default; other clients, among them GitHub Copilot, Claude desktop and Claude Code, need a Power Platform admin to enable them per environment [dataverse-mcp-config]. Dataverse security roles and row-level security apply; use is measured in Copilot Credits [dataverse-mcp-faq] |
+| Microsoft MCP Server for IT Admins | Microsoft Graph: Entra read and write, Intune read-only, at `https://mcp.svc.cloud.microsoft/admin` | Renamed from Microsoft MCP Server for Enterprise, whose `/enterprise` endpoint is deprecated and "keeps working for a few months"; the overview page gives no preview or GA label [graph-mcp-admins] | Delegated permissions only; write tools ask for confirmation; no extra cost or separate license; 100 requests per minute per user; offered under the Microsoft APIs Terms of Use [graph-mcp-admins] |
+
+- **Catalog:** the `microsoft/mcp` repository (MIT, 3,958 stars, read 2026-12-27) builds the Azure and
+  Fabric MCP servers and lists 33 Microsoft MCP servers; its only status label is "(Public Preview)" on
+  Fabric. On 2026-12-27 it still listed the deprecated `/enterprise` endpoint and listed Dataverse as a
+  local server, while Learn documents the remote URL above [ms-mcp-catalog].
+
 ## Licences (2026-11-18)
 
 What a tenant needs, from Microsoft's pages as of 2026-11-18. Microsoft's licence pages call the
@@ -786,6 +802,9 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Claude in Microsoft Foundry][claude-foundry] | Deployment types, absence of an EU-region type |
 | [Microsoft Foundry — Workflows (preview)][foundry-workflow] | December 2026 retirement, YAML continuity, JSON Schema output format per agent step |
 | [Work IQ overview][work-iq-overview] | REST/MCP/A2A surfaces, licensing model, Workspaces |
+| [Dataverse MCP server][dataverse-mcp], [FAQ][dataverse-mcp-faq], [configure][dataverse-mcp-config] | Remote URL, clients, GA and preview endpoints, default client, billing (read 2026-12-27) |
+| [Microsoft MCP Server for IT Admins][graph-mcp-admins] | Rename and deprecated endpoint, scope, permissions, cost, limits (read 2026-12-27) |
+| [microsoft/mcp catalog][ms-mcp-catalog] | Licence, stars, catalog entries and labels (read 2026-12-27) |
 | [Get started with Workflows in Microsoft 365 Copilot][workflows-agent-start] | Frontier early access, not GA |
 | [Microsoft Agent 365][agent365-pricing] | Pricing pointer; E7 (No Teams) $90.45 figure only (read 2026-12-03) |
 | [Work IQ general availability][work-iq-ga] | GA date, licensing model, "illustrative"-labelled pricing examples |
@@ -824,6 +843,11 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [claude-foundry]: https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry
 [foundry-workflow]: https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow
 [work-iq-overview]: https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/
+[dataverse-mcp]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp
+[dataverse-mcp-faq]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-faq
+[dataverse-mcp-config]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-disable
+[graph-mcp-admins]: https://learn.microsoft.com/en-us/graph/mcp-server/overview
+[ms-mcp-catalog]: https://github.com/microsoft/mcp
 [workflows-agent-start]: https://support.microsoft.com/topic/get-started-with-workflows-in-microsoft-365-copilot-8c6aba25-db31-443d-8319-bc79747b280a
 [agent365-pricing]: https://www.microsoft.com/en-us/microsoft-agent-365
 [work-iq-ga]: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
