@@ -721,14 +721,6 @@ counterpart: it analyses recordings of what people do on their desktops [task-mi
   pages walk through Text/CSV, which needs OneDrive for Business, and Dataverse through OData
   [pm-data]. Incremental refresh is documented from Azure Data Lake Storage Gen2 and Fabric OneLake
   [pm-refresh].
-- **SharePoint, by inference only:** the process mining pages in Sources don't name SharePoint. The
-  SharePoint folder, SharePoint list and SharePoint Online list connectors list Power Query Online
-  among their products [pq-sp-folder] [pq-sp-list] [pq-sp-online-list], and the Power Query
-  overview names Process Advisor, process mining's former name [pm-security], in a non-exhaustive
-  list of products that use Power Query Online [pq-overview]. The same overview warns that a
-  product's use of Power Query Online "doesn't establish support for every connector", so the
-  SharePoint route is inferred, not documented: check that the connector is offered when choosing
-  the process's data source.
 - **Copilot:** in Microsoft's words, Copilot "can support ingestion only in a process created through
   Azure Data Lake as a source", and analysis only in the Process Mining desktop application
   [pm-copilot-faq].
@@ -839,10 +831,8 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Microsoft MCP Server for IT Admins][graph-mcp-admins] | Rename and deprecated endpoint, scope, permissions, cost, limits (read 2026-12-27) |
 | [microsoft/mcp catalog][ms-mcp-catalog] | Licence, stars, catalog entries and labels (read 2026-12-27) |
 | [Process mining data][pm-data] (updated 2026-09-01), [data refresh][pm-refresh] (updated 2025-08-07), [licensing][pm-licensing] (updated 2026-09-01), [task mining][task-mining] (updated 2025-12-06) | Event log fields, connectors, refresh sources, licences and capacity (read 2026-12-27) |
-| [Process mining security][pm-security] (updated 2023-10-30) | Process mining's former name, Process Advisor (read 2026-12-27) |
 | [Copilot in process mining FAQ][pm-copilot-faq] (updated 2026-01-16) | Copilot's ingestion and analysis limits (read 2026-12-27) |
 | [Process Mining MCP agent][pm-mcp-agent], [server reference][pm-mcp-ref] (both updated 2026-11-30) | Connector, tools, confirmation of saves, prerequisites (read 2026-12-27) |
-| [SharePoint folder][pq-sp-folder] (updated 2026-09-29), [SharePoint list][pq-sp-list] (updated 2026-10-09), [SharePoint Online list][pq-sp-online-list] (updated 2026-09-29) connectors; [What is Power Query][pq-overview] (updated 2026-09-30) | Connector products; products that use Power Query Online and the host-support caveat (read 2026-12-27) |
 | [Get started with Workflows in Microsoft 365 Copilot][workflows-agent-start] | Frontier early access, not GA |
 | [Microsoft Agent 365][agent365-pricing] | Pricing pointer; E7 (No Teams) $90.45 figure only (read 2026-12-03) |
 | [Work IQ general availability][work-iq-ga] | GA date, licensing model, "illustrative"-labelled pricing examples |
@@ -894,11 +884,6 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [pm-copilot-faq]: https://learn.microsoft.com/en-us/power-automate/faqs-copilot-in-process-mining
 [pm-mcp-agent]: https://learn.microsoft.com/en-us/power-automate/process-mining-mcp-create-cps-agent
 [pm-mcp-ref]: https://learn.microsoft.com/en-us/power-automate/process-mining-mcp-server-reference
-[pq-sp-folder]: https://learn.microsoft.com/en-us/power-query/connectors/sharepoint-folder
-[pq-sp-list]: https://learn.microsoft.com/en-us/power-query/connectors/sharepoint-list
-[pq-sp-online-list]: https://learn.microsoft.com/en-us/power-query/connectors/sharepoint-online-list
-[pm-security]: https://learn.microsoft.com/en-us/power-automate/process-advisor-security
-[pq-overview]: https://learn.microsoft.com/en-us/power-query/power-query-what-is-power-query
 [workflows-agent-start]: https://support.microsoft.com/topic/get-started-with-workflows-in-microsoft-365-copilot-8c6aba25-db31-443d-8319-bc79747b280a
 [agent365-pricing]: https://www.microsoft.com/en-us/microsoft-agent-365
 [work-iq-ga]: https://www.microsoft.com/en-us/licensing/news/work-iq-general-availability
