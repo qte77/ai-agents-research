@@ -744,7 +744,7 @@ pass the star, liveness and artifact tests, so the omission is scope, not the pr
 
 ### kajisho5/ffmpeg-skill
 
-**Repo**: [kajisho5/ffmpeg-skill][ffmpegskill] | **Stars**: 18,891 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-07) | **Version**: v4.40.11 (2026-12-07, `gh api`)
+**Repo**: [kajisho5/ffmpeg-skill][ffmpegskill] | **Stars**: 18,891 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-07) | **Version**: v5.5.1 (2026-12-26, `gh api` read 2026-12-27; the description below was read at v4.40.11 on 2026-12-07)
 
 An Agent Skill plus a Model Context Protocol (MCP) server that gives a coding agent local FFmpeg video editing: the README states 41 typed tools (12 of them marked stable), a machine-readable `contract --json` from which the MCP tool list is derived, and a probe, edit, measure workflow so the agent checks its own output. It names Claude Code, Cursor and Codex as targets (`npx ffmpeg-skill setup` installs for each it finds) and says it needs no cloud and no API keys, only `ffmpeg` and Python (README, documented). Vendor claims: the "repository of the day" and star-rank badges are the repo's own embeds.
 
@@ -776,7 +776,7 @@ A game-making stack for coding agents (not the OpenGameEval benchmark in the Oct
 
 ### wrong-nebula/sculta
 
-**Repo**: [wrong-nebula/sculta][sculta] | **Stars**: 40,000 (`gh api` read 2026-12-27) | **License**: GPL-3.0 (LICENSE file read 2026-12-16) | **Version**: v0.4.7 (2026-12-14)
+**Repo**: [wrong-nebula/sculta][sculta] | **Stars**: 40,000 (`gh api` read 2026-12-27) | **License**: GPL-3.0 (LICENSE file read 2026-12-16) | **Version**: v0.5.1 (2026-12-25, `gh api` read 2026-12-27)
 
 A 3D modelling engine made for agents: one Rust program with a command line, a WebAssembly build and an MCP server with four tools. Instead of scripting Blender, the agent writes a short chain of steps and picks edges by name (`top_rim`), not by number. By default an operation that could only be solved approximately is undone and reported, so the agent doesn't build on a wrong shape (README read 2026-12-16).
 
@@ -786,7 +786,7 @@ A 3D modelling engine made for agents: one Rust program with a command line, a W
 
 ### TiElixir/blender-anything
 
-**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 2,498 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-22) | **Version**: v0.1.0-beta (2026-12-16, a GitHub pre-release; no stable release)
+**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 2,498 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-22) | **Version**: v0.1.1-beta (2026-12-24, a GitHub pre-release; no stable release; `gh api` read 2026-12-27)
 
 A Claude Code plugin and agent skill, plus plain Python scripts, that turns a phone video of a real place into a Blender 5 scene at real size. The agent marks corners and tile joints in extracted frames, a solver finds the camera path and surfaces together, a script builds the scene, and exposure and colour are fitted against the footage. Every object is listed as measured, estimated or guessed, with an error in centimetres where there is one (README read 2026-12-22).
 
@@ -831,7 +831,7 @@ The engine also runs as an MCP server, and the README names codegraph (see the [
 
 ### HKUDS/Game-Anything
 
-**Repo**: [HKUDS/Game-Anything][gameanything] | **Stars**: 9,633 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-16) | **Version**: v0.1.3 (2026-12-14)
+**Repo**: [HKUDS/Game-Anything][gameanything] | **Stars**: 9,633 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-16) | **Version**: v0.1.4 (2026-12-21, `gh api` read 2026-12-27)
 
 A harness (`ga`) and a set of skills with which a coding agent turns a topic into a browser game for learning it; 22 games are on its community hub. It installs into Claude Code, Codex, Cursor, Gemini CLI and others. Before any template is used, a separate reviewer scores the design concepts (automated in Claude Code, Codex and Gemini CLI, but not in Cursor, OpenCode or GitHub Copilot), and `ga verify` checks that the game runs, that newcomers understand it and that its rules are right.
 

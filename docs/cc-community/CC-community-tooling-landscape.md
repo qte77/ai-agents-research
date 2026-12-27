@@ -478,7 +478,7 @@ Three Claude Code plugins that were days old when added on 2026-11-23, plus a fo
 ## magpie (plan pooling gateway)
 
 [magpie][magpie] (`yetone/magpie`, MIT, 52,712 stars and repo pushed 2026-12-27 (`gh api` read 2026-12-27); releases are published from `yetone/magpie-releases`,
-latest `v0.1.5910`; `gh api` read 2026-12-07) is a desktop app and local gateway that pools the subscriptions, coding-plan keys, pay-as-you-go
+latest `v0.1.7854` on 2026-12-27; `gh api` read 2026-12-27) is a desktop app and local gateway that pools the subscriptions, coding-plan keys, pay-as-you-go
 keys and local models you hold, so several agents (Claude Code, Codex and others) can draw on any of them and fall back when one
 runs out. The gateway listens locally and, per its README, speaks the OpenAI Chat, OpenAI Responses, Anthropic Messages and Gemini
 protocols and translates between them; it can import providers from CC Switch. Evidence level: README-documented. Whether pooling

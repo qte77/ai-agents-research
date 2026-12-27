@@ -224,9 +224,9 @@ not check what drove them. The statements below come from each project's README 
 
 | Project | State (GitHub API) | What it says about itself |
 | ------- | ------------------ | ------------------------- |
-| [Freefall][freefall] | MIT; 45,020 stars (read 2026-12-27); v0.3.0 (2026-12-17) | Swift app for Apple silicon Macs, with Windows and Linux previews. Works with many model vendors or a local model. Sends the whole screen by default after one consent screen; a private mode sends one app. The default background mode works through the accessibility interface and leaves your pointer alone; the mode that takes the real mouse must be allowed first. Password fields are blacked out on a Mac. Runs as an MCP server for other agents |
+| [Freefall][freefall] | MIT; 45,020 stars (read 2026-12-27); v0.3.2 (2026-12-26) | Swift app for Apple silicon Macs, with Windows and Linux previews. Works with many model vendors or a local model. Sends the whole screen by default after one consent screen; a private mode sends one app. The default background mode works through the accessibility interface and leaves your pointer alone; the mode that takes the real mouse must be allowed first. Password fields are blacked out on a Mac. Runs as an MCP server for other agents |
 | [Opensky][opensky] | MIT; about 5,300 stars; v0.9.1 (2026-12-17) | Electron app for Mac, Windows and Linux. Uses your ChatGPT sign-in, an API key or local models. Moving the mouse does not stop it on Mac and Windows; typing, Stop and Esc do. You can have it ask before every click |
-| [DeskDive][deskdive] | MIT or Apache-2.0; 6,616 stars (read 2026-12-27); v0.3.0 (2026-12-17) | A Rust program tested mainly on Linux with X11, with Mac and Windows builds. Can run fully offline. Moving the mouse or typing pauses it. Risky actions wait for a click on Confirm that a remote model or an MCP client cannot give. Runs as an MCP server |
+| [DeskDive][deskdive] | MIT or Apache-2.0; 6,616 stars (read 2026-12-27); v0.5.2 (2026-12-26) | A Rust program tested mainly on Linux with X11, with Mac and Windows builds. Can run fully offline. Moving the mouse or typing pauses it. Risky actions wait for a click on Confirm that a remote model or an MCP client cannot give. Runs as an MCP server |
 
 All three promise to ask before actions such as sending, paying or deleting; in Freefall and Opensky you can turn
 that off. All three have an emergency stop on Esc (pressed twice in Freefall and DeskDive, once in Opensky,
@@ -375,12 +375,12 @@ strongly as for screen agents. Vendor BIM servers (Archicad, Allplan, Vectorwork
 
 ## Not included
 
-Projects like these that miss the adoption bar (stars and dates from the GitHub API, 2026-12-18).
+Projects like these that miss the adoption bar (stars and dates from the GitHub API, 2026-12-18, unless a row gives a later date). divemakeup has since passed the star bar and awaits reassessment (2026-12-27).
 
 | Name | Reason | Date | Link |
 | ---- | ------ | ---- | ---- |
 | icode-dive | 560 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-icode] |
-| divemakeup | 1,524 stars on 2026-12-27 (435 on 2026-12-18), created 2026-12-17; the GitHub API now reports Apache-2.0 (no standard licence on 2026-12-18). The 1,000-star reassess trigger was met on 2026-12-27; reassessment pending | 2026-12-27 | [repo][nd-makeup] |
+| divemakeup | 1,524 stars on 2026-12-27 (435 on 2026-12-18), created 2026-12-17; the GitHub API now reports Apache-2.0 (no standard licence on 2026-12-18). The 1,000-star reassess trigger was met by 2026-12-27; reassessment pending | 2026-12-27 | [repo][nd-makeup] |
 | localdive | 414 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-local] |
 | open-skydive (Valen-Team) | 353 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-valen] |
 | dexter (Steelman-Labs) | 300 stars, created 2026-12-10; a computer-use model with its tooling. Reassess: 1,000 stars, a named independent user or a benchmark others can repeat | 2026-12-18 | [repo][nd-dexter] |
