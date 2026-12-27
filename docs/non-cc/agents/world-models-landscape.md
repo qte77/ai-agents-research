@@ -123,7 +123,8 @@ digital twin, robot, spatial, scene and world; the READMEs of the matches were t
   archived (`gh api` 2026-12-14, last push 2026-11-24), so no issue was opened there.
 - **[agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge)** checks exported CAD meshes. No fit identified: world
   models output scenes and depth, not toleranced part geometry. Reconstructing a printed part from photos to
-  compare against its CAD model is a possible lead, not tested here.
+  compare against its CAD model is a possible lead, not tested here. The CAx evidence and tool landscape is in
+  [CAx landscape](../cax/cax-landscape.md).
 - **[paperverse](https://github.com/qte77/paperverse)** renders a 3D point cloud of papers in the browser. No fit
   identified beyond a shared interest in 3D rendering. The other matches (lab vision, a MuJoCo protocol
   visualiser, a lab-protocol-to-robot-code benchmark, pipetting) showed no clear fit either.
