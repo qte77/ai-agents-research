@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N478 on 2026-12-27. Next free ID: N479.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N479 on 2026-12-27. Next free ID: N480.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -86,3 +86,4 @@ Other carried rows have no source-map line.
 | ~~N476~~ | ~~Reassess divemakeup in `computer-use-agents-landscape.md` against owner rule D8 after it passed 1,000 stars (owner-approved follow-up, 2026-12-27)~~ | agent | Shipped in #1654: it meets D8 (signed macOS builds, v0.10.0 on 2026-12-26, 1,525 stars) and moves from Not included into the open-source table |
 | ~~N477~~ | ~~Refresh the Opensky row in `computer-use-agents-landscape.md`: it said about 5,300 stars and v0.9.1 (found in the #1654 review; owner-approved, 2026-12-27)~~ | agent | Shipped in #1655: 9,066 stars and v0.9.18 (2026-12-26), read via `gh api` on 2026-12-27 |
 | ~~N478~~ | ~~Fold the Fly.io newsletters (owner, 2026-12-27) into the Sprites section of `CC-sandbox-platforms-landscape.md`: Sprites 2.0, Developer and Team plans, connector discovery~~ | agent | Shipped in #1656: each claim checked against Fly.io's changelog and docs on 2026-12-27; the newsletter's connector total and hackathon had no first-party page and are left out |
+| ~~N479~~ | ~~Add Fly.io's Agent Plan (owner, 2026-12-27, from the Fly.io newsletter) to the Fly.io example in `agentic-payments-landscape.md`~~ | agent | Shipped in #1657: checked against Fly.io's changelog of 2026-12-21 on 2026-12-27 |
