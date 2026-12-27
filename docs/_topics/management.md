@@ -36,6 +36,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 | [microsoft-agent-stack-analysis.md](../non-cc/agents/microsoft-agent-stack-analysis.md) | Frontier, Foundry, Copilot Studio, Agent 365 and the other names | non-cc |
 | [microsoft-agent-stack-analysis.md § Design guidance](../non-cc/agents/microsoft-agent-stack-analysis.md#design-guidance-what-an-agent-may-propose-versus-what-policy-allows-read-2026-12-16) | Autonomy kept apart from authority, a gateway as the only route, and an orchestration ladder | non-cc |
 | [microsoft-agent-stack-analysis.md § Process mining and its MCP server](../non-cc/agents/microsoft-agent-stack-analysis.md#process-mining-and-its-mcp-server-read-2026-12-27) | Power Automate process and task mining: data sources, Copilot limits, the Process Mining MCP server, licences | non-cc |
+| [process-mining-landscape.md](../non-cc/frameworks/process-mining-landscape.md) | Process-mining platforms, agent access over MCP and skills, open-source libraries, standards, the PMAx data caveat | non-cc |
 | [salesforce-agentforce-analysis.md § Agentforce Registry and MuleSoft Agent Fabric](../non-cc/agents/salesforce-agentforce-analysis.md#agentforce-registry-and-mulesoft-agent-fabric) | Agentforce Registry and MuleSoft Agent Fabric | non-cc |
 | [zed-analysis.md § External agents and the ACP Registry](../non-cc/coding-agents/zed-analysis.md#external-agents-and-the-acp-registry) | Installing external agents from the ACP Registry | non-cc |
 
