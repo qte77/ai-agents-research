@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N481 on 2026-12-27. Next free ID: N482.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N483 on 2026-12-27. Next free ID: N484.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -89,3 +89,5 @@ Other carried rows have no source-map line.
 | ~~N479~~ | ~~Add Fly.io's Agent Plan (owner, 2026-12-27, from the Fly.io newsletter) to the Fly.io example in `agentic-payments-landscape.md`~~ | agent | Shipped in #1657: checked against Fly.io's changelog of 2026-12-21 on 2026-12-27 |
 | ~~N480~~ | ~~Microsoft gaps (owner, 2026-12-27: research here from public first-party sources, in our own words): (1) Microsoft 365 Copilot's own terms and GitHub Copilot's replaced terms and purchase channel; (2) Microsoft's own MCP servers (Business Central, Dataverse, MCP Server for IT Admins, catalog); (3) Power Automate process mining. One PR per part~~ | agent | Shipped in #1658 (terms), #1659 (MCP servers) and #1660 (process mining; owner dropped the inferred SharePoint line) |
 | ~~N481~~ | ~~GitHub docs fold-in (owner, 2026-12-27): GitHub Apps acting for a user, the full Enterprise Cloud trial terms, and Copilot cloud agent's commit and approval limits~~ | agent | Shipped in #1661: checked against GitHub's own docs on the day |
+| ~~N482~~ | ~~arXiv fold-in (owner, 2026-12-27): withdrawn judge-agent paper (2603.25780) with its approach and what went wrong, MemoraX benchmark-ownership note and base-model control, MemAP stars, IFC-MCQ results~~ | agent | Shipped in #1662: checked against the papers and `gh api` on the day |
+| N483 | PMAx (arXiv 2603.15351): its privacy claim conflicts with its own published prompts, which send sample values per column; record the caveat in a curated doc | owner: placement | Caveat merged in the doc the owner picks |
