@@ -2,7 +2,7 @@
 title: CC Tools Inventory
 purpose: Point-in-time snapshot of all CC built-in tools, slash commands, and configuration surfaces with permission requirements and categories.
 created: 2026-03-27
-updated: 2026-12-26
+updated: 2026-12-27
 status: adopt
 ---
 
@@ -75,8 +75,8 @@ CC 2.1.83 shipped 28 built-in tools. The live tools reference (checked 2026-11-2
 
 Documented and empirically observed behaviors researchers should know before relying on `WebFetch`:
 
-- **Minimal schema, no header customization.** The tool takes only `url` and `prompt` — there is no parameter for `User-Agent`, `Accept`, `Accept-Language`, or `Referer`. The permission specifier is `WebFetch(domain:...)` only ([permissions][permissions]).
-- **Cross-host redirects do not auto-follow.** When a fetched URL redirects to a different host, `WebFetch` returns the redirect target in a special format and asks the caller to issue a new `WebFetch` request — protecting against unintended cross-domain fetches without an explicit re-confirmation.
+- **Minimal schema, no header customization.** The documented inputs are a URL and a question; from v2.1.290 Claude can also fetch the next part of a long page ([tools reference][tools-ref], read 2026-12-27). There is no parameter for `User-Agent`, `Accept`, `Accept-Language`, or `Referer`. The permission specifier is `WebFetch(domain:...)` only ([permissions][permissions]).
+- **Cross-host redirects do not auto-follow.** When a redirect changes the host by more than adding or dropping `www.`, `WebFetch` returns the new URL and no page content, and Claude has to fetch the new URL itself ([tools reference][tools-ref], read 2026-12-27).
 - **GitHub URLs: prefer the `gh` CLI.** The tool's own description explicitly recommends `gh` CLI (`gh pr view`, `gh issue view`, `gh api`) for GitHub content — the API surface returns richer, structured data than HTML scraping.
 - **Two caches, not one.** A ~15-minute self-cleaning **content cache** is documented in the [tools reference][tools-ref] (page reuse for 15 minutes; configurable via `CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS`; checked 2026-11-26) (per-URL, holds fetched body). A separate **5-minute per-hostname safety-preflight cache** is documented in [data-usage][data-usage] (caches domain-allow decisions, not content). Don't conflate them when reasoning about cache hits.
 - **Default User-Agent is a bot token, not a browser.** `WebFetch` sends `Claude-User (claude-code/<version>; +https://support.anthropic.com/)` — observed as `Claude-User (claude-code/2.1.185; +https://support.anthropic.com/)` (`CC 2.1.185, Codespaces, 2026-06-22`, cross-verified against `postman-echo.com/headers` and `ifconfig.me/ua`). There is **no override**: no `User-Agent` parameter (per the minimal-schema note above) and no documented env var. CC identifies itself honestly (no browser spoofing), which is exactly why anti-bot WAFs reject it.

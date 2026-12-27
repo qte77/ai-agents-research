@@ -3,7 +3,7 @@ title: CC Web Scraping Plugins — Firecrawl & Playwright MCP vs Built-in Tools
 source: https://docs.firecrawl.dev/mcp-server
 purpose: Evaluate Firecrawl and Playwright MCP plugins for web scraping in Claude Code, compared to built-in WebFetch/WebSearch tools.
 created: 2026-03-12
-updated: 2026-11-26
+updated: 2026-12-27
 status: research
 ---
 
@@ -34,19 +34,19 @@ Both Firecrawl and Playwright are available in **two forms**. The underlying MCP
 - Same backend as Claude.ai web search ([source][cc-plugins-docs])
 - Supports `allowed_domains` and `blocked_domains` filtering
 - Returns only titles and URLs — no page body content ([source][cc-webfetch-docs])
-- **US-only** availability ([source][cc-system-prompts])
+- **US-only** availability per an older tool description ([source][cc-system-prompts]); the [tools reference][cc-tools-reference] states no region limit, only that WebSearch is not available on Amazon Bedrock (read 2026-12-27)
 - No additional cost beyond standard token pricing ([source][webfetch-api-docs])
 
 ### WebFetch
 
-**CC wrapper vs API tool**: CC's built-in WebFetch accepts a URL + question prompt and returns a **summarized answer** via a small model (likely Haiku). The API-level `web_fetch_20250910` tool returns **full document content** (text or base64 PDF) with optional citations ([source][webfetch-api-docs]).
+**CC wrapper vs API tool**: CC's built-in WebFetch accepts a URL + question prompt and returns an answer, not the page: for most pages a separate model call reads the page and answers the question. Which model does that is covered in [The `web-fetch` subagent][cc-tools-inventory-wfs]. The API-level `web_fetch_20250910` tool (API behaviour, not Claude Code's) returns **full document content** (text or base64 PDF) with optional citations ([source][webfetch-api-docs]).
 
 - **Architecture**: HTTP fetch → HTML-to-markdown conversion → LLM summarization ([source][cc-system-prompts]). Specific HTML-to-markdown library not disclosed; community reimplementations use Mozilla Readability + Turndown or html2text ([source][openclaude-gh])
 - **Security**: Claude cannot dynamically construct URLs — can only fetch URLs from user messages or prior search/fetch results ([source][webfetch-api-docs])
-- **Cache**: 15-minute self-cleaning cache ([source][cc-system-prompts])
-- **Size limit**: `maxContentLength: 10485760` (10MB) ([source][webfetch-pdf-issue])
+- **Cache**: 15-minute self-cleaning cache ([source][cc-system-prompts]); the tools reference documents the 15 minutes, settable with `CLAUDE_CODE_WEBFETCH_CACHE_TTL_MS`, and a download that fails after five minutes, settable with `CLAUDE_CODE_WEBFETCH_DEADLINE_MS` ([tools reference][cc-tools-reference], read 2026-12-27)
+- **Size limit**: `maxContentLength: 10485760` (10MB) per an issue report ([source][webfetch-pdf-issue]). The tools reference says WebFetch reads the first 100,000 (the unit is not stated), the `web-fetch` subagent reads pages of up to about 48,000 characters in full, and from v2.1.290 Claude can fetch the next part of a long page ([tools reference][cc-tools-reference], read 2026-12-27)
 - **HTTPS**: Automatic HTTP → HTTPS upgrade ([source][cc-system-prompts])
-- **PDF fetching**: API tool returns base64-encoded PDF data with automatic text extraction ([source][webfetch-api-docs]). **CC's wrapper has a known bug**: returns raw binary for PDFs, causing model hallucination from binary fragments ([source][webfetch-pdf-issue]). Workaround: `curl` + `pdftotext` + `Read`
+- **PDF fetching**: API tool returns base64-encoded PDF data with automatic text extraction ([source][webfetch-api-docs]). **CC's wrapper had a reported bug**: it returned raw binary for PDFs, causing model hallucination from binary fragments ([source][webfetch-pdf-issue]). The issue was closed as not planned on 2026-04-04; the tools reference does not say how WebFetch handles a PDF today (read 2026-12-27). Workaround: `curl` + `pdftotext` + `Read`
 - **Dynamic filtering** (`web_fetch_20260209`; the latest version is `web_fetch_20260318`, which adds `response_inclusion`, and `web_fetch_20260309` adds cache bypass): Claude can write and execute code to filter fetched content before it enters context, reducing token consumption. Requires code execution tool. Available with Claude 4.6 and later models and Claude Mythos Preview; Microsoft Foundry deployments on Azure support only `web_fetch_20250910` (checked 2026-11-26) ([source][webfetch-api-docs])
 - **No additional cost** beyond standard token pricing ([source][webfetch-api-docs]). Typical token usage: avg web page ~2,500 tokens, large doc ~25K, PDF ~125K ([source][webfetch-api-docs])
 
@@ -64,27 +64,27 @@ The built-in Read tool handles local PDFs and images natively:
 | Limitation | Impact |
 |---|---|
 | No JavaScript rendering | Cannot scrape SPAs or dynamic content |
-| No raw content output (CC wrapper) | Always summarized through LLM — API tool returns full content |
+| No raw content output (CC wrapper) | For most pages a separate model reads the page and Claude gets its answer — API tool returns full content |
 | No browser state | Cannot authenticate, fill forms, or navigate multi-step flows |
 | No batch operations | One URL at a time |
 | Two-step workflow | Must search, then fetch each result separately |
 | Protected sites blocked | Anti-bot measures and CAPTCHAs block requests |
-| PDF via WebFetch broken in CC | Returns raw binary, model hallucinates ([#23694][webfetch-pdf-issue]) |
-| WebSearch US-only | Not available outside the United States |
+| PDF via WebFetch in CC | Reported to return raw binary; issue closed as not planned, current behaviour undocumented ([#23694][webfetch-pdf-issue]) |
+| WebSearch region | US-only per an older tool description; the tools reference states only that it is not available on Amazon Bedrock (read 2026-12-27) |
 
 ### Native web stack as a pair — and its constraint floor
 
-WebSearch and WebFetch are a **pair**: WebSearch *discovers* (result blocks — titles + URLs/snippets, no page body), WebFetch *reads* one URL. To read a result you hand its URL to WebFetch — so every WebFetch fetch-side limit applies the moment you follow a search result. Both are **model-mediated** (output is summarized markdown, not raw HTML — see the WebFetch architecture above) and **cached ~15 min per URL**. Beyond that, they share a constraint floor that no input can configure around — the gap the heavier tiers exist to fill: Firecrawl / Playwright (below).
+WebSearch and WebFetch are a **pair**: WebSearch *discovers* (result blocks — titles + URLs/snippets, no page body), WebFetch *reads* one URL. To read a result you hand its URL to WebFetch — so every WebFetch fetch-side limit applies the moment you follow a search result. Both are **model-mediated** (for most pages Claude gets a model's answer, not raw HTML — see the WebFetch architecture above) and **cached ~15 min per URL**. Beyond that, they share a constraint floor that no input can configure around — the gap the heavier tiers exist to fill: Firecrawl / Playwright (below).
 
 | Constraint (beyond the Limitations table above) | Detail | Source |
 |---|---|---|
 | No request-header control | Inputs are only `url` + `prompt` — no custom `User-Agent`, `Referer`, or `Accept`, so header/UA-gated blocks can't be coaxed past | [tools reference][cc-tools-reference] |
 | No anti-bot bypass | Bot-protected sites return `403`; with no header control (and TLS/JA3 fingerprinting in play) there is no way around it | observed; [tools inventory][cc-tools-inventory] |
 | Auth/private URLs fail | Errors on authenticated/private URLs — use an authenticated tool (e.g. `gh`) instead | [tools reference][cc-tools-reference] |
-| Cross-host redirects not followed | Returned to you to re-invoke WebFetch with the new URL | [system prompt][cc-system-prompts] |
+| Cross-host redirects not followed | A redirect that changes the host by more than adding or dropping `www.` returns the new URL and no content | [tools reference][cc-tools-reference] |
 | HTTP → HTTPS upgrade | Plain-HTTP URLs are auto-upgraded before fetch | [system prompt][cc-system-prompts] |
 
-WebSearch adds two of its own: **US-only** region-locking (the API `web_search` tool exposes a `user_location` parameter; the Claude Code built-in does not), and **domain filtering as the only operator** (`allowed_domains` / `blocked_domains`; no other query operators beyond the search string). Both per the [web search tool][websearch-api-docs] docs.
+WebSearch adds two of its own: no location control (the API `web_search` tool exposes a `user_location` parameter; the Claude Code built-in does not; an older tool description calls it US-only, which the tools reference does not state), and **domain filtering as the only operator** (`allowed_domains` / `blocked_domains`; no other query operators beyond the search string). The API parameters are per the [web search tool][websearch-api-docs] docs.
 
 ## Firecrawl MCP Server
 
@@ -363,7 +363,7 @@ For event scraping across multiple sites:
 |---|---|---|---|
 | **Setup complexity** | None (built-in) | Low (API key + npx, or hosted OAuth) | Low (npx, no key) |
 | **JavaScript rendering** | No | Yes (cloud) | Yes (local browser) |
-| **Raw content access** | No (summarized only) | Yes (markdown, JSON, HTML) | Yes (accessibility tree, HTML) |
+| **Raw content access** | Mostly no (a separate model reads most pages) | Yes (markdown, JSON, HTML) | Yes (accessibility tree, HTML) |
 | **Batch scraping** | No | Yes (crawl; `batch_scrape` no longer listed) | No (one page at a time) |
 | **Site crawling/mapping** | No | Yes (crawl, map tools) | No |
 | **Structured extraction** | No | Extract tool deprecated (checked 2026-11-26) | No |
@@ -373,7 +373,7 @@ For event scraping across multiple sites:
 | **Cost** | Free (included) | Credits (1,000 free per month, checked 2026-11-26) | Free (local) |
 | **API key required** | No | Yes (REST API, cloud) / OAuth or limited keyless (hosted MCP) / No (self-hosted) | No |
 | **Privacy** | Content → Anthropic | Content → Firecrawl + Anthropic | Content → Anthropic |
-| **Self-QA (localhost)** | Limited | No (cloud can't reach localhost) | Yes (local browser) |
+| **Self-QA (localhost)** | No (refuses `localhost` and hostnames without a dot) | No (cloud can't reach localhost) | Yes (local browser) |
 | **Test code generation** | No | No | Yes (--codegen) |
 | **Token efficiency** | Low (LLM-summarized) | Medium (clean markdown) | Good (accessibility tree) |
 
@@ -542,6 +542,7 @@ For the Python-library landscape behind web crawling and source connectors (poly
 [cc-tools-reference]: https://code.claude.com/docs/en/tools-reference
 [websearch-api-docs]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
 [cc-tools-inventory]: ../configuration/CC-tools-inventory.md
+[cc-tools-inventory-wfs]: ../configuration/CC-tools-inventory.md#the-web-fetch-subagent-read-2026-12-26
 [firecrawl-claude-connector]: https://claude.com/connectors/firecrawl
 [firecrawl-claude-integration]: https://www.firecrawl.dev/integrations/claude
 [firecrawl-alexandria-claude]: https://www.firecrawl.dev/changelog/alexandria-claude

@@ -3,7 +3,7 @@ title: OpenAI Codex CLI (Terminal Agent)
 source: https://github.com/openai/codex
 purpose: Evaluate Codex CLI as an interactive and headless terminal coding agent, distinct from the cloud Codex environment.
 created: 2026-06-16
-updated: 2026-12-16
+updated: 2026-12-27
 status: trial
 platform_scope: [cursor, windsurf]
 ---
@@ -20,7 +20,7 @@ This doc covers the **terminal agent** only. The cloud Codex environment — a h
 
 ### Architecture
 
-The agent binary is written in Rust (about 97.5 % of the codebase per the GitHub language breakdown, checked 2026-11-26) with supplementary Python, TypeScript, and shell components. It runs fully on the local machine; the only network call is to the OpenAI API for inference.
+The agent binary is written in Rust (about 97.5 % of the codebase per the GitHub language breakdown, checked 2026-11-26) with supplementary Python, TypeScript, and shell components. It runs on the local machine and calls the OpenAI API for inference; web search also runs at OpenAI (see [Web fetch and search by harness](coding-agents-comparison-landscape.md#web-fetch-and-search-by-harness)).
 
 ### Approval modes and sandboxing
 
@@ -68,7 +68,7 @@ Codex detects the folder context automatically: version-controlled projects get 
 ### Key features (as of 2026-06-16, [CLI overview][features])
 
 - **Image input**: attach screenshots or design specs via `-i`/`--image` flag or paste in composer (PNG, JPEG)
-- **Web search**: built-in, uses OpenAI cached index by default; `--search` switches to live results
+- **Web search**: built-in, run at OpenAI; `--search` switches to live results. The source at `rust-v0.180.0` has four modes, disabled, cached (the default), indexed and live; a `web_search` config value wins, feature flags can pick cached or live, and another flag can turn the cached default into indexed ([config source][codex-cfg-src], read 2026-12-27)
 - **Model selection**: switch mid-session with `/model`. The [Codex pricing][codex-pricing] page (checked 2026-11-26) lists GPT-6.2 Astra and Sol, GPT-6.1 Terra and Sol and others, and names no single recommended model; CLI 0.171.0 (2026-11-20) added GPT-6.2 Sol and Astra with Sol as the default catalog selection ([changelog](https://learn.chatgpt.com/docs/changelog)). The earlier claim that GPT-5.5 was retired from Codex with ChatGPT sign-in on 2026-10-14 is unverified (the pricing page does not state it)
 - **Subagent parallelisation**: explicit fan-out for parallel subtasks (extra token cost)
 - **MCP support**: connect STDIO or streaming-HTTP Model Context Protocol (MCP) servers via `config.toml`; launched automatically
@@ -132,9 +132,11 @@ A `Stop` hook can return `"decision": "block"` to force another turn ([hooks][go
 | [CLI command-line reference][cli-ref] | `codex exec` flags, headless/CI options |
 | [AGENTS.md guide][agents-md] | Custom per-project instructions support |
 | [Codex config reference][codex-config-ref] | `model_provider` / `model_providers` keys, built-in `amazon-bedrock` and `gcp` provider keys (2026-11-23) |
+| [Codex config source at `rust-v0.180.0`][codex-cfg-src] | Web search modes and how the mode is chosen (read 2026-12-27) |
 | [Codex advanced configuration][codex-config-adv] | Custom provider, Azure and Ollama examples (2026-11-23) |
 
 [gh-codex]: https://github.com/openai/codex
+[codex-cfg-src]: https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs
 [dev-codex]: https://learn.chatgpt.com/docs
 [approvals]: https://learn.chatgpt.com/docs/agent-approvals-security
 [features]: https://learn.chatgpt.com/docs/codex/cli
