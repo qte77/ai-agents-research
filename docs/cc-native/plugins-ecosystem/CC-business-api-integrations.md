@@ -10,7 +10,7 @@ status: research
 
 ## Summary
 
-20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations, and Business Central since 2026-12-27) and several manufacturing software vendors also document MCP servers on their own pages; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Monitoring, infrastructure-as-code and hosting vendors are in [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting) (read 2026-12-08). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
+20+ business Model Context Protocol (MCP) servers are available for Claude Code, covering payments, accounting, CRM, ERP, productivity, and legal/IP domains. Three are official first-party servers (Stripe, HubSpot, Oracle NetSuite); one is from the vendor's official GitHub org (Xero). Microsoft (Dynamics 365 finance and operations, and Business Central, read 2026-12-27) and several manufacturing software vendors also document MCP servers on their own pages; see [ERP](#erp) and [Manufacturing and industrial](#manufacturing-and-industrial-plm-mes-cmms-plc) (read 2026-12-05). Monitoring, infrastructure-as-code and hosting vendors are in [Infrastructure operations](#infrastructure-operations-monitoring-infrastructure-as-code-hosting) (read 2026-12-08). Composio provides a universal hub covering about 1,900 toolkits (checked 2026-11-26).
 
 ## Payments
 
@@ -104,10 +104,10 @@ No public MCP server found (2026-03-26). Accountable is a German freelancer acco
 **Source**: [Microsoft Learn][bc-mcp] (page dated 2026-11-11, read 2026-12-27) | [update 28.0 notes][bc-28]
 
 - One hosted endpoint for Business Central online, `https://mcp.businesscentral.dynamics.com`; HTTP headers pick the tenant, environment, company and server configuration.
-- The default configuration is read-only: discovery tools over the API pages and API queries the signed-in user may use. Admins can enable create, modify, delete and API actions per configuration.
+- The built-in default configuration is read-only: discovery tools over the API pages and API queries the signed-in user may use. Admins can enable create, modify, delete and API actions per configuration, or make another configuration the default.
 - Auth: OAuth 2.0 authorization code flow with PKCE, with Microsoft Entra ID as the authorization server.
-- Hosts named: VS Code with GitHub Copilot, Copilot Studio, and other MCP clients such as Claude, ChatGPT and MCP Inspector.
-- Status: the update 28.0 notes list "Create agentic experiences with enhanced MCP server (now from Visual Studio Code and other MCP-compliant clients)" as general availability. The overview page says "Microsoft plans to introduce charges for Business Central MCP tools", with details to come.
+- Hosts named: VS Code with GitHub Copilot, Copilot Studio, and other MCP clients such as Claude, ChatGPT and MCP Inspector. VS Code and Copilot Studio use a preregistered application; other clients need their own app registration.
+- Status: the update 28.0 notes list "Create agentic experiences with enhanced MCP server (now from Visual Studio Code and other MCP-compliant clients)" as general availability, though the overview still marks its Data Query Tools as preview. The overview page says "Microsoft plans to introduce charges for Business Central MCP tools", with details to come.
 
 **SAP**: SAP's own GitHub orgs publish MCP servers for developer tooling, for example [cap-js/mcp-server](https://github.com/cap-js/mcp-server) and [SAP/mdk-mcp-server](https://github.com/SAP/mdk-mcp-server) (checked 2026-11-26); a first-party MCP server for SAP business data was not found as of 2026-03-26 (unverified).
 

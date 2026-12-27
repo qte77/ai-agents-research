@@ -702,13 +702,14 @@ tenant administration. Business Central's server is in
 
 | Server | Reaches | Status | Notes |
 |---|---|---|---|
-| Dataverse MCP server | Dataverse tables and records, remote at `https://{org}.crm.dynamics.com/api/mcp` [dataverse-mcp] | "The /api/mcp endpoint provides the generally available set of Dataverse MCP tools"; `/api/mcp_preview` adds preview tools once an admin enables them [dataverse-mcp-faq] | Copilot Studio is enabled by default; other clients, among them GitHub Copilot, Claude desktop and Claude Code, need a Power Platform admin to enable them per environment [dataverse-mcp-config]. Dataverse security roles and row-level security apply; use is measured in Copilot Credits [dataverse-mcp-faq] |
-| Microsoft MCP Server for IT Admins | Microsoft Graph: Entra read and write, Intune read-only, at `https://mcp.svc.cloud.microsoft/admin` | Renamed from Microsoft MCP Server for Enterprise, whose `/enterprise` endpoint is deprecated and "keeps working for a few months"; the overview page gives no preview or GA label [graph-mcp-admins] | Delegated permissions only; write tools ask for confirmation; no extra cost or separate license; 100 requests per minute per user; offered under the Microsoft APIs Terms of Use [graph-mcp-admins] |
+| Dataverse MCP server | Dataverse tables and records, remote at `https://{org}.crm.dynamics.com/api/mcp` [dataverse-mcp] or through the `@microsoft/dataverse` local proxy, which Learn recommends for most non-Microsoft clients that can run local servers [dataverse-mcp-clients] | "The /api/mcp endpoint provides the generally available set of Dataverse MCP tools"; `/api/mcp_preview` adds preview tools once an admin enables them [dataverse-mcp-faq] | Copilot Studio is enabled by default; other clients, among them GitHub Copilot, Claude desktop and Claude Code, need a Power Platform admin to enable them per environment [dataverse-mcp] [dataverse-mcp-config]. Dataverse security roles and row-level security apply; billable use is measured in Copilot Credits, and whether use is billed depends on the access route and licence [dataverse-mcp-faq] |
+| Microsoft MCP Server for IT Admins | Microsoft Graph: Entra read and write, Intune read-only, at `https://mcp.svc.cloud.microsoft/admin` | Renamed from Microsoft MCP Server for Enterprise, whose `/enterprise` endpoint is deprecated and "keeps working for a few months"; the overview page gives the server no preview or GA label, only the related Entra Dynamic permissions feature is marked preview [graph-mcp-admins] | Delegated permissions only; write tools ask for confirmation; no extra cost or separate license; 100 requests per minute per user; offered under the Microsoft APIs Terms of Use [graph-mcp-admins] |
 
 - **Catalog:** the `microsoft/mcp` repository (MIT, 3,958 stars, read 2026-12-27) builds the Azure and
   Fabric MCP servers and lists 33 Microsoft MCP servers; its only status label is "(Public Preview)" on
-  Fabric. On 2026-12-27 it still listed the deprecated `/enterprise` endpoint and listed Dataverse as a
-  local server, while Learn documents the remote URL above [ms-mcp-catalog].
+  Fabric. On 2026-12-27 it still listed the deprecated `/enterprise` endpoint, described that server as
+  read-only while Learn now lists Entra writes, and listed Dataverse only as `Local`, while Learn
+  documents both the remote URL and the local proxy [ms-mcp-catalog] [dataverse-mcp-clients].
 
 ## Licences (2026-11-18)
 
@@ -802,7 +803,7 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 | [Claude in Microsoft Foundry][claude-foundry] | Deployment types, absence of an EU-region type |
 | [Microsoft Foundry — Workflows (preview)][foundry-workflow] | December 2026 retirement, YAML continuity, JSON Schema output format per agent step |
 | [Work IQ overview][work-iq-overview] | REST/MCP/A2A surfaces, licensing model, Workspaces |
-| [Dataverse MCP server][dataverse-mcp], [FAQ][dataverse-mcp-faq], [configure][dataverse-mcp-config] | Remote URL, clients, GA and preview endpoints, default client, billing (read 2026-12-27) |
+| [Dataverse MCP server][dataverse-mcp], [FAQ][dataverse-mcp-faq], [configure][dataverse-mcp-config], [other clients][dataverse-mcp-clients] | Remote URL, local proxy, clients, GA and preview endpoints, default client, billing (read 2026-12-27) |
 | [Microsoft MCP Server for IT Admins][graph-mcp-admins] | Rename and deprecated endpoint, scope, permissions, cost, limits (read 2026-12-27) |
 | [microsoft/mcp catalog][ms-mcp-catalog] | Licence, stars, catalog entries and labels (read 2026-12-27) |
 | [Get started with Workflows in Microsoft 365 Copilot][workflows-agent-start] | Frontier early access, not GA |
@@ -846,6 +847,7 @@ licensing availability and terms can change, so confirm in the Product Terms bef
 [dataverse-mcp]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp
 [dataverse-mcp-faq]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-faq
 [dataverse-mcp-config]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-disable
+[dataverse-mcp-clients]: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-mcp-other-clients
 [graph-mcp-admins]: https://learn.microsoft.com/en-us/graph/mcp-server/overview
 [ms-mcp-catalog]: https://github.com/microsoft/mcp
 [workflows-agent-start]: https://support.microsoft.com/topic/get-started-with-workflows-in-microsoft-365-copilot-8c6aba25-db31-443d-8319-bc79747b280a
