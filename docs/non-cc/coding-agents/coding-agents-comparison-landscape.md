@@ -1,8 +1,8 @@
 ---
 title: Coding Agents and Harnesses Compared
-purpose: "Coding agents and harnesses compared from their own docs: input, media, configuration, CLI surface, billing, compaction, app builders; each cell sourced and dated."
+purpose: "Coding agents compared from docs and source: input, media, web tools, voice and vision, configuration, CLI surface, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-26
+updated: 2026-12-27
 status: assess
 ---
 
@@ -34,13 +34,13 @@ and image token cost in
 
 | Harness | Image | PDF | Video | Voice |
 |---|---|---|---|---|
-| Claude Code ([CLI reference](../../cc-native/configuration/CC-cli-reference.md)) | Drag and drop, `Ctrl+V` paste (`Alt+V` on Windows and WSL), or a path in the prompt ([workflows][cc-workflows]); the Read tool returns PNG, JPEG, GIF, WebP as visual content ([tools][cc-tools]) | Read tool reads PDFs, with page ranges for long ones ([tools][cc-tools]; detail in [Read Tool: PDF & Image Parsing](../../cc-native/plugins-ecosystem/CC-web-scraping-plugins-analysis.md#read-tool-pdf--image-parsing)) | not documented (checked 2026-11-22) | `/voice` dictation into the prompt; needs a claude.ai sign-in, not API-key or cloud-provider auth ([voice][cc-voice]) |
+| Claude Code ([CLI reference](../../cc-native/configuration/CC-cli-reference.md)) | Drag and drop, `Ctrl+V` paste (`Alt+V` on Windows and WSL), or a path in the prompt ([workflows][cc-workflows]); the Read tool returns PNG, JPEG, GIF, WebP as visual content ([tools][cc-tools]) | Read tool reads PDFs, with page ranges for long ones ([tools][cc-tools]; detail in [Read Tool: PDF & Image Parsing](../../cc-native/plugins-ecosystem/CC-web-scraping-plugins-analysis.md#read-tool-pdf--image-parsing)) | not documented (checked 2026-11-22) | `/voice` dictation into the prompt; needs a claude.ai sign-in, not API-key or cloud-provider auth ([voice][cc-voice]); hold to talk (default) or tap mode, transcribed on Anthropic's servers (read 2026-12-27) |
 | [Codex CLI](codex-cli-analysis.md) | Paste into the composer, or `--image`/`-i` with comma-separated or repeated paths ([image inputs][codex-img], [commands][codex-cmds]) | not documented (checked 2026-11-22) | not documented (checked 2026-11-22) | `/voice` or F8 starts a voice conversation, in a terminal build that supports voice ([commands][codex-cmds]) |
 | [Gemini CLI](gemini-cli-analysis.md) | `read_file` "Supports text, images, audio, and PDF"; clipboard image paste not documented (checked 2026-11-22) ([file tools][gemini-fs], [shortcuts][gemini-keys]) | Same `read_file` line ([file tools][gemini-fs]) | not documented (checked 2026-11-22); the same line lists audio, not video, though the code accepts video (see [Where media is processed](#where-media-is-processed)) | Hold `Space` to speak in Voice Mode ([shortcuts][gemini-keys]) |
-| [GitHub Copilot CLI](../agents/github-copilot-cli-analysis.md) | JPEG, PNG, GIF, WebP, HEIC and HEIF by `@path`, drag-and-drop or clipboard paste (`Alt+V`), with a model that supports image input ([using Copilot CLI][copilot-cli-use]); `--attachment PATH` in the [CLI reference][copilot-cli] | PDF attachments the same ways ([using Copilot CLI][copilot-cli-use]) | not documented (checked 2026-11-22) | `/voice` toggles voice mode and picks the microphone; `Ctrl+Space` toggles dictation ([CLI reference][copilot-cli]) |
+| [GitHub Copilot CLI](../agents/github-copilot-cli-analysis.md) | JPEG, PNG, GIF, WebP, HEIC and HEIF by `@path`, drag-and-drop or clipboard paste (`Alt+V`), with a model that supports image input ([using Copilot CLI][copilot-cli-use]); `--attachment PATH` in the [CLI reference][copilot-cli] | PDF attachments the same ways ([using Copilot CLI][copilot-cli-use]) | not documented (checked 2026-11-22) | `/voice` toggles voice mode and picks the microphone; `Ctrl+Space` toggles dictation ([CLI reference][copilot-cli]); transcription "runs entirely on your local machine" after a voice runtime and model download ([voice input][wt-copilot-voice], read 2026-12-27) |
 | [VS Code Copilot Chat](vscode-copilot-chat-analysis.md) | Attach images such as screenshots or UI mockups as context, with a "Mark Up" crop and draw step ([agent mode][vscode-agent]) | not documented (checked 2026-11-22) | not documented (checked 2026-11-22) | Voice Mode (experimental) listens for follow-ups and reads answers aloud ([agent mode][vscode-agent]) |
 | [Cursor](cursor-analysis.md) | Attach, drag and drop into the chat input, or `Cmd+V` paste including screenshots ([prompting][cursor-prompt]); the Read tool also supports image files ([overview][cursor-overview]) | not documented (checked 2026-11-22) | not documented (checked 2026-11-22) | Dictation turns speech into text in the chat input ([voice chat][cursor-voice]) |
-| [Cline](cline-analysis.md) | Drag files into chat; images need a multimodal model; paste not documented (checked 2026-11-22) ([working with files][cline-files]) | "images, PDFs, CSVs, and Excel files from your file system" ([working with files][cline-files]) | not documented (checked 2026-11-22) | not documented (checked 2026-11-22) |
+| [Cline](cline-analysis.md) | Drag files into chat; images need a multimodal model; paste not documented (checked 2026-11-22) ([working with files][cline-files]) | "images, PDFs, CSVs, and Excel files from your file system" ([working with files][cline-files]) | not documented (checked 2026-11-22) | Cline Desktop: voice input "requires a compatible speech-to-text provider" ([Cline Desktop][wt-cline-desktop], read 2026-12-27); the VS Code extension: not documented (checked 2026-11-22) |
 | [Aider](aider-analysis.md) | `/add <file>`, `/paste` from the clipboard, or filenames on the command line ([images][aider-img]) | not documented (checked 2026-11-22) | not documented (checked 2026-11-22) | `/voice`, then Enter to stop; transcribed as if typed ([voice][aider-voice]) |
 | [OpenCode](opencode-analysis.md) | The Read tool passes PNG, JPEG, GIF and WebP to the model, up to 20 MiB; paste and drag not documented (checked 2026-11-22) ([tools][oc-tools], [TUI][oc-tui]) | Read tool passes PDF, same 20 MiB limit ([tools][oc-tools]) | not documented (checked 2026-11-22) | not documented (checked 2026-11-22) |
 | [Amp](amp-analysis.md) | Attachment button, drag into the composer, or paste from the clipboard ([files and attachments][amp-files]) | "Amp can inspect images, PDFs, audio, and video directly" ([files and attachments][amp-files]) | Same line; also lists transcribing or summarising audio and video ([files and attachments][amp-files]) | The Amp apps add "dictation" ([manual][amp-manual]) |
@@ -64,8 +64,10 @@ and image token cost in
   (pasted video, gated by `video_in`) and Antigravity CLI (four container formats). Gemini CLI lists
   audio but not video in its file tools.
 - **Voice is input to the prompt, not media.** Most rows document dictation or a voice mode; Claude
-  Code's needs a claude.ai sign-in, Kiro's is stated to run on the user's machine by default, and
-  Antigravity's and Codex's are conversational.
+  Code's needs a claude.ai sign-in, Kiro's is stated to run on the user's machine by default, as is
+  Copilot CLI's (read 2026-12-27), and Antigravity's and Codex's are conversational. Where the speech is
+  transcribed, and which harnesses speak back, is in
+  [Voice and vision extras by harness](#voice-and-vision-extras-by-harness).
 - **Gating by model and policy.** Copilot CLI, Kimi Code, Cline and Zed each say image or video use
   needs a capable model. Copilot CLI's two pages differ on policy: the CLI reference says `--attachment` needs
   the model "and organization policy to allow vision input", while the usage page says attachments
@@ -110,7 +112,9 @@ first-party docs for the rest, each read 2026-11-27. Nothing was run.
 | OpenCode (`v1.19.6`) | Two read tools in the tree. The one in `packages/opencode` base64-encodes PNG, JPEG, GIF, WebP and PDF into a `data:` attachment with no resize. A newer `packages/core` read tool normalizes images through an image service whose resizer package is the `photon-node` WebAssembly build (`@silvia-odwyer/photon-node`); which tool the shipped binary uses was not traced | A file attachment with a data URL | Passed as an attachment, not parsed locally | `packages/opencode/src/tool/read.ts`; `packages/core/src/tool/read.ts`; `packages/core/src/image.ts` ([release][oc-rel]) |
 | Aider (`v0.86.0`) | Reads the file and base64-encodes it, no resize found in the paths read; Pillow is imported in `aider/models.py` and `aider/commands.py` (`ImageGrab` in the `/paste` command); the `models.py` use was not traced | An `image_url` message part with a data URL, only if the model is marked as supporting images or PDFs | Sent as an `image_url` part with a data URL plus a text part naming the PDF file, if the model metadata says it takes PDFs; not parsed locally | `aider/coders/base_coder.py`, `aider/utils.py`, `aider/models.py`, `aider/commands.py`, `requirements/requirements.in` ([release][aider-rel]) |
 
-Cline was not read at source; its row stays in [Input by harness](#input-by-harness).
+Cline was not read at source; its row stays in [Input by harness](#input-by-harness). The table was not
+re-read at later tags: at OpenCode `v2.6.7` (read 2026-12-27) the `packages/opencode` directory no
+longer exists.
 
 Model side (read 2026-11-27):
 
@@ -148,6 +152,63 @@ Findings from the table:
   tools reference: that doc described poppler as used for text extraction (now corrected there), while the
   tools reference names `pdftoppm`, which renders page images, for page-range reads; the whole-file path for short PDFs has no
   first-party description of where parsing happens.
+
+## Web fetch and search by harness
+
+Where a harness fetches a page or runs a search, and whether a model reads the page before the agent
+sees it. Evidence: harness source at a named release tag for the open-source rows (Codex CLI
+[`rust-v0.180.0`][wt-codex-rel], Gemini CLI [`v0.74.1`][wt-gemini-rel], OpenCode
+[`v2.6.7`][wt-oc-rel], Aider [`v0.86.0`][aider-rel], Cline [`v4.1.30`][wt-cline-rel]) and first-party
+docs or changelog for the closed ones, all read 2026-12-27. Nothing was run. "Not found" means not
+found in the files named, not that the feature is absent.
+
+| Harness | Fetch | Search | Controls | Source |
+|---|---|---|---|---|
+| Claude Code (closed source) | `WebFetch`; for most pages a separate model reads the page and Claude gets its answer, not the full text; refuses `localhost` and hostnames without a dot. Limits, cache and the `web-fetch` subagent: [The `web-fetch` subagent](../../cc-native/configuration/CC-tools-inventory.md#the-web-fetch-subagent-read-2026-12-26) and [Built-in Tools: WebSearch & WebFetch](../../cc-native/plugins-ecosystem/CC-web-scraping-plugins-analysis.md#built-in-tools-websearch--webfetch) | `WebSearch` at Anthropic; not available on Amazon Bedrock | Permission rules per domain | [Tools reference][cc-tools] |
+| Codex CLI | No local fetch tool found | The hosted Responses `web_search` tool; config `web_search` takes `disabled`, `cached` (default), `indexed` or `live`; `--search` turns on live search "(no per-call approval)"; full access promotes cached to live where live is allowed | Mode setting; admin list of allowed modes | `codex-rs/protocol/src/config_types.rs`, `codex-rs/tui/src/cli.rs`, `codex-rs/core/src/config/mod.rs` |
+| Gemini CLI | `web_fetch`, up to 20 URLs per call: first through the Gemini API URL-context tool (`urlContext`), so a Gemini model reads the pages and answers; fallback fetches locally (10 s timeout) and converts with `html-to-text` 9.0.5, cut at 250,000 characters | `google_web_search`: grounding with Google Search, returns an answer with sources | Blocks `localhost`, `.local` and private or reserved addresses, checking resolved addresses against DNS rebinding; 10 fetches per host per minute | `packages/core/src/tools/web-fetch.ts`, `packages/core/src/utils/fetch.ts`, `packages/core/src/config/defaultModelConfigs.ts` |
+| GitHub Copilot CLI (closed source) | `web_fetch` runs in the CLI; cuts a page at 10 MiB and serves it in pages of up to 20,000 characters (`start_index`, `max_length`) | `web_search` from the built-in GitHub MCP server | Blocks loopback, RFC 1918 private ranges and cloud metadata endpoints (IP check plus DNS pre-resolution); `COPILOT_WEB_FETCH_ALLOW_LOCALHOST=1` allows `localhost`; up to 10 redirects, each re-checked; `--allow-url`, `--deny-url` | [CLI reference][copilot-cli]; [changelog][wt-copilot-log] |
+| OpenCode | `webfetch` fetches locally and converts HTML to Markdown itself; no model reads the page first; 30 s timeout (120 s max) | `websearch` through a third-party plugin: Exa, Firecrawl, Parallel, Perplexity, Tavily or TinyFish | Up to 10 redirects, each new URL checked against the permission rules; no private-address check found in `webfetch.ts` | `packages/core/src/tool/plugin/webfetch.ts`, `packages/core/src/plugin/websearch/` |
+| Aider | No model tool: the user runs `/web <url>`, or Aider offers to add URLs it detects; Playwright when installed, else `httpx`; HTML to Markdown via BeautifulSoup and pandoc | None found | `--disable-playwright`; no private-address check found in `scrape.py` | `aider/scrape.py`, `aider/commands.py` |
+| Cline | `fetch_web_content` fetches locally; 30 s timeout; text cut at 50,000 characters; the prompt goes to the main model with the text, no separate model | Provider-native `web_search`, declared as a model capability for some providers | No private-address check found in the fetch executor | `sdk/packages/core/src/extensions/tools/executors/web-fetch.ts`, `sdk/packages/llms/src/providers/builtins.ts`, `docs/tools-reference/all-cline-tools.mdx` |
+
+Findings from the table:
+
+- **A model reads the page first in two harnesses.** Claude Code (a separate model, for most pages) and
+  Gemini CLI (URL context at the Gemini API). OpenCode and Cline hand the main model the converted text; Codex
+  CLI has no fetch tool of its own.
+- **Search runs at the model provider, except in OpenCode and Aider.** Codex CLI, Gemini CLI, Claude Code
+  and Cline use their providers' search; Copilot CLI uses GitHub's MCP server; OpenCode needs a
+  third-party search API; Aider has no search.
+- **Private-address blocking is documented or coded in Gemini CLI and Copilot CLI.** Claude Code refuses
+  `localhost` and hostnames without a dot; no such check was found in the OpenCode, Aider or Cline files read.
+
+## Voice and vision extras by harness
+
+Speech in and out, and the vision tools beyond reading an image file. Same sources and date as
+[Web fetch and search by harness](#web-fetch-and-search-by-harness), plus the Cline Desktop docs at
+`v4.1.30`. The docs-based voice cells are in [Input by harness](#input-by-harness).
+
+| Harness | Voice in | Voice out | Vision extras | Source |
+|---|---|---|---|---|
+| Claude Code (closed source) | Hold to talk (default) or tap to start and stop; audio goes to Anthropic's servers, not processed locally; needs a claude.ai sign-in; not in cloud, SSH or VS Code Remote sessions; speech model not named | None found | Computer use ([computer-use-agents-landscape.md](../agents/computer-use-agents-landscape.md)) and the Chrome extension ([CC-chrome-extension-analysis.md](../../cc-native/plugins-ecosystem/CC-chrome-extension-analysis.md)) | [Voice dictation][cc-voice] |
+| Codex CLI | `/voice` or F8 opens a realtime voice call with OpenAI; "Sign in with ChatGPT to use voice chat."; the default model depends on the protocol version: `gpt-realtime-1.5` (V1, V2) or `gpt-live-1.1-codex` (V3) | Yes: a speech-to-speech call | `view_image`; image generation with `gpt-image-2`, on by default (feature `image_generation`, stable), only with OpenAI auth | `codex-rs/tui/src/realtime_call.rs`, `codex-rs/core/src/realtime_conversation.rs`, `codex-rs/features/src/lib.rs`, `codex-rs/ext/image-generation/src/` |
+| Gemini CLI | Experimental, off by default (`voiceMode`); push-to-talk on Space by default; either the Gemini Live API (`gemini-3.1-flash-live-preview`, API key) or local `whisper-stream` from whisper.cpp | None found | Browser agent settings; its `analyze_screenshot` tool exists only when `visualModel` is set | `packages/core/src/voice/`, `packages/cli/src/config/settingsSchema.ts` |
+| GitHub Copilot CLI (closed source) | Transcribed on the user's machine after downloading a voice runtime and model; Windows x64 and ARM64, Linux x64, Apple Silicon (not Intel Macs); hold Space, or `Ctrl+X` then `V` | None found | Computer use and browser use as bundled plugins, both off by default; an image generation setting | [Voice input][wt-copilot-voice]; [CLI reference][copilot-cli]; [changelog][wt-copilot-log] |
+| OpenCode | Desktop app only: the composer mic or `Shift+Cmd+M` hands dictation to the separate Hex app; none found in the TUI | None found | `image_generate` tool through configured providers | `packages/desktop/features/dictation/src/lib.rs`, `packages/core/src/tool/plugin/image-generate.ts` |
+| Aider | `/voice`: records until Enter, then OpenAI `whisper-1` through `litellm`; needs an OpenAI key | None | None found | `aider/voice.py` |
+| Cline | Cline Desktop only: voice input needs a compatible speech-to-text provider, set under Voice Input; none found in the VS Code extension | None found | A browser session in the VS Code extension (`BrowserSession.ts`); not traced further | `docs/usage/cline-desktop.mdx`, `sdk/packages/llms/src/transcription.ts`, `apps/vscode/src/services/browser/BrowserSession.ts` |
+
+Findings from the table:
+
+- **Three places transcribe speech.** On the user's machine: Copilot CLI, and Gemini CLI with whisper.cpp.
+  At the harness vendor: Claude Code, Codex CLI, and Gemini CLI by default. At a provider the user
+  configures: Aider (OpenAI) and Cline Desktop.
+- **Of the seven harnesses read here, only Codex CLI speaks back.** Outside this table, the docs-based rows
+  for VS Code Copilot Chat and Antigravity in [Input by harness](#input-by-harness) also describe spoken replies.
+- **Voice sits in one surface.** OpenCode and Cline offer it only in their desktop apps.
+- **Image generation is built in** for Codex CLI, OpenCode and Copilot CLI (a setting); not found in the
+  others read.
 
 ## Configuration and policy by harness
 
@@ -624,7 +685,11 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [Claude Code: work with images][cc-workflows] | Drag, paste, path |
 | Links marked `ap-*` in [Unanswered prompts and automatic approval](#unanswered-prompts-and-automatic-approval) | Vendor docs and released source of the seven agents besides Claude Code, read 2026-12-16 |
 | [Claude Code: tools reference][cc-tools] | Read tool images and PDFs |
-| [Claude Code: voice dictation][cc-voice] | `/voice`, account requirement |
+| [Claude Code: voice dictation][cc-voice] | `/voice`, account requirement; hold and tap modes, server-side transcription (read 2026-12-27) |
+| [Copilot CLI: voice input][wt-copilot-voice] | On-device transcription, platforms, keys (read 2026-12-27) |
+| [Copilot CLI changelog][wt-copilot-log] | `web_fetch` limits and paging, `web_search` from the built-in GitHub MCP server, image generation setting (read 2026-12-27) |
+| [Cline Desktop docs at `v4.1.30`][wt-cline-desktop] | Voice input needs a speech-to-text provider (read 2026-12-27) |
+| Releases [Codex CLI `rust-v0.180.0`][wt-codex-rel], [Gemini CLI `v0.74.1`][wt-gemini-rel], [OpenCode `v2.6.7`][wt-oc-rel], [Cline `v4.1.30`][wt-cline-rel] | Source read for [Web fetch and search by harness](#web-fetch-and-search-by-harness) and [Voice and vision extras by harness](#voice-and-vision-extras-by-harness) (read 2026-12-27) |
 | [Codex: image inputs][codex-img] | Paste, `--image` |
 | [Codex: developer commands][codex-cmds] | `--image` flag, `/voice`, F8 |
 | [Gemini CLI: file tools][gemini-fs] | `read_file` text, images, audio, PDF |
@@ -800,6 +865,13 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [cc-workflows]: https://code.claude.com/docs/en/common-workflows
 [cc-tools]: https://code.claude.com/docs/en/tools-reference
 [cc-voice]: https://code.claude.com/docs/en/voice-dictation
+[wt-copilot-voice]: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/voice-input
+[wt-copilot-log]: https://github.com/github/copilot-cli/blob/main/changelog.md
+[wt-cline-desktop]: https://github.com/cline/cline/blob/v4.1.30/docs/usage/cline-desktop.mdx
+[wt-codex-rel]: https://github.com/openai/codex/releases/tag/rust-v0.180.0
+[wt-gemini-rel]: https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.1
+[wt-oc-rel]: https://github.com/anomalyco/opencode/releases/tag/v2.6.7
+[wt-cline-rel]: https://github.com/cline/cline/releases/tag/v4.1.30
 [codex-img]: https://learn.chatgpt.com/docs/image-inputs
 [codex-cmds]: https://learn.chatgpt.com/docs/developer-commands?surface=cli
 [gemini-fs]: https://geminicli.com/docs/tools/file-system/
