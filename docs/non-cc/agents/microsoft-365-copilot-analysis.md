@@ -451,8 +451,12 @@ assessment should confirm the path actually in use per workload before relying o
    apply to posture 2, and separately documents that Anthropic, not Microsoft, "stores most inputs
    and outputs for up to 30 days before deleting them"; if Anthropic's trust-and-safety classifiers
    flag a potential Usage Policy violation, content may be kept "for up to two years and trust and
-   safety classification scores for up to seven years" [eudb-subprocessor]. The page names Claude
-   Fable 5 and Claude Mythos 5 as examples of these Data Retention models. The page does not itself name which of
+   safety classification scores for up to seven years" [eudb-subprocessor]. The page (updated
+   2026-12-23) names Claude Fable 5, Claude Mythos 5 and Opus 5.6 as examples of these Data Retention
+   models, which it groups as "Covered Models" (formerly Fable-class models), for internal use only. For
+   "certain organizations" it says Fable models and Opus 5.6 run with Anthropic as a subprocessor under the
+   Microsoft Product Terms and DPA (posture 2) with no further opt-in; organisations not eligible for that
+   reach them only through this opt-in [eudb-subprocessor]. The page does not itself name which of
    Anthropic's own terms then governs this variant. Copilot Cowork's own what's-new log gives a
    concrete, dated instance of this variant in practice: the preview "Claude Fable 5" model is "off
    by default; an admin turns it on in the Microsoft 365 admin center under Copilot settings," and
@@ -480,8 +484,9 @@ not legal advice.
   the term EDP isn't meant to limit the benefits offered under the DPA and Product Terms"
   ([enterprise data protection][m365-edp], updated 2026-12-09). The Learn pages now say "Microsoft Copilot";
   the Product Terms keep a section titled "Microsoft 365 Copilot and Microsoft 365 Copilot Chat"
-  ([Product Terms: Microsoft 365][pt-m365]). The exception is the opt-in "Anthropic models with Data
-  Retention" (posture 3 above), which the subprocessor page excludes from the Product Terms and DPA [eudb-subprocessor].
+  ([Product Terms: Microsoft 365][pt-m365]). One exception to the DPA and Product Terms coverage is the
+  opt-in "Anthropic models with Data Retention" (posture 3 above), which the subprocessor page excludes from
+  both [eudb-subprocessor].
 - **Training.** The privacy page says "Prompts, responses, and data accessed through Microsoft Graph aren't
   used to train foundation LLMs, including those used by Microsoft Copilot" ([privacy][m365-priv], updated
   2026-12-09). The contract text, in the universal license terms of the Product Terms, says Microsoft
