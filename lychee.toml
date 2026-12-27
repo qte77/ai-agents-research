@@ -117,4 +117,5 @@ exclude = [
     "autodesk.com",  # 403 to lychee on blog and support pages (cax docs; owner 2026-12-27)
     "cadence.com",  # 403 to lychee on newsroom pages (cax docs; owner 2026-12-27)
     "sec.gov",  # 403 to automated clients on EDGAR filings (cax docs; owner 2026-12-27)
+    "www.inc.com",  # 403 to lychee on article pages (computer-use Doublespeed entry; owner 2026-12-27)
 ]

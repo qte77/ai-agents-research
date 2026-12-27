@@ -78,7 +78,7 @@ them as Gaussian splats, meshes or video ([blog][wl-marble]).
 | [Cosmos 3][cosmos] | NVIDIA | Open: code and models under OpenMDW-1.1 (per README); 12,614 stars | One model family that "sees, reasons, simulates, and acts". Super 64B and Nano 16B (May 2026), Edge 4B for on-device use on Jetson or RTX Pro 6000 (July 2026), plus driving variants post-trained from Nano | Recipes the README calls agent-runnable; synthetic data and simulation, with driving variants |
 | [V-JEPA 2 / 2-AC][vjepa2] | Meta | Open: mostly MIT, some files Apache-2.0; 4,987 stars | Self-supervised video encoder. V-JEPA 2-AC is a latent world model conditioned on actions; V-JEPA 2.1 released 2026-03-16 | Robot planning from image goals, without generating pixels |
 | [GWM-1][runway-gwm] | Runway | Hosted | Real-time, autoregressive model built on Gen-4.5 (2025-12-11), in three variants: Worlds, Avatars, Robotics. The page lists video up to 2 minutes and 720p as separate features | Runway says it is working toward one base model across domains and action spaces |
-| [HunyuanWorld-Voyager][voyager] | Tencent | Weights under the Tencent community licence, which excludes the EU, UK and South Korea and needs a separate licence above 1M monthly users; 1,618 stars | Explorable 3D world generation | Check the licence before any EU use |
+| [HunyuanWorld-Voyager][voyager] | Tencent | Weights under the Tencent community licence, which excludes the EU, UK and South Korea and needs a separate licence above 1M monthly users; 1,635 stars (read 2026-12-27) | Explorable 3D world generation | Check the licence before any EU use |
 | [Matrix-Game][matrix-game] | Skywork AI | Open: v4.0 Apache-2.0, repo root MIT, earlier versions keep their own terms; 3,054 stars | A series of open interactive world models | Open option for game-like environments |
 
 Star counts and licence fields are from `gh api` on 2026-12-14. Genie 4 has no release date on its page.
@@ -170,6 +170,9 @@ contact audio; the company's pages do not say it ships it.
   [CC-code-tooling-landscape.md § Not included](../../cc-community/CC-code-tooling-landscape.md#not-included).
 - **Kosmos** in [research-agents-landscape.md](../knowledge-management/research-agents-landscape.md) is a research agent, not NVIDIA Cosmos.
 - **Genie** in [databricks-genie-analysis.md](databricks-genie-analysis.md) is a Databricks product, not DeepMind's.
+- **Voyager:** HunyuanWorld-Voyager (Tencent's world model, in the table above) is unrelated to the 2023 Minecraft
+  agent paper [Voyager](../frameworks/agent-skill-evolution-research-landscape.md#voyager--a-skill-library-of-executable-code-2023-added-2026-12-27)
+  and to [OpenAI's Voyager partner program](../coding-agents/codex-cli-analysis.md#authentication-and-access).
 
 ## Sources
 
