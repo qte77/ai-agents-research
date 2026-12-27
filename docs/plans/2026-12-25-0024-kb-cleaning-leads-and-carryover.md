@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 and N469 on 2026-12-27. Next free ID: N470.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N475 on 2026-12-27. Next free ID: N476.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -80,3 +80,4 @@ Other carried rows have no source-map line.
 | ~~N470~~ | ~~Trending weekly run of 2026-12-21 (#1293): add unslop, Concat, awesome-gamedev-agent-skills and janestreet/agent_skills to the skills landscape and PhoneBox to the remote-access landscape, each checked at its README and the GitHub API~~ | agent | Shipped in #1650 |
 | ~~N471~~ | ~~Kalshi weekly run of 2026-12-21 (#1333): add the capability-score, Arena, OpenRouter market-share and app-download families to the trend-signals doc, each checked at the API record~~ | agent | Shipped in #1648 |
 | ~~N472~~ | ~~kalshi-watch report cuts its tables at 30 rows without saying so, and lists settlement sources for new markets past that cut (found in the #1333 triage): add a cap note and list only shown series~~ | agent | Shipped in #1649 |
+| ~~N475~~ | ~~Star refreshes from the 2026-12-21 trending triage (#1293) for 14 covered repos, re-read via `gh api` on the day; divemakeup's reassess trigger noted (owner-approved follow-up, 2026-12-27)~~ | agent | Shipped in #PR |
