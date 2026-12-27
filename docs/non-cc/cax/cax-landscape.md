@@ -3,14 +3,16 @@ title: Landscape — evidence, competitors, backend choice, contribution stance
 purpose: The research behind the design decisions, split out of plan 001 so the plan stays a plan
 created: 2026-07-20
 updated: 2026-12-27
-validated_links: 2026-12-26
-status: reference — dated, not needed to build
+status: reference
+source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape.md
 ---
 
-Extracted from [`../plans/001-v0.md`](../plans/001-v0.md) (§6, §12) on
+**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+
+Extracted from [`../plans/001-v0.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/plans/001-v0.md) (§6, §12) on
 2026-07-23 so the plan holds the design and this holds the evidence. Verdicts here were
 **re-checked against the render-first reframe** — several entries previously recorded
-adoptions that the red-team (distilled in [`../plans/001-v0.md`](../plans/001-v0.md) §3.1)
+adoptions that the red-team (distilled in [`../plans/001-v0.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/plans/001-v0.md) §3.1)
 later killed. Where a source's technique was rejected, that is now stated.
 
 Landscape sweeps are dated. The competitive picture (§3) was **re-swept 2026-07-25** across
@@ -44,7 +46,7 @@ and the human decides.
 the bounded auto-critique loop, the revert-on-break guard and the iteration cap. All three
 were killed: a deterministic gate that is authoritative-but-blind, with revert-on-break,
 *selects for gaming* (an honest fix that risks a deterministic regression gets discarded;
-a numerically-safe hack survives). See [`../plans/001-v0.md`](../plans/001-v0.md) §3.1.
+a numerically-safe hack survives). See [`../plans/001-v0.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/plans/001-v0.md) §3.1.
 
 | Technique | Result | Verdict |
 |---|---|---|
@@ -85,68 +87,68 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | Rhino (rhino3dm / Compute) | [§3.1](#31-backend-decision) | 2026-11-11 (checked) | not stated |
 | SolidPython | [§3.1](#31-backend-decision) | not stated | not stated |
 | Fusion 360 API | [§3.1](#31-backend-decision) | not stated | not stated |
-| Zoo / KittyCAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | not stated | not stated |
-| AdamCAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | not stated | not stated |
-| Backflip AI | [§3.2](landscape-adjacent.md#32-adjacent-projects) | not stated | not stated |
-| CAD-Assistant | [§3.2](landscape-adjacent.md#32-adjacent-projects) | not stated | not stated |
-| cad-agent | [§3.2](landscape-adjacent.md#32-adjacent-projects) | not stated | not stated |
-| openscad-agent | [§3.2](landscape-adjacent.md#32-adjacent-projects) | not stated | not stated |
-| BlenderLLM | [§3.2](landscape-adjacent.md#32-adjacent-projects) | not stated | not stated |
-| ScadLM | [§3.2](landscape-adjacent.md#32-adjacent-projects) | not stated | not stated |
-| MecAgent | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-14 (re-read) | adjacent (low) |
-| Leo AI | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-24 (read at source) | adjacent (low) |
-| jdilla1277/agentcad | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
-| flowful-ai/cad-skill | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
-| drawing-agent.com | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
-| CADSmith | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
-| rawwerks/VibeCAD, mfranzon/render, mitsuhiko/agent-stuff | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
-| EdwinjJ1/3d-print-skill | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
-| microsoft/CADFusion | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
-| CAD-Judge | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
-| AutoBrep | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
-| CAD-Llama | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
-| CADmium | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
-| OpenECAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
-| GeoCAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
-| LEAP71 (PicoGK) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-09-19 (updated 2026-12-18) | adjacent (low) |
-| Steenken case study, ABS housing (with his LinkedIn post) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-09 | not stated |
-| Steenken's earlier run, Pi 4 housing in Fusion | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-11 | not stated |
-| SolidCraft | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-19 | not stated |
-| Molitor, the incumbents' AI race (LinkedIn) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-23 | not stated |
-| Molitor follow-up, partnership map | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| PhysicsX Ai.rplane | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| The map's in-scope names, audited | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| AVEVA | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 (block date) | not stated |
-| Hexagon | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 (block date) | not stated |
-| Molitor's whitepaper | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| OpenAI on AI for hardware engineering | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| tanishqbhattad/rhino-mcp | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-26 | not stated |
-| Rhino beyond rhino-mcp | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-11 | not stated |
-| Blender: headless is easy, the domain is still wrong | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-11 | not stated |
-| Trace (buildwithtrace.com) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-10-09 | not stated |
-| KiCad and Fusion electronics (PCB beyond Trace) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-11 | not stated |
-| Altium file-format post (ECAD and LLM-workability) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-25 | adjacent (low) |
-| EPLAN, QElectroTech and EPLAN MCP servers (electrical CAE) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-24 | adjacent (low) |
-| BenchCAD 2.0 | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| NVIDIA-Omniverse/simready-central | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| MeltFlex | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| Kyrall | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-12 | not stated |
-| SOMA | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
-| Agentic AI in Engineering and Manufacturing (MIT-funded interview study) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
-| matchline | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) as a tool, but it changes a positioning claim |
-| Solvaix | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-11-23 (updated 2026-12-18) | adjacent (low) |
-| Sculta (formerly Forma) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
-| HappyCAD | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
-| USDCraft v2 | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
-| Forgis, control programs written by Claude Code (LinkedIn) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
-| Duygun, factory plan graded by a frozen simulation (LinkedIn) | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
-| Molitor's videos on fragmented engineering tools | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
-| acikyol/agent-cad-skill | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
-| A-G0D/cad-agent | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
-| AryaVora621/agentcad | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
-| shpigford/nurb | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
-| TiElixir/blender-anything | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-27 | adjacent (low) |
-| HKUDS/CLI-Anything | [§3.2](landscape-adjacent.md#32-adjacent-projects) | 2026-12-27 | adjacent (low) |
+| Zoo / KittyCAD | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | not stated | not stated |
+| AdamCAD | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | not stated | not stated |
+| Backflip AI | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | not stated | not stated |
+| CAD-Assistant | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | not stated | not stated |
+| cad-agent | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | not stated | not stated |
+| openscad-agent | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | not stated | not stated |
+| BlenderLLM | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | not stated | not stated |
+| ScadLM | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | not stated | not stated |
+| MecAgent | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-14 (re-read) | adjacent (low) |
+| Leo AI | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-24 (read at source) | adjacent (low) |
+| jdilla1277/agentcad | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
+| flowful-ai/cad-skill | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
+| drawing-agent.com | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
+| CADSmith | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
+| rawwerks/VibeCAD, mfranzon/render, mitsuhiko/agent-stuff | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
+| EdwinjJ1/3d-print-skill | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-07-25 (sweep) | not stated |
+| microsoft/CADFusion | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
+| CAD-Judge | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
+| AutoBrep | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
+| CAD-Llama | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
+| CADmium | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
+| OpenECAD | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
+| GeoCAD | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-09-10 (sweep) | not stated |
+| LEAP71 (PicoGK) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-09-19 (updated 2026-12-18) | adjacent (low) |
+| Steenken case study, ABS housing (with his LinkedIn post) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-10-09 | not stated |
+| Steenken's earlier run, Pi 4 housing in Fusion | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-10-11 | not stated |
+| SolidCraft | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-10-19 | not stated |
+| Molitor, the incumbents' AI race (LinkedIn) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-10-23 | not stated |
+| Molitor follow-up, partnership map | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| PhysicsX Ai.rplane | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| The map's in-scope names, audited | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| AVEVA | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 (block date) | not stated |
+| Hexagon | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 (block date) | not stated |
+| Molitor's whitepaper | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| OpenAI on AI for hardware engineering | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| tanishqbhattad/rhino-mcp | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-10-26 | not stated |
+| Rhino beyond rhino-mcp | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-11 | not stated |
+| Blender: headless is easy, the domain is still wrong | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-11 | not stated |
+| Trace (buildwithtrace.com) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-10-09 | not stated |
+| KiCad and Fusion electronics (PCB beyond Trace) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-11 | not stated |
+| Altium file-format post (ECAD and LLM-workability) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-25 | adjacent (low) |
+| EPLAN, QElectroTech and EPLAN MCP servers (electrical CAE) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-24 | adjacent (low) |
+| BenchCAD 2.0 | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| NVIDIA-Omniverse/simready-central | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| MeltFlex | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| Kyrall | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-12 | not stated |
+| SOMA | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
+| Agentic AI in Engineering and Manufacturing (MIT-funded interview study) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) |
+| matchline | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-23 | adjacent (low) as a tool, but it changes a positioning claim |
+| Solvaix | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-11-23 (updated 2026-12-18) | adjacent (low) |
+| Sculta (formerly Forma) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| HappyCAD | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| USDCraft v2 | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| Forgis, control programs written by Claude Code (LinkedIn) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| Duygun, factory plan graded by a frozen simulation (LinkedIn) | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| Molitor's videos on fragmented engineering tools | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-18 | adjacent (low) |
+| acikyol/agent-cad-skill | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
+| A-G0D/cad-agent | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
+| AryaVora621/agentcad | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
+| shpigford/nurb | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-26 | adjacent (low) |
+| TiElixir/blender-anything | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-27 | adjacent (low) |
+| HKUDS/CLI-Anything | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-27 | adjacent (low) |
 | earthtojake/text-to-cad | [§3.3](#33-earthtojaketext-to-cad--the-largest-adjacent-project) | 2026-07-20 (analysed; figures re-verified 2026-07-25) | not stated |
 | jdilla1277/agentcad (closest on thesis) | [§3.4](#34-jdilla1277agentcad--the-closest-on-thesis) | 2026-07-25 (found by sweep) | not stated |
 | ahujasid/mcp-for-blender (was blender-mcp) | [§3.5](#35-cad-mcp-servers) | not stated | not stated |
@@ -159,7 +161,7 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | Community Fusion-MCP servers (8+) | [§3.5](#35-cad-mcp-servers) | 2026-09-10 (same sweep) | not stated |
 | Claude for Manufacturing | [§3.5](#35-cad-mcp-servers) | 2026-11-14 | adjacent (low) |
 | Siemens Designcenter MCP server | [§3.5](#35-cad-mcp-servers) | 2026-12-18 | not stated |
-| Vendor and CAE agent tooling in `vendor-ai.md` and `cae.md` (pointer) | [§3.5](#35-cad-mcp-servers) | 2026-12-26 | adjacent (low) |
+| Vendor and CAE agent tooling in `cad-vendor-ai-analysis.md` and `cae.md` (pointer) | [§3.5](#35-cad-mcp-servers) | 2026-12-26 | adjacent (low) |
 | Revit 2027 MCP server and community Revit tools | [§3.5](#35-cad-mcp-servers) | 2026-09-19; wording settled 2026-12-26 | not stated |
 | revit-mcp / revit-mcp-server | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) | not stated |
 | Mira (pirros.com) | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) | not stated |
@@ -170,49 +172,48 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | UI-TARS-2 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | 2026-12-27 (re-read) | not stated |
 | Agent S3 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | 2026-12-27 (re-read) | not stated |
 | OmniParser v2 | [§3.6](#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg) | 2026-12-27 (re-read) | not stated |
-| Free alternatives to Revit for an agent BIM track (IfcOpenShell, ifc-lite, others) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-26 | not stated |
-| Constor | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-14 | adjacent (low) |
-| Moving Atoms | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18, re-checked 2026-12-27 | adjacent (low) |
-| S2Bench | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
-| ClearEdge3D Verity, FormFaber | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
-| Gaussian splatting | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
-| Gradon | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18 | adjacent (low) |
-| Awesome-AECO | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18 | not stated |
-| ArchLang | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-15 | adjacent (low) |
-| IfcOpenShell 0.9.0 + trimesh | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| ifcopenshell.validate, IfcClash, IfcTester | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| ifcopenshell.util.shape (quantity takeoff) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| Licences: ifcopenshell, ifcclash, ifctester, bcf-client | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| trimesh | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| IDS 1.0 (buildingSMART) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| buildingSMART Validation Service | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| Autodesk/revit-ifc | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| APS Model Derivative (.rvt to IFC) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| web-ifc-three | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| APS pricing | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| CODE-ACCORD | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
-| AutoCAD and Revit logs as evidence (§3.7.2) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-15 (researched) | adjacent (low) |
-| Blender + Bonsai MCP bridges | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
-| MutinyBIM | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
-| Bonsai's own pages (three apps, Blender 5.1 limit) | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
-| flinker ifc-mcp | [§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
-| Agent-CAD videos on YouTube | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| YouTube Data API (captions) | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| youtube-transcript-api | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| Supadata and SearchAPI.io | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| media.ccc.de | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| Thingi10K | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| Thingiverse | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| Printables | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| Fusion 360 Gallery | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
-| QuickTube | [§3.8](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (tried) | not stated |
+| Free alternatives to Revit for an agent BIM track (IfcOpenShell, ifc-lite, others) | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-26 | not stated |
+| Constor | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-14 | adjacent (low) |
+| Moving Atoms | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18, re-checked 2026-12-27 | adjacent (low) |
+| S2Bench | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
+| ClearEdge3D Verity, FormFaber | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
+| Gaussian splatting | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
+| Gradon | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18 | adjacent (low) |
+| Awesome-AECO | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-18 | not stated |
+| ArchLang | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-15 | adjacent (low) |
+| IfcOpenShell 0.9.0 + trimesh | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| ifcopenshell.validate, IfcClash, IfcTester | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| ifcopenshell.util.shape (quantity takeoff) | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| Licences: ifcopenshell, ifcclash, ifctester, bcf-client | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| trimesh | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| IDS 1.0 (buildingSMART) | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| buildingSMART Validation Service | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| Autodesk/revit-ifc | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| APS Model Derivative (.rvt to IFC) | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| web-ifc-three | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| APS pricing | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| CODE-ACCORD | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-10-06 (section heading) | not stated |
+| AutoCAD and Revit logs as evidence (§3.7.2) | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-11-15 (researched) | adjacent (low) |
+| Blender + Bonsai MCP bridges | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
+| MutinyBIM | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
+| Bonsai's own pages (three apps, Blender 5.1 limit) | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-27 | adjacent (low) |
+| flinker ifc-mcp | [§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate) | 2026-12-26 | adjacent (low) |
+| Agent-CAD videos on YouTube | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
+| YouTube Data API (captions) | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
+| youtube-transcript-api | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
+| Supadata and SearchAPI.io | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
+| media.ccc.de | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
+| Thingi10K | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
+| Thingiverse | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
+| Printables | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
+| Fusion 360 Gallery | [§3.8](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22) | 2026-11-22 (section heading) | not stated |
 
 ### 3.0 Sweep coverage — what was searched, and what was not
 
 Recorded so the next sweep does not redo the same ground. Re-swept 2026-07-25.
 **Re-swept 2026-12-26** for agent skills that check geometry. Three of the four new entries
 came from GitHub and web search leads, not from the marketplaces; the entries and a record of
-what was searched and what was not read are in [§3.2](landscape-adjacent.md#32-adjacent-projects).
+what was searched and what was not read are in [§3.2](cax-adjacent-landscape.md#32-adjacent-projects).
 
 **Searched, productive:** agent-skill and plugin marketplaces — skills registries (`npx
 skills`), `lobehub.com/skills`, `skillsmp.com`, `mcpmarket.com`, `claudemarketplaces.com`,
@@ -259,7 +260,7 @@ surfaced by search could not be independently verified (fetch exceeded size limi
 unconfirmed, not cited as fact.
 
 **Why this stays a landscape note, not a build candidate, even if built:** a learned
-surrogate is *more* CAE-shaped than a numerical solver, not less — [`cae.md`](cae.md) §1's
+surrogate is *more* CAE-shaped than a numerical solver, not less — [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md) §1's
 chain-of-judgement argument (mesh density, boundary conditions, load-case assumptions can
 all be wrong while a solver exits 0) still applies in full, plus the surrogate's own
 training-distribution coverage on top, with no grid-convergence-index analog to sanity-check
@@ -268,7 +269,7 @@ CAE — never a gate — if it is ever built at all.
 
 **2026-11-12 — owner-screenshot leads, first-party re-sourced.** 15 social-media leads swept;
 findings landed in §3.2 (BenchCAD 2.0, NVIDIA SimReady Central, MeltFlex, Kyrall) and
-[`vendor-ai.md`](vendor-ai.md) PTC section (two first-party Onshape blog posts). **Searched,
+[`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md) PTC section (two first-party Onshape blog posts). **Searched,
 empty or dropped:** AW-0 (UC Berkeley/NVIDIA robotics world-action model, arXiv:2610.30136 —
 confirmed robot-manipulation only, no CAD/OpenUSD tie despite a direct check); Nominal.io
 (confirmed as a real hardware test/telemetry platform, but its claimed agent-driven
@@ -288,8 +289,8 @@ be matched to a specific first-party source — **resolved 2026-11-12:** it is h
 context-management chapter (§3.2, the Molitor entries).
 
 **2026-12-18 — leads routed through issues #151, #153, #158 and #159.** Findings landed in
-§3.2, §3.7, [`benchmarking.md`](benchmarking.md) §2, [`cae.md`](cae.md) §3 and §5, and
-[`vendor-ai.md`](vendor-ai.md). **Dropped:**
+§3.2, §3.7, [`cad-benchmarking-landscape.md`](cad-benchmarking-landscape.md) §2, [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md) §3 and §5, and
+[`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md). **Dropped:**
 
 - PTC's agent connectors: the release pages weren't read at source, so they aren't cited.
 - Dalus: its page shows prompts to paste, not the Fusion consistency check the lead described.
@@ -300,7 +301,7 @@ context-management chapter (§3.2, the Molitor entries).
 
 **2026-12-18, second pass — the owner's screenshot inbox (2026-09-21 to 2026-12-16).** Most
 leads were already recorded here. New findings landed in §3.2, §3.5, §3.7,
-[`benchmarking.md`](benchmarking.md) §2 and [`cae.md`](cae.md) §3, with the LEAP71 account
+[`cad-benchmarking-landscape.md`](cad-benchmarking-landscape.md) §2 and [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md) §3, with the LEAP71 account
 re-read on the same day. This settles the leads of issue #158. **Dropped:**
 
 - A GPT-6.3 Astra demo rebuilding a CNC machine from one image: one post, no check described,
@@ -310,13 +311,13 @@ re-read on the same day. This settles the leads of issue #158. **Dropped:**
   that a separate program scores each run matches ours.
 
 **2026-12-18, third pass — papers already in the ai-agents-research knowledge base.** Three
-landed in [`benchmarking.md`](benchmarking.md) §2. **Dropped:**
+landed in [`cad-benchmarking-landscape.md`](cad-benchmarking-landscape.md) §2. **Dropped:**
 
 - [IFC-MCQ](https://arxiv.org/abs/2610.30533): tests whether a model can look facts up in an
   IFC file, not whether the building is right.
 - [A study of CAE simulation agents](https://arxiv.org/abs/2609.03718): compares agent setups
   on existing benchmarks. The point that matters here, that a run can execute and still be
-  physically wrong, is already in [`cae.md`](cae.md).
+  physically wrong, is already in [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md).
 - [Design-to-Plan](https://arxiv.org/abs/2608.24039): manufacturing process planning.
 - [PLCBench](https://arxiv.org/abs/2608.26882): attacks on industrial controllers.
 
@@ -341,7 +342,7 @@ Sources: [CadQuery][cadquery], [build123d][build123d], [OpenSCAD][openscad],
 
 ### 3.2 Adjacent projects
 
-Moved 2026-11-24 to [`landscape-adjacent.md`](landscape-adjacent.md#32-adjacent-projects).
+Moved 2026-11-24 to [`cax-adjacent-landscape.md`](cax-adjacent-landscape.md#32-adjacent-projects).
 
 ### 3.3 `earthtojake/text-to-cad` — the largest adjacent project
 
@@ -467,21 +468,21 @@ the most significant CAD-MCP entry in this table, but it doesn't change the verd
 same generation-only shape as everything else here.
 
 **Added 2026-12-18:** Siemens now has a first-party MCP server too, in Designcenter 2612
-([`vendor-ai.md`](vendor-ai.md), Siemens). One practitioner's [count][bdioui] (2026-12-12,
+([`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md), Siemens). One practitioner's [count][bdioui] (2026-12-12,
 96 engineering tools, not checked by us) lists 34 with an official server and 28 with
 community servers only.
 
 **Added 2026-12-26 — vendor and CAE agent tooling, kept in its own docs** (Rank: adjacent
-(low)). [`vendor-ai.md`](vendor-ai.md) now covers [Bentley](vendor-ai.md#bentley),
-[Nemetschek](vendor-ai.md#nemetschek-graphisoft-allplan-vectorworks-solibri) (Archicad,
-Allplan, Vectorworks, Solibri) and [Trimble](vendor-ai.md#trimble-sketchup-and-tekla)
+(low)). [`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md) now covers [Bentley](cad-vendor-ai-analysis.md#bentley),
+[Nemetschek](cad-vendor-ai-analysis.md#nemetschek-graphisoft-allplan-vectorworks-solibri) (Archicad,
+Allplan, Vectorworks, Solibri) and [Trimble](cad-vendor-ai-analysis.md#trimble-sketchup-and-tekla)
 (SketchUp, Tekla), with Autodesk's Inventor MCP Server and PTC's Onshape agents. Not every
 product there has an MCP server (Solibri and Tekla do not), and that doc says which do.
-[`cae.md`](cae.md#5-agent-facing-simulation-tooling) §5 lists CAE MCP servers, community ones for
+[`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md#5-agent-facing-simulation-tooling) §5 lists CAE MCP servers, community ones for
 CalculiX and OpenFOAM among them, and vendor servers for STAR-CCM+, SimScale and COMSOL; its
-[§2](cae.md#2-solver-feasibility--which-are-ci-viable) has Gmsh and CalculiX as the place to
+[§2](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md#2-solver-feasibility--which-are-ci-viable) has Gmsh and CalculiX as the place to
 start if CAE is ever built. EPLAN, with two community MCP servers and no official one, is in
-[§3.2](landscape-adjacent.md#32-adjacent-projects). None of these entries describes an
+[§3.2](cax-adjacent-landscape.md#32-adjacent-projects). None of these entries describes an
 independent check of what the agent wrote, so the verdict below stands.
 
 The same sweep found **8+ independent community Fusion-MCP servers**, all generation/
@@ -521,9 +522,9 @@ Fusion model they would sweep and would review every variant's render.
 Revit 2027.2 or later, in three configurations. Of the [39 tools][revitmcptools], Read has 8
 and does not modify the model; Write adds changing element parameters, moving and rotating;
 Experimental has all, including deleting elements and creating views, sheets and schedules,
-but no wall or other building element. The fuller account is in [§3.2](landscape-adjacent.md#32-adjacent-projects). On 2026-09-19 this was the
+but no wall or other building element. The fuller account is in [§3.2](cax-adjacent-landscape.md#32-adjacent-projects). On 2026-09-19 this was the
 second confirmed instance of Autodesk opening first-party MCP access across its product line;
-Inventor, with its MCP Server in [`vendor-ai.md`](vendor-ai.md#autodesk), is a third product
+Inventor, with its MCP Server in [`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md#autodesk), is a third product
 (Fusion alone has three servers there).
 
 Alongside it, a real community ecosystem exists, all generation/execution, not verification:
@@ -554,16 +555,16 @@ was found for Revit either — ArchiLabs is a genuine open question, not a count
 Fusion or SolidWorks GUIs. Commercial CAD AI uses native API/macro hooks. This is why the GUI leg, if ever built,
 would target to *browser*-based CAD via DOM selectors, which removes the pixel-guessing
 failure mode entirely. The GUI leg is deferred outright — plan §5. CLI-Anything
-([§3.2](landscape-adjacent.md#32-adjacent-projects), 2026-12-27) ships a FreeCAD command
+([§3.2](cax-adjacent-landscape.md#32-adjacent-projects), 2026-12-27) ships a FreeCAD command
 line for agents, per its README: another route through the app's code, not its screen.
 
 ### 3.7 BIM — three regimes; IFC adopted behind a data gate
 
-Moved 2026-11-24 to [`landscape-bim.md`](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate).
+Moved 2026-11-24 to [`bim-landscape.md`](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate).
 
 ### 3.8 Videos, transcripts and model repositories — researched 2026-11-22
 
-Moved 2026-11-24 to [`landscape-videos.md`](landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22).
+Moved 2026-11-24 to [`landscape-videos.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22).
 
 ## 4. Upstream contribution stance
 

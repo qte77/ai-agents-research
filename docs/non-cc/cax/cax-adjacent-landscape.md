@@ -3,11 +3,13 @@ title: Landscape — adjacent projects (§3.2)
 purpose: Section 3.2 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
 created: 2026-11-24
 updated: 2026-12-27
-validated_links: 2026-12-26
-status: reference — dated, not needed to build
+status: reference
+source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md
 ---
 
-Back to the hub: [`landscape.md`](landscape.md).
+**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-adjacent.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+
+Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 
 <!-- markdownlint-disable-next-line MD001 -->
 ### 3.2 Adjacent projects
@@ -236,7 +238,7 @@ generation, with the model iterating on its own code; no independent geometry ch
 described. Commenters' additions (SimScale, CoLab, Synera, Istari Digital) are CAE, design
 review, workflow automation and data lineage respectively — none verify CAD geometry. The
 vendors' features themselves — what shipped, usage patterns, and what checks the output — are
-in [`vendor-ai.md`](vendor-ai.md).
+in [`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md).
 
 **Added 2026-11-12 — same author, follow-up ([Molitor, LinkedIn, 2026-11-11][molitor2]).** A
 partnership map, "Who Builds Engineering AI With Whom?" — 273 collaborations among 247
@@ -256,13 +258,13 @@ pressure, lift-to-drag, stability and stress in seconds, and the shape exports a
 check is that surrogate, with a stated uncertainty; independent validation is left to the user
 (conventional calculation, or print it and see whether it flies), and no flight test is
 reported. The design and its check both come from the vendor's own models, the pattern
-`vendor-ai.md` records for CAD vendors. Nothing to adopt.
+`cad-vendor-ai-analysis.md` records for CAD vendors. Nothing to adopt.
 
 **Added 2026-11-12 — the map's in-scope names, audited.** A read-only audit read all 26 video
-frames and grepped about 205 legible names against this file, `vendor-ai.md` and `cae.md`:
+frames and grepped about 205 legible names against this file, `cad-vendor-ai-analysis.md` and `cae.md`:
 the CAD/CAE incumbents were already covered; most other names are cloud, LLM, robotics,
 automotive, life-science or chip companies — context, out of scope (all 204, with the reason
-per category and their homepages, in [`engineering-ai-map.md`](engineering-ai-map.md)). The in-scope gaps,
+per category and their homepages, in [`engineering-ai-map-landscape.md`](engineering-ai-map-landscape.md)). The in-scope gaps,
 checked at the vendors' own sites (AVEVA, Hexagon and the sale re-checked here; the rest
 agent-checked, not re-read): **[AVEVA][avevaai]** — in Unified Engineering E3D, "Generative
 AI produces multiple clash-free options in minutes" for plant layouts, and "Point Cloud
@@ -733,7 +735,7 @@ every commit found 35 clashes and the reviewing agent 22 more, all reported fixe
 reading: better than the run above, because a fixed check and a model now report separately.
 The post mentions no engineer's review and links no model. An eight-storey office run that
 secondary reports credit to Solvaix is claimed in a post that speaks for Moving Atoms
-([§3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate)).
+([§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate)).
 
 **Added 2026-12-18 — leads routed through issue #153: Sculta, HappyCAD, Leo AI.**
 
@@ -843,7 +845,7 @@ authors' own.
 **Our reading:** blender-anything's labels are close to our rule that a size nobody checked is
 not reported as checked (`SKIP`, never `PASS`). Tagging each report value as measured from the
 geometry or taken from the brief is an idea only, untested and not planned. CLI-Anything is
-another code route into FreeCAD, which fits [§3.6](landscape.md#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg):
+another code route into FreeCAD, which fits [§3.6](cax-landscape.md#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg):
 CAD automation goes through the app's code, not its screen. **Effect on the plan:** no
 decision changes.
 

@@ -2,16 +2,16 @@
 title: Benchmark practice — what the literature and RDI ask of a benchmark, and where ours stands
 purpose: Evidence behind plan §5 BENCH-3 and the 2026-11-13 re-gating of the benchmark rows; not needed to build
 created: 2026-11-13
-updated: 2026-12-26
-validated_links: 2026-12-26
+updated: 2026-12-27
 status: reference
+source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/benchmarking.md
 ---
 
-# Benchmark practice
+**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/benchmarking.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/benchmarking.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
 
 What published work and the AgentBeats organisers (Berkeley RDI) say a good benchmark needs,
 compared with this repo's `bench/`. The decisions this informs live in
-[`plans/001-v0.md`](../plans/001-v0.md) §5 (rows BENCH, BENCH-2, BENCH-BIM, BENCH-3), not
+[`plans/001-v0.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/plans/001-v0.md) §5 (rows BENCH, BENCH-2, BENCH-BIM, BENCH-3), not
 here. Everything below was read at its source unless marked "abstract only". Summaries are
 in this project's own words. Quotes are short and marked.
 
@@ -184,7 +184,7 @@ PolyForm Noncommercial and its benchmark data CC BY-NC 4.0, so neither can be re
 
 ## 4. ArchLang's evaluation, the most developed one we found (read 2026-11-15)
 
-[ArchLang](https://github.com/ChanMeng666/archlang) (see [landscape §3.7](landscape-bim.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate))
+[ArchLang](https://github.com/ChanMeng666/archlang) (see [landscape §3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate))
 measures whether a model writes valid, sound and intent-matching floor plans from a brief.
 This is read from its `eval/` and `dataset/` READMEs and `eval/results.md`. What it does that
 we don't yet do:

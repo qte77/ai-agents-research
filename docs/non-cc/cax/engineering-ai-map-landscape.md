@@ -2,17 +2,17 @@
 title: Engineering-AI partnership map — the companies out of this project's scope, and why
 purpose: Record of what the 2026-11-11 Molitor map names that this project deliberately does not cover; not needed to build
 created: 2026-11-12
-updated: 2026-11-12
-validated_links: 2026-11-12
+updated: 2026-12-27
 status: reference
+source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md
 ---
 
-# Engineering-AI partnership map: out of scope
+**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/engineering-ai-map.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
 
-Dirk Molitor's "Who Builds Engineering AI With Whom?" map (LinkedIn, 2026-11-11; [`landscape.md`](landscape.md) §3.2)
+Dirk Molitor's "Who Builds Engineering AI With Whom?" map (LinkedIn, 2026-11-11; [`cax-landscape.md`](cax-landscape.md) §3.2)
 names about 247 companies. This project checks AI-generated **engineering geometry** — CAD,
 with BIM and CAE as adjacent areas — so most of the map is context, not scope. The in-scope
-names are covered in [`landscape.md`](landscape.md) §3.2 and [`vendor-ai.md`](vendor-ai.md); this file lists the
+names are covered in [`cax-landscape.md`](cax-landscape.md) §3.2 and [`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md); this file lists the
 rest, grouped by why they are out of scope.
 
 **How it was compiled.** A read-only agent transcribed the names from the post's 26 video

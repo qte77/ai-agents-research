@@ -3,13 +3,13 @@ title: Incumbent CAD vendors' AI features — what shipped, how it is used, what
 purpose: Reference for the vendor AI tools named in the 2026-10-23 "vendor war" timeline; not needed to build
 created: 2026-10-23
 updated: 2026-12-27
-validated_links: 2026-12-26
 status: reference
+source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/vendor-ai.md
 ---
 
-# Incumbent CAD vendors' AI features
+**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/vendor-ai.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/vendor-ai.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
 
-The starting point is Dirk Molitor's timeline of vendor AI launches (`landscape.md` §3.2,
+The starting point is Dirk Molitor's timeline of vendor AI launches (`cax-landscape.md` §3.2,
 2026-10-23). This file collects what Dassault, Siemens, Autodesk, Ansys/Synopsys and PTC
 actually shipped, how people use it, and what — if anything — checks the output.
 
@@ -62,7 +62,7 @@ agent connects; this file keeps what each vendor shipped and what checks the out
   models and process data". In SOLIDWORKS (blog, 2026-04-13) ✓, LEO covers "generating
   assemblies to converting images to meshes, running simulation studies, or troubleshooting
   design errors". SaaS only; not in CATIA V5 (GoEngineer, reseller, 2026-10-01). Dassault's
-  own LEO "is a separate product from Leo AI" (the startup, `landscape.md` §3.2).
+  own LEO "is a separate product from Leo AI" (the startup, `cax-landscape.md` §3.2).
 - **3DEXPERIENCE over MCP** — the [platform page][d-3dx] (read 2026-12-18) says customers can
   connect their own AI agents through MCP services, and that critical changes and large data
   updates need human review before they run. No tool list or availability is stated.
@@ -118,7 +118,7 @@ agent connects; this file keeps what each vendor shipped and what checks the out
   from a Linux host (Fusion itself still has no confirmed Linux build) and hand the STL to
   `caxgauge check` — a candidate Fusion track for the benchmark.
 - **Fusion MCP (desktop)** — local server for a running Fusion (blog, 2026-05-07); the
-  general form of the Claude connector (`landscape.md` §3.5). **Fusion Data MCP Server** —
+  general form of the Claude connector (`cax-landscape.md` §3.5). **Fusion Data MCP Server** —
   cloud, data/PDM only, no geometry (blog, 2026-07-02).
 - **Autodesk Assistant script execution** ✓ (blog, 2026-04-29): it can "now write and execute
   scripts against the Fusion API"; "Coverage is tied to the API"; scripts are ephemeral
@@ -156,7 +156,7 @@ agent connects; this file keeps what each vendor shipped and what checks the out
   chat assistant that "does not have access to your data". A forum user (billy2, Oct 2025)
   compared it with Gemini and found Gemini better on one question — the only hands-on
   comparison found in this survey.
-- **Onshape FeatureScript MCP Server** — shipped 2026-08-13 (`landscape.md` §3.2). **Onshape
+- **Onshape FeatureScript MCP Server** — shipped 2026-08-13 (`cax-landscape.md` §3.2). **Onshape
   AI Agents** — announced 2026-07-14 under Onshape Labs as "expected soon".
 - **Added 2026-12-26: Onshape Agents and more MCP servers** — PTC NEXT [release][p-next]
   (2026-12-01, read 2026-12-26; vendor claims). Onshape "introduces" agents that build and
@@ -182,7 +182,7 @@ agent connects; this file keeps what each vendor shipped and what checks the out
   multiple specialised agents for "verifying geometry, inferring mates, correcting issues,
   and delivering a simulation-ready asset" — in the post's own words — "without manual
   intervention." **Not independent verification of the resulting model** — it prepares a
-  simulation input, the same shape as the SimReady Central pipeline (`landscape.md` §3.2),
+  simulation input, the same shape as the SimReady Central pipeline (`cax-landscape.md` §3.2),
   not a check of whether the CAD design itself is correct. Also not a robot-assembly use
   case specifically, despite the name — it's geometry-to-simulation prep.
 - **Creo AI Assistant** (Creo 13, 2026-06-10) — *Advise* (free, documentation answers, "does
@@ -352,4 +352,4 @@ Siemens — [Product Cost Management 2612][s-tcpcm]. PTC — [PTC NEXT, Onshape]
 - **Added 2026-12-26:** Tekla's AI features after the 2025-11-10 announcement; whether any of
   the BIM vendors' MCP servers writes or exports IFC; Archicad element creation over MCP;
   Allplan Workflow Builder's tool list. No BIM vendor server was installed or run.
-- The timeline dates not re-checked per vendor (see `landscape.md` §3.2).
+- The timeline dates not re-checked per vendor (see `cax-landscape.md` §3.2).

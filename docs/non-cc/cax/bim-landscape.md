@@ -3,11 +3,13 @@ title: Landscape — BIM (§3.7)
 purpose: Section 3.7 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
 created: 2026-11-24
 updated: 2026-12-27
-validated_links: 2026-12-26
-status: reference — dated, not needed to build
+status: reference
+source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-bim.md
 ---
 
-Back to the hub: [`landscape.md`](landscape.md).
+**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-bim.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-bim.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+
+Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 
 <!-- markdownlint-disable-next-line MD001 -->
 ### 3.7 BIM — three regimes; IFC adopted behind a data gate
@@ -61,7 +63,7 @@ primary source is fetched. No such consumer currently exists (§4 lists only
 `so101`/`i3mega`), so this stays a landscape note, not a trigger.
 
 **Regime 3 — building code / regulatory compliance.** A third, distinct regime, and
-structurally **not** like a bbox check — it's the same shape [`cae.md`](cae.md) §1
+structurally **not** like a bbox check — it's the same shape [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md) §1
 already named for `peak_stress < yield`: a scalar (or pass/fail) at the end of a chain of
 independent judgements (correct rule retrieval, correct interpretation of ambiguous code
 text, correct classification of building elements), any of which can be wrong while it
@@ -332,7 +334,7 @@ plans: an agent writes `.arch` source, and a deterministic compiler draws a dime
 It's the same shape as this repo: an agent generates, deterministic checks report, a human
 decides. It's for a different artefact, though: 2D plans, not meshes. Its evaluation method
 is the most developed we've seen, and is summarised in
-[`benchmarking.md`](benchmarking.md) §4. **Effect on the plan:** none. It isn't a consumer,
+[`cad-benchmarking-landscape.md`](cad-benchmarking-landscape.md) §4. **Effect on the plan:** none. It isn't a consumer,
 since it checks its own output, and the gauge would duplicate its GLB checks.
 
 #### 3.7.1 IFC toolchain and standards — verified 2026-10-06
