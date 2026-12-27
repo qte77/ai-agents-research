@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 ## Summary
@@ -715,6 +715,7 @@ counterpart.
 | [reanimate][reanimate] | MIT | 3,194 | Rebuilds an animation from a live URL, screen recording, mp4, GIF or Lottie file, then films the copy the same way and compares timing and pixels over repeated rounds (README: usually 2 to 5) | Claude Code (the only agent the README says it was tested with); other `SKILL.md` readers may work |
 | [scroll-world][scroll] | MIT | 11,497 | Builds a scroll-scrubbed "fly through the world" landing page for a brand | Claude Code plugin, Codex, any `SKILL.md` agent |
 | [dimensional-drawing][dimdraw] | MIT | 2,326 | Turns a UI component into a one-page measured spec drawing (paddings, gaps, radii, layers) | Claude Code (copy into `~/.claude/skills/`), claude.ai Skills upload, headless Playwright path |
+| [heydamir/unslop][unslop] | CC-BY-4.0 (a content licence, not a software one) | 34,226 (read 2026-12-27) | Lists the generic marks first (purple gradients, glows, emoji labels, loud copy, uneven spacing), picks a direction from the product, then reworks the screen in passes; any front-end stack, and it can start from a live URL. Not the [unslop-anything](#erkamyamanunslop-anything) detector | Claude Code plugin (own marketplace), Codex, Google Antigravity |
 
 Evidence level: every "what it does" cell is the repo's own description (documented or vendor claim); the
 reanimate README's per-clone "frames identical" table and the star counts are unverified by us. Stars on
@@ -836,6 +837,18 @@ A harness (`ga`) and a set of skills with which a coding agent turns a topic int
 
 **Idea to reuse:** the same games are also environments for training and testing agents (`ga env`, `ga arena`). Since 2026-12-11 the test tasks differ from the training ones, so an agent that only memorised an opening no longer passes (README read 2026-12-16). Adoption check: created 2026-12-06; 764 forks, 23 contributors, with outside contributors credited by pull request; no user study, and no named users in the README.
 
+### gamedev-skills/awesome-gamedev-agent-skills
+
+**Repo**: [gamedev-skills/awesome-gamedev-agent-skills][gamedevskills] | **Stars**: 18,515 (`gh api` read 2026-12-27) | **License**: Apache-2.0 (licence API read 2026-12-27) | **Version**: v3.1.0 (2026-12-20)
+
+82 game-development skills over 12 engines (Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox and others) behind a router skill that picks what a project needs. The README names Claude Code, Codex, Cursor, GitHub Copilot and Gemini CLI as hosts. Evidence level: the project's own selection check (410 requests to three model sessions that saw only skill names and descriptions) reports 96.85% of picked skills as expected and 99.21% of needed skills found, and the README says the tested 3.0.0 descriptions were tuned on most of those requests, so the figures are self-measured and in-sample. Adoption check (read 2026-12-27): created 2026-06-24, 2,006 forks, 90 watchers. Compare [opengame](#nexu-ioopengame) (studio app with templates) and [Game-Anything](#hkudsgame-anything) (games for learning).
+
+### jub0t/Concat
+
+**Repo**: [jub0t/Concat][concat] | **Stars**: 29,925 (`gh api` read 2026-12-27) | **License**: AGPL-3.0 (licence API read 2026-12-27) | **Version**: v0.2.15 (2026-12-27)
+
+A local video editor (Windows, macOS, Linux, Android) that cuts video by editing its transcript, makes shorts and word-timed captions and removes backgrounds. A built-in MCP server (`concat --mcp`) lets Claude and other agents drive the edits, and a JSON-RPC API does the same for scripts (README read 2026-12-27). Unlike [ffmpeg-skill](#kajisho5ffmpeg-skill) it is an editor app with an agent interface rather than a skill. The README carries paid-sponsor links. Adoption check: created 2026-08-25, 3,652 forks; stars are popularity, not measured effect.
+
 ## Domain skills: LLM-serving infrastructure
 
 ### BBuf/AI-Infra-Auto-Driven-SKILLS
@@ -909,6 +922,14 @@ they are listed under [Not included](#not-included) with their reassess triggers
 
 A GitHub search on 2026-12-22 found no UK, French, Austrian or EU-wide legal skill pack with more than a
 few stars; some queries hit the search rate limit, so this is not proof of absence.
+
+## Domain skills: tutoring
+
+### janestreet/agent_skills
+
+**Repo**: [janestreet/agent_skills][janestreetskills] | **Stars**: 21,791 (`gh api` read 2026-12-27) | **License**: MIT (licence API read 2026-12-27) | **Version**: no GitHub releases; last push 2026-11-30
+
+One skill so far, `socratic-tutor`: the agent runs a diagnostic, builds a skill map with levels 0 to 5, asks one question at a time, schedules spaced review and ends with an assessment. It is a plain `SKILL.md`, so any agent that reads the format can load it, and the README also suggests pasting it into a chatbot. The README says the skills are exported from Jane Street's internal repository and that pull requests adding skills or changing their text are not wanted. Why it is here: a named firm publishing a skill it uses internally. The star count for a single skill is popularity, and no learning effect is measured.
 
 ## Engineering-discipline skills
 
@@ -994,6 +1015,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | Source | Content |
 |---|---|
 | [forcedotcom/sf-skills][sf-skills] | README, LICENSE, repo tree and latest release (`gh api` read 2026-12-10) |
+| [heydamir/unslop][unslop], [awesome-gamedev-agent-skills][gamedevskills], [jub0t/Concat][concat], [janestreet/agent_skills][janestreetskills] | READMEs, licence API, repo metadata and latest releases (`gh api` read 2026-12-27) |
 | [gstack][gstack] | Founder/engineering workflow skills |
 | [pm-skills][pm-skills] | Product management skill framework |
 | [claude-code-best-practice][ccbp] | Community knowledge base |
@@ -1068,6 +1090,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [bbuf-skills]: https://github.com/BBuf/AI-Infra-Auto-Driven-SKILLS
 [unslop-repo]: https://github.com/erkamyaman/unslop-anything
 [uupm]: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+[unslop]: https://github.com/heydamir/unslop
+[gamedevskills]: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+[concat]: https://github.com/jub0t/Concat
+[janestreetskills]: https://github.com/janestreet/agent_skills
 [taste]: https://github.com/Leonxlnx/taste-skill
 [od]: https://github.com/nexu-io/open-design
 [ffmpegskill]: https://github.com/kajisho5/ffmpeg-skill
