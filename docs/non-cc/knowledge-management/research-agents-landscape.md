@@ -123,8 +123,8 @@ AI-Generated Scientific Simulation][judge-agent-withdrawn] (Chengshuai Yang, Nex
 2603.25780, v1 2026-03-26) was withdrawn by its author on 2026-11-09 (v2), so none of its results is
 recorded here. The approach: a Plan agent turns a natural-language problem into a structured `spec.md`
 (domain, equations, boundary and initial conditions, observables, tolerance); a Judge agent checks
-well-posedness, convergence and error bounds through five gates before the run and audits the solution
-after it; an Execute agent writes and runs the solver, and a rejection sends the problem back for up to
+the specification through five gates (dimensional consistency, well-posedness, stability, convergence
+rate, specifiability) before the run, then audits and certifies the solution after it; an Execute agent writes and runs the solver, and a rejection sends the problem back for up to
 three redesigns. What went wrong, per the withdrawal note: the prospective benchmark of 72 tasks "was
 not carried out; its description was generated during AI-assisted drafting and not verified before
 posting", the blind challenge and the replication were withdrawn because their records could not be

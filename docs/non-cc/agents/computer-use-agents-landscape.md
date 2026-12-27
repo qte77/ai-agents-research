@@ -339,8 +339,8 @@ The same app-API route appears in [CLI-Anything][cli-anything] (a generated CLI 
 benchmarks from IFC files and tests two agent set-ups using tool- and code-based retrieval. On the same
 890 items, the fixed-tool agent beat the code-writing agent for four of five models (gemma-3-27b-it
 84.2% against 65.1%, qwen3.6-27b 98.7% against 95.7%); deepseek-v4-flash was the exception (95.8% tool,
-97.5% code). With no IFC file at all, models still answered 37.0% to 49.7% of those items from the
-question and options alone, so scores should be read against that floor. The authors note that
+97.5% code). With no IFC file at all, four models (one not in the comparison above) still answered
+37.0% to 49.7% of those items from the question and options alone. The authors note that
 generation and verification share IfcOpenShell and that the 17 tools were designed around the question
 taxonomy; the code is unreleased, due on PyPI under Apache 2.0 "upon acceptance" (paper, read
 2026-12-27). Our
