@@ -252,20 +252,25 @@ class ReportTests(unittest.TestCase):
         traded = out.split("## Most traded open markets")[1].split("##")[0]
         self.assertNotIn("KXNOSRC-27-A", traded)
 
-
     def _section(self, out, heading):
         return out.split(f"## {heading}")[1].split("\n## ")[0]
 
     def test_capped_tables_say_how_many_rows_were_left_out(self):
+        # Reason: a distinct total per table, and one quiet market, so each note must count its own list.
+        rows = [kw.market_row(market(f"KXNOSRC-{i}", volume=f"{i}.00"), "KXNOSRC") for i in range(6)]
+        tickers = [r["ticker"] for r in rows]
+        moves = [(t, Decimal("0.10"), Decimal("0.56")) for t in tickers[:3]]
+        out = kw.render_report(TODAY, self.series, rows, moves, tickers, "2026-12-07", [], top_n=2,
+                               first=tickers[:4])
+        expected = {"Price moves": 3, "Probable first trades": 4, "Most traded open markets": 5, "New markets": 6}
+        for heading, total in expected.items():
+            self.assertIn(f"Showing 2 of {total};", self._section(out, heading), heading)
+
+    def test_tables_exactly_at_the_cap_carry_no_note(self):
         rows = [kw.market_row(market(f"KXNOSRC-{i}", volume=f"{i}.00"), "KXNOSRC") for i in range(1, 4)]
         tickers = [r["ticker"] for r in rows]
         moves = [(t, Decimal("0.10"), Decimal("0.56")) for t in tickers]
-        out = kw.render_report(TODAY, self.series, rows, moves, tickers, "2026-12-07", [], top_n=2, first=tickers)
-        for heading in ("Price moves", "Probable first trades", "New markets", "Most traded open markets"):
-            self.assertIn("Showing 2 of 3", self._section(out, heading), heading)
-
-    def test_uncapped_tables_carry_no_cap_note(self):
-        out = kw.render_report(TODAY, self.series, self.rows, [], [], "2026-12-07", [])
+        out = kw.render_report(TODAY, self.series, rows, moves, tickers, "2026-12-07", [], top_n=3, first=tickers)
         self.assertNotIn("Showing", out)
 
     def test_settlement_sources_skip_series_of_new_markets_past_the_cap(self):
@@ -280,6 +285,7 @@ class ReportTests(unittest.TestCase):
         sources = self._section(out, "Settlement sources")
         self.assertIn("`KXBIG`", sources)
         self.assertNotIn("`KXSMALL`", sources)
+
 
 class BaselineGuardTests(unittest.TestCase):
     def test_a_baseline_under_six_days_old_is_kept(self):
