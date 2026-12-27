@@ -2,7 +2,7 @@
 title: "Multi-Agent Systems & Benchmarking Best Practices"
 purpose: Production best practices for multi-agent system development and benchmarking, covering infrastructure, training, and evaluation.
 created: 2026-01-13
-updated: 2026-12-04
+updated: 2026-12-27
 status: assess
 ---
 
@@ -188,7 +188,7 @@ reaches 38% on τ-bench's Airline subset, where intentionally impossible tasks m
 the subset (Retail: 6%), and outperforms a GPT-4o-based agent (paper). A measured floor helps
 show what a score means.
 
-*Observed* in [agentic-cax-gauge][gauge], a CAD benchmark by the corpus owner: the controls in
+*Observed* in [agentic-cax-gauge][gauge], a CAx verification project with a benchmark pilot, by the corpus owner (its README, read 2026-12-27): the controls in
 [`tests/test_bench_controls.py`][gauge-controls] use `trimesh` primitives and a committed
 fixture rather than any contestant tool, cover all 18 bounded briefs, and include a test that a
 plain slab with the right volume passes preflight, naming the render and the human as the
