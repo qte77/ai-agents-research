@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N487 on 2026-12-27. Next free ID: N488.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27. Next free ID: N489.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -95,3 +95,4 @@ Other carried rows have no source-map line.
 | ~~N485~~ | ~~Voyager and Doublespeed fold-in (owner, 2026-12-27): Voyager paper (arXiv 2305.16291) as a background skills entry, OpenAI's Voyager partner program, the Voyager name clash in world models; Doublespeed as a named computer-use entry with terms, TikTok's rule and press reports, no legal conclusion ("do 1"); the agentic-grounded-persona-eval issue follows~~ | agent | Shipped in this PR; the persona-eval issue follows the merge |
 | ~~N486~~ | ~~Process-mining landscape (owner, 2026-12-27, "1 new landscape doc"): platforms, agent access over MCP and skills, open-source libraries, standards; the trend of mining the agents' own behavior checked vendor by vendor, each at its evidence level; the PMAx caveat (N483)~~ | agent | Shipped in this PR |
 | N487 | CodeFactor hotspots (owner, 2026-12-27, "Plan row only"): `doc_coverage.py` (complexity 64), `doc_graph.py` (47), `kalshi_watch.py` (47), `build-rxiv-index.py` (32); refactor test-first, one script per PR | agent: later | Each script below the CodeFactor complexity threshold, tests green |
+| ~~N488~~ | ~~memorax-code (owner, 2026-12-27, "do 1 add the memorax entry and note their concepts, approaches, dos and donts"): add it beside the MemoraX W1 entry in the agent-memory landscape~~ | agent | Shipped in this PR |
