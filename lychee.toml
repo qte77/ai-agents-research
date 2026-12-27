@@ -118,4 +118,8 @@ exclude = [
     "cadence.com",  # 403 to lychee on newsroom pages (cax docs; owner 2026-12-27)
     "sec.gov",  # 403 to automated clients on EDGAR filings (cax docs; owner 2026-12-27)
     "www.inc.com",  # 403 to lychee on article pages (computer-use Doublespeed entry; owner 2026-12-27)
+    "www.sap.com/topics/events/sapphire/innovation-news-guide-2026",  # 403 to lychee; process-mining-landscape.md (owner 2026-12-27)
+    "www.servicenow.com/community/process-mining-blog/what-s-new-for-process-and-task-mining-in-the-australia-release/ba-p/3508013",  # 403 to lychee; process-mining-landscape.md (owner 2026-12-27)
+    "www.servicenow.com/community/process-mining-blog/what-s-new-for-process-intelligence-in-the-brazil-release/ba-p/3601833",  # 403 to lychee; process-mining-landscape.md (owner 2026-12-27)
+    "www.servicenow.com/products/process-mining.html",  # 403 to lychee; process-mining-landscape.md (owner 2026-12-27)
 ]
