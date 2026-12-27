@@ -3,7 +3,7 @@ title: Research Agents & Discovery Platforms Landscape
 purpose: Catalog of autonomous research agents, scientific-domain models and literature platforms for research automation, mapped to Claude Code's bundled /deep-research harness.
 status: research
 created: 2026-06-14
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Survey of agents and platforms for autonomous scientific discovery, literature search, and paper analysis. Restored from `docs/archive/landscape-research-agents.md` (archived 2026-04-23) and trimmed to the durable catalog; project-specific integration notes were dropped. For agent *frameworks* and infrastructure see [agent-frameworks-infrastructure-landscape.md](../frameworks/agent-frameworks-infrastructure-landscape.md); for evaluation tooling see [evaluation-data-resources-landscape.md](../../sdlc-lcm/evaluation-data-resources-landscape.md).
@@ -118,6 +118,24 @@ Birch and Swinnerton-Dyer rank conjecture for every elliptic curve over ℚ, a r
 coefficient undetermined in general". Vendor claim; the proofs are not checked here. Apache-2.0, 22,067 stars,
 created 2026-10-06, last push 2026-12-20 (README and `gh api`, read 2026-12-26).
 
+**Withdrawn: a judge agent for simulation code.** [A Judge Agent Closes the Reliability Gap in
+AI-Generated Scientific Simulation][judge-agent-withdrawn] (Chengshuai Yang, NextGen PlatformAI; arXiv
+2603.25780, v1 2026-03-26) was withdrawn by its author on 2026-11-09 (v2), so none of its results is
+recorded here. The approach: a Plan agent turns a natural-language problem into a structured `spec.md`
+(domain, equations, boundary and initial conditions, observables, tolerance); a Judge agent checks
+the specification through five gates before the run (dimensional consistency and well-posedness among
+them; the paper lists the five differently in two sections), then audits the solution after it; an
+Execute agent writes and runs the solver, and a rejection sends the problem back for up to
+three redesigns. What went wrong, per the withdrawal note: the prospective benchmark of 72 tasks "was
+not carried out; its description was generated during AI-assisted drafting and not verified before
+posting", the blind challenge and the replication were withdrawn because their records could not be
+verified, and the main results depend on those studies. Two more gaps: v1 calls its code MIT-licensed,
+but the root LICENSE file of [integritynoble/Physics_World_Model][pwm-repo] reads "PWM NONCOMMERCIAL
+SHARE-ALIKE LICENSE v1.0", both now and at its last commit before v1; and v1 gives its Zenodo archive
+as "DOI at proof stage" with no DOI (abstract page, v1 PDF and `gh api`, read 2026-12-27). Our
+reading: automated checks on the numerics say nothing about whether the reported studies took place,
+so the records behind an evaluation need their own check.
+
 **Measured, not built: how far agents get on scientific ML.** [Agent4Sci][agent4sci] (Zhong, Li, Carlini, Jagielski; arXiv 2610.28763, v1 2026-10-20; the abstract page lists no affiliations) is a testbed of 20 scientific ML benchmarks across 11 domains that asks how far frontier coding agents can push the published best model. Author-reported (abstract, read 2026-12-04): agents beat the published best on every benchmark, Claude Opus by 10.4% relative on average, and the gains come mostly from ML-engineering tricks rather than research-level insight; trajectory analysis names three limits (novelty miscalibration, resource under-utilisation, collapse into local engineering sweeps). Lightweight plug-in skills for ideation, experiment management and scheduled checklists raised Claude Opus to 20.1% and Codex from 4.4% to 8.1%. Code: [maszhongming/agent4sci][agent4sci-gh] (Apache-2.0; 122 stars, last push 2026-10-22, `gh api` read 2026-12-04); data on [Hugging Face][agent4sci-data].
 
 ## Cross-References
@@ -147,6 +165,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Pro² Agent (arXiv 2611.25357)][pro2] | Abstract page and HTML: MLE-Bench and PostTrainBench results, no code link (2026-12-04) |
 | [PaperOrchestra (arXiv 2604.05018)][paperorchestra] | Abstract page: system, benchmark, human-eval margins (2026-12-04) |
 | [Open Notebook repo][open-notebook] | README: providers, podcast speakers, stack; licence and release (2026-12-26) |
+| [arXiv:2603.25780][judge-agent-withdrawn] abstract page (v2 withdrawal note) and v1 PDF · [integritynoble/Physics_World_Model][pwm-repo] (`gh api`) | Withdrawal, approach, licence and DOI gaps (2026-12-27) |
 | [openai/math README][openai-math] · [history][openai-math-history] | Manuscript and family counts, Lean share, method, withdrawals, 2026-12-19 entry (2026-12-26) |
 | [openscientist-io/openscientist][openscientist] | README, license, stars via `gh api` (2026-12-04) |
 | [OpenScientist Nature Medicine article, Europe PMC index record][openscientist-nm] | Title, journal, date and PMID only (read 2026-12-26); the article page was unreadable (login redirect on 2026-12-04, HTTP 503 on 2026-12-26), so its content is unverified |
@@ -259,6 +278,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [notebooklm]: https://notebooklm.google/
 [open-notebook]: https://github.com/lfnovo/open-notebook
 [openai-math]: https://github.com/openai/math
+[judge-agent-withdrawn]: https://arxiv.org/abs/2603.25780
+[pwm-repo]: https://github.com/integritynoble/Physics_World_Model
 [openai-math-history]: https://github.com/openai/math/blob/main/history.md
 [wos-research-assistant]: https://clarivate.com/academia-government/scientific-and-academic-research/research-discovery-and-referencing/web-of-science/web-of-science-research-assistant/
 [researchrabbit]: https://researchrabbitapp.com/
