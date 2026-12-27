@@ -161,6 +161,13 @@ def _link(name: str) -> str:
     return f"[{name}](https://github.com/{name})"
 
 
+def _cap_note(top_n: int, total: int) -> list[str]:
+    """Say how many rows a capped table leaves out, so a cut never reads as complete."""
+    if total <= top_n:
+        return []
+    return ["", f"Showing {top_n} of {total}; the other {total - top_n} are left out."]
+
+
 def render_report(
     today: date,
     new_items: list[dict],
@@ -192,6 +199,7 @@ def render_report(
         )
     if not ranked:
         lines.append("| none | | | |")
+    lines += _cap_note(top_n, len(new_items))
     lines += ["", f"## Rising (created in the last {RISING_CREATED_DAYS} days, pushed in the last {RISING_PUSHED_DAYS})", ""]
     if baseline_date is None:
         lines.append("No baseline yet: this run stores star counts, and the next run reports gains against them.")
@@ -213,6 +221,7 @@ def render_report(
             )
         if not gains:
             lines.append("| none | | | | |")
+        lines += _cap_note(top_n, len(gains))
     if entry_bars:
         bars = ", ".join(f"`{t}` {n}" for t, n in sorted(entry_bars.items()))
         lines += ["", f"Entry bar this run (fewest stars among a source's tracked repos): {bars}."]

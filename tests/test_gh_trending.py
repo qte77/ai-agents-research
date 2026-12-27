@@ -183,6 +183,25 @@ class RenderReportTests(unittest.TestCase):
         out = gt.render_report(TODAY, many, [], {}, None, [], top_n=10)
         self.assertEqual(out.count("](https://github.com/o/"), 10)
 
+    @staticmethod
+    def _section(out, heading):
+        start = out.index(heading)
+        nxt = out.find("\n## ", start + 1)
+        return out[start:] if nxt == -1 else out[start:nxt]
+
+    def test_capped_tables_say_how_many_rows_were_left_out(self):
+        new = [item(f"n/r{i}", i) for i in range(5)]
+        gains = [(f"g/r{i}", 10 - i) for i in range(4)]
+        out = gt.render_report(TODAY, new, gains, {}, "2026-11-30", [], top_n=2)
+        self.assertIn("Showing 2 of 5; the other 3 are left out.", self._section(out, "## New this week"))
+        self.assertIn("Showing 2 of 4; the other 2 are left out.", self._section(out, "## Rising"))
+
+    def test_tables_exactly_at_the_cap_carry_no_note(self):
+        new = [item(f"n/r{i}", i) for i in range(2)]
+        gains = [(f"g/r{i}", 10 - i) for i in range(2)]
+        out = gt.render_report(TODAY, new, gains, {}, "2026-11-30", [], top_n=2)
+        self.assertNotIn("Showing", out)
+
 
 if __name__ == "__main__":
     unittest.main()
