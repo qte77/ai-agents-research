@@ -7,7 +7,7 @@ status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/vendor-ai.md
 ---
 
-**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/vendor-ai.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/vendor-ai.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/vendor-ai.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/vendor-ai.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the copy. Vendor figures are vendor claims.
 
 The starting point is Dirk Molitor's timeline of vendor AI launches (`cax-landscape.md` §3.2,
 2026-10-23). This file collects what Dassault, Siemens, Autodesk, Ansys/Synopsys and PTC
@@ -307,7 +307,7 @@ Siemens — [Product Cost Management 2612][s-tcpcm]. PTC — [PTC NEXT, Onshape]
 [g-lim]: https://help.graphisoft.com/AC/30/INT/Topics/001_GettingHelp/AI_Assistant/LimitationsMCP.html
 [al-pr]: https://www.mynewsdesk.com/de/allplan/pressreleases/nemetschek-group-unveils-allplan-max-2027-a-new-standard-for-ai-driven-engineering-3474668
 [al-help]: https://help.allplan.com/Allplan/2027-0/1033/AICenter/500.htm
-[aar-biz]: https://github.com/qte77/ai-agents-research/blob/main/docs/cc-native/plugins-ecosystem/CC-business-api-integrations.md
+[aar-biz]: ../../cc-native/plugins-ecosystem/CC-business-api-integrations.md
 [vw-u2]: https://www.vectorworks.net/en-US/newsroom/2027-update-2
 [so-rel]: https://www.solibri.com/articles/solibri-release-notes-june-2026
 [t-su]: https://sketchup.trimble.com/en/blog/article/sketchup-claude-connector

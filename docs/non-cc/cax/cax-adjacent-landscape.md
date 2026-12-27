@@ -7,7 +7,7 @@ status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md
 ---
 
-**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-adjacent.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-adjacent.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the copy. Vendor figures are vendor claims.
 
 Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 
@@ -259,7 +259,7 @@ reported. The design and its check both come from the vendor's own models, the p
 `cad-vendor-ai-analysis.md` records for CAD vendors.
 
 **Added 2026-11-12 — the map's CAD/CAE names, audited.** A read-only audit read all 26 video
-frames and grepped about 205 legible names against this file, `cad-vendor-ai-analysis.md` and `cae.md`:
+frames and grepped about 205 legible names against this file, `cad-vendor-ai-analysis.md` and agentic-cax-gauge's [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md):
 the CAD/CAE incumbents were already covered; most other names are cloud, LLM, robotics,
 automotive, life-science or chip companies — context, not CAD/CAE tools (all 204, with the reason
 per category and their homepages, in [`engineering-ai-map-landscape.md`](engineering-ai-map-landscape.md)). The CAD/CAE gaps,
@@ -338,7 +338,7 @@ unverified at first hand). There is no free headless route for benchmarking.
 **Added 2026-11-11 — Blender: headless is easy, the domain is still wrong.** The `bpy`
 package on PyPI (GPL-3.0, 5.3.0, a Linux x86-64 wheel, Python 3.13 only) runs Blender's
 Python API with no GUI, and `blender --background --python` does the same. That does not
-change the §3.1 assessment: Blender builds meshes, not exact solids, and CAD Sketcher (GPL-3.0) is
+change the §3.1 backends entry: Blender builds meshes, not exact solids, and CAD Sketcher (GPL-3.0) is
 2D and self-labelled experimental. The 3D-Print Toolbox is now a separate extension with a
 bad-geometry check close to the agentic-cax-gauge watertight check. **BIM correction to §3.7:** Bonsai's own
 CI runs its tool and BIM test suites under `blender --background`
@@ -387,7 +387,7 @@ Trace's `--format json --exit-code-violations` pattern is upstream KiCad's own:
 [`kicad-cli`][kicadcli] has `pcb drc` and `sch erc` with both flags from KiCad 8.0, and
 `pcb export stl` from 9.0 (STEP and VRML earlier), so a board's 3D solid can go straight into
 the agentic-cax-gauge `caxgauge check` command. KiCad is GPL-3.0-or-later, so it runs as a separate tool, never imported.
-The most active agent bridge is [`mixelpixx/kicad-mcp-server`][kicadmcp] (MIT); the CLI needs no bridge. **Autodesk Fusion's electronics workspace** (EAGLE's successor — EAGLE
+The most active agent bridge is [`mixelpixx/kicad-mcp-server`][kicadmcp] (MIT). **Autodesk Fusion's electronics workspace** (EAGLE's successor — EAGLE
 access was "scheduled to end on June 7, 2026", per [Autodesk's blog][eagleeol]) fails the bar:
 its [electronics API][fusionelectron] is in preview, and Fusion's
 [system requirements][fusionsysreq] (2026-10-20) list Windows, macOS and a web browser — no
@@ -626,7 +626,7 @@ the rules of agentic-cax-gauge, limited to the files read:
   advisory and outside any gate;
 - an analysis with no threshold from a skill falls back to a default rather than reporting
   `SKIP`;
-- the clearance check is minimum-only, where `.claude/rules/verification-honesty.md` asks for
+- the clearance check is minimum-only, where agentic-cax-gauge's `.claude/rules/verification-honesty.md` asks for
   two-sided windows. Its tolerances skill wasn't read, so fits may be covered there.
 
 Its section tool is prior art for section views (agentic-cax-gauge plan §5, row VIEWS, M3 table).
@@ -652,7 +652,7 @@ The authors suggest dedicated validation checkpoints for AI output as its volume
 it's interview evidence for the premise of the agentic-cax-gauge plan that checking, not generating, is the
 gap. "Passes review, so approved" is the step where a necessary check gets read as a
 sufficient one, which is the reading that agentic-cax-gauge wording rules out. It supports
-§3.1's framing and names no tool to check against.
+the agentic-cax-gauge plan's §3.1 framing and names no tool to check against.
 
 **Added 2026-11-23, later the same day — matchline and Solvaix.**
 
@@ -963,5 +963,5 @@ CAD automation goes through the app's code, not its screen.
 [skillssh]: https://skills.sh
 [blenderany]: https://github.com/TiElixir/blender-anything
 [clianything]: https://github.com/HKUDS/CLI-Anything
-[aarcli]: https://github.com/qte77/ai-agents-research/blob/main/docs/cc-native/agents-skills/CC-cli-anything-analysis.md
+[aarcli]: ../../cc-native/agents-skills/CC-cli-anything-analysis.md
 [clawhub]: https://clawhub.ai

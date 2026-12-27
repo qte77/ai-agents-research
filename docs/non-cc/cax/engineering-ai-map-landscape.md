@@ -7,7 +7,7 @@ status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md
 ---
 
-**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/engineering-ai-map.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims. Entries were last validated there on 2026-11-12.
+**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/engineering-ai-map.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the copy. Vendor figures are vendor claims. Entries were last validated there on 2026-11-12.
 
 Dirk Molitor's "Who Builds Engineering AI With Whom?" map (LinkedIn, 2026-11-11; [`cax-landscape.md`](cax-landscape.md) §3.2)
 names about 247 companies. The focus here is checking AI-generated **engineering geometry** — CAD,

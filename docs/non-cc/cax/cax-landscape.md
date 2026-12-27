@@ -1,13 +1,13 @@
 ---
 title: Landscape — CAx evidence, related tools, backends and upstream notes
-purpose: Evidence on AI-driven CAx: VLM spatial judgment, mitigations, related tools, code-CAD backends and upstream text-to-CAD state
+purpose: Evidence on AI-driven CAx (VLM spatial judgment, mitigations, related tools, code-CAD backends, upstream text-to-CAD state)
 created: 2026-07-20
 updated: 2026-12-27
 status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape.md
 ---
 
-**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the copy. Vendor figures are vendor claims.
 
 Extracted from [`../plans/001-v0.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/plans/001-v0.md) (§6, §12) on
 2026-07-23, so that the agentic-cax-gauge plan holds the design and this holds the evidence.
@@ -21,7 +21,7 @@ is how it missed a then-8.6k-star direct competitor of agentic-cax-gauge. That g
 and §3.0 records what was searched. Star counts still rot.
 
 **Extended 2026-09-10** across four technique dimensions not surveyed before —
-world models, specialized/fine-tuned LLMs, autoregressive generation, and VLM applications —
+world models, specialized/fine-tuned LLMs, autoregressive generation, and vision-language model (VLM) applications —
 each checked against both CAx and BIM. New CAx findings landed in §3.2 and §3.5. BIM had no
 prior coverage at all; §3.7 is the first pass and reframes "BIM" as three separate
 verification problems rather than one adjacent domain.
@@ -160,7 +160,7 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | Community Fusion-MCP servers (8+) | [§3.5](#35-cad-mcp-servers) | 2026-09-10 (same sweep) |
 | Claude for Manufacturing | [§3.5](#35-cad-mcp-servers) | 2026-11-14 |
 | Siemens Designcenter MCP server | [§3.5](#35-cad-mcp-servers) | 2026-12-18 |
-| Vendor and CAE agent tooling in `cad-vendor-ai-analysis.md` and `cae.md` (pointer) | [§3.5](#35-cad-mcp-servers) | 2026-12-26 |
+| Vendor and CAE agent tooling in `cad-vendor-ai-analysis.md` and agentic-cax-gauge's [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md) (pointer) | [§3.5](#35-cad-mcp-servers) | 2026-12-26 |
 | Revit 2027 MCP server and community Revit tools | [§3.5](#35-cad-mcp-servers) | 2026-09-19; wording settled 2026-12-26 |
 | revit-mcp / revit-mcp-server | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) |
 | Mira (pirros.com) | [§3.5](#35-cad-mcp-servers) | 2026-09-19 (block date) |
@@ -324,7 +324,7 @@ landed in [`cad-benchmarking-landscape.md`](cad-benchmarking-landscape.md) §2. 
 | Tool | Why |
 |---|---|
 | **build123d** | Apache-2.0, headless, Pythonic; the standard in both repos that agentic-cax-gauge serves |
-| **OpenSCAD** | Headless CLI export; the fallback in `so101` |
+| **OpenSCAD** | Headless CLI export; the fallback in the estate's `so101-biolab-automation` repo |
 | CadQuery | Apache-2.0, larger LLM training corpus than build123d — revisit if codegen quality disappoints |
 | FreeCAD Python API | `FreeCADCmd --console` headless; verbose, less training data |
 | pythonocc-core | Low-level OCCT escape hatch |
@@ -489,7 +489,7 @@ control-only (e.g. [frankhommers/autodesk-fusion-mcp][fusionmcp1],
 last has trivial sanity checks like `dimensions_positive`/`units_valid`, nothing resembling a
 render-gate; all three repos fetched directly, but their creation dates were not confirmed —
 "2026" is an inference from the surrounding ecosystem, not a verified per-repo fact). This
-reinforces the existing Fusion 360 API assessment (§3.1, desktop-app dependent) and the
+reinforces the existing Fusion 360 API entry (§3.1, desktop-app dependent) and the
 differentiation argument above: even Autodesk's own first-party AI tooling ships zero
 verification philosophy.
 
@@ -563,29 +563,12 @@ Moved 2026-11-24 to [`bim-landscape.md`](bim-landscape.md#37-bim--three-regimes-
 
 Moved 2026-11-24 to [`landscape-videos.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#38-videos-transcripts-and-model-repositories--researched-2026-11-22).
 
-## 4. Upstream contribution to text-to-cad
+## 4. Upstream state of text-to-cad
 
-**State on 2026-07-20:** an issue-first probe, with no code yet: asking
-`earthtojake/text-to-cad` what would actually help before writing anything. It had a
-solo maintainer already carrying 12 open PRs, so unsolicited large PRs were likely to stall;
-their answer would inform scope, at no cost.
-**Assets in agentic-cax-gauge sibling repos that overlap its gaps:**
-
-| Asset | Source | Their gap |
-|---|---|---|
-| Headless slicer printability gate | `../so101-biolab-automation/src/hardware/slicer/validate.py:1-275`, `../i3mega-pipettebot/tools/slicer/validate.py:77-132` | Their `gcode` skill has only a diagnostic `--dry-run`, explicitly not wired as a gate |
-| ~20 real parametric parts with engineering constraints (payload budget, Z-envelope) | `../so101-biolab-automation/src/hardware/parts.json`, `../i3mega-pipettebot/tools/cad/parts.json` | Their `benchmarks/` are 10 synthetic prompts |
-| Coordinate-frame inversion writeup (CAD `+Y` vs machine `+Y`) | `../i3mega-pipettebot/.claude/rules/cad-script-conventions.md`, `AGENT_LEARNINGS.md:7-18` | Relevant to their URDF/robotics output |
-
-**Benchmark grader:** their `benchmarks/*.md` carry test-case checklists with no grading
-script, and the author has publicly said benchmarks are in progress.
-
-**Scaffolding:** the qte77 operating model, governance scaffolding and `gha-*` actions are
-specific to that estate and of little use to a third-party OSS project.
-
-**License note:** the estate repos are Apache-2.0; `text-to-cad` is MIT. Contributing code
-from them means relicensing it to MIT, which the copyright holder may do and should state
-in the PR.
+**State on 2026-07-20:** `earthtojake/text-to-cad` had a solo maintainer
+carrying 12 open PRs. Its `gcode` skill had only a diagnostic `--dry-run`, not wired as a gate.
+Its `benchmarks/` were 10 synthetic prompts; the `benchmarks/*.md` files carry test-case
+checklists with no grading script, and the author had publicly said benchmarks were in progress.
 
 ## Sources
 

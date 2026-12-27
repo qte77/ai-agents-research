@@ -7,7 +7,7 @@ status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/benchmarking.md
 ---
 
-**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/benchmarking.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/benchmarking.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/benchmarking.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/benchmarking.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the copy. Vendor figures are vendor claims.
 
 What published work and the AgentBeats organisers (Berkeley RDI) say a good benchmark needs,
 compared with the `bench/` directory of agentic-cax-gauge. Its related plan rows are in
@@ -31,7 +31,7 @@ paraphrased. Quotes are short and marked.
 
 RDI publishes no rubric for judging benchmarks. Its example benchmark judges a debate with an
 LLM, which the agentic-cax-gauge rule against model judges excludes
-(`.claude/rules/verification-honesty.md`), so only its run-hygiene principles carry over to
+(agentic-cax-gauge rule `.claude/rules/verification-honesty.md`), so only its run-hygiene principles carry over to
 deterministic checking.
 
 ## 2. CAD benchmarks
@@ -147,7 +147,7 @@ tier has written requirements but a model reads them.
   acceptance 0.15 against 0.05).
   Text2CAD-Bench reports close model-to-human ranking agreement (Spearman 0.97), but weaker
   agreement on fine detail (0.55). MUSE checked its judge on 20 cases. agentic-cax-gauge allows
-  no model verdict either way (`.claude/rules/verification-honesty.md`).
+  no model verdict either way (agentic-cax-gauge rule `.claude/rules/verification-honesty.md`).
 - **Related ideas:** CADEngBench perturbs a part's parameters and checks that it still
   behaves, which is near the regenerated-part case in agentic-cax-gauge's plan. Hephaestus-CCX states
   requirements as typed pass or fail items, much like a brief's bounds.
@@ -211,7 +211,7 @@ left out.
 [gyam]: https://github.com/TheGyam/cad-agent
 [ple]: https://arxiv.org/abs/2610.30537
 [plerepo]: https://github.com/google-research/ple
-[aar]: https://github.com/qte77/ai-agents-research
+[aar]: ../../../README.md
 [cadagentbench]: https://arxiv.org/abs/2612.06015
 [caebench]: https://arxiv.org/abs/2611.21273
 [pyswbench]: https://arxiv.org/abs/2611.40526

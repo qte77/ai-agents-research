@@ -7,7 +7,7 @@ status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-bim.md
 ---
 
-**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-bim.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-bim.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-bim.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-bim.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the copy. Vendor figures are vendor claims.
 
 Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 
@@ -59,8 +59,8 @@ that isn't actually through, a mating feature off its datum) that motivates a
 render-gate, and `build123d` already reads/writes STEP. For a BIM-driven fabrication consumer,
 the agentic-cax-gauge v0 architecture plausibly applies with no new backend — but
 treat this whole regime as a plausibility argument, not a verified one, until a specific
-primary source is fetched. No such consumer was known (§4 lists only
-`so101`/`i3mega`).
+primary source is fetched. No such consumer was known (the gauge's own landscape listed only the estate's
+`so101-biolab-automation` and `i3mega-pipettebot` repos).
 
 **Regime 3 — building code / regulatory compliance.** A third, distinct regime, and
 structurally **not** like a bbox check — it's the same shape [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md) §1
@@ -79,7 +79,7 @@ with the general finding that retrieval beats fine-tuning for injecting facts
 *interpreted* compliance, and gating on "code-compliant" would be the CAE false-confidence
 failure with extra steps. The exception is requirements someone has already encoded as IDS:
 those are a deterministic data check (§3.7.1), and [CORENET X][corenetx]'s own checker
-claims only the "straightforward" geometric/spatial subset is machine-checkable. The same caution `cae.md` applies to stress
+claims only the "straightforward" geometric/spatial subset is machine-checkable. The same caution agentic-cax-gauge's [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md) applies to stress
 checks applies here without modification — and generalizes further: footing/foundation
 design checks (base pressure vs. allowable soil bearing, stability, strength design) are
 *also* CAE-shaped rather than bbox-shaped, since allowable bearing pressure depends on a
@@ -236,7 +236,7 @@ until each reference model passed, and the rules were tested with injected defec
 expert's review (26 of 27 sampled verdicts agreed). The open Cloud2BIM pipeline, its
 baseline, was run on the 73 interior scenes only: 55.1% coverage there, against 98.5% for the
 best agent. It is outside evidence that a close geometric fit is
-not sufficient. agentic-cax-gauge keeps known-bad controls
+not sufficient. agentic-cax-gauge keeps known-bad controls in its repo
 (`tests/test_bench_controls.py`, `tests/test_ifc_checks.py`). Noted 2026-12-27.
 
 **Added 2026-12-27 — scan-to-BIM services that state a tolerance**.
@@ -412,9 +412,9 @@ only vendor summaries were read ([S]).
 
 **What it means for checking (inference, applying agentic-cax-gauge rules):**
 
-- **A log is advisory evidence and never a gate** (`.claude/rules/verification-honesty.md`).
+- **A log is advisory evidence and never a gate** (agentic-cax-gauge rule `.claude/rules/verification-honesty.md`).
   Gate on the artifact: it exists, isn't empty, parses (ezdxf or IFC), and passes preflight.
-- **Exit 0 without output is FAIL** (§11 of the agentic-cax-gauge plan, the i3mega/PrusaSlicer precedent).
+- **Exit 0 without output is FAIL** (§11 of the agentic-cax-gauge plan, the PrusaSlicer precedent in the estate's `i3mega-pipettebot` repo).
   Neither `accoreconsole` exit codes nor a `success` status prove a good file. Have the
   script write its own end marker, and treat a missing marker as FAIL.
 - **A log that wasn't produced is SKIP, not PASS,** e.g. `AUDITCTL` or `LOGFILEMODE` off.
@@ -423,7 +423,7 @@ only vendor summaries were read ([S]).
   absence of an error line. The §3.7 extraction note (GLiFormer) is one option for turning
   log text into records.
 - **Keep logs per run in a unique path,** with a SHA-256 and the tool version (as
-  `bench/provenance.py` does). Save Design Automation reports before their 24-hour link
+  agentic-cax-gauge's `bench/provenance.py` does). Save Design Automation reports before their 24-hour link
   expires. Redact user names and paths before keeping anything.
 
 The export-log and `failedUploadOptional` points apply to IFC checking (agentic-cax-gauge MB).
@@ -498,7 +498,7 @@ The export-log and `failedUploadOptional` points apply to IFC checking (agentic-
 [dream]: https://techcrunch.com/2026/10/29/ex-palantir-execs-launch-dream-with-17m-from-a16z-to-build-ai-world-models-for-construction/
 [adskworldlabs]: https://adsknews.autodesk.com/en/?p=55761
 [amdworldlabs]: https://ir.amd.com/news-events/press-releases/detail/1306
-[airesworld]: https://github.com/qte77/ai-agents-research/blob/main/docs/non-cc/agents/world-models-landscape.md
+[airesworld]: ../agents/world-models-landscape.md
 [gsreview]: https://arxiv.org/abs/2612.07166
 [gsmcnally]: https://doi.org/10.5194/isprs-annals-XI-M-1-2026-31-2026
 [movingatomspolicy]: https://movingatoms.ai/ai-policy/
