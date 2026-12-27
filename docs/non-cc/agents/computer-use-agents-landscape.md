@@ -346,7 +346,7 @@ taxonomy; the code is unreleased, due on PyPI under Apache 2.0 "upon acceptance"
 2026-12-27). Our
 reading: an app bridge gives exact, scriptable control without coordinate errors, but its main tool is
 code execution in the user's live session, so the [Safety](#safety) guidance applies at least as
-strongly as for screen agents. Vendor BIM servers (Archicad, Allplan, Vectorworks) are in [Business API integrations][cc-biz-eng]; the BIM tools and benchmarks in depth are in agentic-cax-gauge's [BIM landscape][cax-bim].
+strongly as for screen agents. Vendor BIM servers (Archicad, Allplan, Vectorworks) are in [Business API integrations][cc-biz-eng]; the BIM tools and benchmarks in depth are in the [BIM landscape][cax-bim].
 
 ## Safety
 
@@ -366,6 +366,20 @@ strongly as for screen agents. Vendor BIM servers (Archicad, Allplan, Vectorwork
   time to notice a mistake, so use a separate account or machine for anything sensitive.
 - **Evidence of the risk:** screen-borne injection is catalogued with benchmarks in the
   [agentic AI vulnerability landscape][vuln-landscape] (VPI-Bench, WASP); not repeated here.
+
+### Doublespeed: social accounts run by agents on real phones (read 2026-12-27)
+
+[Doublespeed][doublespeed-home] sells TikTok and Instagram automation on real US phones; its homepage also names Facebook. Its [docs][doublespeed-docs] say it "runs social accounts on real phones in the US and posts the content you give it": each account has a slot on a physical phone ("not a simulator or an emulator"), warms for 7 days, then posts, and "The phone does the scrolling, liking, following and posting." An account costs $150 a month per the docs (read 2026-12-27); the homepage says pricing depends on how many accounts you run. The homepage says "Accounts scroll, swipe, comment, warm up, and engage like real users." and "AI does the heavy lifting, humans add the final 5% that makes platforms trust it's real."
+
+- **Agent interface:** a Model Context Protocol (MCP) server at `https://doublespeed.ai/api/mcp` with account sign-in and no API key; tool groups include trend research, media generation and posting, limited to 20 paid and 30 write calls per user per minute ([setup][doublespeed-mcp], [tools][doublespeed-mcp-tools]).
+- **Terms** ([last updated December 18, 2026][doublespeed-tos]): section 1(e) bars using the services for material that "constitutes spam, coordinated inauthentic behavior, artificial engagement, engagement farming, vote manipulation, or the purchase or sale of accounts, followers, likes, or engagement". Section 1(f) makes the customer "solely responsible for determining and satisfying all applicable disclosure, labeling, and transparency obligations", naming the US Federal Trade Commission (FTC) rules, platform labels and Article 50 of the EU AI Act among others.
+- **TikTok's rule** ([Integrity and Authenticity][tiktok-integrity], effective September 24, 2026): "We strictly prohibit automation tools, scripts, or other tricks designed to bypass our systems."
+- **Press reports** (their claims, not checked by us):
+  - 404 Media, [2025-10-24][doublespeed-404-launch]: described the pitch as an astroturfing bot service.
+  - 404 Media, [2025-12-17][doublespeed-404-hack]: a hacker gained control of a 1,100-phone farm; accounts promoted products "often without the required disclosure that these are advertisements".
+  - Observer, [2026-01-04][doublespeed-observer]: Andreessen Horowitz (a16z) invested $1m in October, per the piece; users pay up to $7,500 a month.
+  - 404 Media, [2026-04-13][doublespeed-404-hack2]: a hacker compromised a backend system, "at least the second time".
+  - Inc., [2026-07-02][doublespeed-inc]: the phones run from a house in Los Angeles.
 
 ## Paper leads
 
@@ -410,7 +424,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [Bonsai docs][bonsai-docs] · [IfcOpenShell][ifcopenshell] | Bonsai Studio as the IFC authoring add-on; licences from the `COPYING` files; release `bonsai-0.9.0` (GitHub API 2026-11-24) |
 | [Bonsai_mcp][bonsai-mcp] · [ifc-bonsai-mcp][ifc-bonsai-mcp] | Community IFC MCP bridges (READMEs; GitHub API 2026-11-24) |
 | [IFC-MCQ][ifc-mcq] | Multiple-choice benchmarks generated from IFC files for LLM agents (abstract, read 2026-11-24); tool-vs-code and no-file results, stated limits, code status (PDF, read 2026-12-27) |
-| [agentic-cax-gauge BIM landscape][cax-bim] | BIM tools and benchmarks in the estate's CAx verification project (read 2026-12-27) |
+| [BIM landscape][cax-bim] | BIM tools and benchmarks, copied from the estate's CAx verification project agentic-cax-gauge (read 2026-12-27) |
 | [OpenAI computer use guide][openai-cu] | Loop, safety guidance |
 | [Gemini computer use][gemini-cu] | Actions, safety decisions |
 | [NOCA repository][noca] · [docs][noca-docs] | Licence from the LICENSE file, version, stars (GitHub API, read 2026-12-22); architecture, controllers, supported targets and the benchmark figures from the README and docs overview (read 2026-12-22); [arXiv 2612.29645][noca-paper] abstract page (read 2026-12-22) |
@@ -432,6 +446,9 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [OSWorld-Science][osworld-science], [cua-speedrun][cua-speedrun], [Safe Autonomy][sacua], [VeriCUA][vericua] | 2026 paper leads |
 | [trycua/cua][cua] and `libs/cua-bench-s1` README | Repo facts, CUA-S1 description, closed-set benchmark design, author-run results table, read 2026-12-03 |
 | Agent desktops across clouds: AWS [WorkSpaces for AI agents GA][aws-ws-ga], [Linux and Windows 11][aws-ws-linux], [FAQ][aws-ws-faq], [AgentCore Browser][aws-agentcore-browser], [Nova Act GA][aws-nova-act] and [product page][aws-nova-act-page], [Nova pricing][aws-nova-pricing]; Google Cloud [Computer Use sandbox][gcp-cu-sandbox], [Agent Compute Engine][gcp-ace], [Cloud Workstations][gcp-workstations]; Hetzner [home][hetzner-home], [Cloud][hetzner-cloud], [Inference API][hetzner-inference-api], [docs][hetzner-docs] | Products, status, billing and isolation wording (read 2026-12-24) |
+| [Doublespeed home][doublespeed-home] · [docs][doublespeed-docs] · [MCP setup][doublespeed-mcp] · [MCP tools][doublespeed-mcp-tools] · [terms][doublespeed-tos] | Product, $150 a month per account, MCP endpoint and rate limits, terms 1(e) and 1(f) (read 2026-12-27) |
+| [TikTok Integrity and Authenticity][tiktok-integrity] | Rule against automation tools, effective September 24, 2026 (read 2026-12-27) |
+| 404 Media ([2025-10-24][doublespeed-404-launch], [2025-12-17][doublespeed-404-hack], [2026-04-13][doublespeed-404-hack2]) · [Observer][doublespeed-observer] · [Inc.][doublespeed-inc] | Press reports on Doublespeed; secondary, their claims (read 2026-12-27) |
 
 [claude-cu]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 [claude-release-notes]: https://support.claude.com/en/articles/12138966-release-notes
@@ -496,7 +513,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 [ifc-bonsai-mcp]: https://github.com/Show2Instruct/ifc-bonsai-mcp
 [ifc-mcq]: https://arxiv.org/abs/2610.30533
 [cc-biz-eng]: ../../cc-native/plugins-ecosystem/CC-business-api-integrations.md#manufacturing-and-industrial-plm-mes-cmms-plc
-[cax-bim]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-bim.md
+[cax-bim]: ../cax/bim-landscape.md
 [cli-anything]: ../../cc-native/agents-skills/CC-cli-anything-analysis.md
 [apple-9to5]: https://9to5mac.com/2026/11/19/report-apple-job-listings-detail-plans-for-autonomous-ai-agents/
 [apple-techtimes]: https://www.techtimes.com/articles/331158/20261120/apples-autonomous-ai-agents-coming-mac-2027-based-job-listings-says-analyst.htm
@@ -520,3 +537,14 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 [hetzner-cloud]: https://www.hetzner.com/cloud/
 [hetzner-inference-api]: https://www.hetzner.com/ai/inference-api/
 [hetzner-docs]: https://docs.hetzner.com/
+[doublespeed-home]: https://doublespeed.ai/
+[doublespeed-docs]: https://doublespeed.ai/docs
+[doublespeed-mcp]: https://docs.doublespeed.ai/mcp
+[doublespeed-mcp-tools]: https://docs.doublespeed.ai/mcp/tools
+[doublespeed-tos]: https://doublespeed.ai/tos
+[tiktok-integrity]: https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity
+[doublespeed-404-launch]: https://www.404media.co/a16z-backed-startup-sells-thousands-of-synthetic-influencers-to-manipulate-social-media-as-a-service/
+[doublespeed-404-hack]: https://www.404media.co/hack-reveals-the-a16z-backed-phone-farm-flooding-tiktok-with-ai-influencers/
+[doublespeed-observer]: https://observer.co.uk/news/business/article/1m-boost-for-bot-farm-shows-how-ai-startups-are-outpacing-regulators
+[doublespeed-404-hack2]: https://www.404media.co/hacker-compromises-a16z-backed-phone-farm-tries-to-post-memes-calling-a16z-the-antichrist
+[doublespeed-inc]: https://www.inc.com/jelinda-montes/never-pay-a-human-again-the-ai-bot-farm-that-wants-to-replace-creators-and-influencers/91368234

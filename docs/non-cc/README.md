@@ -192,6 +192,19 @@ Terminal/CLI agents and agentic IDEs beyond Claude Code — the former "Planned"
 | [openai-apps-plugins-analysis.md](protocols/openai-apps-plugins-analysis.md) | OpenAI's unified ChatGPT + Codex plugin system (manifest, marketplace, pinning, review) vs. CC plugin packaging and the Agent Plugins standard; keeps the 2023 plugins beta and 2024 GPT Store legacy eras apart; rubric-scored |
 | [programmatic-tool-calling-analysis.md](protocols/programmatic-tool-calling-analysis.md) | Programmatic and speculative tool calling (PTC/sPTC) — typed function-stub tool calls vs. JSON schema matching, evaluated across 14 models |
 
+## CAx (CAD, CAE, BIM)
+
+Copied from agentic-cax-gauge on 2026-12-27; each file names its source commit in `source:`.
+
+| Document | Scope |
+|---|---|
+| [cax-landscape.md](cax/cax-landscape.md) | AI-driven CAx evidence: VLM spatial judgment, mitigations, related tools, code-CAD backends, CAD MCP servers, upstream text-to-CAD |
+| [cax-adjacent-landscape.md](cax/cax-adjacent-landscape.md) | Related CAD and CAE agent tools and how they check geometry |
+| [bim-landscape.md](cax/bim-landscape.md) | BIM checking regimes, IFC tooling and BIM AI agents |
+| [cad-vendor-ai-analysis.md](cax/cad-vendor-ai-analysis.md) | CAD vendors' AI tools and what checks them |
+| [cad-benchmarking-landscape.md](cax/cad-benchmarking-landscape.md) | Benchmark principles and published CAD benchmarks |
+| [engineering-ai-map-landscape.md](cax/engineering-ai-map-landscape.md) | Engineering-AI companies outside geometry checking, grouped by type |
+
 ## Backlog status
 
 The former coding-agent backlog — Cline, opencode, Codebuff, Gemini CLI, Cursor,

@@ -114,4 +114,8 @@ exclude = [
     "www.akamai.com/newsroom/press-release/akamai-unveils-agentic-security-framework-to-power-trusted-ai-driven-interactions-and-commerce",  # web-scraping-extraction-landscape.md
     "laws-lois.justice.gc.ca/eng/acts/P-8.6/FullText.html",  # 403 to polyfetch too; Internet Archive captured it live on 2026-12-11 — privacy-law-touchpoints-landscape.md
     "vuln.cs.berkeley.edu",  # server sends the wrong intermediate certificate — agentic-ai-vulnerability-landscape.md; drop once the site fixes the chain
+    "autodesk.com",  # 403 to lychee on blog and support pages (cax docs; owner 2026-12-27)
+    "cadence.com",  # 403 to lychee on newsroom pages (cax docs; owner 2026-12-27)
+    "sec.gov",  # 403 to automated clients on EDGAR filings (cax docs; owner 2026-12-27)
+    "www.inc.com",  # 403 to lychee on article pages (computer-use Doublespeed entry; owner 2026-12-27)
 ]

@@ -2,7 +2,7 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-12-25
+updated: 2026-12-27
 status: assess
 ---
 
@@ -17,7 +17,8 @@ rubric][rubric]; Adaptive Skill Granularity (added 2026-11-12), CASD and EvolveT
 batch-triage additions, not rubric-scored, as is SkillNet (added 2026-12-25). SkillNet's README documents a Claude Code route
 (see its section), as do skill-distill and NVIDIA SkillEvaluator; the paper-only entries ship none and are general agent-harness research
 (SkillLift's benchmarks, WildClawBench and SkillsBench, run on OpenClaw and OpenHands harnesses, not
-CC). Three paper-only entries were removed 2026-11-22 (see Not included).
+CC). Three paper-only entries were removed 2026-11-22 (see Not included). One earlier work is included as
+background: [Voyager](#voyager--a-skill-library-of-executable-code-2023-added-2026-12-27) (2023, added 2026-12-27).
 
 ## SkillLift
 
@@ -279,6 +280,37 @@ task to skills through a task-specific wiki (MIT, 12 stars; `gh api`, read 2026-
 
 Not rubric-scored: a batch-triage addition; score if promoted to a dedicated analysis.
 
+## Voyager — a skill library of executable code (2023, added 2026-12-27)
+
+**Paper**: [arXiv:2305.16291][voyager-paper] — "Voyager: An Open-Ended Embodied Agent with Large Language Models"
+(Wang, Xie, Jiang, Mandlekar, Xiao, Zhu, Fan, Anandkumar; v1 2023-05-25, v2 2023-10-19). The [v2 PDF][voyager-pdf]
+gives the affiliations NVIDIA, California Institute of Technology (Caltech), University of Texas (UT) Austin, Stanford and University of Wisconsin (UW) Madison; the
+[project site][voyager-site] lists Arizona State University (ASU) where the PDF says UW Madison. **Code**: [MineDojo/Voyager][voyager-repo], MIT
+per its LICENSE file, 7,398 stars, 710 forks, newest commit on `main` 2023-07-27, last push 2024-04-03, not archived
+(`gh api`, read 2026-12-27). All read 2026-12-27.
+
+Voyager is a Minecraft agent that calls GPT-4 as a black box, with no fine-tuning. It has three parts: an automatic
+curriculum that proposes the next task to maximize exploration; a growing skill library of executable code, from
+which earlier skills are stored and retrieved; and an iterative prompting loop that feeds environment feedback,
+execution errors and self-verification back into the program until it works.
+
+Results as the paper states them (its own experiments, not replicated by us): against prior state of the art it
+obtains 3.3× more unique items, travels 2.3× longer distances and unlocks tech tree milestones up to 15.3× faster
+(counted in prompting iterations), and its skill library carries over to a new Minecraft world to solve new tasks.
+In the ablation, GPT-4 as the code writer obtains 5.7× more unique items than GPT-3.5. The stated limitations include GPT-4's cost,
+cases where the agent fails to produce a correct skill, and hallucinated tasks and code.
+
+Why it matters here: it is an early design that keeps skills as code in a library (our reading), and later skill
+papers in this document cite it, among them [CASD](#casd--coding-agent-skill-distillation-added-2026-12-03) and
+[AIP](#aip--skills-as-typed-execution-graphs-added-2026-12-22). A close memory design (our reading) is
+[Memory as Program (MemAP)](agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure), which also
+makes experience executable but the other way round: Voyager grows a library of model-written programs, while MemAP
+keeps its programs fixed and updates the records and thresholds they run over (our reading). `subject: skills`
+
+Background entry, not rubric-scored: the reference repo has 7,398 stars (read 2026-12-27) but no commit on `main` since 2023-07-27. The name is
+unrelated to [OpenAI's Voyager partner program](../coding-agents/codex-cli-analysis.md#authentication-and-access),
+on the pages read.
+
 ## Cross-References
 
 - [docs/_topics/skills.md](../../_topics/skills.md) — topic hub pointer
@@ -315,8 +347,14 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Tool selection (arXiv:2610.31483)][toolsel] | Abstract page: method and ToolBench claim; HTML Appendix C: artifacts not released (2026-12-04) |
 | [SkillNet (arXiv:2603.04448)][skillnet-paper] · [v1][skillnet-v1] | Abstract pages (v1, v3): catalog size, results, dates; HTML v3 partly read: limitations (2026-12-25) |
 | [zjunlp/SkillNet][skillnet] · [Gym][skillnet-gym] · [Fabric][skillnet-fabric] | README, LICENSE, `pyproject.toml`, repo metadata via `gh api` (2026-12-25) |
+| [Voyager (arXiv:2305.16291)][voyager-paper] · [v2 PDF][voyager-pdf] · [project site][voyager-site] | Abstract page: version dates; PDF: authors, affiliations, method, results, limitations; site: affiliation difference (2026-12-27) |
+| [MineDojo/Voyager][voyager-repo] | LICENSE, stars, forks, commit and push dates via `gh api` (2026-12-27) |
 | [Plan 0009][plan] | Lead list and rubric scope for this batch |
 
+[voyager-paper]: https://arxiv.org/abs/2305.16291
+[voyager-pdf]: https://arxiv.org/pdf/2305.16291v2
+[voyager-site]: https://voyager.minedojo.org/
+[voyager-repo]: https://github.com/MineDojo/Voyager
 [toolsel]: https://arxiv.org/abs/2610.31483
 [skillnet-paper]: https://arxiv.org/abs/2603.04448
 [skillnet-v1]: https://arxiv.org/abs/2603.04448v1
