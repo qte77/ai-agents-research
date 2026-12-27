@@ -309,7 +309,7 @@ wet-lab data rather than protocols (below). Sources read on 2026-11-15:
   in the lab. Useful here as an example of rubric-with-partial-credit grading on messy artifacts, not as a
   protocol benchmark.
 
-For CAD benchmarks, see § 2 of the agentic-cax-gauge [reference][gauge-ref].
+For CAD benchmarks, see § 2 of the [CAD benchmarking landscape][gauge-ref].
 
 ## 4. Multi-Agent Systems
 
@@ -396,7 +396,7 @@ For CAD benchmarks, see § 2 of the agentic-cax-gauge [reference][gauge-ref].
 [gauge-bands]: https://github.com/qte77/agentic-cax-gauge/blob/main/tests/test_bench_bands.py
 [gauge-rubric]: https://github.com/qte77/agentic-cax-gauge/blob/main/bench/rubric.md
 [gauge-prov]: https://github.com/qte77/agentic-cax-gauge/blob/main/bench/provenance.py
-[gauge-ref]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/benchmarking.md
+[gauge-ref]: ../non-cc/cax/cad-benchmarking-landscape.md#2-cad-benchmarks
 [eval-upkeep]: evaluation-data-resources-landscape.md
 [tb-sw]: https://arxiv.org/abs/2611.08417
 [2407.10362]: https://arxiv.org/abs/2407.10362

@@ -151,7 +151,7 @@ IEC 62443 ideas behind that advice are in [industrial and OT security standards]
 
 **Not confirmed (checked 2026-12-13):** no standalone Siemens Calibre MCP server (Siemens' Fuse EDA agent release of 2026-03-16 mentions MCP-connected tools and Calibre integration but does not say a Calibre server ships) and no MCP mention for Synopsys AgentEngineer (press release of 2026-09-28). Dassault Systèmes and Cadence: no first-party server found by web search and on Dassault's R2026x page and Cadence's AI agents page; absence is not proven.
 
-**CAD, CAE and BIM in depth:** this table covers vendor MCP servers as agent integrations. agentic-cax-gauge, a CAx verification project in this estate, keeps the domain depth: the [CAD vendors' AI features][cax-vendor-ai], [CAD MCP servers][cax-cad-mcp] including community ones, the [BIM landscape][cax-bim] and the [CAE outlook][cax-cae] with solver MCP servers.
+**CAD, CAE and BIM in depth:** this table covers vendor MCP servers as agent integrations. The domain depth is in the CAx docs copied from agentic-cax-gauge, a CAx verification project in this estate: the [CAD vendors' AI features][cax-vendor-ai], [CAD MCP servers][cax-cad-mcp] including community ones and the [BIM landscape][cax-bim]. The [CAE outlook][cax-cae] with solver MCP servers stays in agentic-cax-gauge.
 
 ## Infrastructure operations (monitoring, infrastructure as code, hosting)
 
@@ -297,7 +297,7 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 | [Business Central MCP server][bc-mcp] / [update 28.0][bc-28] | Endpoint, read-only default, auth, hosts, general availability in 28.0, planned charges (read 2026-12-27) |
 | [Windchill][windchill-mcp] · [Tulip][tulip-mcp-docs] · [Limble][limble-mcp] · [CODESYS][codesys-mcp] · [B&R][br-mcp] · [Infor][infor-mcp] · [Autodesk Fusion][fusion-mcp] · [WinCC OA][winccoa-mcp] · [AVEVA][aveva-mcp] · [MATLAB][matlab-mcp] · [Ansys common][ansys-common-mcp] · [PyFluent MCP][pyfluent-mcp] | Manufacturing MCP servers: tools and read or write as documented (read 2026-12-05; Infor, Autodesk, WinCC OA and AVEVA 2026-12-07; MathWorks and Ansys READMEs, LICENSE files and `gh api` 2026-12-09) |
 | [Bentley MCP][bentley-mcp] · [MicroStation blog][bentley-ms-blog] · [Archicad MCP][archicad-mcp] · [Archicad tools][archicad-mcp-tools] · [Archicad limits][archicad-mcp-limits] · [Archicad AI solutions][archicad-ai] · [Allplan AI Center][allplan-ai] · [Vectorworks][vectorworks-mcp] | BIM and infrastructure MCP servers: servers, status, access, limits (read 2026-12-27) |
-| agentic-cax-gauge reference docs: [vendor AI][cax-vendor-ai] · [CAD MCP][cax-cad-mcp] · [BIM][cax-bim] · [CAE][cax-cae] | Estate CAx verification project; CAD, CAE and BIM depth lives there, linked not copied (read 2026-12-27) |
+| CAx docs: [vendor AI][cax-vendor-ai] · [CAD MCP][cax-cad-mcp] · [BIM][cax-bim]; agentic-cax-gauge: [CAE][cax-cae] | CAD and BIM depth, copied from the estate's CAx verification project on 2026-12-27; CAE stays there (read 2026-12-27) |
 | [dSPACE][dspace-mcp] · [Hub][dspace-hub] · [Vector CANoe][vector-canoe-mcp] · [Codebeamer][codebeamer-mcp] · [Onshape FeatureScript][onshape-fs-mcp] · [STAR-CCM+][starccm-mcp] · [Teamcenter PCM][tcpcm-mcp] · [PTC NEXT release][ptc-next-release] · [Designcenter][designcenter-mcp] · [NX product page][designcenter-product] · [Designcenter press release][designcenter-news] · [Designcenter overview post][designcenter-overview] · [SimScale][simscale-mcp] · [COMSOL][comsol-mcp] · [SAP gateway][sap-mcp-gateway] · [Autodesk index][adsk-mcp-index] · [Autodesk Inventor][adsk-inventor-mcp] | Engineering, simulation and gateway MCP servers: status wording and read or write as each vendor page states (read 2026-12-13); dSPACE repositories `gh api` 2026-12-13 |
 
 [stripe]: https://mcp.stripe.com
@@ -346,9 +346,9 @@ claude mcp add --transport http composio "<YOUR_MCP_URL>" --headers "X-API-Key:Y
 [archicad-ai]: https://www.graphisoft.com/en-us/plans-and-products/ai-solutions/
 [allplan-ai]: https://help.allplan.com/Allplan/2027-0/1033/AICenter/500.htm
 [vectorworks-mcp]: https://www.vectorworks.net/en-US/newsroom/2027-update-2
-[cax-vendor-ai]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/vendor-ai.md
-[cax-cad-mcp]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape.md#35-cad-mcp-servers
-[cax-bim]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-bim.md
+[cax-vendor-ai]: ../../non-cc/cax/cad-vendor-ai-analysis.md
+[cax-cad-mcp]: ../../non-cc/cax/cax-landscape.md#35-cad-mcp-servers
+[cax-bim]: ../../non-cc/cax/bim-landscape.md
 [cax-cae]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md
 [sap-mcp-gateway]: https://developers.sap.com/tutorials/btp-integration-suite-mcp-gateway/
 [ptc-next-release]: https://www.ptc.com/en/news/2026/ptc-redefines-plm-with-embedded-ai-across-product-development-and-product-intelligence-at-ptc-next
