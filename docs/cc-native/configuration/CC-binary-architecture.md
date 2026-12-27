@@ -2,7 +2,7 @@
 title: CC Binary Architecture
 purpose: Analysis of Claude Code CLI binary and VS Code extension internals — build system, shared codebase proof, internal API endpoints, model IDs, directory map, /stats data flow, /voice timeline.
 created: 2026-03-29
-updated: 2026-12-05
+updated: 2026-12-27
 status: research
 ---
 
@@ -228,18 +228,23 @@ Retention controlled by `cleanupPeriodDays` setting (default: 30). Changelog: "F
 
 ## `/voice` Timeline
 
-Voice mode first appears in changelog at **v2.1.69** (bug fixes + STT language additions). No "Added voice mode" entry exists in the full changelog (goes back to v0.2.21) — introduction version unclear.
+Voice mode first appears in changelog at **v2.1.69** (bug fixes + STT language additions). No "Added voice mode" entry exists in the full changelog (goes back to v0.2.21) — introduction version unclear. Tap mode has no "Added" entry either; its first mention is at v2.1.331 (changelog checked up to v2.1.358, read 2026-12-27).
 
 | Version | Entry | Type |
 |---|---|---|
 | v2.1.69 | Added Voice STT for 10 new languages (20 total) | Feature |
 | v2.1.69 | Fixed voice space bar stuck after failed activation | Bug fix |
 | v2.1.70 | Fixed voice mode on Windows native binary | Bug fix |
+| v2.1.71 | Added the `voice:pushToTalk` keybinding, so the voice key can be rebound (default: space) | Feature |
 | v2.1.73 | Fixed voice session corruption on slow connection | Bug fix |
 | v2.1.76 | Improved `/voice` to show dictation language on enable | Enhancement |
 | v2.1.78 | Fixed voice on WSL2 with WSLg | Bug fix |
 | v2.1.83 | Fixed 1-8s UI freeze on startup with voice enabled | Bug fix |
-| v2.1.84 | Stats screenshot (Ctrl+S in /stats) 16x faster | Enhancement |
+| v2.1.84 | Fixed push-to-talk leaking characters into the input and inserting transcripts in the wrong place | Bug fix |
+| v2.1.141 | Fixed custom `voice:pushToTalk` keybindings being ignored | Bug fix |
+| v2.1.331 | Added a notice when tap-mode dictation stops by itself (15 s without speech or a 2-minute limit) | Enhancement |
+| v2.1.332 | Tap mode keeps the microphone on until 60 s without new words or 10 minutes | Enhancement |
+| v2.1.333 | Fixed tap-mode dictation in `!` mode running the words as a shell command | Bug fix |
 
 Settings key: `voiceEnabled:y.boolean().optional()` — toggled via `/voice` command or `settings.json`. The settings reference now calls `voiceEnabled` the older single-key form and has a separate `voice` key (checked 2026-11-26).
 

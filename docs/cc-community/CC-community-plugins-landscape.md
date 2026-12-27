@@ -3,7 +3,7 @@ title: CC Community Plugins Landscape
 purpose: Survey of community plugin catalogs — awesome-claude-code (curated resource list) and awesome-claude-code-plugins (installable plugin registry with marketplace format).
 status: research
 created: 2026-03-13
-updated: 2026-12-13
+updated: 2026-12-27
 ---
 
 ## Summary
@@ -112,7 +112,7 @@ The [RealtimeTTS][realtimetts] library provides sentence-boundary detection with
 
 ## STT / Voice Input (Community Alternatives)
 
-CC has native push-to-talk voice dictation via `/voice` — cloud-only, requires Claude.ai account, 20 languages, coding-tuned transcription. See [official voice dictation docs][voice-docs] for details. The community projects below address gaps: local/offline STT, continuous listening, and wake-word activation.
+CC has native voice dictation via `/voice`, hold-to-talk by default or tap to start and tap again to finish — cloud-only, requires Claude.ai account, 20 languages, coding-tuned transcription. See [official voice dictation docs][voice-docs] for details. The community projects below address gaps: local/offline STT, continuous listening, and wake-word activation.
 
 ### Local STT Engines
 
@@ -122,7 +122,7 @@ CC has native push-to-talk voice dictation via `/voice` — cloud-only, requires
 | [whisper.cpp][whispercpp] | 39M (tiny) – 1.5B (large) (unverified: README gives disk/memory sizes, not parameters) | ~200-500ms (medium, CPU) (unverified) | Desktop/server | C++ port of OpenAI Whisper; GPU acceleration (CUDA, Metal, Vulkan, ROCm among others, per README); 99 languages (unverified) |
 | [Vosk][vosk] | 50MB (small model) | Real-time streaming | Lightweight/embedded | Continuous listening built-in; offline; 20+ languages |
 
-**Key gap**: CC's native `/voice` is cloud-only and push-to-talk. No native continuous listening, no local STT, no wake-word activation. The one community project that clears the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter), [mbailey/voicemode][tts-voice] (local Whisper STT + Kokoro TTS over MCP, see the table above), fills part of these gaps but requires separate installation.
+**Key gap**: CC's native `/voice` is cloud-only, and you hold or tap a key to record. No native continuous listening, no local STT, no wake-word activation. The one community project that clears the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter), [mbailey/voicemode][tts-voice] (local Whisper STT + Kokoro TTS over MCP, see the table above), fills part of these gaps but requires separate installation.
 
 ## Notable Plugin Profile: claude-seo (Marketing Growth)
 
