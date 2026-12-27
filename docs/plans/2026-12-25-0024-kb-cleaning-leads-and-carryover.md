@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N483 on 2026-12-27. Next free ID: N484.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N485 on 2026-12-27. Next free ID: N486.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -91,3 +91,4 @@ Other carried rows have no source-map line.
 | ~~N481~~ | ~~GitHub docs fold-in (owner, 2026-12-27): GitHub Apps acting for a user, the full Enterprise Cloud trial terms, and Copilot cloud agent's commit and approval limits~~ | agent | Shipped in #1661: checked against GitHub's own docs on the day |
 | ~~N482~~ | ~~arXiv fold-in (owner, 2026-12-27): withdrawn judge-agent paper (2603.25780) with its approach and what went wrong, MemoraX benchmark-ownership note and base-model control, MemAP stars, IFC-MCQ results~~ | agent | Shipped in #1662: checked against the papers and `gh api` on the day |
 | N483 | PMAx (arXiv 2603.15351): its privacy claim conflicts with its own published prompts, which send sample values per column; record the caveat in a curated doc | owner: placement | Caveat merged in the doc the owner picks |
+| ~~N485~~ | ~~Voyager and Doublespeed fold-in (owner, 2026-12-27): Voyager paper (arXiv 2305.16291) as a background skills entry, OpenAI's Voyager partner program, the Voyager name clash in world models; Doublespeed as a named computer-use entry with terms, TikTok's rule and press reports, no legal conclusion ("do 1"); then an issue in agentic-grounded-persona-eval~~ | agent | Shipped in this PR; the persona-eval issue follows the merge |
