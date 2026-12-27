@@ -3,7 +3,7 @@ title: DeepSeek Harness — Plugin-Native Agent Harness
 purpose: Assess DeepSeek AI's open-source, Cordis-based "everything-is-a-plugin" agent harness and its very early developer preview
 source: https://github.com/deepseek-ai/deepseek-harness
 created: 2026-09-24
-updated: 2026-12-16
+updated: 2026-12-27
 status: assess
 ---
 
@@ -22,6 +22,8 @@ users to review a `SAFETY.md` notice before running it, and publishes no
 version number anywhere in the README — only preview status.
 
 ## Repo Stats (2026-09-24)
+
+Refreshed 2026-12-27: 300,989 stars · 37,945 forks (`gh api`). The rest of this section is as read on 2026-09-24.
 
 234,648 stars · 28,223 forks — reached in roughly **six weeks** since the
 repo's creation date of 2026-08-13 — MIT license · TypeScript. Both Issues
@@ -54,7 +56,7 @@ Cross-ref: a hosted issue-to-pull-request agent for comparison is in [github-cop
 
 ## Community Phone Client (DSH Go)
 
-[ccch1mneyyy/dsh-Go][dshgo] (AGPL-3.0, with `sdk/` and `examples/` under MIT; 59,208 stars, created 2026-10-25, v2.0.0 on 2026-12-15; `gh api`, read 2026-12-16) is an
+[ccch1mneyyy/dsh-Go][dshgo] (AGPL-3.0, with `sdk/` and `examples/` under MIT; 81,111 stars (read 2026-12-27), created 2026-10-25, v2.0.0 on 2026-12-15; `gh api`, read 2026-12-16) is an
 unofficial app that puts DeepSeek Harness on Android, iOS and HarmonyOS phones. It runs the harness on the phone, or connects
 to one on your computer or server over SSH or DSH Remote, a separate community project. It can also read the phone's screen and tap for you, with three levels of
 confirmation; by default, passwords and payments are handed back to you.
