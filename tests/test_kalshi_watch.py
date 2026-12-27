@@ -253,6 +253,34 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn("KXNOSRC-27-A", traded)
 
 
+    def _section(self, out, heading):
+        return out.split(f"## {heading}")[1].split("\n## ")[0]
+
+    def test_capped_tables_say_how_many_rows_were_left_out(self):
+        rows = [kw.market_row(market(f"KXNOSRC-{i}", volume=f"{i}.00"), "KXNOSRC") for i in range(1, 4)]
+        tickers = [r["ticker"] for r in rows]
+        moves = [(t, Decimal("0.10"), Decimal("0.56")) for t in tickers]
+        out = kw.render_report(TODAY, self.series, rows, moves, tickers, "2026-12-07", [], top_n=2, first=tickers)
+        for heading in ("Price moves", "Probable first trades", "New markets", "Most traded open markets"):
+            self.assertIn("Showing 2 of 3", self._section(out, heading), heading)
+
+    def test_uncapped_tables_carry_no_cap_note(self):
+        out = kw.render_report(TODAY, self.series, self.rows, [], [], "2026-12-07", [])
+        self.assertNotIn("Showing", out)
+
+    def test_settlement_sources_skip_series_of_new_markets_past_the_cap(self):
+        extra = self.series + kw.select_series([
+            series("KXBIG", ["AI"], sources=[{"name": "Big", "url": "https://big.example"}]),
+            series("KXSMALL", ["AI"], sources=[{"name": "Small", "url": "https://small.example"}]),
+        ])
+        rows = [kw.market_row(market("KXBIG-1", volume="0.00"), "KXBIG"),
+                kw.market_row(market("KXSMALL-1", volume="0.00"), "KXSMALL")]
+        rows[0]["volume"] = Decimal("5")
+        out = kw.render_report(TODAY, extra, rows, [], ["KXBIG-1", "KXSMALL-1"], "2026-12-07", [], top_n=1)
+        sources = self._section(out, "Settlement sources")
+        self.assertIn("`KXBIG`", sources)
+        self.assertNotIn("`KXSMALL`", sources)
+
 class BaselineGuardTests(unittest.TestCase):
     def test_a_baseline_under_six_days_old_is_kept(self):
         self.assertTrue(kw.baseline_too_recent("2026-12-14", TODAY))
