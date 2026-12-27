@@ -218,8 +218,8 @@ is limited to the browser and is covered there.
 
 ### Open-source projects with the same idea (read 2026-12-18)
 
-At least ten repositories with the same idea appeared within days of the announcement. Three passed 1,000 stars.
-Those three were created on 2026-12-14 or 15, so their star counts say little about how well they work, and we did
+At least ten repositories with the same idea appeared within days of the announcement. Three passed 1,000 stars within days, and
+divemakeup did so by 2026-12-27. All four were created between 2026-12-14 and 17, so their star counts say little about how well they work, and we did
 not check what drove them. The statements below come from each project's README and security policy; we ran none of them.
 
 | Project | State (GitHub API) | What it says about itself |
@@ -227,16 +227,19 @@ not check what drove them. The statements below come from each project's README 
 | [Freefall][freefall] | MIT; 45,020 stars (read 2026-12-27); v0.3.2 (2026-12-26) | Swift app for Apple silicon Macs, with Windows and Linux previews. Works with many model vendors or a local model. Sends the whole screen by default after one consent screen; a private mode sends one app. The default background mode works through the accessibility interface and leaves your pointer alone; the mode that takes the real mouse must be allowed first. Password fields are blacked out on a Mac. Runs as an MCP server for other agents |
 | [Opensky][opensky] | MIT; about 5,300 stars; v0.9.1 (2026-12-17) | Electron app for Mac, Windows and Linux. Uses your ChatGPT sign-in, an API key or local models. Moving the mouse does not stop it on Mac and Windows; typing, Stop and Esc do. You can have it ask before every click |
 | [DeskDive][deskdive] | MIT or Apache-2.0; 6,616 stars (read 2026-12-27); v0.5.2 (2026-12-26) | A Rust program tested mainly on Linux with X11, with Mac and Windows builds. Can run fully offline. Moving the mouse or typing pauses it. Risky actions wait for a click on Confirm that a remote model or an MCP client cannot give. Runs as an MCP server |
+| [Dive Makeup][divemakeup] | Apache-2.0; 1,525 stars, created 2026-12-17 (read 2026-12-27); v0.10.0 (2026-12-26) | Go app for macOS 14 or later, Windows 10 and 11, and Linux. Works with cloud models, some with live voice, or local models such as Ollama. Four modes: Full Auto, which never asks and is meant for virtual machines; AI Auto; Approval; and Read-Only. The README names AI Auto as the default in direct downloads, while the repository description says read-only by default. Approvals appear in a window run by a separate process. Esc, typing or a click hands control back. Runs as an MCP server. The README reports its own results on a Skydive-Arena benchmark on Windows 11, which we did not re-run |
 
-All three promise to ask before actions such as sending, paying or deleting; in Freefall and Opensky you can turn
-that off. All three have an emergency stop on Esc (pressed twice in Freefall and DeskDive, once in Opensky,
+Freefall, Opensky and DeskDive promise to ask before actions such as sending, paying or deleting; in Freefall and Opensky you can turn
+that off. Those three have an emergency stop on Esc (pressed twice in Freefall and DeskDive, once in Opensky,
 where global shortcuts work). How a project decides that an action is risky matters more than the promise. In
 DeskDive, [one file][deskdive-gate] holds a word list (delete, send, pay and similar). It is matched against the
 label of the button and the model's own description of the action; typed text is checked for risky shell commands,
 and some key combinations such as those with Delete always ask. A click given only as a screen position passes.
 So the check depends on the model describing its action honestly (our reading of that file; we did not check
 whether other code covers the case). Of the three, only Opensky's
-security policy says plainly that a model may follow malicious instructions on a page.
+security policy says plainly that a model may follow malicious instructions on a page. divemakeup's
+security policy counts indirect prompt injection from screen content, window titles or MCP input that leads to
+unauthorized writes or code execution as an in-scope vulnerability (read 2026-12-27).
 
 ## Open models and frameworks
 
@@ -375,12 +378,11 @@ strongly as for screen agents. Vendor BIM servers (Archicad, Allplan, Vectorwork
 
 ## Not included
 
-Projects like these that miss the adoption bar (stars and dates from the GitHub API, 2026-12-18, unless a row gives a later date). divemakeup has since passed the star bar and awaits reassessment (2026-12-27).
+Projects like these that miss the adoption bar (stars and dates from the GitHub API, 2026-12-18, unless a row gives a later date).
 
 | Name | Reason | Date | Link |
 | ---- | ------ | ---- | ---- |
 | icode-dive | 560 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-icode] |
-| divemakeup | 1,524 stars on 2026-12-27 (435 on 2026-12-18), created 2026-12-17; the GitHub API now reports Apache-2.0 (no standard licence on 2026-12-18). The 1,000-star reassess trigger was met by 2026-12-27; reassessment pending | 2026-12-27 | [repo][nd-makeup] |
 | localdive | 414 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-local] |
 | open-skydive (Valen-Team) | 353 stars, created 2026-12-15. Reassess: 1,000 stars or a named independent user | 2026-12-18 | [repo][nd-valen] |
 | dexter (Steelman-Labs) | 300 stars, created 2026-12-10; a computer-use model with its tooling. Reassess: 1,000 stars, a named independent user or a benchmark others can repeat | 2026-12-18 | [repo][nd-dexter] |
@@ -408,6 +410,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [OpenAI Skydive announcement][skydive] · [feature page][skydive-help] · [help article][skydive-faq] · [system card appendix][skydive-card] | Speed claims, limits, credits, controls, data handling, safety tests (read 2026-12-18) |
 | [Codex background computer use][codex-bg] · [Perplexity Personal Computer][pplx-pc] · [Windows experimental agentic features][win-agent] | Where each product acts, controls, availability (read 2026-12-18) |
 | [Freefall][freefall] · [Opensky][opensky] · [DeskDive][deskdive] | README, security policy, licence files, GitHub API; for DeskDive also `src/control/gate.rs` at commit 75aff0b (read 2026-12-18) |
+| [Dive Makeup][divemakeup] | README, security policy, licence file, GitHub API (read 2026-12-27) |
 | [DeepSeek V4.1-Flash-1214 news][ds-news] · [model card][ds-card] · [model table][ds-pricing] · [computer-use guide][ds-guide] | Parallel tool calls, licence, size, context and output figures, requirements (read 2026-12-16) |
 | [9to5Mac on Apple's agent listing][apple-9to5] · [TechTimes][apple-techtimes] | Secondary reports of an Apple agentic-AI job listing and Gurman's timing (read 2026-11-30) |
 | [Apple job listing 200695488-0836, archived 2026-11-20 00:26 UTC][apple-job-capture] · [same address, 06:36 UTC][apple-job-gone] | Listing text, which sits in the capture's page data and may not display; then the withdrawal notice. The live page, `jobs.apple.com/en-us/details/200695488-0836`, returns 404 (read 2026-12-16) |
@@ -440,7 +443,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 [deskdive]: https://github.com/lymvista/DeskDive
 [deskdive-gate]: https://github.com/lymvista/DeskDive/blob/75aff0b9a1c6b59b391aae12839881ed974a10f8/src/control/gate.rs
 [nd-icode]: https://github.com/icodehq/icode-dive
-[nd-makeup]: https://github.com/web-casa/divemakeup
+[divemakeup]: https://github.com/web-casa/divemakeup
 [nd-local]: https://github.com/EschatiaLabs/localdive
 [nd-valen]: https://github.com/Valen-Team/open-skydive
 [nd-dexter]: https://github.com/Steelman-Labs/dexter
