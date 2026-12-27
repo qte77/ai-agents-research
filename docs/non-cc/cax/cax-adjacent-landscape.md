@@ -1,6 +1,6 @@
 ---
 title: Landscape — adjacent projects (§3.2)
-purpose: Section 3.2 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
+purpose: Related CAD and CAE agent tools and how they check geometry; section 3.2, split out on 2026-11-24
 created: 2026-11-24
 updated: 2026-12-27
 status: reference
@@ -14,22 +14,22 @@ Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 <!-- markdownlint-disable-next-line MD001 -->
 ### 3.2 Adjacent projects
 
-| Project | What it does | Overlap |
+| Project | What it does | Overlap with agentic-cax-gauge |
 |---|---|---|
 | [Zoo / KittyCAD][zoo] | Text-to-CAD to parametric B-rep, own KCL geometry engine, Design Studio OSS. Most mature commercial. Publicly discloses **no** formal render/solver/simulation verification loop — thumbs-up/down only | High on capability, low on verification |
 | [AdamCAD][adam] | YC W25, OSS CADAM (WASM/OpenSCAD backend), $4.1M seed | Medium |
 | [Backflip AI][backflip] | Scan-to-parametric-CAD, $30M raised, ex-Markforged | Medium, adjacent problem |
 | [CAD-Assistant][cadassistant] | Tool-augmented VLLM driving FreeCAD Python API | High conceptual overlap |
-| [cad-agent][cadagent] | build123d + MCP, VTK-rendered PNG self-correction | **Highest overlap** |
+| [cad-agent][cadagent] | build123d + Model Context Protocol (MCP), VTK-rendered PNG self-correction | **Highest overlap** |
 | [openscad-agent][openscadagent] | Claude-Code-powered generate/render/self-correct + STL manifold validation | **Highest overlap** |
 | [BlenderLLM][blenderllm] | Fine-tuned Qwen2.5-Coder-7B + CADBench | Low |
 | [ScadLM][scadlm] | Hackathon agentic text-to-OpenSCAD; authors report feedback approaches underperformed | Low, but a cautionary data point |
-| [MecAgent][mecagent] | Copilot app attached to an open CAD session, building native, editable features, assemblies and drawings from text, spec sheets, STEP files or PDF drawings. **Re-read 2026-11-14 (vendor pages):** only SolidWorks (2024–2026) is listed as available; Inventor, CATIA V5, 3DEXPERIENCE, Fusion, NX, Solid Edge, Onshape and Creo are listed as "soon"/end of 2026. Its home and about pages describe no check on generated geometry; no benchmark is cited | Medium. Rank: adjacent (low) |
-| [Leo AI][leoai] | Closed, enterprise-priced agent for mechanical engineers: answers questions with cited sources, generates parametric CAD from text, sketches or images, and reviews assemblies and STEP files (its "Inspector"). Its home page and FAQ list different CAD and PLM integrations (SolidWorks, Inventor, NX, Fusion and others). **Read at source 2026-11-24 (two LinkedIn posts, home page, FAQ, one blog guide):** a "Leo Simulation Agent" was announced that day for static, modal, buckling, harmonic and thermal analysis "within minutes", naming no solver and no validation, while the [FAQ][leofaq] still said Leo "does not run FEA or CFD simulation itself". A "96% accuracy" figure is a customer quote with no method. Its [own guide][leocheck] (2026-11-05) tells readers to grade an AI solver on 10 problems solved by hand, checking its output against four known-wrong results: the same move as this repo's closed-form bands and known-bad controls (plan §5 BENCH-3), so nothing new to adopt. Any simulation result it gives would be inform-only here: CAE sits on the render side of the trust boundary (plan §12 item 1) | Medium. Rank: adjacent (low) |
+| [MecAgent][mecagent] | Copilot app attached to an open CAD session, building native, editable features, assemblies and drawings from text, spec sheets, STEP files or PDF drawings. **Re-read 2026-11-14 (vendor pages):** only SolidWorks (2024–2026) is listed as available; Inventor, CATIA V5, 3DEXPERIENCE, Fusion, NX, Solid Edge, Onshape and Creo are listed as "soon"/end of 2026. Its home and about pages describe no check on generated geometry; no benchmark is cited | Medium |
+| [Leo AI][leoai] | Closed, enterprise-priced agent for mechanical engineers: answers questions with cited sources, generates parametric CAD from text, sketches or images, and reviews assemblies and STEP files (its "Inspector"). Its home page and FAQ list different CAD and PLM integrations (SolidWorks, Inventor, NX, Fusion and others). **Read at source 2026-11-24 (two LinkedIn posts, home page, FAQ, one blog guide):** a "Leo Simulation Agent" was announced that day for static, modal, buckling, harmonic and thermal analysis "within minutes", naming no solver and no validation, while the [FAQ][leofaq] still said Leo "does not run FEA or CFD simulation itself". A "96% accuracy" figure is a customer quote with no method. Its [own guide][leocheck] (2026-11-05) tells readers to grade an AI solver on 10 problems solved by hand, checking its output against four known-wrong results: the same move as the closed-form bands and known-bad controls in agentic-cax-gauge (plan §5 BENCH-3). A simulation result of this kind is information for a human, not a gate (plan §12 item 1) | Medium |
 
 Added by the 2026-07-25 marketplace sweep. All of these ship as agent skills:
 
-| Project | What it does | Overlap |
+| Project | What it does | Overlap with agentic-cax-gauge |
 |---|---|---|
 | [jdilla1277/agentcad][agentcad] | build123d/CadQuery CLI + MCP. OCCT validity + free-edge count, four-view PNG every run, human-only review viewer | **Highest — see §3.4** |
 | [flowful-ai/cad-skill][cadskill] | CadQuery skill; `--strict` fails on non-watertight via trimesh; 4-6 view PNG shown to the user before finalising | High |
@@ -45,8 +45,8 @@ commodity — `agentcad`, `cad-skill` and `3d-print-skill` do it. **Nobody found
 labels a passing check as necessary-but-not-sufficient, and nobody reports an unsupplied
 bound as `SKIP` rather than silently passing.** That is the whole remaining delta.
 *Scoped 2026-11-23:* the idea behind it, that a tool's "ok" is no evidence of the right part,
-is not ours alone — The Stack Underflow concludes it (§3.8, paraphrased). The delta is
-applying it to the gauge's own passing checks and to unsupplied bounds, as found in the
+is not unique to agentic-cax-gauge — The Stack Underflow concludes it (§3.8, paraphrased). The delta is
+applying it to the agentic-cax-gauge passing checks and to unsupplied bounds, as found in the
 sweeps up to 2026-07-25; no full sweep has run since, and whether that channel labels its
 own checks this way was not checked. *Later the same day:* matchline (§3.2) blocks a publish
 on a check it could not run, the same idea as `SKIP`, never `PASS`, built independently. What is
@@ -56,27 +56,26 @@ too.
 
 Note the population splits cleanly into render-only skills and check-only skills, with
 `agentcad` and `cad-skill` the only two doing both. That combination — not the checks, not
-the render — is the thesis, and it is now occupied. The consequence is not "stop": it is
-that *the honesty is the product*, so weakening it (plan §3.1 LOSES-IFF) does not leave a
-weaker tool, it leaves a redundant one. Positioning stays estate-first (plan §2).
+the render — is the agentic-cax-gauge thesis, and others now do it too. What remains distinct
+is *the honesty framing*: weakening it (agentic-cax-gauge plan §3.1 LOSES-IFF) would leave a
+redundant tool, not just a weaker one. That project positions itself estate-first (agentic-cax-gauge plan §2).
 
 **Added by the 2026-09-10 technique sweep** (specialized/fine-tuned LLMs and autoregressive
 generation, verified live against arXiv/GitHub — see §3.0):
 
-| Project | What it does | Overlap |
+| Project | What it does | Overlap with agentic-cax-gauge |
 |---|---|---|
-| [microsoft/CADFusion][cadfusion] | ICML 2025. LLaMA3 SFT alternating with a visual-feedback model; text→CAD (`.step`/`.stl`/`.obj` + point clouds). MIT, 90★ | Generation-side. Its visual-feedback loop is train-time, same shape as the already-rejected CADCodeVerify/Query2CAD auto-loop pattern (§2) — a second data point, not a new consideration |
-| [CAD-Judge][cadjudge] | SFT + KTO preference-optimized model for *grading/verifying* text-to-CAD output, not generating it | **Highest relevance found this sweep** — first verification-side specialized model, i.e. this project's own lane. Code/weight availability unconfirmed from the abstract; check before relying on it |
-| [AutoBrep][autobrep] | SIGGRAPH Asia 2025. Autoregressive B-Rep generator — unified token sequence over geometry + topology, BFS over face-adjacency graph. Reports improved *watertightness* as a metric | Generation-side, not usable directly, but confirms the field is chasing the same defect class this project's preflight checks |
+| [microsoft/CADFusion][cadfusion] | ICML 2025. LLaMA3 SFT alternating with a visual-feedback model; text→CAD (`.step`/`.stl`/`.obj` + point clouds). MIT, 90★ | Generation-side. Its visual-feedback loop is train-time, same shape as the CADCodeVerify/Query2CAD auto-loop pattern (§2) — a second data point |
+| [CAD-Judge][cadjudge] | SFT + KTO preference-optimized model for *grading/verifying* text-to-CAD output, not generating it | First verification-side specialized model, i.e. the same lane as independent checking. Code/weight availability unconfirmed from the abstract |
+| [AutoBrep][autobrep] | SIGGRAPH Asia 2025. Autoregressive B-Rep generator — unified token sequence over geometry + topology, BFS over face-adjacency graph. Reports improved *watertightness* as a metric | Generation-side, not usable directly, but confirms the field is chasing the same defect class a geometry preflight checks |
 | [CAD-Llama][cadllama] | LLM SFT on hierarchical-annotated parametric CAD sequences, text→CAD | Generation-side |
 | [CADmium][cadmium] (TMLR 2026) | Fine-tunes code-LLMs for text→sequential-CAD design | Generation-side |
 | [OpenECAD][openecad] | LoRA-tuned VLM (OpenELM-CLIP base) for CAD code generation from images | Generation-side; confirms LoRA is a proven technique here, but no LoRA model exists yet for CAD *verification* specifically |
 | [GeoCAD][geocad] | Local geometry-controllable CAD generation with LLMs | Generation-side |
 
-None of the above change the backend choice (§3.1) or reopen the rejected auto-loop verdict
+None of the above bears on the backends (§3.1) or on the auto-loop finding
 (§2) — they're additional confirmation that the field is generation-heavy and
-verification-thin, which is this project's actual differentiation (see the "Honest read"
-paragraph above).
+verification-thin (see the "Honest read" paragraph above).
 
 **Added 2026-09-19, corrected 2026-11-11 — [LEAP71][leap71].** "Computational Engineering":
 algorithmic design of complex hardware (rocket engines, heat exchangers, electric motors)
@@ -113,10 +112,10 @@ and four new Apache-2.0 C# repos:
   `IQuantityValue` tags a strongly typed quantity (their convention: a `u` prefix) and
   `IIdentityValue` a typed identity.
 
-**Our reading, not LEAP71's claim:** a quantity whose type carries its unit is the structural
+**A reading, not LEAP71's claim:** a quantity whose type carries its unit is the structural
 fix for the unitless-`8` slip in §3.8 (a bare number that a tool took in the wrong unit).
-Nothing here is a Python dependency candidate (C#, §2); it is a design note for any future
-brief or check that takes parameters with units. **Rank: adjacent (low).**
+This is C#, not a Python library (§2); the idea applies to any
+brief or check that takes parameters with units.
 
 **Update 2026-12-18: the same 21 public repos, and what changed in them.**
 
@@ -129,8 +128,8 @@ brief or check that takes parameters with units. **Rank: adjacent (low).**
   2026-06-05) and a `Rad` type for angles (2.3.0, 2026-08-05), which broke existing code on
   purpose.
 
-**Two findings for this project.** (1) `PicoGKUnitTests` asserts measured voxel volumes
-against closed-form values (a sphere's) — the same oracle pattern as our briefs' bounds.
+**Two findings relevant to independent checking.** (1) `PicoGKUnitTests` asserts measured voxel volumes
+against closed-form values (a sphere's) — the same oracle pattern as bounds in a brief.
 (2) PicoGK's own volume measurement is wrong for closed hollow bodies:
 [Discussion #118][picogk118] (2026-09-25, still unanswered on 2026-12-18) reports a hollow
 sphere measured at the solid sphere's volume (+14.26 %), while the triangle mesh itself is
@@ -147,13 +146,13 @@ kind, where the geometry engine returns a plausible wrong answer without an erro
 | `voxShell` with two offsets returned a solid with no cavity | Fixed 2026-11-11 ([PR #119][picogkpr119]) |
 | STL import reads the header `UNITS=m` as millimetres, and ignores the scale argument for binary files ([#123][picogk123]) | Scale: fixed in 2.4, says LEAP71. Units: falling back to millimetres is intended, since STL has no standard unit |
 
-Two lessons fit this gauge (our reading). The inertia error grew as the voxels got finer.
+Two lessons follow (a reading of the report). The inertia error grew as the voxels got finer.
 The existing test missed it, says the reporter, because its disc was too thin to tell a shell
 from a solid: a known-answer test needs a shape on which the fault shows. And a part should be measured by something
-other than the tool that made it, from the exported mesh, which is what `caxgauge check`
-does. **Effect on the plan:** none.
+other than the tool that made it, from the exported mesh, which is what the agentic-cax-gauge
+`caxgauge check` command does.
 
-**The one finding worth keeping past the "not a build candidate" filter.** PicoGK is
+**Representation matters.** PicoGK is
 **voxel-field/signed-distance-field based, not B-Rep** — confirmed by reading the actual
 source (`PicoGK_Voxels.cs`, `PicoGK_ScalarField.cs`), cross-checked against a founder blog
 post (Lissner & Kayser, jlk.ae). Surfaces come from marching-cubes-style extraction off the
@@ -161,13 +160,13 @@ SDF zero-crossing — categorically different from build123d/OCCT's B-Rep. No bu
 watertight/manifold validation API was found in source or discussions, but marching-cubes
 meshing is watertight-by-construction as a property of the representation itself, not a
 claim LEAP71 makes. **This doesn't make verification unnecessary — it changes what needs
-checking**: a voxel/SDF pipeline trades this project's headline defect (silent
+checking**: a voxel/SDF pipeline trades the headline B-Rep defect (silent
 boolean-fusion non-manifold loss) for a different one (voxel-resolution/aliasing loss at the
 extraction step). STL export/import is confirmed working (`ExportVoxelsToSTLFile`,
-`mshFromStlFile()`, per GitHub Discussions #63/#19), so it's format-compatible with this
-project's input contract in principle — C# and this project's locked Python 3.12 constraint
-(§2) rule it out as an actual backend regardless. Kept as a landscape note: evidence that
-"watertight by construction" is representation-dependent, not a property this project can
+`mshFromStlFile()`, per GitHub Discussions #63/#19), so it's format-compatible with an STL
+input contract in principle — but it is C#, so no backend for a Python 3.12 pipeline
+(§2). It is evidence that
+"watertight by construction" is representation-dependent, not a property to
 assume in general.
 
 **Added 2026-10-09 — a first-hand agentic-CAD case study ([Steenken, 2026-10-07][steenkencase]),
@@ -184,15 +183,14 @@ and excess corner material, a likely sink-mark source. The article states explic
 that the agent "will not flag" the hook-count mismatch itself; that its own DFM pass also
 missed the draft and sink-mark issues is implied, not stated.
 
-**Why it matters here:** it's generation-side, but it is independent real-world evidence for
-this project's thesis (plan §3.1) — the defects that mattered were local and unforeseen, and a
-human looking at the part caught them. Two of the three would fit the plan's gate/inform
-inclusion test as **future** deterministic checks, not current scope: *draft angle* is
+**Why it matters for checking:** it's generation-side, but it is independent real-world evidence for
+the agentic-cax-gauge thesis (plan §3.1) — the defects that mattered were local and unforeseen, and a
+human looking at the part caught them. Two of the three could be deterministic checks under
+the gate/inform inclusion test of that plan: *draft angle* is
 measurable from face normals once the pull direction is declared (a declared bound, so no
 direction → `SKIP`), and *document/model consistency* (e.g. declared vs. counted features)
 is a direct measurement. Sink-mark risk depends on wall-thickness thresholds and material
-judgement, so it would stay inform-only. Neither is triggered until a consumer actually
-ships molded parts.
+judgement, so it could only inform. Both matter only for molded parts.
 
 The author's [LinkedIn post on the same project][steenkenpost] (read at source 2026-10-09)
 adds a **fourth** finding the blog doesn't list: "the ribs against the pole could break if
@@ -211,7 +209,7 @@ draft angles for injection molding — both missed by the author's own visual re
 to a missing constraint rather than a geometry bug: "I never communicated which manufacturing
 process it was designing for." Same lesson as above from the other direction: a render can
 look finished while the part is wrong for its process, so the human decides, and
-process-dependent checks stay future, declared-bound work.
+process-dependent checks need a declared bound.
 
 **Added 2026-10-19 — [SolidCraft][solidcraft], an open-source parametric CAD app with an MCP
 server; re-checked at source.** Pure Rust (desktop, web, headless CLI), licensed "MIT OR
@@ -221,8 +219,8 @@ parts, and it exports STEP and STL among other formats. It is **generation-side*
 hand-derived analytic values or an independent FreeCAD build ("83 / 83 cases pass" on the day
 read; the README still said "75 of 76", so its own figures drift fast). That validates *its
 kernel*, not whether an agent's design matches intent — and the README says so itself: "These
-checks do not establish complete geometric or workflow equivalence." Nothing to adopt; if a
-consumer ever models with it, `caxgauge check` takes its exported STL unchanged.
+checks do not establish complete geometric or workflow equivalence." The agentic-cax-gauge
+`caxgauge check` command takes its exported STL unchanged.
 
 **Added 2026-10-23 — the incumbents' AI race ([Molitor, LinkedIn, 2026-10-23][molitor]).** The
 post's thesis, read at source: "Engineering AI is becoming a vendor war", naming Siemens, PTC,
@@ -249,7 +247,7 @@ vendors' own pages: [PhysicsX with Microsoft Discovery][physicsxmsft] (2025-05-1
 physics simulation) and [Neural Concept with Antolin][neuralantolin] (2026-02-24, "AI design
 copilots" scaling from a 2024 pilot into Antolin's existing simulation environment). Both are
 simulation-side; neither checks CAD geometry. The post's line about "results engineers can
-validate" names no method. Nothing to adopt.
+validate" names no method.
 
 **Added 2026-11-12 — [PhysicsX Ai.rplane][physicsxairplane]** (the page is dated 04/12/2024
 and retires the demo). A web tool, not a built aircraft: a generative geometry model (LGM-Aero)
@@ -258,13 +256,13 @@ pressure, lift-to-drag, stability and stress in seconds, and the shape exports a
 check is that surrogate, with a stated uncertainty; independent validation is left to the user
 (conventional calculation, or print it and see whether it flies), and no flight test is
 reported. The design and its check both come from the vendor's own models, the pattern
-`cad-vendor-ai-analysis.md` records for CAD vendors. Nothing to adopt.
+`cad-vendor-ai-analysis.md` records for CAD vendors.
 
-**Added 2026-11-12 — the map's in-scope names, audited.** A read-only audit read all 26 video
+**Added 2026-11-12 — the map's CAD/CAE names, audited.** A read-only audit read all 26 video
 frames and grepped about 205 legible names against this file, `cad-vendor-ai-analysis.md` and `cae.md`:
 the CAD/CAE incumbents were already covered; most other names are cloud, LLM, robotics,
-automotive, life-science or chip companies — context, out of scope (all 204, with the reason
-per category and their homepages, in [`engineering-ai-map-landscape.md`](engineering-ai-map-landscape.md)). The in-scope gaps,
+automotive, life-science or chip companies — context, not CAD/CAE tools (all 204, with the reason
+per category and their homepages, in [`engineering-ai-map-landscape.md`](engineering-ai-map-landscape.md)). The CAD/CAE gaps,
 checked at the vendors' own sites (AVEVA, Hexagon and the sale re-checked here; the rest
 agent-checked, not re-read): **[AVEVA][avevaai]** — in Unified Engineering E3D, "Generative
 AI produces multiple clash-free options in minutes" for plant layouts, and "Point Cloud
@@ -293,12 +291,12 @@ retrieval and traceability, not for checking geometry. The one concrete output c
 Accenture case on p. 48: a Technical Drawing Assistant that "integrates 2D and 3D drawing
 checks directly into the engineering workflow", combining image processing with
 "rule-based validation techniques to automatically identify design errors and formal
-inconsistencies" — rule-based checking of engineering output, the same family as this
-project's preflight. Its model-generation survey (p. 49) cites CAD-Coder, CAD-Judge, LLM4CAD
+inconsistencies" — rule-based checking of engineering output, the same family as a
+geometry preflight. Its model-generation survey (p. 49) cites CAD-Coder, CAD-Judge, LLM4CAD
 and a five-agent framework (Panta et al. 2025: design expert, script writer, executor,
 script-execution reviewer, CAD-image reviewer) that refines its own CAD scripts from visual
-feedback — reviewer agents inside the generating system, the auto-critique pattern
-`.claude/rules/verification-honesty.md` rejects. Other posts listed on his LinkedIn profile
+feedback — reviewer agents inside the generating system, the auto-critique pattern that the
+agentic-cax-gauge rule `.claude/rules/verification-honesty.md` rules out as verification. Other posts listed on his LinkedIn profile
 could not be read at source and are not cited.
 
 **Added 2026-11-12 — OpenAI on AI for hardware engineering ([OpenAI, 2026-11-03][openaieng]),
@@ -309,7 +307,7 @@ because "Astra did not consistently account for the manufacturer's production li
 tolerances, or details required for assembly". Its benchmark BenchCAD 2.0 (reconstructing 3D
 parts and assemblies, circuit-board connections) scores an internal model at 0.875 against
 Astra's 0.594, and industry partners' engineers "review model outputs for accuracy and
-practical use". The model vendor itself documents the gap this project targets: generated
+practical use". The model vendor itself documents the gap: generated
 geometry that looks complete and still misses manufacturing constraints, caught by humans.
 
 **Added 2026-10-26 — [tanishqbhattad/rhino-mcp][rhinomcp], from a LinkedIn "vibe modelling"
@@ -317,10 +315,10 @@ post; repo checked via the GitHub API.** MIT, created 2026-05-12, last pushed 20
 Rhino 8 MCP server for architectural modelling ("128 tools") with post-condition checks —
 `assert_geometry` ("bbox / envelope / count / count_delta / watertight / supported") and
 `validate_objects` ("separates *real corruption* from *intentionally open shells*") — and its
-README states this project's own premise: "Valid geometry is not correct geometry", since
+README states the same premise as agentic-cax-gauge: "Valid geometry is not correct geometry", since
 arithmetic and wiring errors still produce "a perfectly closed, valid solid". It is
-generation-side, with the generating model checking its own work. **Not a benchmark track
-here:** Rhino itself is commercial (McNeel), and the owner's bar for now is free tools. The
+generation-side, with the generating model checking its own work.
+Rhino itself is commercial (McNeel), not a free tool. The
 post itself is a near-verbatim copy of an earlier one by another author, so it is not cited as
 first-hand evidence.
 
@@ -335,21 +333,21 @@ plug-ins stop after 90 days.
 McNeel now ships its own agent plugin, [`mcneel/rhinoai`][rhinoai] (MIT, created 2026-04-25),
 connecting Rhino and Grasshopper to Claude, Codex and others; nothing found says it checks
 the geometry it produces (its forum announcement was read only through a search summary —
-unverified at first hand). Verdict: not a benchmark track under the free-tools bar.
+unverified at first hand). There is no free headless route for benchmarking.
 
 **Added 2026-11-11 — Blender: headless is easy, the domain is still wrong.** The `bpy`
 package on PyPI (GPL-3.0, 5.3.0, a Linux x86-64 wheel, Python 3.13 only) runs Blender's
 Python API with no GUI, and `blender --background --python` does the same. That does not
-move the §3.1 Hold: Blender builds meshes, not exact solids, and CAD Sketcher (GPL-3.0) is
+change the §3.1 assessment: Blender builds meshes, not exact solids, and CAD Sketcher (GPL-3.0) is
 2D and self-labelled experimental. The 3D-Print Toolbox is now a separate extension with a
-bad-geometry check close to our watertight check. **BIM correction to §3.7:** Bonsai's own
+bad-geometry check close to the agentic-cax-gauge watertight check. **BIM correction to §3.7:** Bonsai's own
 CI runs its tool and BIM test suites under `blender --background`
 (`.github/workflows/test-bonsai.yml`), so headless Bonsai is further along than the
 2026-10-26 note implied; whether an agent can create a wall that way is still unprobed.
 [blender-mcp][blendermcp] (MIT) has the model check its own renders — self-checking, not an
 independent gate.
 
-A second source the user supplied, a LinkedIn Pulse article on an Opus 5.5 + Blender
+A second source, a LinkedIn Pulse article on an Opus 5.5 + Blender
 timelapse workflow, **could not be read**: LinkedIn returned its own "page not found" both
 to a plain fetch and to a real headless browser (polyfetch, patchright tier), and no copy was
 found elsewhere. Not documented.
@@ -363,47 +361,46 @@ not solids. [`trace-public`][tracepublic] is GPLv3 for the KiCad-derived editor,
 `trace/` AI modules are "All Rights Reserved … provided for reference only" and the backend
 is not included.
 
-**Can we use it?**
+**Relevance to CAx checking:**
 
-- **As a consumer this gauge verifies — no.** Board files have no meaning for an STL/IFC
-  preflight; out of scope unless the project ever expands to PCB.
+- **As a consumer of an STL/IFC preflight — no.** Board files have no meaning for it; PCB is
+  a different domain.
 - **As a component — no.** Wrong domain, and the AI and backend are proprietary. Its local
   ERC/DRC need no sign-in but do need the Trace desktop app and its libraries
   ([CLI docs][tracecli]), so there is no headless library for Linux CI.
 - **As prior art — yes, three ideas:**
   1. Its deterministic checks — ERC on connectivity, DRC against declared design rules — are
      exactly gate-eligible under the inclusion test, and its DFM docs say presets "do not
-     guarantee fabrication yield … or assembled function": this project's
+     guarantee fabrication yield … or assembled function": the agentic-cax-gauge
      necessary-not-sufficient framing, reached independently.
   2. Its AI "Design Review" is kept advisory, in its own words: "Severity expresses the
      check's concern, not a certain prediction of physical failure" and "Inspect the actual
      tool findings … not only the assistant's summary" ([docs][tracereview]). The page
      claims no gating at all. Independent corroboration that an LLM judgement layer should
-     inform, not gate — the same verdict as plan §3.1.
+     inform, not gate — the same conclusion as agentic-cax-gauge plan §3.1.
   3. `trace-cli … --format json --exit-code-violations` — a machine-readable report plus a
-     CI-failing exit code — is a clean pattern for `caxgauge check` to mirror in M2.
+     CI-failing exit code — is a clean pattern for a check command to mirror (agentic-cax-gauge `caxgauge check`, M2).
 
 **Added 2026-11-11 — PCB beyond Trace: KiCad clears the free-headless bar, Fusion does not.**
 Researched by a read-only agent; KiCad and the Fusion API claims re-checked at source.
 Trace's `--format json --exit-code-violations` pattern is upstream KiCad's own:
 [`kicad-cli`][kicadcli] has `pcb drc` and `sch erc` with both flags from KiCad 8.0, and
 `pcb export stl` from 9.0 (STEP and VRML earlier), so a board's 3D solid can go straight into
-`caxgauge check`. KiCad is GPL-3.0-or-later, so it runs as a separate tool, never imported.
-The most active agent bridge is [`mixelpixx/kicad-mcp-server`][kicadmcp] (MIT); this project
-would use the CLI. **Autodesk Fusion's electronics workspace** (EAGLE's successor — EAGLE
+the agentic-cax-gauge `caxgauge check` command. KiCad is GPL-3.0-or-later, so it runs as a separate tool, never imported.
+The most active agent bridge is [`mixelpixx/kicad-mcp-server`][kicadmcp] (MIT); the CLI needs no bridge. **Autodesk Fusion's electronics workspace** (EAGLE's successor — EAGLE
 access was "scheduled to end on June 7, 2026", per [Autodesk's blog][eagleeol]) fails the bar:
 its [electronics API][fusionelectron] is in preview, and Fusion's
 [system requirements][fusionsysreq] (2026-10-20) list Windows, macOS and a web browser — no
 Linux. **Updated 2026-11-23:** the API page has moved and no longer calls the API read-only.
 Most properties are now writable, and a script can run a batch of native Electronics
 commands against a board. The page doesn't say whether the design-rule check is one of them,
-and we haven't checked the command reference. The free [personal-use tier][fusioncompare] includes PCB design capped at 2 sheets per
+and the command reference was not checked. The free [personal-use tier][fusioncompare] includes PCB design capped at 2 sheets per
 schematic and 4 signal layers, board area unlimited (both re-fetched with polyfetch's headed
-browser, which Autodesk's bot block lets through). **Verdict:** a PCB track is feasible free and headless on KiCad alone — the
-DRC/ERC exit code as the deterministic check, the exported STL through the existing
-preflight (e.g. board-in-enclosure fit). Not started: no trigger yet.
+browser, which Autodesk's bot block lets through). PCB checking is feasible free and headless on KiCad alone — the
+DRC/ERC exit code as the deterministic check, the exported STL through a mesh
+preflight (e.g. board-in-enclosure fit).
 
-**Added 2026-11-25 (owner lead) — a LinkedIn post arguing that the file format decides whether
+**Added 2026-11-25 — a LinkedIn post arguing that the file format decides whether
 an LLM can work in an ECAD tool.** [The post][aklivanh] (Eyal Aklivanh, 2026-11-24) was read at
 source on 2026-11-25, and each of its claims was then checked against the vendors' own pages.
 Its argument: what decides an ECAD tool's future is whether an LLM can work on its design
@@ -416,38 +413,36 @@ designs, and predicts that Altium will become irrelevant. **What the vendors' ow
   format ([KiCad file-format docs][kicadsexpr]). The plain-text part of the claim holds; how
   well an LLM edits or reviews these files is not checked.
 - Altium's docs recommend saving in "SCH Binary Version 5.0" and "PCB Binary Version 6.0"
-  ([Altium saving docs][altiumsave]), so the recommended save formats are binary. We did not
-  read what the other options are, and whether the formats are "closed" is not checked.
+  ([Altium saving docs][altiumsave]), so the recommended save formats are binary. The other options were
+  not read, and whether the formats are "closed" is not checked.
 - Altium does ship AI agents, in its Altium 365 Requirements Portal ([Altium docs, updated
-  2026-11-20][altiumagentic]). We found no such feature for schematic or layout on the Altium
+  2026-11-20][altiumagentic]). No such feature for schematic or layout was found on the Altium
   Designer product page or the Altium 365 what's-new page, but two pages do not prove there
   is none. That claim is only partly checked.
 - The speed report can't be checked, and the prediction is the author's opinion. Both are
-  recorded as the post's claims, not ours.
+  recorded as the post's claims, not as verified facts.
 
-**Our reading:** this supports KiCad as the ECAD an agent can work with, which we had already
-concluded from its CLI: [`kicad-cli`][kicadcli] runs `sch erc` and `pcb drc` and reports
+**Reading:** this supports KiCad as the ECAD an agent can work with, as its CLI already
+suggests: [`kicad-cli`][kicadcli] runs `sch erc` and `pcb drc` and reports
 through exit codes. The post names no check. Reviewing files "like code" is not ERC or DRC, and
-a file an LLM can edit tells us nothing about whether the design is correct. It changes nothing
-for this project: the PCB track is "Not started: no trigger yet", and a post is not a trigger,
-because the owner decides. Rank: adjacent (low).
+a file an LLM can edit says nothing about whether the design is correct.
 
-**Added 2026-12-24 (owner lead) — EPLAN: electrical and panel CAE, its file formats and what
-an agent can reach.** The owner asked about EPLAN's download and app pages, about similar tools
-and open or reverse-engineered alternatives, whether the files are text or binary, and which
+**Added 2026-12-24 — EPLAN: electrical and panel CAE, its file formats and what
+an agent can reach.** The questions were: what EPLAN's download and app pages offer, which similar tools
+and open or reverse-engineered alternatives exist, whether the files are text or binary, and which
 interfaces (API, MCP, CLI) exist. Each point below was read at source on 2026-12-24 unless it
 says otherwise.
 
 - **The pages.** The [software-downloads page][eplandl] lists licensed products (Electric P8,
   Preplanning, Pro Panel, Smart Production, Cable proD, Harness proD) and says chargeable
   downloads need a licence. Its download sign-in goes to downloads.eplan.com, and it links
-  apps.eplan.com as the Eplan Cloud login and Apps Dashboard. We read no more of those two
-  pages than their headings. [eView Free][eviewfree] views uploaded project
+  apps.eplan.com as the Eplan Cloud login and Apps Dashboard. Only the headings of those two
+  pages were read. [eView Free][eviewfree] views uploaded project
   backups in a browser.
-- **Text or binary.** We found no published spec for EPLAN's native project files. The
+- **Text or binary.** No published spec for EPLAN's native project files was found. The
   [project export][eplanexport] (version 2.9 help) writes an `.epj` XML file that the help says
   can be edited in an external tool and imported again, so text access runs through a licensed
-  EPLAN on both ends. The help page we read describes [AutomationML][eplanaml], a vendor-neutral
+  EPLAN on both ends. The help page read describes [AutomationML][eplanaml], a vendor-neutral
   XML format, for PLC data exchange.
 - **CLI and API.** The [command line][eplancli] (2026 help) runs an action, can suppress
   dialogs (`/Quiet`) and close EPLAN afterwards (`/Auto`), and can set the port of the gRPC
@@ -456,25 +451,24 @@ says otherwise.
   assemblies needs the EPLAN API Extension licence. The [Eplan Copilot page][eplancopilot]
   describes natural-language tasks inside the platform, names no API or MCP, and lists
   automated actions as future work.
-- **MCP.** We found no official EPLAN MCP server. Two community servers (both MIT) drive a
+- **MCP.** No official EPLAN MCP server was found. Two community servers (both MIT) drive a
   running EPLAN install: [Canary-ECAD/eplan-mcp][canaryeplan], whose README points LLM readers to
-  a separate file (we did not follow it), and [asckye/eplan-mcp][asckyeeplan], which needs
-  Windows, EPLAN 2026, an API Extension licence and unsigned add-ins. None was tried by us.
+  a separate file (not followed), and [asckye/eplan-mcp][asckyeeplan], which needs
+  Windows, EPLAN 2026, an API Extension licence and unsigned add-ins. Neither was tried.
 - **Open source.** [QElectroTech][qetrepo] (GPL-2.0) saves projects as `.qet` XML. Its main
   branch, newer than release 0.100 (2026-01-25), adds a stdio [MCP server][qetmcp] with headless
   export and with design-rule and layout checks (the checks need QElectroTech's scripting
   switched on), and an [EPLAN import][qetimport] that reads `.zw1` project archives and `.epdz`
-  export archives. Neither is in release 0.100, and neither was tried by us.
-- **Similar commercial tools,** named by our search and not assessed: Zuken E3.series, WSCAD,
+  export archives. Neither is in release 0.100, and neither was tried.
+- **Similar commercial tools,** named in search results and not assessed: Zuken E3.series, WSCAD,
   Siemens Capital.
 
-**Our reading:** none of this is mechanical CAD, so nothing changes for this project. If
-electrical schematics ever come into scope, QElectroTech is the candidate: its files are text,
-and, once the unreleased MCP server ships and we have tried it, its headless export could feed
-the render gate. Its checks would be preflight only, because they test drawing rules, not
+**Reading:** none of this is mechanical CAD. For
+electrical schematics, QElectroTech is relevant to AI-driven work: its files are text,
+and, once the unreleased MCP server ships and has been tried, its headless export could feed
+a render review. Its checks would be preflight only, because they test drawing rules, not
 whether the circuit is right. Its MCP README argues for reading the file over judging a
-screenshot; our render gate is for a human, not a model, so the two don't conflict.
-Rank: adjacent (low).
+screenshot; a render gate meant for a human, not a model, does not conflict with that.
 
 **Added 2026-11-12 — [BenchCAD 2.0][benchcad2], a benchmark for exactly this question,
 scored differently.** Verified directly against its two GitHub repos — the scoring harness
@@ -489,7 +483,7 @@ Code MIT / released dataset artifacts CC BY 4.0; the 2.0 harness repo's own `LIC
 The Core case set itself is gated behind a Hugging Face access request, so the benchmark is
 not fully open.
 
-This is the closest sibling to this project's own `bench/`: same target task (agentic
+This is the closest sibling to the agentic-cax-gauge `bench/`: same target task (agentic
 programmatic CAD generation), same no-LLM-judge principle, a different verification shape —
 execution-grounded geometric similarity (voxel IoU) against a reference answer, rather than
 render+human-decides against unstated intent. Its published reference line
@@ -499,10 +493,10 @@ respectively). The same repo's README flags that this exact line has one Task-6 
 by a since-retired fallback rule, and that under the corrected scoring rule (applied to runs
 from 2026-11-05 on, not retroactively) "its T6 column would read 0.4222 and its line
 0.5893" — the measurer correcting its own published number, a small instance of this
-project's own thesis that scoring is never done once.
+project's own thesis that scoring is never done once (as agentic-cax-gauge holds).
 
 **Corrected 2026-11-12 — read directly, not search synthesis.** A plain fetch of the OpenAI
-post 403s (consistent with this file's existing `openai.com` lychee exclusion), but a
+post 403s (consistent with the existing `openai.com` link-check exclusion), but a
 browser-TLS-fingerprint fetch returns HTTP 200 for the same URL — the 403 is a bot-block, not
 a dead or access-gated page. [OpenAI's 2026-11-03 blog post][openaiphysical] does name
 "BenchCAD 2.0" and states, verbatim: "BenchCAD 2.0 tests whether models can reconstruct 3D
@@ -552,11 +546,11 @@ drive submission through a documented skill. Its acceptance criteria
 (`SUB.*`, `SCAN.*`) — but one rule, **REVIEW.006**, is a genuine geometry+physics check: "The
 root USD must open and render in an RTX renderer such as Isaac Sim, and an asset with physics
 must survive a simple drop onto the ground with the PhysX engine without falling apart,
-exploding or passing through the ground." **Why it matters here:** different domain
-(robotics sim assets, not mechanical CAD; OpenUSD, not STEP/STL/IFC — out of this project's
-scope, no action triggered), but it is a second real-world instance (after this project's
-own design) of a load+physics gate on agent-produced 3D content, independent of an LLM
-judge. Worth knowing exists, not worth building toward.
+exploding or passing through the ground." **Why it matters for checking:** different domain
+(robotics sim assets, not mechanical CAD; OpenUSD, not STEP/STL/IFC), but it is a second
+real-world instance (after the agentic-cax-gauge
+design) of a load+physics gate on agent-produced 3D content, independent of an LLM
+judge.
 
 **Added 2026-11-12 — [MeltFlex][meltflex] (MeltFlex s.r.o.), generation-only,
 Claude-Code-native.** Verified directly via the npm registry (`npm view meltflex-mcp`):
@@ -578,8 +572,8 @@ the concept stage" (not "concept stage only," which over-quoted it) — with no 
 checking: "It does not check building permits." Generation-side only, same shape as
 everything else in this table.
 
-**Added 2026-11-12 — Kyrall (Munich), intent-to-parametric-CAD, one claim corrected.** An
-owner lead described Kyrall as parametrizing STL meshes into editable CAD feature trees
+**Added 2026-11-12 — Kyrall (Munich), intent-to-parametric-CAD, one claim corrected.** A
+lead described Kyrall as parametrizing STL meshes into editable CAD feature trees
 exported to Onshape; neither a Xometry interview with co-founder Osama Atwi (its page
 403s to automated link checks, so it is cited in prose, not linked; **re-read 2026-11-12**
 via the site's own public WordPress REST endpoint,
@@ -591,7 +585,7 @@ mesh, scan, or point-cloud input anywhere") overstated the absence — the Xomet
 does mention STL once, as the input to a hypothetical third-party app built on Kyrall's API
 ("an app that takes an STL file of a tool and builds a shadow box around it"), not as
 Kyrall's own mesh-to-CAD path; that distinction, not a blanket absence, is what rules the
-owner lead's claim out. What is confirmed instead, from Atwi's own words in the Xometry
+lead's claim out. What is confirmed instead, from Atwi's own words in the Xometry
 interview: the product aims to preserve what Atwi calls "design intent" — the sequence of
 decisions behind a part, which he says a STEP or STL export loses — by generating a script
 that generates the model (code-gen, not scan-to-CAD); "as of now we can read and write in
@@ -600,14 +594,13 @@ Onshape," and can additionally *read* (not yet write) CATIA, NX, SolidWorks and 
 data; Atwi says Kyrall is "embedding DFM tests right now, focusing first on three-axis
 milling and FDM, SLA, and SLS printing," where "the user chooses the
 manufacturing method, and the part is altered to meet the checks" — an auto-correct-to-pass
-loop, the same shape as the CADCodeVerify/Query2CAD pattern this project's own red-team
-already weighed and rejected for itself (§2), not a new consideration, but worth knowing
-another vendor is building toward it. **Medium overlap** — same shelf as AdamCAD/Backflip
+loop, the same shape as the CADCodeVerify/Query2CAD pattern that the agentic-cax-gauge red-team
+found unsafe (§2); another vendor is building toward it. **Medium overlap** — same shelf as AdamCAD/Backflip
 above, generation-side, no independent (human- or render-gated) verification described.
 
-**Added 2026-11-23 — two owner leads: SOMA and an MIT-funded interview study.**
+**Added 2026-11-23 — two leads: SOMA and an MIT-funded interview study.**
 
-**[SOMA][soma]** (Rank: adjacent (low); [repo][somagh], GPL-3.0, TypeScript/Electron, 520★
+**[SOMA][soma]** ([repo][somagh], GPL-3.0, TypeScript/Electron, 520★
 on 2026-11-23, read at commit `cf8e629` of 2026-11-22). A desktop app in which an agent writes a CadQuery
 model. The agent is either its built-in SOMA AI or a CLI agent (Claude Code, Codex CLI and
 others) in the app's terminal. The app rebuilds the model on every change and shows it in a 3D
@@ -624,25 +617,24 @@ the [analysis skill][somaanalysis] (two of its 21 skill files read):
   what to build, check the result and point at what is wrong." The viewer has section and
   explode tools.
 
-Our reading. SOMA joins `agentcad` and `cad-skill` in doing both render and checks (the
+Reading. SOMA joins `agentcad` and `cad-skill` in doing both render and checks (the
 "Honest read" above). Its checks, though, are printability fields (overhang, wall, gap), not
-the watertight, volume and bounds checks those two and this gauge run. Three contrasts with
-this project's rules, limited to the files read:
+the watertight, volume and bounds checks those two and agentic-cax-gauge run. Three contrasts with
+the rules of agentic-cax-gauge, limited to the files read:
 
-- the agent's look at its own render sits in the loop, where plan §3.1 keeps a model
+- the agent's look at its own render sits in the loop, where agentic-cax-gauge plan §3.1 keeps a model
   advisory and outside any gate;
 - an analysis with no threshold from a skill falls back to a default rather than reporting
   `SKIP`;
 - the clearance check is minimum-only, where `.claude/rules/verification-honesty.md` asks for
   two-sided windows. Its tolerances skill wasn't read, so fits may be covered there.
 
-Its section tool is prior art for row VIEWS (plan §5), if the M3 table calls for a section
-view. **Effect on the plan:** none. It checks its own output, so like ArchLang (§3.7) it isn't
-a consumer, and it hasn't asked (ADOPT's trigger). Being GPL-3.0, nothing is copied from it
-into this Apache-2.0 repo.
+Its section tool is prior art for section views (agentic-cax-gauge plan §5, row VIEWS, M3 table).
+It checks its own output, like ArchLang (§3.7). It is
+GPL-3.0, so its code cannot be copied
+into an Apache-2.0 repo.
 
-**[Agentic AI in Engineering and Manufacturing][agenticmfg]** (Rank: adjacent (low);
-arXiv:2604.09633, Edwards, Bauer, Jacquillat, Hart and Ahmed, funded by the MIT Initiative for
+**[Agentic AI in Engineering and Manufacturing][agenticmfg]** (arXiv:2604.09633, Edwards, Bauer, Jacquillat, Hart and Ahmed, funded by the MIT Initiative for
 New Manufacturing; CC BY-NC-ND 4.0, so paraphrased here). A qualitative study of 33
 interviews across 28 companies: large enterprises, small and medium firms, AI developers, and
 CAD/CAM/CAE vendors. It evaluates no agent-made CAD, and the authors call their sample limited
@@ -656,15 +648,15 @@ and non-random. What interviewees report:
 - a defence contractor's engineering manager runs AI designs through the same review
   checkpoints as human ones: "If it passes the logic reviews, it gets approved."
 
-The authors suggest dedicated validation checkpoints for AI output as its volume grows. Our
-reading: it's interview evidence for the plan's premise that checking, not generating, is the
+The authors suggest dedicated validation checkpoints for AI output as its volume grows. Reading:
+it's interview evidence for the premise of the agentic-cax-gauge plan that checking, not generating, is the
 gap. "Passes review, so approved" is the step where a necessary check gets read as a
-sufficient one, which is the reading this gauge's wording rules out. **Effect on the plan:**
-none. It supports §3.1's framing and names no tool to check against.
+sufficient one, which is the reading that agentic-cax-gauge wording rules out. It supports
+§3.1's framing and names no tool to check against.
 
-**Added 2026-11-23, later the same day (owner leads) — matchline and Solvaix.**
+**Added 2026-11-23, later the same day — matchline and Solvaix.**
 
-**[matchline][matchline]** (Rank: adjacent (low) as a tool, but it changes a positioning claim,
+**[matchline][matchline]** (relevant to a positioning claim,
 see below; BSD-3-Clause, Python, 2★ on 2026-11-23, read at `develop` commit `6a76993`). It
 extracts building-energy-model geometry and quantity takeoffs from architectural drawings and
 BIM, and exports gbXML and IFC4. What its [export gate][mlgate] does:
@@ -688,20 +680,20 @@ by default in the library and, per its docstring, on at the export commands sinc
 decision on 2026-11-17. Degenerate faces were excluded because dropping one broke shell
 closure or deleted real area.
 
-Our reading:
+Reading:
 
-- `not_checked` is the same idea as this gauge's `SKIP`, never `PASS`, built independently
-  and in code, and stricter: it blocks the publish, where our `SKIP` is reported and kept out
-  of green. So `SKIP` is no longer something only this gauge does (plan §12 item 7).
-- The excluded degenerate-face repair is plan §3.1's "deletion beats repair" path, found by
-  measurement. This gauge stays measure-only: plan §3 rejects a revert-on-break loop, and
-  CONTRIBUTING keeps repair out of every check path.
-- IFC4 structural validation inside an export gate is prior art for row MB (plan §13), if a
-  real IFC model ever lands.
+- `not_checked` is the same idea as the agentic-cax-gauge `SKIP`, never `PASS`, built independently
+  and in code, and stricter: it blocks the publish, where that `SKIP` is reported and kept out
+  of green. So `SKIP` is not unique to agentic-cax-gauge (plan §12 item 7).
+- The excluded degenerate-face repair is agentic-cax-gauge plan §3.1's "deletion beats repair" path, found by
+  measurement. agentic-cax-gauge is measure-only: its plan §3 rules out a revert-on-break loop, and
+  its CONTRIBUTING keeps repair out of every check path.
+- IFC4 structural validation inside an export gate is prior art for IFC checking (agentic-cax-gauge
+  plan §13, row MB).
 
-**Effect on the plan:** the positioning note in §12 item 7 is updated; no decision changes.
+This bears on the positioning note in agentic-cax-gauge plan §12 item 7.
 
-**Solvaix** (Rank: adjacent (low)). An X account whose bio reads "Testing how far AI can go in
+**Solvaix**. An X account whose bio reads "Testing how far AI can go in
 CAD, BIM and 3D", with about 4.5k followers on 2026-11-23. No website, company or repository
 was found. The profile itself was not read at source; one post was, through a public mirror.
 That post (status `2122759994672120184`, 2026-11-17) says Claude Opus 5.5 routed the
@@ -724,50 +716,49 @@ and schedules; none of them creates a wall or other building element. Revit 2027
 describes querying the model, retrieving element properties, navigating to views and elements,
 and automating common tasks with the supported tools. §3.5 has the server's entry.
 
-Our reading: as the post describes it, the review pass is the same model checking its own
-work, which plan §3.1 calls
+Reading: as the post describes it, the review pass is the same model checking its own
+work, which agentic-cax-gauge plan §3.1 calls
 correlated failure, not independent verification. "Every item passing" is a green result read
-as sufficient. **Effect on the plan:** none.
+as sufficient.
 
 **Solvaix, update 2026-12-18.** A third party's [LinkedIn post][solvaixhouse] credits it with a
 second simulated run, on a larger house: four agents design, a fifth reviews. An automated clash check on
-every commit found 35 clashes and the reviewing agent 22 more, all reported fixed. Our
-reading: better than the run above, because a fixed check and a model now report separately.
+every commit found 35 clashes and the reviewing agent 22 more, all reported fixed. Reading:
+better than the run above, because a fixed check and a model now report separately.
 The post mentions no engineer's review and links no model. An eight-storey office run that
 secondary reports credit to Solvaix is claimed in a post that speaks for Moving Atoms
-([§3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate)).
+([§3.7](bim-landscape.md#37-bim--three-regimes-ifc-behind-a-data-gate)).
 
-**Added 2026-12-18 — leads routed through issue #153: Sculta, HappyCAD, Leo AI.**
+**Added 2026-12-18 — leads routed through agentic-cax-gauge issue #153: Sculta, HappyCAD, Leo AI.**
 
-**[Sculta][sculta]** (Rank: adjacent (low); GPL-3.0, Rust, repository created 2026-12-02, formerly
+**[Sculta][sculta]** (GPL-3.0, Rust, repository created 2026-12-02, formerly
 "Forma"). A headless modelling engine for agents on a polyhedral mesh kernel, with a CLI and an
 MCP server. It puts generation, measurement and rendering in one binary: clearance between two
 parts, wall thickness, a contact graph, a fixed-rule lint, and a four-view render, with no model
-involved. That is most of this gauge's shape, built into the generator. Its accuracy and speed
+involved. That is most of the agentic-cax-gauge shape, built into the generator. Its accuracy and speed
 figures are the author's own, and nothing was installed or run. What it doesn't replace: a check
-by something other than the tool that made the part. GPL-3.0 also rules out copying code from
-it. **Effect on the plan:** none.
+by something other than the tool that made the part. GPL-3.0 also restricts copying code from
+it.
 
-**[HappyCAD][happycad]** (Rank: adjacent (low); closed, © Cambio Corp.). Designs single parts
+**[HappyCAD][happycad]** (closed, © Cambio Corp.). Designs single parts
 and small assemblies and exports STEP, STL, 3MF, drawings and a parts list. The page says it
 checks stress, fit and manufacturability, but gives no method and no pass criteria.
-**Effect on the plan:** none.
 
 **Leo AI, update to the table entry above.** Its [home page][leoai], read 2026-12-18, now
 says the Simulation Agent meshes the model and runs a real solver, for structural and thermal
 cases, and matches NAFEMS reference values within 0.05%. No report was found, so this is a
 vendor claim. Validating against NAFEMS cases is the right kind of evidence, the known-answer
-test this repo uses for its own checks. A simulation result stays information for a human here.
+test agentic-cax-gauge uses for its own checks. A simulation result stays information for a human.
 
-**Added 2026-12-18 — leads from the owner's screenshots and issue #158: agents and their
-checks.** All ranked adjacent (low), none changes the plan, and every figure is the author's
+**Added 2026-12-18 — screenshot leads and agentic-cax-gauge issue #158: agents and their
+checks.** Every figure is the author's
 own.
 
 - **[USDCraft v2][usdcraft]** (NVIDIA and others, 2026-12-02). An agent writes typed part
   programs that compile to simulation-ready OpenUSD assets: meshes and joints, no B-rep. A
   physics simulator, fixed checks and a vision model judge the result. The system also
   improves itself, and that loop may edit the test program. A rising score then partly
-  measures its own tests, which is why this repo rules out self-critique loops.
+  measures its own tests, which is why agentic-cax-gauge rules out self-critique loops.
 - **[Forgis, control programs for machines][forgis]** (2026-12-14). Claude Code got only the
   documents for four machines, not the simulator or the tests. All 20 programs passed the
   company's acceptance tests at the first attempt. Each took under 7 minutes; the specs and
@@ -781,37 +772,35 @@ own.
   and a design walk-through across several tools; the posts describe no checking method. The
   videos themselves weren't watched.
 
-**Added 2026-12-26: marketplace re-sweep, agent skills that check geometry.** All ranked
-adjacent (low). Nothing was installed or run, and results quoted are the authors' own.
+**Added 2026-12-26: marketplace re-sweep, agent skills that check geometry.** Nothing was installed or run, and results quoted are the authors' own.
 
-- **[agent-cad-skill][acikyol]** (Rank: adjacent (low); MIT, created 2026-11-19, last push
+- **[agent-cad-skill][acikyol]** (MIT, created 2026-11-19, last push
   2026-12-14, 0 stars read 2026-12-26). A CadQuery skill that checks solid validity, collisions
   and clearances, checks that the STL is watertight, and renders. Its build script never reports
   an overall pass: the result is `FAIL` or `NOT_VERIFIED`, and missing checks or clearances are
   `NOT_VERIFIED`. A separate numeric status can read `PASS`, which the authors say is not a
   design approval ([its semantics][acikyolverify]).
-- **[cad-agent by A-G0D][ag0d]** (Rank: adjacent (low); MIT, created 2026-11-25, last push
+- **[cad-agent by A-G0D][ag0d]** (MIT, created 2026-11-25, last push
   2026-12-12, 0 stars read 2026-12-26; not the `cad-agent` in the table above). Measures the
   built solid against a spec (size, holes, volume) and marks each check pass, warn, fail or
   unchecked. Its [verifier][ag0dverify] says the same model writes the spec and the code, so a
   pass means the solid is what the model said, not that the request was understood. It lists
   what it does not cover.
-- **[agentcad by AryaVora621][vora]** (Rank: adjacent (low); PolyForm Noncommercial, created
+- **[agentcad by AryaVora621][vora]** (PolyForm Noncommercial, created
   2026-11-07, last push 2026-11-08, 0 stars read 2026-12-26; not the `agentcad` in the table
   above). A skill and MCP server with gates for watertightness, wall thickness, overhang and
   interference, each with the measured number and limit. A disabled wall-thickness gate is
-  reported as `SKIP`. The licence rules out reuse of its code here.
-- **[nurb][nurb]** (Rank: adjacent (low); FSL-1.1-MIT, created 2026-07-25, last push 2026-12-25,
+  reported as `SKIP`. The licence bars commercial reuse of its code.
+- **[nurb][nurb]** (FSL-1.1-MIT, created 2026-07-25, last push 2026-12-25,
   742 stars read 2026-12-26; also listed on the `skills` registry). A design app driven by the
   user's AI. Its [checks][nurbchecks] cover open meshes, thin walls, overhangs, sealed cavities
   and moving joints. Design findings don't block anything; a cutting file that doesn't match
   the design is withheld with the reason. The page says a clean result means no problem was
   found, and that the wall check samples points and can miss a pinch between them.
 
-**Our reading:** the first two come close to the one thing §12 item 7 of the plan still
+**Reading:** the first two come close to the one thing §12 item 7 of the agentic-cax-gauge plan still
 counted as unmatched after matchline: not letting a passing check read as proof. One never
-reports an overall pass, the other says what a pass does not mean. **Effect on the plan:** no
-decision changes; the honesty rules stay.
+reports an overall pass, the other says what a pass does not mean.
 
 **Sweep record, 2026-12-26.** Three of the four entries came from GitHub repository and web
 search leads; `nurb` also shows on the `skills` registry.
@@ -826,28 +815,27 @@ search leads; `nurb` also shows on the `skills` registry.
 - **Not re-swept:** NVIDIA `skills`, awesome-list aggregators.
 
 **Added 2026-12-27: two leads from ai-agents-research, agent tools that reach into Blender
-and FreeCAD.** Both ranked adjacent (low). Nothing was installed or run, and figures are the
+and FreeCAD.** Nothing was installed or run, and figures are the
 authors' own.
 
-- **[blender-anything][blenderany]** (Rank: adjacent (low); MIT, created 2026-12-16, last push
+- **[blender-anything][blenderany]** (MIT, created 2026-12-16, last push
   2026-12-26, 2,503 stars read 2026-12-27). A Claude Code plugin and agent skill that rebuild a
   real place in Blender from a phone video. Per its README, the output labels each object
   as measured, estimated or guessed, and gives an error where it has one. Scale comes from
   one known size, such as a floor tile, a brick or a door height, or from a LiDAR scan;
   without either, sizes are only relative. The author says only Claude Code has been tried.
-- **[CLI-Anything][clianything]** (Rank: adjacent (low); Apache-2.0, created 2026-03-08, last
+- **[CLI-Anything][clianything]** (Apache-2.0, created 2026-03-08, last
   push 2026-11-20, 76,037 stars read 2026-12-27, latest release v0.4.0 of 2026-06-25).
   Generates command-line tools for existing apps so that agents can drive them. Its README
   lists a FreeCAD CLI with 258 commands and a Blender harness; LibreCAD and KiCad appear
   only as example targets.
-  ai-agents-research's [analysis][aarcli] says to monitor it, not adopt it.
+  ai-agents-research's [analysis][aarcli] rates it as one to monitor.
 
-**Our reading:** blender-anything's labels are close to our rule that a size nobody checked is
+**Reading:** blender-anything's labels are close to the agentic-cax-gauge rule that a size nobody checked is
 not reported as checked (`SKIP`, never `PASS`). Tagging each report value as measured from the
-geometry or taken from the brief is an idea only, untested and not planned. CLI-Anything is
-another code route into FreeCAD, which fits [§3.6](cax-landscape.md#36-gui-automation-state-of-the-art-context-for-the-deferred-gui-leg):
-CAD automation goes through the app's code, not its screen. **Effect on the plan:** no
-decision changes.
+geometry or taken from the brief is an untested idea. CLI-Anything is
+another code route into FreeCAD, which fits [§3.6](cax-landscape.md#36-gui-automation-state-of-the-art):
+CAD automation goes through the app's code, not its screen.
 
 [cadassistant]: https://arxiv.org/abs/2412.13810
 [zoo]: https://zoo.dev

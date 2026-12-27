@@ -1,6 +1,6 @@
 ---
-title: Benchmark practice — what the literature and RDI ask of a benchmark, and where ours stands
-purpose: Evidence behind plan §5 BENCH-3 and the 2026-11-13 re-gating of the benchmark rows; not needed to build
+title: Benchmark practice — what the literature and RDI ask of a CAD benchmark
+purpose: Benchmark principles and CAD benchmarks, with the agentic-cax-gauge bench state; plan §5 BENCH-3, 2026-11-13
 created: 2026-11-13
 updated: 2026-12-27
 status: reference
@@ -10,10 +10,10 @@ source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815a
 **Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/benchmarking.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/benchmarking.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
 
 What published work and the AgentBeats organisers (Berkeley RDI) say a good benchmark needs,
-compared with this repo's `bench/`. The decisions this informs live in
-[`plans/001-v0.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/plans/001-v0.md) §5 (rows BENCH, BENCH-2, BENCH-BIM, BENCH-3), not
-here. Everything below was read at its source unless marked "abstract only". Summaries are
-in this project's own words. Quotes are short and marked.
+compared with the `bench/` directory of agentic-cax-gauge. Its related plan rows are in
+[`plans/001-v0.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/plans/001-v0.md) §5 (rows BENCH, BENCH-2, BENCH-BIM, BENCH-3).
+Everything below was read at its source unless marked "abstract only". Summaries are
+paraphrased. Quotes are short and marked.
 
 ## 1. Cornerstones
 
@@ -30,8 +30,9 @@ in this project's own words. Quotes are short and marked.
 | 9 | **Documentation:** a datasheet stating motivation, composition, collection and intended use | [Datasheets for Datasets, arXiv 1803.09010](https://arxiv.org/abs/1803.09010) (abstract only) |
 
 RDI publishes no rubric for judging benchmarks. Its example benchmark judges a debate with an
-LLM, which this project's rule forbids (`.claude/rules/verification-honesty.md`), so only its
-run-hygiene principles carry over.
+LLM, which the agentic-cax-gauge rule against model judges excludes
+(`.claude/rules/verification-honesty.md`), so only its run-hygiene principles carry over to
+deterministic checking.
 
 ## 2. CAD benchmarks
 
@@ -45,26 +46,26 @@ run-hygiene principles carry over.
 | [Workflow-CAD, arXiv 2611.38444](https://arxiv.org/abs/2611.38444) ([repo][wfcad]; read in part 2026-12-18) | 200 tasks for an agent driving SolidWorks: text to part, three views to part, assembly | Geometry checks on the delivered STEP file with OpenCASCADE |
 | [cad-agent][gyam] (TheGyam, MIT; README read 2026-12-18) | 30 part specs, each with a hand-written reference | One valid solid, bounding box, volume, every hole, minimum wall, then a boolean difference against the reference |
 
-Most CAD benchmarks score shape distance against one reference. This project has no reference
-model. Its oracle is a closed-form bound plus a human looking at the render, which is closer
+Most CAD benchmarks score shape distance against one reference. agentic-cax-gauge has no
+reference model. Its oracle is a closed-form bound plus a human looking at the render, which is closer
 to CADTests' requirement checks.
 
-**Added 2026-12-18: CADGenBench is the closest published relative of this gauge's checks.** It
+**Added 2026-12-18: CADGenBench is the closest published relative of the agentic-cax-gauge checks.** It
 covers two tasks, drawing to part and edit a STEP file, and takes one STEP file per sample from
-any tool. Two of its choices match ours, reached independently:
+any tool. Two of its choices match those checks, reached independently:
 
 - **[Validity][cgb-valid] is a gate, not a score.** A part that isn't a well-formed, watertight
   solid scores zero whatever else it gets right. Sliver faces and loose tolerances are flagged
   and never gate.
 - **[Interfaces][cgb-iface] are checked from both sides.** Regions that must be empty (a bolt
   hole) or solid (a boss) are compared together with a thin shell of the opposite material, so
-  oversize and undersize both lose points. That is this repo's two-sided window rule. A group of
+  oversize and undersize both lose points. That is the two-sided window rule of agentic-cax-gauge. A group of
   mating features scores as its worst feature.
 
-The difference is the oracle: it compares with a hidden reference part, and this project has
+The difference is the oracle: it compares with a hidden reference part, and agentic-cax-gauge has
 none. Rows publish as unvalidated until a maintainer reviews the method. Not checked: the
-dataset's licence and its sample count. **Effect on the plan:** none now. It is a candidate
-external task set for `bench/` if BENCH-3 ever needs one.
+dataset's licence and its sample count. It is a possible
+external task set for `bench/` (agentic-cax-gauge BENCH-3).
 
 Mistral and NVIDIA [say][mistral-nv] they will build benchmarks for agents on CAE and EDA work.
 Read 2026-12-18: announced only, with no release date or licence.
@@ -76,7 +77,7 @@ figures are the authors' own; nothing was re-run here.
   Apache-2.0). 41 tasks have fixed executable graders; in most, hard constraints gate the
   quality part of the score. For the best setup on those tasks, a submitted item met 91% of
   its constraints on average, but only 41.3% of items met every hard one. The other 44 tasks
-  are graded by a model against a rubric; the part we read gives no agreement figure with
+  are graded by a model against a rubric; the part read gives no agreement figure with
   human graders. The appendices weren't read.
 - **Ten tries at the same part** ([LinkedIn post][locci] by Dirk Molitor on a test by Carlo
   Locci; no paper or repo found). Two open-weight models wrote build123d scripts for 18 parts
@@ -87,9 +88,9 @@ figures are the authors' own; nothing was re-run here.
   from 59% to 76% over three runs; lessons the agent wrote for itself brought no measured
   benefit.
 
-**Our reading:** the first and third support the rule that green is necessary, not
-sufficient. The second says our pilot's three runs per brief and tool are too few to rank
-tools. **Effect on the plan:** none now; it bears on BENCH-3's run count.
+**Reading:** the first and third support the rule that green is necessary, not
+sufficient. The second says the three runs per brief and tool in the agentic-cax-gauge pilot are too few to rank
+tools; this bears on BENCH-3's run count.
 
 **Added 2026-12-18: three papers where passing the visible checks did not mean passing.** Found
 through [ai-agents-research][aar]; each was read in part (abstract and the first sections).
@@ -104,25 +105,24 @@ Figures are the authors' own.
   cases and 42.48 on the held-out ones.
 - **[PySWBench][pyswbench]** (150 SolidWorks parts and 40 edits). From drawings,
   DeepSeek-V4.1-Flash's scripts executed for 77.33% of the parts but met only 33.75% of the
-  requirements. An agent built on that same model does the grading, and this project rules
-  out a model as judge; the authors report 99.35% and 93.67% accuracy against human labels on
+  requirements. An agent built on that same model does the grading, a model as judge; the authors report 99.35% and 93.67% accuracy against human labels on
   two test sets.
 
-**Our reading:** CADAgentBench's design tasks show the concern behind plan §3.1 in practice:
+**Reading:** CADAgentBench's design tasks show the concern behind plan §3.1 in practice:
 agents tune a part to the checks they can see. CAE-Bench shows something related but
 different, solvers that carry over poorly to new inputs. Both fit the held-out brief set
-already planned (BENCH-3, item 6). `bench/run.sh` already leaves a brief's bounds out of the
-prompt. **Effect on the plan:** none.
+planned in agentic-cax-gauge (BENCH-3, item 6). `bench/run.sh` already leaves a brief's bounds out of the
+prompt.
 
 **Added 2026-12-26: more CAD benchmarks, published or revised in 2026.** Figures and licences
 are as the authors state them; papers and pages were read in part and nothing was run here.
-The first five never let a model decide the result. Each entry is Rank: adjacent (low).
+The first five never let a model decide the result.
 
 | Benchmark | What it measures | Scoring and who decides | Size, licence |
 |---|---|---|---|
 | [Parametric CAD Bench v3][pcb3] ([validator][pcb3val]) | Agent in FreeCAD: text to part, create then edit, drawing to part | A programmatic verifier scores geometry similarity to a reference model and consistency with the specified parameters, as a continuous reward | 100 tasks; Apache-2.0 |
 | [cad-silent-failure-bench][silent] ([paper][silentp]) | Text specification to build123d part, including an edit tier | The geometry kernel measures each requirement against a published tolerance band | 13 tasks, 122 checks; code MIT, data CC BY 4.0 |
-| [CADEngBench][cadeng] | Parts from scratch, edits of supplied CAD, joints between two bodies | Deterministic: B-Rep validity, manufacturability checks, parameter changes, comparison with a reference linear-static analysis, joint kinematics; no LLM judge in the prompts we read | 300 parts (600 tasks) and 150 body pairs; benchmark licence and download not found in the paper |
+| [CADEngBench][cadeng] | Parts from scratch, edits of supplied CAD, joints between two bodies | Deterministic: B-Rep validity, manufacturability checks, parameter changes, comparison with a reference linear-static analysis, joint kinematics; no LLM judge in the prompts read | 300 parts (600 tasks) and 150 body pairs; benchmark licence and download not found in the paper |
 | [Hephaestus-CCX][heph] | Engineering brief to a STEP file (20 single-part, 30 multi-part cases) | Typed geometry and FEA (CalculiX) requirements, each pass or fail; no reference match needed | 50 cases; new code and assets MIT (public location not found) |
 | [neuralCAD-Edit][nce] ([data][ncedata]) | Editing a STEP model from video, speech, pointing and drawing | Human-judged: five CAD experts per edit, acceptance is primary. Also shape metrics against the requester's edit, and a model's ratings | 192 requests; code MIT, data CC BY-NC 4.0 |
 | [Text2CAD-Bench][t2cb] ([data card][t2cbdata]) | Text to CadQuery, with fillets, shells, sweeps and lofts | Three tiers: shape and curvature metrics against a reference. Visual tier: **a vision-language model's rating is the score** | 600 tasks; CC BY 4.0 on the card, which releases 30% of prompts and no reference STEP files |
@@ -135,9 +135,9 @@ Bench and CADEngBench do both. neuralCAD-Edit asks experts. MUSE compares with a
 graph. RealCADBench compares with a reference and adds a model judge. Text2CAD-Bench's visual
 tier has written requirements but a model reads them.
 
-**What this means for the gauge:**
+**What this means for deterministic CAD checking:**
 
-- **cad-silent-failure-bench is close to our check layer.** It counts "silent failures": a
+- **cad-silent-failure-bench is close to the agentic-cax-gauge check layer.** It counts "silent failures": a
   valid solid, a claim of completion, and a failed requirement. Across four models, one-shot
   agents were silently wrong on 14.1% of attempts, and a loop that made them measure before
   claiming cut that to 3.2%. It is small, and its authors say so. It supports "green is
@@ -146,22 +146,22 @@ tier has written requirements but a model reads them.
   overstate AI edits against expert ratings (quality 0.50 against 0.10 for one model;
   acceptance 0.15 against 0.05).
   Text2CAD-Bench reports close model-to-human ranking agreement (Spearman 0.97), but weaker
-  agreement on fine detail (0.55). MUSE checked its judge on 20 cases. This project rules out
-  a model verdict either way (`.claude/rules/verification-honesty.md`).
-- **Ideas, recorded only:** CADEngBench perturbs a part's parameters and checks that it still
-  behaves, which is near the plan's regenerated-part case (§3). Hephaestus-CCX states
+  agreement on fine detail (0.55). MUSE checked its judge on 20 cases. agentic-cax-gauge allows
+  no model verdict either way (`.claude/rules/verification-honesty.md`).
+- **Related ideas:** CADEngBench perturbs a part's parameters and checks that it still
+  behaves, which is near the agentic-cax-gauge plan's regenerated-part case (§3). Hephaestus-CCX states
   requirements as typed pass or fail items, much like a brief's bounds.
 
-**Effect on the plan:** none. Parametric CAD Bench (Apache-2.0) is a candidate external task
-set for `bench/`, beside CADGenBench, if BENCH-3 ever needs one.
+Parametric CAD Bench (Apache-2.0) is a possible external task
+set for `bench/` (agentic-cax-gauge BENCH-3), beside CADGenBench.
 
 **Testing the checker itself.** cad-agent's checker must pass all 30 references and reject 61
 deliberately broken copies, each for the expected reason. Workflow-CAD's README describes the
 same for its graders: each altered reference must fail exactly the items it was altered to
-fail. Our known-bad controls (§3) do this on a smaller scale. Workflow-CAD's code is
-PolyForm Noncommercial and its benchmark data CC BY-NC 4.0, so neither can be reused here.
+fail. The known-bad controls of agentic-cax-gauge (§3) do this on a smaller scale. Workflow-CAD's code is
+PolyForm Noncommercial and its benchmark data CC BY-NC 4.0, so neither allows commercial reuse.
 
-## 3. Where this repo stands (2026-11-14)
+## 3. State of the agentic-cax-gauge benchmark (2026-11-14)
 
 - **Met:**
   - bounds are declared in each brief before any run, and are two-sided
@@ -177,17 +177,17 @@ PolyForm Noncommercial and its benchmark data CC BY-NC 4.0, so neither can be re
   briefs, no second rater, no uncertainty reported, no datasheet. The 30 pilot runs have no
   provenance, and it can't be backfilled.
 - **An independent review (Fable, 2026-11-13)** judged the benchmark the wrong priority while
-  no labels exist. It also argued that the plan's own target case is a part regenerated
+  no labels exist. It also argued that the agentic-cax-gauge plan's own target case is a part regenerated
   against a stable contract (plan §3.1 ICP), not one-shot briefs. Its sharpest point: blind
   labelling hides the design source, yet the real defects so far were found by reading it.
   Hence the rubric's `unsure`.
 
-## 4. ArchLang's evaluation, the most developed one we found (read 2026-11-15)
+## 4. ArchLang's evaluation, the most developed one found (read 2026-11-15)
 
-[ArchLang](https://github.com/ChanMeng666/archlang) (see [landscape §3.7](bim-landscape.md#37-bim--three-regimes-ifc-adopted-behind-a-data-gate))
+[ArchLang](https://github.com/ChanMeng666/archlang) (see [landscape §3.7](bim-landscape.md#37-bim--three-regimes-ifc-behind-a-data-gate))
 measures whether a model writes valid, sound and intent-matching floor plans from a brief.
 This is read from its `eval/` and `dataset/` READMEs and `eval/results.md`. What it does that
-we don't yet do:
+the agentic-cax-gauge benchmark did not yet do:
 
 - **Version the ruler.** Every result is stamped with the judge's version. A rate is never
   compared across a judge change: fixing the judge alone moved its one-shot intent rate from
@@ -211,10 +211,10 @@ we don't yet do:
 Its offline scorecard (judge v2, 26 briefs): 26/26 compile, 23/26 match intent, 4/26 are
 lint-clean.
 
-**Ideas this suggests here, recorded only:**
+**Ideas this suggests for a CAD benchmark:**
 
 - an infeasible brief (bounds no part can meet) among the controls
-- a gauge-version stamp in each run's provenance, so verdicts aren't compared across gauge
+- a checker-version stamp in each run's provenance, so verdicts aren't compared across checker
   changes
 - planted-defect parts in the blind sheet (§2 has two projects that test their checkers this
   way)
@@ -222,7 +222,7 @@ lint-clean.
 - calling the current public briefs a regression fixture, not a held-out set
 
 Not read at source, not cited: the SWE-bench Verified announcement, CAD-Coder,
-CAD-Assistant. An anonymous unpublished submission seen during the search is deliberately
+CAD-Assistant. An anonymous unpublished submission seen during the search is
 left out.
 
 [cgb-valid]: https://github.com/huggingface/cadgenbench/blob/main/docs/metrics/cad_validity.md

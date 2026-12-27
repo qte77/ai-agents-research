@@ -1,6 +1,6 @@
 ---
 title: Landscape — BIM (§3.7)
-purpose: Section 3.7 of landscape.md, split out of it on 2026-11-24 so the hub stays navigable
+purpose: BIM checking regimes, IFC tooling and BIM AI agents; section 3.7, split out on 2026-11-24
 created: 2026-11-24
 updated: 2026-12-27
 status: reference
@@ -12,38 +12,38 @@ source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815a
 Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 
 <!-- markdownlint-disable-next-line MD001 -->
-### 3.7 BIM — three regimes; IFC adopted behind a data gate
+### 3.7 BIM — three regimes; IFC behind a data gate
 
-Raised 2026-09-10 as a scope question (broaden this project to Building Information
-Modeling for "synergies"). Investigated across two research passes rather than answered from
-intuition. Verdict: **BIM is not one verification problem, it is three, and they don't
-share this project's shape.**
+Raised 2026-09-10 as a question of "synergies" between CAx checking and Building Information
+Modeling. Investigated across two research passes rather than answered from
+intuition. Finding: **BIM is not one verification problem, it is three, and they don't
+share the shape of CAx mesh checking.**
 
 **Updated 2026-10-06, on the premise that a BIM user with real project data exists.** Two
-verdicts below change; §3.7.1 holds the evidence. Regime 1: the conclusion that BIM "needs
-nothing from this project" was about a *render+VLM* gate, and still holds — but deterministic
-clash detection is now an open, headless tool (IfcClash), so the gauge can report it as a
+findings below change; §3.7.1 holds the evidence. Regime 1: the finding that BIM needs no
+*render+VLM* gate still holds — but deterministic
+clash detection is now an open, headless tool (IfcClash), so a checker can report it as a
 **gate** cheaply. Regime 3: compliance **splits** — requirements already encoded as IDS are a
-deterministic gate; interpreting legal text stays inform-only. The plan carries this as a
+deterministic gate; interpreting legal text stays inform-only. agentic-cax-gauge carries this as a
 data-gated milestone (plan §13).
 
 **Regime 1 — spatial clash detection** (walls/MEP/structural interference). Solved
 authoritatively by Solibri/Navisworks-style deterministic geometric-intersection checking
 directly on the IFC semantic model — industry-standard, ubiquitous, and treated as
-*sufficient*, not necessary-but-not-sufficient the way this project's mesh preflight is. Two
+*sufficient*, not necessary-but-not-sufficient the way a mesh preflight is. Two
 research sweeps for a render+VLM advisory-gate analogue (the AEC equivalent of CADCodeVerify/
 `agentcad`) found **none**. The closest hits were all shaped differently: Sketch2BIM
 ([arXiv:2510.20838][sketch2bim], verified directly) gates *input* parsing (hand-drawn
 floorplan → layout) with human correction each iteration, not output verification of a
 generated design; [Text2BIM][text2bim] checks a generated IFC model with a deterministic
 rule engine (Solibri), not a VLM, and independently caps its auto-fix loop at 3 iterations
-(§2 corroboration). **Why the gap exists:** the defect class your render step fills for CAx
+(§2 corroboration). **Why the gap exists:** the defect class a render step covers for CAx
 — local, unforeseen geometry a blind deterministic check can't see (a hole that isn't
 actually through) — doesn't obviously exist in BIM, because BIM's deterministic layer is
-already authoritative there. This regime needs nothing from this project.
+already authoritative there. This regime needs no render+VLM gate.
 
 **Regime 2 — fabrication/CAM (design-build, DfMA, prefab, CNC-cut components).** Plausible,
-and if real it's your existing problem in disguise, not a new one — but this needs a caveat
+and if real it's the CAx problem in disguise, not a new one — but this needs a caveat
 the first pass didn't carry. BIM workflows are widely described as exporting **LOD 400
 models to STEP/DXF for CAM toolpathing** (CNC G-code generation for sheet metal, precast,
 timber connections); this reflects general BIM/CAM industry practice, not a specific
@@ -53,14 +53,14 @@ analysis"/assembly-deviation research 403'd on direct fetch and were only ever t
 via search, and the MDPI paper (2071-1050/15/15/11990) also 403'd — what could be confirmed
 about it (Rhino/Grasshopper parametric structural generation, embodied-environmental-impact
 assessment) does not include the IFC-export claim originally attributed to it, so that
-detail is dropped rather than repeated unverified. **If the general premise holds** — a
+detail is omitted rather than repeated unverified. **If the general premise holds** — a
 fabricable BIM component exported as STEP/mesh — it has the identical defect class (a hole
-that isn't actually through, a mating feature off its datum) that motivates this project's
-render-gate, and `build123d` already reads/writes STEP. If a BIM-driven fabrication consumer
-ever existed in the estate, v0's architecture plausibly applies with no new backend — but
+that isn't actually through, a mating feature off its datum) that motivates a
+render-gate, and `build123d` already reads/writes STEP. For a BIM-driven fabrication consumer,
+the agentic-cax-gauge v0 architecture plausibly applies with no new backend — but
 treat this whole regime as a plausibility argument, not a verified one, until a specific
-primary source is fetched. No such consumer currently exists (§4 lists only
-`so101`/`i3mega`), so this stays a landscape note, not a trigger.
+primary source is fetched. No such consumer was known (§4 lists only
+`so101`/`i3mega`).
 
 **Regime 3 — building code / regulatory compliance.** A third, distinct regime, and
 structurally **not** like a bbox check — it's the same shape [`cae.md`](https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/cae.md) §1
@@ -85,7 +85,7 @@ design checks (base pressure vs. allowable soil bearing, stability, strength des
 *also* CAE-shaped rather than bbox-shaped, since allowable bearing pressure depends on a
 geotechnical report's assumptions, not a direct measurement of the artifact.
 
-**Added 2026-10-26 — free alternatives to Revit for an agent BIM track** (owner bar: free
+**Added 2026-10-26 — free alternatives to Revit for an agent BIM track** (free
 tools only). Researched by read-only agents; the load-bearing claims re-checked by the lead
 at source. **The free, headless route is IfcOpenShell itself:** its Python API authors real
 geometry — `ifcopenshell.api.geometry` has `create_2pt_wall` and wall/slab/door/window
@@ -93,7 +93,7 @@ representations — so an agent can write IFC with no Blender or FreeCAD (IfcOpe
 LGPL-3.0). The same repo ships official CLIs — [`ifcedit`][ifcedit] ("exposes all 350+
 `ifcopenshell.api` mutation functions as shell commands", e.g. `ifcedit run model.ifc
 root.create_entity --ifc_class IfcWall`) and `ifcquery` (inspect, validate, clash, render) —
-and an MCP server, [`src/ifcmcp`][ifcmcp] (last commit 2026-10-25). This project prefers the
+and a Model Context Protocol (MCP) server, [`src/ifcmcp`][ifcmcp] (last commit 2026-10-25). agentic-cax-gauge uses the
 CLIs where both exist. The GUI-based options are weaker for a
 headless agent: Bonsai (GPL-3.0, in the same repo) runs inside Blender, and its two agent
 integrations found (`Show2Instruct/ifc-bonsai-mcp`, MIT; `ProfRino/bonsai-bim-skills`,
@@ -110,11 +110,11 @@ shares one library on both sides, so a library bug can pass its own output; such
 needs an independent cross-check (e.g. web-ifc tessellation or the buildingSMART validator).
 The strongest candidate found is [ifc-lite][ifclite] (MPL-2.0, pushed 2026-10-26): "parse,
 view, query, edit, validate, and export" with a CLI and its own "Rust/WASM core with
-exact-arithmetic geometry kernel" — a second kernel, not IfcOpenShell's. The bench BIM track
+exact-arithmetic geometry kernel" — a second kernel, not IfcOpenShell's. The agentic-cax-gauge bench BIM track
 (`bench/run.sh … ifcopenshell`) scores only the IfcOpenShell-tessellated STL so far; the
 cross-check is not wired.
 
-**Adjacent, checked and dismissed:**
+**Related, checked, and not verification tools for BIM:**
 
 - **Specialized/fine-tuned LLMs for BIM** exist but cluster on generation/retrieval/
   enrichment (Eplus-LLM — Jiang et al. 2024, and a Forth & Borrmann semantic-enrichment
@@ -146,16 +146,15 @@ cross-check is not wired.
 - **Gaussian splatting** — a scene representation built from photos or video, made for how a
   scene looks. A [review of 74 studies][gsreview] (2026) finds it no replacement for surveying
   where millimetre accuracy is needed, and [one study][gsmcnally] measures splats of two
-  buildings against terrestrial laser scans and survey targets. **Effect on the plan:** none.
-  If a scan ever becomes a gauge input, the reference is the laser or LiDAR point cloud with a
-  stated tolerance, not a splat, and a missing bound reports `SKIP`. Rank: adjacent (low).
+  buildings against terrestrial laser scans and survey targets. For a check that takes a scan, the reference is the laser or LiDAR point cloud with a
+  stated tolerance, not a splat, and a missing bound reports `SKIP`.
 - **LoRA fine-tuning** — proven technique (HF PEFT, [OpenECAD][openecad]/[GeoCAD][geocad]
   above), but no BIM- or CAx-verification-specific LoRA model exists yet. Owning one means
-  owning training data, weights, and hosting — the opposite of this project's "works with no
+  owning training data, weights, and hosting — the opposite of the agentic-cax-gauge "works with no
   model configured" design (plan §3).
 - **Agent-harness routers** (`joshuaboys/harness-router`, `HarnessRouter/harnessrouter`) —
   checked directly, wrong problem domain. Both route full coding-agent CLI sessions/accounts;
-  this project's only model touchpoint is a single stateless call to "any OpenAI-spec
+  the only model touchpoint of agentic-cax-gauge is a single stateless call to "any OpenAI-spec
   endpoint" for optional VLM annotation. No multi-harness problem to route.
 - **CSI MasterFormat** — a construction-spec classification standard, sits alongside
   UniFormat/OmniClass (confirmed directly against CSI's own site, csiresources.org). The
@@ -178,26 +177,26 @@ cross-check is not wired.
   IDs, operations, timestamps) out of log text. One honest gap: the repo doesn't explicitly
   claim table or technical-drawing extraction, which matters if a given code leans on
   tabular clearance/occupancy data — untested, not confirmed either way. This is the
-  preprocessing/ETL layer the hybrid fine-tune+RAG verdict above (Regime 3) needs, not an
+  preprocessing/ETL layer that the hybrid of fine-tuning plus retrieval-augmented generation (RAG) above (Regime 3) needs, not an
   alternative to it: it would turn raw PDFs/logs into the structured, retrievable records
   that retrieval layer requires, nothing more.
 
-**Added 2026-11-14 — [Constor][constor]** (Rank: adjacent (low)) ([YC Fall 2026][constoryc], team of 3) does
+**Added 2026-11-14 — [Constor][constor]** ([YC Fall 2026][constoryc], team of 3) does
 quantity takeoffs for construction subcontractors, starting with HVAC and insulation trades.
 It reads PDF drawings, extracts piping, duct, surface and equipment quantities into a table
 for a quote or ERP, and lifts the checked systems into 3D. Planned next: bidding, GC revision
 coordination and supplier pricing. It works on 2D PDFs, not IFC. The only check described is
 the user reviewing the quantities against the plans; no accuracy figure is published. Its
-LinkedIn page wasn't readable, so it isn't cited. **Effect on the plan:** none. One company
-is no trend, but it prompts a question for MB's data gate (§5): does the BIM user we'd ask
+LinkedIn page wasn't readable, so it isn't cited. One company
+is no trend, but it raises a question for agentic-cax-gauge MB's data gate (§5): does a BIM user
 have IFC files at all, or only PDFs?
 
-**Added 2026-12-18 — [Moving Atoms][movingatoms]** (Rank: adjacent (low)). A closed commercial
+**Added 2026-12-18 — [Moving Atoms][movingatoms]**. A closed commercial
 service that turns laser scans into Revit, IFC4 and DWG models. It reports deviation per element
 against a tolerance the customer sets, and lists a scan-against-drawings comparison in
 millimetres plus clash and clearance rules (vendor claims). The page doesn't say how the
-drawing comparison is computed. The idea is sound for MB: a number per element against a stated
-tolerance, not one overall score. **Effect on the plan:** none.
+drawing comparison is computed. The idea is sound for IFC checking (agentic-cax-gauge MB): a number per element against a stated
+tolerance, not one overall score.
 
 A [post][movingatomsmep] speaking for Moving Atoms describes a run in which five agents designed the building
 services of an eight-storey office and a sixth reviewed them, in 4.5 hours. The post says all
@@ -207,7 +206,7 @@ fixed check and no engineer's sign-off, so "all resolved" is the system's word a
 **2026-12-26:** a second [post][movingatomsscan] speaking for Moving Atoms, dated 2026-12-25,
 says their Atom model automates scan-to-BIM and rebuilt murals from a point cloud into Revit
 and IFC, under the line "the end of BIM". It states no accuracy figure or check (text read,
-video not watched). Rank stays adjacent (low).
+video not watched).
 
 **2026-12-27 re-check** (home, [AI policy][movingatomspolicy], [security][movingatomssec] and
 [customers][movingatomscust] pages, and the [YC page][movingatomsyc]). Moving Atoms is in YC's Summer 2026 batch with a team of
@@ -219,15 +218,14 @@ points within 25 mm of one reviewed pipe-skid model, measured from scan to model
 claim). Plant 3D and Civil 3D output is on request. Both pages' Rotterdam process plant counts
 1,557 objects on the home page and 89 on the customers page. The security page says its programme
 follows ISO/IEC 27001 Annex A, not that it is certified. No independent test or benchmark of
-the service was found. Rank stays adjacent (low).
+the service was found.
 
-**Added 2026-12-18 — [Gradon][gradon]** (Rank: adjacent (low)). An assistant for civil and
+**Added 2026-12-18 — [Gradon][gradon]**. An assistant for civil and
 building firms that works inside Revit, AutoCAD, Civil 3D and similar tools; closed, offered
 as a paid pilot. The vendor labels every output as AI-made and requires review by a
 licensed professional. It lists clash and code checks without a method.
-**Effect on the plan:** none.
 
-**Added 2026-12-27 — [S2Bench][s2bench]** (Rank: adjacent (low)). A benchmark from TUM (arXiv,
+**Added 2026-12-27 — [S2Bench][s2bench]**. A benchmark from TUM (arXiv,
 2026-11) in which coding agents rebuild 128 real scans as IFC models. Runs are scored on scan
 coverage within 5 cm, class overlap (mIoU) and nine engineering rules, among them closed
 solids, connectivity, supports, interference and opening clearance. The best agent covers
@@ -237,12 +235,11 @@ ships compiled, without its source ([repo][s2benchrepo]). Its per-scene settings
 until each reference model passed, and the rules were tested with injected defects and an
 expert's review (26 of 27 sampled verdicts agreed). The open Cloud2BIM pipeline, its
 baseline, was run on the 73 interior scenes only: 55.1% coverage there, against 98.5% for the
-best agent. **Effect on the plan:** none. It is outside evidence that a close geometric fit is
-not sufficient. We already keep known-bad controls
-(`tests/test_bench_controls.py`, `tests/test_ifc_checks.py`). Owner 2026-12-27: cite it,
-ranked adjacent (low).
+best agent. It is outside evidence that a close geometric fit is
+not sufficient. agentic-cax-gauge keeps known-bad controls
+(`tests/test_bench_controls.py`, `tests/test_ifc_checks.py`). Noted 2026-12-27.
 
-**Added 2026-12-27 — scan-to-BIM services that state a tolerance** (Rank: adjacent (low)).
+**Added 2026-12-27 — scan-to-BIM services that state a tolerance**.
 Peers of Moving Atoms, read on their own pages (vendor claims):
 
 - [ClearEdge3D Verity][verity] compares a Revit or Navisworks model with scans and colours each
@@ -255,7 +252,7 @@ Peers of Moving Atoms, read on their own pages (vendor claims):
   LOA20: one sample, measured by the vendor. It is listed in BIM Town on the
   [BIM World Munich][bimworld] exhibitor list; Moving Atoms is not on that list.
 
-**Effect on the plan:** none. If MB ever takes a scan as input, the per-element form is the
+For a checker that takes a scan as input (agentic-cax-gauge MB), the per-element form is the
 one to copy: a tolerance the user supplies (else `SKIP`), checked in both directions, and a
 "not observed" state that never passes.
 
@@ -273,14 +270,14 @@ dependency bumps, going by their titles. The repo has 3,126 stars (read 2026-12-
   2026-12-26). Its README lists IDS validation (`ifc-lite ids model.ifc
   requirements.ids`), an MCP server (`ifc-lite mcp`) and a Python wheel for its geometry
   kernel. It says the geometry is verified element by element against IfcOpenShell on the
-  public benchmark corpus (vendor claim). It could be a second IDS checker beside IfcTester for MB; not run, and how
+  public benchmark corpus (vendor claim). It could be a second IDS checker beside IfcTester (agentic-cax-gauge MB); not run, and how
   independent the two are wasn't checked.
 - **IDS.** The standard is still v1.0.0. Its [repo][ids] was reorganised on 2026-12-11, with
   no new release. buildingSMART's [IDS-Audit-tool][idsaudit] (MIT) checks IDS files
   themselves, not models; it gained .NET 10 support on 2026-12-09, without a new release
   (read 2026-12-26).
 
-**Added 2026-12-26 — Blender + Bonsai MCP bridges** (Rank: adjacent (low)). All are MIT and
+**Added 2026-12-26 — Blender + Bonsai MCP bridges**. All are MIT and
 drive a running Blender, so none is the headless route above. None was pushed after
 2026-11-15 (stars and pushes read 2026-12-26).
 
@@ -292,9 +289,7 @@ drive a running Blender, so none is the headless route above. None was pushed af
 - [Bonsai_mcp][bonsaimcpjr] (78 stars, pushed 2026-09-06), a fork of BlenderMCP, adds IFC tools
   (its README says eleven) and keeps its arbitrary code execution tool.
 
-**Effect on the plan:** none.
-
-**Added 2026-12-27 — Bonsai's own pages** (Rank: adjacent (low), read 2026-12-27).
+**Added 2026-12-27 — Bonsai's own pages** (read 2026-12-27).
 [bonsaibim.org][bonsaihome] now presents Bonsai as a family of three open-source apps: Studio,
 the authoring environment on Blender; Viewer, a desktop viewer that needs no authoring
 environment; and Web, marked as coming soon. Bonsai's [Blender extension page][bonsaiext]
@@ -304,20 +299,17 @@ documentation's [Bonsai page][bonsaidocs] is versioned 0.9.0post1, matching the 
 The site's [IFC class search][bonsaiifcclass] helps a person pick a class in IFC2X3, IFC4 or
 IFC4X3; it checks nothing. None of the four pages mentions MCP, agents or AI.
 
-**Effect on the plan:** none.
-
-**Added 2026-12-26 — [MutinyBIM][mutinybim]** (Rank: adjacent (low); Apache-2.0, 241 stars,
+**Added 2026-12-26 — [MutinyBIM][mutinybim]** (Apache-2.0, 241 stars,
 read 2026-12-26). Browser BIM software with its own TypeScript kernel and IFC 4.3 export,
 maintained by an MEP engineering firm. An assistant connects over MCP and writes a script;
 the user sees a preview and approves it before the model changes. Its README says the
 software is not engineering judgment. It is a place to author models, not an IFC checker.
-**Effect on the plan:** none.
 
-**Added 2026-12-26 — [flinker ifc-mcp][flinkermcp]** (Rank: adjacent (low); Apache-2.0,
+**Added 2026-12-26 — [flinker ifc-mcp][flinkermcp]** (Apache-2.0,
 15 stars, pushed 2026-12-09, read 2026-12-26). A local MCP server that runs IfcOpenShell in
-Pyodide, to inspect and create IFC files without Blender. **Effect on the plan:** none.
+Pyodide, to inspect and create IFC files without Blender.
 
-**Added 2026-11-15 — [ArchLang][archlang]** (Rank: adjacent (low); [repo][archlanggh], MIT,
+**Added 2026-11-15 — [ArchLang][archlang]** ([repo][archlanggh], MIT,
 TypeScript, single maintainer, release v1.62.0 on 2026-11-15). It's a text DSL for 2D floor
 plans: an agent writes `.arch` source, and a deterministic compiler draws a dimensioned plan
 (SVG, DXF, PDF) and reports what's wrong.
@@ -331,11 +323,11 @@ plans: an agent writes `.arch` source, and a deterministic compiler draws a dime
   [playground][archlangplay], an 11-plan [gallery][archlanggallery] that is explicitly "not
   a benchmark", and a [guide][archlangguide].
 
-It's the same shape as this repo: an agent generates, deterministic checks report, a human
+It's the same shape as agentic-cax-gauge: an agent generates, deterministic checks report, a human
 decides. It's for a different artefact, though: 2D plans, not meshes. Its evaluation method
-is the most developed we've seen, and is summarised in
-[`cad-benchmarking-landscape.md`](cad-benchmarking-landscape.md) §4. **Effect on the plan:** none. It isn't a consumer,
-since it checks its own output, and the gauge would duplicate its GLB checks.
+is the most developed one found, and is summarised in
+[`cad-benchmarking-landscape.md`](cad-benchmarking-landscape.md) §4. It checks its own output,
+and agentic-cax-gauge checks would duplicate its GLB checks.
 
 #### 3.7.1 IFC toolchain and standards — verified 2026-10-06
 
@@ -348,7 +340,7 @@ verified a second time. **E** = verified empirically by installing the packages 
 | [IfcOpenShell][ifcopenshell] 0.9.0 installs from cp312 manylinux wheels; `ifcopenshell.geom` turns each IFC element into triangles that **trimesh** checks directly. A synthetic IFC4 wall (5 × 3 × 0.2 m) came out watertight with volume exactly 3.0 | E |
 | `ifcopenshell.validate` (schema) runs headless; IfcClash 0.9 source has `intersection`, `collision`, `clearance`, `allow_touching`, `tolerance` modes; IfcTester 0.9 targets IDS 1.0 (`1.0/ids.xsd`) | E |
 | Quantity-takeoff consistency needs no extra tool: `ifcopenshell.util.shape` ships `get_volume`, `get_area`, `get_side_area` etc. (`get_volume` matched trimesh at 3.0). `ifc5d` is a separate package | E |
-| Licences: ifcopenshell, ifcclash, ifctester are **LGPLv3+**; **ifctester hard-depends on `bcf-client` (GPLv3) and Flask**. Compatibility with this repo's Apache-2.0 is an owner decision, not settled here | E (package metadata) |
+| Licences: ifcopenshell, ifcclash, ifctester are **LGPLv3+**; **ifctester hard-depends on `bcf-client` (GPLv3) and Flask**. Compatibility with an Apache-2.0 project such as agentic-cax-gauge is not settled here | E (package metadata) |
 | trimesh: only hard dep `numpy`, MIT; `body_count` needs `scipy` at runtime | E |
 | [IDS][ids] 1.0 is a final buildingSMART standard (v1.0.0, 2024-06-03). It expresses information requirements only — no geometry or rule logic | S |
 | [buildingSMART Validation Service][bsivalidate]: MIT, Docker self-hostable, REST API — schema + normative rules. **2026-12-26:** latest release v1.0.7.1 (2026-12-23); its rule catalogue now states that new rules wrap up each December ahead of the next major version | S |
@@ -365,7 +357,7 @@ project data** — every empirical check above used a synthetic model.
 
 #### 3.7.2 AutoCAD and Revit logs as evidence — researched 2026-11-15
 
-**Rank: adjacent (low).** The owner asked how to handle and evaluate the logs AutoCAD and
+The question here is how to handle and evaluate the logs AutoCAD and
 Revit write while DWG/DXF or IFC files are created, especially by an agent or a script with
 no user present. Two read-only subagents searched for this. **R** = read at the source,
 **S** = search snippet only. Licences marked **V** were checked on GitHub.
@@ -418,11 +410,11 @@ neighbours are generic MCP benchmarks, an IFC MCP framework and IFC Copilot (all
 OpenTelemetry's conventions for agent tool calls exist but are still in development, and
 only vendor summaries were read ([S]).
 
-**What it means here (our inference, applying existing rules):**
+**What it means for checking (inference, applying agentic-cax-gauge rules):**
 
 - **A log is advisory evidence and never a gate** (`.claude/rules/verification-honesty.md`).
   Gate on the artifact: it exists, isn't empty, parses (ezdxf or IFC), and passes preflight.
-- **Exit 0 without output is FAIL** (§11 of the plan, the i3mega/PrusaSlicer precedent).
+- **Exit 0 without output is FAIL** (§11 of the agentic-cax-gauge plan, the i3mega/PrusaSlicer precedent).
   Neither `accoreconsole` exit codes nor a `success` status prove a good file. Have the
   script write its own end marker, and treat a missing marker as FAIL.
 - **A log that wasn't produced is SKIP, not PASS,** e.g. `AUDITCTL` or `LOGFILEMODE` off.
@@ -434,8 +426,7 @@ only vendor summaries were read ([S]).
   `bench/provenance.py` does). Save Design Automation reports before their 24-hour link
   expires. Redact user names and paths before keeping anything.
 
-**Effect on the plan:** none. No plan row consumes DWG or Revit output today. MB (IFC) would
-gain the export-log and `failedUploadOptional` points if it activates.
+The export-log and `failedUploadOptional` points apply to IFC checking (agentic-cax-gauge MB).
 
 [acadlogmode]: https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-LT/files/GUID-C0C25385-F210-4834-B7D4-B29C2592D36A.htm
 [acadlogpath]: https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-LT/files/GUID-0E2D4DF2-4C26-48AC-ACBC-819E3C46CE59.htm

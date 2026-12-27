@@ -1,29 +1,29 @@
 ---
-title: Engineering-AI partnership map — the companies out of this project's scope, and why
-purpose: Record of what the 2026-11-11 Molitor map names that this project deliberately does not cover; not needed to build
+title: Engineering-AI partnership map — companies outside AI-generated geometry checking
+purpose: Companies on the 2026-11-11 Molitor map outside AI-generated CAD geometry checking, grouped by type
 created: 2026-11-12
 updated: 2026-12-27
 status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md
 ---
 
-**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/engineering-ai-map.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims.
+**Details:** Moved on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/engineering-ai-map.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/engineering-ai-map.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the move. Vendor figures are vendor claims. Entries were last validated there on 2026-11-12.
 
 Dirk Molitor's "Who Builds Engineering AI With Whom?" map (LinkedIn, 2026-11-11; [`cax-landscape.md`](cax-landscape.md) §3.2)
-names about 247 companies. This project checks AI-generated **engineering geometry** — CAD,
-with BIM and CAE as adjacent areas — so most of the map is context, not scope. The in-scope
-names are covered in [`cax-landscape.md`](cax-landscape.md) §3.2 and [`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md); this file lists the
-rest, grouped by why they are out of scope.
+names about 247 companies. The focus here is checking AI-generated **engineering geometry** — CAD,
+with BIM and CAE as adjacent areas — so most of the map is context only. The names within that focus
+are covered in [`cax-landscape.md`](cax-landscape.md) §3.2 and [`cad-vendor-ai-analysis.md`](cad-vendor-ai-analysis.md); this file lists the
+rest, grouped by why they fall outside it.
 
 **How it was compiled.** A read-only agent transcribed the names from the post's 26 video
 frames (icon-only boxes skipped) and checked each company's homepage; a link here means the
 homepage answered on the company's own domain (2026-11-12, eight re-checked by the lead).
 "Homepage not confirmed" marks names whose site could not be reached or whose identity on
-the map is ambiguous. Being out of scope is a statement about this project's scope, not
+the map is ambiguous. Falling outside that focus is a statement about the focus, not
 about the company: LLM vendors appear here as companies, while their engineering work is
 covered where it surfaced (e.g. OpenAI's 2026-11-03 hardware-engineering post, §3.2).
 
-**Closest to scope — worth individual triage if the scope widens:** about:energy and
+**Closest to geometry checking:** about:energy and
 Breathe Battery Technologies (battery simulation), rescale and JuliaHub (simulation
 computing), AVSimulation (driving simulation), Syside (SysML/MBSE), Propel (PLM/QMS),
 Visiativ (Dassault reseller), Vention (browser-based machine design), Configit (product
@@ -32,9 +32,9 @@ its category below.
 
 ## Summary
 
-| Category | Names | Why out of scope |
+| Category | Names | Why outside geometry checking |
 |---|---|---|
-| cloud, LLM and IT services | 35 | General LLM, cloud, data and IT-services providers — models and infrastructure under engineering tools, but they ship no CAD/CAE product whose geometry this gauge would check. |
+| cloud, LLM and IT services | 35 | General LLM, cloud, data and IT-services providers — models and infrastructure under engineering tools, but they ship no CAD/CAE product whose geometry a CAD checker would check. |
 | automotive OEMs and suppliers | 33 | Car and truck makers and their suppliers — users of engineering AI downstream of CAD, not builders of it. |
 | life sciences and pharma | 22 | Drug discovery, biotech and medtech — molecular and biological models, not mechanical geometry. |
 | industrial automation and equipment | 19 | Makers of factory robots, drives, HVAC and power equipment — hardware vendors, not CAD/CAE software. |

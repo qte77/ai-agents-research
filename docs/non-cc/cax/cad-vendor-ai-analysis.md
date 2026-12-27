@@ -1,6 +1,6 @@
 ---
 title: Incumbent CAD vendors' AI features — what shipped, how it is used, what it checks
-purpose: Reference for the vendor AI tools named in the 2026-10-23 "vendor war" timeline; not needed to build
+purpose: Reference for the vendor AI tools named in the 2026-10-23 "vendor war" timeline and what checks them
 created: 2026-10-23
 updated: 2026-12-27
 status: reference
@@ -100,11 +100,11 @@ agent connects; this file keeps what each vendor shipped and what checks the out
     turns reference images into parametric models. No AI client is named. Availability, tool
     list, permissions and undo aren't stated.
   - The Validation Agent takes a plain-language request and runs the matching **Check-Mate**
-    checks on parts, assemblies and drawings. The post doesn't explain Check-Mate; we read it
+    checks on parts, assemblies and drawings. The post doesn't explain Check-Mate; it is read here
     as Siemens' fixed rule checker. DFM Advisor checks milling, drilling and injection
     molding.
-  - **Relevance:** fixed rules decide, as in this gauge. But a model picks which rules run,
-    while here the bounds are declared up front, so a wrong pick there could leave a fault
+  - **Relevance:** fixed rules decide, as in agentic-cax-gauge. But a model picks which rules run,
+    while in agentic-cax-gauge the bounds are declared up front, so a wrong pick there could leave a fault
     unchecked. The post doesn't say the checks run on what the MCP server generates, and doesn't say
     how a check that could not run is reported.
 
@@ -116,7 +116,7 @@ agent connects; this file keeps what each vendor shipped and what checks the out
   "Two concurrent sessions per user", one-hour sessions, 15-minute idle stop; needs a Fusion
   licence and a Fusion Team hub. **Relevance:** the first route for an agent to drive Fusion
   from a Linux host (Fusion itself still has no confirmed Linux build) and hand the STL to
-  `caxgauge check` — a candidate Fusion track for the benchmark.
+  `caxgauge check` — a possible Fusion track for the agentic-cax-gauge benchmark.
 - **Fusion MCP (desktop)** — local server for a running Fusion (blog, 2026-05-07); the
   general form of the Claude connector (`cax-landscape.md` §3.5). **Fusion Data MCP Server** —
   cloud, data/PDM only, no geometry (blog, 2026-07-02).
@@ -253,16 +253,16 @@ agent connects; this file keeps what each vendor shipped and what checks the out
   available, and the Tekla Model Assistant as due in Trimble Labs in Q4 2025. The release
   names no MCP server for Tekla. Its current state was not read at source.
 
-## What this means for this project
+## What this means for checking AI-generated geometry
 
 - **Nothing here replaces an independent check** of generated geometry. Most vendors put a human
   in the loop and stop there. Siemens (2026-12) comes closest, with an agent that runs rule
   checks inside its own licensed tool.
-- **Fusion Compute MCP is actionable:** it could add a Fusion track to the benchmark, run
+- **Fusion Compute MCP is usable for benchmarking:** it could add a Fusion track to the
+  agentic-cax-gauge benchmark, run
   from a Linux host or a Fly.io machine, scored by `caxgauge check` like the build123d and
-  OpenSCAD tracks. Needs a Fusion licence; the beta caps concurrency. Not started — see plan
-  §5 BENCH.
-- **Everything else is information, not a dependency.**
+  OpenSCAD tracks. Needs a Fusion licence; the beta caps concurrency. Not started when written — see
+  agentic-cax-gauge plan §5 BENCH.
 - **Added 2026-12-26:** the BIM vendors ship agent routes into native models (DGN,
   Archicad, Allplan, Vectorworks, SketchUp). The pages read show no check that is independent
   of the vendor's own tool, works on an exported file and needs no licence.
