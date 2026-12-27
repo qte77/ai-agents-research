@@ -2,7 +2,7 @@
 title: Agent Identity, Authentication & Personhood Landscape
 purpose: Survey of how agents get identity and authorization, and how human-vs-agent is proven — the "who may act, and how is it proven" layer, distinct from CC-local runtime permissions.
 created: 2026-07-08
-updated: 2026-12-16
+updated: 2026-12-27
 status: assess
 ---
 
@@ -70,6 +70,7 @@ The agent has its own identity, independent of any human.
   compatibility" in favour of Client ID Metadata Documents. Anthropic's connector directory adds its
   own bar: "use OAuth 2.0 for authenticated services", and every tool carries a `title` and a
   `readOnlyHint` or `destructiveHint` ([submission requirements][claude-connector-submission]).
+- **GitHub Apps acting for a user** — a user access token limits the app to what both the user and the app may do, and audit logs name the user with the app's token type; see the [GitHub platform doc](github-platform-capabilities-analysis.md#agent-surfaces) (read 2026-12-27).
 - **Okta Cross-App Access (XAA) / Auth for GenAI** — an OAuth/OIDC extension using the IETF
   "Identity Assertion Authorization Grant" (ID-JAG); an enterprise IdP mediates agent-to-app and
   app-to-app connections, replacing long-lived API keys with real-time, revocable delegation + audit.

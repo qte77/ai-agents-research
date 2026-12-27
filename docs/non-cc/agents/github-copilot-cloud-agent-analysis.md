@@ -2,7 +2,7 @@
 title: GitHub Copilot Cloud Agent Analysis
 purpose: Analysis of Copilot on github.com (cloud agent, automations, MCP configuration, custom instructions, automatic code review, responsible-use mitigations) as the cloud counterpart to the Copilot CLI.
 created: 2026-10-24
-updated: 2026-12-14
+updated: 2026-12-27
 status: assess
 ---
 
@@ -216,6 +216,12 @@ Per [responsible use of agents][responsible]:
 - For code review, suggested code "may appear to be valid but may not actually be semantically or
   syntactically correct", so a human still reviews suggestions before accepting them.
 
+Per [risks and mitigations][copilot-risks] (read 2026-12-27):
+
+- Commits are authored by Copilot with the person who assigned the task as co-author, and they are signed, so GitHub shows them as "Verified".
+- The agent "cannot mark its pull requests as "Ready for review" and cannot approve or merge a pull request".
+- A pull request it opens under its own app identity needs one more approval where approvals are required; the ruleset version of this rule is in public preview and on by default ([GitHub platform doc](../../sdlc-lcm/github-platform-capabilities-analysis.md#rules-and-enforcement)). A personal automation's actions are attributed to the person who created it, who can't approve its pull requests.
+
 ## GitHub certifications
 
 Two GitHub-branded credentials on Microsoft Learn's certification catalog cover the skills this
@@ -282,6 +288,7 @@ skills either one assesses.
 | [Configure code review][cr-config] | Ruleset rule and options |
 | [Code review concepts][cr-concepts] | GA status, billing attribution, external licences |
 | [Responsible use of agents][responsible] | Default-branch protection, firewall, limitations |
+| [Risks and mitigations][copilot-risks] | Commit authorship and signing, approval limits (read 2026-12-27) |
 | `gh api repos/github/github-mcp-server`, 2026-10-24 | Stars, licence, latest release |
 | [GH-300 — GitHub Copilot (certification)][gh-300-cert] | Exam scope, level, recertification-transition note |
 | [GH-600 — GitHub Certified: Agentic AI Developer (certification)][gh-600-cert] | Exam scope, level, six assessed domains, no beta marker |
@@ -317,6 +324,7 @@ skills either one assesses.
 [cr-config]: https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review
 [cr-concepts]: https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review
 [responsible]: https://docs.github.com/en/copilot/responsible-use/agents
+[copilot-risks]: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations
 [gh-300-cert]: https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/
 [gh-600-cert]: https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/
 [learn-catalog-api]: https://learn.microsoft.com/api/catalog/?type=certifications

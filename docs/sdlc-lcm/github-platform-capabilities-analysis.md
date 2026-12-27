@@ -2,7 +2,7 @@
 title: GitHub Platform Capabilities (Actions, Dev Environments, Rules, Org and Enterprise)
 purpose: Map of what the GitHub platform itself offers around code hosting for teams and agents, with the plan tier of each feature, from GitHub's own docs.
 created: 2026-11-27
-updated: 2026-12-25
+updated: 2026-12-27
 status: reference
 ---
 
@@ -97,7 +97,7 @@ Two systems coexist and layer: all applicable protections apply, and where two d
 | Push rulesets | Block pushes by file path, path length, extension or size across the whole fork network | Team plan, internal and private repositories |
 | [Organization rulesets][orgrules] | One ruleset targets many repositories, selected by name, deployment context or custom properties; Evaluate mode feeds Rule Insights | Team or Enterprise plans: the dedicated page says so, and so does the About rulesets page, though one of its paragraphs names only the Enterprise plan (read 2026-11-27) |
 | [Available rules][avail] | Restrict create, update, delete; linear history; required deployments; signed commits; required pull request (approvals, code owner review, stale-review dismissal, merge method, required reviewer teams by file pattern); required status checks (strict or loose); block force pushes; code scanning, code quality and license compliance gates; metadata rules | Per rule; see next rows |
-| Preview rules | Secret scanning results must be resolved; code coverage thresholds; extra approval for pull requests Copilot opens without a person attributed | Public preview (read 2026-11-27) |
+| Preview rules | Secret scanning results must be resolved; code coverage thresholds; extra approval for pull requests Copilot opens without a person attributed, which is on by default for new and existing rulesets ([rules][avail], read 2026-12-27) | Public preview (read 2026-11-27) |
 | [Code owners][owners] | `CODEOWNERS` file; admins can require code owner approval | Public repositories on Free; private on Pro, Team, Enterprise |
 | [Signed commits][signed] | Rule that only verified signatures can land on a branch | Available through rulesets and branch protection |
 | [Custom properties][props] | Structured repository metadata set by organization owners; usable to target rulesets and as OIDC claims | Plan gate not stated on the page read |
@@ -162,7 +162,7 @@ Context: the October 2026 changelog entries add an agentic scanner next to CodeQ
 | [Enterprise Managed Users][emu] | Accounts provisioned and authenticated from your identity provider (SAML or OIDC, SCIM); managed accounts cannot create public content or collaborate outside the enterprise | Enterprise Cloud |
 | [Managed user restrictions][emurules] | Write access is limited to the enterprise's private and internal repositories plus the account's own private ones; on GitHub.com the rest is read-only, with no forking, starring or watching outside the enterprise. No gists. No Copilot Pro or Free sign-up (access comes through Copilot Business or Enterprise), and no Copilot cloud agent in repositories the managed account owns. Copilot training and data-use terms: [llm-provider-data-use-landscape.md](llm-provider-data-use-landscape.md) | Enterprise Cloud with managed users (read 2026-12-25) |
 | [Data residency][residency] | Choose where code and data are stored; the enterprise sits on its own GHE.com subdomain and uses managed users. Regions: Australia, Brazil, EU (including Azure regions in Norway and Switzerland), India, Japan, US | Enterprise Cloud (read 2026-12-25) |
-| [Enterprise Cloud trial][ghectrial] | 30 days, up to 50 licences and 3,000 standard runner minutes, no payment method. Excludes Codespaces, Copilot, Sponsors, paid Marketplace apps, GitHub Connect, Git LFS, larger runners, extra Actions minutes and concurrency, and Enterprise Server. Secret Protection and Code Security come with GitHub.com trials only. Without managed users, linking an Azure subscription ends the trial and starts paid use; with managed users, linking one lets the trial go past the 3,000 minutes. An unconverted trial account is deleted 90 days after the trial ends | Free trial (read 2026-12-25) |
+| [Enterprise Cloud trial][ghectrial] | 30 days, up to 50 licences and 3,000 standard runner minutes, no payment method. Excludes Codespaces, Copilot, Sponsors, paid Marketplace apps, GitHub Connect, Git LFS, larger runners, extra Actions minutes and concurrency, and Enterprise Server. Secret Protection and Code Security come with GitHub.com trials only. Without managed users, linking an Azure subscription ends the trial and starts paid use; with managed users, linking one lets the trial go past the 3,000 minutes. The paid plan's 50,000 monthly Actions minutes don't apply during the trial. A trial can hold up to three new organizations or any number of transferred ones, except with managed users and except organizations with free or paid Marketplace apps or owned by another enterprise. An existing organization invited into the trial loses the excluded features above until it is removed. A separate Copilot trial is arranged with GitHub's Sales team. When the trial ends, transferred organizations return to their old plans; on cancellation people lose access to the trial enterprise, on expiry they keep downgraded access. An unconverted trial account is deleted 90 days after the trial ends | Free trial (read 2026-12-27) |
 | [Audit log streaming][auditstream] | Streams audit and Git events to a SIEM as compressed JSON; 7-day buffer when paused; at-least-once delivery. Streaming Copilot agent session events is in public preview, for enterprises with EMU on GitHub.com or data residency | Enterprise Cloud; configured by enterprise owners |
 | [Enterprise policies][policies] | One place to enforce or delegate organization-level settings; by default none are enforced | Enterprise accounts |
 | [Advanced Security products][ghas] | **Secret Protection** (secret scanning, push protection, AI-detected secrets, custom patterns, delegated bypass) and **Code Security** (code scanning, CodeQL CLI, Copilot Autofix, dependency review, security campaigns, Dependabot auto-triage rules) | Purchasable on Team or Enterprise; for private repositories you must buy the product |
@@ -191,6 +191,14 @@ What an agent can drive without a browser:
 | Copilot cloud agent | See [github-copilot-cloud-agent-analysis.md](../non-cc/agents/github-copilot-cloud-agent-analysis.md) and [github-copilot-cli-analysis.md](../non-cc/agents/github-copilot-cli-analysis.md) |
 | Claude Code in Actions | See [CC-github-actions-analysis.md](../cc-native/ci-remote/CC-github-actions-analysis.md) |
 | Review products on top of the PR flow | [code-review-products-landscape.md](../non-cc/infrastructure/code-review-products-landscape.md) |
+
+**Acting for a user or as the app (read 2026-12-27).** An agent that is a GitHub App either acts as itself, with an installation token, or for a user, with a user access token:
+
+- **For a user:** the app "can only do things that both you and the app have permission to do", on repositories both can reach. GitHub shows the user together with the app's badge, and audit and security logs list the user as actor with `programmatic_access_type` set to "GitHub App user-to-server token" ([authorizing apps][gh-app-authz]).
+- **Revoking:** only the person who authorized the app can revoke that authorization; organization owners can't revoke it for members, only uninstall the app ([revoking][gh-app-revoke]).
+- **Token lifetimes:** a user access token expires after 8 hours by default and its refresh token after 6 months; from 2027-01-05, apps newly registered on GitHub.com support only expiring user tokens ([user access tokens][gh-app-uat]). An installation token expires after 1 hour ([installation tokens][gh-app-iat]).
+
+So filtering the audit log on `programmatic_access_type` should separate what an agent did for a person from what the person did by hand (our inference, not tested).
 
 **Our synthesis:** agents run under the same gates as people: required checks, rulesets, environments and OIDC trust all apply to a pull request or deployment an agent opens, which is why this doc is organised by gate.
 
@@ -222,6 +230,7 @@ What an agent can drive without a browser:
 | [Package firewall][pkgfw], [changelog][pkgfw-cl], [reachability analysis][reach], [changelog][reach-cl] | Supply chain previews (read 2026-12-12) |
 | [Issue artifacts][artdoc], [changelog][artcl], [stacked pull requests][stack], [changelog][stackcl] | Issues and pull requests for agents (read 2026-12-12) |
 | [REST][rest], [GraphQL][gql], [GitHub CLI][ghcli], [github-mcp-server][mcp-repo] | Agent surfaces |
+| [Authorizing GitHub Apps][gh-app-authz], [revoking authorization][gh-app-revoke], [user access tokens][gh-app-uat], [installation tokens][gh-app-iat] | Acting for a user or as the app; token lifetimes (read 2026-12-27) |
 | [mitchellh/vouch][vouch] | Community contributor trust gate: vouch list, CLI exit codes, issue and PR check actions, AI-contribution rationale (README read 2026-12-08) |
 | [Required workflows move to rules][rw-move], [requiring workflows GA][rw-ga], [repository rules REST API][rest-rules] | Required workflows history; ruleset REST endpoints |
 
@@ -260,6 +269,10 @@ What an agent can drive without a browser:
 [emurules]: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts
 [residency]: https://docs.github.com/en/enterprise-cloud@latest/admin/data-residency/about-github-enterprise-cloud-with-data-residency
 [ghectrial]: https://docs.github.com/en/enterprise-cloud@latest/admin/overview/setting-up-a-trial-of-github-enterprise-cloud
+[gh-app-authz]: https://docs.github.com/en/apps/using-github-apps/authorizing-github-apps#about-github-apps-acting-on-your-behalf
+[gh-app-revoke]: https://docs.github.com/en/apps/using-github-apps/reviewing-and-revoking-authorization-of-github-apps
+[gh-app-uat]: https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app
+[gh-app-iat]: https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app
 [auditstream]: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/streaming-the-audit-log-for-your-enterprise
 [policies]: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/enterprise-policies
 [ghas]: https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security
