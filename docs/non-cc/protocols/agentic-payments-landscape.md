@@ -101,7 +101,7 @@ the Agent Plan and it runs on that credit alone (flyctl v0.5.37 or later). The p
 3 Sprites, volumes up to 5 GB and Managed Postgres on its Developer plan; Fly stops the Machines and Sprites
 before the credit runs out and emails the org's admins, and adding a card moves the org to card billing
 ([changelog][fly-agent-plan]; read 2026-12-27).
-Evidence level: documented by both vendors; no independent usage data.
+Evidence level: the top-up flow is documented by both vendors, the Agent Plan by Fly.io only; no independent usage data.
 
 ### L402 (Lightning Labs)
 
