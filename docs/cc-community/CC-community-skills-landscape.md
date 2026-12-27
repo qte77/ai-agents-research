@@ -744,7 +744,7 @@ pass the star, liveness and artifact tests, so the omission is scope, not the pr
 
 ### kajisho5/ffmpeg-skill
 
-**Repo**: [kajisho5/ffmpeg-skill][ffmpegskill] | **Stars**: 14,951 (`gh api` read 2026-12-07) | **License**: MIT (LICENSE file read 2026-12-07) | **Version**: v4.40.11 (2026-12-07, `gh api`)
+**Repo**: [kajisho5/ffmpeg-skill][ffmpegskill] | **Stars**: 18,891 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-07) | **Version**: v4.40.11 (2026-12-07, `gh api`)
 
 An Agent Skill plus a Model Context Protocol (MCP) server that gives a coding agent local FFmpeg video editing: the README states 41 typed tools (12 of them marked stable), a machine-readable `contract --json` from which the MCP tool list is derived, and a probe, edit, measure workflow so the agent checks its own output. It names Claude Code, Cursor and Codex as targets (`npx ffmpeg-skill setup` installs for each it finds) and says it needs no cloud and no API keys, only `ffmpeg` and Python (README, documented). Vendor claims: the "repository of the day" and star-rank badges are the repo's own embeds.
 
@@ -758,13 +758,13 @@ A skill that has the agent make a short product video: it captures the product's
 
 ### JuneYaooo/rea-video
 
-**Repo**: [JuneYaooo/rea-video][reavideo] | **Stars**: 17,206 (`gh api` read 2026-12-08) | **License**: Apache-2.0 (LICENSE file read 2026-12-08) | **Version**: v0.1.0 (2026-11-11)
+**Repo**: [JuneYaooo/rea-video][reavideo] | **Stars**: 22,189 (`gh api` read 2026-12-27) | **License**: Apache-2.0 (LICENSE file read 2026-12-08) | **Version**: v0.1.0 (2026-11-11)
 
 The reverse direction: it analyses an existing video shot by shot, judges whether each shot was filmed, AI-generated or made in code, and writes a remake plan to a `VIDEO.md` file. It installs as a Claude Code or Codex plugin, or as a skill elsewhere, and runs a local Python CLI that needs FFmpeg; an optional video-capable model (Gemini or Doubao) is reached through that vendor's endpoint and key. The project's own evaluation, weighted by shot duration, gives 98.3% on its 15-video tuning set, 99.6% and 98.9% on two holdout sets of 9 and 7 videos, and 88.6% on 10 re-encoded WeChat videos with local tools only (99.6% on those with the vision model); shot boundaries reach "95% recall and 94% precision" on nine hand-labelled clips (README read 2026-12-08). These are small, self-built sets: a vendor-measured benefit, not an independent one. Adoption check: created 2026-10-29, 31 contributors.
 
 ### lemomo-ai/lemo-opuscar
 
-**Repo**: [lemomo-ai/lemo-opuscar][lemoopuscar] | **Stars**: 27,108 (`gh api` read 2026-12-08) | **License**: mixed, per file (LICENSE file read 2026-12-08): code MIT; every Markdown file, which includes each style's `STYLE.md` and the skill's own instructions, CC BY-NC 4.0, plus a written permission to follow them for your own films, commercial ones included; demo films CC BY 4.0, with exceptions listed in the file (some narration tracks, a third-party character, third-party material) | **Version**: v2.0.0 (2026-11-12)
+**Repo**: [lemomo-ai/lemo-opuscar][lemoopuscar] | **Stars**: 33,756 (`gh api` read 2026-12-27) | **License**: mixed, per file (LICENSE file read 2026-12-08): code MIT; every Markdown file, which includes each style's `STYLE.md` and the skill's own instructions, CC BY-NC 4.0, plus a written permission to follow them for your own films, commercial ones included; demo films CC BY 4.0, with exceptions listed in the file (some narration tracks, a third-party character, third-party material) | **Version**: v2.0.0 (2026-11-12)
 
 A Claude Code plugin with 99 film styles (repo description), each a `STYLE.md` the agent follows to build a short film entirely in code, with a demo film per style; the README says it is built for Claude and that other models may not reproduce the styles well. Licence note: since 2.0.0, putting the style docs into a paid product or service needs a written commercial licence; the README says the change followed the library being "repackaged and sold inside paid products" (README read 2026-12-08). Some demo narration uses online text-to-speech services. Adoption check: created 2026-09-26, 10 contributors; no named independent users in the README.
 
@@ -776,7 +776,7 @@ A game-making stack for coding agents (not the OpenGameEval benchmark in the Oct
 
 ### wrong-nebula/sculta
 
-**Repo**: [wrong-nebula/sculta][sculta] | **Stars**: 29,836 (`gh api` read 2026-12-16) | **License**: GPL-3.0 (LICENSE file read 2026-12-16) | **Version**: v0.4.7 (2026-12-14)
+**Repo**: [wrong-nebula/sculta][sculta] | **Stars**: 40,000 (`gh api` read 2026-12-27) | **License**: GPL-3.0 (LICENSE file read 2026-12-16) | **Version**: v0.4.7 (2026-12-14)
 
 A 3D modelling engine made for agents: one Rust program with a command line, a WebAssembly build and an MCP server with four tools. Instead of scripting Blender, the agent writes a short chain of steps and picks edges by name (`top_rim`), not by number. By default an operation that could only be solved approximately is undone and reported, so the agent doesn't build on a wrong shape (README read 2026-12-16).
 
@@ -786,7 +786,7 @@ A 3D modelling engine made for agents: one Rust program with a command line, a W
 
 ### TiElixir/blender-anything
 
-**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 1,944 (`gh api` read 2026-12-22) | **License**: MIT (LICENSE file read 2026-12-22) | **Version**: v0.1.0-beta (2026-12-16, a GitHub pre-release; no stable release)
+**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 2,498 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-22) | **Version**: v0.1.0-beta (2026-12-16, a GitHub pre-release; no stable release)
 
 A Claude Code plugin and agent skill, plus plain Python scripts, that turns a phone video of a real place into a Blender 5 scene at real size. The agent marks corners and tile joints in extracted frames, a solver finds the camera path and surfaces together, a script builds the scene, and exposure and colour are fitted against the footage. Every object is listed as measured, estimated or guessed, with an error in centimetres where there is one (README read 2026-12-22).
 
@@ -831,7 +831,7 @@ The engine also runs as an MCP server, and the README names codegraph (see the [
 
 ### HKUDS/Game-Anything
 
-**Repo**: [HKUDS/Game-Anything][gameanything] | **Stars**: 8,022 (`gh api` read 2026-12-16) | **License**: MIT (LICENSE file read 2026-12-16) | **Version**: v0.1.3 (2026-12-14)
+**Repo**: [HKUDS/Game-Anything][gameanything] | **Stars**: 9,633 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-16) | **Version**: v0.1.3 (2026-12-14)
 
 A harness (`ga`) and a set of skills with which a coding agent turns a topic into a browser game for learning it; 22 games are on its community hub. It installs into Claude Code, Codex, Cursor, Gemini CLI and others. Before any template is used, a separate reviewer scores the design concepts (automated in Claude Code, Codex and Gemini CLI, but not in Cursor, OpenCode or GitHub Copilot), and `ga verify` checks that the game runs, that newcomers understand it and that its rules are right.
 

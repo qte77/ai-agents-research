@@ -4,7 +4,7 @@ purpose: Survey of community developer tools that integrate with Claude Code (co
 status: research
 platform_scope: [claude-code, cursor, codex, gemini-cli, opencode, windsurf, zed, antigravity]
 created: 2026-03-13
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 **Details:** Also covers session-workflow enforcement (cc-sessions), session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage).
@@ -477,7 +477,7 @@ Three Claude Code plugins that were days old when added on 2026-11-23, plus a fo
 
 ## magpie (plan pooling gateway)
 
-[magpie][magpie] (`yetone/magpie`, MIT, 46,557 stars, repo pushed 2026-12-07; releases are published from `yetone/magpie-releases`,
+[magpie][magpie] (`yetone/magpie`, MIT, 52,712 stars and repo pushed 2026-12-27 (`gh api` read 2026-12-27); releases are published from `yetone/magpie-releases`,
 latest `v0.1.5910`; `gh api` read 2026-12-07) is a desktop app and local gateway that pools the subscriptions, coding-plan keys, pay-as-you-go
 keys and local models you hold, so several agents (Claude Code, Codex and others) can draw on any of them and fall back when one
 runs out. The gateway listens locally and, per its README, speaks the OpenAI Chat, OpenAI Responses, Anthropic Messages and Gemini

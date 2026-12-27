@@ -4,7 +4,7 @@ source: https://github.com/morluto/rea
 purpose: Assess REA, an MCP server and CLI giving coding agents reverse-engineering tools for native binaries, JS/Electron apps, .NET assemblies, and websites.
 platform_scope: [claude-code, codex, cursor, gemini-cli]
 created: 2026-10-11
-updated: 2026-12-14
+updated: 2026-12-27
 status: assess
 ---
 
@@ -93,8 +93,8 @@ reverse-engineering binaries and can launch native analysis engines) are availab
 
 ## Related: zword (added 2026-12-14)
 
-[sai2fast/zword][zword] is a second reverse-engineering engine aimed at agents: Apache-2.0, 2,938
-stars, created 2026-12-07, release v0.2.2 on 2026-12-13 (`gh api`, read 2026-12-14). Its README says
+[sai2fast/zword][zword] is a second reverse-engineering engine aimed at agents: Apache-2.0, 6,816
+stars (read 2026-12-27), created 2026-12-07, release v0.2.2 on 2026-12-13 (`gh api`, read 2026-12-14). Its README says
 it reads executables, libraries, firmware and app packages, decompiles machine code to typed C, and
 ships a `zword` CLI plus `zword-mcp`, an MCP server several agents can share. Where REA drives
 existing engines (Hopper, Ghidra, IDA), zword is its own decompiler.
