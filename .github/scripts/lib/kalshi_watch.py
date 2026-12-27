@@ -235,6 +235,13 @@ def _signed(delta: Decimal) -> str:
     return f"{delta:+.2f}"
 
 
+def _cap_note(top_n: int, total: int) -> list[str]:
+    """Say how many rows a capped table leaves out, so a cut never reads as complete."""
+    if total <= top_n:
+        return []
+    return ["", f"Showing {top_n} of {total}; the other {total - top_n} are left out."]
+
+
 def render_report(
     today: date,
     series: list[dict],
@@ -249,6 +256,7 @@ def render_report(
     """Render the weekly markdown report (without the state block)."""
     by_ticker = {r["ticker"]: r for r in rows}
     shown_first = sorted(first or [], key=lambda t: (-by_ticker[t]["volume"], t))[:top_n]
+    ranked_new: list[str] = []
     titles = {s["ticker"]: s["title"] for s in series}
 
     def market_cells(r: dict) -> str:
@@ -286,6 +294,7 @@ def render_report(
             lines.append(f"| {market_cells(r)} | {before:.2f} | {now:.2f} | {_signed(now - before)} |")
         if not moves:
             lines.append("| none | | | | | | |")
+        lines += _cap_note(top_n, len(moves))
         lines += [
             "",
             "## Probable first trades",
@@ -300,6 +309,7 @@ def render_report(
             lines.append(f"| {market_cells(r)} | {r['price']:.2f} | {r['volume']:.0f} |")
         if not shown_first:
             lines.append("| none | | | | | |")
+        lines += _cap_note(top_n, len(first or []))
         lines += ["", "## New markets", ""]
         ranked_new = sorted(new, key=lambda t: (-by_ticker[t]["volume"], t))[:top_n]
         lines += ["| Market | Series | Outcome | Closes | Price | Volume |", "|---|---|---|---|---|---|"]
@@ -308,7 +318,9 @@ def render_report(
             lines.append(f"| {market_cells(r)} | {r['price']:.2f} | {r['volume']:.0f} |")
         if not ranked_new:
             lines.append("| none | | | | | |")
-    traded = sorted((r for r in rows if r["volume"] > 0), key=lambda r: (-r["volume"], r["ticker"]))[:top_n]
+        lines += _cap_note(top_n, len(new))
+    all_traded = sorted((r for r in rows if r["volume"] > 0), key=lambda r: (-r["volume"], r["ticker"]))
+    traded = all_traded[:top_n]
     lines += [
         "",
         "## Most traded open markets",
@@ -320,11 +332,12 @@ def render_report(
         lines.append(f"| {market_cells(r)} | {r['price']:.2f} | {r['volume']:.0f} |")
     if not traded:
         lines.append("| none | | | | | |")
+    lines += _cap_note(top_n, len(all_traded))
     listed = (
         {r["series"] for r in traded}
         | {by_ticker[t]["series"] for t, _, _ in moves[:top_n]}
         | {by_ticker[t]["series"] for t in shown_first}
-        | {by_ticker[t]["series"] for t in (new if baseline_date else [])}
+        | {by_ticker[t]["series"] for t in ranked_new}
     )
     lines += [
         "",
