@@ -35,6 +35,7 @@ sites identify, admit and charge agents. Pointers only; see [the hub index](READ
 | Doc / section | What it covers | Bucket |
 |---|---|---|
 | [CC-web-scraping-plugins-analysis.md § Built-in Tools: WebSearch & WebFetch](../cc-native/plugins-ecosystem/CC-web-scraping-plugins-analysis.md#built-in-tools-websearch--webfetch) | Claude Code's WebSearch and WebFetch | cc-native |
+| [coding-agents-comparison-landscape.md § Web fetch and search by harness](../non-cc/coding-agents/coding-agents-comparison-landscape.md#web-fetch-and-search-by-harness) | Web fetch and search tools in Claude Code, Codex CLI, Gemini CLI, Copilot CLI, OpenCode, Aider and Cline compared | non-cc |
 | [web-scraping-extraction-landscape.md § Rendered-session scripting: polyfetch-scrape](../non-cc/infrastructure/web-scraping-extraction-landscape.md#rendered-session-scripting-polyfetch-scrape) | polyfetch-scrape: scripting a rendered session | non-cc |
 | [web-scraping-extraction-landscape.md § Search APIs](../non-cc/infrastructure/web-scraping-extraction-landscape.md#search-apis) | Search APIs, re-priced 2026-11-18 | non-cc |
 | [web-scraping-extraction-landscape.md § Scrape-Quality Evidence](../non-cc/infrastructure/web-scraping-extraction-landscape.md#scrape-quality-evidence) | Measured scrape quality | non-cc |
