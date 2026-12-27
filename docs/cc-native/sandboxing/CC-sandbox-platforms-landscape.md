@@ -3,7 +3,7 @@ title: CC Sandbox Platforms Landscape
 source: https://github.com/opensandbox-group/OpenSandbox
 purpose: Comparison of external sandbox platforms for AI agent code execution — self-hosted and cloud options that complement or replace CC's built-in sandboxing.
 created: 2026-03-08
-updated: 2026-12-22
+updated: 2026-12-27
 status: research
 ---
 
@@ -26,7 +26,7 @@ environments — from self-hosted open-source to managed cloud services.
 | **Isolation** | bubblewrap (Linux), Seatbelt (macOS) | Same as CC built-in | gVisor, Kata, Firecracker | Firecracker microVM | Firecracker microVM | Container (optional enhanced) |
 | **Cold start** | N/A (local process) | N/A | <800ms | ~150ms (unverified) | 1-2s (cold), <1s (warm) | Fast (container) |
 | **State** | N/A | N/A | Ephemeral | Up to 24h per run on Pro (1h on Hobby); pause/resume preserves full state | Persistent + checkpoint/restore ("about a second" per fly.io; restore time not stated) | Stateful |
-| **Storage** | Local filesystem | Local filesystem | Container volumes | Ephemeral per session | 100GB persistent NVMe | Persistent |
+| **Storage** | Local filesystem | Local filesystem | Container volumes | Ephemeral per session | 100GB persistent NVMe; Sprites 2.0 adds up to 100 GB of scratch disk reset on each cold start | Persistent |
 | **SDKs** | N/A (settings config) | npm CLI | Python, JS/TS, Java/Kotlin, C#/.NET, Go | Python, JS/TS | REST API | Python, JS/TS |
 | **CC integration** | Native | npm package | Documented | Via SDK | Via API | Via SDK |
 | **License** | Proprietary (CC) | Open source | Apache 2.0 | Open source (core) | Proprietary | Closed source (legacy OSS repo archived) |
@@ -125,20 +125,39 @@ maintain full filesystem state between executions:
 - Idle hibernation with automatic wake-up (no charges when idle)
 - Pre-installed packages, services, and policies survive checkpoints
 
+**Sprites 2.0** (generally available 2026-12-15, read 2026-12-27) rebuilt the platform on a new
+orchestrator and new storage: a Sprite is no longer tied to one server, and its disk follows it to
+wherever it starts ([changelog][sprites2-ga], [blog][sprites2-blog]). Additions:
+
+- Forking: checkpoint a configured Sprite and fork any number of independent Sprites from it
+- Named TCP services that other Sprites reach through a service grant matched by label; a Sprite wakes
+  on an incoming connection
+- A Fly connector that reaches Fly Machines and Managed Postgres at their private addresses, scoped
+  down to a single app or database
+- SSH access (`ssh <org>@sprites.dev`) with SCP, SFTP, rsync and Git; scheduled runs (Automations,
+  written like cron jobs); full systemd, with Docker installable through apt; Sprites from a custom image
+- Guardrails: outbound rules by host, path and HTTP method, enforced on the host outside the VM, with
+  blocked attempts logged; a per-Sprite spend limit (`fly sprites spend-limit set`) that stops the Sprite
+
+While a Sprite runs, Fly bills the CPU it uses and, up to 16 GB, the memory it actually uses; larger
+Sprites are billed for the memory they reserve ([changelog][sprites2-ga]).
+
 **Pricing**: $0.0385/CPU-hour, $0.021875/GB-hour memory, hot storage $0.000683/GB-hour
 (awake) and cold storage $0.000027/GB-hour. The page's 4-hour Claude Code example costs
 $0.23; warm and cold Sprites are not billed for compute, and storage used is billed
 (checked 2026-11-26) ([source][sprites]).
 
-**Free plan and connectors** (Fly.io pricing page and changelog dated 2026-11-23, read 2026-12-13): the Free plan includes USD 5 of usage a month and up to 3 Machines and 3 Sprites, one user, community support, and requires a card ([pricing][sprites-pricing], [changelog][sprites-free]); the pricing page also offers USD 1 of starter credit without a card until a card is added. Once usage reaches USD 5 in a month, the org moves to Pay As You Go rather than shutting off ([changelog][sprites-free]). Sprites connectors give a Sprite access to external APIs through the Sprites API gateway, with the provider credentials kept outside the Sprite; availability varies by organization during rollout ([ecosystem][sprites-eco]). The Link connector lets an agent pay with a card the human approves in Link (described in [agentic-payments-landscape.md § Example: Fly.io credit top-up](../../non-cc/protocols/agentic-payments-landscape.md#example-flyio-credit-top-up-mpp-over-402-approved-in-link)); for it the gateway forwards only the routes for requesting and collecting a payment ([changelog][sprites-link]).
+**Free plan and connectors** (Fly.io pricing page and changelog dated 2026-11-23, read 2026-12-13): the Free plan includes USD 5 of usage a month and up to 3 Machines and 3 Sprites, one user, community support, and requires a card ([pricing][sprites-pricing], [changelog][sprites-free]); the pricing page also offers USD 1 of starter credit without a card until a card is added. Once usage reaches USD 5 in a month, the org moves to Pay As You Go rather than shutting off ([changelog][sprites-free]). On 2026-12-16 Pay As You Go was renamed Developer with rates and limits unchanged, and a Team plan was added at USD 250 a month with USD 150 of usage credit, up to 2,500 Machines and 2,500 running Sprites, and standard support ([changelog][fly-team]; read 2026-12-27). An org with no card can instead run on agent-bought credit under the Agent Plan (see the payments example linked below). Sprites connectors give a Sprite access to external APIs through the Sprites API gateway, with the provider credentials kept outside the Sprite; availability varies by organization during rollout ([ecosystem][sprites-eco]). An agent can run `sprite-env connectors find <name>` to learn whether a connector is connected, restricted, available (with a setup link for the human) or missing before it asks for a credential ([changelog][sprites-find]). Connectors added in December include Google apps for a single user's account ([changelog][sprites-google]) and Statsig ([changelog][sprites-xmas]) (read 2026-12-27). The Link connector lets an agent pay with a card the human approves in Link (described in [agentic-payments-landscape.md § Example: Fly.io credit top-up](../../non-cc/protocols/agentic-payments-landscape.md#example-flyio-credit-top-up-mpp-over-402-approved-in-link)); for it the gateway forwards only the routes for requesting and collecting a payment ([changelog][sprites-link]).
 
 **AI agent integration**: `/.sprite/llm.txt` teaches Claude how Sprites works
 (port opening, checkpoints). Pre-installed skills for self-management
 ([source][sprites]).
 
-**Limitations**: CPU-only (GPUs require Fly Machines with Docker); single VM
-size option; 100GB max storage; fly.io infrastructure only
-([source][sprites-medium]).
+**Limitations**: CPU-only (GPUs require Fly Machines with Docker); fly.io infrastructure only
+([source][sprites-medium]). The single VM size described there predates Sprites 2.0, whose docs list a
+default of 8 CPUs, 8 GB and 100 GB of disk and a maximum of 16 vCPUs and 32 GB. At launch Sprites 2.0
+runs only in Virginia (iad) and is not yet covered by Fly's SOC 2 report or EU data processing terms, and
+a Sprite above 16 GB can stop but cannot suspend its memory ([docs][sprites2-docs]; read 2026-12-27).
 
 **When to use**: Long-running agent sessions that need warm environments between
 runs (node_modules, databases, tool configs). The checkpoint/restore model avoids
@@ -303,6 +322,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [E2B docs][e2b-docs]
 - [E2B GitHub][e2b-gh]
 - [Sprites.dev][sprites]
+- [Sprites 2.0 GA (changelog)][sprites2-ga]
+- [Sprites 2.0 docs][sprites2-docs]
 - [Simon Willison on Sprites][sprites-simon]
 - [Sprites deep dive (Medium)][sprites-medium]
 - [Daytona][daytona]
@@ -328,6 +349,13 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [sprites-free]: https://fly.io/changelog/introducing-the-free-plan/
 [sprites-eco]: https://fly.io/sprites/ecosystem/
 [sprites-link]: https://fly.io/changelog/link-agent-wallet/
+[sprites2-ga]: https://fly.io/changelog/sprites-2-0-is-generally-available/
+[sprites2-blog]: https://fly.io/blog/sprites-2/
+[sprites2-docs]: https://docs.fly.io/sprites/sprites-2/overview
+[sprites-find]: https://fly.io/changelog/your-agents-can-now-find-connectors-more-easily/
+[sprites-google]: https://fly.io/changelog/use-your-google-apps-from-sprites-plus-10-other-connectors/
+[sprites-xmas]: https://fly.io/changelog/all-i-want-is-connectors-for-christmas/
+[fly-team]: https://fly.io/changelog/new-team-plan-and-pay-as-you-go-is-now-developer/
 [sprites-simon]: https://simonwillison.net/2026/Jan/9/sprites-dev/
 [sprites-medium]: https://lewoudar.medium.com/lets-talk-about-fly-io-sprites-aka-stateful-sandboxes-509796942fdd
 [daytona]: https://www.daytona.io
