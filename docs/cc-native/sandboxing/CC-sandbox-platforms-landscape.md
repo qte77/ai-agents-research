@@ -70,13 +70,15 @@ Open-sourced March 2026 under Apache 2.0. ~17.9k GitHub stars (checked 2026-11-2
 4. **Sandbox Instances** — FastAPI lifecycle server + Go execution daemon (`execd`)
    with Jupyter kernels for stateful code execution
 
-**Security model** — pluggable container runtimes
-([source][opensandbox-marktechpost]):
+**Security model** — `runc` containers by default, with stronger OCI runtimes as an option on Docker
+and Kubernetes (read 2026-12-27, [secure-container guide][opensandbox-secure]):
 
-- **gVisor** — intercepts syscalls at kernel boundary (stronger than containers,
+- **gVisor** (`runsc`) — intercepts syscalls at kernel boundary (stronger than containers,
   lighter than VMs)
-- **Kata Containers** — lightweight VMs for hardware-level isolation
-- **Firecracker** — microVM hypervisor (same as E2B/Sprites)
+- **Kata Containers** — lightweight VMs for hardware-level isolation, on QEMU, Cloud Hypervisor or
+  Firecracker
+- **Fast Sandbox** — a separate Kubernetes backend with native Firecracker microVMs (same hypervisor as
+  E2B/Sprites)
 
 **Documented integrations**: Claude Code, Gemini CLI, OpenAI Codex, LangGraph,
 Google ADK, Playwright, VNC desktop environments ([source][opensandbox-gh]).
@@ -320,7 +322,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 - [Blaxel pricing][blaxel-pricing]
 - [sandstorm, formerly forkd (GitHub)][forkd]
 - [OpenSandbox GitHub][opensandbox-gh]
-- [OpenSandbox announcement (MarkTechPost)][opensandbox-marktechpost]
+- OpenSandbox announcement (MarkTechPost): `https://www.marktechpost.com/2026/03/03/alibaba-releases-opensandbox-to-provide-software-developers-with-a-unified-secure-and-scalable-api-for-autonomous-ai-agent-execution/` (live address, not linked because it returns
+  HTTP 526 on 2026-12-27) · [archived copy of 2026-03-09][opensandbox-marktechpost]; release and
+  Apache 2.0 license only
+- [OpenSandbox secure-container guide][opensandbox-secure]
 - [E2B][e2b]
 - [E2B docs][e2b-docs]
 - [E2B GitHub][e2b-gh]
@@ -343,7 +348,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [blaxel-docs]: https://docs.blaxel.ai/Overview
 [forkd]: https://github.com/deeplethe/sandstorm/tree/v0.5.3
 [opensandbox-gh]: https://github.com/opensandbox-group/OpenSandbox
-[opensandbox-marktechpost]: https://www.marktechpost.com/2026/03/03/alibaba-releases-opensandbox-to-provide-software-developers-with-a-unified-secure-and-scalable-api-for-autonomous-ai-agent-execution/
+[opensandbox-marktechpost]: https://web.archive.org/web/20260309103919/https://www.marktechpost.com/2026/03/03/alibaba-releases-opensandbox-to-provide-software-developers-with-a-unified-secure-and-scalable-api-for-autonomous-ai-agent-execution/
+[opensandbox-secure]: https://github.com/opensandbox-group/OpenSandbox/blob/main/docs/guides/secure-container.md
 [e2b]: https://e2b.dev
 [e2b-docs]: https://docs.e2b.dev/docs/sandbox
 [e2b-gh]: https://github.com/e2b-dev/E2B
