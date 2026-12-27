@@ -336,7 +336,14 @@ pattern; both are early, with about 70 stars each:
 
 The same app-API route appears in [CLI-Anything][cli-anything] (a generated CLI per app, Blender via
 `bpy`). For evaluation, [IFC-MCQ][ifc-mcq] (arXiv, submitted 2026-10-21) generates multiple-choice
-benchmarks from IFC files and tests two agent set-ups using tool- and code-based retrieval. Our
+benchmarks from IFC files and tests two agent set-ups using tool- and code-based retrieval. On the same
+890 items, the fixed-tool agent beat the code-writing agent for four of five models (gemma-3-27b-it
+84.2% against 65.1%, qwen3.6-27b 98.7% against 95.7%); deepseek-v4-flash was the exception (95.8% tool,
+97.5% code). With no IFC file at all, models still answered 37.0% to 49.7% of those items from the
+question and options alone, so scores should be read against that floor. The authors note that
+generation and verification share IfcOpenShell and that the 17 tools were designed around the question
+taxonomy; the code is unreleased, due on PyPI under Apache 2.0 "upon acceptance" (paper, read
+2026-12-27). Our
 reading: an app bridge gives exact, scriptable control without coordinate errors, but its main tool is
 code execution in the user's live session, so the [Safety](#safety) guidance applies at least as
 strongly as for screen agents. Vendor BIM servers (Archicad, Allplan, Vectorworks) are in [Business API integrations][cc-biz-eng]; the BIM tools and benchmarks in depth are in agentic-cax-gauge's [BIM landscape][cax-bim].
@@ -402,7 +409,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [MCP for Blender][blender-mcp] | Socket add-on, nine tools, code-execution and socket warnings, telemetry defaults (README; GitHub API 2026-11-24) |
 | [Bonsai docs][bonsai-docs] · [IfcOpenShell][ifcopenshell] | Bonsai Studio as the IFC authoring add-on; licences from the `COPYING` files; release `bonsai-0.9.0` (GitHub API 2026-11-24) |
 | [Bonsai_mcp][bonsai-mcp] · [ifc-bonsai-mcp][ifc-bonsai-mcp] | Community IFC MCP bridges (READMEs; GitHub API 2026-11-24) |
-| [IFC-MCQ][ifc-mcq] | Multiple-choice benchmarks generated from IFC files for LLM agents (abstract, read 2026-11-24) |
+| [IFC-MCQ][ifc-mcq] | Multiple-choice benchmarks generated from IFC files for LLM agents (abstract, read 2026-11-24); tool-vs-code and no-file results, stated limits, code status (PDF, read 2026-12-27) |
 | [agentic-cax-gauge BIM landscape][cax-bim] | BIM tools and benchmarks in the estate's CAx verification project (read 2026-12-27) |
 | [OpenAI computer use guide][openai-cu] | Loop, safety guidance |
 | [Gemini computer use][gemini-cu] | Actions, safety decisions |
