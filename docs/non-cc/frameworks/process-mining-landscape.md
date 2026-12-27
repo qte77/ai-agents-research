@@ -23,16 +23,16 @@ Agent access means a Model Context Protocol (MCP) server, an agent skill or an a
 | SAP Signavio | [MCP Server][signavio-oct]: the beta focuses on read-only access to the Process Manager modelling repository (models, dictionary, relationships) | Beta in Lab Space |
 | SAP Signavio | [Agent-led process mining exposed via MCP, and a Process Data Modeling Agent][signavio-oct] | Beta program; agent in beta |
 | ServiceNow | [Process Intelligence MCP Server][sn-brazil] for querying results from assistants such as Claude or ChatGPT | Announced; general availability targeted for November 2026, shipment not confirmed |
-| UiPath | [`uipath-process-mining` skill][uipath-sep] for coding agents: event log to published process app, with variant, rework and bottleneck analysis ([skills repository][uipath-skills], Apache-2.0) | [Public preview][uipath-guide] since 2026-09-16 |
+| UiPath | [`uipath-process-mining` skill][uipath-sep] for coding agents: event log to published process app, with variant, rework and bottleneck analysis ([skills repository][uipath-skills], Apache-2.0) | [Public preview][uipath-sep] since 2026-09-16 |
 | IBM | [IBM Process Mining MCP server][ibm-mcp], listed with access to processes and Data Analyst features | Documented |
-| ARIS | [ARIS Process Context for Enterprise AI][aris]: processes, roles, systems, rules, risks and controls over MCP; adds object-centric process mining | Announced 2026-10-20 as available from 2026-10-26 (wire-release mirror) |
+| ARIS | [ARIS Process Context for Enterprise AI][aris]: processes, roles, systems, rules, risks and controls over MCP; includes object-centric process mining | Announced 2026-10-20 as available from 2026-10-26 (wire-release mirror) |
 | Salesforce (Apromore) | Salesforce [completed its acquisition of Apromore][sf-apromore] on 2025-11-03. The [Apromore site][apromore] lists task mining, a copilot and agentic automation | Agent protocol access not determined |
 
 Microsoft: see [Process mining and its MCP server][ms-pm].
 
 ## Open source
 
-Stars and last push from the GitHub API, licenses from each repository's license file, read 2026-12-27.
+Stars and last push from the GitHub API, licenses from each repository's license file (read 2026-12-27).
 
 | Project | What it is | License | Stars | Last push |
 |---|---|---|---|---|
@@ -75,10 +75,10 @@ An agent run leaves a trace of model calls, tool calls and handoffs. Treating it
 
 | Vendor | What the source says | Stage |
 |---|---|---|
-| ServiceNow | Its [product page][sn-product] says it mines system audit and AI agent execution logs; a [release post][sn-aus] covers looping, slow agents, handoffs and drift | Shipped: the post says available since Zurich Patch 5 |
-| SAP | [Agent mining][sap-sapphire] in SAP AI Agent Hub, measuring path completion, conformance and activity coverage. A [reference architecture][sap-arch] describes OpenTelemetry traces turned into an event log | Announced with general availability planned for Q3 2026. The [product page][signavio-agents] and [Q3 highlights][sap-q3] use the present tense, but none of these pages states that it is generally available |
+| ServiceNow | Its [product page][sn-product] says it mines system audit and AI agent execution logs; a [release post][sn-aus] covers looping, slow agents, handoffs and drift | Stated as available: since Zurich Patch 5, per the post |
+| SAP | [Agent mining][sap-sapphire] in SAP AI Agent Hub, measuring path completion, conformance and activity coverage. A [reference architecture][sap-arch] describes OpenTelemetry traces turned into an event log, as the planned model for next-generation agents, which it says is not yet generally available | Announced with general availability planned for Q3 2026. The [product page][signavio-agents] and [Q3 highlights][sap-q3] use the present tense, but none of these pages states that it is generally available |
 | Celonis | [Agent Mining with Microsoft Agent 365 reasoning traces][celonis-a365] | Integration opened in private preview on 2026-05-01; current stage not checked |
-| Celonis (partner) | [Celonis Agent Miner by Bloomfilter][bloomfilter], for AI agents in software development | Launch announced by the partner, 2025-11-04 |
+| Celonis (partner) | [Celonis Agent Miner by Bloomfilter][bloomfilter], across business processes, including software development | Launch announced by the partner, 2025-11-04 |
 
 **Research and open source:**
 
