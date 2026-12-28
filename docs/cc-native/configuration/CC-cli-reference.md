@@ -2,7 +2,7 @@
 title: CC CLI Reference
 purpose: Single canonical reference for all claude CLI flags, subcommands, and constraints. Other docs cross-ref here for flag definitions.
 created: 2026-04-13
-updated: 2026-12-19
+updated: 2026-12-28
 status: adopt
 ---
 
@@ -25,6 +25,10 @@ For env vars see [CC-env-vars-reference.md](CC-env-vars-reference.md). For tools
 | `claude auth status` | Auth status as JSON. `--text` for human-readable | [cli-ref][cli-ref] |
 | `claude agents` | Open agent view to monitor and dispatch background sessions (the CLI reference row no longer says research preview; checked 2026-11-26); `--cwd <path>` filters by directory, `--json` prints active sessions (`--json --all` includes completed ones); `--permission-mode`, `--model`, `--effort`, `--agent` set defaults for dispatched sessions | [cli-ref][cli-ref] |
 | `claude respawn <id>` | Restart a background session, running or stopped, for example to move it to an updated Claude Code binary. It resumes the saved conversation if there is one; if transcript cleanup removed it, the session's original prompt runs again. `--all` restarts the running sessions (read 2026-12-18) | [agent-view][agent-view] |
+| `claude attach <id\|name>` | Open a background session in this terminal; the id is the short id that `claude --bg` prints and `claude agents` lists (`claude --help`, 2.1.358). Part of a running session's name works in place of the id from v2.1.290 (read 2026-12-28) | [cli-ref][cli-ref] |
+| `claude logs <id\|name>` | Print a background session's recent output; part of the session name works from v2.1.290 (read 2026-12-28) | [cli-ref][cli-ref] |
+| `claude stop <id>` | Stop a background session. Alias: `claude kill`. The conversation is kept: `claude attach <id>` opens it again, and `claude --resume` works once it is stopped (`claude --help`, 2.1.358; read 2026-12-28) | [cli-ref][cli-ref] |
+| `claude rm <id>` | If it is safe, removes a background session from the list and deletes its worktree; otherwise Claude Code refuses. Works on sessions that have already exited (`claude --help`, 2.1.358). The transcript stays on this machine, reachable through `claude --resume` (read 2026-12-28) | [cli-ref][cli-ref] |
 | `claude auto-mode defaults` | Print built-in auto-mode classifier rules as JSON | [auto-mode][auto-mode] |
 | `claude auto-mode config` | Show effective auto-mode config with settings applied | [auto-mode][auto-mode] |
 | `claude mcp` | Configure Model Context Protocol (MCP) servers | [mcp][mcp] |
@@ -45,6 +49,7 @@ For env vars see [CC-env-vars-reference.md](CC-env-vars-reference.md). For tools
 | `-r`, `--resume` | Resume session by ID or name, or show picker | — | [cli-ref][cli-ref] |
 | `--fork-session` | Create new session ID when resuming | With `--resume` or `--continue` | [cli-ref][cli-ref] |
 | `--allow-account-switch` | Let `claude -p` continue a session started with another claude.ai account or an API key | With `-p` and `--resume` or `--continue`; v2.1.341 or later | [cli-ref][cli-ref] |
+| `--bg`, `--background` | Start the session as a background agent and return at once; prints the session id and management commands; `attach`, `logs`, `stop` and `rm` take that id. With `--resume <session-id>`, continues that session in the background under the same id, or starts a copy and says so when the session is already running (`claude --help`, 2.1.358). With `--exec`, runs a shell command as a background job instead; with `--agent`, runs that subagent | Not with `-p`/`--print` (an error, see [CC-error-messages-reference.md](../sessions/CC-error-messages-reference.md)); read 2026-12-28 | [cli-ref][cli-ref] |
 | `-n`, `--name` | Set display name (shown in `/resume`, terminal title) | — | [cli-ref][cli-ref] |
 | `--from-pr` | Resume sessions linked to a GitHub PR by number or URL | — | [cli-ref][cli-ref] |
 | `--session-id` | Use a specific UUID for the session | Must be valid UUID | [cli-ref][cli-ref] |
