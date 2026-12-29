@@ -3,7 +3,7 @@ title: CC Models Reference
 source: https://platform.claude.com/docs/en/about-claude/models/overview
 purpose: Descriptive reference for Claude Code's primary agentic model, the 5.x lifecycle and the per-model pricing table; the model facts behind CC-model-provider-configuration.md, which owns provider facts.
 created: 2026-06-14
-updated: 2026-12-24
+updated: 2026-12-29
 status: reference
 ---
 
@@ -51,7 +51,7 @@ Documented on the per-model overview pages, the Fable 5.2 migration guide and th
 - **300K batch output** needs the `output-300k-2026-03-24` beta header on the Message Batches API; the Opus 5.5, Sonnet 5.5 and Haiku 5.5 pages state it. The Opus 5.6 and Sonnet 5.6 pages do not mention it (read 2026-12-24).
 - **Cache minimum**: 512 tokens on Opus 5.5 and Sonnet 5.5 (their pages), and on Fable 5.2, Mythos 5.2, Opus 5.6 and Sonnet 5.6 per the [caching docs][caching-docs] (5.6 read 2026-12-24) (see [CC-prompt-caching-behavior.md](../context-memory/CC-prompt-caching-behavior.md#minimum-cacheable-prefix)).
 - **Fable 5.2 pricing re-read**: the overview page matches the [pricing table below](#model-pricing-current-lineup). Batch is $4 / $20 and fast mode (up to 2.5x token generation speed, per the announcement) is $16 / $80 per MTok (what's-new page, 2026-11-23). Opus 5.5 and Sonnet 5.5 rows also match their pages.
-- **Data retention**: Fable 5.2 and Mythos 5.2 require 30-day retention and are not available under zero data retention unless Anthropic expressly authorizes it; on the Claude API a request from an org or workspace without 30-day retention returns a 400. Priority Tier is not supported on either. Opus 5.6 also "requires 30-day data retention unless your organization is eligible to use it with zero data retention", and on the Claude API a request that doesn't meet this returns a 400 ([Opus 5.6 page][opus56-overview], read 2026-12-24); the Sonnet 5.6 page states no such requirement.
+- **Data retention**: Fable 5.2 and Mythos 5.2 require 30-day retention and are not available under zero data retention unless Anthropic expressly authorizes it; on the Claude API a request from an org or workspace without 30-day retention returns a 400. Priority Tier is not supported on either. Opus 5.6 also "requires 30-day data retention unless your organization is eligible to use it with zero data retention", and on the Claude API a request that doesn't meet this returns a 400 ([Opus 5.6 page][opus56-overview], read 2026-12-24); the Sonnet 5.6 page states no such requirement. The [changelog entry][cl-opus56-retention] (2026-12-21, updated 2026-12-22, read 2026-12-29) adds that nothing changes on Free, Pro, Max and Ultra, Claude Code included; enterprise customers can use Opus 5.6 with zero data retention on the Claude Platform or through cloud partners; self-serve Platform customers' data is kept 30 days and then deleted, except in limited cases; and Enterprise Frontier Safeguards (EFS), where the customer encrypts and stores its own data, is recommended but not required.
 - **Rate limits**: Fable 5.2 has its own limit, separate from the one Fable 5.1 and Fable 5 share; Mythos 5.2 shares one combined limit with Mythos 5.1 and Mythos 5.
 
 **Breaking changes from Fable 5.1 (documented, migration guide).** Four can break code:
@@ -71,6 +71,10 @@ Settings unchanged from Fable 5.1 per the guide: thinking cannot be disabled (`d
 - **Claude apps:** "both models are available on all paid plans and surfaces, and free users have access to Sonnet 5.6 by default" ([announcement][opus56-intro], read 2026-12-24). The [Opus page][opus-page] lists Opus 5.6 for Pro, Max, Ultra and Team, and for Enterprise where the organization has turned it on.
 - **Fast mode:** Opus 5.6 fast mode costs $8 / $40 per MTok; the [pricing page][models-pricing] scopes that price to Claude Models on Google Cloud (Anthropic managed). The Opus page says it is available on Claude Models on Google Cloud (Anthropic managed and Google managed) and "coming soon to the Claude Platform" (read 2026-12-24). CC 2.1.354 adds Opus 5.6 fast mode on Google Cloud's Agent Platform (Vertex) and keeps new fast-mode sessions in the terminal and VS Code on Opus 5.5 where Opus 5.6 can't run fast. [CC-fast-mode-analysis.md](CC-fast-mode-analysis.md) does not cover 5.6 yet.
 - **Safeguards:** they cover biology, cybersecurity, LLM pretraining research and cryptography; "in most cases, the safeguards will redirect certain requests to an earlier model", and Anthropic held back the general release of Opus 5.6 to strengthen some of them ([announcement][opus56-intro]). The announcement names the targets: biology requests blocked on Opus 5.6 go to Opus 5 and on Sonnet 5.6 to Sonnet 5.5; cryptography queries go to Opus 5.5 and Sonnet 5.5. The [Opus][opus-page] and [Sonnet][sonnet-page] product pages say a flagged request may fall back to "a previous Opus model" or "a previous Sonnet model".
+- **API changes (Claude changelog, 2026-12-21, read 2026-12-29):**
+  - **Structured Outputs v2 (breaking, Opus 5.6 and Sonnet 5.6):** JSON outputs and strict tool use no longer guarantee a schema match. A response that cannot match ends with the stop reason `schema_enforcement_failed`; on Amazon Bedrock the request returns a 400 instead "for now", so code has to handle both ([changelog][cl-so-v2]). The [troubleshooting page][so-troubleshoot] adds that this stop comes back as HTTP 200 and is billed, that the content can be empty or cut short, and that JSON should be parsed only when `stop_reason` is `end_turn`; otherwise discard the response, don't run its tool calls, and resend. The SDK `parse()` helpers raise at this stop reason and don't retry.
+  - **Thinking summaries no longer stream on 5.6:** each summary arrives when its thinking block finishes, while the response text still streams; for progress displays the entry points to a streamed token count (beta). Earlier models are unchanged ([changelog][cl-thinking-summaries]).
+  - **Sonnet 5.6 thinking is always on (breaking from Sonnet 5.5):** `thinking.type: "between_tools"` returns a 400; use `adaptive` and lower `output_config.effort` to cut thinking, which is billed as output tokens ([changelog][cl-sonnet56-thinking]).
 - **Benchmarks:** the announcement compares both models with Opus 5.5 and Sonnet 5.5 across effort levels; these are vendor claims, not reproduced here.
 
 ## Model Pricing (current lineup)
@@ -121,6 +125,7 @@ Moved 2026-11-23: provider facts (endpoints, auth, free tiers, which models each
 - [Anthropic — Claude Fable 5.2 overview][fable52-overview], [Opus 5.5 overview][opus55-overview], [Sonnet 5.5 overview][sonnet55-overview], [Haiku 5.5 overview][haiku55-overview] (read 2026-12-11), [Fable 5.2 migration guide][fable52-migration] and [Model deprecations][deprecations] (read 2026-11-23)
 - [Anthropic — Pricing][models-pricing]
 - [Anthropic — Introducing Claude Opus 5.6 and Sonnet 5.6][opus56-intro], [Claude Opus page][opus-page], [Claude Sonnet page][sonnet-page], [Opus 5.6 overview][opus56-overview] and [Sonnet 5.6 overview][sonnet56-overview] (read 2026-12-24)
+- Claude changelog entries for 5.6 (2026-12-21): [Structured Outputs v2][cl-so-v2], [thinking summaries][cl-thinking-summaries], [Sonnet 5.6 thinking always on][cl-sonnet56-thinking], [Opus 5.6 data retention][cl-opus56-retention]; [structured outputs troubleshooting][so-troubleshoot] (all read 2026-12-29)
 - [Claude Code CHANGELOG.md][changelog] — `v2.1.321` adds `claude-fable-5-2` as the default Fable model
 - [Anthropic — Measuring model capabilities for pacing the frontier (Kaplan, 2026-12-04)][kaplan-loss]; [OpenAI — Introducing GPT-6.3 Astra][astra] (vendor-reported benchmark table, read 2026-12-14)
 - [Anthropic PBC — Form S-1/A (SEC EDGAR, filed 2026-11-10)][s1a] — multi-chip compute approach, fungible compute pool
@@ -147,3 +152,8 @@ Moved 2026-11-23: provider facts (endpoints, auth, free tiers, which models each
 [amd-release]: https://newsroom.amd.com/news/amd-anthropic-strategic-partnership/
 [kaplan-loss]: https://www.anthropic.com/research/measuring-capabilities-pacing-frontier
 [astra]: https://openai.com/index/introducing-gpt-6-3-astra/
+[cl-so-v2]: https://claude.com/changelog/structured-outputs-v2
+[cl-thinking-summaries]: https://claude.com/changelog/thinking-summaries-no-longer-stream
+[cl-sonnet56-thinking]: https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on
+[cl-opus56-retention]: https://claude.com/changelog/claude-opus-5-6-data-retention
+[so-troubleshoot]: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting

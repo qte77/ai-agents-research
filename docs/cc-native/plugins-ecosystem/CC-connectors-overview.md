@@ -2,7 +2,7 @@
 title: Claude Connectors — MCP-Based Integrations
 purpose: Analysis of Claude's connector ecosystem, capabilities, limitations, and platform availability.
 created: 2026-03-19
-updated: 2026-12-12
+updated: 2026-12-29
 status: assess
 ---
 
@@ -46,6 +46,8 @@ CC version requirements: >=2.1.46 (MCP bridge), >=2.1.63 (opt-out env var), 2.1.
 
 ### File transfers through connectors (beta, read 2026-12-11)
 
+**Now generally available:** the [changelog entry][files-ga-log] (2026-12-18, read 2026-12-29) marks file transfers GA on the web, Claude Desktop, iOS, Android and Claude Code, except Claude Code on the web. It is on for Pro, Max and Ultra; Free works in chats only and is still rolling out; Team and Enterprise stay off until an owner turns it on. The Help Center details below were read before that entry: they still say beta and list Claude Code on the web.
+
 Claude can send a file to a connected app and save a file that the app offers. The Help Center
 article marks the feature as beta ([file transfers][file-transfers]):
 
@@ -75,6 +77,10 @@ article marks the feature as beta ([file transfers][file-transfers]):
 - **Data path:** files pass through Anthropic's servers, which keep a temporary encrypted copy of
   sent files, plus a temporary copy of some images and videos for safety scanning that is typically
   deleted within two weeks. The article warns that a file from an app can contain text written to mislead Claude.
+
+### Remote MCP tool images on the Messages API (beta)
+
+This is the API's MCP connector, not a claude.ai connector. Since a [changelog entry][mcp-images-log] dated 2026-12-18, an image that a remote MCP server's tool returns reaches Claude as an image instead of a text line. It needs the beta header `mcp-client-2026-11-21`, sent as the only MCP beta header; the [MCP connector page][mcp-connector-api] says combining it with another `mcp-client` header returns a 400, and that images are left out when the tool errors, on Mythos Preview and Claude 4.7 or earlier, and on Microsoft Foundry on Azure. Some code examples on that page still send the older `mcp-client-2025-11-20` header (both read 2026-12-29).
 
 ### Artifacts installed as desktop apps (beta)
 
@@ -253,3 +259,6 @@ the page doesn't say how far the code goes beyond one chatbot.
 [artifact-app-help]: https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app
 [cc-changelog]: https://code.claude.com/docs/en/changelog
 [cc-mcp-docs]: https://code.claude.com/docs/en/mcp
+[files-ga-log]: https://claude.com/changelog/files-now-work-with-connectors
+[mcp-images-log]: https://claude.com/changelog/mcp-tool-images-on-the-messages-api
+[mcp-connector-api]: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector
