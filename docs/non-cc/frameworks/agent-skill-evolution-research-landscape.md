@@ -343,7 +343,8 @@ the two entries below are additions from this batch.
 **Paper**: [arXiv:2612.41368][rsigalaxy] — "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents"
 (Li, Liu, Jiang et al., 11 authors, KlingAI Research; v1 2026-12-24; CC BY 4.0; read 2026-12-29). Paper only: no
 code link in the abstract page or HTML version, the [project page][rsigalaxy-site] shows no code link (its arXiv and
-Hugging Face buttons read "coming soon"), and a GitHub repository search found only the page's own repo. The Hugging
+Hugging Face buttons are disabled, with "link coming soon" tooltips), and a GitHub repository search found no
+code repo, only the project page's own repo and unrelated ones. The Hugging
 Face papers page was not checked (all read 2026-12-29).
 
 Three stages of recursive self-improvement (RSI): evolve five harness modules (prompt, plan, tool, memory, compact)
