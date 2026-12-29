@@ -949,7 +949,7 @@ an expected value still has to come from the brief.
 [neuralantolin]: https://www.neuralconcept.com/industry-stories/antolin-neural-concept-automotive-interior
 [avevaai]: https://www.aveva.com/en/solutions/digital-transformation/artificial-intelligence/industrial-ai-for-engineering/
 [hexagonmentor]: https://hexagon.com/company/newsroom/press-releases/2025/hexagon-unveils-autonomous-metrology-suite-to-deliver-manufacturing-quality-at-speed
-[hexagoncadence]: https://hexagon.com/company/divisions/manufacturing-intelligence/msc-software
+[hexagoncadence]: https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2025/cadence-to-acquire-hexagons-design--engineering-business.html
 [cadencehexagon]: https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-completes-acquisition-of-hexagons-design-and-engineering.html
 [cadence10q]: https://www.sec.gov/Archives/edgar/data/0000813672/000081367226000121/cdns-20260930.htm
 [molitorwp]: https://www.isst.fraunhofer.de/content/dam/isst/publikationen/whitepaper/AI-in-New-Product_Development_Whitepaper.pdf
