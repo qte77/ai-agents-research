@@ -26,6 +26,11 @@ buyer's guide.
 | Course or completion certificate | Earned by finishing a course and passing its assessment; not a supervised exam | CompTIA AI Agent Essentials, OpenAI Academy, Hugging Face Agents Course |
 | Partner-only credential | A proctored exam open only to members of a vendor's partner programme | Claude Certified Architect and siblings |
 
+Vendor catalogues add two kinds outside these tables: lab-assessed credentials, earned by solving tasks in a live
+environment (Microsoft Applied Skills, AWS microcredentials; Google's Professional Agentic Architect adds a lab
+part to its exam), and free course badges (Databricks). Both are listed
+under [Vendor credential catalogs](#vendor-credential-catalogs).
+
 For the broader security-certification chart see Paul Jerimy's [Security Certification Roadmap][jerimy-site]
 (repo [PaulJerimy/SecCertRoadmapHTML][jerimy-repo], licence CC BY-SA 4.0 per its LICENSE.txt, last push
 2024-08-20, read 2026-11-29); its page lists 481 certifications as of July 2024, none AI-specific (the
@@ -71,6 +76,7 @@ Its [page][jerimy-it-page] states no licence, so it is linked, not copied (read 
 | Databricks Generative AI Engineer Associate | Proctored; available | RAG and LLM chains; the page text has no agent mention | Design 14%; Data preparation 14%; Application development 30%; Assembling and deploying 22%; Governance 8%; Evaluation and monitoring 12% |
 | AWS Certified AI Business Strategist (AIB-C01) | Beta exam (read 2026-12-08): Pearson VUE test centre or online; 85 questions; $50 during the beta, $100 after; pass mark 700 of 1,000; an Early Adopter badge for passing by 2027-02-15. Duration conflicts: 170 minutes on the [certification page][aws-aibs], 130 minutes in the [exam guide][aws-aibs-guide]. Validity not stated | For business roles (product, programme, sales, consulting, analysts); no coding needed, and the page says the exam "does not assess AWS services knowledge". The guide names Amazon Bedrock Guardrails and Knowledge Bases but no agent topic (its domain sub-pages were not read) | AI fundamentals and literacy 24%; AI strategy and business value 28%; AI governance and responsible AI 24%; business readiness and transformation 24% |
 | Google Cloud Generative AI Leader | Proctored exam, available (read 2026-12-08): online or test centre; 50-60 questions, 90 minutes, $99, valid 3 years; no prerequisites | For any role, "with or without hands-on technical experience". Its [exam guide][gcp-gail-guide] lists agents as a layer of the gen AI landscape and asks candidates to "Define the purpose and types of tooling for gen AI agents", including how agents use tools (extensions, functions, data stores, plugins); no MCP, multi-agent or guardrail topic | Fundamentals of gen AI ~30%; Google Cloud's gen AI offerings ~35%; techniques to improve model output ~20%; business strategies ~15% |
+| Google Cloud Professional Agentic Architect | Two parts (read 2026-12-29): a proctored multiple-choice exam, online or onsite (50-60 questions, 2 hours, $200, English and Japanese), then, after a pass, hands-on labs in Google Skills; valid 1 year; no prerequisites; 3+ years building and running cloud solutions, including 1+ years building agentic solutions on Google Cloud, recommended ([exam page][gcp-paa]). Google's [renewal table][gcp-renew] renews it by the standard exam only (adds 1 year); renewal by continuing education is "Not Yet Available" | For practitioners who design and run autonomous agentic workflows in Google Cloud | Not read (exam guide unread) |
 | Salesforce Certified Agentforce Specialist | Exam; the credential page states no format, date or price, and the exam listing it links (code AI-201 in its address) renders only with JavaScript and was not read (read 2026-12-08) | For people "responsible for managing and optimizing Agentforce", Salesforce's agent platform, with "deep understanding of both Salesforce platform configuration and Agentforce capabilities" | None read |
 | Anthropic Claude Certified Architect: Foundations (CCAR-F) | Partner-only proctored exam; available to partners from 2026-03-12. Delivered by [Pearson VUE][pearson-anthropic] at a test centre or online (OnVUE); $125 on Anthropic's [partner certifications page][anthropic-partner-certs] (read 2026-12-21) | Aimed at solution architects who design and build agent systems with Claude | None published |
 | Anthropic Developer: Foundations (CCDV-F), Associate: Foundations (CCAO-F), Architect: Professional (CCAR-P) | Partner-only proctored; marked "New" in the 2026-07-23 article. Pearson VUE delivery; $125, $99 and $175. The Associate exam "Does not count toward Claude Partner Network tier eligibility"; [Pearson VUE][pearson-anthropic] says the Developer and Architect exams count toward it (both read 2026-12-21) | Developer track includes the Claude API, tool use and agent development; Professional covers integration architecture, governance and evaluation | None published |
@@ -83,6 +89,23 @@ Its [page][jerimy-it-page] states no licence, so it is linked, not copied (read 
 Anthropic also publishes two partner directories on claude.com (read 2026-12-24): the [service partners][claude-svc-partners] marketplace ("Bring in certified experts to roll Claude out across your entire organization.") lists 437 partners, and [Powered by Claude][claude-powered], "A curated list of businesses that use Claude", lists 66 partners.
 
 [Claude Frontier Academy][claude-frontier] is a separate programme from Claude Academy, which its page lists under other ways to learn as "Open to everyone". It is nomination only. Its first programme, the Frontier Deployed Engineer (FDE) Residency, is in early access: a 4-day intensive (badge: Claude Resident Engineer), then 12 weeks leading a deployment and a final practical for the Claude Frontier Deployed Engineer badge. "Anthropic expects to award the first in early 2027". The page states an aim of 10,000 such engineers by the end of 2027 and a $100M initial investment (read 2026-12-29).
+
+## Vendor credential catalogs
+
+Where each vendor lists its current credentials, so a reader can check status without this doc. Lists change
+often; follow the link rather than trusting a count here (all read 2026-12-29).
+
+| Vendor | Where to browse | What it lists | Filter in the address | Validity |
+|---|---|---|---|---|
+| Microsoft | [Credentials browser][ms-browse] | Certifications, exams and Applied Skills; Applied Skills are awarded on performance in a lab ([FAQ][ms-as-faq]) | Yes: credential type and subject. [AI certifications and Applied Skills][ms-browse-ai] gave 26 results, including the retired Applied Skill "Create an AI agent" ([page][ms-as-agent]) | Applied Skills and fundamentals certifications do not expire; role-based and specialty certifications are valid one year and renewed before they expire ([policy][ms-expiry]) |
+| AWS | [Certification][aws-certs], [microcredentials][aws-mc] | Certifications from Foundational (including AI Practitioner) to Professional and Specialty; microcredentials assessed in a live AWS environment. Two agentic ones were added on 2026-09-29, AWS Securing Agent Identities Demonstrated and AWS Databases for Agentic AI Demonstrated, free on Skill Builder, beside AWS Agentic AI Demonstrated ([blog][aws-mc-blog]) | None seen | 3 years on the [ML Engineer page][aws-mla]; microcredential validity not found on the pages read (the microcredentials catalogue did not render without sign-in) |
+| Google Cloud | [Certification][gcp-certs] | Certifications, including Professional Agentic Architect (row above) | None seen | 1, 2 or 3 years by certification ([renewal table][gcp-renew]) |
+| NVIDIA | [Certification][nv-certs] | Associate and professional exams, including NCP-AAI (row above) | None seen | 2 years, then the exam is retaken |
+| Databricks | [Certification][db-certs] | Proctored exams and a free Databricks Fundamentals badge | None seen | 2 years; recertify by passing the current exam version |
+| Snowflake | [Certifications][snow-certs] | SnowPro exams, including the Specialty series (Gen AI, AI Governance & Security, and Native Apps, retiring 2027-01-31) | None seen | 2 years ([policies][snow-pol]) |
+| Oracle | [Certification guidelines][ora-guide] | Policy page; the catalogue was not read | Not checked | OCI certifications 24 months, Oracle Cloud Applications certifications 18 months |
+| IBM | [watsonx Generative AI Engineer - Associate][ibm-wx] | The credential page exists; its exam details did not render | Not checked | Not found |
+| OVHcloud | [Certifications][ovh-certs] | E-learning certification courses at Associate level; two are on AI: "AI Solutions: Learn, train, launch" and "AI Endpoints: Plug, play, create" | None seen | Not stated on the page read |
 
 ## Practice-test vendors
 
@@ -99,7 +122,7 @@ exams the AI tests map to:
 | Claude (4) | CCAO-F, CCDV-F, CCAR-F, CCAR-P | Partner-only exams, rows above. No practice test for CCDV-P |
 | Microsoft (8) | AI-901, AI-103, AI-300, AB-900, AB-730, AB-731, AB-100, GH-300 | Microsoft certifications. AI-103 is a row above; the AB exams are in the [Microsoft 365 Copilot doc][ms-certs], GH-300 in the [GitHub certifications][gh-certs] section. [AI-901][ms-ai901] (Azure AI Fundamentals, page updated 2026-11-21) and [AI-300][ms-ai300] (Machine Learning Operations Engineer Associate, page updated 2026-11-24) are on Microsoft Learn |
 | OpenAI (10) | Practice tests for the "OpenAI Partner Network learning tracks" (consulting, ChatGPT, Codex, API and cybersecurity). MeasureUp says these tracks have no exam codes; labels such as OAI-101 and CYB-301 on its page are its own | Not found on the one OpenAI page read: its [Partner Network announcement][openai-partner-network] (2026-06-14) names three partner tiers, a goal of "300,000 certified consultants by the end of 2026" and planned specializations such as Codex, cybersecurity and agents, but no track names or codes. MeasureUp says these tests do not lead to an OpenAI credential directly |
-| Gemini Enterprise (6) | Practice tests for Google's Gemini Enterprise learning paths; a seventh (Professional Agentic Architect, Beta) is "Coming next" | Not found on the one Google page read: the Gemini Enterprise agents page MeasureUp links names no learning path or exam |
+| Gemini Enterprise (6) | Practice tests for Google's Gemini Enterprise learning paths; a seventh (Professional Agentic Architect, Beta) is "Coming next" | Not found on the one Google page read: the Gemini Enterprise agents page MeasureUp links names no learning path or exam. Google now publishes the Professional Agentic Architect exam itself, with format and fee (row in Platform vendors, read 2026-12-29) |
 
 ## Learning resources around the Claude credentials (not credentials)
 
@@ -140,14 +163,18 @@ material rather than credentials (read 2026-12-24, except where a later date is 
 | 2026-04-16 | Microsoft AI-103 skills-measured version | [Microsoft][ms-ai103] |
 | 2026-07-23 | Anthropic adds three role-based certifications | [Anthropic][anthropic-four] |
 | 2026-08-20 | Claude Academy generally available | [Claude changelog][claude-academy-ga] |
+| 2026-09-01 | Registration opens for AWS ML Engineer Associate's updated exam, ME1-C02 | [AWS][aws-mla] |
+| 2026-09-29 | AWS adds two agentic AI microcredentials | [AWS blog][aws-mc-blog] |
 | 2026-11-10 | CNCF announces KAIA and CKIE as planned for 2027 | [CNCF][cncf-2027] |
 | 2026-11-24 | Linux Foundation SAIA can be purchased; scheduling opens end of December 2026 | [Linux Foundation][saia] |
 | 2026-12-10 | Claude in Academy on by default for Team and Enterprise organizations that had not chosen, with exceptions (date as announced) | [Help Center][claude-in-academy] |
+| 2027-01-13 | Last day to take AWS ML Engineer Associate's current exam, MLA-C01 | [AWS][aws-mla] |
+| 2027-01-26 | Snowflake SnowPro Specialty: AI Governance & Security live exam launches | [Snowflake][snow-certs] |
 | 2027-02-15 | Last day to pass AWS AIB-C01 for its Early Adopter badge | [AWS][aws-aibs] |
 | 2027-05-18 | ISACA AAISM content outline update takes effect | [ISACA][aaism] |
 | 2027 Q2 | CompTIA AgentOps+ planned | [CompTIA][agentops] |
 
-AWS, NVIDIA, Databricks, ISACA and LF publish no launch date on the pages read, so they are absent here.
+The other AWS credentials and the NVIDIA, Databricks, ISACA and LF ones publish no launch date on the pages read, so they are absent here.
 
 ## Trajectory (our inference, not stated by any source)
 
@@ -156,8 +183,8 @@ AWS, NVIDIA, Databricks, ISACA and LF publish no launch date on the pages read, 
    architectures once (Neutral table: AIGP; Vendor table: AI-103, AIP-C01).
 2. **Agent-only blueprints are still announced, "coming soon" or draft.** AgentOps+ (Q2 2027), NCP-AAI
    and TAISE Agentic all lack a live exam on the pages read (Neutral: AgentOps+, TAISE Agentic; Vendor:
-   NCP-AAI). Of the agent-specific credentials in these tables, the Anthropic ones, MCPA and Databricks
-   Context Engineer are readable as live exams, and the Anthropic ones are partner-only. Microsoft's and GitHub's agent exams
+   NCP-AAI). Of the agent-specific credentials in these tables, the Anthropic ones, MCPA, Databricks
+   Context Engineer and Google's Professional Agentic Architect are readable as live exams, and the Anthropic ones are partner-only. Microsoft's and GitHub's agent exams
    (AB-620, AI-500, GH-600) are covered in their own docs (see [Cross-references](#cross-references)).
 3. **The same operational themes recur across vendors and bodies**: guardrails or human approval
    (AgentOps+, AI-103, AIP-C01, NCP-AAI), limits on tool access (AI Agent
@@ -200,12 +227,14 @@ Machine Learning Engineer page (its text had no agent content), the GIAC GAIPS d
 above rests on the catalogue text only). The AWS AI Business Strategist, Google Generative AI Leader, KAIA and CKIE
 credentials, left out on a first read on 2026-12-08, were re-read the same day and are now rows above with their status.
 Oracle's OCI Generative AI Professional (1Z0-1127-25) page timed out on three tries on 2026-12-08; search snippets suggest an
-agent-related domain, but they are not a page read, so it stays out. Reassess: the issuer page readable. Not assessed: EC-Council and PMI-CPMAI (issuer pages returned 403 on 2026-12-08), IBM (its training page loaded on 2026-12-08 but listed no AI or agentic certification) and Snowflake (its certification page loaded on 2026-12-08 and lists SnowPro Specialty Gen AI, AI Governance & Security and Advanced MLOps Engineer, but their agent content was not read). Reassess each when its issuer page is readable and names agent content. The GIAC and
+agent-related domain, but they are not a page read, so it stays out. Reassess: the issuer page readable. Not assessed: EC-Council and PMI-CPMAI (issuer pages returned 403 on 2026-12-08), IBM (its training page loaded on 2026-12-08 but listed no AI or agentic certification; on 2026-12-29 a watsonx Generative AI Engineer certification page exists, but its exam details did not render) and Snowflake (its certification page loaded on 2026-12-08 and lists SnowPro Specialty Gen AI, AI Governance & Security and Advanced MLOps Engineer, but their agent content was not read; on 2026-12-29 the catalogue dates the AI Governance & Security live exam to 2027-01-26). Reassess each when its issuer page is readable and names agent content. The GIAC and
 Linux Foundation catalogues were read in part only.
 
 Tracking changes: of the issuers here, only Microsoft documents a machine-readable catalogue, the
 [Learn Catalog API][learn-catalog-doc], which needs no authentication and lists certifications and exams. Its page says the
-endpoint is "planned for deprecation", with support through June 2026, yet it still returned certifications on 2026-12-08.
+endpoint is "planned for deprecation", with support through June 2026, yet it still returned certifications on 2026-12-08, and on 2026-12-29 it also returned Applied Skills
+(`type=appliedSkills`). The Microsoft credentials browser takes its filters in the address
+([Vendor credential catalogs](#vendor-credential-catalogs)).
 The community site [msfthub.com][msfthub] ([mscerts/hub][mscerts-hub], MIT, pushed 2026-12-08) keeps Microsoft exam
 retirements and betas as JSON files in its repository; it is a discovery aid, not a status source. No feed or API was found
 on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
@@ -225,6 +254,10 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 | [Salesforce Agentforce Specialist][sf-afs] | Credential description (read 2026-12-08) |
 | [AWS AI Business Strategist][aws-aibs] and [exam guide][aws-aibs-guide], [Google Generative AI Leader][gcp-gail] and [exam guide][gcp-gail-guide], [CNCF certifications][cncf-certs], [CNCF announcement][cncf-2027] | Status, format, domains and agent content of the four credentials re-read on 2026-12-08 |
 | [Learn Catalog API][learn-catalog-doc], [msfthub.com][msfthub], [mscerts/hub][mscerts-hub] | Catalogue access and deprecation note; community tracker and its licence (read 2026-12-08) |
+| [Microsoft credentials browser][ms-browse] and [AI filter][ms-browse-ai], [Applied Skills FAQ][ms-as-faq], [expiration policy][ms-expiry], [retired Applied Skill][ms-as-agent] | Filters, result count, lab assessment, validity, retirement note (read 2026-12-29) |
+| [AWS certification][aws-certs], [ML Engineer Associate][aws-mla], [microcredentials blog][aws-mc-blog] | Certification levels, exam change dates, validity, agentic microcredentials (read 2026-12-29); the [microcredentials catalogue][aws-mc], linked from the certification page, did not render and was not read |
+| [Google Cloud certification][gcp-certs], [Professional Agentic Architect][gcp-paa], [renewal table][gcp-renew] | Exam format, fee, validity and renewal (read 2026-12-29) |
+| [NVIDIA certification][nv-certs], [Databricks certification][db-certs], [Snowflake certifications][snow-certs] and [policies][snow-pol], [Oracle guidelines][ora-guide], [IBM watsonx GenAI Engineer][ibm-wx], [OVHcloud certifications][ovh-certs] | Catalogue contents, validity and launch dates (read 2026-12-29) |
 | [CSA TAISE][taise], [TAISE Agentic draft][csa-agentic] | Base exam format, draft domains, launch history |
 | [AWS AIP-C01 exam guide][aws-guide], [domain 2][aws-d2], [certification page][aws-cert] | Domains, agent tasks, out-of-scope list; test delivery |
 | [Microsoft AI-103 study guide][ms-ai103], [credential page][ms-cred] | Skills measured and weights |
@@ -274,6 +307,25 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 [aws-d2]: https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain2.html
 [disciplines-certs]: agentic-engineering-disciplines-landscape.md#skills-and-certifications
 [aws-cert]: https://aws.amazon.com/certification/certified-generative-ai-developer-professional/
+[aws-certs]: https://aws.amazon.com/certification/
+[aws-mla]: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+[aws-mc]: https://skillbuilder.aws/category/type/microcredentials
+[aws-mc-blog]: https://aws.amazon.com/blogs/training-and-certification/prove-your-agentic-ai-skills-two-new-microcredentials-now-available/
+[ms-browse]: https://learn.microsoft.com/en-us/credentials/browse/
+[ms-browse-ai]: https://learn.microsoft.com/en-us/credentials/browse/?credential_types=applied%20skills%2Ccertification&subjects=artificial-intelligence
+[ms-as-faq]: https://learn.microsoft.com/en-us/credentials/support/applied-skills-faq
+[ms-expiry]: https://learn.microsoft.com/en-us/credentials/support/credential-expiration-policy
+[ms-as-agent]: https://learn.microsoft.com/en-us/credentials/applied-skills/create-an-ai-agent/
+[gcp-certs]: https://cloud.google.com/learn/certification
+[gcp-paa]: https://cloud.google.com/learn/certification/agentic-architect
+[gcp-renew]: https://support.google.com/cloud-certification/answer/9907853?hl=en
+[nv-certs]: https://www.nvidia.com/en-us/learn/certification/
+[db-certs]: https://www.databricks.com/learn/training/certification
+[snow-certs]: https://learn.snowflake.com/en/certifications/
+[snow-pol]: https://learn.snowflake.com/en/pages/snowpro-policies/
+[ora-guide]: https://www.oracle.com/education/certification/guidelines/
+[ibm-wx]: https://www.ibm.com/training/certification/ibm-certified-watsonx-generative-ai-engineer-associate-C9007000
+[ovh-certs]: https://www.ovhcloud.com/en/certifications/
 [ms-certs]: ../non-cc/agents/microsoft-365-copilot-analysis.md#training-and-certification
 [gh-certs]: ../non-cc/agents/github-copilot-cloud-agent-analysis.md#github-certifications
 [ms-ai103]: https://learn.microsoft.com/credentials/certifications/resources/study-guides/ai-103
