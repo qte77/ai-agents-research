@@ -2,7 +2,7 @@
 title: AI and Agent Certifications Landscape
 purpose: What certification bodies and platform vendors now test about AI agents, by credential, domain weights and dated launches, with a labelled inference on where the market is heading.
 created: 2026-11-29
-updated: 2026-12-24
+updated: 2026-12-29
 status: reference
 ---
 
@@ -76,11 +76,13 @@ Its [page][jerimy-it-page] states no licence, so it is linked, not copied (read 
 | Anthropic Developer: Foundations (CCDV-F), Associate: Foundations (CCAO-F), Architect: Professional (CCAR-P) | Partner-only proctored; marked "New" in the 2026-07-23 article. Pearson VUE delivery; $125, $99 and $175. The Associate exam "Does not count toward Claude Partner Network tier eligibility"; [Pearson VUE][pearson-anthropic] says the Developer and Architect exams count toward it (both read 2026-12-21) | Developer track includes the Claude API, tool use and agent development; Professional covers integration architecture, governance and evaluation | None published |
 | Anthropic Claude Certified Developer: Professional (CCDV-P) | Listed as a fifth exam on [Pearson VUE's Anthropic page][pearson-anthropic] (page dated 2026-12-10). Anthropic's partner certifications page listed only the four exams above, with no price for this one (both read 2026-12-21) | Not stated on the pages read | None published |
 | OpenAI Academy courses | Course badges and certificates of completion, which OpenAI states "are not certifications" | Courses include Agents and Workflows and Design and Build Agentic Systems | None; 80% pass on each course assessment |
-| Claude Academy courses (Anthropic) | Free courses ("Free courses on Claude and AI, from Anthropic.", [home][claude-academy]); the catalogue counts 314 resources across courses, tutorials and use cases ([all][claude-academy-all], read 2026-12-24). Of the 32 course pages read, 10 offer a completion badge, some after a final assessment or course quiz, and 5, including Introduction to subagents and Introduction to agent skills, state "No completion badge"; none is a proctored exam, unlike the partner certifications below | Agent-related titles include Introduction to subagents, Building effective human-agent teams (beta), Introduction to agent skills, Build an MCP server, Introduction to evals and Claude Code in action (home page and [Build with Claude][claude-academy-build] collection) | None stated |
+| Claude Academy courses (Anthropic) | Free courses ("Free courses on Claude and AI, from Anthropic.", [home][claude-academy]); the catalogue counts 314 resources across courses, tutorials and use cases ([all][claude-academy-all], read 2026-12-24). Of 32 courses, 22 are labelled "Completion badge": 19 on the [course list][claude-academy-courses] and 3 more AI Fluency courses on their own pages. 5, including Introduction to subagents and Introduction to agent skills, state "No completion badge". The other 5 list a course quiz with no badge label; the [FAQ][claude-academy-faq] says badges are earned by passing a course's quizzes and "Courses with no quiz don't award a completion badge", so 27 would award one (our inference). A badge is not an exam: the FAQ keeps the paid, proctored certification exams separate (all read 2026-12-29) | Agent-related titles include Introduction to subagents, Building effective human-agent teams (beta), Introduction to agent skills, Build an MCP server, Introduction to evals and Claude Code in action (home page and [Build with Claude][claude-academy-build] collection) | None stated |
 | OpenAI Certifications | Announced 2025-12-09 as a path from the AI Foundations course toward a fuller credential; the Certified app is invite-only for ChatGPT Enterprise and Edu workspaces | No agent topic stated for the credential itself | None published |
 | Hugging Face Agents Course certificates | Course certificates, not proctored | The Unit 1 certificate needs the unit completed and 80% on its final quiz | None |
 
 Anthropic also publishes two partner directories on claude.com (read 2026-12-24): the [service partners][claude-svc-partners] marketplace ("Bring in certified experts to roll Claude out across your entire organization.") lists 437 partners, and [Powered by Claude][claude-powered], "A curated list of businesses that use Claude", lists 66 partners.
+
+[Claude Frontier Academy][claude-frontier] is a separate programme from Claude Academy, which its page lists under other ways to learn as "Open to everyone". It is nomination only. Its first programme, the Frontier Deployed Engineer (FDE) Residency, is in early access: a 4-day intensive (badge: Claude Resident Engineer), then 12 weeks leading a deployment and a final practical for the Claude Frontier Deployed Engineer badge. "Anthropic expects to award the first in early 2027". The page states an aim of 10,000 such engineers by the end of 2027 and a $100M initial investment (read 2026-12-29).
 
 ## Practice-test vendors
 
@@ -102,11 +104,12 @@ exams the AI tests map to:
 ## Learning resources around the Claude credentials (not credentials)
 
 These are Anthropic's learning resources, listed beside the Claude Academy row above as learning
-material rather than credentials (read 2026-12-24).
+material rather than credentials (read 2026-12-24, except where a later date is given).
 
+- **Claude Academy.** [Generally available since 2026-08-20][claude-academy-ga]; courses ran on a separate course site before. Five course pages are marked "retiring soon", and the [FAQ][claude-academy-faq] gives no retirement date: [Building with the Claude API][academy-c-api], [Claude with Amazon Bedrock][academy-c-bedrock], [Claude on Google Cloud][academy-c-gcp], [Introduction to Model Context Protocol][academy-c-mcp] and [Model Context Protocol: Advanced topics][academy-c-mcp-adv]. The [Academy connector][claude-academy-mcp] is a public, read-only MCP server at `https://academy.claude.com/mcp` that needs no account: it searches and reads English courses, tutorials and use cases. For Team and Enterprise plans, the [Help Center][claude-in-academy] states that the Claude in Academy setting (using Claude while learning) turns on by default from 2026-12-10 for organizations that had not chosen. It is not available with a HIPAA-ready configuration or when Claude runs through the organization's own cloud provider, and it stays off until an owner turns it on for customer-managed encryption keys (CMEK) and K-12 FERPA protections (all read 2026-12-29).
 - **Cookbook.** The [Claude Cookbook][claude-cookbook] publishes "practical guides and code examples
   for building with Claude" from the [anthropics/claude-cookbooks][claude-cookbooks-repo] repository
-  (MIT licence, 56,723 stars, last push 2026-12-22). Its newest recipes are agent patterns, for example
+  (MIT licence, 56,991 stars, read 2026-12-29; last push 2026-12-22). Its newest recipes are agent patterns, for example
   code review on Claude Managed Agents (December 2026) and on the Claude Agent SDK (November 2026).
 - **Webinars.** Registration is by form, and two of the three are on demand. The
   [agent security webinar][webinar-secure-agents] (live 2027-01-20) covers three layers: the model and
@@ -136,8 +139,10 @@ material rather than credentials (read 2026-12-24).
 | 2026-04-10 | GIAC GASAE exam version with 70% pass mark | [GIAC][gasae] |
 | 2026-04-16 | Microsoft AI-103 skills-measured version | [Microsoft][ms-ai103] |
 | 2026-07-23 | Anthropic adds three role-based certifications | [Anthropic][anthropic-four] |
+| 2026-08-20 | Claude Academy generally available | [Claude changelog][claude-academy-ga] |
 | 2026-11-10 | CNCF announces KAIA and CKIE as planned for 2027 | [CNCF][cncf-2027] |
 | 2026-11-24 | Linux Foundation SAIA can be purchased; scheduling opens end of December 2026 | [Linux Foundation][saia] |
+| 2026-12-10 | Claude in Academy on by default for Team and Enterprise organizations that had not chosen, with exceptions (date as announced) | [Help Center][claude-in-academy] |
 | 2027-02-15 | Last day to pass AWS AIB-C01 for its Early Adopter badge | [AWS][aws-aibs] |
 | 2027-05-18 | ISACA AAISM content outline update takes effect | [ISACA][aaism] |
 | 2027 Q2 | CompTIA AgentOps+ planned | [CompTIA][agentops] |
@@ -231,8 +236,11 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 | [MeasureUp AI practice tests][mu-ai], [all products][mu-all] | Third-party practice tests: counts per platform, exam codes covered, badge rule, catalogue size (read 2026-12-21) |
 | [Microsoft AI-901][ms-ai901], [AI-300][ms-ai300], [OpenAI Partner Network][openai-partner-network] | Credential names and page dates; partner tiers and planned specializations (read 2026-12-21) |
 | [OpenAI Academy courses][openai-academy], [Certifications launch][openai-certs], [Certified app][openai-app] | Badge status, announcement, app access |
-| [Claude Academy home][claude-academy], [catalogue][claude-academy-all], [Build with Claude][claude-academy-build] | Free-course statement, resource count, course titles and completion badges (read 2026-12-24) |
-| [Claude Cookbook][claude-cookbook], [repo][claude-cookbooks-repo], [agent security webinar][webinar-secure-agents], [roadmap review][webinar-rearview], [Foundry webinar][webinar-foundry], [community][claude-community], [Luma calendar][claude-community-luma] | Cookbook description and recipes, licence and stars; webinar dates, formats and topics; community counts and programmes (read 2026-12-24) |
+| [Claude Academy home][claude-academy], [catalogue][claude-academy-all], [Build with Claude][claude-academy-build] | Free-course statement, resource count and course titles (read 2026-12-24) |
+| [Claude Academy course list][claude-academy-courses], [FAQ][claude-academy-faq], [GA changelog][claude-academy-ga], [connector help][claude-academy-mcp], [Claude in Academy][claude-in-academy] | Badge labels and rule, exam separation, retiring courses, GA date, MCP server, default-on setting (read 2026-12-29) |
+| Course pages: [Claude API][academy-c-api], [Bedrock][academy-c-bedrock], [Google Cloud][academy-c-gcp], [MCP][academy-c-mcp], [MCP advanced][academy-c-mcp-adv] | "Retiring soon" marks (read 2026-12-29) |
+| [Claude Frontier Academy][claude-frontier] | Nomination rule, residency stages, badge timing, stated aims (read 2026-12-29) |
+| [Claude Cookbook][claude-cookbook], [repo][claude-cookbooks-repo], [agent security webinar][webinar-secure-agents], [roadmap review][webinar-rearview], [Foundry webinar][webinar-foundry], [community][claude-community], [Luma calendar][claude-community-luma] | Cookbook description and recipes, licence and stars; webinar dates, formats and topics; community counts and programmes (read 2026-12-24; stars 2026-12-29) |
 | [Hugging Face Agents Course][hf-cert] | Certificate criteria |
 | [Security Certification Roadmap][jerimy-site], [repo][jerimy-repo] | Broader security-cert chart, licence and last push |
 | [IT Career Roadmap page][jerimy-it-page], [image][jerimy-it-png] | General IT career chart (2020 edition, October 2019; anecdotal by its own note): tracks, salary axis, no AI roles |
@@ -288,6 +296,17 @@ on the AWS, Google Cloud, Linux Foundation and CNCF certification pages read.
 [claude-academy]: https://academy.claude.com/
 [claude-academy-all]: https://academy.claude.com/all
 [claude-academy-build]: https://academy.claude.com/collections/build-with-claude
+[claude-academy-courses]: https://academy.claude.com/courses
+[claude-academy-faq]: https://academy.claude.com/help/faq
+[claude-academy-mcp]: https://academy.claude.com/help/mcp
+[claude-academy-ga]: https://claude.com/changelog/claude-academy
+[claude-in-academy]: https://support.claude.com/en/articles/18692342-manage-claude-in-academy-for-your-organization
+[academy-c-api]: https://academy.claude.com/courses/building-with-the-claude-api
+[academy-c-bedrock]: https://academy.claude.com/courses/claude-with-amazon-bedrock
+[academy-c-gcp]: https://academy.claude.com/courses/claude-with-google-cloud-s-vertex-ai
+[academy-c-mcp]: https://academy.claude.com/courses/introduction-to-model-context-protocol
+[academy-c-mcp-adv]: https://academy.claude.com/courses/model-context-protocol-advanced-topics
+[claude-frontier]: https://claude.com/programs/frontier-academy
 [claude-cookbook]: https://platform.claude.com/cookbook/
 [claude-cookbooks-repo]: https://github.com/anthropics/claude-cookbooks
 [webinar-secure-agents]: https://claude.com/resources/webinars/how-anthropic-secures-its-agents

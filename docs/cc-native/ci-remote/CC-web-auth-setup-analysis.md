@@ -276,6 +276,11 @@ For visibility into Path B spend across an org's keys and workspaces, the **Usag
 
 Enterprise, GA 2026-12-21: a read-only Admin API endpoint, `GET /v1/organizations/academy/enrollments`, lists members' Claude Academy enrollments. It needs a new Admin API key with the `read:academy` permission, created by the organization's primary owner; the scope can't be added to an existing key. It is not available to organizations with HIPAA readiness, and the docs count a course as done by `status.type` = `completed`, not by the badge ([changelog][academy-log], [docs][academy-api], read 2026-12-29).
 
+- **Access**: an Enterprise Admin API key of the organization itself; a non-Enterprise organization gets 400. A Console Admin API key or a Developer API key gets 401, a key without the scope 403, and a parent-organization key 404. The key does not expire and is not tied to a person, so unattended jobs can use it.
+- **Record**: enrollment ID; actor (user ID and e-mail address); course ID and English title (`null` if the course isn't offered to the organization); `status.type` (`enrolled`, `in_progress`, `completed` (final) or `withdrawn`, and more may be added); `status.completed_at` (completed only; `null` if unknown); `created_at`, `updated_at`, `badge_issued_at`. No scores, quiz attempts, time spent or lesson progress.
+- **Filtering and paging**: the only filters are `updated_at[gte]`, `[gt]`, `[lte]` and `[lt]`, which need `order_by=updated_at` and a time zone; the parameter list has no course or member filter. `order_by` is `created_at` (default) or `updated_at`, `order` is `desc` (default) or `asc`, `limit` is 1 to 1,000 (default 20), and `page` takes the previous response's `next_page` with the same filters and order. The endpoint has its own rate limit besides the Admin API's.
+- **Incremental sync gaps**: the `updated_at` filter doesn't report an enrollment that leaves the list, such as when a member leaves the organization or deletes their Academy data ([docs][academy-api], [fields and rules][academy-fields], [changelog][academy-log], read 2026-12-29).
+
 ### API Data Retention for Headless/Agent Runs
 
 Two different retention clocks are easy to conflate; they cover different copies of the data ([source][console-retention]):
@@ -561,3 +566,4 @@ One line each, where they bear on running agents against a Console key:
 [pi-terms]: https://pi.dev/terms
 [academy-log]: https://claude.com/changelog/academy-enrollments-in-the-admin-api
 [academy-api]: https://platform.claude.com/docs/en/manage-claude/academy-enrollments
+[academy-fields]: https://platform.claude.com/docs/en/manage-claude/academy-enrollments/fields-and-rules
