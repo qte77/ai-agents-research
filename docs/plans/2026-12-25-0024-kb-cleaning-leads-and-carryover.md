@@ -3,7 +3,7 @@ title: KB cleaning, leads and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-25
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 Tracking issue: #1071 (kept from plan 0023). Successor to
@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N505 on 2026-12-29. Next free ID: N506.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N510 on 2026-12-29. Next free ID: N511.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -115,3 +115,6 @@ Other carried rows have no source-map line.
 | N505 | Claude apps section, owner (2026-12-29, after N496): a short section for Claude app features that have no home doc, starting with 3D Builds and Personal Finance privacy mode from the 2026-12 changelog, each re-read at source | agent | Open |
 | ~~N506~~ | ~~Claude Academy, owner (2026-12-29): falsify and enrich the Claude Academy coverage (certifications landscape, Academy enrollments) at first-party sources~~ | agent | Shipped in this PR: badge count corrected (22 of 32 labelled), cookbook stars refreshed, GA date, retiring courses, read-only MCP server, Claude in Academy default-on, enrollment API fields and paging, Claude Frontier Academy |
 | ~~N507~~ | ~~Self-hosted Claude Code, owner (2026-12-29): falsify and enrich the self-hosted environments coverage (cloud sessions, Managed Agents) at first-party docs~~ | agent | Shipped in this PR: cloud-sessions doc corrected (most flags have env vars, operator orchestrator restarts runners, cache roughly two days, ZDR and HIPAA exclusion, what reaches Anthropic) and extended (dispatch access, egress, ultrareview refusal, 2.1.354 default models); Managed Agents self-hosted refs split into sandbox and service pages |
+| ~~N508~~ | ~~Claude Code `/access` and other new slash commands, owner (2026-12-29): fold in `/access` (verification programs) and check the other cc-native commands for updates~~ | agent | Shipped in this PR: tools inventory gains `/access` and 11 other commands plus a pointer to the full commands page, `/code-review --stack`; CLI reference gains `/desktop` on Linux and API-key sign-in and the artifact skills; models reference links `/access` to the Cyber and Life Sciences verification programs |
+| N509 | Vendor credential catalogs, owner (2026-12-29): fold in Microsoft Learn's credentials browser (applied skills, exams, certifications) and the matching catalogs of AWS, Google Cloud, OVHcloud and other vendors | agent | The certifications landscape lists each vendor's catalog URL, credential types and filters, verified first-party |
+| N510 | Trend engine, owner (2026-12-29): clarify, sanitize and strengthen the trend spotting and following monitors. Owner chose (2026-12-29) docs quick wins plus a design note; workflow, triage-prompt and permission changes are review tier 3 and need the owner per item | agent (docs, note); owner (tier 3) | A docs PR adds a triage procedure for monitor issues to CONTRIBUTING and an overview table to the architecture doc; a design note proposes a shared sanitizer and an exit-code contract; the tier-3 items are listed for the owner |
