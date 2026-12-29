@@ -3,7 +3,7 @@ title: Graph Databases & Query Languages — Agent Landscape
 source: https://opencypher.org/
 purpose: A thin dated table of graph query languages, graph databases relevant to agents, text-to-query evidence and graph MCP servers, linking the per-tool analyses. Facts as of 2026-11-19.
 created: 2026-11-19
-updated: 2026-12-26
+updated: 2026-12-29
 status: assess
 ---
 
@@ -103,6 +103,7 @@ licence metadata (Minigraf: `Cargo.toml` plus its licence files, per its analysi
 | [HelixDB][helixdb] | Graph + vector; DSL query builders; source builds also document an openCypher profile (reads and CRUD, `POST /v2/cypher`) per its README | Apache-2.0 | 6,303 · 2026-11-19 · v3.7.0 (2026-11-11) | Corpus analysis: [HelixDB][helixdb-doc] (see it for the query model) |
 | [LatticeDB][latticedb-gh] | Embedded graph + vector, single writer | MIT | 757 · 2026-11-18 | Corpus analysis: [LatticeDB][latticedb] |
 | [Minigraf][minigraf-gh] | Embedded bi-temporal graph; Datalog | `MIT OR Apache-2.0` (`Cargo.toml`; see [Minigraf][minigraf]) | 229 · 2026-11-19 | Corpus analysis: [Minigraf][minigraf] |
+| [QLever][qlever] (University of Freiburg) | RDF; SPARQL 1.1 including updates and federated queries (README) | Apache-2.0 (`LICENSE`) | 1,308 · 2026-12-29 · v0.7.0 (2026-12-04), read 2026-12-29 | Built to load and query hundreds of billions of triples on one commodity machine; its largest public demo dataset is over one trillion triples (authors' claims, README). Its OpenStreetMap work is under [Geospatial graphs](#geospatial-graphs) |
 
 TigerGraph was not verified first-party in this pass (no public source repository found by search) and is
 left out rather than described from memory.
@@ -147,11 +148,26 @@ NetworkX and rustworkx run graph algorithms on a graph held in the process's mem
 | Library | License | Stars · latest release | Language | Role |
 |---|---|---|---|---|
 | [NetworkX][networkx] | 3-clause BSD (`LICENSE.txt`; the GitHub API reports `NOASSERTION`) | 17,489 · 3.7, 2026-09-21 (read 2026-12-26) | Python | "a Python package for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks" (README) |
-| [rustworkx][rustworkx] (Qiskit) | Apache-2.0 (`LICENSE`) | 1,849 · 0.18.1, 2026-07-29 (read 2026-12-26) | Rust, with a Python API | "A high-performance, general-purpose graph library for Python, written in Rust" (README) |
+| [rustworkx][rustworkx] (Qiskit) | Apache-2.0 (`LICENSE`) | 1,947 · 0.18.1, 2026-07-29 (read 2026-12-29) | Rust, with a Python API | "A high-performance, general-purpose graph library for Python, written in Rust" (README) |
 
-**Trade-off (authors' claim).** rustworkx's guide for NetworkX users says "the goal of the project is to provide a similar level of functionality and utility to what networkx offers but with much faster performance" ([guide][rx-nx]); its documentation also says it "is not a drop-in replacement for NetworkX" ([docs home][rx-docs]).
+**Trade-off (authors' claim).** rustworkx's guide for NetworkX users says "the goal of the project is to provide a similar level of functionality and utility to what networkx offers but with much faster performance" ([guide][rx-nx]); its documentation also says it "is not a drop-in replacement for NetworkX" ([docs home][rx-docs]). The project's [benchmark page][rx-bench] compares it with igraph, graph-tool and NetworkIt on graph creation, single-source and all-pairs shortest paths and subgraph isomorphism; it has no betweenness centrality task and gives no NetworkX result (read 2026-12-29).
 
-**In agent tooling.** NetworkX appears in this corpus in code and knowledge graphs ([Graphify](../../cc-community/CC-code-tooling-landscape.md#graphify-safishamsi), [Docling Graph](web-scraping-extraction-landscape.md), a [piping and instrumentation diagram (P&ID) knowledge-graph skill](../../cc-community/CC-community-skills-landscape.md#scottduncanaipid-to-knowledge-graph)) in [agent coordination analysis](../../sdlc-lcm/agent-evaluation-metrics-landscape.md), and as a benchmark workload for [fast-anything](../../cc-community/CC-community-tooling-landscape.md). We found no link to AI agents in the rustworkx pages read for this section (README, docs home, NetworkX guide), and no other mention of it in this corpus. For multiway relations see the [hypergraph and multilayer libraries](#higher-order-and-layered-relationships).
+**In agent tooling.** NetworkX appears in this corpus in code and knowledge graphs ([Graphify](../../cc-community/CC-code-tooling-landscape.md#graphify-safishamsi), [Docling Graph](web-scraping-extraction-landscape.md), a [piping and instrumentation diagram (P&ID) knowledge-graph skill](../../cc-community/CC-community-skills-landscape.md#scottduncanaipid-to-knowledge-graph)) in [agent coordination analysis](../../sdlc-lcm/agent-evaluation-metrics-landscape.md), and as a benchmark workload for [fast-anything](../../cc-community/CC-community-tooling-landscape.md). We found no link to AI agents in the rustworkx pages read for this section (README, docs home, NetworkX guide). [City2Graph](#geospatial-graphs) converts graphs to and from it. For multiway relations see the [hypergraph and multilayer libraries](#higher-order-and-layered-relationships).
+
+## Geospatial graphs
+
+Here the graph comes from map data: streets, buildings and transit feeds, or OpenStreetMap (OSM) as RDF.
+
+| Tool | License | Stars · latest release (read 2026-12-29) | Role |
+|---|---|---|---|
+| [City2Graph][city2graph] | BSD-3-Clause (`LICENSE`) | 2,118 · v1.2.1, 2026-12-24 | Python library that builds graphs from geospatial data |
+| [RustGIS][rustgis] | Apache-2.0 (`LICENSE`) | 3,790 · v0.13.0, 2026-12-27 | Geographic information system (GIS) application with an MCP server; not a graph tool itself |
+
+**City2Graph** (documented) turns buildings, streets, public transport feeds, origin-destination matrices, zones and points of interest into graphs, and converts between GeoPandas, NetworkX and PyTorch Geometric for graph neural networks ([README][city2graph]); its [docs site][c2g-docs] also shows conversion to and from rustworkx. It loads [Overture Maps](https://overturemaps.org/) data with `load_overture_data()`, and release 1.2.0 (2026-11-29) added directed road processing and speed-limit extraction to `process_overture_segments()` ([changelog][c2g-changelog]). The project also publishes an agent skill (`npx skills add c2g-dev/city2graph`).
+
+**RustGIS** (documented, not run) is a GIS written in Rust, for the desktop and the browser; its analysis tools include shortest path, service area and origin-destination cost matrix over a line network ([README][rustgis]). `rustgis-cli mcp`, or the `rustgis-mcp` Python package, serves it to agents over MCP. The standalone server starts at access level `ask` (the others are `project` and `full`); because it cannot prompt for approval, a call that the level does not allow returns an error ([MCP docs][rustgis-mcp]). The repository was created on 2026-10-10 (GitHub API).
+
+**OpenStreetMap as a knowledge graph.** [osm2rdf][osm2rdf], from the same Freiburg group as QLever, converts OSM data to RDF Turtle and precomputes spatial relations such as `sfIntersects` and `sfContains` between OSM objects. It links weekly downloads for the planet and single countries, and a QLever SPARQL endpoint for the whole planet (`qlever.dev/osm-planet`, documented; not queried here). The repository description puts the planet at about 200 billion triples (read 2026-12-29). osm2rdf itself is GPL-3.0 (`LICENSE`), unlike Apache-2.0 QLever, and small (46 stars, v0.3, 2025-10-24).
 
 ## Not Verified
 
@@ -159,6 +175,7 @@ NetworkX and rustworkx run graph algorithms on a graph held in the process's mem
 - Exact ISO publication day for GQL (iso.org and the ANSI store blocked).
 - NebulaGraph's openCypher compatibility, Neptune's SPARQL support, and TigerGraph (no first-party page read).
 - TEXT2SPARQL organiser result tables (site unreachable); Neo4j Enterprise licence terms.
+- A live triple count for the OSM planet endpoint (statistics request blocked, 2026-12-29).
 
 ## Not included
 
@@ -183,6 +200,10 @@ Entries below fail the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-w
 | [typedb][typedb] · [HyperNetX][hnx] · [xgi][xgi] · [pymnet][pymnet] · [hypergraphdb][hgdb] · [rete][rete] | Repo metadata, LICENSE and README via `gh api`, 2026-11-27 |
 | [open-ontologies][open-ontologies] | Repo metadata, LICENSE, README and releases, read 2026-12-04 |
 | [NetworkX][networkx] · [rustworkx][rustworkx] · rustworkx [docs home][rx-docs] and [NetworkX guide][rx-nx] | Repo metadata, LICENSE files, README and latest release via `gh api`; docs pages, read 2026-12-26 |
+| rustworkx [benchmark page][rx-bench] · stars and latest release | Compared libraries and tasks, read 2026-12-29 |
+| [QLever][qlever] · [osm2rdf][osm2rdf] | Repo metadata, LICENSE, README and latest release via `gh api`, read 2026-12-29 |
+| [City2Graph][city2graph] · [docs site][c2g-docs] · [changelog][c2g-changelog] | Repo metadata, LICENSE, README, releases; docs home page, read 2026-12-29 |
+| [RustGIS][rustgis] · [MCP docs][rustgis-mcp] | Repo metadata, LICENSE, README, latest release; MCP setup and access levels, read 2026-12-29 |
 | [Text2Cypher][t2c] · [SPARQL-LLM][sparqlllm] · [SPARQL-LLM 2026][sparqlllm26] | arXiv abstract pages |
 | [neo4j/mcp][neo4j-mcp] · [mcp-neo4j][neo4j-labs] · [FalkorDB-MCPServer][falkordb-mcp] · [ai-toolkit][memgraph-ai] · [Neptune MCP][neptune-mcp] | MCP tools, read-only controls, licences |
 
@@ -238,3 +259,11 @@ Entries below fail the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-w
 [rustworkx]: https://github.com/Qiskit/rustworkx
 [rx-docs]: https://www.rustworkx.org/
 [rx-nx]: https://www.rustworkx.org/networkx.html
+[rx-bench]: https://www.rustworkx.org/benchmarks.html
+[qlever]: https://github.com/ad-freiburg/qlever
+[osm2rdf]: https://github.com/ad-freiburg/osm2rdf
+[city2graph]: https://github.com/c2g-dev/city2graph
+[c2g-docs]: https://city2graph.net/latest/
+[c2g-changelog]: https://github.com/c2g-dev/city2graph/blob/main/CHANGELOG.md
+[rustgis]: https://github.com/opengeos/RustGIS
+[rustgis-mcp]: https://github.com/opengeos/RustGIS/blob/main/docs/mcp.md
