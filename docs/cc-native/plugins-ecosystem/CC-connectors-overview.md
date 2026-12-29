@@ -66,15 +66,16 @@ Claude can send a file to a connected app and save a file that the app offers
 - **Apps:** only directory connectors whose developer added file support. Custom connectors and MCP
   servers you add yourself don't work.
 - **Approval:** Claude asks before the first file it sends to each app, even in Auto mode or with the
-  tool set to Always allow. Saving a file follows the permission set for that connector tool.
+  tool set to Always allow. Before the first file it saves from each app it usually asks; after that,
+  saving follows the permission set for that connector tool.
 - **Claude Code:** on your computer, saved files go to a connector-downloads folder under `~/.claude/projects` and are
   deleted after 30 days by default; plan mode saves nothing. Claude Code refuses most files named like
   credentials, such as `.env` or `.pem`, unless you attached them yourself, and asks before sending a
   file from outside the working folders unless permissions are bypassed. It needs a Claude account
   sign-in (not an API key or a cloud provider), and setting `DISABLE_TELEMETRY`, `DO_NOT_TRACK` or
   `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turns file transfers off.
-- **Limits:** Claude Code on your computer sends files up to 500 MB each, eight at a time; chats and
-  Claude Code on the web send up to 10 files and 500 MB in total, with attachments up to 400 MB each.
+- **Limits:** Claude Code on your computer sends files up to 500 MB each, eight at a time; chats send
+  up to 10 files and 500 MB in total, with attachments up to 400 MB each.
   Saved files can be up to 500 MB each, 10 at a time. An app can set lower limits.
 - **Data path:** files pass through Anthropic's servers, which keep a temporary encrypted copy of
   sent files, plus a temporary copy of some images and videos for safety scanning that is typically
