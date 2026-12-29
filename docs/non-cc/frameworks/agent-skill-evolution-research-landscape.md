@@ -2,13 +2,13 @@
 title: Agent Skill Evolution Research Landscape
 purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
 created: 2026-09-30
-updated: 2026-12-27
+updated: 2026-12-29
 status: assess
 ---
 
 ## What It Is
 
-Five 2026 research efforts on the *mechanics* of agent skills — how a skill is authored, tested,
+Research efforts from 2026 on the *mechanics* of agent skills — how a skill is authored, tested,
 evolved, or compiled — rather than how it is packaged or distributed (see
 [CC-community-skills-landscape.md](../../cc-community/CC-community-skills-landscape.md) and
 [CC-skills-adoption-analysis.md](../../cc-native/agents-skills/CC-skills-adoption-analysis.md) for the
@@ -19,6 +19,9 @@ batch-triage additions, not rubric-scored, as is SkillNet (added 2026-12-25). Sk
 (SkillLift's benchmarks, WildClawBench and SkillsBench, run on OpenClaw and OpenHands harnesses, not
 CC). Three paper-only entries were removed 2026-11-22 (see Not included). One earlier work is included as
 background: [Voyager](#voyager--a-skill-library-of-executable-code-2023-added-2026-12-27) (2023, added 2026-12-27).
+Two neighbouring topics were added 2026-12-29, neither rubric-scored:
+[harness evolution on a frozen model](#harness-evolution-on-a-frozen-model-added-2026-12-29) and
+[O-Machine](#o-machine--an-asynchronous-harness-added-2026-12-29), an asynchronous harness.
 
 ## SkillLift
 
@@ -51,15 +54,30 @@ winning "all six model × benchmark combinations," +8.8–24.2pp over the one-sh
 
 ## NVlabs Skill2Env
 
-**Repo**: [NVlabs/Skill2Env][skill2env] — Apache-2.0 (project-owned source; third-party material in
-`SkillHub/` keeps its own upstream licenses), last push 2026-11-14 (checked 2026-11-22). Subtitle: "Reinforcing Agents with Collective Skills". Turns [Agent Skills][agentskills-org] into RL-ready terminal tasks in the
-[Harbor][harbor] framework: a planner/creator pipeline (Codex agents in Docker containers) generates
-task instructions, a containerized environment, deterministic tests (`test.sh` + a grading `rubric.md`),
-and a reference solution per skill, retaining only tasks with `retained_tasks >= 1`. This converts a
-*procedural* skill (a `SKILL.md` an agent follows) into a *benchmark task* (an environment an agent is
-scored against) — the inverse direction from SkillLift, which evolves skills from
-task performance. Requires a Codex CLI login and Docker; `--resume` makes batch generation over
-`SkillHub/skills/` restartable.
+**Repo**: [NVlabs/Skill2Env][skill2env] — Apache-2.0 per the LICENSE file for project-owned source (third-party
+material in `SkillHub/` keeps its own licenses), 585 stars, 73 forks, last push 2026-12-22, no releases or tags
+(`gh api`, read 2026-12-29); `pyproject.toml` gives version 0.3.0 (read 2026-12-29). **Paper**:
+[arXiv:2612.31936][skill2env-paper] — "Skill2Env: Reinforcing Agents with Collective Skills" (Xu, Hu, Zhang et al.;
+NVIDIA per the HTML version; v1 2026-12-19; read 2026-12-29).
+
+Turns [Agent Skills][agentskills-org] into reinforcement-learning-ready terminal tasks in the [Harbor][harbor]
+format: a planner/creator pipeline (Codex agents in Docker containers) generates task instructions, a
+containerized environment, deterministic tests (`test.sh` + a grading `rubric.md`) and a reference solution per
+skill. This converts a *procedural* skill (a `SKILL.md` an agent follows) into a *benchmark task* (an environment
+an agent is scored against) — the inverse direction from SkillLift, which evolves skills from task performance.
+Requires a Codex command-line interface (CLI) login and Docker; `--resume` makes batch generation over
+`SkillHub/skills/` restartable (README, read 2026-12-29).
+
+The README now lists two datasets on Harbor Hub: 7,496 tasks "with paper release" and a 1,508-task easy-to-medium
+subset. The paper reports a corpus of 7,971 tasks from about 3.4k skills, and a footnote says the initially
+released dataset was generated with a different model (Kimi-K3-max, not GPT-5.6 Sol) "for legal reasons". Its
+training results, the authors' own: after 150 steps of reinforcement learning, Qwen-3.8 27B gains 9.0 percentage
+points (pp) on Terminal-Bench 2.1 and 7.1 pp on S2EBench, the authors' private benchmark (all read 2026-12-29).
+
+**Name clash**: [arXiv:2609.33772][skill2env-other] is a different paper also named Skill2Env ("Capability-Oriented
+Environment Synthesis from Skills for General Agents", by other authors); its HTML version links
+[AllSpark-Research/AgentEnv][agentenv], not the NVIDIA repo (read 2026-12-29). The entry and scores here are for
+NVlabs/Skill2Env.
 
 `subject: skills`
 
@@ -305,11 +323,79 @@ papers in this document cite it, among them [CASD](#casd--coding-agent-skill-dis
 [AIP](#aip--skills-as-typed-execution-graphs-added-2026-12-22). A close memory design (our reading) is
 [Memory as Program (MemAP)](agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure), which also
 makes experience executable but the other way round: Voyager grows a library of model-written programs, while MemAP
-keeps its programs fixed and updates the records and thresholds they run over (our reading). `subject: skills`
+keeps its programs fixed and updates the records and thresholds they run over (our reading). The
+[MemAP repo][memap-code] is still a skeleton per its README, with no licence found, no releases or tags, 10 stars and
+1 fork (`gh api`, read 2026-12-29). `subject: skills`
 
 Background entry, not rubric-scored: the reference repo has 7,398 stars (read 2026-12-27) but no commit on `main` since 2023-07-27. The name is
 unrelated to [OpenAI's Voyager partner program](../coding-agents/codex-cli-analysis.md#authentication-and-access),
 on the pages read.
+
+## Harness evolution on a frozen model (added 2026-12-29)
+
+The same loop applied one level up: the model weights stay fixed and the code and policies around the model are
+what gets rewritten. The method-by-method comparison of harness search lives in
+[weco-aide-recursive-self-improvement-analysis.md § Harness search results](../reference/weco-aide-recursive-self-improvement-analysis.md#harness-search-results);
+the two entries below are additions from this batch.
+
+### RSI-Galaxy
+
+**Paper**: [arXiv:2612.41368][rsigalaxy] — "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents"
+(Li, Liu, Jiang et al., 11 authors, KlingAI Research; v1 2026-12-24; CC BY 4.0; read 2026-12-29). Paper only: no
+code link in the abstract page or HTML version, the [project page][rsigalaxy-site] shows no code link (its arXiv and
+Hugging Face buttons read "coming soon"), and a GitHub repository search found only the page's own repo. The Hugging
+Face papers page was not checked (all read 2026-12-29).
+
+Three stages of recursive self-improvement (RSI): evolve five harness modules (prompt, plan, tool, memory, compact)
+per task around a fixed main loop; scale this over tasks built from more than 1,000 Model Context Protocol (MCP)
+services; then distil passing traces into one model by supervised fine-tuning. Authors' results, not independently
+reproduced (read 2026-12-29): with DeepSeek-V4.1-Flash-1017 held fixed under a ReAct loop, evolved harnesses add
+6.33 pp on AutomationBench, 5.51 pp on MCPMark Verified and 4.79 pp on SkillsBench, and an average of 4.48 pp on
+the Codex harness. The test-time gain is not held out (our reading): each harness is revised up to five times using
+that benchmark task's own grader score, then frozen and re-run on the same task against a single run of the
+unmodified harness.
+
+### Meta-Harness on Harvey's Legal Agent Benchmark
+
+**Source**: the experiment's [README][ho-lab] in [JoelNiklaus/harness-optimization][ho] (MIT, a fork of the
+[Meta-Harness][meta-harness] repo, 83 stars, last push 2026-08-12; `gh api`, read 2026-12-29). The benchmark is
+Harvey's ([harveyai/harvey-labs][harvey-labs], MIT); the run is Joel Niklaus's, not Harvey's (his GitHub profile
+names Hugging Face as employer, read 2026-12-29).
+
+An automated loop, with Claude as proposer, rewrites the harness around DeepSeek-V4-Pro. Reported on a held-out
+100-task test split, one trial, `claude-sonnet-4-6` as judge (author's results, not reproduced by us; read
+2026-12-29):
+
+| Harness | Pooled criterion pass rate | All-pass rate (every criterion of a task) |
+|---|---|---|
+| Legal Agent Benchmark (LAB) vanilla | 63.4% | 0.0% |
+| Best evolved (`matter_audit_allwork`) | 80.1% | 5.0% |
+
+Read it with these limits. The split is a seeded approximation of Harvey's unpublished one, and harnesses were
+optimized on 24 development tasks and not selected on the test split. Part of the gain is robustness, such as
+deliverables not landing where the grader reads and truncated tool-call JSON. A harness variant tuned on V4-Pro kept
+its gain on DeepSeek V4 Flash (+14.4 pp) and was flat on Nemotron-3 Ultra (+0.4 pp); the README says robustness
+mechanisms transferred and prompt playbooks did not.
+
+`subject: harness`
+
+## O-Machine — an asynchronous harness (added 2026-12-29)
+
+**Paper**: [arXiv:2612.34304][omachine] — "O-Machine: Asynchronous Agent Harnesses for Persistent Intelligence"
+(Nie, Yu, Xiang et al., 7 authors; the HTML version names Harbin Institute of Technology, Tongji, Shanghai Jiao Tong
+and Sun Yat-sen universities and the Shanghai Innovation Institute; v1 2026-12-21; read 2026-12-29). **Code**:
+[EricSanchezok/o-machine][omachine-repo], which the paper names (MPL-2.0 per the LICENSE file, 36 stars, release
+v0.1.8 of 2026-12-26; `gh api`, read 2026-12-29). The repo is a personal agent product in Rust; its `experiments/`
+directory describes a discrete-event simulator for the paper's setting, and no file path in the tree names AppWorld or
+Gaia2 (read 2026-12-29).
+
+This is concurrency inside a harness, not harness evolution. One agent runs speculative trajectories on shared
+snapshots, merges revisions while their effects can still be withdrawn, and checks that results commute before
+committing. Authors' results (read 2026-12-29): against queueing, 11 to 18 times lower latency for quick requests
+and 38% to 55% lower session API cost; 16% to 49% lower cost than buffered strict optimistic concurrency control;
+in simulation a 0.14% mean commit violation rate with no uncommitted action leaked.
+
+`subject: harness`
 
 ## Cross-References
 
@@ -334,7 +420,13 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 |---|---|
 | [SkillLift (arXiv:2609.15396)][skilllift-paper] | Abstract, method summary; confirms the GitHub pairing |
 | [WalteR-MittY-pro/SkillLift][skilllift] | README (fetched via GitHub contents API, 2026-09-30), MIT license, repo metadata |
-| [NVlabs/Skill2Env][skill2env] | README (fetched via GitHub contents API, 2026-09-30), Apache-2.0 license, repo metadata |
+| [NVlabs/Skill2Env][skill2env] | README, LICENSE, `pyproject.toml`, repo metadata via `gh api` (2026-12-29) |
+| [Skill2Env (arXiv:2612.31936)][skill2env-paper] | Abstract page and HTML: corpus size, release footnote, training results (2026-12-29) |
+| [Skill2Env, other paper (arXiv:2609.33772)][skill2env-other] · [AgentEnv][agentenv] | Abstract page and HTML: title, authors, repo link (2026-12-29) |
+| [MemoryAsProgram/MemAP-code][memap-code] | README, file tree, licence, stars via `gh api` (2026-12-29) |
+| [RSI-Galaxy (arXiv:2612.41368)][rsigalaxy] · [project page][rsigalaxy-site] | Abstract page, HTML and project page: method, results, evaluation protocol, no code link (2026-12-29) |
+| [JoelNiklaus/harness-optimization][ho] · [LAB README][ho-lab] · [harveyai/harvey-labs][harvey-labs] | READMEs and repo metadata via `gh api`: setup, split, results, limits (2026-12-29) |
+| [O-Machine (arXiv:2612.34304)][omachine] · [repo][omachine-repo] | Abstract page and HTML: method, results; repo: README, LICENSE, file tree, releases (2026-12-29) |
 | [Adaptive Skill Granularity (arXiv:2610.31461)][adaptive-skill] | Abstract and method summary (2026-11-12); the HTML version names the code repo (checked 2026-11-22) |
 | [Jayceon-3/Adaptive-Skill-Agent][adaptive-skill-repo] | Repo metadata (2026-11-22) |
 | [CASD (arXiv:2609.26261)][casd] | Abstract page and PDF text: method, benchmark results, cost, no code link (2026-12-03) |
@@ -351,6 +443,18 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [MineDojo/Voyager][voyager-repo] | LICENSE, stars, forks, commit and push dates via `gh api` (2026-12-27) |
 | [Plan 0009][plan] | Lead list and rubric scope for this batch |
 
+[skill2env-paper]: https://arxiv.org/abs/2612.31936
+[skill2env-other]: https://arxiv.org/abs/2609.33772
+[agentenv]: https://github.com/AllSpark-Research/AgentEnv
+[memap-code]: https://github.com/MemoryAsProgram/MemAP-code
+[rsigalaxy]: https://arxiv.org/abs/2612.41368
+[rsigalaxy-site]: https://rsi-galaxy.github.io/
+[ho]: https://github.com/JoelNiklaus/harness-optimization
+[ho-lab]: https://github.com/JoelNiklaus/harness-optimization/blob/main/legal_agent_bench/README.md
+[meta-harness]: https://github.com/stanford-iris-lab/meta-harness
+[harvey-labs]: https://github.com/harveyai/harvey-labs
+[omachine]: https://arxiv.org/abs/2612.34304
+[omachine-repo]: https://github.com/EricSanchezok/o-machine
 [voyager-paper]: https://arxiv.org/abs/2305.16291
 [voyager-pdf]: https://arxiv.org/pdf/2305.16291v2
 [voyager-site]: https://voyager.minedojo.org/
