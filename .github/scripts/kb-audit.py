@@ -14,6 +14,7 @@ Exit codes:
     2 = bad arguments, unreadable repo or other internal error; no report
 """
 import argparse
+import os
 import subprocess
 import sys
 from datetime import UTC, date, datetime
@@ -86,11 +87,14 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
-        report = audit(args)
+        print(audit(args), flush=True)
+    except BrokenPipeError:
+        # Reason: the reader (e.g. head) left early; drop the rest so exit does not flush into it.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 0
     except Exception as e:  # Reason: any failure must exit 2, never look like a finished report.
         print(f"ERROR: audit of {args.root} failed: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
-    print(report)
     return 0
 
 

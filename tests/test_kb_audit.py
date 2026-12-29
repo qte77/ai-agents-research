@@ -1,4 +1,5 @@
 """Unit tests for lib/kb_audit.py and its CLI: the report-only KB hygiene audit (plan row N457)."""
+import os
 import subprocess
 import sys
 import tempfile
@@ -32,6 +33,17 @@ class BodyLinesTest(unittest.TestCase):
         text = "---\nt: 1\n---\nkeep\n```\ncode\n```\n<!-- a\nb -->\n[r]: x.md\nx `$5` y"
         self.assertEqual(ka.body_lines(text),
                          ["", "", "", "keep", "", "", "", "", "", "", "x  y"])
+
+
+    def test_comment_opener_inside_code_hides_nothing(self):
+        text = "a `<!--` b\nkeep\n```\n<!--\n```\nalso\n``x <!-- y``\nlast <!-- c --> tail"
+        self.assertEqual(ka.body_lines(text),
+                         ["a  b", "keep", "", "", "", "also", "", "last  tail"])
+        self.assertEqual(ka.word_count("a `<!--` b\nc d\n<!-- gone -->"), 4)  # a b c d
+
+    def test_fence_inside_a_comment_and_unclosed_comment(self):
+        self.assertEqual(ka.body_lines("<!--\n```\n-->\nkeep"), ["", "", "", "keep"])
+        self.assertEqual(ka.body_lines("a <!-- b\nkeep"), ["a <!-- b", "keep"])
 
 
 class NearDuplicateTest(unittest.TestCase):
@@ -87,7 +99,7 @@ class GlossaryTest(unittest.TestCase):
         self.assertEqual(self.owners["mcp"][1], {"docs/x/o.md"})
         self.assertEqual(self.owners["model context protocol"][1], {"docs/x/o.md"})
         self.assertEqual(self.owners["sandbox"][1], {"docs/s.md"})
-        self.assertEqual(self.owners["turn"][1], {"docs/y/one.md", "docs/y/two.md"})
+        self.assertEqual(self.owners["agent loop"][1], {"docs/y/one.md", "docs/y/two.md"})
         self.assertIn("copilot", self.owners)
         self.assertNotIn("term", self.owners)
 
@@ -96,12 +108,18 @@ class GlossaryTest(unittest.TestCase):
                 "**Agent loop** is the cycle\n**Model Context Protocol (MCP)** - x\n")
         hits = ka.outside_definitions({"docs/z.md": text}, self.owners)
         self.assertEqual([(h[1], h[2]) for h in hits],
-                         [(1, "MCP"), (2, "Sandbox"), (3, "turn"), (4, "Agent loop"), (5, "MCP")])
+                         [(1, "MCP"), (2, "Sandbox"), (4, "Agent loop"), (5, "MCP")])
 
     def test_owner_mentions_longer_bold_text_and_code_are_not_flagged(self):
         docs = {"docs/x/o.md": "**MCP** — the owner",
                 "docs/z.md": "**MCP server**: x\nUses **MCP**: y\n**MCP** servers\n```\n**MCP**: c\n```"}
         self.assertEqual(ka.outside_definitions(docs, self.owners), [])
+
+
+    def test_single_word_fragments_of_a_comma_list_are_not_terms(self):
+        rows = ("| Term | Expansion | Owner |\n|---|---|---|\n"
+                "| Semantic, IPC, Agent identity, resume | — | [o](o.md) |\n| Sandbox | — | [s](s.md) |\n")
+        self.assertEqual(set(ka.glossary_owners(rows)), {"ipc", "agent identity", "sandbox"})
 
 
 class OverlongTest(unittest.TestCase):
@@ -153,6 +171,29 @@ class VolatileTest(unittest.TestCase):
         self.assertEqual(ka.unmarked_figures({"docs/a.md": text}), [("docs/a.md", 2, "$6")])
 
 
+    def test_nested_parentheses_keep_the_read_date(self):
+        docs = {"docs/a.md": "5 stars (vendor page (docs), read 2025-01-01)\n\n1) x :( 6 stars (read 2025-01-02)"}
+        self.assertEqual([h[2] for h in ka.stale_reads(docs, TODAY, 90)], ["2025-01-01", "2025-01-02"])
+        self.assertEqual(ka.unmarked_figures(docs), [])
+
+    def test_checked_dates_a_figure_and_goes_stale(self):
+        docs = {"docs/a.md": "5 stars (checked 2025-01-01)"}
+        self.assertEqual(ka.unmarked_figures(docs), [])
+        self.assertEqual(ka.stale_reads(docs, TODAY, 90), [("docs/a.md", 1, "2025-01-01")])
+
+    def test_table_lead_in_dates_every_row_of_that_table_only(self):
+        text = ("Counts (read 2026-06-01):\n\n| a | 5 stars |\n|---|---|\n| b | 6 stars |\n\n"
+                "| c | 7 stars |\n\nplain 8 stars\n\nOld (read 2026-06-01).\n\nbetween\n\n| d | 9 stars |")
+        self.assertEqual([h[2] for h in ka.unmarked_figures({"docs/a.md": text})],
+                         ["7 stars", "8 stars", "9 stars"])
+
+    def test_figures_after_reassess_colon_in_the_same_cell_are_thresholds(self):
+        text = ("| a | 21 stars. Reassess: 1,000 stars, or a user | 30 stars |\n\n"
+                "We reassess it at 40 stars")
+        self.assertEqual([h[2] for h in ka.unmarked_figures({"docs/a.md": text})],
+                         ["21 stars", "30 stars", "40 stars"])
+
+
 class DeadLinkTest(unittest.TestCase):
     def test_only_missing_relative_targets(self):
         text = ("[a](ok.md#x) [b](gone.md) [c](https://e.com/x.md) [d](mailto:a) [e](#h)\n"
@@ -162,10 +203,72 @@ class DeadLinkTest(unittest.TestCase):
                          [(1, "gone.md"), (2, "../s/run.js"), (6, "ref-gone.md"), (7, "gone2.md")])
 
 
+    def test_links_after_a_longer_fence_and_images_are_checked(self):
+        text = ("````\n```\n[a](in-code.md)\n````\n[b](after.md)\n![c](img.png)\n"
+                "[![d](badge.svg)](linked.md)\n`<!--` [e](e.md) -->")
+        hits = ka.dead_links({".claude/s.md": text}, lambda _: False)
+        self.assertEqual(sorted((h[1], h[2]) for h in hits),
+                         [(5, "after.md"), (6, "img.png"), (7, "badge.svg"), (7, "linked.md"), (8, "e.md")])
+
+    def test_target_outside_the_repo_is_dead_even_if_it_exists(self):
+        hits = ka.dead_links({".claude/s.md": "[a](../../x.md) [b](../..) [c](../ok.md)"}, lambda _: True)
+        self.assertEqual([h[2] for h in hits], ["../../x.md", "../.."])
+
+
 class CliTest(unittest.TestCase):
-    def run_cli(self, root, *args):
-        return subprocess.run([sys.executable, str(SCRIPTS / "kb-audit.py"), "--root", str(root), *args],
-                              capture_output=True, text=True, check=False)
+    def command(self, root, *args):
+        return [sys.executable, str(SCRIPTS / "kb-audit.py"), "--root", str(root), *args]
+
+    def run_cli(self, root, *args, **env):
+        return subprocess.run(self.command(root, *args), capture_output=True, text=True, check=False,
+                              env={**os.environ, **env})
+
+    def make_repo(self, tmp, files):
+        root = Path(tmp)
+        for name, text in files.items():
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(text, encoding="utf-8")
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+        return root
+
+    def test_every_check_is_wired_and_flags_change_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_repo(tmp, {
+                "docs/glossary.md": GLOSSARY,
+                "docs/a.md": f"{words(40)}\n\n**MCP**: again\n",
+                "docs/b.md": f"{words(40)}\n\nx (read 2026-01-01)\n\n7 stars\n\n{words(30, 'z')}\n",
+                ".claude/s.md": "[b](gone.md)\n",
+            })
+            out = self.run_cli(root, "--today", "2026-06-30", "--max-words", "60")
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertIn("Summary: 1 near-duplicate pairs, 1 outside definitions, 1 overlong docs, "
+                          "1 stale reads, 1 undated figures, 1 dead links", out.stdout)
+            for line in ("docs/a.md:1 ~ docs/b.md:1", "docs/a.md:3 defines MCP", "docs/b.md: 75 words"):
+                self.assertIn(line, out.stdout)
+            flags = self.run_cli(root, "--today", "2026-06-30", "--max-age-days", "999", "--min-words", "41")
+            self.assertIn("Summary: 0 near-duplicate pairs, 1 outside definitions, 0 overlong docs, "
+                          "0 stale reads", flags.stdout)
+
+    def test_unencodable_report_is_exit_2_without_traceback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_repo(tmp, {"docs/glossary.md": GLOSSARY, "docs/a.md": "12k\u2605\n"})
+            out = self.run_cli(root, PYTHONIOENCODING="ascii")
+            self.assertEqual(out.returncode, 2, out.stderr)
+            self.assertNotIn("Traceback", out.stderr)
+            self.assertIn("UnicodeEncodeError", out.stderr)
+
+    def test_closed_pipe_is_quiet_exit_0(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_repo(tmp, {"docs/glossary.md": GLOSSARY})
+            read_end, write_end = os.pipe()
+            os.close(read_end)
+            try:
+                out = subprocess.run(self.command(root), stdout=write_end, stderr=subprocess.PIPE,
+                                     text=True, check=False)
+            finally:
+                os.close(write_end)
+            self.assertEqual((out.returncode, out.stderr), (0, ""))
 
     def test_report_on_tracked_files_is_exit_0_and_today_is_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:
