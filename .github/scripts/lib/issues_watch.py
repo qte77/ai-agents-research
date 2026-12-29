@@ -1,0 +1,105 @@
+"""Pure logic for the weekly upstream issues report (plan 0024 N525).
+
+Ranks issues opened in the last few days in the Claude Code and Agent SDK repositories
+by reactions. Ranking by recent updates instead only repeats long-standing issues.
+The report goes into a public issue, so every upstream title and reference is written
+as code-span text: GitHub renders no link, @-mention, #-reference or HTML there, and a
+plain-text reference leaves no cross-reference entry on the upstream issue.
+"""
+import re
+from datetime import date, timedelta
+
+from lib.gh_trending import clean_description, is_safe_full_name
+
+REPOS = (
+    "anthropics/claude-code",
+    "anthropics/claude-agent-sdk-python",
+    "anthropics/claude-agent-sdk-typescript",
+)
+WINDOW_DAYS = 8
+TOP_N = 10
+
+# Reason: owner rule, no mail addresses in published text; titles are third-party input.
+_ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
+def build_query(repo: str, today: date, window_days: int = WINDOW_DAYS) -> str:
+    """Search query for issues opened in ``repo`` within the window."""
+    if not is_safe_full_name(repo):
+        raise ValueError(f"unsafe repository name: {repo!r}")
+    since = (today - timedelta(days=window_days)).isoformat()
+    return f"repo:{repo} is:issue created:>={since}"
+
+
+def clean_title(text: str | None, max_len: int = 100) -> str:
+    """Neutralise an upstream title: redact addresses, then wrap it in a code span."""
+    if isinstance(text, str):
+        text = _ADDRESS.sub("[address removed]", text)
+    return clean_description(text, max_len=max_len) or "`(no title)`"
+
+
+def issue_ref(repo: str, number: object) -> str | None:
+    """``owner/repo#N`` as a code span, or None for anything not plainly safe."""
+    if not is_safe_full_name(repo):
+        return None
+    # Reason: bool is an int subclass; a number must be a real positive int.
+    if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+        return None
+    return f"`{repo}#{number}`"
+
+
+def pick_rows(items: list, top_n: int = TOP_N) -> list[dict]:
+    """Keep well-formed issues (no pull requests), most reactions first, capped."""
+    rows = []
+    for item in items:
+        if not isinstance(item, dict) or "pull_request" in item:
+            continue
+        number = item.get("number")
+        if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+            continue
+        reactions = item.get("reactions")
+        count = reactions.get("total_count") if isinstance(reactions, dict) else 0
+        if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+            count = 0
+        rows.append({"number": number, "reactions": count, "title": item.get("title")})
+    rows.sort(key=lambda r: (r["reactions"], r["number"]), reverse=True)
+    return rows[:top_n]
+
+
+def count_issues(results: dict) -> int:
+    """Issues opened in the window across all repos that answered."""
+    return sum(r.get("total", 0) for r in results.values() if "error" not in r)
+
+
+def skipped_repos(results: dict) -> list[str]:
+    """Repos whose search failed."""
+    return [repo for repo, r in results.items() if "error" in r]
+
+
+def render_report(today: date, results: dict, window_days: int = WINDOW_DAYS) -> str:
+    """Markdown body for the report issue."""
+    since = (today - timedelta(days=window_days)).isoformat()
+    lines = [
+        f"## Upstream issues watch, {today.isoformat()}",
+        "",
+        f"Issues opened since {since} in each repository, most reactions first.",
+        "These are unverified leads: titles are upstream text, shown as code and not "
+        "checked against first-party docs. References are plain text, not links.",
+    ]
+    for repo, result in results.items():
+        lines += ["", f"### {repo}", ""]
+        if "error" in result:
+            lines.append(f"Skipped: {result['error']}")
+            continue
+        rows, total = result.get("rows", []), result.get("total", 0)
+        if not rows:
+            lines.append("No issues opened in the window.")
+            continue
+        for row in rows:
+            ref = issue_ref(repo, row["number"])
+            if ref is None:
+                continue
+            lines.append(f"- {ref} · {row['reactions']} reactions · {clean_title(row['title'])}")
+        if total > len(rows):
+            lines += ["", f"Showing {len(rows)} of {total}; the other {total - len(rows)} are left out."]
+    return "\n".join(lines) + "\n"
