@@ -241,6 +241,14 @@ Vendor pages read 2026-12-11. Each row says what an agent operator needs; the pa
 - **Contract**: pass inherited environment through unchanged, reach `exec` within about three seconds, print nothing before it, do not read standard input. When the launcher is unusable Claude Code refuses to start the process rather than run it unwrapped. The vendor error entries are indexed in [CC-error-messages-reference.md](../sessions/CC-error-messages-reference.md#claude-code-runtime-error-reference-first-party).
 - **Not the same as** `CLAUDE_CODE_SHELL_PREFIX`, which wraps Bash tool calls, hooks and stdio MCP servers as one quoted string.
 
+### Background helper processes
+
+- **Supervisor**: the background service that hosts agent view sessions. Claude Code starts it the first time you background a session or open agent view, and it can stop the process of a finished session left unattached for an hour or more; the conversation stays on disk ([agent view][agent-view], read 2026-12-29). `claude daemon status`, `claude daemon logs` and `claude daemon stop --any` inspect and stop it (`--keep-workers` leaves sessions running for the next supervisor); its log is `~/.claude/daemon.log`. `claude daemon --help` (2.1.358) also lists `run` and `uninstall` and says service install is disabled in this version: the supervisor runs on demand and exits once no client is connected and no background session is running.
+- **Process labels**: `ps` shows the terminal host as `claude bg-pty-host` and a pre-started session as `claude bg-spare`. A [corporate launcher](#corporate-launcher) removes both labels because its `exec` rebuilds the argument list, and it also wraps "the warm standby sessions the service keeps ready" ([corporate launcher][corporate-launcher], read 2026-12-29).
+- **Warm spares in the changelog**: released under memory pressure (2.1.133); a launch falls back to a fresh process when the pre-warmed worker is unhealthy (2.1.141); the idle worker stays out of `ListAgents` and `SendMessage` until a task claims it (2.1.238); later fixes made claimed spares apply the project's settings, such as `env` values and `autoCompactWindow` ([changelog][cc-changelog]).
+- **Observed, not documented** (2.1.358, one Linux machine, supervisor log since 2026-10-10): up to four spares alive at once; a new background session claims one, and the log names what triggered the claim (a spare request, a slash command, the fleet view, a respawn); an unclaimed spare was retired after about 60 minutes idle, and twice sooner (5 and 12 minutes) when memory was low. These counts and timings are one machine's sample, not documented behaviour.
+- **No control for spares alone**: no documented setting caps the number of spares or turns off only them (agent view, env vars, settings and CLI reference pages checked 2026-12-29). `disableAgentView` or `CLAUDE_CODE_DISABLE_AGENT_VIEW` turns off background agents and agent view entirely. A request for a cap or off switch is open as [anthropics/claude-code#119245][gh-119245] (opened 2026-12-21, still open 2026-12-29).
+
 ### Projects
 
 Documented as public beta (read 2026-12-11). A project is a coordinator conversation plus cloud-session threads; threads start with project instructions (up to 16,000 characters) and project memory (a `MEMORY.md` index, separate from local auto memory), plus each repository's `CLAUDE.md`, but not the repositories' `.mcp.json` servers or `.claude/settings.json` hooks, permission rules and `env`. A thread can be run on your own computer through Remote Control instead. The model and effort for new threads, and the coordinator's model, are set in **Project settings > General**; a task can ask for another model (read 2026-12-18). Projects draw on plan usage faster than one session. A thread works on a new branch from the repository's default branch and watches its pull request with auto-fix on, whatever your setting for other cloud sessions (read 2026-12-18). Code work needs github.com repositories with the Claude GitHub App installed. For the underlying cloud-session and Remote Control mechanics see [CC-remote-control-analysis.md](../ci-remote/CC-remote-control-analysis.md).
@@ -299,7 +307,10 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 | [CC advisor docs][advisor-cc] | `--advisor` flag (hidden, not in `--help`), accepted but no-op when the advisor tool is disabled |
 | [Deep links][deep-links] | `claude-cli://` scheme, parameters, handler registration (read 2026-12-11) |
 | [Keybindings][keybindings] | `keybindings.json` contexts, actions, reserved keys (read 2026-12-11) |
-| [Corporate launcher][corporate-launcher] | `CLAUDE_CODE_PROCESS_WRAPPER` / `processWrapper` contract (read 2026-12-11) |
+| [Corporate launcher][corporate-launcher] | `CLAUDE_CODE_PROCESS_WRAPPER` / `processWrapper` contract (read 2026-12-11); helper process labels and warm standby sessions (read 2026-12-29) |
+| [Agent view][agent-view] | Supervisor process, `claude daemon` commands, where state is stored, turning agent view off (read 2026-12-29) |
+| [Claude Code changelog][cc-changelog] | Warm-spare entries 2.1.133, 2.1.141, 2.1.238, 2.1.329 (read 2026-12-29) |
+| [anthropics/claude-code#119245][gh-119245] | Open request for a setting to cap or turn off spares (read 2026-12-29) |
 | [Projects][claude-projects] | Coordinator conversation and cloud threads, public beta (read 2026-12-11) |
 | [Desktop on Linux][desktop-linux] | Beta apt install, Cowork requirements (read 2026-12-11) |
 | [Desktop in WSL][desktop-wsl] | WSL 2 sessions in the Code tab (read 2026-12-11) |
@@ -335,6 +346,8 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 [deep-links]: https://code.claude.com/docs/en/deep-links
 [keybindings]: https://code.claude.com/docs/en/keybindings
 [corporate-launcher]: https://code.claude.com/docs/en/corporate-launcher
+[cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+[gh-119245]: https://github.com/anthropics/claude-code/issues/119245
 [claude-projects]: https://code.claude.com/docs/en/claude-projects
 [desktop-linux]: https://code.claude.com/docs/en/desktop-linux
 [desktop-wsl]: https://code.claude.com/docs/en/desktop-wsl
