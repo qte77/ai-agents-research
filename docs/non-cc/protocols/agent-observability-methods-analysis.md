@@ -2,7 +2,7 @@
 title: "Agent Observability Methods Analysis"
 purpose: Technical analysis of 21 observability tools in seven categories (five tracing patterns, multi-agent, lightweight) for AI agent behavior.
 created: 2025-08-24
-updated: 2026-12-16
+updated: 2026-12-29
 status: assess
 ---
 
@@ -53,7 +53,7 @@ Claude Code's own first-party OTel telemetry — span hierarchy, distributed-tra
 
 ## OpenTelemetry GenAI Semantic Conventions
 
-The OpenTelemetry community maintains semantic conventions for generative AI and agent telemetry, a vendor-neutral naming scheme for spans, metrics and events. The agent conventions came out of a 2025 effort described in the [OpenTelemetry blog][otel-blog] (the blog's page text shows no date; its URL path says 2025): the initial agent convention was based on Google's AI agent [white paper][kaggle-agents], and the blog named IBM Bee Stack, IBM wxFlow, CrewAI, AutoGen, LangGraph and others as targets of a framework-conventions effort. Those are the 2025 stated targets, not a current status.
+The OpenTelemetry community maintains semantic conventions for generative AI and agent telemetry, a vendor-neutral naming scheme for spans, metrics and events. The agent conventions came out of a 2025 effort described in the [OpenTelemetry blog][otel-blog] (dated 2025-03-06 in the post's [front matter][otel-blog-src], authors from IBM and Google; the rendered page shows no date; read 2026-12-29): the initial agent convention was based on Google's AI agent [white paper][kaggle-agents], and the blog named IBM Bee Stack, IBM wxFlow, CrewAI, AutoGen, LangGraph and others as targets of a framework-conventions effort. Those are the 2025 stated targets, not a current status.
 
 ### Status and hosting
 
@@ -80,7 +80,7 @@ What each agent product or framework documents emitting, as read in its own docs
 | Pydantic AI | spans per run, model request and tool call; histogram metrics | GenAI conventions 1.37.0 (docs call them experimental) | documented | [docs][pai-logfire] |
 | LangChain, LangGraph | spans, via LangSmith's OTel switch | LangSmith attribute mapping incl. GenAI attributes | documented | [docs][ls-otel] |
 | Strands Agents | traces; metrics on a separate page | GenAI conventions; opt-in variable for the latest | documented | [docs][strands-traces] |
-| Microsoft Agent Framework | traces, logs, metrics | GenAI conventions (`invoke_agent`, `chat`, `execute_tool` spans) | documented (page dated 2026-11-10) | [docs][maf-obs] |
+| Microsoft Agent Framework | traces, logs, metrics | GenAI conventions (`invoke_agent`, `chat`, `execute_tool` spans) | documented (page updated 2026-12-18, read 2026-12-29); in Python, trace context goes to MCP servers in `params._meta` of `tools/call` (W3C format by default), not to hosted MCP tools | [docs][maf-obs] |
 | Google ADK | traces over OTLP in the Kotlin quick start; page also lists logs and metrics | none named on the page | documented | [docs][adk-obs] |
 | LiteLLM proxy | operational spans; opt-in metrics and events | default spans are infrastructure spans; opt-in variable switches to the latest GenAI conventions | documented | [docs][litellm-otel] |
 | MCP | convention page only (not a product) | own page in the GenAI conventions repo | Development | [spec page][otel-mcp] |
@@ -105,6 +105,53 @@ Checked and left out: GitHub Copilot (the Copilot CLI docs page read had no Open
 - **Proxy capture, [Helicone](#helicone)**: change the base URL to its gateway; no app instrumentation. The gateway page read does not mention OpenTelemetry. For gateways generally see [llm-routers-gateways-landscape.md](../infrastructure/llm-routers-gateways-landscape.md).
 
 **History and propagation**: OpenTelemetry is a CNCF project formed by merging OpenTracing and OpenCensus ([OpenTelemetry docs][otel-what]); cross-service trace propagation uses the W3C Trace Context `traceparent` header, a W3C Recommendation (2021-11-23 edition, [W3C][w3c-tc]).
+
+**Hosted backends that ingest agent OpenTelemetry** (added 2026-12-29; outside the 21-tool comparison below; vendor-stated, not tested here):
+
+- **Grafana Cloud Agent Observability**: captures LLM generations, tool calls, workflow steps, token usage and cost ([docs][grafana-agent-obs]). The [get-started page][grafana-agent-start] lists four ingest paths: Grafana's own SDKs, OpenTelemetry, traces of Claude Platform Messages API requests without an SDK, and sessions from supported coding agents. OpenTelemetry ingest is in public preview ([what's new, 2026-10-19][grafana-otel-new]). Status: public preview announced 2026-04-21 as AI Observability; an update note on the [launch post][grafana-blog] says it became generally available on 2026-07-30 and was renamed Agent Observability. The pages read do not name the GenAI semantic conventions (all read 2026-12-29).
+- **Google Cloud Application Monitoring**: the [agent observability page][gcp-agent-obs] (no date on the page, read 2026-12-29) says Application Monitoring provides both agent and application observability. Aggregation uses labels and events that follow the GenAI semantic conventions, and metrics such as model-call count and token usage are derived from trace data. It recommends the Agent Development Kit, whose telemetry it calls consistent with those conventions; the ADK row above cites an ADK page that names no convention. The page names no pricing.
+
+**The `agent-observability` GitHub topic** lists 754 repositories (`gh api` search, read 2026-12-29). Owners tag themselves, so it mixes tracing platforms, control planes and traffic inspectors, and Langfuse's repository does not carry the tag ([topic page][gh-topic-obs]). Use it to find candidates, not as a complete list; stars are not adoption evidence.
+
+## Correlating Agent Telemetry with IT and Network Logging
+
+Agent observability reuses established logging practice; it does not replace it. A run is a trace, a step is a span, a message or decision is a log record, and tokens and latency are metrics, all carried by signals that IT operations already collect (our mapping, in line with the GenAI conventions under [Status and hosting](#status-and-hosting)). Four things are new for agents and have no counterpart in the older standards:
+
+- **Model and tool spans**: named operations such as `invoke_agent` and `execute_tool`, not just HTTP calls.
+- **Prompt and response content**: free text that may hold personal or confidential data, so more sensitive than a classic log line.
+- **Tokens and cost**: usage counts per model call.
+- **Multi-agent handoffs and delegation**: which agent acted, and on whose authority.
+
+Everything else maps onto old practice: severities, timestamps, host and process identity, trace IDs, retention, access control and audit content. The table shows where each established practice meets agent telemetry. "Stated" means the standard or convention says it; "inference" means the mapping is ours and no source read states it.
+
+Two outside framings point the same way. An IBM [explainer][ibm-agent-obs] groups agent telemetry as MELT (metrics, events, logs, traces), the classic observability split, and names OpenTelemetry as the collection framework (no date on the page, read 2026-12-29). The AgentOps taxonomy paper ([arXiv 2411.05285][arxiv-agentops], Data61 CSIRO, v2 of 2024-11-30) proposes span types for agent, reasoning, planning, workflow, task, tool, evaluation, guardrail and LLM steps under one trace, and ties guardrail tracing to auditing; the authors state that the taxonomy has not yet been validated in case studies or a prototype.
+
+| Established practice | What it records | Agent-telemetry counterpart | How they connect | Status/evidence |
+|---|---|---|---|---|
+| Syslog ([RFC 5424][rfc5424]) | One message per event: priority (facility x 8 + severity, severities 0-7), timestamp, hostname, app name, process ID, message ID, structured data, free text | An agent event as an OpenTelemetry log record with a severity | The OpenTelemetry [log data model][otel-logs-dm] names syslog as a system format it must be able to represent. Its [appendix][otel-logs-appendix] gives an example mapping (HOSTNAME to `host.name`, APP-NAME to `syslog.identifier`, MSG to Body, severities to `SeverityNumber`); the appendix says of itself that it is not a spec | Stated: data model Stable, appendix mapping non-normative (read 2026-12-29). Inference: that agent events should flow through a syslog pipeline |
+| W3C Trace Context ([Recommendation][w3c-tc]) | `traceparent`: version, trace ID, parent ID, flags; `tracestate` for vendor data | One trace ID across the model call, the MCP tool call and the downstream service | The [MCP convention][otel-mcp] says instrumentations SHOULD inject `traceparent`, `tracestate` and `baggage`, unprefixed, into the MCP request `params._meta`, and servers SHOULD by default use the extracted context as parent | Stated: MCP convention at Development (read 2026-12-29) |
+| OpenTelemetry [log data model][otel-logs-dm] | Timestamp, severity, body, resource, attributes, plus optional `TraceId`, `SpanId` and `TraceFlags` as W3C defines them | Agent log records and events that carry the ID of the span they belong to | A log line from any system that carries the same trace ID joins the agent's trace in the backend | Stated: fields and Stable status (read 2026-12-29). Inference: the join across agent and infrastructure logs |
+| NetFlow and IPFIX ([RFC 7011][rfc7011]) | Flows: sets of packets seen at an observation point that share properties, exported by templates to a collector | Network egress of an agent's tool calls | IPFIX has no notion of an agent or a tool, so attribution needs correlation by time window plus address and port, or one process or container per tool. Flow records can show traffic that the agent's own instrumentation did not report | Inference (the RFC predates agents and says nothing about them) |
+| Log management and SIEM ([NIST SP 800-92][sp800-92]) | Enterprise practice for log infrastructure and processes; the [Rev. 1 draft][sp800-92r1] covers generating, transmitting, storing, accessing and disposing of log data | Agent traces and logs as one more log source | Same retention, access and disposal rules as other logs; prompt content raises the sensitivity class | Inference. SP 800-92 is final (September 2006); Rev. 1 is an initial public draft of 2023-10-11 with no later version on its page (read 2026-12-29) |
+| Audit records ([NIST SP 800-53 Rev. 5][sp800-53], AU family, read in the [OSCAL catalog][sp800-53-oscal] 5.2.0) | AU-2 selects event types to log; AU-3 sets record content (event type, time, place, source, outcome, identities involved); AU-12 generates the records; AU-9 protects them from unauthorized change and deletion | One record per agent action: operation and tool, time, host, agent and user identity, outcome | A tool-call span holds most AU-3 fields, but arguments and results are opt-in on the [execute-tool span][otel-tool-span], and a sampled trace is not a complete audit trail | Inference (the controls do not mention AI agents). AU-10 covers a "process acting on behalf of an individual" |
+| OCSF ([`ai_operation` profile][ocsf-ai-profile]) | Vendor-neutral security event schema; the profile adds `ai_agent`, `ai_model`, `ai_capability`, `ai_status`, `delegation` and `message_context` | The SIEM-side record of who (agent, model) did what (tool, resource or prompt) under which authority | Emit or map agent actions as OCSF events with the profile; the [`trace` profile][ocsf-trace-profile] holds trace IDs and span relationships | Stated: profile added in 1.8.0, `ai_agent` and `delegation` in 1.9.0, `ai_capability` and `ai_status` in 1.10.0 ([changelog][ocsf-changelog], read 2026-12-29). Inference: joining OCSF events to OpenTelemetry traces (the trace profile does not name OpenTelemetry) |
+
+Two naming traps: the OCSF `agent` object means a security sensor such as EDR or DLP, and AI agents are `ai_agent` ([changelog][ocsf-changelog], 1.9.0). And the W3C fields are for correlation only: the [Recommendation][w3c-tc] says they should not carry personal data, and warns that trusting a caller's sampled flag can be abused to inflate tracing load and cost.
+
+### Practical approaches
+
+- **Propagate `traceparent` through MCP `params._meta`**, so client and server spans form one trace. Backed by the [MCP convention][otel-mcp] (SHOULD, Development); HTTP headers alone do not cover individual MCP messages. Microsoft Agent Framework documents this for Python ([docs][maf-obs]), and Langfuse's [agent observability guide][lf-agent-obs] links MCP client and server traces through the `_meta` field the same way (read 2026-12-29).
+- **Send agent spans and logs over OTLP to the collector that already takes infrastructure logs**, so one trace ID joins both. Our suggestion; the join rests on the `TraceId` field of the [log data model][otel-logs-dm]. For what each product emits see [Who emits OpenTelemetry for agents](#who-emits-opentelemetry-for-agents).
+- **Keep content capture off, and route prompts and responses to a restricted store when it is on.** The default is backed by the [GenAI conventions][otel-genai-index] (see caveats below); the separate store is our suggestion. Redaction in the collector is covered under [Design Stance](#design-stance-practitioner-talk-instrument-before-the-bug).
+- **Map each agent tool call to an audit event** with the AU-3 fields, written where the agent cannot change or delete it (AU-9). Our suggestion, built on [SP 800-53][sp800-53]; use the OCSF [`ai_operation` profile][ocsf-ai-profile] if the SIEM takes OCSF.
+- **Correlate agent egress with flow records** as an independent check on what a tool contacted. Our suggestion; [RFC 7011][rfc7011] notes that flow data can itself be personal data and needs protection.
+- **Sample traces, never audit records.** Our suggestion: if traces are sampled, write the audit event separately and unsampled.
+
+### Status caveats
+
+- **GenAI conventions are at Development status**: the conventions README, the MCP page and the execute-tool span page each say so (read 2026-12-29). Names and attributes can still change; see [Status and hosting](#status-and-hosting) and OpenTelemetry's [status levels][otel-status].
+- **Content capture is opt-in.** For model instructions, user messages and model outputs the [conventions][otel-genai-index] say instrumentations "SHOULD NOT capture them by default, but SHOULD provide an option for users to opt in". The environment variable is `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT`, default `NO_CONTENT` (read 2026-12-29). Tool-call arguments and results are Opt-In attributes on the [execute-tool span][otel-tool-span]. A default trace therefore shows that a tool ran, not what it was given or returned.
+- **The SIEM side can hold content too**: OCSF `message_context` gained `prompt_text` and `response_text` in 1.9.0 ([changelog][ocsf-changelog], read 2026-12-29), so the same access rules apply there.
 
 ## Technical Patterns Overview
 
@@ -361,7 +408,7 @@ This pattern leverages the OpenTelemetry standard for vendor-neutral observabili
 - [Langtrace (Scale3-Labs)](https://github.com/Scale3-Labs/langtrace)
 - [Langtrace Local Setup Documentation](https://docs.langtrace.ai/hosting/using_local_setup)
 
-#### Datadog LLM Observability
+#### Datadog Agent Observability (formerly LLM Observability)
 
 **Technical Mechanism**: Enterprise-grade OpenTelemetry implementation with native GenAI semantic conventions support
 
@@ -369,13 +416,14 @@ This pattern leverages the OpenTelemetry standard for vendor-neutral observabili
 - Monitors agentic systems with structured LLM experiments
 - Evaluates usage patterns and impact of both custom and third-party agents
 - Part of comprehensive Datadog observability platform integrating with infrastructure monitoring
+- **Renamed, billed per LLM span** (read 2026-12-29): the [product page][dd-agent-obs] calls the product Agent Observability, and the old LLM Observability URL now shows that title. Free up to 40K LLM spans a month; Pro from $160 a month including 100K LLM spans, then on demand. Only LLM spans are billed; tool, workflow, agent, embedding and retrieval spans are not. Custom frameworks and other languages can send data through OpenTelemetry or an HTTP API. Vendor pricing, not tested here
 
 **Architecture**: Enterprise platform with unified infrastructure and application monitoring
 **Standards Compliance**: Native GenAI semantic conventions support (OTel conventions v1.37+). Ingestion paths documented in the blog: OTLP exporter direct to Datadog, the Datadog Agent with OTLP ingest, or an OpenTelemetry Collector (read 2026-12-05)
 
 **Primary Sources**:
 
-- [Datadog LLM Observability](https://www.datadoghq.com/product/llm-observability/)
+- [Datadog Agent Observability][dd-agent-obs]
 - [Datadog OTel GenAI Semantic Conventions Blog](https://www.datadoghq.com/blog/llm-otel-semantic-convention/)
 - [Datadog Agentic AI Monitoring](https://www.apmdigest.com/datadog-introduces-new-capabilities-monitor-agentic-ai)
 
@@ -397,6 +445,7 @@ This pattern provides deep integration with specific frameworks or ecosystems.
 
 - **Performance**: virtually no measurable overhead (unverified; from a third-party comparison). The LangSmith docs pages [Observability](https://docs.langchain.com/langsmith/observability), [Observability concepts](https://docs.langchain.com/langsmith/observability-concepts) and [Trace with OpenTelemetry](https://docs.langchain.com/langsmith/trace-with-opentelemetry) and the `langsmith-sdk` README make no overhead claim (read 2026-12-07)
 - **OpenTelemetry Support**: Supports OpenTelemetry (OTel) to unify observability stacks across services
+- **LangSmith Engine**: a LangChain [explainer][lc-agent-obs] dated 2026-12-03 says Engine surfaces recurring issues in production traces and, with a connected GitHub or GitLab repository, can open pull or merge requests for the team to review (read 2026-12-29; vendor-stated, not tested here)
 - **Production Grade**: Complete visibility into agent behavior with tracing, real-time monitoring, alerting, and high-level usage insights
 - **Enterprise Adoption**: Proven enterprise deployment with production-grade reliability
 
@@ -511,7 +560,7 @@ This emerging pattern addresses the specific challenges of distributed multi-age
 
 - **AgentOps**: Specialized tracking for multi-agent coordination quality and communication patterns
 - **MLflow**: Chat sessions tab for organizing multi-agent conversational workflows
-- **Semantic Kernel/Microsoft Agent Framework**: Documents traces, logs and metrics per the GenAI semantic conventions (docs dated 2026-11-10, read 2026-12-05); see [Who emits OpenTelemetry for agents](#who-emits-opentelemetry-for-agents)
+- **Semantic Kernel/Microsoft Agent Framework**: Documents traces, logs and metrics per the GenAI semantic conventions (docs updated 2026-12-18, read 2026-12-29); see [Who emits OpenTelemetry for agents](#who-emits-opentelemetry-for-agents)
 - **AgentNeo**: Agent state transition tracking with specialized agent metadata capture
 - **Datadog**: Agentic system monitoring evaluating both custom and third-party agent interactions
 
@@ -519,7 +568,7 @@ This emerging pattern addresses the specific challenges of distributed multi-age
 
 **Primary Sources**:
 
-- [Microsoft Agent Framework Observability](https://learn.microsoft.com/en-us/semantic-kernel/concepts/enterprise-readiness/observability/)
+- [Microsoft Agent Framework Observability][maf-obs]
 - [AgentOps Multi-Agent Tracking](https://research.aimultiple.com/agentic-monitoring/)
 
 #### Superlog
@@ -603,6 +652,7 @@ This emerging pattern addresses the specific challenges of distributed multi-age
 ## Related: Debugging Agents and Trace Storage
 
 - **Sentry Seer Agent.** Sentry's [GA post](https://blog.sentry.io/babysitting-the-software-factory-with-sentry/) of 2026-12-08 says "Seer Agent is officially generally available (GA) today" (read 2026-12-16). It investigates errors, latency changes, session replays and connected third-party data (connectors listed: Linear, Supabase, Grafana, Datadog, Google Cloud), and it can act: resolve or assign issues, tune alerts, create dashboards and monitors. Sentry says each action gets a short-lived, organization-scoped token, and that it asks first when it needs broader access; its sample cleanup prompts tell the agent to show a list or ask before changing anything. GA moves it to usage billing: a Seer Wallet, with $5 of free credit a month on every paid plan. The post does not name traces; the [Seer docs page](https://docs.sentry.io/product/ai-in-sentry/seer/) lists tracing data among Seer's inputs, and still says "currently in open beta" (read 2026-12-16), which the post contradicts. All of this is vendor-stated, not tested here. Concept: a debugging agent that works from the telemetry a team already collects, with write access gated by approval. Trajectory: Seer, the debugger, went [GA in June 2025](https://blog.sentry.io/seer-sentrys-ai-debugger-is-generally-available/); the agent that also acts had its open beta in April and went GA in December 2026; next steps unknown.
+- **Azure Copilot Observability Agent.** Microsoft's [overview][az-obs-agent] calls it an "AI-powered operational companion in Azure Monitor" (read 2026-12-29). It answers questions over logs, metrics and related telemetry, investigates incidents, and in autonomous operations (preview) correlates alerts into Azure Monitor issues. The page says the agent "doesn't restart resources, change configuration, or resolve issues on its own". General availability was announced on 2026-06-23, with autonomous operations in public preview ([GA post][az-obs-ga]). It is an agent that does observability work, not an instrumentation layer for agents. Concept: like Seer, an agent that works from telemetry a team already collects, here without write actions. Trajectory: GA in June 2026; autonomous operations still in preview.
 - **Traces in plain Postgres (TimescaleDB Enterprise).** Tiger Data announced a commercially licensed, self-managed TimescaleDB Enterprise on 2026-04-20; the [release](https://www.tigerdata.com/newsroom/tiger-data-launches-timescaledb-enterprise-a-self-managed-time-series-database-built-for-on-premises-and-edge-deployment) mentions neither agents nor traces, so using it for agent traces is an inference made here, not a vendor claim. Status: the release said waitlist, with general availability "planned for later this year"; the [product page](https://www.tigerdata.com/timescaledb-enterprise) now says "Available now in public preview" (read 2026-12-16). Concept: keep traces in the database a team already runs instead of adding a tracing store. Trajectory: waitlist in April, public preview by December 2026; GA not confirmed.
 
 ## Local Development Deployment Comparison
@@ -684,6 +734,8 @@ Logfire MCP sources (read 2026-12-04): [remote MCP server guide][lf-mcp-docs] (e
 
 Refresh sources (read 2026-12-07, plan 0023 N187): [Helicone gateway docs][helicone-gw], [Neptune transition hub][neptune-transition], Phoenix and RagaAI Catalyst repos (`gh api`), [Weave docs][weave-docs] and [quickstart][weave-quickstart], [MLflow integrations][mlflow-integrations], [Gemini CLI telemetry][gemini-otel], AgentOps docs, and the moved Langfuse, LangSmith and Logfire pages.
 
+Correlation, hosted-backend and vendor-refresh sources (all read 2026-12-29, plan 0024 N503): [RFC 5424 (syslog)][rfc5424], [RFC 7011 (IPFIX)][rfc7011], [OpenTelemetry log data model][otel-logs-dm] and its [appendix][otel-logs-appendix], [execute-tool span registry page][otel-tool-span], [NIST SP 800-92][sp800-92] and its [Rev. 1 draft][sp800-92r1], [NIST SP 800-53 Rev. 5][sp800-53] and its [OSCAL catalog][sp800-53-oscal], OCSF [`ai_operation` profile][ocsf-ai-profile], [`trace` profile][ocsf-trace-profile] and [changelog][ocsf-changelog], [OpenTelemetry blog front matter][otel-blog-src], [Grafana Agent Observability docs][grafana-agent-obs], [get-started page][grafana-agent-start], [what's new][grafana-otel-new] and [launch post][grafana-blog], [Google Cloud agent observability][gcp-agent-obs], [Datadog Agent Observability][dd-agent-obs], [LangChain agent observability explainer][lc-agent-obs], [Azure Copilot Observability Agent overview][az-obs-agent] and [GA post][az-obs-ga], [Microsoft Agent Framework observability][maf-obs], [IBM explainer][ibm-agent-obs], [AgentOps taxonomy, arXiv 2411.05285][arxiv-agentops], [Langfuse agent observability guide][lf-agent-obs], [`agent-observability` GitHub topic][gh-topic-obs].
+
 OpenTelemetry and usage sources (all read 2026-12-05):
 
 - GenAI conventions: [semantic-conventions-genai repo and v0.1.0 release][semconv-genai], [core semantic-conventions releases][semconv-core], [OpenTelemetry blog on agent observability (2025)][otel-blog], [Kaggle agents white paper][kaggle-agents], [issue #2664][otel-2664], [OpenTelemetry document status levels][otel-status].
@@ -738,3 +790,29 @@ OpenTelemetry and usage sources (all read 2026-12-05):
 [weave-docs]: https://docs.coreweave.com/weave
 [weave-quickstart]: https://docs.coreweave.com/products/wandb/weave/quickstart
 [mlflow-integrations]: https://mlflow.org/docs/latest/genai/tracing/integrations/
+[rfc5424]: https://www.rfc-editor.org/rfc/rfc5424.html
+[rfc7011]: https://www.rfc-editor.org/rfc/rfc7011.html
+[otel-logs-dm]: https://opentelemetry.io/docs/specs/otel/logs/data-model/
+[otel-logs-appendix]: https://opentelemetry.io/docs/specs/otel/logs/data-model-appendix/
+[otel-tool-span]: https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/registry/spans/gen_ai.execute_tool.md
+[sp800-92]: https://csrc.nist.gov/pubs/sp/800/92/final
+[sp800-92r1]: https://csrc.nist.gov/pubs/sp/800/92/r1/ipd
+[sp800-53]: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+[sp800-53-oscal]: https://github.com/usnistgov/oscal-content/blob/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json
+[ocsf-ai-profile]: https://github.com/ocsf/ocsf-schema/blob/main/profiles/ai_operation.json
+[ocsf-trace-profile]: https://github.com/ocsf/ocsf-schema/blob/main/profiles/trace.json
+[ocsf-changelog]: https://github.com/ocsf/ocsf-schema/blob/main/CHANGELOG.md
+[otel-blog-src]: https://github.com/open-telemetry/opentelemetry.io/blob/main/content/en/blog/2025/ai-agent-observability/index.md
+[grafana-agent-obs]: https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/
+[grafana-agent-start]: https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/get-started/
+[grafana-otel-new]: https://grafana.com/whats-new/2026-10-19-send-opentelemetry-traces-to-agent-observability--no-sdk-required/
+[grafana-blog]: https://grafana.com/blog/ai-observability-for-agents-in-grafana-cloud/
+[gcp-agent-obs]: https://docs.cloud.google.com/stackdriver/docs/observability/agent-observability
+[dd-agent-obs]: https://www.datadoghq.com/products/ai/agent-observability/
+[lc-agent-obs]: https://www.langchain.com/resources/agent-observability
+[az-obs-agent]: https://learn.microsoft.com/en-us/azure/azure-monitor/aiops/observability-agent-overview
+[az-obs-ga]: https://techcommunity.microsoft.com/blog/azureobservabilityblog/azure-copilot-observability-agent-is-generally-available-with-autonomous-operati/4528213
+[gh-topic-obs]: https://github.com/topics/agent-observability
+[ibm-agent-obs]: https://www.ibm.com/think/insights/ai-agent-observability
+[arxiv-agentops]: https://arxiv.org/abs/2411.05285
+[lf-agent-obs]: https://langfuse.com/blog/2024-07-ai-agent-observability-with-langfuse
