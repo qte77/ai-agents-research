@@ -281,7 +281,7 @@ Non-CC memory frameworks; for memory tools that integrate *with Claude Code* (Me
 
 The field has reframed memory as **context engineering** — assembling persistent, evolving state across sessions rather than just enlarging the context window.
 
-Memory taxonomy (working, episodic, semantic, procedural) and which frameworks map to it: [CC-memory-tooling-landscape.md § Memory Taxonomy](../../cc-community/CC-memory-tooling-landscape.md#memory-taxonomy). How Claude Code layers instruction files and auto memory: [CC-memory-system-analysis.md](../../cc-native/context-memory/CC-memory-system-analysis.md). Stars and versions in this section are dated per entry; Graphiti, Cognee and EverOS were refreshed 2026-11-21.
+Memory taxonomy (working, episodic, semantic, procedural) and which frameworks map to it: [CC-memory-tooling-landscape.md § Memory Taxonomy](../../cc-community/CC-memory-tooling-landscape.md#memory-taxonomy). How Claude Code layers instruction files and auto memory: [CC-memory-system-analysis.md](../../cc-native/context-memory/CC-memory-system-analysis.md). Stars and versions in this section are dated per entry; Graphiti, Cognee and EverOS were refreshed 2026-11-21 (Graphiti again 2026-12-29).
 
 Evaluation caution (abstract pages only, 2026-11-19; neither is KG-specific): [MemDev-Bench][memdev-paper] finds memory also causes failures on otherwise solvable code tasks, more with unrelated history, and [MemPABench][mempabench-paper] finds current memory "struggles to retrieve interaction preferences and adapt to preference changes".
 
@@ -345,7 +345,7 @@ University of Oxford" (CC BY-NC 4.0 per its LICENSE.txt and README; 1,124★; re
 
 ### Temporal knowledge-graph memory: evidence and caveats
 
-Checked 2026-11-19. Graphiti's [README][graphiti-readme] documents the design (documented, not independently tested): each fact carries a validity window and is "invalidated — not deleted" when superseded, every entity and relationship traces to the **episodes** (raw ingested data) that produced it, and ontology can be prescribed (Pydantic types) or learned. Apache-2.0; 32,976 stars (`gh api`, 2026-11-21); latest release v0.31.2 (2026-10-20). The [Zep paper][zep-paper] (abstract page) reports 94.8% vs 93.4% for MemGPT on DMR, and on LongMemEval "accuracy improvements of up to 18.5%" with 90% lower latency than baselines; these are the vendor's own numbers, DMR is the benchmark the MemGPT team chose, and the abstract does not name the baseline for the 18.5%. Update semantics and provenance are the strengths on paper; whether an LLM wrote the *right* edge is not covered by episode lineage, since lineage shows what text produced a fact, not that the extraction was correct (inference). For graph stores and query languages behind these engines see [graph-databases-query-languages-landscape.md](../infrastructure/graph-databases-query-languages-landscape.md).
+Checked 2026-11-19. Graphiti's [README][graphiti-readme] documents the design (documented, not independently tested): each fact carries a validity window and is "invalidated — not deleted" when superseded, every entity and relationship traces to the **episodes** (raw ingested data) that produced it, and ontology can be prescribed (Pydantic types) or learned. Apache-2.0; 32,976 stars (`gh api`, 2026-11-21); latest core release v1.0.1 (2026-12-17) and MCP server 2.0.0 (2026-12-27) (`gh api`, 34,034 stars, read 2026-12-29). **What 1.0 changed** ([1.0.1 release notes][graphiti-v1], [README][graphiti-readme], read 2026-12-29): a stable public API with one `search()` method and node and edge operations in their own namespaces; a non-empty group ID is required for graph reads and writes; Python 3.11 or later; the Groq client is removed. Under semantic versioning, breaking changes to the public API come only in a new major release, and the 0.32.x line gets CVE security patches only. Upgrading from 0.x can need a database migration that the user plans. The [Zep paper][zep-paper] (abstract page) reports 94.8% vs 93.4% for MemGPT on DMR, and on LongMemEval "accuracy improvements of up to 18.5%" with 90% lower latency than baselines; these are the vendor's own numbers, DMR is the benchmark the MemGPT team chose, and the abstract does not name the baseline for the 18.5%. Update semantics and provenance are the strengths on paper; whether an LLM wrote the *right* edge is not covered by episode lineage, since lineage shows what text produced a fact, not that the extraction was correct (inference). For graph stores and query languages behind these engines see [graph-databases-query-languages-landscape.md](../infrastructure/graph-databases-query-languages-landscape.md).
 
 ### Self-evolving memory: failure modes of the evolution loop
 
@@ -353,16 +353,18 @@ Checked 2026-12-04 from the [arXiv abstract page][selfevo-paper] (submitted 2026
 
 ### funes: verbatim cross-agent session memory
 
-Moved here on 2026-12-27 from the CC memory tooling landscape, which keeps the [Claude Code integration](../../cc-community/CC-memory-tooling-landscape.md#funes-huggingface). First read 2026-12-25; repository metadata and integration list re-read 2026-12-27.
+Moved here on 2026-12-27 from the CC memory tooling landscape, which keeps the [Claude Code integration](../../cc-community/CC-memory-tooling-landscape.md#funes-huggingface). First read 2026-12-25; repository metadata and integration list re-read 2026-12-27. Release, data formats, scrubbing and benchmark read 2026-12-29: latest release v1.15.0 (2026-12-09), 1,837 stars, Apache-2.0 per the [LICENSE][funes-license] file (`gh api`, read 2026-12-29).
 
 - **Retrieval:** hybrid vector and BM25 keyword search, then a cross-encoder reranks the pool ([recall docs][funes-recall]); the embedding and reranking models are pinned and run locally ([README][funes])
 - **Tools:** read-only `recall`, `get`, `sessions`, `sketch`, `scan` and `status`, served by `funes mcp`, a Model Context Protocol (MCP) server; any client that can launch a stdio MCP server can use them ([add docs][funes-add])
 - **Integrations:** `funes add <agent>` installs one of the five integrations Hugging Face maintains in [huggingface/funes-integrations][funes-int]: Antigravity (`agy`, covering its CLI, desktop app and IDE), Claude Code, Codex, Hermes (indexing marked beta) and pi. Each is released on its own; integrations kept by other authors are listed in the repository's COMMUNITY file. `gh api` reports no license for that repository (read 2026-12-27)
 - **Sharing:** a memory can be published to a Hugging Face dataset repository and recalled from another machine or by a teammate ([push docs][funes-push])
+- **Data formats:** the memory is a local Lance dataset ([README][funes]). Other producers can feed it `.funes.jsonl` files, one turn per line ([format][funes-jsonl]). `funes export` writes one Agent Trajectory Interchange Format (ATIF) v1.7 file per session; it rebuilds from stored text, so token counts and tool schemas are missing, and an export of the local memory is unredacted ([export docs][funes-export]). Hugging Face publishes a memory of funes's own development sessions, `huggingface/funes-memory`, to query ([README][funes]; dataset not opened)
 
 Security and privacy:
 
 - The local memory keeps sessions as written, credentials included. A secret scan (TruffleHog) runs at push, redacts or withholds what it finds, and publishes nothing if the scanner is missing ([security policy][funes-security])
+- `funes scrub` redacts the local memory in place, drops a whole block where a finding cannot be located safely, and deletes older versions from disk. It works for sessions whose source transcripts are gone, so the index can outlive them; it changes neither the source transcripts nor an already published memory ([push docs][funes-push])
 - Repositories funes creates are private; an existing repository keeps its visibility ([add docs][funes-add])
 - The remote is append-only and a published session cannot be retracted by funes. For a leaked credential the security policy says to rotate it, delete the dataset repository and push a scrubbed memory again
 - Recalled passages enter the agent's context, so a cloud model sees them, and the security policy treats a memory published by someone else as untrusted input (prompt injection)
@@ -370,6 +372,8 @@ Security and privacy:
 - The integration hooks read your agent sessions with your user's access (our reading of the hook design; the docs do not say it). `funes add` and `funes update` bring an integration to its newest release. The installer is a piped shell script, and its docs note that the checksum does not prove where the binary comes from ([installation docs][funes-install])
 
 **Strengths**: Verbatim passages with session and turn provenance; no LLM cost at ingest; one memory across agents; local by default, with sharing as an explicit binding.
+
+**Maintainer's handoff benchmark** (vendor-run): Hugging Face's [launch post][funes-blog] (2026-09-03, by funes's maintainer, read 2026-12-29) compares three ways out of a long session, recall, a written handoff and compaction, on two tasks that need knowledge from the earlier session. It measures weighted tokens per successful task, counting the one-time cost of preparing a handoff or compaction. The post reports recall as cheapest on both, 8x and 4x cheaper than a written handoff, and compaction as failing on one task, where its summary had flattened findings that mattered. Caveats: two tasks, chosen and run by the maker; the post does not state run counts; its linked results page is a Hugging Face dataset not read here, so run counts and any later tasks are unverified. The post also says credentials are redacted during indexing, which the current [push docs][funes-push] contradict.
 
 **Risks**: Overlaps with an agent's built-in memory and the other stores in this section. No write-time supersession, so the reader has to judge which of two conflicting passages is current. No recall-quality number in the README or `benchmark/README.md`; the latter points to scores kept on Hugging Face (not opened).
 
@@ -913,6 +917,7 @@ KG-memory, GraphRAG evidence and memory-caution additions (§4, §7) — arXiv a
 | Source | Content |
 |---|---|
 | [getzep/graphiti README][graphiti-readme] + `gh api` | Validity windows, episode provenance, prescribed/learned ontology; Apache-2.0, 32,976 stars, v0.31.2 (2026-10-20) |
+| [Graphiti 1.0.1 release notes][graphiti-v1] · README versioning section · `gh api` | What 1.0 changed, support policy, MCP server 2.0.0, stars (read 2026-12-29) |
 | [arXiv:2501.13956][zep-paper] abstract page | Zep/Graphiti DMR and LongMemEval claims (vendor numbers) |
 | [arXiv:2506.05690][graphrag-bench] abstract page | GraphRAG-Bench scope; the "underperforms vanilla RAG" statement attributed to recent studies |
 | [arXiv:2602.14470][hyperrag] · [2512.23959][hgmem] · [2604.08256][hypermem] · [2608.16114][hyperskill] abstract pages | Hypergraph RAG and memory: venues, numbers and baselines as the authors state them (2026-11-20) |
@@ -921,6 +926,7 @@ KG-memory, GraphRAG evidence and memory-caution additions (§4, §7) — arXiv a
 | [arXiv:2610.27524][memdev-paper] · [arXiv:2610.30485][mempabench-paper] abstract pages | Memory-failure and interaction-preference findings (general memory caution) |
 
 [graphiti-readme]: https://github.com/getzep/graphiti#readme
+[graphiti-v1]: https://github.com/getzep/graphiti/releases/tag/v1.0.1
 [zep-paper]: https://arxiv.org/abs/2501.13956
 [graphrag-bench]: https://arxiv.org/abs/2506.05690
 [hyperrag]: https://arxiv.org/abs/2602.14470
@@ -986,6 +992,7 @@ funes entry (§4), moved from the CC memory tooling landscape 2026-12-27 (first 
 |---|---|
 | [huggingface/funes][funes] README at v1.15.0 · [rationale][funes-rationale] · [add][funes-add] · [recall][funes-recall] · [push][funes-push] · [installation][funes-install] · [security policy][funes-security] | Design, tools, publishing, telemetry and security; stars, license and release from `gh api` |
 | [huggingface/funes-integrations][funes-int] README and per-agent READMEs | The five maintained integrations; license field from `gh api` |
+| [funes export][funes-export] · [`.funes.jsonl` format][funes-jsonl] · [LICENSE][funes-license] · [launch post source][funes-blog] | Export and input formats, licence, handoff-versus-recall figures (read 2026-12-29) |
 
 MemAP entry (§4) — checked 2026-12-26:
 
@@ -1100,3 +1107,7 @@ MemAP entry (§4) — checked 2026-12-26:
 [funes-install]: https://github.com/huggingface/funes/blob/main/docs/installation.md
 [funes-security]: https://github.com/huggingface/funes/blob/main/SECURITY.md
 [funes-int]: https://github.com/huggingface/funes-integrations
+[funes-export]: https://github.com/huggingface/funes/blob/main/docs/export.md
+[funes-jsonl]: https://github.com/huggingface/funes/blob/main/docs/funes-jsonl.md
+[funes-license]: https://github.com/huggingface/funes/blob/main/LICENSE
+[funes-blog]: https://github.com/huggingface/blog/blob/main/funes.md

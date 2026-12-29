@@ -3,7 +3,7 @@ title: CC Memory Tooling Landscape
 purpose: Persistent cross-session memory tools for Claude Code (ByteRover, Claude-Mem, MemPalace, MemSearch, Roampal Core), cross-agent and procedural memory tools, and second-brain vault tools.
 status: research
 created: 2026-06-14
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 Persistent-memory tools for Claude Code. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). For non-CC memory *infrastructure* (Mem0, Zep/Graphiti, Cognee, LangMem, A-MEM), see [agent-frameworks-infrastructure-landscape.md § Agent Memory Infrastructure](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure). CC's native memory: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md).
@@ -492,6 +492,12 @@ One of exactly two first-class clients alongside OpenCode (the README also state
 
 Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md) — CC's native memory for comparison
 
+## Session history as evidence
+
+One practitioner's pattern, not a standard (André Lindenberg, *A Memory That Forgets Nothing*, LinkedIn, 2026-12-26; `linkedin.com/pulse/memory-forgets-nothing-andré-lindenberg-dheef`): keep two layers. A session index is the evidence, the original words with their dates; decisions go into short architecture decision records (ADRs) in the repository, which a person reviews and any agent can read. The reason for the second layer is that an index keeps reversed decisions too: funes's [recall docs][funes-recall] say ranking weighs relevance, not age, so an old argument can surface without its reversal.
+
+The source logs are not permanent. Claude Code deletes transcripts after 30 days by default ([retention](../cc-native/configuration/CC-data-usage-controls-analysis.md#retention)). Switching agents carries over little: Codex CLI's `/import`, which reads from Claude Code or Cursor, takes "up to 50 chats from the last 30 days" ([import docs][codex-import], read 2026-12-29).
+
 ## Second-brain vaults (LLM-maintained markdown)
 
 A second family of tools treats memory as a personal or team *knowledge base* the agent writes and curates, not a session log: pages live as markdown, usually in an Obsidian-style vault, and the agent reads them back at the start of a task. These are variants of the pattern analysed in [karpathy-llm-kb-analysis.md](../non-cc/knowledge-management/karpathy-llm-kb-analysis.md) (raw sources, an LLM-owned wiki, a schema file), which is not re-explained here; gbrain adds vector or semantic retrieval, which the original pattern set out to replace. The two below differ mainly in who writes pages and what indexes them; gbrain runs on many harnesses besides Claude Code and sits here, next to ai-memory and deja-vu, because this doc is the corpus home for cross-agent memory tools.
@@ -581,6 +587,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [deja-vu][deja-vu] · [security model][deja-vu-security] | Cross-agent session-history memory index |
 | [engrim][engrim] | Cross-agent episodic memory store (SQLite) |
 | [funes][funes] · [add][funes-add] | Repository and `funes add` docs; full entry and its sources moved to the non-cc agent memory section (read 2026-12-25) |
+| [funes recall docs][funes-recall] · [Codex import docs][codex-import] | Ranking by relevance; chat import limits (read 2026-12-29) |
+| André Lindenberg — *A Memory That Forgets Nothing* (LinkedIn, 2026-12-26; `linkedin.com/pulse/memory-forgets-nothing-andré-lindenberg-dheef`) | Session index as evidence, ADRs for decisions (practitioner report; LinkedIn — not link-checked) |
 | [funes Claude Code integration][funes-claude] · [hook script][funes-hook] | Plugin, MCP registration and hooks (read 2026-12-25) |
 | [Leviathan][leviathan] | Deep memory + full-text index for agents over large datasets (README, `gh api`, 2026-11-12) |
 | [MemPalace][mempalace] | Agent memory tool |
@@ -622,6 +630,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [engrim]: https://github.com/timgordontg/engrim
 [funes]: https://github.com/huggingface/funes
 [funes-add]: https://github.com/huggingface/funes/blob/main/docs/add.md
+[funes-recall]: https://github.com/huggingface/funes/blob/main/docs/recall.md
+[codex-import]: https://learn.chatgpt.com/docs/import
 [funes-claude]: https://github.com/huggingface/funes-integrations/blob/main/claude/README.md
 [funes-hook]: https://github.com/huggingface/funes-integrations/blob/main/claude/claude-plugin/funes/scripts/funes-index.sh
 [leviathan]: https://github.com/elstongun/leviathan

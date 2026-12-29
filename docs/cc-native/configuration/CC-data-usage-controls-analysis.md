@@ -2,7 +2,7 @@
 title: CC Data Usage and Training Controls
 purpose: What Claude Code sends to Anthropic, whether it may be used for training, how long it is kept, and the settings and env vars that change it, per account type and provider.
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-29
 status: adopt
 ---
 
@@ -63,6 +63,8 @@ progress, or in a model already trained, stays there. Incognito chats are never 
 | Development Partner Program data | Up to 2 years | [DPP article][dpp] |
 | Cloud sessions | The retention for the account type (rows above); individual sessions can be deleted at any time | [data-usage][cc-data-usage] |
 | Local transcripts in `~/.claude/projects/` | 30 days by default (`cleanupPeriodDays`) | [data-usage][cc-data-usage], [settings reference][cc-settings-ref] |
+
+Local transcripts are also the raw material for session-recall tools, so the default deletes that evidence after 30 days unless `cleanupPeriodDays` is raised or a tool has already indexed it ([.claude directory docs][cc-claude-dir], rechecked 2026-12-29; [session history as evidence](../../cc-community/CC-memory-tooling-landscape.md#session-history-as-evidence)).
 
 ## Telemetry, error reports and feedback
 
@@ -155,6 +157,7 @@ organization's commercial terms.
 | [Environment variables — Claude Code docs][cc-env-vars] | Opt-out variables and their value rules (read 2026-12-14) |
 | [Zero data retention — Claude Code docs][cc-zdr] | ZDR eligibility, scope and disabled features (read 2026-12-14) |
 | [Settings reference — Claude Code docs][cc-settings-ref] | `cleanupPeriodDays`, default 30 (read 2026-12-14) |
+| [Explore the .claude directory — Claude Code docs][cc-claude-dir] | Transcript cleanup: `cleanupPeriodDays` default 30, minimum 1 (read 2026-12-29) |
 | [Privacy Policy][privacy-policy] | Effective 2026-12-10: training unless opted out, the two exceptions, ratings stored as Feedback, deletion within 30 days (read 2026-12-14) |
 | [Consumer Terms of Service][consumer-terms] | Effective 2025-10-08: §4 training and exceptions, §5 Feedback (read 2026-12-14) |
 | [How long do you store my data?][privacy-retention] | Updated 2026-07-01: 5-year and 30-day periods, policy-violation and feedback retention, Incognito (read 2026-12-14) |
@@ -165,6 +168,7 @@ organization's commercial terms.
 [cc-env-vars]: https://code.claude.com/docs/en/env-vars
 [cc-zdr]: https://code.claude.com/docs/en/zero-data-retention
 [cc-settings-ref]: https://code.claude.com/docs/en/settings-reference
+[cc-claude-dir]: https://code.claude.com/docs/en/claude-directory
 [privacy-policy]: https://www.anthropic.com/legal/privacy
 [consumer-terms]: https://www.anthropic.com/legal/consumer-terms
 [privacy-retention]: https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data
