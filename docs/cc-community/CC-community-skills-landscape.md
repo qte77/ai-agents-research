@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 ## Summary
@@ -756,6 +756,12 @@ An Agent Skill plus a Model Context Protocol (MCP) server that gives a coding ag
 
 A skill that has the agent make a short product video: it captures the product's real pages, storyboards with a library of motion recipe cards (the README counts "124 cards / 150 shots"), animates in [Remotion](https://www.remotion.dev/), cuts to the beat, adds sound and renders an MP4. It installs as a Claude Code or Codex skill. The README says no API key is needed, but notes that Remotion carries its own licence under which "companies may need a paid license"; its sound-effect tools search and download from Freesound, whose clips carry their own credit terms (README read 2026-12-08). Adoption check: created 2026-07-19, 2,328 forks, 15 contributors; no named independent users or measured benefit in the README (searched there only).
 
+### Leonxlnx/cinetic
+
+**Repo**: [Leonxlnx/cinetic][cinetic] | **Stars**: 15,685 (`gh api` read 2026-12-29) | **License**: MIT (LICENSE file read 2026-12-29) | **Version**: v3.1.0 (2026-12-26)
+
+Cinetic Studio is a motion design skill for coding agents: from a brief for a launch, feature demo, product update or explainer, it helps the agent write the script, animate, cut to music and check the export, and hand over the film with its editable source. It installs through `npx skills add` or as a Codex or Claude Code plugin; both plugins also bundle the project's earlier Remotion kit. Where [video-shotcraft](#vincentwei1021video-shotcraft) builds on Remotion and motion recipe cards, the Studio skill's guides work with your own renderer, and its local tools need Python 3.10+ and FFmpeg. The bundled sound catalog links to recordings under their own terms (README read 2026-12-29). Adoption check: created 2026-09-28, 1,007 forks, 3 contributors (read 2026-12-29); the README names no independent users and we found no measured benefit in it.
+
 ### JuneYaooo/rea-video
 
 **Repo**: [JuneYaooo/rea-video][reavideo] | **Stars**: 22,189 (`gh api` read 2026-12-27) | **License**: Apache-2.0 (LICENSE file read 2026-12-08) | **Version**: v0.1.0 (2026-11-11)
@@ -786,13 +792,15 @@ A 3D modelling engine made for agents: one Rust program with a command line, a W
 
 ### TiElixir/blender-anything
 
-**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 2,498 (`gh api` read 2026-12-27) | **License**: MIT (LICENSE file read 2026-12-22) | **Version**: v0.1.1-beta (2026-12-24, a GitHub pre-release; no stable release; `gh api` read 2026-12-27)
+**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 2,792 (`gh api` read 2026-12-29) | **License**: MIT (LICENSE file read 2026-12-29) | **Version**: v0.1.1-beta (2026-12-24, a GitHub pre-release; no stable release; `gh api` read 2026-12-29)
 
 A Claude Code plugin and agent skill, plus plain Python scripts, that turns a phone video of a real place into a Blender 5 scene at real size. The agent marks corners and tile joints in extracted frames, a solver finds the camera path and surfaces together, a script builds the scene, and exposure and colour are fitted against the footage. Every object is listed as measured, estimated or guessed, with an error in centimetres where there is one (README read 2026-12-22).
 
 **Scale and measurement:** sizes come from one known dimension that the user supplies (a floor tile, a brick or a door height); without it, sizes are only relative. Optional checks are a robot vacuum's floor-plan screenshot (its 5 cm grid gives a second scale) and a phone LiDAR scan or a photogrammetry model. The README reports clean synthetic test films with a script placing the marks (typical camera position error 0.8 to 1.6 cm) and, on its real 33-second clip, room sizes within about 5% of a hand-tuned solve of the same clip: the author's own figures; we did not look for an independent repeat. It says the process is not one-click (a detailed room can take an hour or more), that it works badly on trees, terrain, water, mirrors and glass, and that only Claude Code with Claude Opus 5.5 has been tried.
 
-**Idea to reuse:** make the agent separate what it measured from what it guessed, and give it a known size to anchor scale, instead of letting it invent dimensions. Adoption check: created 2026-12-16, so under a week old; 147 forks; the README names no independent users. It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity, not on proven benefit. For driving Blender's own scripting API through an MCP (Model Context Protocol) server instead, see [App bridges instead of screens: Blender and Bonsai](../non-cc/agents/computer-use-agents-landscape.md#app-bridges-instead-of-screens-blender-and-bonsai-checked-2026-11-24); for a modelling engine built for agents, see [wrong-nebula/sculta](#wrong-nebulasculta) above.
+**Since the 2026-12-22 read** (release notes, commits and README, read 2026-12-29): v0.1.1-beta simulates loose and hanging clothes, solves cameras from floor tiles alone, fixes a precision loss on scans in survey coordinates and tunes the skill for Claude Opus 5.6, though the notes say a full rebuild with that model is untested. Two commits of 2026-12-26, after that release, change scan calibration and triangulated measurements.
+
+**Idea to reuse:** make the agent separate what it measured from what it guessed, and give it a known size to anchor scale, instead of letting it invent dimensions. Adoption check: created 2026-12-16, so under two weeks old; 235 forks (read 2026-12-29); the README names no independent users, only a free desktop app that runs it, made by Halfdesk, which the README says is not affiliated. It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity, not on proven benefit. For driving Blender's own scripting API through an MCP (Model Context Protocol) server instead, see [App bridges instead of screens: Blender and Bonsai](../non-cc/agents/computer-use-agents-landscape.md#app-bridges-instead-of-screens-blender-and-bonsai-checked-2026-11-24); for a modelling engine built for agents, see [wrong-nebula/sculta](#wrong-nebulasculta) above.
 
 ### NVlabs/nanolize: Nano Code2Video
 
@@ -1040,7 +1048,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [kajisho5/ffmpeg-skill][ffmpegskill] | FFmpeg video-editing skill and MCP server (14,951 stars, MIT, v4.40.11; README, LICENSE and `gh api` read 2026-12-07) |
 | [Vincentwei1021/video-shotcraft][shotcraft] · [JuneYaooo/rea-video][reavideo] · [lemomo-ai/lemo-opuscar][lemoopuscar] · [nexu-io/opengame][opengame] | Video, film-style and game-making skills (stars, licences, READMEs; `gh api` and LICENSE files read 2026-12-08) |
 | [wrong-nebula/sculta][sculta] · [HKUDS/Game-Anything][gameanything] | 3D modelling engine and learning-game harness (READMEs, LICENSE files and `gh api` read 2026-12-16) |
-| [TiElixir/blender-anything][blender-anything] | Video-to-Blender skill: README, LICENSE, releases and `gh api` (read 2026-12-22) |
+| [TiElixir/blender-anything][blender-anything] | Video-to-Blender skill: README, LICENSE, releases, commits and `gh api` (read 2026-12-29) |
+| [Leonxlnx/cinetic][cinetic] | Motion design skill: README, LICENSE, skill file, releases and `gh api` (read 2026-12-29) |
 | [NVlabs/nanolize][nanolize] · [harness LIMITATIONS][nanolize-limits] | Code2Video skill and harness: README, harness README and limitations, `gh api` record (read 2026-12-26) |
 | [DeadInternetStudios/100x-engineer-skill][x100] | Long-running build-and-review skill (5,572 stars, MIT; README read 2026-12-08) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
@@ -1103,6 +1112,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [opengame]: https://github.com/nexu-io/opengame
 [sculta]: https://github.com/wrong-nebula/sculta
 [blender-anything]: https://github.com/TiElixir/blender-anything
+[cinetic]: https://github.com/Leonxlnx/cinetic
 [nanolize]: https://github.com/NVlabs/nanolize
 [nanolize-harness]: https://github.com/NVlabs/nanolize/tree/main/nano-code2video/harness
 [nanolize-limits]: https://github.com/NVlabs/nanolize/blob/main/nano-code2video/harness/docs/LIMITATIONS.md
