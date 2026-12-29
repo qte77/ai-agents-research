@@ -3,7 +3,7 @@ title: CC Error Messages Reference
 purpose: Catalog of Claude error messages with triggers, resolutions, and community workarounds
 source: https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages
 created: 2026-04-04
-updated: 2026-12-11
+updated: 2026-12-29
 status: assess
 ---
 
@@ -89,13 +89,20 @@ Errors checked: every group heading on the page (the two closing groups, on lowe
 
 ## BUDDY / Companion
 
-The BUDDY companion (name unverified; issue titles name Clatter and Welkin) is a Tamagotchi-style pet displayed beside the input box. Users looking to disable it:
+The buddy is a virtual pet beside the message box that sometimes comments on the session; Anthropic's
+[buddy page][cc-buddy] documents it (read 2026-12-29).
 
-- `/buddy off` — works per-session but [reappears after 1-2 minutes][gh-42348] (unverified)
-- No persistent disable exists — no settings.json key, no env var, no CLI flag (checked 2026-04-04; unverified as of 2026-11-26)
-- Hooks cannot invoke `/buddy off` (slash commands run inside REPL, hooks run shell scripts outside it)
-- Tracked in [anthropics/claude-code#42506][gh-42506], closed as not planned (checked 2026-11-26) (dupes, also closed as not planned: [#42348][gh-42348], [#42287][gh-42287], [#41942][gh-41942])
-- Community guide: [How to disable the BUDDY pet][buddy-guide]
+- **Turning it off:** pick "no buddy" in the `/buddy` picker, in each place you hatched it (terminal, desktop
+  app, web, and on each computer); pick the buddy again to turn it back on.
+- **Window:** hatching is open from December 15 through January 3 UTC; after that the buddy leaves the
+  message box.
+- **Requirements and data sent:** Pro, Max or Ultra; in the terminal v2.1.347 or later in fullscreen mode.
+  What it sends and where `/buddy` is unavailable are in
+  [CC-data-usage-controls-analysis.md](../configuration/CC-data-usage-controls-analysis.md#telemetry-error-reports-and-feedback).
+- **History:** in April 2026 users found no persistent way to turn the companion off; the requests
+  ([anthropics/claude-code#42506][gh-42506], dupes [#42348][gh-42348], [#42287][gh-42287], [#41942][gh-41942])
+  were closed as not planned (checked 2026-11-26), and a [community guide][buddy-guide] described
+  workarounds. The picker's "no buddy" option on the buddy page supersedes those notes.
 
 ## Cross-References
 
@@ -117,6 +124,7 @@ The BUDDY companion (name unverified; issue titles name Clatter and Welkin) is a
 | [Artificial Corner — Claude limits fix][artcorner] | Limit management guide (2nd-party) |
 | [Michelle James — bypass message limits][medium] | Medium: conversation memory strategies (2nd-party) |
 | [Orbisius — disable BUDDY pet][buddy-guide] | Blog: BUDDY disable guide (2nd-party) |
+| [Meet your buddy][cc-buddy] | Buddy requirements, hatch window, turning it off (1st-party, read 2026-12-29) |
 
 [err-article]: https://support.claude.com/en/articles/12466728-troubleshoot-claude-error-messages
 [err-ref]: https://code.claude.com/docs/en/errors
@@ -130,4 +138,5 @@ The BUDDY companion (name unverified; issue titles name Clatter and Welkin) is a
 [artcorner]: https://artificialcorner.com/p/claude-limits-fix
 [medium]: https://michellejamesina.medium.com/how-to-bypass-claudes-message-limits-complete-guide-to-ai-conversation-memory-2025-b3d5f0685f39
 [buddy-guide]: https://orbisius.com/blog/how-to-disable-the-buddy-pet-in-claude-code-p8198
+[cc-buddy]: https://code.claude.com/docs/en/buddy
 [status]: https://status.claude.com
