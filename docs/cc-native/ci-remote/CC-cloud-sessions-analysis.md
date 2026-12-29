@@ -132,7 +132,9 @@ Claude Code v2.1.354 or later and is rolling out gradually ([commands][cc-comman
 - **Results:** posted in the cloud session; reply with a job's number to have Claude do it, or click
   **Start** in the linked artifact where artifacts are available.
 - **Availability:** public beta on Max, Ultra and Team Premium seats; not on Pro or Enterprise
-  ([feature availability][cc-feature-avail], read 2026-12-29). Unavailable under the HIPAA configuration;
+  ([feature availability][cc-feature-avail], read 2026-12-29). The docs disagree on Enterprise: one of
+  the error messages listed on the [errors page][cc-errors] reads "needs a Max, Ultra, or Enterprise
+  plan, or a Premium Team seat" (read 2026-12-29). Unavailable under the HIPAA configuration;
   on Team an Owner turns on the **Big bets** toggle. It needs feature-flag fetching, so it is off in
   sessions that set `CLAUDE_CODE_DISABLE_FEATURE_FLAGS`, `DISABLE_TELEMETRY`, `DO_NOT_TRACK` or
   `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, and on third-party providers ([env vars][cc-env-vars],
@@ -144,8 +146,15 @@ Claude Code v2.1.354 or later and is rolling out gradually ([commands][cc-comman
   "Run /big-bets in the cloud? (beta)", says the run takes about an hour, uploads the repository and that
   Claude works on its own and may use connected tools. In a repository with no commits on the current branch
   it warns that Claude won't see the files; after starting it suggests attaching bills and usage data.
-- **Not documented:** which model the run uses and what it costs (checked the pages above and the
-  Opus 5.6 announcement, 2026-12-29). Neither changelog has an entry for it.
+- **Error messages:** the errors page lists messages for a missing auto mode, an ineligible plan, seat or
+  account, a run that couldn't start, seems to have stopped or ended without a results link, and the
+  self-hosted upload stop; all point back to the cloud sessions page ([errors][cc-errors]).
+- **When it shipped:** the commands page gives v2.1.354 as the minimum version; the docs changelog dates
+  2.1.354 to 2026-12-21, but neither the docs changelog nor the GitHub CHANGELOG mentions `/big-bets`
+  in any version (searched both, 2026-12-29). Third-party trackers place an earlier feature flag in the
+  binary; that is unverified and not used here.
+- **Not documented:** which model the run uses and what it costs (searched the whole docs site and the
+  Opus 5.6 announcement, 2026-12-29).
 
 ### Environment Configuration
 
@@ -267,6 +276,7 @@ ephemeral vs stateful, checkpoint/restore), see
 [cc-cloud]: https://code.claude.com/docs/en/claude-code-on-the-web
 [cc-cloud-env]: https://code.claude.com/docs/en/cloud-environments
 [cc-commands]: https://code.claude.com/docs/en/commands
+[cc-errors]: https://code.claude.com/docs/en/errors
 [cc-feature-avail]: https://code.claude.com/docs/en/feature-availability#availability-by-subscription-plan
 [cc-env-vars]: https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching
 [cc-rethink]: https://claude.dev/blog/rethinking-claude-code-best-practices/
