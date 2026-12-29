@@ -26,10 +26,10 @@ buyer's guide.
 | Course or completion certificate | Earned by finishing a course and passing its assessment; not a supervised exam | CompTIA AI Agent Essentials, OpenAI Academy, Hugging Face Agents Course |
 | Partner-only credential | A proctored exam open only to members of a vendor's partner programme | Claude Certified Architect and siblings |
 
-Vendor catalogues add two kinds outside these tables: lab-assessed credentials, earned by solving tasks in a live
+Vendor catalogues add two kinds outside the three above: lab-assessed credentials, earned by solving tasks in a live
 environment (Microsoft Applied Skills, AWS microcredentials; Google's Professional Agentic Architect adds a lab
 part to its exam), and free course badges (Databricks). Both are listed
-under [Vendor credential catalogs](#vendor-credential-catalogs).
+under [Vendor credential catalogs](#vendor-credential-catalogs); Microsoft Applied Skills also have their own table below.
 
 For the broader security-certification chart see Paul Jerimy's [Security Certification Roadmap][jerimy-site]
 (repo [PaulJerimy/SecCertRoadmapHTML][jerimy-repo], licence CC BY-SA 4.0 per its LICENSE.txt, last push
@@ -109,7 +109,7 @@ often; follow the link rather than trusting a count here (all read 2026-12-29).
 
 ## Exam study guides: skills measured
 
-First-party study and exam guides for AI and agent exams, read 2026-12-29 (the AIP-C01 and Generative AI Leader rows point to the Platform vendors table instead); topics are our summary. "As of" is the date the guide itself gives. MCP, A2A and RAG are in the [glossary](../glossary.md). Third-party study guides are out of scope.
+First-party study and exam guides for AI and agent exams, read 2026-12-29 (rows that say "See Platform vendors" rest on that table's sources and dates); topics are our summary. "As of" is the date the guide itself gives. MCP, A2A and RAG are in the [glossary](../glossary.md). Third-party study guides are out of scope.
 
 | Exam (code) | Study guide (skills measured as of) | Domains and weights | Agent topics |
 |---|---|---|---|
@@ -237,9 +237,13 @@ material rather than credentials (read 2026-12-24, except where a later date is 
 | 2026-11-10 | CNCF announces KAIA and CKIE as planned for 2027 | [CNCF][cncf-2027] |
 | 2026-11-24 | Linux Foundation SAIA can be purchased; scheduling opens end of December 2026 | [Linux Foundation][saia] |
 | 2026-12-10 | Claude in Academy on by default for Team and Enterprise organizations that had not chosen, with exceptions (date as announced) | [Help Center][claude-in-academy] |
+| 2027-01-11 | Microsoft AB-100, AB-730 and AB-731 skills-measured updates take effect | Study guides [AB-100][sg-ab-100], [AB-730][sg-ab-730], [AB-731][sg-ab-731] |
 | 2027-01-13 | Last day to take AWS ML Engineer Associate's current exam, MLA-C01 | [AWS][aws-mla] |
+| 2027-01-14 | Microsoft DP-800 skills-measured update takes effect | [Study guide][sg-dp-800] |
+| 2027-01-20 | Snowflake GES-C03 (SnowPro Specialty Gen AI) exam available | [Snowflake][snow-c03] |
 | 2027-01-26 | Snowflake SnowPro Specialty: AI Governance & Security live exam launches | [Snowflake][snow-certs] |
 | 2027-02-15 | Last day to pass AWS AIB-C01 for its Early Adopter badge | [AWS][aws-aibs] |
+| 2027-02-28 | Snowflake GES-C02 retires | [Snowflake FAQ][snow-faq] |
 | 2027-05-18 | ISACA AAISM content outline update takes effect | [ISACA][aaism] |
 | 2027 Q2 | CompTIA AgentOps+ planned | [CompTIA][agentops] |
 
@@ -254,7 +258,7 @@ The other AWS credentials and the NVIDIA, Databricks, ISACA and LF ones publish 
    and TAISE Agentic all lack a live exam on the pages read (Neutral: AgentOps+, TAISE Agentic; Vendor:
    NCP-AAI). Of the agent-specific credentials in these tables, the Anthropic ones, MCPA, Databricks
    Context Engineer and Google's Professional Agentic Architect are readable as live exams, and the Anthropic ones are partner-only. Microsoft's and GitHub's agent exams
-   (AB-620, AI-500, GH-600) are covered in their own docs (see [Cross-references](#cross-references)).
+   (AB-620, AI-500, GH-600) have study-guide rows above; details are in their own docs (see [Cross-references](#cross-references)).
 3. **The same operational themes recur across vendors and bodies**: guardrails or human approval
    (AgentOps+, AI-103, AIP-C01, NCP-AAI), limits on tool access (AI Agent
    Essentials, AI-103) and tracing or evaluation (AgentOps+, AI-103, NCP-AAI). This is a

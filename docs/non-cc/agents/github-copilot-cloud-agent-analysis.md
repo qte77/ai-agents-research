@@ -250,7 +250,8 @@ distinct, current credential rather than relying on a secondary source:
   carries a "(beta)" marker for GH-600 — a real contrast with two other 2026 GitHub/agentic
   credentials that the same catalog listing marks explicitly, verbatim, as beta: "GitHub Certified:
   Agentic AI Business Professional (beta)" and "Microsoft Certified: Agentic DevOps Engineer Expert
-  (beta)" [learn-catalog-api].
+  (beta)" [learn-catalog-api] (catalog read 2026-11-12; by 2026-12-29 the AZ-401 exam page title no longer
+  carried "(beta)", see the [Microsoft 365 Copilot doc](microsoft-365-copilot-analysis.md)).
 
 Neither certification maps one-to-one onto this doc's own scope (automations, MCP configuration,
 code review): GH-300 tests general Copilot usage, GH-600 tests agent-development practice across
