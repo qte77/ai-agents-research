@@ -7,7 +7,7 @@ status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md
 ---
 
-**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-adjacent.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the copy. Vendor figures are vendor claims.
+**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-adjacent.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md)). Each entry keeps the date it was read at source there; nothing was re-verified when copying, and entries added or re-read later carry their own dates. Vendor figures are vendor claims.
 
 Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 
@@ -434,7 +434,8 @@ on 2026-12-29 (README, LICENSE, releases, `docs/deviations.md`, `docs/ax/mcp.md`
 - **What it is.** A printed circuit board (PCB) and schematic editor in Rust. The README says it
   ports KiCad 10.0.8. The LICENSE file is the GNU GPL version 3, and the README says `GPL-3.0-or-later`.
   1,283 stars, 139 forks and 19 contributors, created 2026-12-03, latest release v0.3.1 of
-  2026-12-29, which the README calls a beta (read 2026-12-29).
+  2026-12-29, which the README calls a beta (read 2026-12-29). Adoption check: under a month
+  old, so the stars show reach, not a proven benefit.
 - **KiCad files.** The README says it opens and saves KiCad 10 files directly and imports designs
   from other tools. It also says to work on a copy, because the two editors can report different
   violations. [`docs/deviations.md`][kelvindev] calls Kelvin an exact port and lists the places
@@ -852,9 +853,8 @@ authors' own.
   as measured, estimated or guessed, and gives an error where it has one. Scale comes from
   one known size, such as a floor tile, a brick or a door height, or from a LiDAR scan;
   without either, sizes are only relative. The author says only Claude Code has been tried.
-  The v0.1.1-beta pre-release of 2026-12-24 adds simulated clothes and fixes a precision loss on
-  scans in survey coordinates; two later commits of 2026-12-26 change scan calibration and
-  triangulated measurements (read 2026-12-29).
+  Releases and later commits: see its
+  [skills entry](../../cc-community/CC-community-skills-landscape.md#tielixirblender-anything).
 - **[CLI-Anything][clianything]** (Apache-2.0, created 2026-03-08, last
   push 2026-11-20, 76,037 stars read 2026-12-27, latest release v0.4.0 of 2026-06-25).
   Generates command-line tools for existing apps so that agents can drive them. Its README
@@ -870,7 +870,7 @@ CAD automation goes through the app's code, not its screen.
 
 **Added 2026-12-29 — [Bob][bob], a headless modeller and renderer for agents.** (MIT, created
 2026-12-18, latest release v1.3.3 of 2026-12-28, 4,823 stars, 440 forks and 42 contributors, read
-2026-12-29.) Read through `gh api` (README, LICENSE, releases, skill, FAQ and MCP server docs);
+2026-12-29; under a month old, so the stars show reach, not a proven benefit.) Read through `gh api` (README, LICENSE, releases, skill, FAQ and MCP server docs);
 nothing was installed or run.
 
 - **Agent interface.** The agent writes a short script in a language that follows Sculta-Pipe (see
