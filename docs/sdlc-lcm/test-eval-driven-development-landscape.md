@@ -3,7 +3,7 @@ title: Test- and Eval-Driven Development Landscape (TDD, BDD, PBT, EDD, Tripwire
 purpose: Compares the write-the-check-first practices (TDD, BDD, property-based testing, EDD) and the tripwire tests and evals that guard them, with first-party sources and how coding agents use each.
 status: assess
 created: 2026-11-27
-updated: 2026-12-18
+updated: 2026-12-29
 ---
 
 **Details:** read from first-party pages on 2026-11-27. Vendor and company statements are labelled as their own claims.
@@ -234,6 +234,7 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
   from the [Hypothesis articles page][hyp-articles], read 2026-11-27; the linked paper itself was not read).
 - **Agents writing generators for property tests.** Datadog Systems Research's [Ephyra][ephyra] is a Rust property-based testing library whose README says it has an agent write a simple input generator, measure code coverage, and rewrite the generator to reach new regions (the README contrasts this with coverage-guided fuzzing, which mutates inputs). It is MIT-licensed (LICENSE file), created 2026-10-16, last pushed 2026-12-07, 851 stars, no GitHub releases (one tag, v0.0.1); the README calls almost all the code experimental and subject to change (`gh api` and README read 2026-12-08). The measured benefit is the repository's [TROPHIES.md][ephyra-trophies], a self-reported list of upstream bug reports: 514 bugs in 27 projects, 318 fixed or partly fixed (as stated there, read 2026-12-08; the file warns statuses may be stale). Three linked reports were opened and exist: Turso issue 10339 (closed as completed), a SQLite forum post on R-Tree and Geopoly NULL storage (posted 2026-11-03, marked resolved) and PostgreSQL BUG 19758 (nested BETWEEN, no reply on the page). The other counts were not checked, and the list repeats a few links and contains a row labelled "weak candidate, not filed", so treat the totals as the authors' tally.
 - **Property tests for user interfaces.** [Bombadil][bombadil] (Antithesis, MIT) explores a web or terminal interface with weighted random actions and checks properties written in TypeScript, with time operators such as `always`, `eventually` and `next` ([manual][bombadil-manual]). The built-in browser properties already flag HTTP errors, uncaught exceptions and console errors. No model runs in the loop; an agent can write the specification and gets back a trace that `--reproduce` replays, although the manual does not guarantee that every replay succeeds. Chromium is the default, Firefox and Ladybird work through WebDriver BiDi. Version 0.9.0 released 2026-12-17, 4,139 stars (`gh api` and manual read 2026-12-18). Its author Oskar Wickström calls it property-based testing, not formal verification, because testing cannot prove the absence of bugs, and reports that random walks beat a model choosing the next action in their trials, with targeted walks better still ([ai-that-works, 2026-12-08][aiw-bombadil]; single source, no figures given).
+- **Agents writing proofs.** [PDD Kit][pdd-kit] (Proof-Driven Development Kit, MIT `LICENSE`, copyright GitHub) gives a coding agent skills and a command-line tool for formal verification: the agent writes the wanted behaviour as logical rules (a specification), a person approves them (for anything larger than one small pure function), and the agent runs a verifier and adds the proof check to CI. A passed proof covers every input the specification covers, under its stated assumptions, where a test covers its examples. The README lists Lean, Verus (Rust), LemmaScript (TypeScript), Pulse (C and C#) and Gobra (Go). Protocols and some state machines get a TLA+ model (TLA+ is a language for specifying systems) that is model-checked and tied to the code by tests, which does not prove the code, and a language with no backend, such as Python, stays trusted with tests ([proof backends][pdd-backends]). The README warns that a wrong or missing rule can let proven code do the wrong thing. It calls the kit a research prototype from Microsoft Research and GitHub Next that can change significantly between releases: created 2026-12-09, release 0.0.20 and last push on 2026-12-26, 1,189 stars (`gh api`, README and docs read 2026-12-29). The [0.0.20 release notes][pdd-rel] say TLA+ checks no longer pass a model when the checker checked nothing or warned that it could miss a violation, so a verifier's wiring needs its own tripwire (our reading). Documented only: we installed and ran nothing, and the README reports no measured benefit. Other verified-Rust tools are compared in [the disciplines landscape][loop-verif].
 - **Agents as the system under EDD.** [Evaluation-data catalog][eval-cat] lists the graders and datasets;
   `/claude-api build-eval` and `hillclimb` are documented there as EDD loops inside Claude Code. For checks that must
   hold when the verifier is itself probabilistic, see
@@ -253,6 +254,12 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 - **Other eval vendors' EDD posts** (Braintrust, DeepEval): already cited in the
   [existing section](evaluation-data-resources-landscape.md#why-this-catalog-exists-edd-as-methodology).
 
+Entries that fail the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) (checked 2026-12-29):
+
+| Name | Reason | Date | Link |
+|---|---|---|---|
+| TransForge (Mercedes-Benz Research and Development India) | (criterion 3) adopted or proven: 33 stars, no GitHub releases (`gh api` 2026-12-29); alive (last push 2026-12-21), EPL-2.0 `LICENSE`; the README names no independent users and states no measured benefit. It is an agent loop for converting legacy code. In the code read (not run), the [salvage check][tf-check] confirms that each citation not marked unknown names a declared file at the pinned commit with a line or byte range inside it, and that extracted PNG images match their declared dimensions and hash; the cited text itself is matched only for rule records with a definition pattern. The README says the public snapshot omits the internal tests. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-29 | <https://github.com/mercedes-benz/transforge> |
+
 ## Sources
 
 | Source | Used for |
@@ -271,9 +278,16 @@ green) and the RED-commit record. Whether to enforce it with a hook is a setting
 | [OpenAI Agents SDK guardrails][oai-guardrails] | Guardrail tripwires |
 | [Ephyra][ephyra], [TROPHIES.md][ephyra-trophies] | Agentic property-based testing library; self-reported upstream bug list (read 2026-12-08) |
 | [Bombadil][bombadil], [manual][bombadil-manual], [ai-that-works 2026-12-08][aiw-bombadil] | Property-based testing for web and terminal interfaces; its author's talk (read 2026-12-18) |
+| [PDD Kit][pdd-kit], [proof backends][pdd-backends], [0.0.20 release notes][pdd-rel] | Proof-driven development kit for coding agents; README, `LICENSE`, `gh api` (read 2026-12-29) |
+| [TransForge salvage check][tf-check] | What TransForge's citation check verifies; with its README, `LICENSE` and `gh api` record (read 2026-12-29) |
 | [CrewAI Evals beta][crewai-evals] | Vendor blog: experimental `crewai eval` CLI, agent-readable brief, exit code (read 2026-12-04) |
 
 [sdd]: ../non-cc/frameworks/spec-driven-frameworks-landscape.md
+[pdd-kit]: https://github.com/githubnext/pdd-kit
+[pdd-backends]: https://github.com/githubnext/pdd-kit/blob/main/packages/core/docs/proof-backends.md
+[pdd-rel]: https://github.com/githubnext/pdd-kit/releases/tag/0.0.20
+[loop-verif]: agentic-engineering-disciplines-landscape.md#loop-engineering-in-practice
+[tf-check]: https://github.com/mercedes-benz/transforge/blob/main/src/checks/salvage.ts
 [oai-guard]: ../non-cc/frameworks/openai-agents-sdk-analysis.md#guardrails
 [eval-cat]: evaluation-data-resources-landscape.md
 [arxiv-abs]: https://arxiv.org/abs/2411.13768
