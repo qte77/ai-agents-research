@@ -22,7 +22,7 @@ Run Claude Code tasks on Anthropic-managed cloud VMs via `claude.ai/code` or the
 - **Default image**: Pre-installed Python, Node.js, Ruby, PHP, Java, Go, Rust, C++, PostgreSQL 16, Redis 7.0 ([source][cc-cloud])
 - **Setup scripts**: Bash scripts run before Claude Code launches (install deps, configure tools) ([source][cc-cloud])
 - **Network policy**: Limited by default (the default allowlist plus any listed domains; formerly "Trusted"), configurable to "None" or "Full" ([source][cc-cloud])
-- **Self-hosted environments** (public beta, Team/Enterprise, off by default): an Owner can route cloud sessions to infrastructure the org operates instead of Anthropic-managed VMs. A named **environment** groups **runners** — long-lived processes (the self-hosted-CI-runner analogy) that poll Anthropic's control plane, claim queued sessions, clone the repo, and spawn a `claude` child process inside the org's own network. Unavailable for Zero Data Retention orgs. Model inference uses the Anthropic API by default, but a runner can be configured to send model requests to Amazon Bedrock or Google Cloud's Agent Platform (Foundry or gateway routing: no first-party statement found, unverified); session content still reaches `api.anthropic.com` in the event stream either way, and on a runner configured that way server-managed settings and organization policies from claude.ai do not reach sessions — only the repo checkout, build artifacts, and secrets stay on the org's own hosts ([source][cc-self-hosted])
+- **Self-hosted environments** (public beta, Team/Enterprise, off by default): an Owner can route cloud sessions to infrastructure the org operates instead of Anthropic-managed VMs. A named **environment** groups **runners** — long-lived processes (the self-hosted-CI-runner analogy) that poll Anthropic's control plane, claim queued sessions, clone the repo, and spawn a `claude` child process inside the org's own network. Unavailable for orgs with Zero Data Retention enabled or the HIPAA configuration applied (read 2026-12-29). Model inference uses the Anthropic API by default, but a runner can be configured to send model requests to Amazon Bedrock or Google Cloud's Agent Platform (Foundry or gateway routing: no first-party statement found, unverified); session content still reaches `api.anthropic.com` in the event stream either way, and on a runner configured that way server-managed settings and organization policies from claude.ai do not reach sessions. Per the docs, repository checkouts, build artifacts, secrets and files a session creates or modifies stay on the org's own hosts, while the conversation, including tool results, goes to Anthropic. claude.ai connector tools are called from Anthropic's infrastructure, and behind an Agent Proxy (below) Anthropic also receives data that can include secrets sessions send, such as cookies, API keys in headers and query-string tokens (read 2026-12-29) ([source][cc-self-hosted], [deploy][cc-sh-deploy])
 - **Diff view**: Review changes inline before creating PR, iterate with comments ([source][cc-cloud])
 - **Session sharing**: Team visibility (Enterprise/Teams) or Public (Max/Pro) ([source][cc-cloud])
 
@@ -43,9 +43,13 @@ public-beta note (Team and Enterprise).
   directory. The secret is shown once and expires 365 days after creation; rotate it by creating a second
   secret and then revoking the first. The older pool-secret flag and variable still work with a deprecation
   notice.
-- **Lifecycle:** without more setup a runner exits after one session. Production runs put an orchestrator
-  (`self-hosted-runner orchestrator`, which needs a hooks directory with a `spawn-runner` hook) in front
-  that restarts a runner on exit and spawns runners on demand. A follow-up message goes to a running session with
+- **Lifecycle:** without more setup a runner exits after one session. For production, the runner is deployed
+  under the operator's own orchestrator, such as Kubernetes, which restarts it on exit ([quickstart][cc-sh-quick], [overview][cc-self-hosted]).
+  Separately, the `self-hosted-runner orchestrator` subcommand boots on-demand runners: it polls Anthropic for
+  spawn requests, one per queued session with no runner available, and runs your `spawn-runner` hook for each
+  ([configuration][cc-sh-config]); with `--min-idle` it also starts standby runners ([reference][cc-sh-ref]).
+  When the runner holding a session stops reporting, deregisters or is deleted, the next spawn request carries
+  the reason `runner_lost` (read 2026-12-29). A follow-up message goes to a running session with
   `claude -p "msg" --cloud <session-id>`.
 - **Runner flags worth knowing:** `--capacity` (concurrent sessions, default 1), `--kill-session-after-min`
   and `--release-idle-session-min` (session limits), `--lock-to-account`, `--retire-at`, and
@@ -53,12 +57,28 @@ public-beta note (Team and Enterprise).
   (`warn` by default, or `enforce` or `off`) guards against repository-committed settings that reach outside
   the workspace or override sandbox and hook settings. `--server-auto-mode-lists` (v2.1.295+) defaults to
   `no-allow`. `--trust-workspace` is on by default. `--use-anthropic-git-proxy` needs capacity 1, git 2.32
-  or later and v2.1.267 or later. Every flag has a `SELF_HOSTED_RUNNER_*` variable (durations in
-  milliseconds).
+  or later and v2.1.267 or later. Most flags have a corresponding environment variable, with durations in
+  milliseconds there (read 2026-12-29).
 - **Not available:** the reference lists source-control-connector flags and says they are not available, so
   they are left unset. The GitHub Enterprise Server page states the consequence for that host type: hosted
   pre-session flows cannot reach a server routable only internally ([note][gha-ghes]).
 - **Self-hosted Agent Proxy (beta, 2026-12-18):** a Linux program in the org's network that sits between self-hosted sessions and the services they call and adds the credentials. It needs Claude Tag and is for eligible Team and Enterprise orgs with self-hosted runners ([changelog][agent-proxy-log]). Without network rules that limit runners to the proxy, sessions can still reach other hosts directly. It is not available with HIPAA, customer-managed encryption key or FERPA settings, and zero data retention, BAA and CMEK agreements don't cover it. Git over SSH, GitHub's GraphQL API, gRPC and WebSockets to non-Anthropic hosts don't work through it ([docs][agent-proxy]). By default the checks send full query strings and header values to Anthropic, including cookies and API keys in headers other than `Authorization`; for now they carry neither request nor response bodies. Relayed GitHub traffic (`--use-anthropic-git-proxy`) goes to Anthropic whole, body included, minus `Authorization`, `Proxy-Authorization` and stripped headers, and Anthropic also receives GitHub's response ([data page][agent-proxy-data], all read 2026-12-29).
+- **Who can dispatch:** any member of the Anthropic organization can dispatch a session to any of its
+  environments; there is no per-environment access control. If an Owner routes Claude Tag channels to an
+  environment, anyone the Claude Tag access setting admits can start channel sessions there, by default anyone
+  in the connected Slack workspace, with or without a Claude account. Treat each runner host as open to code
+  execution by all of them; `--lock-to-account` limits whose sessions a host runs, not who can dispatch
+  ([deploy][cc-sh-deploy], read 2026-12-29).
+- **Egress control is the operator's job:** the docs call for default-deny outbound traffic at your own network
+  boundary on every environment and say the product can't verify or enforce it. The default pre-approved tools
+  include `Bash`, so shell egress runs without a prompt ([deploy][cc-sh-deploy], read 2026-12-29).
+- **Ultrareview:** Claude Code refuses to start ultrareview while the **Allow self-hosted environments**
+  setting is on ([overview][cc-self-hosted], read 2026-12-29).
+- **Default models on runners:** 2.1.354 (2026-12-21) changed the default Opus and Sonnet on self-hosted
+  runners; without access or quota, sessions can fail, hang or switch model. The entry says to set both
+  `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`, and that the two don't cover a session
+  sent `claude-opus-5-6` by name ([changelog][cc-changelog]; date from the [docs changelog][cc-changelog-docs],
+  read 2026-12-29).
 - **Monitoring:** `/healthz` returns 200 whenever the process is alive, so the reference points alerting at
   the last-poll-age value instead. Prometheus metrics carry the `claude_code_self_hosted_runner_*` and
   `claude_code_self_hosted_orchestrator_*` prefixes; for autoscaling the reference names the orchestrator's
@@ -182,7 +202,7 @@ Claude Code on the Web, scored 2026-10-02 against the [agent substrate rubric][r
 
 | Shared | Distributed | Reproducible | Adaptable | Versionable | Traceable |
 |---|---|---|---|---|---|
-| partial [cc-cloud][cc-cloud] (a session can be set to Team or Public visibility so other people open it, leave inline diff comments that reach Claude, and review it — but "recipients see the latest state when they open the link, but their view doesn't update in real time," and a self-hosted runner "serves one owner at a time," so there is no concurrent multi-writer session) | yes [cc-self-hosted][cc-self-hosted] (a self-hosted environment runs sessions on a fleet of runners across hosts the org operates, with an optional autoscaling orchestrator that starts and retires runners as sessions queue; Anthropic-hosted sessions likewise each get an isolated VM, with several running in parallel) | partial [cc-self-hosted][cc-self-hosted] (a self-hosted org "build[s] and maintain[s] the runner image" sessions run on — a pinned, reproducible build the org controls — but the default Anthropic-managed image's own version isn't exposed to the user, only cached for about 7 days) | yes [cc-cloud][cc-cloud] (network-access level, environment variables, and the setup script are all swappable per environment with no session rewrite; self-hosted adds lifecycle hooks, on-demand runners, and per-session credential wrapper scripts) | partial [cc-cloud][cc-cloud] (a session's code changes push to a `claude/`-prefixed branch and are reviewed as a diff against git — versioned — but the environment's own configuration, such as env vars and the setup script, is UI state, not a git-tracked file) | partial [cc-cloud][cc-cloud] (the diff view computes per-file diffs "from raw git blob content," and Auto-fix "explains what was done in the session" for each PR event — but the one audit trail is the session transcript itself, not a structured log citing which instruction produced which change) |
+| partial [cc-cloud][cc-cloud] (a session can be set to Team or Public visibility so other people open it, leave inline diff comments that reach Claude, and review it — but "recipients see the latest state when they open the link, but their view doesn't update in real time," and a self-hosted runner "serves one owner at a time," so there is no concurrent multi-writer session) | yes [cc-self-hosted][cc-self-hosted] (a self-hosted environment runs sessions on a fleet of runners across hosts the org operates, with an optional autoscaling orchestrator that starts and retires runners as sessions queue; Anthropic-hosted sessions likewise each get an isolated VM, with several running in parallel) | partial [cc-self-hosted][cc-self-hosted] (a self-hosted org "build[s] and maintain[s] the runner image" sessions run on — a pinned, reproducible build the org controls — but the default Anthropic-managed image's own version isn't exposed to the user, and the cached setup-script snapshot expires after roughly two days, [cc-cloud-env][cc-cloud-env], read 2026-12-29) | yes [cc-cloud][cc-cloud] (network-access level, environment variables, and the setup script are all swappable per environment with no session rewrite; self-hosted adds lifecycle hooks, on-demand runners, and per-session credential wrapper scripts) | partial [cc-cloud][cc-cloud] (a session's code changes push to a `claude/`-prefixed branch and are reviewed as a diff against git — versioned — but the environment's own configuration, such as env vars and the setup script, is UI state, not a git-tracked file) | partial [cc-cloud][cc-cloud] (the diff view computes per-file diffs "from raw git blob content," and Auto-fix "explains what was done in the session" for each PR event — but the one audit trail is the session transcript itself, not a structured log citing which instruction produced which change) |
 
 No stale prose was found elsewhere in this doc against the current docs (GitHub-optional cloud sessions, `--cloud`/`--remote` aliasing, network access levels, self-hosted beta status, and the security/isolation claims all still match).
 
@@ -203,6 +223,10 @@ ephemeral vs stateful, checkpoint/restore), see
 - [CC Cloud Environments docs][cc-cloud-env] (setup scripts, network secrets, what carries over; read 2026-12-18)
 - [Rethinking Claude Code best practices][cc-rethink] (Anthropic, 2026-12-16)
 - [CC Self-Hosted Environments docs][cc-self-hosted] — plus the [quickstart][cc-sh-quick] and [reference][cc-sh-ref] (read 2026-12-11)
+- [CC Self-Hosted deploy docs][cc-sh-deploy] (dispatch access, egress, connector calls; read 2026-12-29)
+- [CC Self-Hosted configuration docs][cc-sh-config] (on-demand runners; read 2026-12-29)
+- [CC changelog][cc-changelog] (2.1.354 default models on runners; read 2026-12-29)
+- [CC changelog on the docs site][cc-changelog-docs] (release dates; read 2026-12-29)
 - [CC Remote Control docs][cc-rc]
 - [CC Hooks docs][cc-hooks]
 - [CC Settings docs][cc-settings]
@@ -214,6 +238,9 @@ ephemeral vs stateful, checkpoint/restore), see
 [cc-self-hosted]: https://code.claude.com/docs/en/self-hosted-environments
 [cc-sh-quick]: https://code.claude.com/docs/en/self-hosted-environments-quickstart
 [cc-sh-ref]: https://code.claude.com/docs/en/self-hosted-environments-reference
+[cc-sh-deploy]: https://code.claude.com/docs/en/self-hosted-environments-deploy
+[cc-sh-config]: https://code.claude.com/docs/en/self-hosted-environments-configuration
+[cc-changelog-docs]: https://code.claude.com/docs/en/changelog
 [gha-ghes]: CC-github-actions-analysis.md#github-enterprise-server
 [mcp-fleet]: ../configuration/CC-managed-settings-fleet-analysis.md#mcp-access-control
 [cc-rc]: https://code.claude.com/docs/en/remote-control
