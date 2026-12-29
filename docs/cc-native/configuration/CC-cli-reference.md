@@ -8,7 +8,8 @@ status: adopt
 
 ## What It Is
 
-Complete reference for the `claude` CLI. Sourced from the [official CLI reference][cli-ref] and `claude --help` (Opus 4.6; this snapshot predates the current CLI (unverified)). This page is a subset: the live CLI reference (checked 2026-11-26) also documents further subcommands (`claude gateway`, `attach`, `daemon`, `import`, `logs`, `purge`, `respawn`, `rm`, `self-hosted-runner`, `stop`, `ultrareview`; `claude rc` aliases `claude remote-control`; `claude install` accepts a version such as `2.1.118`) and flags such as `--bg`, `--exec`, `--cloud`, `--desktop`, `--environment`, `--autocompact`, `--plugin-url`, `--permission-prompts`, `--safe-mode`, `--restricted`, `--prompt-suggestions`, `--forward-subagent-text`, `--append-subagent-system-prompt(-file)`, `--system-prompt-snapshot`, `--ax-screen-reader`, `--metadata`, `--ref` and `--correlation-id`. The official docs note that `--help` does not list every flag — this document covers both.
+Complete reference for the `claude` CLI. Sourced from the [official CLI reference][cli-ref] and `claude --help` (the page began as an Opus 4.6 snapshot; rows carry their own read dates, and gaps against `claude --help`
+2.1.358 and the CLI reference were filled on 2026-12-29). This page is a subset: the live CLI reference (checked 2026-11-26) also documents further subcommands (`claude gateway`, `attach`, `daemon`, `import`, `logs`, `purge`, `respawn`, `rm`, `self-hosted-runner`, `stop`, `ultrareview`; `claude rc` aliases `claude remote-control`; `claude install` accepts a version such as `2.1.118`) and flags such as `--bg`, `--exec`, `--cloud`, `--desktop`, `--environment`, `--autocompact`, `--plugin-url`, `--permission-prompts`, `--safe-mode`, `--restricted`, `--prompt-suggestions`, `--forward-subagent-text`, `--system-prompt-snapshot`, `--ax-screen-reader`, `--metadata`, `--ref` and `--correlation-id`. The official docs note that `--help` does not list every flag — this document covers both.
 
 For env vars see [CC-env-vars-reference.md](CC-env-vars-reference.md). For tools see [CC-tools-inventory.md](CC-tools-inventory.md).
 
@@ -31,11 +32,16 @@ For env vars see [CC-env-vars-reference.md](CC-env-vars-reference.md). For tools
 | `claude rm <id>` | If it is safe, removes a background session from the list and deletes its worktree; otherwise Claude Code refuses. Works on sessions that have already exited (`claude --help`, 2.1.358). The transcript stays on this machine, reachable through `claude --resume` (read 2026-12-28) | [cli-ref][cli-ref] |
 | `claude auto-mode defaults` | Print built-in auto-mode classifier rules as JSON | [auto-mode][auto-mode] |
 | `claude auto-mode config` | Show effective auto-mode config with settings applied | [auto-mode][auto-mode] |
+| `claude auto-mode critique` | Reviews custom auto mode rules and flags entries that are ambiguous, redundant or likely to cause false positives (read 2026-12-29) | [auto-mode-config][auto-mode-config] |
+| `claude auto-mode reset` | Restore the default auto mode config by removing the `autoMode` section from the user settings file; asks first, `-y`/`--yes` skips the prompt; rules from managed settings or `--settings` still apply; v2.1.212+ (read 2026-12-29) | [cli-ref][cli-ref] |
+| `claude accept-program [path]` | Let Claude Code run a moved or newly installed program, such as git or bwrap; with no path, lists what changed. Only in `claude --help` (2.1.358) (read 2026-12-29): not on the docs site and in neither changelog | `claude --help` |
 | `claude mcp` | Configure Model Context Protocol (MCP) servers | [mcp][mcp] |
+| `claude mcp login <name>`, `claude mcp logout <name>` | Run a configured MCP server's OAuth flow without the `/mcp` panel (HTTP, SSE and claude.ai connector servers; `--no-browser` prints the URL over SSH), or clear its stored OAuth credentials (read 2026-12-29) | [cli-ref][cli-ref] |
+| `claude mcp add --web <name> <url>` | Add a remote MCP server to the claude.ai account as a connector, finishing on claude.ai; v2.1.330+, v2.1.332+ on Team and Enterprise plans (read 2026-12-29) | [cli-ref][cli-ref] |
 | `claude plugin` | Manage plugins. Alias: `claude plugins` | [plugins-ref][plugins-ref] |
 | `claude remote-control` | Start Remote Control server (no local session) | [remote-control][remote-control] |
 | `claude setup-token` | Generate long-lived OAuth token for CI/scripts | [auth][auth] |
-| `claude update` | Update to latest version | [cli-ref][cli-ref] |
+| `claude update` | Update to latest version; alias `claude upgrade` in `claude --help` (2.1.358) (read 2026-12-29) | [cli-ref][cli-ref] |
 | `claude doctor` | Read-only installation and settings diagnostics without starting a session (install health, settings validation errors, Remote Control eligibility). In a session, `/doctor` (a bundled skill, alias `/checkup`) diagnoses installation, settings, extension and `CLAUDE.md` problems and proposes fixes it applies after you confirm; with the `prompt-audit` argument (`/doctor [prompt-audit [path]]`, v2.1.283+) it audits your instructions instead. The troubleshooting page says to run `claude doctor` from the shell when `claude` won't start (read 2026-12-11) | [cli-ref][cli-ref], [commands][commands], [troubleshooting][troubleshooting] |
 | `claude install [target]` | Install native build (`stable`, `latest`, or version) | [cli-ref][cli-ref] |
 
@@ -51,6 +57,7 @@ For env vars see [CC-env-vars-reference.md](CC-env-vars-reference.md). For tools
 | `--allow-account-switch` | Let `claude -p` continue a session started with another claude.ai account or an API key | With `-p` and `--resume` or `--continue`; v2.1.341 or later | [cli-ref][cli-ref] |
 | `--bg`, `--background` | Start the session as a background agent and return at once; prints the session id and management commands; `attach`, `logs`, `stop` and `rm` take that id. With `--resume <session-id>`, continues that session in the background under the same id, or starts a copy and says so when the session is already running (`claude --help`, 2.1.358). With `--exec`, runs a shell command as a background job instead; with `--agent`, runs that subagent | Not with `-p`/`--print` (an error, see [CC-error-messages-reference.md](../sessions/CC-error-messages-reference.md)); read 2026-12-28 | [cli-ref][cli-ref] |
 | `-n`, `--name` | Set display name (shown in `/resume`, terminal title) | — | [cli-ref][cli-ref] |
+| `--brief` | Turn on the SendUserMessage tool, which Claude uses to message you | Only in `claude --help` (2.1.358); not on the docs site (read 2026-12-29) | `claude --help` |
 | `--from-pr` | Resume sessions linked to a GitHub PR by number or URL | — | [cli-ref][cli-ref] |
 | `--session-id` | Use a specific UUID for the session | Must be valid UUID | [cli-ref][cli-ref] |
 | `--no-session-persistence` | Don't save session to disk | `--print` only | [cli-ref][cli-ref] |
@@ -108,6 +115,8 @@ Source: [cli-ref][cli-ref]; [sessions guide][sessions-doc], "What a resumed sess
 | `--system-prompt-file` | Replace with file contents | Mutually exclusive with `--system-prompt` | [cli-ref][cli-ref] |
 | `--append-system-prompt` | Append text to default prompt | — | [cli-ref][cli-ref] |
 | `--append-system-prompt-file` | Append file contents to default prompt | — | [cli-ref][cli-ref] |
+| `--append-subagent-system-prompt` | Append text to every subagent's system prompt, nested subagents included; a forked subagent keeps the conversation's own prompt | `-p` only; v2.1.205+ (read 2026-12-29) | [cli-ref][cli-ref] |
+| `--append-subagent-system-prompt-file` | Same, from a file, for text too long for the command line | `-p` only; can't be combined with `--append-subagent-system-prompt` (read 2026-12-29) | [cli-ref][cli-ref] |
 | `--exclude-dynamic-system-prompt-sections` | Move per-user context (e.g. auto memory location) into the first user message for better prompt-cache reuse across users and machines | Ignored with `--system-prompt`/`--system-prompt-file` | [cli-ref][cli-ref] |
 
 **Analysis**: [CC-prompt-caching-behavior.md](../context-memory/CC-prompt-caching-behavior.md)
@@ -297,7 +306,9 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 
 | Source | Content |
 |---|---|
-| [CC CLI reference][cli-ref] | Authoritative flag and subcommand documentation |
+| [CC CLI reference][cli-ref] | Authoritative flag and subcommand documentation; auto-mode reset, mcp login/logout/add --web and the subagent prompt flags (read 2026-12-29) |
+| [Auto mode configuration][auto-mode-config] | `claude auto-mode critique` (read 2026-12-29) |
+| `claude --help` (2.1.358) | `accept-program`, `--brief`, the `upgrade` alias (read 2026-12-29) |
 | [CC sessions guide][sessions-doc] | `--fork-session`/`/branch` behavior, what a resumed session restores, working-directory scoping (accessed 2026-10-15) |
 | [CC settings][settings] | `settings.json` keys, permission rules |
 | [CC env vars][env-vars] | Environment variables reference |
@@ -322,6 +333,7 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 [sessions-doc]: https://code.claude.com/docs/en/sessions
 [auth]: https://code.claude.com/docs/en/authentication
 [auto-mode]: https://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode
+[auto-mode-config]: https://code.claude.com/docs/en/auto-mode-config
 [permission-modes]: https://code.claude.com/docs/en/permission-modes
 [perm-syntax]: https://code.claude.com/docs/en/settings#permission-rule-syntax
 [permissions]: https://code.claude.com/docs/en/permissions#additional-directories-grant-file-access-not-configuration
