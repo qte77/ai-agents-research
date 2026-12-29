@@ -878,7 +878,7 @@ Based on current gaps and transformative potential, three areas warrant immediat
 - [[2411.00927] ReSpAct: Harmonizing Reasoning, Speaking, and Acting Towards Building Large Language Model-Based Conversational AI Agents](https://arxiv.org/abs/2411.00927) `[ARCH]` `[PLAN]` `cs.AI` `cs.CL`
   - Extension of ReAct framework for conversational AI agents with integrated reasoning, speaking, and acting
   - Cross-ref: 2210.03629 (foundational ReAct), 2403.14589 (ReAct training autonomy)
-- [[2411.05285] A taxonomy of agentops for enabling observability of foundation model based agents](https://arxiv.org/abs/2411.05285) `[COMP]` `[ARCH]`
+- [[2411.05285] AgentOps: Enabling Observability of LLM Agents](https://arxiv.org/abs/2411.05285) `[COMP]` `[ARCH]`
   - Taxonomy and framework for observability and operations of foundation model-based agents
   - Cross-ref: 2412.04093 (practical considerations), 2507.10584 (compliance RAG)
 - [[2411.07763] Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows](https://arxiv.org/abs/2411.07763) `[BENCH]` `[SPEC]` `cs.DB`
