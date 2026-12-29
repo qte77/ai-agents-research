@@ -1,6 +1,6 @@
 ---
 title: Agent Skill Evolution Research Landscape
-purpose: Survey of research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, distinct from the packaging landscapes in cc-community and cc-native.
+purpose: Research (papers and reference repos) on constructing, evolving and transferring agent skills and tool sets, plus neighbouring harness research; packaging lives in cc-community and cc-native.
 created: 2026-09-30
 updated: 2026-12-29
 status: assess
@@ -324,8 +324,8 @@ papers in this document cite it, among them [CASD](#casd--coding-agent-skill-dis
 [Memory as Program (MemAP)](agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure), which also
 makes experience executable but the other way round: Voyager grows a library of model-written programs, while MemAP
 keeps its programs fixed and updates the records and thresholds they run over (our reading). The
-[MemAP repo][memap-code] is still a skeleton per its README, with no licence found, no releases or tags, 10 stars and
-1 fork (`gh api`, read 2026-12-29). `subject: skills`
+[MemAP repo][memap-code] is still a skeleton per its README (read 2026-12-29); repo facts are in the MemAP entry
+linked above. `subject: skills`
 
 Background entry, not rubric-scored: the reference repo has 7,398 stars (read 2026-12-27) but no commit on `main` since 2023-07-27. The name is
 unrelated to [OpenAI's Voyager partner program](../coding-agents/codex-cli-analysis.md#authentication-and-access),
@@ -333,8 +333,8 @@ on the pages read.
 
 ## Harness evolution on a frozen model (added 2026-12-29)
 
-The same loop applied one level up: the model weights stay fixed and the code and policies around the model are
-what gets rewritten. The method-by-method comparison of harness search lives in
+The same loop applied one level up: the code and policies around a fixed model are what gets rewritten
+(RSI-Galaxy's last stage then fine-tunes the model on the results). The method-by-method comparison of harness search lives in
 [weco-aide-recursive-self-improvement-analysis.md § Harness search results](../reference/weco-aide-recursive-self-improvement-analysis.md#harness-search-results);
 the two entries below are additions from this batch.
 
@@ -358,8 +358,8 @@ unmodified harness.
 
 ### Meta-Harness on Harvey's Legal Agent Benchmark
 
-**Source**: the experiment's [README][ho-lab] in [JoelNiklaus/harness-optimization][ho] (MIT, a fork of the
-[Meta-Harness][meta-harness] repo, 83 stars, last push 2026-08-12; `gh api`, read 2026-12-29). The benchmark is
+**Source**: the experiment's [README][ho-lab] in [JoelNiklaus/harness-optimization][ho] (MIT; 83 stars, last push 2026-08-12; a fork of the
+[Meta-Harness][meta-harness] repo; `gh api`, read 2026-12-29). The benchmark is
 Harvey's ([harveyai/harvey-labs][harvey-labs], MIT); the run is Joel Niklaus's, not Harvey's (his GitHub profile
 names Hugging Face as employer, read 2026-12-29).
 
@@ -388,7 +388,7 @@ and Sun Yat-sen universities and the Shanghai Innovation Institute; v1 2026-12-2
 [EricSanchezok/o-machine][omachine-repo], which the paper names (MPL-2.0 per the LICENSE file, 36 stars, release
 v0.1.8 of 2026-12-26; `gh api`, read 2026-12-29). The repo is a personal agent product in Rust; its `experiments/`
 directory describes a discrete-event simulator for the paper's setting, and no file path in the tree names AppWorld or
-Gaia2 (read 2026-12-29).
+Gaia2, two of the paper's evaluation settings (read 2026-12-29).
 
 This is concurrency inside a harness, not harness evolution. One agent runs speculative trajectories on shared
 snapshots, merges revisions while their effects can still be withdrawn, and checks that results commute before
@@ -421,12 +421,12 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 |---|---|
 | [SkillLift (arXiv:2609.15396)][skilllift-paper] | Abstract, method summary; confirms the GitHub pairing |
 | [WalteR-MittY-pro/SkillLift][skilllift] | README (fetched via GitHub contents API, 2026-09-30), MIT license, repo metadata |
-| [NVlabs/Skill2Env][skill2env] | README, LICENSE, `pyproject.toml`, repo metadata via `gh api` (2026-12-29) |
+| [NVlabs/Skill2Env][skill2env] | README (GitHub contents API, 2026-09-30, for the rubric scores; re-read 2026-12-29), LICENSE, `pyproject.toml`, repo metadata via `gh api` (2026-12-29) |
 | [Skill2Env (arXiv:2612.31936)][skill2env-paper] | Abstract page and HTML: corpus size, release footnote, training results (2026-12-29) |
 | [Skill2Env, other paper (arXiv:2609.33772)][skill2env-other] · [AgentEnv][agentenv] | Abstract page and HTML: title, authors, repo link (2026-12-29) |
-| [MemoryAsProgram/MemAP-code][memap-code] | README, file tree, licence, stars via `gh api` (2026-12-29) |
+| [MemoryAsProgram/MemAP-code][memap-code] | README skeleton note via `gh api` (2026-12-29) |
 | [RSI-Galaxy (arXiv:2612.41368)][rsigalaxy] · [project page][rsigalaxy-site] | Abstract page, HTML and project page: method, results, evaluation protocol, no code link (2026-12-29) |
-| [JoelNiklaus/harness-optimization][ho] · [LAB README][ho-lab] · [harveyai/harvey-labs][harvey-labs] | READMEs and repo metadata via `gh api`: setup, split, results, limits (2026-12-29) |
+| [JoelNiklaus/harness-optimization][ho] · [LAB README][ho-lab] · [harveyai/harvey-labs][harvey-labs] · [Meta-Harness][meta-harness] | READMEs and repo metadata via `gh api`: setup, split, results, limits, fork parent (2026-12-29) |
 | [O-Machine (arXiv:2612.34304)][omachine] · [repo][omachine-repo] | Abstract page and HTML: method, results; repo: README, LICENSE, file tree, releases (2026-12-29) |
 | [Adaptive Skill Granularity (arXiv:2610.31461)][adaptive-skill] | Abstract and method summary (2026-11-12); the HTML version names the code repo (checked 2026-11-22) |
 | [Jayceon-3/Adaptive-Skill-Agent][adaptive-skill-repo] | Repo metadata (2026-11-22) |
