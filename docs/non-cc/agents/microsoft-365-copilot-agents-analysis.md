@@ -123,8 +123,8 @@ This particular announcement never names Claude or Anthropic: it describes Code 
 same underlying technology as GitHub Copilot" and says "frontier models like Astra and Fable all
 run on" usage-based billing [new-copilot-blog]. "Fable" here is the Claude Fable family named
 explicitly elsewhere in this doc — Cowork's own what's-new log lists "Claude Fable 5 (Preview)"
-[cowork-whats-new], and the EU Data Boundary section of
-[microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md#residency-only-two-claude-models-in-the-eu-data-boundary-claude-on-foundry-has-no-eu-data-zone-either) names "Claude Fable 5" and "Claude
+[cowork-whats-new], and the contractual-posture section of
+[microsoft-365-copilot-analysis.md](microsoft-365-copilot-analysis.md#claudes-contractual-posture-across-this-family) names "Claude Fable 5" and "Claude
 Mythos 5" [eudb-subprocessor] — so this announcement does reference an Anthropic model, just
 without saying so by vendor name. Copilot Code's own application card (below) does name Claude and
 GPT models specifically, for its own surface.
@@ -236,7 +236,7 @@ pages in this table show ms.date 2026-11-17 unless noted.
 
 | Page | What it adds |
 |---|---|
-| Default governance [managed-runtime-governance] | A Microsoft-managed default environment group (scoped to Everyone, undeletable) holds the rules: routing, connectors and MCP servers, sharing, content security policy (CSP) and Fabric backend. Allow list: 19 first-party connectors and 12 first-party MCP servers (read 2026-11-28); open-ended HTTP, Office Script and Dataverse unbound-action calls are blocked. Taking over the connector policy stops Microsoft's automatic updates. Sharing defaults: organisation-wide links on, guests off, and guests cannot open apps even when on (a stated known issue). CSP is enforced by default (`default-src 'self'`, `connect-src 'self'`, `worker-src 'none'`) with a report-only mode for rollout. External artifacts are off by default |
+| Default governance [managed-runtime-governance] | A Microsoft-managed default environment group (scoped to Everyone, undeletable) holds the rules: routing, connectors and MCP servers, sharing, content security policy (CSP) and Fabric backend. Allow list: 19 first-party connectors and 12 first-party MCP servers (read 2026-11-28); open-ended HTTP, Office Script and Dataverse unbound-action calls are blocked. Taking over the connector policy stops Microsoft's automatic updates. Sharing defaults: organisation-wide links on, guests off; when guest sharing is turned on, Entra B2B guests and external members can open apps through a play URL that carries the hosting tenant's ID (`ms_tenantid`) (page dated 2026-12-16, read 2026-12-29). CSP is enforced by default (`default-src 'self'`, `connect-src 'self'`, `worker-src 'none'`) with a report-only mode for rollout. External artifacts are off by default |
 | Roles [managed-runtime-roles] | Manage roles (Power Platform admin, Global admin, Dynamics 365 admin) can change policy, alerts, block/delete apps; read-only roles (AI admin, AI reader, Global reader) cannot. Billing uses other roles: turning on usage-based billing and creating spending policies needs Global or Billing admin; AI admin and License admin can only edit existing ones |
 | Inventory [managed-runtime-inventory] | Microsoft 365 admin center Apps > All apps lists every app (changes show within 15 minutes). Block keeps the app and its data and shows a blocked state to users; Delete is permanent. The Monitor tab's alert rules are preview (review window 1 h or 24 h) |
 | Monitoring [managed-runtime-monitoring] | Five health metrics, all marked Preview: app open success rate, time to interactive, session count, data request success rate and latency. Aggregated daily by default (hourly when an alert uses a 1-hour window), 28-day lookback, 75th percentile, not real-time. Needs no Azure subscription; Application Insights holds a superset of logs with customer-set retention |
@@ -536,7 +536,7 @@ for new projects [spfx-1-24-release].
 | [Conditional Access for agent identities][entra-ca-agents], [Conditional Access for agents][entra-ca-agent-id] | Licence prerequisites; Block as the only grant control for agent identities, compliant device also for agent users; the agent user account's mailbox and chat (read 2026-12-03) |
 | [Copilot Cowork models][cowork-models] | Current model picker, regions, EU Data Boundary scope (read 2026-12-03; re-read 2026-12-14, page last updated 2026-12-09: the GPT-only restriction is gone) |
 | [Microsoft 365 Copilot service description][m365-copilot-service-desc] | Analyst availability by cloud and licence footnote (read 2026-12-03) |
-| [Claude models from Anthropic in Microsoft Online Services][eudb-subprocessor] (page revised 2026-11-04, re-read 2026-11-12; dated 2026-11-20 on 2026-11-23; dated 2026-12-11, re-read 2026-12-14) | EU Data Boundary coverage for Opus 5.5 and Sonnet 5.5 since 2026-12-09, subprocessor/Data-Retention postures, commercial-cloud default on, retention periods |
+| [Claude models from Anthropic in Microsoft Online Services][eudb-subprocessor] (page revised 2026-11-04, re-read 2026-11-12; dated 2026-11-20 on 2026-11-23; dated 2026-12-11, re-read 2026-12-14; dated 2026-12-23, re-read 2026-12-29) | EU Data Boundary coverage for Opus 5.5 and Sonnet 5.5 since 2026-12-09, subprocessor/Data-Retention postures, commercial-cloud default on, retention periods |
 | [Microsoft 365 Copilot — Copilot APIs overview][copilot-apis-overview] | Licensing distinct from the general-purpose Graph API |
 | [Work IQ overview][work-iq-overview] | REST/MCP/A2A surfaces, licensing model, Workspaces |
 | [Copilot Studio — Memory overview][studio-memory] | Preview, per-user-per-agent, 28-day auto-delete |
@@ -644,7 +644,7 @@ for new projects [spfx-1-24-release].
 [managed-runtime-security]: https://learn.microsoft.com/en-us/copilot/managed-runtime/managed-runtime-security-governance
 [managed-runtime-licensing-faq]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/licensing-faq?view=o365-worldwide
 [managed-runtime-lovable]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/configure-lovable?view=o365-worldwide
-[managed-runtime-governance]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance?view=o365-worldwide
+[managed-runtime-governance]: https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/governance
 [managed-runtime-roles]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/roles-responsibilities?view=o365-worldwide
 [managed-runtime-inventory]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/inventory?view=o365-worldwide
 [managed-runtime-monitoring]: https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/visibility-monitoring?view=o365-worldwide

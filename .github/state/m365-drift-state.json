@@ -17,12 +17,12 @@
   },
   "https://learn.microsoft.com/en-us/copilot/microsoft-365/connect-to-ai-subprocessor": {
     "quote": "Anthropic models with Data Retention",
-    "ms_date": "2026-12-11T00:00:00Z"
+    "ms_date": "2026-12-23T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/workflow": {
     "quote": "Microsoft Foundry is retiring workflows on December 1, 2026.",
     "ms_date": "2026-12-17T00:00:00Z",
-    "due": "2026-12-28"
+    "due": "2027-01-11"
   },
   "https://learn.microsoft.com/en-us/sharepoint/copilot-in-sharepoint-get-started#powershell-retirement-2026-11-01": {
     "quote": "Existing settings are honored until November 1, 2026",
@@ -58,11 +58,11 @@
   },
   "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance": {
     "quote": "The default environment group includes 12 Microsoft first-party MCP (Model Context Protocol) servers",
-    "ms_date": "2026-12-02T00:00:00Z"
+    "ms_date": "2026-12-16T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/governance#first-party-connectors": {
     "quote": "The default environment group includes 19 Microsoft first-party connectors",
-    "ms_date": "2026-12-02T00:00:00Z"
+    "ms_date": "2026-12-16T00:00:00Z"
   },
   "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/apps/configure-lovable": {
     "quote": "requires a Lovable Business or Enterprise plan",
