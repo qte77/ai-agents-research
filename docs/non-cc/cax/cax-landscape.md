@@ -2,7 +2,7 @@
 title: Landscape — CAx evidence, related tools, backends and upstream notes
 purpose: Evidence on AI-driven CAx (VLM spatial judgment, mitigations, related tools, code-CAD backends, upstream text-to-CAD state)
 created: 2026-07-20
-updated: 2026-12-27
+updated: 2026-12-29
 status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape.md
 ---
@@ -146,8 +146,10 @@ This index lists the named entries in §3.1–§3.8, one row per table row or "A
 | A-G0D/cad-agent | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-26 |
 | AryaVora621/agentcad | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-26 |
 | shpigford/nurb | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-26 |
-| TiElixir/blender-anything | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-27 |
+| TiElixir/blender-anything | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-27 (updated 2026-12-29) |
 | HKUDS/CLI-Anything | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-27 |
+| hridaya423/kelvin | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-29 |
+| Bndrwe/bob | [§3.2](cax-adjacent-landscape.md#32-adjacent-projects) | 2026-12-29 |
 | earthtojake/text-to-cad | [§3.3](#33-earthtojaketext-to-cad--the-largest-adjacent-project) | 2026-07-20 (analysed; figures re-verified 2026-07-25) |
 | jdilla1277/agentcad (deterministic checks plus renders) | [§3.4](#34-jdilla1277agentcad--deterministic-checks-plus-renders) | 2026-07-25 (found by sweep) |
 | ahujasid/mcp-for-blender (was blender-mcp) | [§3.5](#35-cad-mcp-servers) | not stated |

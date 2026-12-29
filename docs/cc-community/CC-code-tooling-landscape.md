@@ -466,9 +466,16 @@ The project's own README distinguishes itself from two similar tools it names di
 
 ## Archify (tt-a1i)
 
-**Repo**: [tt-a1i/archify][archify] | **Stars**: 113,309★/7,803 forks (`gh api`, read 2026-12-22) | **License**: Apache-2.0, with a historical MIT file (see below) | **Version**: v3.4.0 (2026-12-18); created 2026-04-15, last push 2026-12-22
+**Repo**: [tt-a1i/archify][archify] | **Stars**: 115,337★/7,938 forks (`gh api`, read 2026-12-29) | **License**: Apache-2.0, with a historical MIT file (see below) | **Version**: v3.5.0 (2026-12-27); created 2026-04-15, last push 2026-12-29 (read 2026-12-29)
 
 The repo describes itself as turning an idea, plan or codebase into an interactive diagram or a one-page answer, with 10 diagram types, an Architecture Diagnosis, a story video and PR walkthroughs, shipped as an Agent Skill for Claude Code, Codex, Cursor and others (the project's own description). It is the diagram sibling of [Floorplan](#floorplan-haydenschmitty).
+
+**New in v3.5.0** ([changelog][archify-changelog], read 2026-12-29):
+
+- an MCP server with no dependencies, `archify mcp`, with eight tools over stdio;
+- saving the standalone HTML directly from the viewer's editor, and an in-browser Mermaid editor;
+- Claude Code plugin and marketplace manifests, with npm packages, an MCP Registry entry and a Homebrew tap described as prepared;
+- faster layout: the project reports about 24% on medium architecture diagrams.
 
 - **Licence files.** `LICENSE` is the Apache License 2.0. `LICENSE-MIT` is an MIT notice with two copyright lines, tt-a1i (2026) and Cocoon AI (2025). `NOTICE` says the project is Apache-2.0 apart from files that say otherwise, that a separately versioned DeepSeek Harness adapter stays MIT, and that code received under MIT up to an earlier commit stays available under its original terms. It also says Archify originated from Cocoon-AI/architecture-diagram-generator, so the MIT file is kept for that history (all three files read through `gh api`, 2026-12-16).
 - **Caveat.** The star count is large for a project eight months old. The reasons for the growth were not examined, so read it as reach, not as measured quality. The project pages read here measure no benefit for agents.
@@ -596,6 +603,7 @@ before native reads"). Aider's repo map and LSP tools were not tested. Code:
 [floorplan]: https://github.com/haydenschmitty/floorplan
 [sem]: https://github.com/Ataraxy-Labs/sem
 [archify]: https://github.com/tt-a1i/archify
+[archify-changelog]: https://github.com/tt-a1i/archify/blob/main/CHANGELOG.md
 [understand-anything]: https://github.com/Egonex-AI/Understand-Anything
 
 ## Not included
