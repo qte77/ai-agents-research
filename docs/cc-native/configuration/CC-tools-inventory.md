@@ -181,7 +181,7 @@ Commands extracted via `grep -oP` from CLI binary. **Documented** commands are l
 | `/big-bets [area or idea]` | Start a cloud session that looks for the work that could make or save the most money; rolling out gradually (v2.1.354+) | [commands][commands] (read 2026-12-29) |
 | `/buddy` | Seasonal return of the virtual pet beside the message box, December 15 through January 3 UTC; Pro, Max or Ultra, and in the terminal v2.1.347+ with fullscreen rendering | [commands][commands] (read 2026-12-29) |
 | `/changelog` | Browse and search the release notes per version (v2.1.345+); renamed from `/release-notes`, which still works as an alias | [commands][commands], [CHANGELOG][changelog] (read 2026-12-29) |
-| `/claude-approvals` | Bundled skill: edit, explain or tune a Claude Approvals policy file or classifier (v2.1.331+). See [Claude Approvals](../ci-remote/CC-github-actions-analysis.md) | [commands][commands] (read 2026-12-29) |
+| `/claude-approvals` | Bundled skill: edit, explain or tune a Claude Approvals policy file or classifier; needs feature-flag fetching (v2.1.331+). See [Claude Approvals](../ci-remote/CC-github-actions-analysis.md) | [commands][commands] (read 2026-12-29) |
 | `/clear` | Clear conversation | [cli-ref][cli-ref] |
 | `/code-review` | Review the current diff, a PR, a branch, or a path for correctness bugs; `ultra` escalates to a cloud multi-agent review. Alias: `/review`. Formerly named `/simplify` before v2.1.147. See [details below](#code-review-review-simplify-and-ultrareview) | [commands][commands], [code-review-local][code-review-local] |
 | `/commit` | Commit staged changes (unverified; not on the commands page) | [cli-ref][cli-ref] |
@@ -200,20 +200,20 @@ Commands extracted via `grep -oP` from CLI binary. **Documented** commands are l
 | `/output-style [style]` | List output styles or switch to one (v2.1.269+) | [commands][commands] (read 2026-12-29) |
 | `/plugin-authoring` | Skill from a built-in plugin: the reference Claude works from to write a mod (v2.1.287+) | [commands][commands] (read 2026-12-29) |
 | `/powerup` | Interactive lessons that teach Claude Code features with animated demos (v2.1.90; its tour was still referenced in v2.1.232). Verified in the CHANGELOG 2026-11-12 | CHANGELOG v2.1.90 |
-| `/project` | Set the claude.ai Project that the session's usage reports name; Enterprise plans, needs feature-flag fetching (v2.1.345+) | [commands][commands] (read 2026-12-29) |
+| `/project` | Set the claude.ai Project that the session's usage reports name; Enterprise plans, depending on the organization's data and compliance setup; needs feature-flag fetching (v2.1.345+) | [commands][commands] (read 2026-12-29) |
 | `/remote-control`, `/rc` | Enable Remote Control on current session | [remote-control][remote-control] |
 | `/remote-env` | Choose the default cloud environment for cloud sessions started from the CLI | [commands][commands] |
-| `/restart` | Restart and resume the session to apply an installed update; Pro, Max or Ultra with a native macOS or Linux install, not WSL (v2.1.288+) | [commands][commands] (read 2026-12-29) |
+| `/restart` | Restart and resume the session to apply an installed update; Pro, Max or Ultra with a native macOS or Linux install, not WSL (v2.1.288+); alias `/update` | [commands][commands] (read 2026-12-29) |
 | `/review` | Alias of `/code-review` (CC v2.1.223+). Before v2.1.223 it was a separate, single-pass, read-only review of a GitHub PR by number | [commands][commands], [code-review-local][code-review-local] |
 | `/run` | Bundled skill: start the project's app and use it to see a change working | [commands][commands] (read 2026-12-18) |
 | `/run-skill-generator` | Bundled skill: write a project skill that tells `/run` and `/verify` how to build and start the app | [commands][commands] (read 2026-12-18) |
 | `/schedule` | Manage cloud scheduled tasks (formerly routines; alias `/routines`) | [remote-control][remote-control] |
 | `/simplify` | Reviews changed code for reuse/simplification/efficiency/abstraction-level cleanup via 4 parallel agents and applies the fixes; does not look for correctness bugs (use `/code-review` for that). Former name of `/code-review` before v2.1.147 | [commands][commands] |
 | `/status` | Open the Settings interface on the Status tab | [cli-ref][cli-ref] |
-| `/tags` | Choose up to five of the admin's tags for the session's usage reports; Enterprise plans, claude.ai sign-in, not in cloud sessions (v2.1.345+) | [commands][commands] (read 2026-12-29) |
+| `/tags` | Choose up to five of the admin's tags for the session's usage reports; Enterprise plans, depending on the organization's data and compliance setup; needs a claude.ai sign-in and feature-flag fetching, not in cloud sessions (v2.1.345+) | [commands][commands] (read 2026-12-29) |
 | `/tui` | Switch renderer: `/tui fullscreen` (research preview, flicker-free; saves the `tui` setting and relaunches) or `/tui classic` (v2.1.327+; also `default`), syntax `/tui` followed by `classic` or `fullscreen`; `/tui` alone shows the current renderer and why. After a fullscreen session crashes before it has started, the next launch uses the classic renderer and says so ("didn't finish starting last time"); after two failed starts it stays classic until you update or run `/tui fullscreen`. Since v2.1.236 ([fullscreen][fullscreen-docs], read 2026-11-24) | [fullscreen][fullscreen-docs] |
 | `/ultrareview` | Alias of `/code-review ultra`, once ultrareview is available to the account — a deep, multi-agent review in a cloud sandbox. Research preview. See [details below](#code-review-review-simplify-and-ultrareview) | [commands][commands], [ultrareview][ultrareview] |
-| `/workflow-authoring` | Bundled skill: reference for writing dynamic workflow scripts (v2.1.248+) | [commands][commands] (read 2026-12-29) |
+| `/workflow-authoring` | Bundled skill: reference for writing dynamic workflow scripts, available when dynamic workflows are enabled (v2.1.248+) | [commands][commands] (read 2026-12-29) |
 
 The table lists a selection; the [commands][commands] page is the full list (read 2026-12-29).
 

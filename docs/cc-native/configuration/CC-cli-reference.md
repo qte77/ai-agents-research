@@ -253,7 +253,7 @@ Vendor pages read 2026-12-11 unless an entry says otherwise.
 
 The page title says beta. It gives Chat, Cowork and Claude Code in the desktop app, on Ubuntu 22.04 or later and Debian 12 or later, x86_64 or arm64 (other Debian derivatives untested; Fedora, RHEL and Arch are unsupported, so use the CLI there). Install is the `claude-desktop` package from Anthropic's apt repository; the app does not self-update, so updates arrive with `apt upgrade`. Cowork runs tasks in a QEMU and KVM virtual machine and needs hardware virtualization, `/dev/kvm` and `/dev/vhost-vsock` access (join the `kvm` group), checked once at launch. Not yet available: Computer Use; the Quick Entry hotkey works on X11 and needs the GlobalShortcuts portal on native Wayland. Sign-in is stored in the desktop keyring, so a missing or locked keyring means signing in on every launch. Running as root is refused without `--no-sandbox`.
 
-From the CLI, `/desktop` and `claude --desktop` hand the session to the desktop app on Linux desktops from v2.1.335, and for API-key or Console sign-ins from v2.1.347 ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-29).
+From the CLI, `/desktop` and `claude --desktop` open Claude Desktop (`/desktop` asks before it copies the session over) on Linux desktops from v2.1.335, and for API-key or Console sign-ins from v2.1.347 ([changelog](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md), read 2026-12-29).
 
 ### Claude Code Desktop in WSL
 
