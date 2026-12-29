@@ -3,7 +3,7 @@ title: Graph Databases & Query Languages — Agent Landscape
 source: https://opencypher.org/
 purpose: A thin dated table of graph query languages, graph databases relevant to agents, text-to-query evidence and graph MCP servers, linking the per-tool analyses. Facts as of 2026-11-19.
 created: 2026-11-19
-updated: 2026-12-26
+updated: 2026-12-29
 status: assess
 ---
 
@@ -109,7 +109,7 @@ left out rather than described from memory.
 
 ### Ontology change control
 
-[Open Ontologies][open-ontologies] (MIT per its `LICENSE`; 3,192 stars, pushed 2026-12-04, `gh api`, read 2026-12-04; latest GitHub release v2.1.0, 2026-10-23) is a Rust single-binary ontology engine on Oxigraph (RDF and SPARQL) and SQLite. Its README describes a plan, apply, monitor and roll-back workflow in which a plan reports a blast radius, a risk score and a conservativity verdict before a change lands, and an MCP server (stdio, plus streamable HTTP through `rmcp`). The README's own example is a one-triple change with zero blast radius that still implies 901 new consequences, which a text diff would miss. Reasoning can emit a derivation certificate that a Lean 4 checker verifies. Stated limits (README): storage is in-memory unless persistent mode is set; the Rust and Python engines share an algorithm, and the README names the Lean checker as the independent leg; unsatisfiability answers carry no guarantee; a certificate digest binds bytes, not the state of the world. Project-reported, one maintainer's repo; not run by us.
+[Open Ontologies][open-ontologies] (MIT per its `LICENSE`; 3,618 stars, pushed 2026-12-29, `gh api`, read 2026-12-29; latest GitHub release v3.0.0, 2026-12-27) is a Rust single-binary ontology engine on Oxigraph (RDF and SPARQL); its `Cargo.toml` adds SQLite and an MCP server over stdio and streamable HTTP through `rmcp`. Its README lists a plan, apply, monitor and roll-back workflow for production changes (blast radius, risk score, locked IRIs, drift), and an `onto_conservative_check` tool that asks whether added axioms change any consequence over the names the ontology already used. Reasoning can emit a derivation certificate that a Lean 4 checker verifies; the README draws the engine (Rust, or the pure-Python one) as untrusted and the Lean checker as the verified leg. Stated limits (README): storage is in-memory unless persistent mode is set; unsatisfiability answers carry no guarantee; a certificate digest binds bytes, not the state of the world. The README as read 2026-12-04 also showed a one-triple change with zero blast radius that still implied 901 new consequences; the current README no longer carries that example. Project-reported, mostly one maintainer's commits (`gh api` contributors); not run by us.
 
 ## Text-to-Query for Agents
 
@@ -181,7 +181,7 @@ Entries below fail the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-w
 | [latticedb][latticedb-gh] · [minigraf][minigraf-gh] | Repo metadata via `gh api`, 2026-11-19 |
 | [N-ary relations note][nary] · [Multilayer networks][kivela] · [TypeDB docs][typedb-docs] · [hypergraphdb.org][hgdb-site] | W3C note (2006), arXiv abstract page, TypeDB entities-relations-attributes page, site title |
 | [typedb][typedb] · [HyperNetX][hnx] · [xgi][xgi] · [pymnet][pymnet] · [hypergraphdb][hgdb] · [rete][rete] | Repo metadata, LICENSE and README via `gh api`, 2026-11-27 |
-| [open-ontologies][open-ontologies] | Repo metadata, LICENSE, README and releases, read 2026-12-04 |
+| [open-ontologies][open-ontologies] | Repo metadata, LICENSE, README, `Cargo.toml`, contributors and releases, read 2026-12-29 (first read 2026-12-04) |
 | [NetworkX][networkx] · [rustworkx][rustworkx] · rustworkx [docs home][rx-docs] and [NetworkX guide][rx-nx] | Repo metadata, LICENSE files, README and latest release via `gh api`; docs pages, read 2026-12-26 |
 | [Text2Cypher][t2c] · [SPARQL-LLM][sparqlllm] · [SPARQL-LLM 2026][sparqlllm26] | arXiv abstract pages |
 | [neo4j/mcp][neo4j-mcp] · [mcp-neo4j][neo4j-labs] · [FalkorDB-MCPServer][falkordb-mcp] · [ai-toolkit][memgraph-ai] · [Neptune MCP][neptune-mcp] | MCP tools, read-only controls, licences |
