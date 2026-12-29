@@ -77,7 +77,7 @@ All documents carry YAML frontmatter, including the doc's `status:` (there is no
 
 ## Automated Monitors
 
-The repo runs fifteen scheduled workflows. The table lists them by kind; the paragraphs after it give the details of each.
+The repo runs fifteen scheduled workflows. The table lists them by kind; the paragraphs after it give the details of each. Content monitors open a triage PR when they find new content.
 
 | Workflow | Kind | Source | Output | Schedule (UTC) |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ The repo runs fifteen scheduled workflows. The table lists them by kind; the par
 | `reassess-ledger-reminder` | Reminder | `.github/state/reassess-ledger.jsonl` | `reassess-due` issue | Monday 17:00 |
 | `decision-index-reminder` | Reminder | None | `index-check` issue | Monday 18:00 |
 
-**Trend signals.** Of the six external signals in the [trend signals landscape](non-cc/reference/ai-trend-signals-landscape.md), two have a scheduled reader: prediction markets (`kalshi-watch`) and GitHub Trending (`gh-trending-monitor`, which stands in for the Trending page with search queries). `rxiv-paper-eval` reads new papers as leads but does not count what share of papers name a term. Investor requests and agent hackathons have no workflow (the landscape plans a weekly manual check of hackathon leads), and the publisher feed was tried and not adopted. No workflow joins signals, so the landscape's rule that a trend must show up in more than one signal is applied by hand. How a session works these outputs is in [CONTRIBUTING.md § Auto-generated content](../CONTRIBUTING.md#auto-generated-content).
+**Trend signals.** Of the six external signals in the [trend signals landscape](non-cc/reference/ai-trend-signals-landscape.md), two have a scheduled reader: prediction markets (`kalshi-watch`) and GitHub Trending (`gh-trending-monitor`, which stands in for the Trending page with search queries). `rxiv-paper-eval` reads new papers as leads but does not count what share of papers name a term. Investor requests and agent hackathons have no workflow (the landscape plans a weekly manual check of hackathon leads), and the publisher feed was tried and not adopted. No workflow joins signals, so the landscape's rule that a trend must show up in more than one signal and in the corpus's own sources is applied by hand. How a session works these outputs is in [CONTRIBUTING.md § Auto-generated content](../CONTRIBUTING.md#auto-generated-content).
 
 A content source whose fetch fails is listed as skipped, with the reason, in the report, the triage PR and the run summary (#811). A run in which no source returns any entries exits 2 and fails the job instead of opening an empty triage PR (#916).
 
