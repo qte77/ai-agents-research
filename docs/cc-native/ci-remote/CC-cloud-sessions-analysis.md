@@ -151,8 +151,11 @@ Claude Code v2.1.354 or later and is rolling out gradually ([commands][cc-comman
   self-hosted upload stop; all point back to the cloud sessions page ([errors][cc-errors]).
 - **When it shipped:** the commands page gives v2.1.354 as the minimum version; the docs changelog dates
   2.1.354 to 2026-12-21, but neither the docs changelog nor the GitHub CHANGELOG mentions `/big-bets`
-  in any version (searched both, 2026-12-29). Third-party trackers place an earlier feature flag in the
-  binary; that is unverified and not used here.
+  in any version (full copies of both searched, 2026-12-29). It is also absent from the docs
+  [What's new][cc-whats-new] digests, whose newest entry is week 37, and from the Claude Code view of the
+  [claude.com changelog][claude-changelog-cli], whose newest entry (2026-12-15) predates 2.1.354 (both read
+  2026-12-29). Social posts and in-app notices were not checked. Third-party trackers place an earlier
+  feature flag in the binary; that is unverified and not used here.
 - **Not documented:** which model the run uses and what it costs (searched the whole docs site and the
   Opus 5.6 announcement, 2026-12-29).
 
@@ -268,6 +271,7 @@ ephemeral vs stateful, checkpoint/restore), see
 - [CC Self-Hosted configuration docs][cc-sh-config] (on-demand runners; read 2026-12-29)
 - [CC changelog][cc-changelog] (2.1.354 default models on runners; read 2026-12-29)
 - [CC changelog on the docs site][cc-changelog-docs] (release dates; read 2026-12-29)
+- [CC What's new digests][cc-whats-new] and the [claude.com changelog, Claude Code view][claude-changelog-cli] (no `/big-bets` entry; read 2026-12-29)
 - [CC Remote Control docs][cc-rc]
 - [CC Hooks docs][cc-hooks]
 - [CC Settings docs][cc-settings]
@@ -286,6 +290,8 @@ ephemeral vs stateful, checkpoint/restore), see
 [cc-sh-deploy]: https://code.claude.com/docs/en/self-hosted-environments-deploy
 [cc-sh-config]: https://code.claude.com/docs/en/self-hosted-environments-configuration
 [cc-changelog-docs]: https://code.claude.com/docs/en/changelog
+[cc-whats-new]: https://code.claude.com/docs/en/whats-new
+[claude-changelog-cli]: https://claude.com/changelog?surface=cli
 [gha-ghes]: CC-github-actions-analysis.md#github-enterprise-server
 [mcp-fleet]: ../configuration/CC-managed-settings-fleet-analysis.md#mcp-access-control
 [cc-rc]: https://code.claude.com/docs/en/remote-control
