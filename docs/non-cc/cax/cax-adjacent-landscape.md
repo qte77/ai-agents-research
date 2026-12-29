@@ -432,7 +432,7 @@ on 2026-12-29 (README, LICENSE, releases, `docs/deviations.md`, `docs/ax/mcp.md`
 `docs/ax/agent-tokens.md`); nothing was installed or run.
 
 - **What it is.** A printed circuit board (PCB) and schematic editor in Rust. The README says it
-  ports KiCad 10.0.8. The LICENSE file is the GNU GPL version 3, and the README says "or later".
+  ports KiCad 10.0.8. The LICENSE file is the GNU GPL version 3, and the README says `GPL-3.0-or-later`.
   1,283 stars, 139 forks and 19 contributors, created 2026-12-03, latest release v0.3.1 of
   2026-12-29, which the README calls a beta (read 2026-12-29).
 - **KiCad files.** The README says it opens and saves KiCad 10 files directly and imports designs
@@ -871,9 +871,10 @@ CAD automation goes through the app's code, not its screen.
 2026-12-29.) Read through `gh api` (README, LICENSE, releases, skill, FAQ and MCP server docs);
 nothing was installed or run.
 
-- **Agent interface.** The agent writes a short script in the language of Sculta (see the Sculta
-  entry above and [its skills entry][scultaskill]) and runs the `bob` command, or calls an
-  [MCP server][bobmcp] with `spec`, `eval`, `render` and `inspect` tools. A `SKILL.md` ships with it.
+- **Agent interface.** The agent writes a short script in a language that follows Sculta-Pipe (see
+  the Sculta entry above and [its skills entry][scultaskill]) and runs the `bob` command, or calls
+  an [MCP server][bobmcp] with five tools: `spec`, `eval`, `render`, `live_preview` and `inspect`.
+  A `SKILL.md` ships with it.
 - **Outputs** (README): GLB, STL, OBJ, 3MF, STEP, USDZ, USDA, PLY, OFF, AMF, DAE, X3D and WRL
   models, plus PNG, GIF and Y4M pictures and video. STEP keeps curved sides as flat facets. FBX
   needs a separate program.
@@ -883,10 +884,9 @@ nothing was installed or run.
 - **Checks on geometry.** Every part comes back with watertightness, non-manifold and boundary
   edges, shell count, genus, volume and bounding box, plus a warning when parts almost touch.
   Scripts can assert clearances and sizes, and `bob inspect` checks an existing STL or OBJ. The
-  README also says Bob is written in [Rattle](https://github.com/anthropics/rattle), that the Linux
-  build is the proved one and
-  its proofs cover safety (no bad index, cast or float operation). That is a claim about
-  the program, not proof that a model matches the request.
+  README also says Bob is written in [Rattle][rattle], that the Linux build is the proved one and
+  that its proofs cover safety (no bad index, cast or float operation). That is a claim about the
+  program, not proof that a model matches the request.
 - **The author's benchmark** (read 2026-12-29): on 31 of the project's own small parts, a whole run
   takes 2.46 ms, against 4.73 ms for Sculta 0.5.1 and 613 ms for Blender 4.0.2, where the README says
   Blender's startup dominates.
@@ -1027,4 +1027,5 @@ an expected value still has to come from the brief.
 [kelvintok]: https://github.com/hridaya423/kelvin/blob/main/docs/ax/agent-tokens.md
 [bob]: https://github.com/Bndrwe/bob
 [bobmcp]: https://github.com/Bndrwe/bob/blob/main/tools/mcp/README.md
+[rattle]: https://github.com/anthropics/rattle
 [scultaskill]: ../../cc-community/CC-community-skills-landscape.md#wrong-nebulasculta
