@@ -117,6 +117,36 @@ claude --cloud "Refactor logger to structured output"
 
 **Teleport requirements**: Clean git state, correct repository (not fork), branch pushed to remote, same Claude.ai account ([source][cc-cloud]).
 
+### Find high-value work with `/big-bets`
+
+Documented on the [cloud sessions page][cc-cloud] (read 2026-12-29); the command row says it needs
+Claude Code v2.1.354 or later and is rolling out gradually ([commands][cc-commands]).
+
+- **What it does:** ranks large jobs, such as a new feature or a cost fix, by what they could make or save.
+  Claude researches the repository or an idea in a cloud session, from sources such as the code, issues,
+  git history and the web, shows an estimate of what each job is worth, and you choose which jobs it works on.
+- **Running it:** `/big-bets`, optionally followed by a goal (`/big-bets cut our cloud bill`), at the
+  Claude Code prompt or in a new cloud session. It requires access to auto mode, and the session starts in
+  auto mode. A dialog says whether the run uploads the repository; the docs say most runs finish within an
+  hour. Bills, usage data and named connectors can be added in the session.
+- **Results:** posted in the cloud session; reply with a job's number to have Claude do it, or click
+  **Start** in the linked artifact where artifacts are available.
+- **Availability:** public beta on Max, Ultra and Team Premium seats; not on Pro or Enterprise
+  ([feature availability][cc-feature-avail], read 2026-12-29). Unavailable under the HIPAA configuration;
+  on Team an Owner turns on the **Big bets** toggle. It needs feature-flag fetching, so it is off in
+  sessions that set `CLAUDE_CODE_DISABLE_FEATURE_FLAGS`, `DISABLE_TELEMETRY`, `DO_NOT_TRACK` or
+  `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, and on third-party providers ([env vars][cc-env-vars],
+  read 2026-12-29).
+- **Self-hosted conflict:** while **Allow self-hosted environments** is on, a run that needs to upload the
+  repository stops with `Your organization doesn't allow this upload`; pushing to github.com with the Claude
+  GitHub App installed avoids the upload.
+- **Observed in the CLI, not in the docs** (2.1.358, 2026-12-29): the confirmation dialog reads
+  "Run /big-bets in the cloud? (beta)", says the run takes about an hour, uploads the repository and that
+  Claude works on its own and may use connected tools. In a repository with no commits on the current branch
+  it warns that Claude won't see the files; after starting it suggests attaching bills and usage data.
+- **Not documented:** which model the run uses and what it costs (checked the pages above and the
+  Opus 5.6 announcement, 2026-12-29). Neither changelog has an entry for it.
+
 ### Environment Configuration
 
 ```bash
@@ -236,6 +266,9 @@ ephemeral vs stateful, checkpoint/restore), see
 
 [cc-cloud]: https://code.claude.com/docs/en/claude-code-on-the-web
 [cc-cloud-env]: https://code.claude.com/docs/en/cloud-environments
+[cc-commands]: https://code.claude.com/docs/en/commands
+[cc-feature-avail]: https://code.claude.com/docs/en/feature-availability#availability-by-subscription-plan
+[cc-env-vars]: https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching
 [cc-rethink]: https://claude.dev/blog/rethinking-claude-code-best-practices/
 [cc-self-hosted]: https://code.claude.com/docs/en/self-hosted-environments
 [cc-sh-quick]: https://code.claude.com/docs/en/self-hosted-environments-quickstart
