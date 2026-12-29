@@ -241,12 +241,26 @@ For rotating keys (e.g., from HashiCorp Vault):
 
 ### Org-Level Rate Limits and Spend Caps
 
-These apply only to Path B (Console API keys); they have no bearing on the claude.ai weekly/five-hour pool in [CC-session-cost-analysis.md][session-cost]. Figures below are fetched 2026-10-15 and will drift — treat the Console's own Rate limits page (`platform.claude.com/usage/limits`) as authoritative ([source][console-ratelimits]).
+These apply only to Path B (Console API keys); they have no bearing on the claude.ai weekly/five-hour pool in [CC-session-cost-analysis.md][session-cost]. Figures below were fetched 2026-10-15 and the section was re-read 2026-12-29; they will drift — treat the Console's own Rate limits page (`platform.claude.com/spending/rate-limits`, read 2026-12-29) as authoritative ([source][console-ratelimits]).
 
 - **Spend limits** cap monthly org-wide API cost by usage tier: Start $500, Build $1,000, Scale $200,000 USD/month; Custom-tier organizations have no cap. A new or low-history org starts in an **Evaluation** tier below these figures and grows automatically. Past the cap, requests return a 429 `rate_limit_error` with `error.details.error_code: "enforced_spend_limit_reached"` and no `retry-after` header — retries, including SDK auto-retry, fail until the next calendar month or a tier increase.
 - **Rate limits** (RPM/ITPM/OTPM) scale by tier per model; e.g., the Start tier allows 1,000 RPM and 2,000,000 ITPM for Sonnet 5. Limits use a token-bucket algorithm (continuously replenished, not reset on a fixed clock), and only *uncached* input tokens count toward ITPM — a high prompt-cache hit rate raises effective throughput well above the stated number.
-- **Workspace-level limits** can be set below (never above) the org's limits to protect other workspaces from one noisy workload; the Default Workspace can't have its own limits. The auto-created **Claude Code workspace** (above) is checked separately from the rest of the org's Messages API traffic, and a request over *that* workspace's limit can return a 429 carrying a `retry-after` header — distinct from the spend-cap 429, which never carries one.
+- **Workspace-level limits** can be set below (never above) the org's limits to protect other workspaces from one noisy workload; org-wide limits still apply even if workspace limits add up to more. A spend limit on the default workspace "might not count or stop some usage in that workspace", such as playground use in the Console and Managed Agents sessions; the org's spend limit still covers it ([source][console-workspaces], read 2026-12-29). The auto-created **Claude Code workspace** (above) is checked separately from the rest of the org's Messages API traffic, and a request over *that* workspace's limit can return a 429 carrying a `retry-after` header — distinct from the spend-cap 429, which never carries one.
+- **Ramp limits:** a sharp rise in traffic can return a 429 `rate_limit_error` with `error_code` `ramp_limit_exceeded` while usage is still under ITPM/OTPM; the Message Batches API is not subject to ramp limits. Every 429 says which limit was hit, and `anthropic-ratelimit-*` response headers report the limit, remaining and reset per kind ([source][console-ratelimits], read 2026-12-29).
 - Request a higher tier or cap via **Request tier increase** on the Rate limits page, or Anthropic support for urgent needs ([source][console-ratelimits]).
+
+Which surfaces draw on which limits (read 2026-12-29). The Console groups the API key's scope as Agent SDK, API, Batch API, Playground and Managed Agents (owner observation, 2026-12-29); the docs state the following per surface:
+
+| Surface | Rate limits | Source |
+|---|---|---|
+| Messages API | The org's per-model RPM/ITPM/OTPM; models in the same row of the limits table share them | [console-ratelimits] |
+| Message Batches API | Its own limits, shared across all models (RPM, queued requests, requests per batch); "Usage of the Batches API does not affect rate limits in the Messages API" | [console-ratelimits], [console-batch] |
+| Managed Agents | Its endpoints have per-org limits separate from the Messages API (300 RPM create, 1,200 RPM read); org spend limits and usage-tier rate limits also apply | [console-ratelimits], [console-ma-ref] |
+| Claude Code with a Console key | Its own workspace, checked separately; admins can cap its share of the org's limits | [console-ratelimits], [console-workspaces] |
+| Fast mode, Files API | Their own limits, separate from the standard ones | [console-ratelimits] |
+| Agent SDK with an API key, Playground | No page states whether they share the Messages API limits; likely, since they call the same API with the org's keys, but unverified | [cc-sdk], [console-ratelimits] |
+
+Monthly API credits for subscribers cover the Claude API, Managed Agents, the Agent SDK and the playground, but not Claude Code; credits do not change how rate limits and spend limits work, and usage paid with them counts toward the monthly spend cap ([source][api-credits-platform], read 2026-12-29).
 
 ### Monitoring Org Spend — Usage and Cost Admin API
 
@@ -455,6 +469,8 @@ One line each, where they bear on running agents against a Console key:
 - [Console Authentication docs][console-auth]
 - [Console Workspaces docs][console-workspaces]
 - [Console Rate limits docs][console-ratelimits]
+- [Managed Agents reference][console-ma-ref]
+- [API credits for subscribers (platform docs)][api-credits-platform]
 - [Console Usage and Cost API docs][console-usagecost]
 - [Console API and Data Retention docs][console-retention]
 - [Console API overview docs][console-api-overview]
@@ -481,6 +497,8 @@ One line each, where they bear on running agents against a Console key:
 [console-auth]: https://platform.claude.com/docs/en/manage-claude/authentication
 [console-workspaces]: https://platform.claude.com/docs/en/manage-claude/workspaces
 [console-ratelimits]: https://platform.claude.com/docs/en/api/rate-limits
+[console-ma-ref]: https://platform.claude.com/docs/en/managed-agents/reference
+[api-credits-platform]: https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers
 [console-usagecost]: https://platform.claude.com/docs/en/manage-claude/usage-cost-api
 [console-retention]: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
 [console-api-overview]: https://platform.claude.com/docs/en/api/overview
