@@ -2,7 +2,7 @@
 title: Claude Managed Agents Analysis
 purpose: Claude Managed Agents, Anthropic's beta API for a hosted agent harness: concepts, sandbox and tools, multi-agent limits, availability and data handling.
 created: 2026-12-03
-updated: 2026-12-24
+updated: 2026-12-29
 status: assess
 ---
 
@@ -26,7 +26,7 @@ cloud-hosted agents at scale", "available today in public beta on the Claude Pla
 | Concept | What the overview says | Endpoints ([llms-txt]) |
 |---|---|---|
 | Agent | "The model, system prompt, tools, MCP servers, and skills" | `/v1/agents` |
-| Environment | "an Anthropic-managed cloud sandbox, or a self-hosted sandbox" ([self-hosted]) | `/v1/environments` |
+| Environment | "an Anthropic-managed cloud sandbox, or a self-hosted sandbox" ([sh-sandbox]) | `/v1/environments` |
 | Session | "A running agent instance within an environment" | `/v1/sessions`, with `/events`, `/resources`, `/threads` |
 | Events | "user turns, tool results, status updates", streamed over server-sent events ([events]) | `/v1/sessions/.../events` |
 
@@ -90,7 +90,9 @@ the same name), covered in
   models are not available." ([multiagent])
 - **Retention.** "Managed Agents is not currently eligible for Zero Data Retention or HIPAA Business
   Associate Agreement (BAA) coverage." The same page names self-hosted Managed Agents under Legacy ZDR
-  as the exception ([overview]).
+  as the exception ([overview]). That is the [self-hosted service][self-hosted], where you host the
+  service as well as the sandboxes and store the data yourself; with self-hosted sandboxes alone, Anthropic
+  still runs the service (read 2026-12-29).
 - **Rate limits.** 300 create requests and 1,200 read requests per minute per organization ([reference]).
 - **Not found on the pages read:** a maximum session length, sandbox CPU, memory or disk sizes, a
   concurrent-session cap, and a region list.
@@ -117,7 +119,9 @@ no ZDR (outside self-hosted Legacy ZDR) or HIPAA eligibility, and Microsoft Foun
 | [Environments][environments] | Fresh Linux container per session, network default (read 2026-12-03) |
 | [Tools][tools] | `agent_toolset_20260401`, custom tools, Bedrock gaps (read 2026-12-03) |
 | [Multi-agent orchestration][multiagent] | `multiagent` block, limits, advisor placement (read 2026-12-03) |
-| [MCP connector][mcp], [Skills][skills], [Events and streaming][events], [Self-hosted][self-hosted] | Feature pages (read 2026-12-03) |
+| [MCP connector][mcp], [Skills][skills], [Events and streaming][events] | Feature pages (read 2026-12-03) |
+| [Self-hosted sandboxes][sh-sandbox] | Sandboxes on your infrastructure, service run by Anthropic (read 2026-12-29) |
+| [Self-hosted Managed Agents][self-hosted] | You host the service and the sandboxes (read 2026-12-29) |
 | [Reference][reference] | Rate limits, supported MCP server types (read 2026-12-03) |
 | [Pricing][pricing] | Session-runtime fee (read 2026-12-03) |
 | [Docs llms.txt][llms-txt] | Endpoint list (read 2026-12-03) |
@@ -132,6 +136,7 @@ no ZDR (outside self-hosted Legacy ZDR) or HIPAA eligibility, and Microsoft Foun
 [skills]: https://platform.claude.com/docs/en/managed-agents/skills
 [events]: https://platform.claude.com/docs/en/managed-agents/events-and-streaming
 [self-hosted]: https://platform.claude.com/docs/en/managed-agents/self-hosted
+[sh-sandbox]: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes
 [reference]: https://platform.claude.com/docs/en/managed-agents/reference
 [pricing]: https://platform.claude.com/docs/en/about-claude/pricing
 [llms-txt]: https://platform.claude.com/docs/en/llms.txt
