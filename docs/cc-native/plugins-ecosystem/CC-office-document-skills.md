@@ -2,7 +2,7 @@
 title: Office Document Skills & MCP Servers
 purpose: Ecosystem analysis of document generation/manipulation capabilities — Anthropic official skills, knowledge-work plugins, community skills, and MCP servers for docx, xlsx, pptx, and pdf.
 created: 2026-03-26
-updated: 2026-12-25
+updated: 2026-12-29
 status: research
 ---
 
@@ -64,12 +64,27 @@ These are the production skills powering Claude.ai, Cowork, and the Skills API. 
 
 A German-law community adaptation, Klotzkette/claude-fuer-deutsches-recht, and smaller ports for other jurisdictions are tracked in [CC-community-skills-landscape.md § Domain skills: legal](../../cc-community/CC-community-skills-landscape.md#domain-skills-legal).
 
-## Adjacent: Claude Motion and Dashboards (claude.ai, beta)
+## Adjacent: Claude app features (claude.ai, beta)
 
-Not document skills, but office-output features in claude.ai next to them (Anthropic [article][motion-article] and [support page][motion-support], both dated 2026-10-08, read 2026-12-03):
+Not document skills, but claude.ai app features that have no other home in this corpus.
+
+Office output, Motion and Dashboards (Anthropic [article][motion-article] and [support page][motion-support], both dated 2026-10-08, read 2026-12-03):
 
 - **Claude Motion** turns content into short animated explainers; the support page's examples are an explainer for an all-hands, an animated chart for a board deck and a product walkthrough for customer onboarding. Beta on Team and Enterprise. Owners turn it on under Organization settings > Artifacts (on by default for Team, off for Enterprise). Each animation is code rather than the output of a video model ("It doesn't use a video generation model, so there's no generated footage and no AI-generated people."), so a word, number or timing can be changed directly; export is MP4. Users ask for an animation in chat or pick Motion from the Output menu; the article also shows `/motion` in the message box.
 - **Dashboards** builds a live dashboard from a plain-language question over a connected data platform (BigQuery, Databricks, Snowflake and others) or a CRM such as Salesforce, and keeps it current as the data changes; clicking a number shows its query. Beta on paid plans.
+
+Other app features, from the Claude changelog (entries [3D Builds][cl-3d] dated 2026-12-21 and
+[Personal Finance privacy mode][cl-pf] dated 2026-12-18, both read 2026-12-29):
+
+- **3D Builds** designs a 3D model from a description, photo, sketch or CAD file; the user refines it in chat or by
+  hand, can run a simulation, or a stress test that gives an early estimate of where a part might bend or break (the
+  changelog says to also test in real life anything that holds weight or affects safety), and gets parts and
+  step-by-step instructions to build it. Export is STL or 3MF for 3D printing and STEP for other CAD software; Claude
+  can also help build with other materials, including printable templates. Start it by asking for 3D Builds in a chat,
+  or from Your library or Artifacts in the sidebar. Beta on Pro, Max and Ultra, on the web, desktop, iOS and Android.
+- **Personal Finance privacy mode** hides balances in Personal Finance; chats are not hidden. On phones, while it is
+  on, balances can be shown again by unlocking with Face ID or passcode (iPhone) or fingerprint or passcode (Android). Personal Finance itself is in beta on Pro, Max
+  and Ultra in the US; privacy mode works on the web, desktop, Android 13 or later and the latest iPhone app.
 
 ## Layer 3: Community CC Skills
 
@@ -145,6 +160,7 @@ For the Python-library landscape behind office-document generation (python-docx,
 | [Knowledge-work plugins][kw] | 18 business domain plugins |
 | [claude-for-legal][legal] | 13 legal plugins (`marketplace.json`), `commercial-legal` skills; licence, stars, `pushed_at` and newest `main` commit via the GitHub API (read 2026-12-25) |
 | [Dashboards and Motion article][motion-article] · [Claude Motion support page][motion-support] | Motion and Dashboards: plans, beta status, admin setting, code-based animation, MP4 export (2026-12-03) |
+| Claude changelog: [3D Builds][cl-3d] · [Personal Finance privacy mode][cl-pf] | 3D Builds inputs, simulation, exports, plans and platforms; privacy mode scope, unlock, plans, region and platforms (read 2026-12-29) |
 | [claude-office-skills][office] | Community OOXML editing skills (maintainer now redirects to anthropics/skills) |
 | [ade-document-processing-skills][ade-skills] | Vendor (LandingAI) agent skills for its ADE document-extraction API |
 | [Office-Word-MCP-Server][word] | Word document MCP server (archived) |
@@ -155,6 +171,8 @@ For the Python-library landscape behind office-document generation (python-docx,
 [skills]: https://github.com/anthropics/skills
 [kw]: https://github.com/anthropics/knowledge-work-plugins
 [legal]: https://github.com/anthropics/claude-for-legal
+[cl-3d]: https://claude.com/changelog/design-3d-parts-in-claude
+[cl-pf]: https://claude.com/changelog/personal-finance-privacy-mode
 [motion-article]: https://claude.com/resources/articles/dashboards-and-motion
 [motion-support]: https://support.claude.com/en/articles/17454997-get-started-with-claude-motion
 [office]: https://github.com/tfriedel/claude-office-skills
