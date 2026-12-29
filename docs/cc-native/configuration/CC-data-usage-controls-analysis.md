@@ -78,6 +78,14 @@ Local transcripts are also the raw material for session-recall tools: once the c
 - **`/feedback`** sends a copy of the conversation history, including code. The user picks the scope: the current
   session (default), or the project's other sessions from the last 24 hours or 7 days. `/bug` and `/share` use the
   same path.
+- **Buddy** (`/buddy`, Pro, Max or Ultra; hatching open December 15 through January 3 UTC): to decide what to
+  say, Claude Code sends Anthropic a short excerpt of the session: parts of the last three messages, Claude's
+  replies and recent tool output. On hatch it also sends the folder name and, in the terminal, recent commit
+  titles. Nothing is sent until a buddy is hatched or picked; "no buddy" in the picker turns it off in that
+  place. In the terminal `/buddy` is unavailable with an API key or a cloud provider such as Bedrock, with
+  `ANTHROPIC_BASE_URL` set to a non-Anthropic address, in screen reader mode, and when a variable turns off
+  feature-flag fetching (for example `DISABLE_TELEMETRY` or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`)
+  ([buddy][cc-buddy], read 2026-12-29).
 - **Session quality surveys** ("How is Claude doing?") record only the rating. Sharing the transcript is a separate
   opt-in. Per [data-usage][cc-data-usage], survey responses can't be used to train models.
 
@@ -157,6 +165,7 @@ organization's commercial terms.
 | [Environment variables — Claude Code docs][cc-env-vars] | Opt-out variables and their value rules (read 2026-12-14) |
 | [Zero data retention — Claude Code docs][cc-zdr] | ZDR eligibility, scope and disabled features (read 2026-12-14) |
 | [Settings reference — Claude Code docs][cc-settings-ref] | `cleanupPeriodDays`, default 30 (read 2026-12-14) |
+| [Meet your buddy — Claude Code docs][cc-buddy] | What the buddy sends, when `/buddy` is unavailable, turning it off (read 2026-12-29) |
 | [Explore the .claude directory — Claude Code docs][cc-claude-dir] | Transcript cleanup: `cleanupPeriodDays` default 30, minimum 1 (read 2026-12-29) |
 | [Privacy Policy][privacy-policy] | Effective 2026-12-10: training unless opted out, the two exceptions, ratings stored as Feedback, deletion within 30 days (read 2026-12-14) |
 | [Consumer Terms of Service][consumer-terms] | Effective 2025-10-08: §4 training and exceptions, §5 Feedback (read 2026-12-14) |
@@ -171,6 +180,7 @@ organization's commercial terms.
 [cc-claude-dir]: https://code.claude.com/docs/en/claude-directory
 [privacy-policy]: https://www.anthropic.com/legal/privacy
 [consumer-terms]: https://www.anthropic.com/legal/consumer-terms
+[cc-buddy]: https://code.claude.com/docs/en/buddy
 [privacy-retention]: https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data
 [privacy-training]: https://privacy.claude.com/en/articles/10023580
 [dpp]: https://support.claude.com/en/articles/11174108-about-the-development-partner-program
