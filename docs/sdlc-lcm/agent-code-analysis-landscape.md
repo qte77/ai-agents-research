@@ -380,7 +380,7 @@ Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sand
   directory-style listing of solutions whose entries read like vendor-supplied descriptions. The page states no submission
   or vetting process and no endorsement (read 2026-11-29), so treat it as a lead list, not a ranking. The project's
   [solutions initiative][owasp-init] describes a maintained directory and landscape guides.
-- Precursor: OWASP ASI **"Agentic AI — Threats and Mitigations"** v1.0 (2025-02-17), a
+- Precursor: OWASP Agentic Security Initiative (ASI) **"Agentic AI — Threats and Mitigations"** v1.0 (2025-02-17), a
   threat-modeling reference rather than a top-10. The Top 10 document maps its entries to this
   guide and cites a version 1.1 of it.
 - MITRE ATLAS + OWASP AIVSS — the scoring/taxonomy layer, in

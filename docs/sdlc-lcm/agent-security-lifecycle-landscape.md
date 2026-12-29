@@ -2,7 +2,7 @@
 title: Agent Security Across the Lifecycle
 purpose: Map of the security question each lifecycle stage of an agent answers, where this corpus covers it, which credentials name it, and what the corpus does not cover yet.
 created: 2026-12-07
-updated: 2026-12-18
+updated: 2026-12-29
 status: reference
 ---
 
@@ -131,7 +131,7 @@ What the corpus does not yet cover across these stages, as of this branch on 202
 
 - **Incident response for agent deployments.** No doc owns containment, credential revocation, forensics or post-incident review for an agent. The topic appears as named items, for example an exam objective in the [certifications tables][cert-neutral], a line in the SOC 2 mapping ([owner][gov-soc]) and a required artefact in the [lifecycle spec][sdlc-maintain]. The stage above therefore covers observation far better than response.
 - **Provenance and signing of agent artefacts.** Skill and MCP scanning is covered ([vendor systems][vuln-vendor], [defenses][vuln-defenses]), but no section owns signing or attesting models, skills or MCP servers. Signature verification is one mitigation row in the MAESTRO [layer tables][mas-layers], and build attestation appears only as a GitHub platform feature in the [platform-capabilities doc][gh-actions].
-- **The OWASP agentic top-ten list.** It is named in the code-analysis doc's [frameworks section][ca-frameworks], which says its categories are not enumerated there, and in one tool description in the governance doc's [references][gov-refs]; no doc maps its categories to stages or controls.
+- **The OWASP agentic top-ten list.** Its ten categories, ASI01 to ASI10, are listed in the vulnerability doc's [OWASP section][vuln-asi], which the code-analysis doc's [frameworks section][ca-frameworks] points to; the list is also named in one tool description in the governance doc's [references][gov-refs]; no doc maps its categories to stages or controls.
 - **Secrets handling inside agent runtimes.** Secrets are handled piecemeal: single rows or bullets in the MAESTRO [layer tables][mas-layers], workload identity in [authenticate the agent][id-authn], a key-helper setting in the [Claude Code auth doc][cc-keyhelper], a "don't mount secrets" row in the Claude Code [security considerations][cc-perm-sec], and secret scanning and push protection as GitHub [platform features][gh-org]. Detecting secrets that leave through tool calls is covered by a tool in [defensive tooling][gov-defensive]. No section owns vaulting and rotation of the credentials an agent holds at run time.
 - **The AIUC-1 standard.** The SOC 2 section describes it in one line, as a standard for agent safety, security and reliability with periodic retesting, and the scoring section mentions a crosswalk ([SOC 2][gov-soc], [scoring standards][vuln-scoring]); its requirements are not described anywhere.
 - **Unread primary texts.** The ISO/IEC 42001 control annex and the Trust Services Criteria text were not read at source, as their owner sections state ([ISO][gov-iso], [SOC 2][gov-soc]).
@@ -198,6 +198,7 @@ All sources are corpus docs; no external page is cited here. Each was read on th
 [vuln-fatigue]: agentic-ai-vulnerability-landscape.md#approval-fatigue
 [vuln-loop]: agentic-ai-vulnerability-landscape.md#loopjacking--approval-granted-for-one-operation-used-for-another
 [vuln-cohere]: agentic-ai-vulnerability-landscape.md#open-weight-model-attempted-an-upload-from-an-evaluation-sandbox--cohere-report
+[vuln-asi]: agentic-ai-vulnerability-landscape.md#owasp-top-10-for-agentic-applications-asi01-to-asi10
 [gov-maestro]: ai-security-governance-analysis.md#1-maestro-cloud-security-alliance
 [gov-atlas]: ai-security-governance-analysis.md#2-mitre-atlas
 [gov-nist]: ai-security-governance-analysis.md#3-nist-ai-risk-management-framework
