@@ -44,23 +44,25 @@ CC version requirements: >=2.1.46 (MCP bridge), >=2.1.63 (opt-out env var), 2.1.
 | Claude Code | Yes | Yes (plugins) | No | Yes | Yes (since v2.1.46) |
 | Claude Cowork | Yes | Yes | Yes | Yes | Yes |
 
-### File transfers through connectors (beta, read 2026-12-11)
+### File transfers through connectors (read 2026-12-29)
 
-**Now generally available:** the [changelog entry][files-ga-log] (2026-12-18, read 2026-12-29) marks file transfers GA on the web, Claude Desktop, iOS, Android and Claude Code, except Claude Code on the web. It is on for Pro, Max and Ultra; Free works in chats only and is still rolling out; Team and Enterprise stay off until an owner turns it on. The Help Center details below were read before that entry: they still say beta and list Claude Code on the web.
+**Now generally available:** the [changelog entry][files-ga-log] (2026-12-18, read 2026-12-29) marks file transfers GA on the web, Claude Desktop, iOS, Android and Claude Code, except Claude Code on the web. It is on for Pro, Max and Ultra; Free works in chats only and is still rolling out; Team and Enterprise stay off until an owner turns it on. The Help Center article, re-read the same day, no longer calls the feature beta; it lists Claude Code on the web for saving only, in beta.
 
-Claude can send a file to a connected app and save a file that the app offers. The Help Center
-article marks the feature as beta ([file transfers][file-transfers]):
+Claude can send a file to a connected app and save a file that the app offers
+([file transfers][file-transfers]):
 
-- **Plans:** rolling out on Pro, Max and Ultra, with Free to follow. On Team and Enterprise both
+- **Plans:** Pro, Max and Ultra; on Free in chats only, and not on every account yet. On Team and Enterprise both
   directions are off until an Owner or Primary Owner turns on uploads, downloads or both under
   Organization settings > Connectors. Organizations that can't use it include those using HIPAA settings, zero data retention,
-  customer-managed encryption keys, Access Transparency, an IP allowlist, a default workspace that
+  customer-managed encryption keys, Access Transparency, a default workspace that
   keeps data outside the US, or a FERPA setup, and Claude for Teachers accounts. On Team and
   Enterprise, using it in chats also needs Chat and Cowork unified (Organization settings > Capabilities). With the Compliance API
-  on (Enterprise), sent files usually appear in its activity feed; saved files may not.
-- **Surfaces:** chats in the new Claude experience on the web, Claude Desktop, iOS and Android, and Claude Code in the terminal,
-  in VS Code and on the web. Not in Incognito chats, scheduled tasks or Claude Code sessions started
-  with Remote Control.
+  on (Enterprise), sent and saved files are usually recorded in its activity feed.
+- **Surfaces:** chats in the new Claude experience on the web, Claude Desktop, iOS and Android; Claude
+  Code in the terminal and in VS Code; the Code tab in Claude Desktop (paid plans); and Claude Code on
+  the web (saving only, beta). Not in Incognito chats, the new version of projects (beta), most cloud
+  scheduled tasks, or Claude Code sessions started with Remote Control; saving is unavailable in some
+  chats linked to a computer.
 - **Apps:** only directory connectors whose developer added file support. Custom connectors and MCP
   servers you add yourself don't work.
 - **Approval:** Claude asks before the first file it sends to each app, even in Auto mode or with the
@@ -80,7 +82,7 @@ article marks the feature as beta ([file transfers][file-transfers]):
 
 ### Remote MCP tool images on the Messages API (beta)
 
-This is the API's MCP connector, not a claude.ai connector. Since a [changelog entry][mcp-images-log] dated 2026-12-18, an image that a remote MCP server's tool returns reaches Claude as an image instead of a text line. It needs the beta header `mcp-client-2026-11-21`, sent as the only MCP beta header; the [MCP connector page][mcp-connector-api] says combining it with another `mcp-client` header returns a 400, and that images are left out when the tool errors, on Mythos Preview and Claude 4.7 or earlier, and on Microsoft Foundry on Azure. Some code examples on that page still send the older `mcp-client-2025-11-20` header (both read 2026-12-29).
+This is the API's MCP connector, not a claude.ai connector. Since a [changelog entry][mcp-images-log] dated 2026-12-18, an image that a remote MCP server's tool returns reaches Claude as an image instead of a text line. It needs the beta header `mcp-client-2026-11-21`, sent as the only MCP beta header; the [MCP connector page][mcp-connector-api] says combining it with another `mcp-client` header returns a 400, and lists cases where images are left out, among them when the tool errors, on Mythos Preview and Claude 4.7 or earlier, and on Microsoft Foundry on Azure. Some code examples on that page still send the older `mcp-client-2025-11-20` header (both read 2026-12-29).
 
 ### Artifacts installed as desktop apps (beta)
 

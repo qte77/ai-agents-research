@@ -258,7 +258,9 @@ For visibility into Path B spend across an org's keys and workspaces, the **Usag
 - **Freshness/polling**: data typically appears within 5 minutes of a request completing; the API supports polling once per minute for sustained monitoring (more often is fine for short paginated bursts).
 - **Claude Code specifically**: for per-user Claude Code cost and productivity breakdowns, the docs point to the separate **Claude Code Analytics API** rather than slicing the Usage API by many API keys ([source][console-usagecost]). See [CC-session-cost-analysis.md][session-cost] for the local-transcript alternative that needs no Admin key.
 
-**Academy enrollments (Enterprise, GA 2026-12-21):** a read-only Admin API endpoint, `GET /v1/organizations/academy/enrollments`, lists members' Anthropic Academy enrollments. It needs a new Admin API key with the `read:academy` permission, created by the organization's primary owner; the scope can't be added to an existing key. It is not available to organizations with HIPAA readiness, and the docs count a course as done by `status.type` = `completed`, not by the badge ([changelog][academy-log], [docs][academy-api], read 2026-12-29).
+### Claude Academy Enrollments — Admin API
+
+Enterprise, GA 2026-12-21: a read-only Admin API endpoint, `GET /v1/organizations/academy/enrollments`, lists members' Claude Academy enrollments. It needs a new Admin API key with the `read:academy` permission, created by the organization's primary owner; the scope can't be added to an existing key. It is not available to organizations with HIPAA readiness, and the docs count a course as done by `status.type` = `completed`, not by the badge ([changelog][academy-log], [docs][academy-api], read 2026-12-29).
 
 ### API Data Retention for Headless/Agent Runs
 
