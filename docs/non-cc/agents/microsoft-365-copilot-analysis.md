@@ -2,7 +2,7 @@
 title: Microsoft 365 Copilot Analysis — SharePoint Skills, Copilot Studio, Work IQ, Agent 365
 purpose: First-party fact-check and practitioner how-to for the Microsoft 365 Copilot ecosystem, from SharePoint Skills and Copilot Studio to Agent 365, Cowork and Researcher.
 created: 2026-10-21
-updated: 2026-12-27
+updated: 2026-12-29
 status: assess
 ---
 
@@ -690,15 +690,16 @@ directly from each credential's own Microsoft Learn page, not from Microsoft's P
 poster. The poster (`aka.ms/traincertposter` / `aka.ms/CertificationsPoster`) lags Learn and disagrees with it
 on at least one status (see the AI-500 row below) and still shows retired exam codes (PL-200,
 AZ-500) that Learn's own retirement page confirms are gone — it is cited here only as a discovery
-aid, never as a status source.
+aid, never as a status source. Skill areas and weights from the study guides are in
+[AI certifications, exam study guides][cert-guides].
 
 | Exam / credential | What it covers | Level / role | Status (as of 2026-11-12) | Microsoft Learn |
 |---|---|---|---|---|
 | **AB-900** — Copilot and Agent Administration Fundamentals | Support, secure, and protect an AI-enabled Microsoft 365 environment; basic admin tasks for Copilot and agents | Beginner / Administrator | GA; page last updated 2026-10-14 | [Credential page][ab-900] |
 | **AB-620** — AI Agent Builder Associate | Build, extend, and integrate custom agents in Copilot Studio — multi-agent solutions, MCP, Agent2Agent (A2A), computer-using agents, enterprise knowledge sources | Intermediate (Associate) / App Maker, Developer | GA; updated on December 18, 2026. On 2026-12-03 an exam note said the exam was being updated to the Microsoft Copilot harness by December 18, and the credential page said "The English language version of this certification will be updated on December 18, 2026." Re-read 2026-12-23: the credential page shows "Last Updated" 12/18/2026 and no longer carries that notice [ab-620], and the study guide lists "Skills measured as of December 18, 2026"; its change log marks "Create and monitor agent flows in Copilot Studio" as a major change to "Create and configure workflows", changes "Add tools to agents" to "Extend agents by using tools and enterprise data", removes "Configure topics", "Connect to enterprise knowledge sources" and "Integrate agents with Azure", and adds "Create and manage skills" and "Configure agent identity, instructions, and behavior" [ab-620-guide]. Neither page names a harness now | [Credential page][ab-620] |
-| **AB-100** — Agentic AI Business Solutions Architect Expert | Architect agentic-first, multi-agent business solutions across Dynamics 365, Power Platform, Copilot Studio, and Microsoft Foundry; requires the AB-100 exam plus one prerequisite Associate certification (the listed options include AB-620, AB-410, AI-103, and AI-300) | Expert / Solution Architect | GA; the 2026-11-16 update has happened: "The English language version of this certification was updated on November 16, 2026." (read 2026-12-03). **Page disagreement:** the exam page [ab-100-exam] still lists retired PL-200 and MB-280 among the prerequisite options; the credential page [ab-100] omits both | [Credential page][ab-100] |
-| **AB-730** — AI Business Professional | Use generative-AI productivity tools (Microsoft 365 Copilot, Copilot Cowork, pre-built agents, Work IQ) to drive business outcomes without coding | Beginner / Administrator, Business User | GA; page last updated 2026-10-20 | [Credential page][ab-730] |
-| **AB-731** — AI Transformation Leader | Recognize AI-transformation opportunities and lead AI adoption using Microsoft 365 Copilot and Foundry Tools, without coding | Beginner / Business Leader | GA; page last updated 2026-07-22 | [Credential page][ab-731] |
+| **AB-100** — Agentic AI Business Solutions Architect Expert | Architect agentic-first, multi-agent business solutions across Dynamics 365, Power Platform, Copilot Studio, and Microsoft Foundry; requires the AB-100 exam plus one prerequisite Associate certification (the listed options include AB-620, AB-410, AI-103, and AI-300) | Expert / Solution Architect | GA; the 2026-11-16 update has happened: "The English language version of this certification was updated on November 16, 2026." (read 2026-12-03). A further set of objectives takes effect on January 11, 2027, per the study guide [ab-100-guide] (read 2026-12-29). **Page disagreement:** the exam page [ab-100-exam] still lists retired PL-200 and MB-280 among the prerequisite options; the credential page [ab-100] omits both | [Credential page][ab-100] |
+| **AB-730** — AI Business Professional | Use generative-AI productivity tools (Microsoft 365 Copilot, Copilot Cowork, pre-built agents, Work IQ) to drive business outcomes without coding | Beginner / Administrator, Business User | GA; page last updated 2026-10-20. New skills measured take effect on January 11, 2027, per the study guide [ab-730-guide] (read 2026-12-29) | [Credential page][ab-730] |
+| **AB-731** — AI Transformation Leader | Recognize AI-transformation opportunities and lead AI adoption using Microsoft 365 Copilot and Foundry Tools, without coding | Beginner / Business Leader | GA; page last updated 2026-07-22. New skills measured take effect on January 11, 2027, per the study guide [ab-731-guide] (read 2026-12-29) | [Credential page][ab-731] |
 | **AI-103** — Azure AI Apps and Agents Developer Associate | Design, develop, and deploy Azure AI and agentic solutions in Python using Microsoft Foundry — generative AI/agentic solutions, computer vision, text analysis, information extraction | Intermediate (Associate) / AI Engineer, Developer | GA | [Credential page][ai-103] |
 | **AI-500** — Multi-Agent AI Solutions Expert | Design, build, and optimize scalable, production-ready multi-agent AI systems; orchestration via Microsoft Agent Framework, Model Context Protocol, RAG, and LangGraph; requires the AI-103 (Azure AI Apps and Agents Developer Associate) credential as a prerequisite (RAG = Retrieval-Augmented Generation) | Expert / AI Engineer, Solution Architect, Developer | GA per Learn's own credential page, which carries no "(beta)" marker. The certification poster PDF labels the same credential "(Beta)" instead — a poster/Learn disagreement resolved here in Learn's favor, per the note above. Re-read 2026-12-03: still no beta marker on the credential or exam page (both updated 2026-09-29), and the only prerequisite is AI-103; the poster was not re-checked | [Credential page][ai-500] |
 | **SC-500** — Cloud and AI Security Engineer Associate | Design, implement, and manage end-to-end security controls across Azure, hybrid, and AI-enabled environments, including securing AI solutions | Intermediate (Associate) / Security Engineer | GA; re-read 2026-12-03 (page updated 2026-11-24), the earlier "not currently available" note is gone: "A new Practice Assessment experience is available on AI Skills Navigator that more closely aligns with the exam experience." | [Credential page][sc-500] |
@@ -742,8 +743,9 @@ dates from Learn, not launch dates; when each credential was announced is not st
   govern Microsoft 365 tenants, workloads and AI services, including Microsoft 365 Copilot and
   agents. Intermediate; page updated 2026-11-13; "The Practice Assessment for this exam is not
   currently available" [ab-650].
-- **AZ-401** — Agentic DevOps Engineer Expert, in beta: the [exam page][az-401-exam] title carries
-  "(beta)" (exam page updated 2026-10-20, read 2026-12-03).
+- **AZ-401** — Designing and Implementing Microsoft Agentic DevOps Solutions, the exam for Agentic
+  DevOps Engineer Expert: the [exam page][az-401-exam] title no longer carries "(beta)", though the page
+  still says the Practice Assessment is not yet available (page updated 2026-12-28, read 2026-12-29).
 - **Applied Skill "Build an agent in Microsoft Copilot Studio"** — its learning content and
   assessment were "significantly updated as of November 13, 2026" ([Applied Skill page][apl-copilot-studio-agent], read 2026-12-03). It is a different page from the retired "Create agents in
   Microsoft Copilot Studio".
@@ -986,8 +988,9 @@ re-checked even when Microsoft leaves the page unchanged.
 | [AB-620 — AI Agent Builder Associate][ab-620] | GA, level, Microsoft Copilot harness update note (read 2026-12-03) and December 18, 2026 credential update (verbatim, read 2026-12-03); "Last Updated" 12/18/2026 with the notice gone (read 2026-12-23) |
 | [Exam AB-620 study guide][ab-620-guide] | "Skills measured as of December 18, 2026" and the change log against the earlier objectives (read 2026-12-23) |
 | [AB-100 — Agentic AI Business Solutions Architect Expert][ab-100] | Expert level, prerequisite list, November 16 2026 update done (verbatim, read 2026-12-03) |
+| [Exam AB-100 study guide][ab-100-guide] | "Skills measured as of January 11, 2027" (read 2026-12-29) |
 | [AB-100 exam page][ab-100-exam] | Prerequisite options still listing retired PL-200 and MB-280 (read 2026-12-03) |
-| [AZ-401 exam page][az-401-exam] | Agentic DevOps Engineer Expert exam, beta (updated 2026-10-20, read 2026-12-03) |
+| [AZ-401 exam page][az-401-exam] | Agentic DevOps Engineer Expert exam, title without "(beta)" (updated 2026-12-28, read 2026-12-29) |
 | [Applied Skill: Build an agent in Microsoft Copilot Studio][apl-copilot-studio-agent] | Content "significantly updated as of November 13, 2026" (read 2026-12-03) |
 | [AB-730 — AI Business Professional][ab-730] | Beginner level, last-updated date, overview |
 | [AB-731 — AI Transformation Leader][ab-731] | Beginner level, last-updated date, overview |
@@ -1111,6 +1114,10 @@ re-checked even when Microsoft leaves the page unchanged.
 [onedrive-copilot-support]: https://support.microsoft.com/en-us/onedrive/get-started-with-copilot-in-onedrive
 [ab-100-exam]: https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-100/
 [az-401-exam]: https://learn.microsoft.com/en-us/credentials/certifications/exams/az-401/
+[ab-100-guide]: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-100
+[ab-730-guide]: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-730
+[ab-731-guide]: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-731
+[cert-guides]: ../../sdlc-lcm/ai-certifications-landscape.md#exam-study-guides-skills-measured
 [apl-copilot-studio-agent]: https://learn.microsoft.com/en-us/credentials/applied-skills/build-an-agent-in-microsoft-copilot-studio/
 [ab-650]: https://learn.microsoft.com/en-us/credentials/certifications/ai-services-administrator-associate/
 [ai-business-creds-blog]: https://aka.ms/AIBusinessCredentialsBlog

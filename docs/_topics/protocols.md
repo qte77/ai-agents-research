@@ -28,6 +28,7 @@ inter-process communication (IPC) channels that carry them. Pointers only; see
 | [goose-analysis.md § ACP](../non-cc/agents/goose-analysis.md#acp-agent-client-protocol) | Goose's Agent Client Protocol support | non-cc |
 | [browser-agents-landscape.md § WebMCP](../non-cc/agents/browser-agents-landscape.md#webmcp) | Web pages exposing tools to in-browser agents | non-cc |
 | [agentic-payments-landscape.md § x402](../non-cc/protocols/agentic-payments-landscape.md#x402-the-anchor) | HTTP 402 payments by agents (x402) | non-cc |
+| [ai-certifications-landscape.md § Exam study guides](../sdlc-lcm/ai-certifications-landscape.md#exam-study-guides-skills-measured) | Which vendor exams test MCP and agent-to-agent skills, per their study guides | sdlc-lcm |
 | [agent-plugins-standard-analysis.md](../non-cc/protocols/agent-plugins-standard-analysis.md) | An open standard for packaging skills and MCP servers as plugins | non-cc |
 | [openai-apps-plugins-analysis.md](../non-cc/protocols/openai-apps-plugins-analysis.md) | OpenAI's plugin system for ChatGPT and Codex | non-cc |
 | [agent-frameworks-infrastructure-landscape.md §3](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#3-lightweight--specialized-frameworks) | TanStack AI: shared ACP transport with AG-UI translation (used by its Grok Build adapter and for other ACP agents), a host-side MCP client, and an A2UI adapter on its default branch | non-cc |
