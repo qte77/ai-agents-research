@@ -1,7 +1,7 @@
 ---
 title: Graph Databases & Query Languages — Agent Landscape
 source: https://opencypher.org/
-purpose: A thin dated table of graph query languages, graph databases relevant to agents, text-to-query evidence and graph MCP servers, linking the per-tool analyses. Facts as of 2026-11-19.
+purpose: Dated tables of graph query languages, agent-relevant graph databases, text-to-query evidence, graph MCP servers, graph libraries and geospatial graph tools, linking the per-tool analyses.
 created: 2026-11-19
 updated: 2026-12-29
 status: assess
@@ -88,7 +88,7 @@ Left out: further hypergraph or multilayer Python packages that were not checked
 ## Graph Databases Relevant to Agents
 
 Stars, push date and latest release come from `gh api` on 2026-11-19. The License column is the text of
-the repository's LICENSE file for Neo4j, Memgraph and FalkorDB; for the other rows it is GitHub's
+the repository's LICENSE file for Neo4j, Memgraph, FalkorDB and QLever; for the other rows it is GitHub's
 licence metadata (Minigraf: `Cargo.toml` plus its licence files, per its analysis). Not marketing copy.
 
 | Database | Model / query language | License (repo LICENSE) | Stars · last push · latest release | Notes (evidence) |
@@ -150,24 +150,24 @@ NetworkX and rustworkx run graph algorithms on a graph held in the process's mem
 | [NetworkX][networkx] | 3-clause BSD (`LICENSE.txt`; the GitHub API reports `NOASSERTION`) | 17,489 · 3.7, 2026-09-21 (read 2026-12-26) | Python | "a Python package for the creation, manipulation, and study of the structure, dynamics, and functions of complex networks" (README) |
 | [rustworkx][rustworkx] (Qiskit) | Apache-2.0 (`LICENSE`) | 1,947 · 0.18.1, 2026-07-29 (read 2026-12-29) | Rust, with a Python API | "A high-performance, general-purpose graph library for Python, written in Rust" (README) |
 
-**Trade-off (authors' claim).** rustworkx's guide for NetworkX users says "the goal of the project is to provide a similar level of functionality and utility to what networkx offers but with much faster performance" ([guide][rx-nx]); its documentation also says it "is not a drop-in replacement for NetworkX" ([docs home][rx-docs]). The project's [benchmark page][rx-bench] names igraph, graph-tool and NetworKit as the libraries compared, on graph creation, single-source and all-pairs shortest paths and subgraph isomorphism; none of those four tasks is betweenness centrality (read 2026-12-29).
+**Trade-off (authors' claim).** rustworkx's guide for NetworkX users says "the goal of the project is to provide a similar level of functionality and utility to what networkx offers but with much faster performance" ([guide][rx-nx]); its documentation also says it "is not a drop-in replacement for NetworkX" ([docs home][rx-docs]). The project's [benchmark page][rx-bench] names igraph, graph-tool and NetworKit as the libraries compared, on graph creation, single-source and all-pairs shortest paths and subgraph isomorphism (read 2026-12-29).
 
 **In agent tooling.** NetworkX appears in this corpus in code and knowledge graphs ([Graphify](../../cc-community/CC-code-tooling-landscape.md#graphify-safishamsi), [Docling Graph](web-scraping-extraction-landscape.md), a [piping and instrumentation diagram (P&ID) knowledge-graph skill](../../cc-community/CC-community-skills-landscape.md#scottduncanaipid-to-knowledge-graph)) in [agent coordination analysis](../../sdlc-lcm/agent-evaluation-metrics-landscape.md), and as a benchmark workload for [fast-anything](../../cc-community/CC-community-tooling-landscape.md). We found no link to AI agents in the rustworkx pages read for this section (README, docs home, NetworkX guide). [City2Graph](#geospatial-graphs) converts graphs to and from it. For multiway relations see the [hypergraph and multilayer libraries](#higher-order-and-layered-relationships).
 
 ## Geospatial graphs
 
-Here the graph comes from map data: streets, buildings and transit feeds, or OpenStreetMap (OSM) as RDF.
+Tools that build graphs from map data (streets, buildings and transit feeds, or OpenStreetMap (OSM) as RDF), or that run network analysis over it.
 
 | Tool | License | Stars · latest release (read 2026-12-29) | Role |
 |---|---|---|---|
 | [City2Graph][city2graph] | BSD-3-Clause (`LICENSE`) | 2,118 · v1.2.1, 2026-12-24 | Python library that builds graphs from geospatial data |
 | [RustGIS][rustgis] | Apache-2.0 (`LICENSE`) | 3,790 · v0.13.0, 2026-12-27 | Geographic information system (GIS) application with an MCP server; not a graph tool itself |
 
-**City2Graph** (documented) turns buildings, streets, public transport feeds, origin-destination matrices, zones and points of interest into graphs, and converts between GeoPandas, NetworkX and PyTorch Geometric for graph neural networks ([README][city2graph]); its [docs site][c2g-docs] also shows conversion to and from rustworkx. It loads Overture Maps data with `load_overture_data()`, and release 1.2.0 (2026-11-29) added directed road processing and speed-limit extraction to `process_overture_segments()` ([changelog][c2g-changelog]). The project also publishes an agent skill (`npx skills add c2g-dev/city2graph`).
+**City2Graph** (documented, not run) turns buildings, streets, public transport feeds, origin-destination matrices, zones and points of interest into graphs, and converts between GeoPandas, NetworkX and PyTorch Geometric for graph neural networks ([README][city2graph]); its [docs site][c2g-docs] also shows conversion to and from rustworkx. It loads Overture Maps data with `load_overture_data()`, and release 1.2.0 (2026-11-29) added directed road processing and speed-limit extraction to `process_overture_segments()` ([changelog][c2g-changelog]). The project also publishes an agent skill (`npx skills add c2g-dev/city2graph`, per its [docs site][c2g-docs]).
 
 **RustGIS** (documented, not run) is a GIS written in Rust, for the desktop and the browser; its analysis tools include shortest path, service area and origin-destination cost matrix over a line network ([README][rustgis]). `rustgis-cli mcp`, or the `rustgis-mcp` Python package, serves it to agents over MCP. The standalone server starts at access level `ask` (the others are `project` and `full`); because it cannot prompt for approval, a call that the level does not allow returns an error ([MCP docs][rustgis-mcp]). The repository was created on 2026-10-10 (GitHub API).
 
-**OpenStreetMap as a knowledge graph.** [osm2rdf][osm2rdf], from the same Freiburg group as QLever, converts OSM data to RDF Turtle and precomputes spatial relations such as `sfIntersects` and `sfContains` between OSM objects. It links weekly downloads for the planet and single countries, and a QLever SPARQL endpoint for the whole planet (`qlever.dev/osm-planet`, documented; not queried here). The repository description puts the planet at about 200 billion triples (read 2026-12-29). osm2rdf itself is GPL-3.0 (`LICENSE`), unlike Apache-2.0 QLever, and small (46 stars, v0.3, 2025-10-24).
+**OpenStreetMap as a knowledge graph.** [osm2rdf][osm2rdf], from the QLever group, converts OSM data to RDF with weekly downloads for the planet and single countries, and its README links a QLever SPARQL endpoint for the whole planet (`qlever.dev/osm-planet`; not queried here). The planet is about 200 billion triples per the repository description (read 2026-12-29). The converter precomputes spatial relations such as `sfIntersects` and `sfContains` between OSM objects; as a tool in its own right it is under [Not included](#not-included).
 
 ## Not Verified
 
@@ -184,6 +184,7 @@ Entries below fail the [pruning rule](../../../CONTRIBUTING.md#pruning-entries-w
 | Name | Reason | Date | Link |
 |---|---|---|---|
 | Relate (relatedb; embedded in-memory Rust property-graph engine queried in Cypher, with an optional Bolt, HTTP and MCP server) | Criterion 3: 776 stars, Apache-2.0, created 2026-11-04, v1.6.0 released 2026-12-08 (`gh api` 2026-12-08); the README names no independent users and no benchmark was read. Reassess: 1,000 stars, a named independent user, or a first-party benchmark | 2026-12-08 | <https://github.com/relatedb/relate> |
+| osm2rdf (ad-freiburg; converts OpenStreetMap data to RDF Turtle with precomputed spatial relations; GPL-3.0 per `LICENSE`) | Criterion 3: 46 stars, latest release v0.3 (2025-10-24), last commit 2026-12-21 (`gh api` 2026-12-29); its README links the same group's QLever OSM endpoint. Reassess: 1,000 stars, a named independent user, or a first-party benchmark | 2026-12-29 | <https://github.com/ad-freiburg/osm2rdf> |
 
 ## Sources
 
