@@ -2,7 +2,7 @@
 title: Glossary and concept owners
 purpose: Where each recurring term and abbreviation is defined in this corpus, so a doc links its owner instead of defining it again.
 created: 2026-11-21
-updated: 2026-12-23
+updated: 2026-12-29
 status: reference
 ---
 
@@ -98,6 +98,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 
 | Term | Expansion | Owner |
 |---|---|---|
+| ASI | Agentic Security Initiative | [agentic-ai-vulnerability-landscape.md § OWASP Top 10 for Agentic Applications][owasp-asi] |
 | ASPM | application security posture management | [agent-code-analysis-landscape.md § AI-assisted commercial SAST/DAST][sast-dast] |
 | CNAPP | cloud-native application protection platform | [same section][sast-dast] |
 | CPG | code property graph | [agent-code-analysis-landscape.md § Structural code navigation][code-nav] |
@@ -165,3 +166,4 @@ This page cites only corpus docs; each owner section carries its own sources.
 [sast-dast]: sdlc-lcm/agent-code-analysis-landscape.md#ai-assisted-commercial-sastdast
 [code-nav]: sdlc-lcm/agent-code-analysis-landscape.md#structural-code-navigation-and-reverse-engineering-servers
 [ipi]: sdlc-lcm/agent-evaluation-metrics-landscape.md#meta-benchmarking-for-indirect-prompt-injection
+[owasp-asi]: sdlc-lcm/agentic-ai-vulnerability-landscape.md#owasp-top-10-for-agentic-applications-asi01-to-asi10
