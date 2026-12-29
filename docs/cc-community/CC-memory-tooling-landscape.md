@@ -496,7 +496,7 @@ Cross-ref: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-
 
 One practitioner's pattern, not a standard (André Lindenberg, *A Memory That Forgets Nothing*, LinkedIn, 2026-12-26; `linkedin.com/pulse/memory-forgets-nothing-andré-lindenberg-dheef`): keep two layers. A session index is the evidence, the original words with their dates; decisions go into short architecture decision records (ADRs) in the repository, which a person reviews and any agent can read. The reason for the second layer is that an index keeps reversed decisions too: funes's [recall docs][funes-recall] say ranking weighs relevance, not age, so an old argument can surface without its reversal; for the latest word on a topic they advise passing `since`.
 
-The source logs are not permanent. Claude Code deletes transcripts after 30 days by default, except by default those of Claude Desktop's Code tab sessions ([retention](../cc-native/configuration/CC-data-usage-controls-analysis.md#retention), read 2026-12-29). Codex CLI carries over little chat history: its `/import`, which reads from Claude Code or Cursor, takes at most 50 chats, all from the last 30 days ([import docs][codex-import], read 2026-12-29).
+The source logs are not permanent. By default Claude Code deletes transcripts after 30 days but keeps those of Claude Desktop's Code tab sessions at any age ([retention](../cc-native/configuration/CC-data-usage-controls-analysis.md#retention)). Codex CLI carries over little chat history: its `/import`, which reads from Claude Code or Cursor, takes at most 50 chats, all from the last 30 days ([import docs][codex-import], read 2026-12-29).
 
 ## Second-brain vaults (LLM-maintained markdown)
 

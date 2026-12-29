@@ -353,7 +353,7 @@ Checked 2026-12-04 from the [arXiv abstract page][selfevo-paper] (submitted 2026
 
 ### funes: verbatim cross-agent session memory
 
-Moved here on 2026-12-27 from the CC memory tooling landscape, which keeps the [Claude Code integration](../../cc-community/CC-memory-tooling-landscape.md#funes-huggingface). First read 2026-12-25; repository metadata and integration list re-read 2026-12-27. Release, data formats, scrubbing and benchmark read 2026-12-29: latest release v1.15.0 (2026-12-09), 1,837 stars, Apache-2.0 per the [LICENSE][funes-license] file (`gh api`, read 2026-12-29).
+Moved here on 2026-12-27 from the CC memory tooling landscape, which keeps the [Claude Code integration](../../cc-community/CC-memory-tooling-landscape.md#funes-huggingface). First read 2026-12-25; repository metadata and integration list re-read 2026-12-27. Release, data formats, scrubbing and benchmark read 2026-12-29; the license is taken from the [LICENSE][funes-license] file.
 
 - **Retrieval:** hybrid vector and BM25 keyword search, then a cross-encoder reranks the pool ([recall docs][funes-recall]); the embedding and reranking models are pinned and run locally ([README][funes])
 - **Tools:** read-only `recall`, `get`, `sessions`, `sketch`, `scan` and `status`, served by `funes mcp`, a Model Context Protocol (MCP) server; any client that can launch a stdio MCP server can use them ([add docs][funes-add])
@@ -916,8 +916,7 @@ KG-memory, GraphRAG evidence and memory-caution additions (§4, §7) — arXiv a
 
 | Source | Content |
 |---|---|
-| [getzep/graphiti README][graphiti-readme] + `gh api` | Validity windows, episode provenance, prescribed/learned ontology; Apache-2.0, 34,034 stars, core v1.0.1 (2026-12-17), MCP server 2.0.0 (read 2026-12-29) |
-| [Graphiti 1.0.1 release notes][graphiti-v1] · README versioning section · `gh api` | What 1.0 changed, support policy, MCP server 2.0.0, stars (read 2026-12-29) |
+| [getzep/graphiti README][graphiti-readme] (incl. versioning section) · [Graphiti 1.0.1 release notes][graphiti-v1] · `gh api` | Validity windows, episode provenance, prescribed/learned ontology; what 1.0 changed and the support policy; Apache-2.0, 34,034 stars, core v1.0.1 (2026-12-17), MCP server 2.0.0 (read 2026-12-29) |
 | [arXiv:2501.13956][zep-paper] abstract page | Zep/Graphiti DMR and LongMemEval claims (vendor numbers) |
 | [arXiv:2506.05690][graphrag-bench] abstract page | GraphRAG-Bench scope; the "underperforms vanilla RAG" statement attributed to recent studies |
 | [arXiv:2602.14470][hyperrag] · [2512.23959][hgmem] · [2604.08256][hypermem] · [2608.16114][hyperskill] abstract pages | Hypergraph RAG and memory: venues, numbers and baselines as the authors state them (2026-11-20) |
