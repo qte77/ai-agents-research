@@ -792,7 +792,7 @@ A 3D modelling engine made for agents: one Rust program with a command line, a W
 
 ### TiElixir/blender-anything
 
-**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 2,792 (`gh api` read 2026-12-29) | **License**: MIT (LICENSE file read 2026-12-22) | **Version**: v0.1.1-beta (2026-12-24, a GitHub pre-release; no stable release; `gh api` read 2026-12-29)
+**Repo**: [TiElixir/blender-anything][blender-anything] | **Stars**: 2,792 (`gh api` read 2026-12-29) | **License**: MIT (LICENSE file read 2026-12-29) | **Version**: v0.1.1-beta (2026-12-24, a GitHub pre-release; no stable release; `gh api` read 2026-12-29)
 
 A Claude Code plugin and agent skill, plus plain Python scripts, that turns a phone video of a real place into a Blender 5 scene at real size. The agent marks corners and tile joints in extracted frames, a solver finds the camera path and surfaces together, a script builds the scene, and exposure and colour are fitted against the footage. Every object is listed as measured, estimated or guessed, with an error in centimetres where there is one (README read 2026-12-22).
 
@@ -800,7 +800,7 @@ A Claude Code plugin and agent skill, plus plain Python scripts, that turns a ph
 
 **Since the 2026-12-22 read** (release notes, commits and README, read 2026-12-29): v0.1.1-beta simulates loose and hanging clothes, solves cameras from floor tiles alone, fixes a precision loss on scans in survey coordinates and tunes the skill for Claude Opus 5.6, though the notes say a full rebuild with that model is untested. Two commits of 2026-12-26, after that release, change scan calibration and triangulated measurements. The README now also points to a free desktop app by a third party, Halfdesk, which it says is not affiliated with the project.
 
-**Idea to reuse:** make the agent separate what it measured from what it guessed, and give it a known size to anchor scale, instead of letting it invent dimensions. Adoption check: created 2026-12-16, so under two weeks old; 235 forks (read 2026-12-29); the README names no independent users. It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity, not on proven benefit. For driving Blender's own scripting API through an MCP (Model Context Protocol) server instead, see [App bridges instead of screens: Blender and Bonsai](../non-cc/agents/computer-use-agents-landscape.md#app-bridges-instead-of-screens-blender-and-bonsai-checked-2026-11-24); for a modelling engine built for agents, see [wrong-nebula/sculta](#wrong-nebulasculta) above.
+**Idea to reuse:** make the agent separate what it measured from what it guessed, and give it a known size to anchor scale, instead of letting it invent dimensions. Adoption check: created 2026-12-16, so under two weeks old; 235 forks (read 2026-12-29); the README names no independent users, only a free desktop app that runs it, made by Halfdesk, which the README says is not affiliated. It passes the [pruning rule](../../CONTRIBUTING.md#pruning-entries-well-known-performance-optimised-filter) on stars and activity, not on proven benefit. For driving Blender's own scripting API through an MCP (Model Context Protocol) server instead, see [App bridges instead of screens: Blender and Bonsai](../non-cc/agents/computer-use-agents-landscape.md#app-bridges-instead-of-screens-blender-and-bonsai-checked-2026-11-24); for a modelling engine built for agents, see [wrong-nebula/sculta](#wrong-nebulasculta) above.
 
 ### NVlabs/nanolize: Nano Code2Video
 

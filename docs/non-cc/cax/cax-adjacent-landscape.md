@@ -448,7 +448,9 @@ on 2026-12-29 (README, LICENSE, releases, `docs/deviations.md`, `docs/ax/mcp.md`
   used 78.4% fewer tokens with Kelvin 0.2.5 than with KiCad 10.0.7. That is one run per task, the
   KiCad runs were eight days older and on an older client, and KiCad used fewer tokens on two of the
   tasks. The README also reports a design-rule check of one large board in 1.39 s against 29.00 s
-  for KiCad 10.0.8 on Windows. No independent repeat was looked for.
+  for KiCad 10.0.8 on Windows (medians of three runs, with a Kelvin performance build; KiCad ran
+  first in every pair, so caching may affect the result, as the README notes). No independent
+  repeat was looked for.
 
 **Reading:** this is a second route to the KiCad checks above, under the same rule: a separate
 GPL tool, never imported. The design-rule check stays the gate; an agent's review does not.
@@ -885,8 +887,9 @@ nothing was installed or run.
   edges, shell count, genus, volume and bounding box, plus a warning when parts almost touch.
   Scripts can assert clearances and sizes, and `bob inspect` checks an existing STL or OBJ. The
   README also says Bob is written in [Rattle][rattle], that the Linux build is the proved one and
-  that its proofs cover safety (no bad index, cast or float operation). That is a claim about the
-  program, not proof that a model matches the request.
+  that its proofs cover safety (no bad index, cast or float operation), plus proved contracts for
+  the closed-solid check and the GLB container. That is a claim
+  about the program, not proof that a model matches the request.
 - **The author's benchmark** (read 2026-12-29): on 31 of the project's own small parts, a whole run
   takes 2.46 ms, against 4.73 ms for Sculta 0.5.1 and 613 ms for Blender 4.0.2, where the README says
   Blender's startup dominates.
