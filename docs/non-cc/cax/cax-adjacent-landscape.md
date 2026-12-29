@@ -2,12 +2,12 @@
 title: Landscape — adjacent projects (§3.2)
 purpose: Related CAD and CAE agent tools and how they check geometry; section 3.2, split out on 2026-11-24
 created: 2026-11-24
-updated: 2026-12-27
+updated: 2026-12-29
 status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md
 ---
 
-**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-adjacent.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md)). Each entry keeps the date it was read at source there; nothing was re-verified in the copy. Vendor figures are vendor claims.
+**Details:** Copied on 2026-12-27 from [agentic-cax-gauge](https://github.com/qte77/agentic-cax-gauge) ([`docs/reference/landscape-adjacent.md` at e8c21046](https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md)). Each entry keeps the date it was read at source there; nothing was re-verified when copying, and entries added or re-read later carry their own dates. Vendor figures are vendor claims.
 
 Back to the hub: [`cax-landscape.md`](cax-landscape.md).
 
@@ -427,6 +427,35 @@ suggests: [`kicad-cli`][kicadcli] runs `sch erc` and `pcb drc` and reports
 through exit codes. The post names no check. Reviewing files "like code" is not ERC or DRC, and
 a file an LLM can edit says nothing about whether the design is correct.
 
+**Added 2026-12-29 — [Kelvin][kelvin], a KiCad port with an agent interface.** Read through `gh api`
+on 2026-12-29 (README, LICENSE, releases, `docs/deviations.md`, `docs/ax/mcp.md` and
+`docs/ax/agent-tokens.md`); nothing was installed or run.
+
+- **What it is.** A printed circuit board (PCB) and schematic editor in Rust. The README says it
+  ports KiCad 10.0.8. The LICENSE file is the GNU GPL version 3, and the README says `GPL-3.0-or-later`.
+  1,283 stars, 139 forks and 19 contributors, created 2026-12-03, latest release v0.3.1 of
+  2026-12-29, which the README calls a beta (read 2026-12-29). Adoption check: under a month
+  old, so the stars show reach, not a proven benefit.
+- **KiCad files.** The README says it opens and saves KiCad 10 files directly and imports designs
+  from other tools. It also says to work on a copy, because the two editors can report different
+  violations. [`docs/deviations.md`][kelvindev] calls Kelvin an exact port and lists the places
+  where it differs from KiCad on purpose.
+- **Agent hooks.** A local Model Context Protocol (MCP) server, `kelvin mcp`, with four default
+  tools (`open`, `search`, `do`, `render`), on project files or attached to the running app; a
+  Review mode where a person approves each proposed change; and a built-in agent mode. The command
+  line accepts KiCad's `fp`, `jobset`, `pcb`, `sch`, `sym` and `version` command families; flag
+  parity with `kicad-cli` was not checked.
+- **The author's figures** (read 2026-12-29). On [eight PCB tasks][kelvintok], Claude Sonnet 5.5
+  used 78.4% fewer tokens with Kelvin 0.2.5 than with KiCad 10.0.7. That is one run per task, the
+  KiCad runs were eight days older and on an older client, and KiCad used fewer tokens on two of the
+  tasks. The README also reports a design-rule check of one large board in 1.39 s against 29.00 s
+  for KiCad 10.0.8 on Windows (medians of three runs, with a Kelvin performance build; KiCad ran
+  first in every pair, so caching may affect the result, as the README notes). No independent
+  repeat was looked for.
+
+**Reading:** this is a second route to the KiCad checks above, under the same rule: a separate
+GPL tool, never imported. The design-rule check stays the gate; an agent's review does not.
+
 **Added 2026-12-24 — EPLAN: electrical and panel CAE, its file formats and what
 an agent can reach.** The questions were: what EPLAN's download and app pages offer, which similar tools
 and open or reverse-engineered alternatives exist, whether the files are text or binary, and which
@@ -819,11 +848,13 @@ and FreeCAD.** Nothing was installed or run, and figures are the
 authors' own.
 
 - **[blender-anything][blenderany]** (MIT, created 2026-12-16, last push
-  2026-12-26, 2,503 stars read 2026-12-27). A Claude Code plugin and agent skill that rebuild a
+  2026-12-26, 2,792 stars read 2026-12-29). A Claude Code plugin and agent skill that rebuild a
   real place in Blender from a phone video. Per its README, the output labels each object
   as measured, estimated or guessed, and gives an error where it has one. Scale comes from
   one known size, such as a floor tile, a brick or a door height, or from a LiDAR scan;
   without either, sizes are only relative. The author says only Claude Code has been tried.
+  Releases and later commits: see its
+  [skills entry](../../cc-community/CC-community-skills-landscape.md#tielixirblender-anything).
 - **[CLI-Anything][clianything]** (Apache-2.0, created 2026-03-08, last
   push 2026-11-20, 76,037 stars read 2026-12-27, latest release v0.4.0 of 2026-06-25).
   Generates command-line tools for existing apps so that agents can drive them. Its README
@@ -836,6 +867,35 @@ not reported as checked (`SKIP`, never `PASS`). Tagging each report value as mea
 geometry or taken from the brief is an untested idea. CLI-Anything is
 another code route into FreeCAD, which fits [§3.6](cax-landscape.md#36-gui-automation-state-of-the-art):
 CAD automation goes through the app's code, not its screen.
+
+**Added 2026-12-29 — [Bob][bob], a headless modeller and renderer for agents.** (MIT, created
+2026-12-18, latest release v1.3.3 of 2026-12-28, 4,823 stars, 440 forks and 42 contributors, read
+2026-12-29; under a month old, so the stars show reach, not a proven benefit.) Read through `gh api` (README, LICENSE, releases, skill, FAQ and MCP server docs);
+nothing was installed or run.
+
+- **Agent interface.** The agent writes a short script in a language that follows Sculta-Pipe (see
+  the Sculta entry above and [its skills entry][scultaskill]) and runs the `bob` command, or calls
+  an [MCP server][bobmcp] with five tools: `spec`, `eval`, `render`, `live_preview` and `inspect`.
+  A `SKILL.md` ships with it.
+- **Outputs** (README): GLB, STL, OBJ, 3MF, STEP, USDZ, USDA, PLY, OFF, AMF, DAE, X3D and WRL
+  models, plus PNG, GIF and Y4M pictures and video. STEP keeps curved sides as flat facets. FBX
+  needs a separate program.
+- **"One small file, no dependencies"** is the README's claim for the core binary (1,249,792
+  bytes). The graphics-card renderer and FBX export are separate programs, and the MCP server is a
+  Python script.
+- **Checks on geometry.** Every part comes back with watertightness, non-manifold and boundary
+  edges, shell count, genus, volume and bounding box, plus a warning when parts almost touch.
+  Scripts can assert clearances and sizes, and `bob inspect` checks an existing STL or OBJ. The
+  README also says Bob is written in [Rattle][rattle], that the Linux build is the proved one and
+  that its proofs cover safety (no bad index, cast or float operation), plus proved contracts for
+  the closed-solid check and the GLB container. That is a claim
+  about the program, not proof that a model matches the request.
+- **The author's benchmark** (read 2026-12-29): on 31 of the project's own small parts, a whole run
+  takes 2.46 ms, against 4.73 ms for Sculta 0.5.1 and 613 ms for Blender 4.0.2, where the README says
+  Blender's startup dominates.
+
+**Reading:** the checks report what the mesh is, not whether it is the part that was asked for, so
+an expected value still has to come from the brief.
 
 [cadassistant]: https://arxiv.org/abs/2412.13810
 [zoo]: https://zoo.dev
@@ -889,7 +949,7 @@ CAD automation goes through the app's code, not its screen.
 [neuralantolin]: https://www.neuralconcept.com/industry-stories/antolin-neural-concept-automotive-interior
 [avevaai]: https://www.aveva.com/en/solutions/digital-transformation/artificial-intelligence/industrial-ai-for-engineering/
 [hexagonmentor]: https://hexagon.com/company/newsroom/press-releases/2025/hexagon-unveils-autonomous-metrology-suite-to-deliver-manufacturing-quality-at-speed
-[hexagoncadence]: https://hexagon.com/company/divisions/manufacturing-intelligence/msc-software
+[hexagoncadence]: https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2025/cadence-to-acquire-hexagons-design--engineering-business.html
 [cadencehexagon]: https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-completes-acquisition-of-hexagons-design-and-engineering.html
 [cadence10q]: https://www.sec.gov/Archives/edgar/data/0000813672/000081367226000121/cdns-20260930.htm
 [molitorwp]: https://www.isst.fraunhofer.de/content/dam/isst/publikationen/whitepaper/AI-in-New-Product_Development_Whitepaper.pdf
@@ -965,3 +1025,10 @@ CAD automation goes through the app's code, not its screen.
 [clianything]: https://github.com/HKUDS/CLI-Anything
 [aarcli]: ../../cc-native/agents-skills/CC-cli-anything-analysis.md
 [clawhub]: https://clawhub.ai
+[kelvin]: https://github.com/hridaya423/kelvin
+[kelvindev]: https://github.com/hridaya423/kelvin/blob/main/docs/deviations.md
+[kelvintok]: https://github.com/hridaya423/kelvin/blob/main/docs/ax/agent-tokens.md
+[bob]: https://github.com/Bndrwe/bob
+[bobmcp]: https://github.com/Bndrwe/bob/blob/main/tools/mcp/README.md
+[rattle]: https://github.com/anthropics/rattle
+[scultaskill]: ../../cc-community/CC-community-skills-landscape.md#wrong-nebulasculta
