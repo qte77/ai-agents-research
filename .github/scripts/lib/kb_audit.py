@@ -298,7 +298,7 @@ def unmarked_figures(docs: dict[str, str]) -> list[tuple[str, int, str]]:
             if row and start != next_row:  # first row of a table
                 table_dated = previous
             next_row = start + 1 if row else 0
-            previous = dated
+            previous = dated and not row
             if dated or (row and table_dated):
                 continue
             thresholds = [m.span() for m in _THRESHOLDS.finditer(block)]

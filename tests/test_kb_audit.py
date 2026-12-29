@@ -187,6 +187,10 @@ class VolatileTest(unittest.TestCase):
         self.assertEqual([h[2] for h in ka.unmarked_figures({"docs/a.md": text})],
                          ["7 stars", "8 stars", "9 stars"])
 
+    def test_a_dated_row_is_not_the_lead_in_of_the_next_table(self):
+        docs = {"docs/a.md": "| a | $5 (read 2026-06-01) |\n\n| b | $6 |"}
+        self.assertEqual(ka.unmarked_figures(docs), [("docs/a.md", 3, "$6")])
+
     def test_figures_after_reassess_colon_in_the_same_cell_are_thresholds(self):
         text = ("| a | 21 stars. Reassess: 1,000 stars, or a user | 30 stars |\n\n"
                 "We reassess it at 40 stars")
