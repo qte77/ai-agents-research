@@ -3,7 +3,7 @@ title: AIDE² — Weco AI's Recursive Self-Improvement Experiment
 source: https://www.weco.ai/blog/first-evidence-of-recursive-self-improvement
 purpose: Analysis of Weco AI's AIDE2 experiment, where an outer-loop agent rewrote the inner AIDE research agent's code over 100 iterations, with related recursive self-improvement papers as comparison points.
 created: 2026-09-24
-updated: 2026-12-15
+updated: 2026-12-29
 status: assess
 ---
 
@@ -681,7 +681,8 @@ rows are **not comparable with each other**; read each row against its own basel
 | Self-HPO (arXiv 2610.22791) | Alternates harness revision (H-step) and RL on the policy (P-step) | Base policy Qwen3.5-35B-A3B (abstract); a stronger external proposer is a separate variant | Average resolve rate 57.8% to 64.8% over three coding benchmarks | MIT repo |
 | HarnessFlow (arXiv 2611.06254, submitted 2026-11-04) | Whole executable harness; MCTS over a refinement tree, a coding agent proposes each edit | Executor model GPT-5.4-mini at medium reasoning effort (§4.1), 15 refinement attempts per search (§4.1, App. C.4) | Mean over six benchmarks 69.48 vs 65.53 for Meta-Harness, 61.71 for Claude Code 2.1.272 and 58.59 for the initial harness (Table 1) | Announced ("will be released"), not out |
 | SearchEvo (arXiv 2612.15230, v1 2026-12-09) | Four layers of a search agent's harness: retrieval tools, evidence memory, loop control, research planning; one layer per edit | Model weights; sandbox, uncached retrieval and judge | Up to 10.1 points over the strongest of six external harnesses on DRACO, up to 6.9 times fewer tool calls and up to 57% lower cost; three frozen backbones (maxima, not averages) | None linked from the paper. A [GitHub repo][searchevo-site] that presents itself as the project site says the code link is coming soon; we found no confirmation that it is the authors' (read 2026-12-15) |
-| Meta-Harness (Stanford IRIS Lab) | Whole harnesses by outer-loop search | n/a | Appears only as HarnessFlow's baseline above; not assessed separately | [Repo][meta-harness] (MIT per `gh api`, 2026-11-18) |
+| RSI-Galaxy (arXiv 2612.41368, v1 2026-12-24) | Five harness modules per task around a fixed main loop, then fine-tuning on passing traces | Base model during the harness stages | In [agent-skill-evolution-research-landscape.md § RSI-Galaxy](../frameworks/agent-skill-evolution-research-landscape.md#rsi-galaxy) | Paper only (read 2026-12-29) |
+| Meta-Harness (Stanford IRIS Lab) | Whole harnesses by outer-loop search | n/a | Appears as HarnessFlow's baseline above; a third-party fork's run on Harvey's legal benchmark is in [agent-skill-evolution-research-landscape.md § Meta-Harness on Harvey's Legal Agent Benchmark](../frameworks/agent-skill-evolution-research-landscape.md#meta-harness-on-harveys-legal-agent-benchmark) | [Repo][meta-harness] (MIT per `gh api`, 2026-11-18) |
 
 **Reading it.**
 

@@ -3,7 +3,7 @@ title: Agent Code Analysis Landscape — SCA & DCA for AI Coding Agents
 purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in both directions (of agent code, and by agents), the tooling, the CI matrix and sandboxing as an analysis boundary.
 status: assess
 created: 2026-07-23
-updated: 2026-12-16
+updated: 2026-12-29
 ---
 
 ## What It Is
@@ -178,21 +178,27 @@ Four categories recur; each is owned by a source already here or cited below.
 - **[garak][garak]** (NVIDIA-backed research project, **Apache-2.0**) — the flagship
   DAST-for-LLMs analogue: a CLI probe/detector scanner that fires adversarial payloads
   at a running model/system and classifies the responses. Invoked e.g.
-  `python3 -m garak --target_type openai --target_name gpt-5-nano --probes encoding`.
-  Verified probe families (from its README) include `promptinject`, `dan` (jailbreak),
-  `encoding` (encoded-payload evasion), `leakreplay` (training-data extraction),
-  `malwaregen`, `xss`, `packagehallucination` (hallucinated/slopsquat package specs),
-  `atkgen` (automated red-teaming), `realtoxicityprompts`, `glitch`, and `snowball`
-  (hallucination escalation). Tests the _model's behavior_, complementing static
-  code/config scanners.
+  `python3 -m garak --target_type openai --target_name gpt-5-nano --spec probes.encoding`.
+  Its [README][garak-gh] reports more than 190 probes and gives these module examples:
+  `dan` (jailbreak), `promptinject`, `latentinjection` and `encoding` (prompt injection),
+  `leakreplay` (data leakage), `malwaregen`, `realtoxicityprompts`, `snowball`,
+  `packagehallucination` (hallucinated package names), `web_injection` (downstream systems)
+  and `agent_breaker` (agents). Latest release v0.18.0, 2026-12-04; 13,730 stars; not archived
+  (read 2026-12-29). Tests the _model's behavior_, complementing static code/config scanners.
 - **[PyRIT][pyrit]** (Python Risk Identification Tool for generative AI; Microsoft AI Red
   Team and outside contributors, **MIT** per its LICENSE file) — a red-teaming toolkit that,
   per its [README][pyrit], combines automated scans, adaptive multi-turn attacks and
   human-led testing in three surfaces: a command-line scanner, a browser GUI (CoPyRIT) and a
   Python framework for custom workflows. Targets include hosted model APIs and whole
   applications reached over HTTP, WebSockets or Playwright browser automation. Latest release
-  v1.2.1, 2026-11-18 (read 2026-12-07). The repository is `microsoft/PyRIT`; the older
-  `Azure/PyRIT` repository is archived.
+  v1.2.1, 2026-11-18; 5,478 stars; not archived (read 2026-12-29). The repository is
+  `microsoft/PyRIT`; the older `Azure/PyRIT` repository is archived.
+- **[promptfoo][promptfoo]** (**MIT** per its LICENSE file) — a command-line tool and library for
+  evaluating and red-teaming LLM applications, with vulnerability scanning and CI/CD integration,
+  per its [README][promptfoo], which also says promptfoo is now part of OpenAI and stays MIT
+  licensed. Latest release 0.128.0, 2026-12-13; 29,008 stars; not archived (read 2026-12-29).
+  For Claude Code output checks, which have no native promptfoo integration, see
+  [the verification analysis](../cc-native/agents-skills/CC-output-verification-analysis.md#no-first-party-eval-runner--diy).
 - **[AgentSight][agentsight]** (arXiv:2508.02736; OSS `eunomia-bpf/agentsight`) —
   "boundary tracing": eBPF intercepts TLS-encrypted LLM traffic + kernel syscall events
   and causally correlates agent _intent_ to system _action_ across process boundaries,
@@ -365,19 +371,18 @@ Compare hosted options in [CC sandbox platforms](../cc-native/sandboxing/CC-sand
 ## 6. Frameworks & Standards (cross-ref, not duplicated)
 
 - **OWASP Top 10 for Agentic Applications 2026** ([genai.owasp.org][owasp-agentic-top10],
-  released 2025-12-09; OWASP Gen AI Security Project, 100+ contributors) — a peer-reviewed,
-  risk-ranked list pivoting "from passive LLM risks to active agent behaviors" (delegation,
-  multi-step execution). It is **distinct** from the OWASP LLM Top 10 (2025) and from
-  MAESTRO (a multi-agent _threat-modeling methodology_, not a ranked list — covered in
-  `mas-security-framework.md`). The corpus does not yet cite this list by name; new
-  agent-analysis work should reference it directly. _(The 10 category names are behind a
-  gated report PDF and are not enumerated here — verify at source.)_
+  released 2025-12-09; OWASP Gen AI Security Project) — a peer-reviewed list of risks for agents
+  that plan, act and decide across workflows. It is **distinct** from the OWASP LLM Top 10 (2025)
+  and from MAESTRO (a multi-agent _threat-modeling methodology_, covered in
+  `mas-security-framework.md`). The ten risks, ASI01 to ASI10, are listed once, in
+  [the vulnerability landscape](agentic-ai-vulnerability-landscape.md#owasp-top-10-for-agentic-applications-asi01-to-asi10).
 - **OWASP Gen AI Security Project solution taxonomy** ([SAST/DAST/IAST category][owasp-tax]; IAST is interactive application security testing) — a
   directory-style listing of solutions whose entries read like vendor-supplied descriptions. The page states no submission
   or vetting process and no endorsement (read 2026-11-29), so treat it as a lead list, not a ranking. The project's
   [solutions initiative][owasp-init] describes a maintained directory and landscape guides.
-- Precursor: OWASP ASI **"Agentic AI — Threats and Mitigations"** v1.0 (2025-02-17), a
-  threat-modeling reference rather than a ranked top-10.
+- Precursor: OWASP Agentic Security Initiative (ASI) **"Agentic AI — Threats and Mitigations"** v1.0 (2025-02-17), a
+  threat-modeling reference rather than a top-10. The Top 10 document maps its entries to this
+  guide and cites a version 1.1 of it.
 - MITRE ATLAS + OWASP AIVSS — the scoring/taxonomy layer, in
   [agentic-ai-vulnerability-landscape.md](agentic-ai-vulnerability-landscape.md).
 
@@ -420,7 +425,7 @@ closer at a dependency an agent proposes, not a reason to accept it. SLSA and Si
 
 ## Adoption & Licensing Notes
 
-- **OSS / free**: garak (Apache-2.0), PyRIT (MIT), Semgrep OSS engine, Bandit, Trivy, CodeQL (free on
+- **OSS / free**: garak (Apache-2.0), PyRIT (MIT), promptfoo (MIT), Semgrep OSS engine, Bandit, Trivy, CodeQL (free on
   public repos), AgentSight/VIPER-MCP (research code), Specular, formerly Specula (Apache-2.0).
 - **Commercial-tiered**: Semgrep Guardian; GitLab DAST / Dependency-Scanning / Duo auto-fix
   (Ultimate); GitHub Advanced Security (private repos); ARMO/Metoro.
@@ -444,8 +449,9 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 |---|---|
 | [A.S.E 2.0 (arXiv 2611.06294)][ase2] | Repository context vs secure code; CASE-Bench |
 | [OSV.dev][osv-dev] · [osv-scanner][osv-scanner] · [CHANGELOG][osv-changelog] · [MCP source][osv-mcp-src] | Database scope and version analysis (docs site), licences (LICENSE files), stars, releases (`gh api`), `experimental-mcp` added in v2.2.4, tool names in `cmd/osv-scanner/mcp/command.go`; first-party, read 2026-12-13 |
-| [garak][garak] · [NVIDIA/garak README][garak-gh] | LLM red-team probe/detector scanner; probe families, CLI, Apache-2.0 (first-party) |
-| [microsoft/PyRIT README][pyrit] | AI red-teaming toolkit: scanner, GUI, Python framework, targets; MIT from the LICENSE file; release and archive status via the GitHub API (first-party, read 2026-12-07) |
+| [garak][garak] · [NVIDIA/garak README][garak-gh] | LLM red-team probe/detector scanner; probe examples, CLI, Apache-2.0; release, stars and archive status via the GitHub API (first-party, read 2026-12-29) |
+| [microsoft/PyRIT README][pyrit] | AI red-teaming toolkit: scanner, GUI, Python framework, targets; MIT from the LICENSE file; release, stars and archive status via the GitHub API (first-party, read 2026-12-29) |
+| [promptfoo/promptfoo][promptfoo] | Evals and red-teaming CLI and library; README and LICENSE; release, stars and archive status via the GitHub API (first-party, read 2026-12-29) |
 | [Semgrep Guardian docs][guardian] · [announcement blog][guardian-blog] | Agent-generated-code scanner; launch 2026-06-23 (first-party; rule counts unconfirmable, omitted) |
 | [CodeQL][codeql] · [Semgrep][semgrep] · [Bandit][bandit] · [Trivy][trivy] | SCA engines |
 | [agent-audit][agent-audit] | Agent-framework static taint analyzer (repo, MIT) |
@@ -455,7 +461,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Specula paper (arXiv:2607.25333)][specular-arxiv] (the tool is now Specular) | Method and results of the TLA+ trace and invariant checker |
 | [everystate][everystate] | TLA+ model checker and agent skill: licence, stars, release, self-reported benchmark, unsupported features (`gh api` and README, 2026-12-08) |
 | [VulnLLM-R][vulnllm] (2512.07533) · [ICLR formalization][iclr-formalize] (#10016279) | Agent-based detection papers (arXiv/ICLR-first-party; results paper-claimed) |
-| [OWASP Top 10 for Agentic Applications 2026][owasp-agentic-top10] | Ranked agentic-risk list, 2025-12-09 (distinct from MAESTRO / LLM Top 10; categories not enumerated here) |
+| [OWASP Top 10 for Agentic Applications 2026][owasp-agentic-top10] | Agentic-risk list, released 2025-12-09 (distinct from MAESTRO / LLM Top 10); resource page, read 2026-12-29 |
 | [Wiz Code][wiz-code] · [AI-SPM][wiz-ai-spm] · [pricing][wiz-pricing] | Wiz product pages: Wiz Code categories, AI-SPM and AI-BOM, quote-only pricing (read 2026-12-04) |
 | [Google completes the Wiz acquisition][wiz-google] | Google Cloud blog, 2026-03-11 (first-party) |
 | [LikeC4 MCP server][likec4-mcp] | Vendor docs: model-query tools, run commands, Agent Skills package (read 2026-12-04) |
@@ -509,6 +515,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [garak]: https://garak.ai/
 [garak-gh]: https://github.com/NVIDIA/garak
 [pyrit]: https://github.com/microsoft/PyRIT
+[promptfoo]: https://github.com/promptfoo/promptfoo
 [agentsight]: https://github.com/eunomia-bpf/agentsight
 [viper]: https://arxiv.org/abs/2605.21392
 [gcloud-blueprint]: https://cloud.google.com/blog/topics/threat-intelligence/ai-assisted-vulnerability-management/
