@@ -299,6 +299,7 @@ make graph-data  # doc graph for the site (docs with their topic hubs, one edge 
 make census      # rubric evidence matrix from every scored row's subject: tag (8 subjects × 6 properties) — no LLM
 make reconcile   # newest plan's remaining-work rows vs live PR/issue state (needs an authenticated gh)
 make reassess    # reassess-ledger entries due on or before today (exit 1 when any are due)
+make audit       # report-only KB hygiene: near-duplicates, glossary owners, overlong docs, read dates, .claude links (exit 0 even with findings)
 make help        # list all recipes grouped by section
 ```
 
