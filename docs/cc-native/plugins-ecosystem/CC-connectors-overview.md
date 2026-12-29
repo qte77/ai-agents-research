@@ -2,7 +2,7 @@
 title: Claude Connectors — MCP-Based Integrations
 purpose: Analysis of Claude's connector ecosystem, capabilities, limitations, and platform availability.
 created: 2026-03-19
-updated: 2026-12-12
+updated: 2026-12-29
 status: assess
 ---
 
@@ -44,37 +44,46 @@ CC version requirements: >=2.1.46 (MCP bridge), >=2.1.63 (opt-out env var), 2.1.
 | Claude Code | Yes | Yes (plugins) | No | Yes | Yes (since v2.1.46) |
 | Claude Cowork | Yes | Yes | Yes | Yes | Yes |
 
-### File transfers through connectors (beta, read 2026-12-11)
+### File transfers through connectors (read 2026-12-29)
 
-Claude can send a file to a connected app and save a file that the app offers. The Help Center
-article marks the feature as beta ([file transfers][file-transfers]):
+**Now generally available:** the [changelog entry][files-ga-log] (2026-12-18, read 2026-12-29) marks file transfers GA on the web, Claude Desktop, iOS, Android and Claude Code, except Claude Code on the web. It is on for Pro, Max and Ultra; Free works in chats only and is still rolling out; Team and Enterprise stay off until an owner turns it on. The Help Center article, re-read the same day, no longer calls the feature beta; it lists Claude Code on the web for saving only, in beta.
 
-- **Plans:** rolling out on Pro, Max and Ultra, with Free to follow. On Team and Enterprise both
+Claude can send a file to a connected app and save a file that the app offers
+([file transfers][file-transfers]):
+
+- **Plans:** Pro, Max and Ultra; on Free in chats only, and not on every account yet. On Team and Enterprise both
   directions are off until an Owner or Primary Owner turns on uploads, downloads or both under
   Organization settings > Connectors. Organizations that can't use it include those using HIPAA settings, zero data retention,
-  customer-managed encryption keys, Access Transparency, an IP allowlist, a default workspace that
+  customer-managed encryption keys, Access Transparency, a default workspace that
   keeps data outside the US, or a FERPA setup, and Claude for Teachers accounts. On Team and
   Enterprise, using it in chats also needs Chat and Cowork unified (Organization settings > Capabilities). With the Compliance API
-  on (Enterprise), sent files usually appear in its activity feed; saved files may not.
-- **Surfaces:** chats in the new Claude experience on the web, Claude Desktop, iOS and Android, and Claude Code in the terminal,
-  in VS Code and on the web. Not in Incognito chats, scheduled tasks or Claude Code sessions started
-  with Remote Control.
+  on (Enterprise), sent and saved files are usually recorded in its activity feed.
+- **Surfaces:** chats in the new Claude experience on the web, Claude Desktop, iOS and Android; Claude
+  Code in the terminal and in VS Code; the Code tab in Claude Desktop (paid plans); and Claude Code on
+  the web (saving only, beta). Not in Incognito chats, the new version of projects (beta), most cloud
+  scheduled tasks, or Claude Code sessions started with Remote Control; saving is unavailable in some
+  chats linked to a computer.
 - **Apps:** only directory connectors whose developer added file support. Custom connectors and MCP
   servers you add yourself don't work.
 - **Approval:** Claude asks before the first file it sends to each app, even in Auto mode or with the
-  tool set to Always allow. Saving a file follows the permission set for that connector tool.
+  tool set to Always allow. Before the first file it saves from each app it usually asks; after that,
+  saving follows the permission set for that connector tool.
 - **Claude Code:** on your computer, saved files go to a connector-downloads folder under `~/.claude/projects` and are
   deleted after 30 days by default; plan mode saves nothing. Claude Code refuses most files named like
   credentials, such as `.env` or `.pem`, unless you attached them yourself, and asks before sending a
   file from outside the working folders unless permissions are bypassed. It needs a Claude account
   sign-in (not an API key or a cloud provider), and setting `DISABLE_TELEMETRY`, `DO_NOT_TRACK` or
   `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turns file transfers off.
-- **Limits:** Claude Code on your computer sends files up to 500 MB each, eight at a time; chats and
-  Claude Code on the web send up to 10 files and 500 MB in total, with attachments up to 400 MB each.
+- **Limits:** Claude Code on your computer sends files up to 500 MB each, eight at a time; chats send
+  up to 10 files and 500 MB in total, with attachments up to 400 MB each.
   Saved files can be up to 500 MB each, 10 at a time. An app can set lower limits.
 - **Data path:** files pass through Anthropic's servers, which keep a temporary encrypted copy of
   sent files, plus a temporary copy of some images and videos for safety scanning that is typically
   deleted within two weeks. The article warns that a file from an app can contain text written to mislead Claude.
+
+### Remote MCP tool images on the Messages API (beta)
+
+This is the API's MCP connector, not a claude.ai connector. Since a [changelog entry][mcp-images-log] dated 2026-12-18, an image that a remote MCP server's tool returns reaches Claude as an image instead of a text line. It needs the beta header `mcp-client-2026-11-21`, sent as the only MCP beta header; the [MCP connector page][mcp-connector-api] says combining it with another `mcp-client` header returns a 400, and lists cases where images are left out, among them when the tool errors, on Mythos Preview and Claude 4.7 or earlier, and on Microsoft Foundry on Azure. Some code examples on that page still send the older `mcp-client-2025-11-20` header (both read 2026-12-29).
 
 ### Artifacts installed as desktop apps (beta)
 
@@ -253,3 +262,6 @@ the page doesn't say how far the code goes beyond one chatbot.
 [artifact-app-help]: https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app
 [cc-changelog]: https://code.claude.com/docs/en/changelog
 [cc-mcp-docs]: https://code.claude.com/docs/en/mcp
+[files-ga-log]: https://claude.com/changelog/files-now-work-with-connectors
+[mcp-images-log]: https://claude.com/changelog/mcp-tool-images-on-the-messages-api
+[mcp-connector-api]: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector

@@ -2,7 +2,7 @@
 title: CC CLI Reference
 purpose: Single canonical reference for all claude CLI flags, subcommands, and constraints. Other docs cross-ref here for flag definitions.
 created: 2026-04-13
-updated: 2026-12-28
+updated: 2026-12-29
 status: adopt
 ---
 
@@ -218,7 +218,7 @@ Vendor pages read 2026-12-11. Each row says what an agent operator needs; the pa
 | Deep links | `claude-cli://open` opens a new terminal in a working directory with a prefilled prompt (not sent until Enter) | none | [deep-links][deep-links] |
 | Keybindings | `~/.claude/keybindings.json`, edited via `/keybindings`, hot-reloaded | none | [keybindings][keybindings] |
 | Corporate launcher | `CLAUDE_CODE_PROCESS_WRAPPER` or `processWrapper` routes self-spawned processes through a required launcher | none | [corporate-launcher][corporate-launcher] |
-| Projects | One coordinating conversation that starts parallel cloud sessions ("threads") sharing repositories, instructions and memory | public beta (Pro, Max, Ultra, Team, Enterprise), gradual rollout on Pro, Max, Ultra | [claude-projects][claude-projects] |
+| Projects | One coordinating conversation that starts parallel cloud sessions ("threads") sharing repositories, instructions and memory | public beta (Pro, Max, Ultra, Team, Enterprise), gradual rollout on Pro, Max, Ultra. Since 2026-12-22 projects can message each other (beta, Pro, Max, Ultra): the first message asks Allow once, Always allow or Deny, a project setting turns it off, and on Team and Enterprise an Owner must first turn on "Messages between projects" (read 2026-12-29) | [claude-projects][claude-projects], [changelog][projects-msg-log] |
 
 ### Deep links
 
@@ -340,3 +340,4 @@ An artifact is a single-page HTML or Markdown page that Claude Code publishes fr
 [computer-use]: https://code.claude.com/docs/en/computer-use
 [commands]: https://code.claude.com/docs/en/commands
 [troubleshooting]: https://code.claude.com/docs/en/troubleshooting
+[projects-msg-log]: https://claude.com/changelog/projects-can-message-each-other

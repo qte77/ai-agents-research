@@ -3,7 +3,7 @@ title: CC Cloud Sessions (Claude Code on the Web) Analysis
 source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: Analysis of Claude Code cloud execution for parallel baseline collection, remote task offloading, and CI-like autonomous runs.
 created: 2026-03-07
-updated: 2026-12-19
+updated: 2026-12-29
 status: assess
 ---
 
@@ -58,6 +58,7 @@ public-beta note (Team and Enterprise).
 - **Not available:** the reference lists source-control-connector flags and says they are not available, so
   they are left unset. The GitHub Enterprise Server page states the consequence for that host type: hosted
   pre-session flows cannot reach a server routable only internally ([note][gha-ghes]).
+- **Self-hosted Agent Proxy (beta, 2026-12-18):** a Linux program in the org's network that sits between self-hosted sessions and the services they call and adds the credentials. It needs Claude Tag and is for eligible Team and Enterprise orgs with self-hosted runners ([changelog][agent-proxy-log]). Without network rules that limit runners to the proxy, sessions can still reach other hosts directly. It is not available with HIPAA, customer-managed encryption key or FERPA settings, and zero data retention, BAA and CMEK agreements don't cover it. Git over SSH, GitHub's GraphQL API, gRPC and WebSockets to non-Anthropic hosts don't work through it ([docs][agent-proxy]). By default the checks send full query strings and header values to Anthropic, including cookies and API keys in headers other than `Authorization`; for now they carry neither request nor response bodies. Relayed GitHub traffic (`--use-anthropic-git-proxy`) goes to Anthropic whole, body included, minus `Authorization`, `Proxy-Authorization` and stripped headers, and Anthropic also receives GitHub's response ([data page][agent-proxy-data], all read 2026-12-29).
 - **Monitoring:** `/healthz` returns 200 whenever the process is alive, so the reference points alerting at
   the last-poll-age value instead. Prometheus metrics carry the `claude_code_self_hosted_runner_*` and
   `claude_code_self_hosted_orchestrator_*` prefixes; for autoscaling the reference names the orchestrator's
@@ -220,3 +221,6 @@ ephemeral vs stateful, checkpoint/restore), see
 [cc-settings]: https://code.claude.com/docs/en/settings
 [rubric]: ../../sdlc-lcm/agent-substrate-rubric.md
 [cc-changelog]: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+[agent-proxy-log]: https://claude.com/changelog/proxy-for-self-hosted-claude-code
+[agent-proxy]: https://code.claude.com/docs/en/self-hosted-agent-proxy
+[agent-proxy-data]: https://code.claude.com/docs/en/self-hosted-agent-proxy-data

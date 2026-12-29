@@ -3,7 +3,7 @@ title: CC Permissions Bypass Analysis
 source: https://code.claude.com/docs/en/settings
 purpose: Analysis of --dangerously-skip-permissions flag, permission modes, team inheritance, and safer alternatives for headless/CI execution.
 created: 2026-03-17
-updated: 2026-12-22
+updated: 2026-12-29
 status: research
 ---
 
@@ -234,6 +234,7 @@ can get a permission prompt or a denial (read 2026-12-22).
   Opus 5+ or Sonnet 5.5+ (the default is used), and a model the provider can't serve makes every checked
   action denied (read 2026-12-22). In many sessions the review runs server-side inside the model request; `CLAUDE_CODE_AUTO_MODE_SERVER=0` forces Claude Code's own classifier calls ([env vars](../configuration/CC-env-vars-reference.md)).
 - No verdict from the server means deny, not run unreviewed.
+- **Client-side review ends 2027-02-16:** the [changelog entry][auto-mode-feb16] (2026-12-18, marked deprecated, read 2026-12-29) confirms the February 16 change above and adds minimum versions beyond Claude Code 2.1.345: Claude Desktop 19.9903.1, Agent SDK 0.3.345 (TypeScript) or 0.2.192 (Python), and the GitHub Action at `@v1` or v1.0.298. Self-hosted runners need to remove `CLAUDE_CODE_AUTO_MODE_SERVER=0` so actions aren't blocked, and gateways must pass requests and responses through unchanged.
 - Subagents: checked at start, per action, and on the final report before the parent reads it.
 - Fallback: 3 consecutive or 20 total blocks pause auto mode and resume prompting; approving the prompted action resumes it. The thresholds are not configurable. A `-p` run with no permission host keeps working past a threshold, and a blocked action from the main conversation runs only if a `PermissionRequest` hook allows it (details in [When auto mode blocks](#when-auto-mode-blocks-categories-and-review-read-2026-12-11)).
 - On entry, broad allow rules that grant arbitrary code execution (`Bash(*)`, `Bash(python*)`, `Bash(timeout *)`) are dropped and restored on exit; narrow rules such as `Bash(npm test)` stay.
@@ -406,3 +407,4 @@ Bypassing permissions does not bypass the sandbox.
 [cc-keybindings]: https://code.claude.com/docs/en/keybindings
 [sdk-permissions]: https://code.claude.com/docs/en/agent-sdk/permissions
 [sdk-user-input]: https://code.claude.com/docs/en/agent-sdk/user-input
+[auto-mode-feb16]: https://claude.com/changelog/auto-mode-changes-february-16
