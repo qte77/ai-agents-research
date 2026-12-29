@@ -2,7 +2,7 @@
 title: Open Decision Models Landscape — Community Jev Alternatives, Training, Serving and Tools
 purpose: "Open-weight and research Jev alternatives, training and serving your own decision model, and tools built on Jev, scored against the agent substrate rubric."
 created: 2026-12-03
-updated: 2026-12-23
+updated: 2026-12-29
 status: assess
 ---
 
@@ -421,8 +421,8 @@ and edgextract have none yet, so their full entries live here.
   plan 0011 row O1).
 
 - **OntoSmith** (Dongbumlee) — **Repo**: [Dongbumlee/ontosmith][ontosmith] | **License**: MIT
-  (confirmed against `LICENSE`) | **Stars**: 270 / 27 forks, created 2026-10-22, pushed
-  2026-11-11 (`gh api`, 2026-11-11). An ontology-driven knowledge-graph builder: a human approves a
+  (confirmed against `LICENSE`) | **Stars**: 369 / 38 forks, created 2026-10-22, pushed
+  2026-12-29, latest release `v0.2.4` (2026-12-29) (`gh api`, 2026-12-29). An ontology-driven knowledge-graph builder: a human approves a
   typed schema (entity/relation types with definitions and boundary examples) up front, then
   "models propose, Jev judges, only judged facts are written" — every written triple keeps its
   evidence span and provenance. Per its own CLI output, the judge's score (`p_true`) is explicitly
@@ -788,7 +788,7 @@ No rubric row: a serving engine over existing decision models, not a new archite
 | [nace.ai/drex product page][drex-product] | Drex Max "No open weights" statement, Decision Bench/DecideBench tables vs. Jev 1.14 and frontier LLMs, GitHub/Hugging Face links; fetched via WebFetch 2026-11-11 |
 | [NandhaKishorM/vegaml][vegaml] | `LICENSE` (Apache-2.0) via `gh api`; repo metadata (stars/forks/dates); checked 2026-11-11 |
 | [NandhaKishorM/vegaml readme][vegaml] | Confirms zero mentions of "Jev" in the full README (`grep -ci jev`, 2026-11-11) |
-| [Dongbumlee/ontosmith][ontosmith] | README ("Jev judges what is true enough to write", `p_true` caveat), `LICENSE` (MIT); fetched via `gh api`, 2026-11-11 |
+| [Dongbumlee/ontosmith][ontosmith] | README ("Jev judges what is true enough to write", `p_true` caveat), `LICENSE` (MIT); fetched via `gh api`, 2026-11-11; README, `LICENSE`, repo figures and releases re-read 2026-12-29 |
 | [raphaelmansuy/edgextract][edgextract] | README (YAML ontology, Ollama `/v1/systemone`, default model `tev1`, CoNLL04 comparison table, "Honest limits"), `LICENSE` (Apache-2.0); fetched via `gh api`, 2026-11-11 |
 | `unslothai/unsloth` repo `LICENSE` and `studio/LICENSE.AGPL-3.0` | Confirmed Apache-2.0 (root) and AGPL-3.0 (`studio/`, where the Decision API server lives) via `gh api` content fetch, 2026-10-11 |
 | GitHub code search, `q=JevSpawn` | Absence-of-collision check: 2 results, both Hoyant-Su's own repos; checked 2026-10-10 |

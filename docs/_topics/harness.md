@@ -108,7 +108,7 @@ Pointers only; see [the hub index](README.md).
 | [software-factory-landscape.md § Open Factory Spec](../sdlc-lcm/software-factory-landscape.md#factory-as-code-open-factory-spec-warp) | Open Factory Spec (Warp): a factory defined as code; third-party runtimes exist, no notable independent adopter yet | sdlc-lcm |
 | [world-models-landscape.md](../non-cc/agents/world-models-landscape.md) | World models as agent simulators and planners: World Labs Atlas (MCP server, skills), Genie 4, Cosmos 3, V-JEPA 2-AC, GWM-1, HunyuanWorld, Matrix-Game; adjacent note on contact-audio sensing for robot learning | non-cc |
 | [cax-landscape.md](../non-cc/cax/cax-landscape.md) | AI-driven CAx: why VLM spatial judgment fails, mitigations, related tools and code-CAD backends | non-cc |
-| [cax-adjacent-landscape.md](../non-cc/cax/cax-adjacent-landscape.md) | CAD and CAE agent tools and how each checks geometry | non-cc |
+| [cax-adjacent-landscape.md](../non-cc/cax/cax-adjacent-landscape.md) | CAD and CAE agent tools and how each checks geometry; Kelvin (Rust port of KiCad with an MCP server) and Bob (headless modeller and renderer for agents) | non-cc |
 | [bim-landscape.md](../non-cc/cax/bim-landscape.md) | BIM checking regimes, IFC tooling and BIM AI agents | non-cc |
 | [cad-vendor-ai-analysis.md](../non-cc/cax/cad-vendor-ai-analysis.md) | CAD vendors' AI tools and what checks them | non-cc |
 | [engineering-ai-map-landscape.md](../non-cc/cax/engineering-ai-map-landscape.md) | Engineering-AI companies outside geometry checking, grouped by type | non-cc |
