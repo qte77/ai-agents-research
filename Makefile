@@ -10,7 +10,7 @@ endif
 .ONESHELL:
 .PHONY: \
 	setup_node setup_lychee setup_mdlint setup_actionlint setup_shellcheck setup_skills setup_all \
-	check_links check_links_changed check_links_report check_docs check_status check_coverage check_frontmatter check_actions autofix lint test reassess \
+	check_links check_links_changed check_links_report check_docs check_status check_coverage check_frontmatter check_actions autofix lint test reassess audit \
 	graph-data census graph-fonts preview kb-papers \
 	changelog_new changelog_preview changelog_release \
 	help
@@ -310,6 +310,9 @@ reconcile: ## Check the newest plan's remaining-work rows against live PR/issue 
 
 reassess: ## List reassess-ledger entries due for a re-check (exit 1 when any are due)
 	$(PYTHON) .github/scripts/reassess-ledger.py
+
+audit: ## Report-only KB hygiene audit: duplicates, glossary, length, read dates, .claude links (stdlib)
+	$(PYTHON) .github/scripts/kb-audit.py
 
 
 # MARK: GRAPH
