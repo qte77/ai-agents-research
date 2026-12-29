@@ -77,12 +77,13 @@ Other app features, from the Claude changelog (entries [3D Builds][cl-3d] dated 
 [Personal Finance privacy mode][cl-pf] dated 2026-12-18, both read 2026-12-29):
 
 - **3D Builds** designs a 3D model from a description, photo, sketch or CAD file; the user refines it in chat or by
-  hand, can run a simulation or a stress test (the changelog calls the result an early estimate and says to test
-  anything that holds weight or affects safety in real life), and gets parts and step-by-step instructions to build it.
-  Export is STL or 3MF for 3D printing and STEP for other CAD software. Start it by asking for 3D Builds in a chat,
+  hand, can run a simulation, or a stress test that gives an early estimate of where a part might bend or break (the
+  changelog says to also test in real life anything that holds weight or affects safety), and gets parts and
+  step-by-step instructions to build it. Export is STL or 3MF for 3D printing and STEP for other CAD software; Claude
+  can also help build with other materials, including printable templates. Start it by asking for 3D Builds in a chat,
   or from Your library or Artifacts in the sidebar. Beta on Pro, Max and Ultra, on the web, desktop, iOS and Android.
-- **Personal Finance privacy mode** hides balances in Personal Finance; chats are not hidden. On phones, balances
-  show again after unlocking with Face ID, fingerprint or passcode. Personal Finance itself is in beta on Pro, Max
+- **Personal Finance privacy mode** hides balances in Personal Finance; chats are not hidden. On phones, while it is
+  on, balances can be shown again by unlocking with Face ID or passcode (iPhone) or fingerprint or passcode (Android). Personal Finance itself is in beta on Pro, Max
   and Ultra in the US; privacy mode works on the web, desktop, Android 13 or later and the latest iPhone app.
 
 ## Layer 3: Community CC Skills
