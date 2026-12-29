@@ -64,7 +64,7 @@ progress, or in a model already trained, stays there. Incognito chats are never 
 | Cloud sessions | The retention for the account type (rows above); individual sessions can be deleted at any time | [data-usage][cc-data-usage] |
 | Local transcripts in `~/.claude/projects/` | 30 days by default (`cleanupPeriodDays`) | [data-usage][cc-data-usage], [settings reference][cc-settings-ref] |
 
-Local transcripts are also the raw material for session-recall tools, so the default deletes that evidence after 30 days unless `cleanupPeriodDays` is raised or a tool has already indexed it (Claude Desktop's Code tab transcripts are kept at any age by default) ([.claude directory docs][cc-claude-dir], rechecked 2026-12-29; [session history as evidence](../../cc-community/CC-memory-tooling-landscape.md#session-history-as-evidence)).
+Local transcripts are also the raw material for session-recall tools, so the default deletes those transcripts after 30 days unless `cleanupPeriodDays` is raised; only what a tool has already indexed survives the cleanup (Claude Desktop's Code tab transcripts are kept at any age by default) ([.claude directory docs][cc-claude-dir], rechecked 2026-12-29; [session history as evidence](../../cc-community/CC-memory-tooling-landscape.md#session-history-as-evidence)).
 
 ## Telemetry, error reports and feedback
 
