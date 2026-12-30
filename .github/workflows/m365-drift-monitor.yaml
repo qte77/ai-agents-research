@@ -49,6 +49,11 @@ jobs:
 
           cat /tmp/drift-stderr.txt >&2
 
+          # 0 = no drift, 1 = drift found, anything else = script error (fail the job).
+          case "$EXIT_CODE" in
+            0|1) ;;
+            *) echo "::error::m365-drift-monitor exited with code $EXIT_CODE"; exit "$EXIT_CODE" ;;
+          esac
           echo "changed=$( [ $EXIT_CODE -eq 1 ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
 
       - name: Upsert m365-drift issue
