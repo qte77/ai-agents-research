@@ -54,6 +54,8 @@ def main() -> None:
         fatal(f"no docs pages parsed from {args.pages}; is it llms.txt?")
     if texts["commands"] is not None and not cs.parse_slash_commands(texts["commands"]):
         fatal(f"no slash commands parsed from {args.commands}; is it the commands page in Markdown?")
+    if texts["changelog"] is not None and not cs.looks_like_changelog(texts["changelog"]):
+        fatal(f"no version headings in {args.changelog}; is it the upstream CHANGELOG.md?")
 
     kb = {rel: read(args.root / rel) for rel in (cs.CLI_REF_PATH, cs.TOOLS_PATH, cs.DOCS_INDEX_PATH)}
     sys.stdout.write(cs.build_report(

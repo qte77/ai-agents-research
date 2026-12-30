@@ -53,6 +53,7 @@ COMMANDS = """# Commands
 |---|---|
 | `/add-dir <path>` | Add a directory |
 | `/big` | A short one |
+| `/fast [on\\|off]` | Toggle; an escaped pipe in the first cell |
 | `/buddy` | The pet; alias `/pet` |
 Paths such as `/tmp/x`, typo examples such as `/adddir` and prose like
 /notacommand are not commands.
@@ -129,7 +130,7 @@ class ParsePageListTest(unittest.TestCase):
 
 class ParseSlashCommandsTest(unittest.TestCase):
     def test_first_cell_of_table_rows_only(self):
-        self.assertEqual(cs.parse_slash_commands(COMMANDS), {"add-dir", "big", "buddy"})
+        self.assertEqual(cs.parse_slash_commands(COMMANDS), {"add-dir", "big", "buddy", "fast"})
 
     def test_kb_side_counts_any_code_span(self):
         self.assertEqual(cs.kb_slash_commands(TOOLS + "Alias: `/bb`.\n"),
@@ -157,7 +158,7 @@ class CompareTest(unittest.TestCase):
 
     def test_slash_prefix_does_not_count_as_covered(self):
         only_vendor, _ = cs.compare(cs.parse_slash_commands(COMMANDS), cs.kb_slash_commands(TOOLS))
-        self.assertEqual(only_vendor, ["add-dir", "big"])
+        self.assertEqual(only_vendor, ["add-dir", "big", "fast"])
 
 
 class ChangelogTest(unittest.TestCase):
@@ -171,7 +172,20 @@ class ChangelogTest(unittest.TestCase):
                                    "slash commands": ["big"]})
 
 
+class ChangelogGuardTest(unittest.TestCase):
+    def test_version_headings_recognized(self):
+        self.assertTrue(cs.looks_like_changelog(CHANGELOG))
+        self.assertFalse(cs.looks_like_changelog("<html>blocked</html>\n"))
+
+
 class RenderReportTest(unittest.TestCase):
+    def test_changelog_without_names_to_check_says_why(self):
+        report = cs.build_report(help_text=None, pages_text=PAGES, commands_text=None,
+                                 changelog_text=CHANGELOG, cli_ref=CLI_REF, tools=TOOLS,
+                                 docs_index=DOCS_INDEX)
+        self.assertIn("Changelog: not checked (needs a help dump or the commands page)", report)
+        self.assertNotIn("no changelog given", report)
+
     def test_sections_directions_and_labels(self):
         report = cs.build_report(help_text=HELP, pages_text=PAGES, commands_text=None,
                                  changelog_text=None, cli_ref=CLI_REF, tools=TOOLS,
@@ -231,6 +245,13 @@ class CliTest(unittest.TestCase):
         result = self.run_cli("--help-dump", str(empty))
         self.assertEqual(result.returncode, 2)
         self.assertIn("no flags", result.stderr)
+
+    def test_changelog_without_version_headings_exits_two(self):
+        bad = self.root / "changelog.txt"
+        bad.write_text("<html>blocked</html>\n", encoding="utf-8")
+        result = self.run_cli("--help-dump", str(self.help), "--changelog", str(bad))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("no version headings", result.stderr)
 
     def test_page_list_that_parses_to_nothing_exits_two(self):
         bad = self.root / "pages.txt"

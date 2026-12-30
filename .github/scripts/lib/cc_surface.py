@@ -18,6 +18,7 @@ _SPAN = re.compile(r"`([^`\n]+)`")
 _SPAN_FLAG = re.compile(r"(?<![\w-])(--[A-Za-z0-9][\w-]*|-[A-Za-z])(?![\w-])")
 _SPAN_SUBCOMMAND = re.compile(r"^claude\s+([a-z][a-z0-9-]*)(?![\w-])")
 _SPAN_SLASH = re.compile(r"^/([a-z][a-z0-9-]*)(?![\w/.-])")
+_VERSION_HEADING = re.compile(r"^#{1,3} \[?v?\d+\.\d+", re.MULTILINE)
 _DOCS_URL = re.compile(r"https?://code\.claude\.com/docs/en/([A-Za-z0-9/_.-]+)")
 
 
@@ -78,8 +79,10 @@ def parse_slash_commands(text: str) -> set[str]:
     Prose mentions (aliases, typo examples such as ``/adddir``) and paths such as ``/tmp/x`` are
     skipped, so only the page's own command rows count.
     """
-    first_cells = [row.split("|")[1] for row in text.splitlines()
-                   if row.lstrip().startswith("|") and row.count("|") >= 2]
+    # Reason: argument lists such as `/fast [on\|off]` escape the pipe; drop those first so the
+    # cell split does not cut the code span and lose the row.
+    rows = [row.replace("\\|", "") for row in text.splitlines() if row.lstrip().startswith("|")]
+    first_cells = [row.split("|")[1] for row in rows if row.count("|") >= 2]
     return _slash_names([span for cell in first_cells for span in _SPAN.findall(cell)])
 
 
@@ -126,6 +129,11 @@ _CHANGELOG_PATTERNS = {
     "subcommands": lambda name: rf"\bclaude\s+{re.escape(name)}(?![\w-])",
     "slash commands": lambda name: rf"(?<![\w/.-])/{re.escape(name)}(?![\w-])",
 }
+
+
+def looks_like_changelog(text: str) -> bool:
+    """True when the text has at least one version heading such as ``## 2.1.300``."""
+    return bool(_VERSION_HEADING.search(text))
 
 
 def not_in_changelog(groups: dict[str, set[str]], changelog: str) -> dict[str, list[str]]:
@@ -176,9 +184,13 @@ def build_report(*, help_text: str | None, pages_text: str | None, commands_text
         groups["slash commands"] = slash
         lines += ["## Slash commands", ""]
         _pair(lines, "On", "the commands page", "the tools inventory", *compare(slash, kb_slash_commands(tools)))
+        lines += ["Only the first cell of each table row counts on the commands page, so an alias it names "
+                  "in a description shows up here as in the tools inventory only.", ""]
     else:
         lines += ["Slash commands: not checked (no commands page given).", ""]
-    if changelog_text is not None and groups:
+    if changelog_text is not None and not groups:
+        lines += ["Changelog: not checked (needs a help dump or the commands page).", ""]
+    elif changelog_text is not None:
         lines += ["## In no changelog entry", "",
                   "Vendor names the changelog never mentions: flags as exact tokens, subcommands as "
                   "`claude <name>`, slash commands as `/<name>`. Docs pages are not checked against it.", ""]
