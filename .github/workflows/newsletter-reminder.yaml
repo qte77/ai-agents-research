@@ -49,7 +49,5 @@ jobs:
           1. Open André Lindenberg's *Artificial Engineering* newsletter on LinkedIn and list the issues published since the last check.
           2. Fold new leads in as for any other source (`adding-research-source` skill), one PR per topic; cite LinkedIn URLs in backticks marked "not link-checked", as earlier newsletter citations in `docs/` do.
           3. Close this issue.
-
-          A machine-local Claude Code `SessionStart` hook may show the same reminder in local sessions; it is not part of the repo.
           EOF
           gh issue create --title "Newsletter check due ($today)" --label newsletter-check --body-file issue-body.md
