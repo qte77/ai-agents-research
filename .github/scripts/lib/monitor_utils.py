@@ -9,6 +9,7 @@ import hashlib
 import json
 import re
 import sys
+import traceback
 import urllib.request
 from collections.abc import Callable
 from datetime import datetime
@@ -48,14 +49,15 @@ def run_main(main: Callable[[], int | bool | None], name: str) -> int:
     """
     try:
         result = main()
+        return 0 if result is None else int(result)
     except SystemExit as exc:
         if exc.code is None or isinstance(exc.code, int):
             raise
         # Reason: sys.exit("message") exits 1, which would read as "new items".
         fatal(f"::error::{name}: {exc.code}")
     except Exception as exc:  # noqa: BLE001
+        traceback.print_exc()
         fatal(f"::error::{name} crashed: {type(exc).__name__}: {exc}")
-    return 0 if result is None else int(result)
 
 
 def strip_html_noise(html: str) -> str:

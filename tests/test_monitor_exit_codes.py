@@ -8,6 +8,8 @@ Each case fails before any network call.
 
 Run: python3 -m unittest discover -s tests
 """
+import contextlib
+import io
 import subprocess
 import sys
 import tempfile
@@ -23,10 +25,12 @@ import monitor_utils as mu  # noqa: E402
 
 def exit_code(fn) -> int:
     """The code the process would exit with for `sys.exit(mu.run_main(fn, "t"))`."""
-    try:
-        code = mu.run_main(fn, "t")
-    except SystemExit as exc:
-        code = exc.code
+    # Reason: keep the ::error:: lines out of the test log, where CI would show them as annotations.
+    with contextlib.redirect_stderr(io.StringIO()):
+        try:
+            code = mu.run_main(fn, "t")
+        except SystemExit as exc:
+            code = exc.code
     return 0 if code is None else code
 
 
@@ -84,6 +88,22 @@ class EntryScriptTests(unittest.TestCase):
             )
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertIn("does not exist", result.stderr)
+
+    # The cases below crash inside main() without calling fatal(), so only the
+    # sys.exit(run_main(...)) wiring turns them into exit 2.
+    def test_m365_drift_crash_on_a_malformed_entry_exits_2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = Path(tmp) / "state.json"
+            state.write_text('{"https://example.invalid/": {}}\n', encoding="utf-8")
+            result = self.run_script("m365-drift-monitor.py", "--state-file", str(state))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("crashed: KeyError", result.stderr)
+
+    def test_plan_reconcile_crash_on_a_missing_plan_exits_2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.run_script("plan-reconcile.py", "--plan", str(Path(tmp) / "absent.md"))
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("crashed:", result.stderr)
 
 
 if __name__ == "__main__":

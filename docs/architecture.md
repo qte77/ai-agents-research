@@ -103,7 +103,7 @@ The repo runs fifteen scheduled workflows. The table lists them by kind; the par
 
 A content source whose fetch fails is listed as skipped, with the reason, in the report, the triage PR and the run summary (#811). A run in which no source returns any entries exits 2 and fails the job instead of opening an empty triage PR (#916).
 
-**Exit codes.** The monitor scripts exit 0 when there is nothing new, 1 when there are new items and 2 on an error. Their entry points run through `run_main` in `.github/scripts/lib/monitor_utils.py`, so a crash or a `sys.exit("message")` exits 2, never 1, which the workflows read as new content (N511). Their workflows fail the job on any other code, except plan-reconcile's, which fails when the output holds no report.
+**Exit codes.** The monitor entry scripts exit 0 when there is nothing new, 1 when there are new items and 2 on an error. Their `main()` runs through `run_main` in `.github/scripts/lib/monitor_utils.py`, so a crash or a `sys.exit("message")` inside it exits 2, not 1, which the workflows read as new content (N511); an import error before `main()` still exits 1. Their workflows fail the job on any other code, except plan-reconcile's, which fails only when the output holds no report.
 
 The Claude changelog feed holds only its latest 50 items, so the native-sources monitor reports each item once by fingerprint and skips the keyword coverage check, which every short changelog title passed when tested (N438). When none of the feed's previously seen items is still listed, the report warns that items may have been missed, and the warning alone opens the triage PR.
 
