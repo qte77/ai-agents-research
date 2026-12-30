@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N525 on 2026-12-29. Next free ID: N526.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29. Next free ID: N527.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -132,4 +132,5 @@ Other carried rows have no source-map line.
 | ~~N522~~ | ~~`/big-bets`, owner (2026-12-29): falsify and enrich the coverage, including when it shipped and whether a changelog announced it~~ | agent | Shipped in #1705: availability, the Enterprise contradiction in the docs, error messages, first version and missing changelog entry |
 | ~~N523~~ | ~~Buddy, owner (2026-12-29, "Add row N523"): check the buddy docs page against the corpus~~ | agent | Shipped in #1706: off switch, window, requirements, and what it sends in the data-usage doc |
 | ~~N524~~ | ~~CLI gap fill, owner (2026-12-29, "Add N524 and ship"): compare `claude --help`, the CLI reference and the commands page with the corpus and fill the gaps~~ | agent | Shipped in #1707: auto-mode critique and reset, mcp login, logout and add --web, help-only accept-program and --brief, six slash commands |
-| N525 | Issues watch, owner (2026-12-29, "Extend changelog monitor"): a weekly step in the changelog monitor that lists the top new or updated issues by reactions in the Claude Code and Agent SDK repositories, in one report issue with titles and links only, labelled as unverified leads | owner (tier 3), then agent | Workflow PR merged with owner OK |
+| N525 | Issues watch, owner (2026-12-29, "Extend changelog monitor"): a weekly step in the changelog monitor that lists the top new or updated issues by reactions in the Claude Code and Agent SDK repositories, in one report issue with titles and links only, labelled as unverified leads. Shape, owner (2026-12-29, "New issues, plain refs"): rank issues opened in the last 8 days, since ranking by recent updates only repeats long-standing issues; write references as code-span text, not links, so the report leaves no cross-reference entries on upstream issues | owner (tier 3), then agent | Workflow PR merged with owner OK |
+| N526 | CLI surface diff, owner (2026-12-29, "Add a row" and "Add docs-only check to N526"): a report-only `make cc-surface-diff` that compares a saved `claude --help` dump and the docs page list with the CLI reference, the tools inventory and the docs index, and flags items that appear in the docs but in no changelog; built test-first. A weekly workflow run is a separate tier-3 decision | agent | Target merged with tests; report lists gaps without editing docs |
