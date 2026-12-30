@@ -51,8 +51,8 @@ durability across restarts, `DATABASE_URL` must be set (the README says core req
 
 **Deployment.** QM is self-hosted, not via the source repo but via `qm init`, which materializes a
 deployment directory from the published `@yc-software/qm` npm package into an empty
-organization-owned repo. Per the repo's [`docs/getting-started.md`][qm-deploy-docs] (deleted upstream
-2026-12-26; cited at its last version, read 2026-12-30): the operator chooses **AWS, Render or Fly.io** at init time (`--target aws|render|fly`; Render also needs `--repo` and `--branch`; the page says the installed package carries Fly and AWS templates) (provider choice is fixed
+organization-owned repo. Per QM's [getting-started guide][qm-deploy-guide] (moved on 2026-12-26 from the repo's
+`docs/getting-started.md` to the project site; read 2026-12-30): the operator chooses **AWS, Render or Fly.io** at init time (`--target aws|render|fly`; Render also needs `--repo` and `--branch`; the [repo page's last version][qm-deploy-docs] says the installed package carries Fly and AWS templates) (provider choice is fixed
 thereafter — switching providers means a fresh init), and `qm init` also generates a
 `deployment.md` and a `.codex/skills/deploy-qm/` skill meant to be handed to an agent, which
 confirms the billing account before mutating anything, wires email-gated onboarding, and returns
@@ -82,10 +82,12 @@ self-hosted with no first-party managed-hosting offering (the README links Agent
 | Source | Content |
 |---|---|
 | [yc-software/qm README][qm-gh] | Product description, scopes/features, architecture diagram |
-| [`docs/getting-started.md`][qm-deploy-docs] | `qm init` deployment mechanics, AWS/Render/Fly.io provider choice; deleted upstream 2026-12-26, last version read 2026-12-30 |
+| [Getting-started guide][qm-deploy-guide] | `qm init` deployment mechanics, AWS/Render/Fly.io provider choice; moved from the repo's `docs/` 2026-12-26, read 2026-12-30 |
+| [`docs/getting-started.md`, last repo version][qm-deploy-docs] | Fly and AWS provider templates note (not on the moved guide); read 2026-12-30 |
 | `gh api orgs/yc-software` | Org display name "Y Combinator" — confirms first-party YC affiliation, accessed 2026-09-24 |
 | `gh api repos/yc-software/qm` | Stars (15,794), forks (1,960), license (MIT), created (2026-07-29), checked 2026-11-26 |
 | `gh api repos/yc-software/qm/releases/latest` | Latest tag `v0.1.18`, published 2026-11-11, checked 2026-11-26 |
 
 [qm-gh]: https://github.com/yc-software/qm
+[qm-deploy-guide]: https://labs.ycombinator.com/qm/guides/getting-started/
 [qm-deploy-docs]: https://github.com/yc-software/qm/blob/48436a6e0e7b388c046533a670f2afd9fc85f4d3/docs/getting-started.md

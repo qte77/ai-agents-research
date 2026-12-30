@@ -1,3 +1,3 @@
 ### Fixed
 
-- QM analysis: the cited `docs/getting-started.md` was deleted upstream on 2026-12-26; the link now points to the page's last version, which still supports every deployment claim (AWS, Render or Fly.io at init, Render's `--repo`/`--branch`, the generated deploy skill).
+- QM analysis: the cited `docs/getting-started.md` moved from the repo to the project site on 2026-12-26; the deployment paragraph now cites the live guide, plus the page's last repo version for the Fly and AWS templates note the guide no longer carries (#865).
