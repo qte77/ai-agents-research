@@ -55,6 +55,7 @@ COMMANDS = """# Commands
 | `/big` | A short one |
 | `/fast [on\\|off]` | Toggle; an escaped pipe in the first cell |
 | `/buddy` | The pet; alias `/pet` |
+| `/ship:review` | A namespaced command |
 Paths such as `/tmp/x`, typo examples such as `/adddir` and prose like
 /notacommand are not commands.
 """
@@ -66,6 +67,8 @@ CLI_REF = """# CLI reference
 | `-c`, `--continue` | Resume |
 | `--bg-spare` | Keep a spare |
 | `--gone` | Removed flag still listed |
+
+This page is a subset: the live reference also documents `--bar` and `--add-dir`.
 
 | Command | Description |
 |---|---|
@@ -95,6 +98,7 @@ CHANGELOG = """# Changelog
 ## 2.1.300
 - Added `--bg-spare` to keep a warm session
 - Added `claude agents` to list background sessions
+- `claude plugins` now lists versions
 - New `/buddy` command for the season
 - Fixed -c resuming the wrong conversation
 """
@@ -130,15 +134,20 @@ class ParsePageListTest(unittest.TestCase):
 
 class ParseSlashCommandsTest(unittest.TestCase):
     def test_first_cell_of_table_rows_only(self):
-        self.assertEqual(cs.parse_slash_commands(COMMANDS), {"add-dir", "big", "buddy", "fast"})
+        self.assertEqual(cs.parse_slash_commands(COMMANDS),
+                         {"add-dir", "big", "buddy", "fast", "ship:review"})
 
     def test_kb_side_counts_any_code_span(self):
         self.assertEqual(cs.kb_slash_commands(TOOLS + "Alias: `/bb`.\n"),
                          {"big-bets", "buddy", "old-one", "bb"})
 
+    def test_namespaced_name_does_not_cover_its_prefix(self):
+        self.assertEqual(cs.kb_slash_commands("`/design:sync` and `/run/user`\n"), {"design:sync"})
+
 
 class KbParsersTest(unittest.TestCase):
-    def test_kb_flags_are_exact_tokens(self):
+    def test_kb_flags_are_exact_tokens_from_table_rows_only(self):
+        # Reason: a prose note naming what the page does not cover must not count as coverage.
         self.assertEqual(cs.kb_flags(CLI_REF), {"-c", "--continue", "--bg-spare", "--gone", "-p"})
 
     def test_kb_subcommands(self):
@@ -158,7 +167,7 @@ class CompareTest(unittest.TestCase):
 
     def test_slash_prefix_does_not_count_as_covered(self):
         only_vendor, _ = cs.compare(cs.parse_slash_commands(COMMANDS), cs.kb_slash_commands(TOOLS))
-        self.assertEqual(only_vendor, ["add-dir", "big", "fast"])
+        self.assertEqual(only_vendor, ["add-dir", "big", "fast", "ship:review"])
 
 
 class ChangelogTest(unittest.TestCase):
@@ -171,11 +180,34 @@ class ChangelogTest(unittest.TestCase):
         self.assertEqual(missing, {"flags": ["--bg"], "subcommands": ["attach"],
                                    "slash commands": ["big"]})
 
+    def test_single_letter_flags_are_not_checked(self):
+        # Reason: `ulimit -d` or `grep -v` in an entry would count as the CLI's own -d or -v.
+        missing = cs.not_in_changelog({"flags": {"-z", "--zeta"}}, CHANGELOG)
+        self.assertEqual(missing, {"flags": ["--zeta"]})
+
+    def test_alias_present_covers_the_whole_group(self):
+        aliases = cs.command_aliases(HELP)
+        self.assertEqual(aliases["plugins"], {"plugin", "plugins"})
+        missing = cs.not_in_changelog({"subcommands": {"plugin", "plugins", "attach"}},
+                                      "## 2.1.1\n- `claude plugin` lists plugins\n", aliases)
+        self.assertEqual(missing, {"subcommands": ["attach"]})
+
+    def test_paths_are_not_slash_commands(self):
+        log = "## 2.1.1\n- Fixed /run/user/1000 and /project.json\n- Use /tags.\n"
+        missing = cs.not_in_changelog({"slash commands": {"run", "project", "tags"}}, log)
+        self.assertEqual(missing, {"slash commands": ["project", "run"]})
+
 
 class ChangelogGuardTest(unittest.TestCase):
     def test_version_headings_recognized(self):
         self.assertTrue(cs.looks_like_changelog(CHANGELOG))
         self.assertFalse(cs.looks_like_changelog("<html>blocked</html>\n"))
+
+
+def section(report, heading):
+    """Body of the ``###`` section whose heading starts with ``heading``, up to the next heading."""
+    body = report.split(heading, 1)[1].split("\n", 1)[1]
+    return body.split("\n#", 1)[0]
 
 
 class RenderReportTest(unittest.TestCase):
@@ -191,11 +223,15 @@ class RenderReportTest(unittest.TestCase):
                                  changelog_text=None, cli_ref=CLI_REF, tools=TOOLS,
                                  docs_index=DOCS_INDEX)
         self.assertIn("top-level `claude --help` only", report)
-        self.assertIn("### In `claude --help`, not in the CLI reference (", report)
-        self.assertIn("### In the CLI reference, not in `claude --help` (", report)
-        self.assertIn("`--bg`", report)
-        self.assertIn("`cli-reference`", report)
-        self.assertIn("`removed-page`", report)
+        vendor_only = section(report, "### In `claude --help`, not in the CLI reference (")
+        kb_only = section(report, "### In the CLI reference, not in `claude --help` (")
+        for flag in ("`--bg`", "`--bar`", "`--add-dir`"):
+            self.assertIn(flag, vendor_only)
+        self.assertNotIn("`--gone`", vendor_only)
+        self.assertIn("`--gone`", kb_only)
+        self.assertNotIn("`--bg`", kb_only)
+        self.assertIn("`cli-reference`", section(report, "### In the docs page list, not in the docs index ("))
+        self.assertIn("`removed-page`", section(report, "### In the docs index, not in the docs page list ("))
         self.assertIn("Slash commands: not checked", report)
         self.assertIn("Changelog: not checked", report)
 
@@ -205,7 +241,16 @@ class RenderReportTest(unittest.TestCase):
                                  docs_index=DOCS_INDEX)
         self.assertIn("## In no changelog entry", report)
         self.assertIn("Docs pages: not checked", report)
-        self.assertNotIn("`--bg-spare`, ", report.split("## In no changelog entry")[1])
+        flags = section(report, "### Flags (")
+        # Reason: --bg-spare in the changelog must not count for --bg; single letters are skipped.
+        self.assertIn("`--bg`", flags)
+        self.assertNotIn("`-c`", flags)
+        self.assertNotIn("`-h`", flags)
+        self.assertIn("`attach`", section(report, "### Subcommands ("))
+        self.assertNotIn("`plugin", section(report, "### Subcommands ("))
+        slash = section(report, "### Slash commands (")
+        self.assertIn("`big`", slash)
+        self.assertNotIn("`buddy`", slash)
 
 
 class CliTest(unittest.TestCase):
@@ -252,6 +297,29 @@ class CliTest(unittest.TestCase):
         result = self.run_cli("--help-dump", str(self.help), "--changelog", str(bad))
         self.assertEqual(result.returncode, 2)
         self.assertIn("no version headings", result.stderr)
+
+    def test_commands_page_report_and_bad_page(self):
+        good = self.root / "commands.md"
+        good.write_text(COMMANDS, encoding="utf-8")
+        result = self.run_cli("--commands", str(good))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("`ship:review`", result.stdout)
+        bad = self.root / "bad.md"
+        bad.write_text("<html>blocked</html>\n", encoding="utf-8")
+        result = self.run_cli("--commands", str(bad))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("no slash commands", result.stderr)
+
+    def test_dump_without_commands_section_exits_two(self):
+        part = self.root / "part.txt"
+        part.write_text(HELP.split("Commands:")[0], encoding="utf-8")
+        result = self.run_cli("--help-dump", str(part))
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("no subcommands", result.stderr)
+
+    def test_missing_kb_file_exits_two(self):
+        (self.root / cs.TOOLS_PATH).unlink()
+        self.assertEqual(self.run_cli("--help-dump", str(self.help)).returncode, 2)
 
     def test_page_list_that_parses_to_nothing_exits_two(self):
         bad = self.root / "pages.txt"

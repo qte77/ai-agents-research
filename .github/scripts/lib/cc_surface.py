@@ -17,35 +17,54 @@ _FLAG = re.compile(r"(?<![\w-])(--?[A-Za-z0-9][\w-]*)")
 _SPAN = re.compile(r"`([^`\n]+)`")
 _SPAN_FLAG = re.compile(r"(?<![\w-])(--[A-Za-z0-9][\w-]*|-[A-Za-z])(?![\w-])")
 _SPAN_SUBCOMMAND = re.compile(r"^claude\s+([a-z][a-z0-9-]*)(?![\w-])")
-_SPAN_SLASH = re.compile(r"^/([a-z][a-z0-9-]*)(?![\w/.-])")
+_SPAN_SLASH = re.compile(r"^/([a-z][a-z0-9-]*(?::[a-z][a-z0-9-]*)?)(?![\w/.:-])")
+_SHORT_FLAG = re.compile(r"^-[A-Za-z]$")
 _VERSION_HEADING = re.compile(r"^#{1,3} \[?v?\d+\.\d+", re.MULTILINE)
 _DOCS_URL = re.compile(r"https?://code\.claude\.com/docs/en/([A-Za-z0-9/_.-]+)")
 
 
-def parse_help(text: str) -> tuple[set[str], set[str]]:
-    """Flags and subcommands from a ``claude --help`` dump.
+def _help_entries(text: str):
+    """(section, entry) for each entry line of a ``claude --help`` dump.
 
     Only entry lines count: two spaces, then the entry, then two or more spaces before the
     description. Wrapped description lines are indented further and are skipped, so flags named in
     prose are never taken for options.
     """
-    flags: set[str] = set()
-    commands: set[str] = set()
     section = ""
     for line in text.splitlines():
         if _SECTION.match(line.rstrip()):
             section = line.rstrip()
             continue
         match = _ENTRY.match(line)
-        if not match:
-            continue
-        entry = re.split(r"\s{2,}", match.group(1))[0]
+        if match:
+            yield section, re.split(r"\s{2,}", match.group(1))[0]
+
+
+def _command_group(entry: str) -> set[str]:
+    return {name for name in entry.split()[0].split("|") if name and name != "help"}
+
+
+def parse_help(text: str) -> tuple[set[str], set[str]]:
+    """Flags and subcommands (aliases such as ``plugin|plugins`` as separate names) from a help dump."""
+    flags: set[str] = set()
+    commands: set[str] = set()
+    for section, entry in _help_entries(text):
         if section == "Options:":
-            head = re.split(r"\s[<\[]", entry)[0]
-            flags.update(_FLAG.findall(head))
+            flags.update(_FLAG.findall(re.split(r"\s[<\[]", entry)[0]))
         elif section == "Commands:":
-            commands.update(name for name in entry.split()[0].split("|") if name and name != "help")
+            commands.update(_command_group(entry))
     return flags, commands
+
+
+def command_aliases(text: str) -> dict[str, set[str]]:
+    """Each subcommand name mapped to its whole alias group (``plugins`` -> {plugin, plugins})."""
+    aliases: dict[str, set[str]] = {}
+    for section, entry in _help_entries(text):
+        if section == "Commands:":
+            group = _command_group(entry)
+            for name in group:
+                aliases[name] = group
+    return aliases
 
 
 def _slugs(text: str) -> set[str]:
@@ -92,9 +111,14 @@ def kb_slash_commands(markdown: str) -> set[str]:
 
 
 def kb_flags(markdown: str) -> set[str]:
-    """Every flag token inside a code span of a KB doc."""
+    """Every flag token inside a code span of a table row of a KB doc.
+
+    Prose is skipped: the CLI reference names flags it does not cover in a note, and those must
+    not count as covered.
+    """
+    rows = "\n".join(row for row in markdown.splitlines() if row.lstrip().startswith("|"))
     flags = set()
-    for span in _SPAN.findall(markdown):
+    for span in _SPAN.findall(rows):
         flags.update(_SPAN_FLAG.findall(span))
     return flags
 
@@ -114,7 +138,6 @@ def kb_doc_slugs(markdown: str) -> set[str]:
     return _slugs(markdown)
 
 
-
 def _key(name: str) -> tuple[str, str]:
     return name.lstrip("-").casefold(), name
 
@@ -127,7 +150,8 @@ def compare(vendor: set[str], kb: set[str]) -> tuple[list[str], list[str]]:
 _CHANGELOG_PATTERNS = {
     "flags": lambda name: rf"(?<![\w-]){re.escape(name)}(?![\w-])",
     "subcommands": lambda name: rf"\bclaude\s+{re.escape(name)}(?![\w-])",
-    "slash commands": lambda name: rf"(?<![\w/.-])/{re.escape(name)}(?![\w-])",
+    # Reason: `/run/user` or `/project.json` are paths; a sentence-ending period still counts.
+    "slash commands": lambda name: rf"(?<![\w/.-])/{re.escape(name)}(?![\w-]|[/.:]\w)",
 }
 
 
@@ -136,11 +160,23 @@ def looks_like_changelog(text: str) -> bool:
     return bool(_VERSION_HEADING.search(text))
 
 
-def not_in_changelog(groups: dict[str, set[str]], changelog: str) -> dict[str, list[str]]:
-    """Per kind, the names the changelog never mentions (flags as tokens, ``claude <name>``, ``/<name>``)."""
+def not_in_changelog(groups: dict[str, set[str]], changelog: str,
+                     aliases: dict[str, set[str]] | None = None) -> dict[str, list[str]]:
+    """Per kind, the names the changelog never mentions (flags as tokens, ``claude <name>``, ``/<name>``).
+
+    Single-letter flags are skipped: other tools' commands in entries (``ulimit -d``, ``grep -v``)
+    would count as present. A subcommand counts as present when any name of its alias group is.
+    """
+    aliases = aliases or {}
+
+    def mentioned(kind: str, name: str) -> bool:
+        names = aliases.get(name, {name}) if kind == "subcommands" else {name}
+        return any(re.search(_CHANGELOG_PATTERNS[kind](alias), changelog) for alias in names)
+
     return {
         kind: sorted((name for name in names
-                      if not re.search(_CHANGELOG_PATTERNS[kind](name), changelog)), key=_key)
+                      if not (kind == "flags" and _SHORT_FLAG.match(name)) and not mentioned(kind, name)),
+                     key=_key)
         for kind, names in groups.items()
     }
 
@@ -167,7 +203,8 @@ def build_report(*, help_text: str | None, pages_text: str | None, commands_text
         groups["flags"], groups["subcommands"] = flags, commands
         lines += ["## CLI flags", "",
                   "Compared: top-level `claude --help` only. Flags of subcommands such as `claude mcp` "
-                  "are not in the dump, so the CLI reference is expected to list more.", ""]
+                  "are not in the dump, so the CLI reference is expected to list more. Only table rows "
+                  "of the CLI reference count; flags named in its prose do not.", ""]
         _pair(lines, "In", "`claude --help`", "the CLI reference", *compare(flags, kb_flags(cli_ref)))
         lines += ["## Subcommands", ""]
         _pair(lines, "In", "`claude --help`", "the CLI reference", *compare(commands, kb_subcommands(cli_ref)))
@@ -192,9 +229,11 @@ def build_report(*, help_text: str | None, pages_text: str | None, commands_text
         lines += ["Changelog: not checked (needs a help dump or the commands page).", ""]
     elif changelog_text is not None:
         lines += ["## In no changelog entry", "",
-                  "Vendor names the changelog never mentions: flags as exact tokens, subcommands as "
-                  "`claude <name>`, slash commands as `/<name>`. Docs pages are not checked against it.", ""]
-        for kind, missing in not_in_changelog(groups, changelog_text).items():
+                  "Vendor names the changelog never mentions: long flags as exact tokens (single "
+                  "letters are skipped), subcommands as `claude <name>` (one alias is enough), slash "
+                  "commands as `/<name>`. Docs pages are not checked against it.", ""]
+        aliases = command_aliases(help_text) if help_text is not None else {}
+        for kind, missing in not_in_changelog(groups, changelog_text, aliases).items():
             lines += [f"### {kind[0].upper()}{kind[1:]} ({len(missing)})", "", _names(missing), ""]
     else:
         lines += ["Changelog: not checked (no changelog given).", ""]

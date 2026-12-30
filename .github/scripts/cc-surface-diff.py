@@ -48,8 +48,12 @@ def main() -> None:
     texts = {name: read(path) if path else None for name, path in
              (("help", args.help_dump), ("pages", args.pages), ("commands", args.commands),
               ("changelog", args.changelog))}
-    if texts["help"] is not None and not cs.parse_help(texts["help"])[0]:
-        fatal(f"no flags parsed from {args.help_dump}; is it `claude --help` output?")
+    if texts["help"] is not None:
+        flags, commands = cs.parse_help(texts["help"])
+        if not flags:
+            fatal(f"no flags parsed from {args.help_dump}; is it `claude --help` output?")
+        if not commands:
+            fatal(f"no subcommands parsed from {args.help_dump}; is it the full top-level `claude --help`?")
     if texts["pages"] is not None and not cs.parse_page_list(texts["pages"]):
         fatal(f"no docs pages parsed from {args.pages}; is it llms.txt?")
     if texts["commands"] is not None and not cs.parse_slash_commands(texts["commands"]):
