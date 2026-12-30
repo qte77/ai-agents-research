@@ -3,7 +3,7 @@ title: QM — Y Combinator's Multiplayer Agent Harness
 source: https://github.com/yc-software/qm
 purpose: Evaluate QM's multi-scope (personal + shared) agent harness for team/startup use, and its multi-provider core with Pi as the agent loop (other harness drivers unverified)
 created: 2026-09-24
-updated: 2026-11-26
+updated: 2026-12-30
 status: assess
 ---
 
@@ -51,8 +51,8 @@ durability across restarts, `DATABASE_URL` must be set (the README says core req
 
 **Deployment.** QM is self-hosted, not via the source repo but via `qm init`, which materializes a
 deployment directory from the published `@yc-software/qm` npm package into an empty
-organization-owned repo. Per the repo's [`docs/getting-started.md`][qm-deploy-docs] (accessed
-2026-09-24): the operator chooses **AWS, Render or Fly.io** at init time (`--target aws|render|fly`; Render also needs `--repo` and `--branch`; the page says the installed package carries Fly and AWS templates) (provider choice is fixed
+organization-owned repo. Per the repo's [`docs/getting-started.md`][qm-deploy-docs] (deleted upstream
+2026-12-26; cited at its last version, read 2026-12-30): the operator chooses **AWS, Render or Fly.io** at init time (`--target aws|render|fly`; Render also needs `--repo` and `--branch`; the page says the installed package carries Fly and AWS templates) (provider choice is fixed
 thereafter — switching providers means a fresh init), and `qm init` also generates a
 `deployment.md` and a `.codex/skills/deploy-qm/` skill meant to be handed to an agent, which
 confirms the billing account before mutating anything, wires email-gated onboarding, and returns
@@ -82,10 +82,10 @@ self-hosted with no first-party managed-hosting offering (the README links Agent
 | Source | Content |
 |---|---|
 | [yc-software/qm README][qm-gh] | Product description, scopes/features, architecture diagram |
-| [`docs/getting-started.md`][qm-deploy-docs] | `qm init` deployment mechanics, AWS/Render/Fly.io provider choice, accessed 2026-09-24 |
+| [`docs/getting-started.md`][qm-deploy-docs] | `qm init` deployment mechanics, AWS/Render/Fly.io provider choice; deleted upstream 2026-12-26, last version read 2026-12-30 |
 | `gh api orgs/yc-software` | Org display name "Y Combinator" — confirms first-party YC affiliation, accessed 2026-09-24 |
 | `gh api repos/yc-software/qm` | Stars (15,794), forks (1,960), license (MIT), created (2026-07-29), checked 2026-11-26 |
 | `gh api repos/yc-software/qm/releases/latest` | Latest tag `v0.1.18`, published 2026-11-11, checked 2026-11-26 |
 
 [qm-gh]: https://github.com/yc-software/qm
-[qm-deploy-docs]: https://github.com/yc-software/qm/blob/main/docs/getting-started.md
+[qm-deploy-docs]: https://github.com/yc-software/qm/blob/48436a6e0e7b388c046533a670f2afd9fc85f4d3/docs/getting-started.md
