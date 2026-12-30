@@ -31,19 +31,19 @@ What you provide determines how the loop behaves ([source][cc-sched-loop]):
 
 This supersedes this doc's earlier claim of a flat **"default interval: 10 minutes"** — no such default exists in the current docs; omitting the interval now means Claude self-paces instead.
 
-**Each self-paced iteration** prints the delay Claude chose and the reason for it at its end ([source][cc-sched-loop], checked 2026-12-30). The bundled skill's instructions in CC 2.1.358 (read 2026-12-30) add the mechanics:
-
-- Claude calls `ScheduleWakeup` with the delay, a one-sentence reason, and the whole `/loop …` input as the prompt, so the next wakeup re-enters the skill.
-- A `noop` flag marks ticks that changed nothing, and consecutive ones collapse in the terminal.
-- When the next run waits on an event, such as CI finishing, Claude arms a Monitor as the wake signal and uses the wakeup only as a 20–30 minute fallback.
-
-- **Units**: `s`/`m`/`h`/`d`. The interval can lead the prompt as a bare token like `30m`, or trail it as a clause like `every 2 hours` (checked 2026-12-30). A spelled-out leading interval such as `/loop 10 minutes check X` is neither form. The bundled skill's instructions in CC 2.1.358 (read 2026-12-30) take only a leading token of digits plus one unit letter, so that input becomes a prompt-only, self-paced loop. Seconds round up to the nearest minute (cron's 1-minute granularity), and odd intervals like `7m` round to the nearest clean cron step
+- **Units**: `s`/`m`/`h`/`d`. The interval can lead the prompt as a bare token like `30m`, or trail it as a clause like `every 2 hours` ([source][cc-sched-loop], checked 2026-12-30). A spelled-out leading interval such as `/loop 10 minutes check X` is neither form. The bundled skill's instructions in CC 2.1.358 (read 2026-12-30) take only a leading token of digits plus one unit letter, so that input becomes a prompt-only, self-paced loop. Seconds round up to the nearest minute (cron's 1-minute granularity), and odd intervals like `7m` round to the nearest clean cron step
 - **Max**: 50 scheduled jobs per session (unchanged, re-confirmed 2026-10-15; the 7-to-30-day expiry change is below)
 - **Jitter**: unless it runs every five minutes, a recurring task starts each run late by up to half the gap to the next run, and by at most 30 minutes. A five-minute task (`*/5 * * * *`, which `/loop 5m` creates) instead starts each run 15 seconds early, so a run doesn't land just after a five-minute [prompt cache](../context-memory/CC-prompt-caching-behavior.md) has expired. A one-shot task scheduled for `:00` or `:30` can run up to 90 seconds early ([source][cc-sched-loop], checked 2026-12-30)
 - **Feature gate**: `tengu_kairos_cron` — see the Details line above
 - **Self-paced loops appear in the task list** like any fixed-interval one, so `CronList`/cancellation work the same way; they're also subject to the recurring-task expiry below (30 days, checked 2026-11-26)
 - **`/loop 20m /code-review 1234`-style skill re-runs** only execute skills Claude is [allowed to invoke on its own][skill-invocation]; built-in commands (`/permissions`, `/model`, `/clear`), `disable-model-invocation: true` skills, skills withheld by a `skillOverrides` setting or a `Skill` deny rule, and Model Context Protocol (MCP) prompts (`/mcp__server__name`) instead reach Claude as plain text on a scheduled fire
 - A session with the [Monitor tool available][monitor-tool] may use it directly for a dynamic `/loop` request instead of polling — streaming a background script's output back is often more token-efficient and responsive than re-running a prompt on an interval
+
+**Each self-paced iteration** prints the delay Claude chose and the reason for it at its end ([source][cc-sched-loop], checked 2026-12-30). The bundled skill's instructions in CC 2.1.358 (read 2026-12-30) add the mechanics:
+
+- Claude calls `ScheduleWakeup` with the delay, a one-sentence reason, and the whole `/loop …` input as the prompt, so the next wakeup re-enters the skill.
+- A `noop` flag marks ticks that changed nothing, and consecutive ones collapse in the terminal.
+- When the next run waits on an event, such as CI finishing, Claude arms a Monitor (the bullet above) as the wake signal and uses the wakeup only as a 20–30 minute fallback.
 
 ### Customize the default prompt with `loop.md`
 
