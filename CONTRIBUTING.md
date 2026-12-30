@@ -300,6 +300,7 @@ make census      # rubric evidence matrix from every scored row's subject: tag (
 make reconcile   # newest plan's remaining-work rows vs live PR/issue state (needs an authenticated gh)
 make reassess    # reassess-ledger entries due on or before today (exit 1 when any are due)
 make audit       # report-only KB hygiene: near-duplicates, glossary owners, overlong docs, read dates, .claude links (exit 0 even with findings)
+make cc-surface-diff CC_HELP=… CC_PAGES=… CC_COMMANDS=… CC_CHANGELOG=…  # report-only CC surface gaps, inputs below
 make help        # list all recipes grouped by section
 ```
 
@@ -307,6 +308,8 @@ Run `make lint` against any PR that touches docs before requesting review. Its l
 CI checks external links only in the Markdown files a PR changes, which `make check_links_changed LINKS_BASE=origin/main`
 does locally for your commits. If a PR changes `lychee.toml` or the `Makefile`, CI checks every link instead
 (about five minutes). `lychee` reads `lychee.toml`; `markdownlint-cli2` reads `.markdownlint.json`.
+
+**CC surface diff:** `make cc-surface-diff` reads files you saved outside the repo and edits nothing. `CC_HELP` is the output of `claude --help`, `CC_PAGES` the docs page list (<https://code.claude.com/docs/llms.txt>), `CC_COMMANDS` the commands page in Markdown (<https://code.claude.com/docs/en/commands.md>) and `CC_CHANGELOG` the upstream changelog (<https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md>); give at least one of the first three. It compares them with the CLI reference, the tools inventory and the docs index and lists each direction apart, then the flags, subcommands and slash commands that no changelog entry names. For flags, only table rows of the CLI reference count as covered; the changelog check skips single-letter flags, and one name of a subcommand's alias group is enough. Only top-level flags are in `claude --help`, so the CLI reference is expected to list more. It exits 2 when an input is missing or parses to nothing, such as a blocked page. Check each gap at the source before you write it into a doc.
 
 **Doc graph:** the Pages deploy rebuilds the doc graph from `docs/` on every push to `main`; `make graph-data` builds the same JSON locally. Details: [architecture.md § Doc Graph and Site](docs/architecture.md#doc-graph-and-site).
 

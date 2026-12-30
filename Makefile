@@ -10,7 +10,7 @@ endif
 .ONESHELL:
 .PHONY: \
 	setup_node setup_lychee setup_mdlint setup_actionlint setup_shellcheck setup_skills setup_all \
-	check_links check_links_changed check_links_report check_docs check_status check_coverage check_frontmatter check_actions autofix lint test reassess audit \
+	check_links check_links_changed check_links_report check_docs check_status check_coverage check_frontmatter check_actions autofix lint test reassess audit cc-surface-diff \
 	graph-data census graph-fonts preview kb-papers \
 	changelog_new changelog_preview changelog_release \
 	help
@@ -313,6 +313,9 @@ reassess: ## List reassess-ledger entries due for a re-check (exit 1 when any ar
 
 audit: ## Report-only KB hygiene audit: duplicates, glossary, length, read dates, .claude links (stdlib)
 	$(PYTHON) .github/scripts/kb-audit.py
+
+cc-surface-diff: ## Report-only diff of saved CC texts (CC_HELP, CC_PAGES, CC_COMMANDS, CC_CHANGELOG paths) vs the CLI reference, tools inventory and docs index (stdlib)
+	$(PYTHON) .github/scripts/cc-surface-diff.py $(if $(CC_HELP),--help-dump "$(CC_HELP)") $(if $(CC_PAGES),--pages "$(CC_PAGES)") $(if $(CC_COMMANDS),--commands "$(CC_COMMANDS)") $(if $(CC_CHANGELOG),--changelog "$(CC_CHANGELOG)")
 
 
 # MARK: GRAPH
