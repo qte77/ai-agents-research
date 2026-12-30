@@ -59,6 +59,7 @@ ai-agents-research/
 - **Design docs** — `docs/plans/` holds durable plan/design docs (the saved output of plan-mode work); each links its tracking issue. See [docs/plans/README.md](plans/README.md).
 - **Plan vs live state** — `make reconcile` (`.github/scripts/plan-reconcile.py`) checks every PR/issue cited in the newest plan's remaining-work table, in any repo, and flags rows whose text disagrees with GitHub (#768). Run it before reporting what is open or blocked; `plan-reconcile-monitor` also runs it weekly.
 - **KB hygiene** — `make audit` (`.github/scripts/kb-audit.py`) reports what CI does not check: near-duplicate paragraphs, terms defined outside their glossary owner, overlong docs, old or missing read dates and dead relative links under `.claude/`. It only reports and is not part of `make lint`; thresholds are flags (`--help`).
+- **CC surface gaps** — `make cc-surface-diff` (`.github/scripts/cc-surface-diff.py`) compares saved vendor texts (`claude --help`, the docs page list, the commands page, the upstream changelog) with the CLI reference, the tools inventory and the docs index, and lists vendor names that no changelog entry mentions. It only reports; inputs: [CONTRIBUTING.md](../CONTRIBUTING.md).
 - **Landed work** — `CHANGELOG.md` `[Unreleased]` records what has merged.
 
 ## Analysis Format Convention
