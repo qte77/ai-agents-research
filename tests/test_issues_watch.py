@@ -44,6 +44,15 @@ class CleanTitleTests(unittest.TestCase):
         self.assertNotIn("example.invalid", out)
         self.assertIn("[address removed]", out)
 
+    def test_redacts_addresses_split_by_stripped_characters(self):
+        local, domain = ADDRESS.split("@")
+        for sep in ("\u200b", "`", "<", ">", "\u202e", "\u00ad"):
+            for title in (f"{local}{sep}@{domain}", f"{local}@exam{sep}ple.invalid"):
+                with self.subTest(sep=repr(sep), title=repr(title)):
+                    out = iw.clean_title(f"mail {title} now")
+                    self.assertNotIn("example.invalid", out)
+                    self.assertNotIn(ADDRESS, out)
+
     def test_strips_html_controls_and_newlines(self):
         out = iw.clean_title("<img src=x onerror=alert(1)>Bad\u202e title\nsecond line")
         self.assertNotIn("<", out)
@@ -92,7 +101,10 @@ class RenderReportTests(unittest.TestCase):
         self.results = {
             "anthropics/claude-code": {
                 "total": 25,
-                "rows": iw.pick_rows([_issue(n, 30 - n, f"Title {n} @user") for n in range(1, 13)]),
+                "rows": iw.pick_rows(
+                    [_issue(n, 30 - n, f"Title {n} @user [x](https://evil.invalid) <b>#9</b>")
+                     for n in range(1, 13)]
+                ),
             },
             "anthropics/claude-agent-sdk-python": {"total": 0, "rows": []},
             "anthropics/claude-agent-sdk-typescript": {"error": "search failed (403)"},
@@ -102,10 +114,10 @@ class RenderReportTests(unittest.TestCase):
     def test_labels_rows_as_unverified_leads(self):
         self.assertIn("unverified leads", self.report.lower())
 
-    def test_has_no_links(self):
-        self.assertNotIn("http://", self.report)
-        self.assertNotIn("https://", self.report)
-        self.assertNotIn("](", self.report)
+    def test_has_no_links_outside_code_spans(self):
+        outside = "".join(self.report.split("`")[0::2])
+        for token in ("http", "](", "<", "@user", "#9"):
+            self.assertNotIn(token, outside)
 
     def test_refs_and_titles_are_code_spans(self):
         self.assertIn("`anthropics/claude-code#1`", self.report)
@@ -122,6 +134,64 @@ class RenderReportTests(unittest.TestCase):
     def test_counts_helper(self):
         self.assertEqual(iw.count_issues(self.results), 25)
         self.assertEqual(iw.skipped_repos(self.results), ["anthropics/claude-agent-sdk-typescript"])
+
+
+class CollectResultsTests(unittest.TestCase):
+    REPOS = ("o/a", "o/b")
+
+    def _collect(self, responses):
+        def fake_search(query, token):
+            repo = query.split()[0].removeprefix("repo:")
+            result = responses[repo]
+            if isinstance(result, Exception):
+                raise result
+            return result
+
+        return iw.collect_results(self.REPOS, date(2026, 12, 29), "t", fake_search)
+
+    def test_non_object_json_skips_only_that_repo(self):
+        results = self._collect({"o/a": [1, 2], "o/b": {"total_count": 1, "items": [_issue(3, 1)]}})
+        self.assertIn("error", results["o/a"])
+        self.assertEqual(results["o/b"]["total"], 1)
+
+    def test_null_body_and_network_errors_are_skips(self):
+        results = self._collect({"o/a": None, "o/b": OSError("timeout")})
+        self.assertEqual(iw.skipped_repos(results), ["o/a", "o/b"])
+
+    def test_http_error_is_a_skip_with_its_code(self):
+        import urllib.error
+
+        err = urllib.error.HTTPError("u", 403, "rate limited", None, None)
+        results = self._collect({"o/a": err, "o/b": {"total_count": 0, "items": []}})
+        self.assertEqual(results["o/a"]["error"], "search failed (403)")
+
+    def test_bool_total_is_a_bad_shape(self):
+        results = self._collect({"o/a": {"total_count": True, "items": []},
+                                 "o/b": {"total_count": 0, "items": []}})
+        self.assertIn("error", results["o/a"])
+
+
+class VerdictTests(unittest.TestCase):
+    def test_ok_when_some_rows_render(self):
+        results = {"o/a": {"total": 2, "rows": iw.pick_rows([_issue(1, 0)])}, "o/b": {"error": "x"}}
+        self.assertIsNone(iw.run_verdict(results))
+
+    def test_every_repo_failed(self):
+        self.assertIn("every issue search failed", iw.run_verdict({"o/a": {"error": "x"}}))
+
+    def test_totals_without_rows_fail(self):
+        # Reason: a search that reports issues but returns none is broken, not quiet.
+        results = {"o/a": {"total": 4, "rows": []}, "o/b": {"total": 3, "rows": []}}
+        self.assertIsNotNone(iw.run_verdict(results))
+
+    def test_no_rows_with_a_skip_names_the_skip(self):
+        results = {"o/a": {"error": "search failed (502)"}, "o/b": {"total": 0, "rows": []}}
+        self.assertIn("o/a", iw.run_verdict(results))
+
+    def test_render_does_not_call_a_missing_page_quiet(self):
+        report = iw.render_report(date(2026, 12, 29), {"o/a": {"total": 4, "rows": []}})
+        self.assertNotIn("No issues opened in the window", report)
+        self.assertIn("reported 4 issues but returned none", report)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,11 @@ The report goes into a public issue, so every upstream title and reference is wr
 as code-span text: GitHub renders no link, @-mention, #-reference or HTML there, and a
 plain-text reference leaves no cross-reference entry on the upstream issue.
 """
+import http.client
 import re
+import unicodedata
+import urllib.error
+from collections.abc import Callable
 from datetime import date, timedelta
 
 from lib.gh_trending import clean_description, is_safe_full_name
@@ -34,6 +38,12 @@ def build_query(repo: str, today: date, window_days: int = WINDOW_DAYS) -> str:
 def clean_title(text: str | None, max_len: int = 100) -> str:
     """Neutralise an upstream title: redact addresses, then wrap it in a code span."""
     if isinstance(text, str):
+        # Reason: drop what clean_description drops before redacting, so a character
+        # placed inside an address cannot hide it from the regex and then vanish.
+        text = "".join(
+            ch for ch in text
+            if ch not in "`<>" and unicodedata.category(ch) not in ("Cc", "Cf")
+        )
         text = _ADDRESS.sub("[address removed]", text)
     return clean_description(text, max_len=max_len) or "`(no title)`"
 
@@ -66,6 +76,42 @@ def pick_rows(items: list, top_n: int = TOP_N) -> list[dict]:
     return rows[:top_n]
 
 
+def collect_results(
+    repos: tuple[str, ...], today: date, token: str, search: Callable[[str, str], object]
+) -> dict[str, dict]:
+    """Run one search per repo; a failed or malformed answer skips only that repo."""
+    results: dict[str, dict] = {}
+    for repo in repos:
+        try:
+            data = search(build_query(repo, today), token)
+            if not isinstance(data, dict):
+                raise ValueError("response is not an object")
+            items, total = data.get("items"), data.get("total_count")
+            if not isinstance(items, list) or not isinstance(total, int) or isinstance(total, bool):
+                raise ValueError("unexpected response shape")
+            results[repo] = {"total": total, "rows": pick_rows(items)}
+        except urllib.error.HTTPError as exc:
+            results[repo] = {"error": f"search failed ({exc.code})"}
+        except (OSError, http.client.HTTPException, ValueError) as exc:
+            # Reason: URLError and timeouts are OSError; bad JSON or shape is ValueError.
+            results[repo] = {"error": f"search failed ({type(exc).__name__})"}
+    return results
+
+
+def run_verdict(results: dict) -> str | None:
+    """None when the report is worth publishing, else the reason the run fails."""
+    skipped = skipped_repos(results)
+    if len(skipped) == len(results):
+        return "every issue search failed"
+    if any(r.get("rows") for r in results.values() if "error" not in r):
+        return None
+    if skipped:
+        return f"no issues listed and search failed for {', '.join(skipped)}"
+    # Reason: the Claude Code repo alone gets hundreds of issues a week, so no rows
+    # at all means a broken query or response, not a quiet week.
+    return "no issues listed in any repository; check the query"
+
+
 def count_issues(results: dict) -> int:
     """Issues opened in the window across all repos that answered."""
     return sum(r.get("total", 0) for r in results.values() if "error" not in r)
@@ -93,7 +139,10 @@ def render_report(today: date, results: dict, window_days: int = WINDOW_DAYS) ->
             continue
         rows, total = result.get("rows", []), result.get("total", 0)
         if not rows:
-            lines.append("No issues opened in the window.")
+            if total:
+                lines.append(f"Search reported {total} issues but returned none.")
+            else:
+                lines.append("No issues opened in the window.")
             continue
         for row in rows:
             ref = issue_ref(repo, row["number"])
