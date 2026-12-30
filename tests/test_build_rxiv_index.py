@@ -82,6 +82,22 @@ class RiskyTextTests(unittest.TestCase):
         self.assertIn("- methods: RL, C# code", out)
         self.assertIn("- findings: a 50/50 split; Pass@1 of 84%", out)
 
+    def test_line_breaks_cannot_start_new_blocks(self):
+        ex = {"summary": "x\n\n---\n| a | b |", "methods": ["m\r# h"]}
+        out = build_rxiv_index.render_month("2026-05", [_record(ex, title="Foo\n\n# Fake H1")])
+        self.assertIn("### [Foo # Fake H1](https://arxiv.org/abs/2601.00001)", out)
+        self.assertIn("- summary: x --- | a | b |", out)
+        self.assertIn("- methods: m # h", out)
+        self.assertNotIn("\n# Fake", out)
+
+    def test_fields_with_nothing_left_are_dropped(self):
+        ex = {"summary": "``", "methods": ["ok", "``"], "key_findings": ["` `"]}
+        out = build_rxiv_index.render_month("2026-05", [_record(ex, title="``")])
+        self.assertIn("### [(no title)](https://arxiv.org/abs/2601.00001)", out)
+        self.assertNotIn("- summary:", out)
+        self.assertIn("- methods: ok\n", out)
+        self.assertNotIn("- findings:", out)
+
 
 class RecoverFencedExtractTests(unittest.TestCase):
     """Since W26 the extraction model wraps its JSON in ```json fences; the action's

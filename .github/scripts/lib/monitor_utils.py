@@ -258,8 +258,14 @@ def neutralise_cell(text: object, max_len: int) -> str:
 
 
 # Backticks, HTML tags, @-mentions and #-references (not "Pass@1" or "C#1": GitHub needs a
-# non-word character before them), Markdown links and URLs.
-_MARKUP_RE = re.compile(r"`|<[A-Za-z/!?]|(?<!\w)[@#]\w|\]\(|\]\[|https?://|//")
+# non-word character before them; any non-ASCII one counts, to be safe), owner/repo#N and
+# GH-N references, Markdown links, URLs, www. and e-mail autolinks.
+_MARKUP_RE = re.compile(
+    r"`|<[A-Za-z/!?]|(?<![A-Za-z0-9_])[@#]\w|[\w.-]/[\w.-]+#\d|\bGH-\d|\]\(|\]\[|https?://|//"
+    r"|(?<![\w.])www\.|[\w.+-]@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}"
+)
+# An arXiv id such as 2601.00001 or 2601.00001v2; anything else is not linked.
+ARXIV_ID_RE = re.compile(r"\d{4}\.\d{4,5}(v\d+)?")
 
 
 def has_markup(text: object) -> bool:
@@ -274,6 +280,20 @@ def has_markup(text: object) -> bool:
         return True
     # Reason: tabs and line breaks are ordinary whitespace in extracted text, not markup.
     return any(unicodedata.category(ch) in ("Cc", "Cf") and ch not in "\t\n\r" for ch in text)
+
+
+def neutralise_markup(text: object, max_len: int) -> str:
+    """Third-party prose for a Markdown line: a code span only when it holds markup.
+
+    Line breaks become spaces, so the text cannot start a heading, rule or table.
+    Clean text keeps its wording. Empty or non-text input, or text that neutralises
+    to nothing, gives "".
+    """
+    if not text or not isinstance(text, str):
+        return ""
+    if has_markup(text):
+        return neutralise_cell(text, max_len)
+    return re.sub(r"\s*[\r\n]\s*", " ", text).strip()
 
 
 def _clean_table_cell(text: str, max_len: int) -> str:
