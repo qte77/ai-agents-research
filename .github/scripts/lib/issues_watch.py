@@ -24,6 +24,12 @@ WINDOW_DAYS = 8
 TOP_N = 10
 
 # Reason: owner rule, no mail addresses in published text; titles are third-party input.
+# Reason: default-ignorable code points outside Cf render as nothing, so one placed
+# inside an address would split it for the regex while the reader still sees it whole.
+_IGNORABLE = re.compile(
+    "[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u3164\ufe00-\ufe0f\uffa0"
+    "\U000e0100-\U000e01ef]"
+)
 _ADDRESS = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 
@@ -38,11 +44,14 @@ def build_query(repo: str, today: date, window_days: int = WINDOW_DAYS) -> str:
 def clean_title(text: str | None, max_len: int = 100) -> str:
     """Neutralise an upstream title: redact addresses, then wrap it in a code span."""
     if isinstance(text, str):
-        # Reason: drop what clean_description drops before redacting, so a character
-        # placed inside an address cannot hide it from the regex and then vanish.
+        # Reason: fold lookalikes (fullwidth or small @) into ASCII, then drop what
+        # clean_description drops, so nothing placed inside an address hides it from
+        # the regex and then vanishes; surrogates would also break the UTF-8 write.
+        text = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text))
+        text = _IGNORABLE.sub("", text)
         text = "".join(
             ch for ch in text
-            if ch not in "`<>" and unicodedata.category(ch) not in ("Cc", "Cf")
+            if ch not in "`<>" and unicodedata.category(ch) not in ("Cc", "Cf", "Cs")
         )
         text = _ADDRESS.sub("[address removed]", text)
     return clean_description(text, max_len=max_len) or "`(no title)`"

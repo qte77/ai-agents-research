@@ -53,6 +53,21 @@ class CleanTitleTests(unittest.TestCase):
                     self.assertNotIn("example.invalid", out)
                     self.assertNotIn(ADDRESS, out)
 
+    def test_redacts_lookalike_at_signs_and_ignorable_joiners(self):
+        local, domain = ADDRESS.split("@")
+        for mid in ("\uff20", "\ufe6b", "\u034f@", "@\ufe0f", "\u3164@", "@\u115f"):
+            with self.subTest(mid=repr(mid)):
+                out = iw.clean_title(f"mail {local}{mid}{domain} now")
+                self.assertNotIn("example.invalid", out)
+
+    def test_line_breaks_become_spaces(self):
+        self.assertEqual(iw.clean_title("first\nsecond\tthird"), "`first second third`")
+
+    def test_lone_surrogate_is_dropped(self):
+        out = iw.clean_title("bad \ud800 title")
+        out.encode("utf-8")
+        self.assertEqual(out, "`bad title`")
+
     def test_strips_html_controls_and_newlines(self):
         out = iw.clean_title("<img src=x onerror=alert(1)>Bad\u202e title\nsecond line")
         self.assertNotIn("<", out)
