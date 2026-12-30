@@ -5,6 +5,9 @@ Run: python3 -m unittest discover -s tests
 """
 import importlib.util
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -55,6 +58,39 @@ class RenderTests(unittest.TestCase):
     def test_non_dict_extract_gives_heading_only(self):
         out = rre.render([json.dumps({"title": "T", "doi": "", "extracted": "oops"})])
         self.assertEqual(out, "### T\n")
+
+
+class MainExitCodeTests(unittest.TestCase):
+    """main() follows the monitor contract: errors exit 2, never 1."""
+
+    def _run(self, *contents):
+        with tempfile.TemporaryDirectory() as tmp:
+            args = []
+            for i, text in enumerate(contents):
+                path = Path(tmp) / f"in{i}.jsonl"
+                path.write_text(text, encoding="utf-8")
+                args.append(str(path))
+            return subprocess.run(
+                [sys.executable, "-I", str(_SCRIPT), *args],
+                capture_output=True, text=True, timeout=30, check=False,
+            )
+
+    def test_valid_file_exits_0(self):
+        result = self._run(_line() + "\n")
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("### Some Paper", result.stdout)
+
+    def test_bad_json_exits_2(self):
+        result = self._run("{bad\n")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("::error::", result.stdout + result.stderr)
+
+    def test_non_dict_line_exits_2(self):
+        self.assertEqual(self._run("[]\n").returncode, 2)
+
+    def test_wrong_argument_count_exits_2(self):
+        self.assertEqual(self._run().returncode, 2)
+        self.assertEqual(self._run("", "").returncode, 2)
 
 
 if __name__ == "__main__":
