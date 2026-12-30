@@ -30,6 +30,8 @@ from pathlib import Path
 
 # <server>-<year>-W<week>.jsonl  e.g. arxiv-2026-W22.jsonl
 KEY_RE = re.compile(r"(?P<server>.+)-(?P<year>\d{4})-W(?P<week>\d+)\.jsonl$")
+# An arXiv id such as 2601.00001 or 2601.00001v2; anything else is not linked.
+ARXIV_ID_RE = re.compile(r"\d{4}\.\d{4,5}(v\d+)?")
 
 
 def _fatal(message: str) -> None:
@@ -161,7 +163,7 @@ def render_month(month: str, records: list[dict], index_name: str = "rxiv-agenti
             lines += [f"## {bucket}", ""]
         ex = r["extracted"]
         title = r["title"].replace("|", r"\|")
-        if r["doi"]:
+        if r["doi"] and ARXIV_ID_RE.fullmatch(r["doi"]):
             # Linked heading ends in ')', so MD026 (trailing punctuation) is safe.
             lines.append(f"### [{title}](https://arxiv.org/abs/{r['doi']})")
         else:

@@ -45,6 +45,21 @@ class RenderBlankLineTests(unittest.TestCase):
         self.assertIn("### [Some Paper](https://arxiv.org/abs/2601.00001)", out)
 
 
+class DoiLinkTests(unittest.TestCase):
+    """Only an arXiv id becomes a link; anything else renders as a plain heading (N512)."""
+
+    def test_arxiv_id_with_version_is_linked(self):
+        out = build_rxiv_index.render_month("2026-05", [_record({}, doi="2601.00001v2")])
+        self.assertIn("### [Some Paper](https://arxiv.org/abs/2601.00001v2)", out)
+
+    def test_other_values_are_not_linked(self):
+        for doi in ("javascript:alert(1)", "2601.00001)(x", "10.1145/3597503", "../../x", "2601.1"):
+            with self.subTest(doi=doi):
+                out = build_rxiv_index.render_month("2026-05", [_record({}, doi=doi)])
+                self.assertNotIn("arxiv.org/abs", out)
+                self.assertIn("### Some Paper", out)
+
+
 class RecoverFencedExtractTests(unittest.TestCase):
     """Since W26 the extraction model wraps its JSON in ```json fences; the action's
     parser then stores the reply under `_raw` with empty fields. The index recovers it."""

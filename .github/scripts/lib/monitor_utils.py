@@ -10,6 +10,7 @@ import json
 import re
 import sys
 import traceback
+import unicodedata
 import urllib.request
 from collections.abc import Callable
 from datetime import datetime
@@ -236,16 +237,29 @@ def _render_source_section(result: dict) -> list[str]:
     return lines
 
 
-def _clean_table_cell(text: str, max_len: int) -> str:
-    """Sanitize a string for use inside a markdown table cell.
+def neutralise_cell(text: object, max_len: int) -> str:
+    """Neutralise third-party text for a markdown table cell.
 
-    Strips URLs (to avoid MD034 bare-URL noise when truncation breaks links),
-    flattens newlines and pipes, collapses whitespace, and clips length.
+    The result is wrapped in a code span, so GitHub renders no @-mentions,
+    #-references, closing keywords, links or HTML inside it. Backticks are
+    removed so the span cannot be closed early. Empty or non-text input gives "".
     """
-    text = re.sub(r"https?://\S+", "", text)
-    text = text.replace("\n", " ").replace("|", "\\|")
-    text = re.sub(r"\s+", " ", text).strip()
-    return text[:max_len]
+    if not text or not isinstance(text, str):
+        return ""
+    text = text.replace("`", "").replace("|", "/").replace("<", "").replace(">", "")
+    text = re.sub(r"\s+", " ", text)
+    # Reason: control and format characters (e.g. U+202E) can reorder or hide text.
+    text = "".join(ch for ch in text if unicodedata.category(ch) not in ("Cc", "Cf")).strip()
+    if not text:
+        return ""
+    if len(text) > max_len:
+        text = text[: max_len - 1] + "…"
+    return f"`{text}`"
+
+
+def _clean_table_cell(text: str, max_len: int) -> str:
+    """Drop http(s) URLs, then neutralise the rest with :func:`neutralise_cell`."""
+    return neutralise_cell(re.sub(r"https?://\S+", "", text or ""), max_len)
 
 
 def _process_source(
