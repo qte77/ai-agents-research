@@ -1,0 +1,189 @@
+"""Report-only CC surface diff (plan row N526): vendor-side names against the KB, both directions.
+
+Inputs are texts the operator saved: a top-level ``claude --help`` dump, the docs page list
+(``llms.txt``), the commands page in Markdown and the upstream CHANGELOG. Nothing is fetched and
+nothing is edited. Names are compared as exact tokens, so ``--bg-spare`` in the KB does not cover
+``--bg`` and ``/big-bets`` does not cover ``/big``.
+"""
+import re
+
+CLI_REF_PATH = "docs/cc-native/configuration/CC-cli-reference.md"
+TOOLS_PATH = "docs/cc-native/configuration/CC-tools-inventory.md"
+DOCS_INDEX_PATH = "docs/cc-native/CC-first-party-docs-index.md"
+
+_SECTION = re.compile(r"^[A-Z][\w ]*:$")
+_ENTRY = re.compile(r"^  (\S.*)$")
+_FLAG = re.compile(r"(?<![\w-])(--?[A-Za-z0-9][\w-]*)")
+_SPAN = re.compile(r"`([^`\n]+)`")
+_SPAN_FLAG = re.compile(r"(?<![\w-])(--[A-Za-z0-9][\w-]*|-[A-Za-z])(?![\w-])")
+_SPAN_SUBCOMMAND = re.compile(r"^claude\s+([a-z][a-z0-9-]*)(?![\w-])")
+_SPAN_SLASH = re.compile(r"^/([a-z][a-z0-9-]*)(?![\w/.-])")
+_DOCS_URL = re.compile(r"https?://code\.claude\.com/docs/en/([A-Za-z0-9/_.-]+)")
+
+
+def parse_help(text: str) -> tuple[set[str], set[str]]:
+    """Flags and subcommands from a ``claude --help`` dump.
+
+    Only entry lines count: two spaces, then the entry, then two or more spaces before the
+    description. Wrapped description lines are indented further and are skipped, so flags named in
+    prose are never taken for options.
+    """
+    flags: set[str] = set()
+    commands: set[str] = set()
+    section = ""
+    for line in text.splitlines():
+        if _SECTION.match(line.rstrip()):
+            section = line.rstrip()
+            continue
+        match = _ENTRY.match(line)
+        if not match:
+            continue
+        entry = re.split(r"\s{2,}", match.group(1))[0]
+        if section == "Options:":
+            head = re.split(r"\s[<\[]", entry)[0]
+            flags.update(_FLAG.findall(head))
+        elif section == "Commands:":
+            commands.update(name for name in entry.split()[0].split("|") if name and name != "help")
+    return flags, commands
+
+
+def _slugs(text: str) -> set[str]:
+    slugs = set()
+    for raw in _DOCS_URL.findall(text):
+        slug = raw.rstrip("/.")
+        if slug.endswith(".md"):
+            slug = slug[: -len(".md")]
+        if slug:
+            slugs.add(slug)
+    return slugs
+
+
+def parse_page_list(text: str) -> set[str]:
+    """English docs page slugs from ``llms.txt`` (other languages are skipped)."""
+    return _slugs(text)
+
+
+def _slash_names(spans: list[str]) -> set[str]:
+    names = set()
+    for span in spans:
+        match = _SPAN_SLASH.match(span.strip())
+        if match:
+            names.add(match.group(1))
+    return names
+
+
+def parse_slash_commands(text: str) -> set[str]:
+    """Slash command names from the first cell of each table row on the commands page.
+
+    Prose mentions (aliases, typo examples such as ``/adddir``) and paths such as ``/tmp/x`` are
+    skipped, so only the page's own command rows count.
+    """
+    first_cells = [row.split("|")[1] for row in text.splitlines()
+                   if row.lstrip().startswith("|") and row.count("|") >= 2]
+    return _slash_names([span for cell in first_cells for span in _SPAN.findall(cell)])
+
+
+def kb_slash_commands(markdown: str) -> set[str]:
+    """Slash command names from any code span of a KB doc (an alias named in prose counts as covered)."""
+    return _slash_names(_SPAN.findall(markdown))
+
+
+def kb_flags(markdown: str) -> set[str]:
+    """Every flag token inside a code span of a KB doc."""
+    flags = set()
+    for span in _SPAN.findall(markdown):
+        flags.update(_SPAN_FLAG.findall(span))
+    return flags
+
+
+def kb_subcommands(markdown: str) -> set[str]:
+    """Subcommand names from code spans of the form ``claude <name> ...``."""
+    names = set()
+    for span in _SPAN.findall(markdown):
+        match = _SPAN_SUBCOMMAND.match(span.strip())
+        if match:
+            names.add(match.group(1))
+    return names
+
+
+def kb_doc_slugs(markdown: str) -> set[str]:
+    """Docs page slugs linked from a KB doc, without anchors, trailing slashes or ``.md``."""
+    return _slugs(markdown)
+
+
+
+def _key(name: str) -> tuple[str, str]:
+    return name.lstrip("-").casefold(), name
+
+
+def compare(vendor: set[str], kb: set[str]) -> tuple[list[str], list[str]]:
+    """(vendor-only, KB-only), each sorted; exact tokens, so a prefix never counts as covered."""
+    return sorted(vendor - kb, key=_key), sorted(kb - vendor, key=_key)
+
+
+_CHANGELOG_PATTERNS = {
+    "flags": lambda name: rf"(?<![\w-]){re.escape(name)}(?![\w-])",
+    "subcommands": lambda name: rf"\bclaude\s+{re.escape(name)}(?![\w-])",
+    "slash commands": lambda name: rf"(?<![\w/.-])/{re.escape(name)}(?![\w-])",
+}
+
+
+def not_in_changelog(groups: dict[str, set[str]], changelog: str) -> dict[str, list[str]]:
+    """Per kind, the names the changelog never mentions (flags as tokens, ``claude <name>``, ``/<name>``)."""
+    return {
+        kind: sorted((name for name in names
+                      if not re.search(_CHANGELOG_PATTERNS[kind](name), changelog)), key=_key)
+        for kind, names in groups.items()
+    }
+
+
+def _names(items: list[str]) -> str:
+    return ", ".join(f"`{item}`" for item in items) if items else "None."
+
+
+def _pair(lines: list[str], prep: str, vendor: str, kb: str, only_vendor: list[str],
+          only_kb: list[str]) -> None:
+    lines += [f"### {prep} {vendor}, not in {kb} ({len(only_vendor)})", "", _names(only_vendor), "",
+              f"### In {kb}, not {prep.lower()} {vendor} ({len(only_kb)})", "", _names(only_kb), ""]
+
+
+def build_report(*, help_text: str | None, pages_text: str | None, commands_text: str | None,
+                 changelog_text: str | None, cli_ref: str, tools: str, docs_index: str) -> str:
+    """Markdown report; each comparison lists both directions separately (KB-only items are not errors)."""
+    lines = ["# CC surface diff (report only)", "",
+             "Compares saved vendor texts with the KB and changes nothing. Exact names only: a longer "
+             "name in the KB does not cover a shorter one.", ""]
+    groups: dict[str, set[str]] = {}
+    if help_text is not None:
+        flags, commands = parse_help(help_text)
+        groups["flags"], groups["subcommands"] = flags, commands
+        lines += ["## CLI flags", "",
+                  "Compared: top-level `claude --help` only. Flags of subcommands such as `claude mcp` "
+                  "are not in the dump, so the CLI reference is expected to list more.", ""]
+        _pair(lines, "In", "`claude --help`", "the CLI reference", *compare(flags, kb_flags(cli_ref)))
+        lines += ["## Subcommands", ""]
+        _pair(lines, "In", "`claude --help`", "the CLI reference", *compare(commands, kb_subcommands(cli_ref)))
+    else:
+        lines += ["CLI flags and subcommands: not checked (no help dump given).", ""]
+    if pages_text is not None:
+        lines += ["## Docs pages", ""]
+        _pair(lines, "In", "the docs page list", "the docs index",
+              *compare(parse_page_list(pages_text), kb_doc_slugs(docs_index)))
+    else:
+        lines += ["Docs pages: not checked (no page list given).", ""]
+    if commands_text is not None:
+        slash = parse_slash_commands(commands_text)
+        groups["slash commands"] = slash
+        lines += ["## Slash commands", ""]
+        _pair(lines, "On", "the commands page", "the tools inventory", *compare(slash, kb_slash_commands(tools)))
+    else:
+        lines += ["Slash commands: not checked (no commands page given).", ""]
+    if changelog_text is not None and groups:
+        lines += ["## In no changelog entry", "",
+                  "Vendor names the changelog never mentions: flags as exact tokens, subcommands as "
+                  "`claude <name>`, slash commands as `/<name>`. Docs pages are not checked against it.", ""]
+        for kind, missing in not_in_changelog(groups, changelog_text).items():
+            lines += [f"### {kind[0].upper()}{kind[1:]} ({len(missing)})", "", _names(missing), ""]
+    else:
+        lines += ["Changelog: not checked (no changelog given).", ""]
+    return "\n".join(lines).rstrip() + "\n"
