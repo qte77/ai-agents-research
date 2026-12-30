@@ -100,16 +100,32 @@ class NeutraliseCellTests(unittest.TestCase):
 class HasMarkupTests(unittest.TestCase):
     def test_risky_text_is_flagged(self):
         for raw in ("@user", "see #1", "Fixes #12", "<b>x</b>", "x</p>", "(@user)", "a`b", "[x](y)", "[x][1]",
-                    "https://e.example", "//e.example", "bell\x07", "rtl\u202ex"):
+                    "https://e.example", "//e.example", "bell\x07", "rtl\u202ex",
+                    "code at www.evil.example/x", "contact a.b@lab.example.org", "see owner/repo#12",
+                    "GH-12 again", "\u4e2d@user", "caf\u00e9#1"):
             with self.subTest(raw=raw):
                 self.assertTrue(mu.has_markup(raw))
 
     def test_plain_prose_is_not_flagged(self):
         for raw in ("LLM agents (e.g., GPT-4) reach 85% on SWE-bench; see Sec. 3.", "C# and F# code",
                     "a 50/50 split", "user@ host", "[1] cites prior work",
-                    "Pass@1 of 84%", "a > b and c < d", "tab\there\nnext", "", None, 42):
+                    "Pass@1 of 84%", "a > b and c < d", "tab\there\nnext", "Acc@0.5 rises",
+                    "the www-team page", "", None, 42):
             with self.subTest(raw=raw):
                 self.assertFalse(mu.has_markup(raw))
+
+
+class NeutraliseMarkupTests(unittest.TestCase):
+    def test_clean_text_keeps_its_wording_on_one_line(self):
+        self.assertEqual(mu.neutralise_markup("Foo\n\n# Fake H1\r\nend.\n", 50), "Foo # Fake H1 end.")
+
+    def test_risky_text_becomes_a_code_span(self):
+        self.assertEqual(mu.neutralise_markup("cc @someone,\nsee owner/repo#1", 50), "`cc @someone, see owner/repo#1`")
+
+    def test_text_with_nothing_left_is_empty(self):
+        for raw in ("``", "` `", "", None, 3):
+            with self.subTest(raw=raw):
+                self.assertEqual(mu.neutralise_markup(raw, 50), "")
 
 
 class CleanTableCellTests(unittest.TestCase):
