@@ -257,6 +257,25 @@ def neutralise_cell(text: object, max_len: int) -> str:
     return f"`{text}`"
 
 
+# Backticks, HTML tags, @-mentions and #-references (not "Pass@1" or "C#1": GitHub needs a
+# non-word character before them), Markdown links and URLs.
+_MARKUP_RE = re.compile(r"`|<[A-Za-z/!?]|(?<!\w)[@#]\w|\]\(|\]\[|https?://|//")
+
+
+def has_markup(text: object) -> bool:
+    """True when text holds anything :func:`neutralise_cell` would change the meaning of.
+
+    That is markup GitHub would render (mentions, references, links, HTML, code
+    spans) or control and format characters. Plain prose gives False.
+    """
+    if not text or not isinstance(text, str):
+        return False
+    if _MARKUP_RE.search(text):
+        return True
+    # Reason: tabs and line breaks are ordinary whitespace in extracted text, not markup.
+    return any(unicodedata.category(ch) in ("Cc", "Cf") and ch not in "\t\n\r" for ch in text)
+
+
 def _clean_table_cell(text: str, max_len: int) -> str:
     """Drop http(s) URLs, then neutralise the rest with :func:`neutralise_cell`."""
     return neutralise_cell(re.sub(r"https?://\S+", "", text or ""), max_len)

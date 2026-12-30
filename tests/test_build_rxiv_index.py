@@ -60,6 +60,29 @@ class DoiLinkTests(unittest.TestCase):
                 self.assertIn("### Some Paper", out)
 
 
+class RiskyTextTests(unittest.TestCase):
+    """Only paper text that holds markup becomes a code span; clean text is unchanged (N512)."""
+
+    def test_risky_fields_are_neutralised(self):
+        ex = {"summary": "ping @user, Fixes #1", "methods": ["ok", "[a](//e.example)"],
+              "key_findings": ["fine", "<img src=x>"]}
+        out = build_rxiv_index.render_month("2026-05", [_record(ex, title="<b>T</b>")])
+        self.assertIn("### [`bT/b`](https://arxiv.org/abs/2601.00001)", out)
+        self.assertIn("- summary: `ping @user, Fixes #1`", out)
+        self.assertIn("- methods: ok, `[a](//e.example)`", out)
+        self.assertIn("- findings: fine; `img src=x`", out)
+        self.assertNotIn("<img", out)
+        self.assertNotIn("<b>", out)
+
+    def test_clean_fields_are_unchanged(self):
+        ex = {"summary": "Agents reach 85% (e.g., GPT-4).", "methods": ["RL", "C# code"], "key_findings": ["a 50/50 split", "Pass@1 of 84%"]}
+        out = build_rxiv_index.render_month("2026-05", [_record(ex, title="A | B")])
+        self.assertIn("### [A \\| B](https://arxiv.org/abs/2601.00001)", out)
+        self.assertIn("- summary: Agents reach 85% (e.g., GPT-4).", out)
+        self.assertIn("- methods: RL, C# code", out)
+        self.assertIn("- findings: a 50/50 split; Pass@1 of 84%", out)
+
+
 class RecoverFencedExtractTests(unittest.TestCase):
     """Since W26 the extraction model wraps its JSON in ```json fences; the action's
     parser then stores the reply under `_raw` with empty fields. The index recovers it."""

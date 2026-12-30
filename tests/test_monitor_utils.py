@@ -97,6 +97,21 @@ class NeutraliseCellTests(unittest.TestCase):
                 self.assertEqual(mu.neutralise_cell(raw, 20), "")
 
 
+class HasMarkupTests(unittest.TestCase):
+    def test_risky_text_is_flagged(self):
+        for raw in ("@user", "see #1", "Fixes #12", "<b>x</b>", "x</p>", "(@user)", "a`b", "[x](y)", "[x][1]",
+                    "https://e.example", "//e.example", "bell\x07", "rtl\u202ex"):
+            with self.subTest(raw=raw):
+                self.assertTrue(mu.has_markup(raw))
+
+    def test_plain_prose_is_not_flagged(self):
+        for raw in ("LLM agents (e.g., GPT-4) reach 85% on SWE-bench; see Sec. 3.", "C# and F# code",
+                    "a 50/50 split", "user@ host", "[1] cites prior work",
+                    "Pass@1 of 84%", "a > b and c < d", "tab\there\nnext", "", None, 42):
+            with self.subTest(raw=raw):
+                self.assertFalse(mu.has_markup(raw))
+
+
 class CleanTableCellTests(unittest.TestCase):
     def test_drops_urls_and_neutralises_the_rest(self):
         out = mu._clean_table_cell("see https://x.com/y  a|b\nc @u Fixes #2", 60)
