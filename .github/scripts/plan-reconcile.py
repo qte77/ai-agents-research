@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from lib.monitor_utils import fatal, run_main
 from lib.plan_reconcile import assess, extract_refs, remaining_rows, unchecked_open_rows
 
 PLANS_DIR = Path("docs/plans")
@@ -29,7 +30,7 @@ def newest_plan() -> Path:
     """The plan with the highest date-and-sequence filename (YYYY-MM-DD-NNNN-slug.md)."""
     plans = sorted(PLANS_DIR.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9]-*.md"))
     if not plans:
-        sys.exit(f"ERROR: no plans in {PLANS_DIR}")
+        fatal(f"ERROR: no plans in {PLANS_DIR}")
     return plans[-1]
 
 
@@ -58,7 +59,7 @@ def main() -> None:
     plan = args.plan or newest_plan()
     rows = remaining_rows(plan.read_text(encoding="utf-8"))
     if not rows:
-        sys.exit(f"ERROR: no '## Remaining work' table in {plan}")
+        fatal(f"ERROR: no '## Remaining work' table in {plan}")
 
     refs = {ref for row in rows for ref in extract_refs(row.text, args.repo)}
     states = {ref: ref_state(*ref) for ref in sorted(refs)}
@@ -83,4 +84,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run_main(main, "plan-reconcile"))

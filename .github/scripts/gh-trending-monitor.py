@@ -40,7 +40,7 @@ from lib.gh_trending import (
     next_baseline,
     render_report,
 )
-from lib.monitor_utils import fatal, fetch_text
+from lib.monitor_utils import fatal, fetch_text, run_main
 
 API = "https://api.github.com/search/repositories"
 
@@ -133,13 +133,8 @@ def main() -> int:
 
 
 def run() -> int:
-    """Run main(); any unexpected error exits 2, never 1 (which means "new items")."""
-    try:
-        return main()
-    except SystemExit:
-        raise
-    except Exception as exc:  # noqa: BLE001
-        fatal(f"::error::gh-trending-monitor crashed: {type(exc).__name__}: {exc}")
+    """Run main() under the shared exit-code contract (monitor_utils.run_main)."""
+    return run_main(main, "gh-trending-monitor")
 
 
 if __name__ == "__main__":

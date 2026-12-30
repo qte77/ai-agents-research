@@ -25,7 +25,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from lib.monitor_utils import fatal, load_jsonl
+from lib.monitor_utils import fatal, load_jsonl, run_main
 from lib.status_incidents import (
     STATUSPAGE_BASE,
     normalize_incident,
@@ -119,4 +119,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run_main(main, "status-collector"))

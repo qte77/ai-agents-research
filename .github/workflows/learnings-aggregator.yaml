@@ -31,7 +31,18 @@ jobs:
         run: |
           set +e
           python .github/scripts/learnings-aggregator.py
-          echo "changed=$( [ $? -eq 1 ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
+          code=$?
+          set -e
+          # 0 = no change, 1 = files updated, anything else = script error (fail the job).
+          case "$code" in
+            0|1) ;;
+            *) echo "::error::learnings-aggregator exited with code $code"; exit "$code" ;;
+          esac
+          if [ "$code" -eq 1 ] && [ -z "$(git status --porcelain -- docs/learnings/per-repo/ .github/state/learnings-aggregator-state.json)" ]; then
+            echo "::error::learnings-aggregator exited 1 but changed no files"
+            exit 1
+          fi
+          echo "changed=$( [ "$code" -eq 1 ] && echo true || echo false )" >> "$GITHUB_OUTPUT"
 
       - name: Create triage PR
         if: steps.aggregate.outputs.changed == 'true'

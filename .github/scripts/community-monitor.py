@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.community_sources import extract_markdown_entries
-from lib.monitor_utils import fatal, fetch_text, run_monitor
+from lib.monitor_utils import fatal, fetch_text, run_main, run_monitor
 
 SOURCES: list[dict[str, str]] = [
     {
@@ -73,4 +73,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run_main(main, "community-monitor"))

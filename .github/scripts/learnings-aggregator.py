@@ -19,7 +19,7 @@ from pathlib import Path
 
 # Add sibling lib to path for shared utilities
 sys.path.insert(0, str(Path(__file__).parent))
-from lib.monitor_utils import fetch_text  # noqa: E402
+from lib.monitor_utils import fetch_text, run_main  # noqa: E402
 
 # Key = GitHub repo name, value = target filename stem in docs/learnings/per-repo/.
 # Preserves curated filenames for existing files (agents-eval, ralph-template, so101-biolab).
@@ -148,4 +148,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(run_main(main, "learnings-aggregator"))
