@@ -48,7 +48,7 @@ from lib.changelog import (
     render_changelog_report,
     select_new_versions,
 )
-from lib.monitor_utils import fatal, load_state, save_state
+from lib.monitor_utils import fatal, load_state, run_main, save_state
 
 # Key under which this script's feed-id ledger lives in the shared monitor
 # state file (alongside native-sources-monitor.py's per-source keys).
@@ -239,4 +239,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run_main(main, "changelog-compare"))

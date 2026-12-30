@@ -27,7 +27,7 @@ from lib.m365_drift import (
     quote_present,
     render_report,
 )
-from lib.monitor_utils import fetch_text, load_state, save_state
+from lib.monitor_utils import fatal, fetch_text, load_state, run_main, save_state
 
 DEFAULT_STATE_FILE = Path(".github/state/m365-drift-state.json")
 
@@ -64,7 +64,7 @@ def main() -> None:
 
     prev_state = load_state(args.state_file)
     if not prev_state:
-        sys.exit(f"ERROR: No watch-list entries in {args.state_file}")
+        fatal(f"ERROR: No watch-list entries in {args.state_file}")
 
     observations = [observe(url, entry["quote"]) for url, entry in prev_state.items()]
 
@@ -79,4 +79,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run_main(main, "m365-drift-monitor"))

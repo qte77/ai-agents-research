@@ -26,7 +26,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from lib.monitor_utils import fetch_text, run_monitor
+from lib.monitor_utils import fatal, fetch_text, run_main, run_monitor
 from lib.native_sources import (
     collect_pages_since,
     discussion_page,
@@ -219,7 +219,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if not args.native_docs_dir.exists():
-        sys.exit(f"ERROR: Native docs dir does not exist: {args.native_docs_dir}")
+        fatal(f"ERROR: Native docs dir does not exist: {args.native_docs_dir}")
 
     run_monitor(
         sources=SOURCES,
@@ -232,4 +232,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run_main(main, "native-sources-monitor"))

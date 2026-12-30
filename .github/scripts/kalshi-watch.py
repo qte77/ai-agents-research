@@ -50,7 +50,7 @@ from lib.kalshi_watch import (
     render_report,
     select_series,
 )
-from lib.monitor_utils import fatal, fetch_text
+from lib.monitor_utils import fatal, fetch_text, run_main
 
 API = "https://external-api.kalshi.com/trade-api/v2"
 RETRIES = 4
@@ -178,13 +178,8 @@ def main() -> int:
 
 
 def run() -> int:
-    """Run main(); any unexpected error exits 2, never 1 (which means "new items")."""
-    try:
-        return main()
-    except SystemExit:
-        raise
-    except Exception as exc:  # noqa: BLE001
-        fatal(f"::error::kalshi-watch crashed: {type(exc).__name__}: {exc}")
+    """Run main() under the shared exit-code contract (monitor_utils.run_main)."""
+    return run_main(main, "kalshi-watch")
 
 
 if __name__ == "__main__":

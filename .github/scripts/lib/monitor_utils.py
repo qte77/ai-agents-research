@@ -40,6 +40,24 @@ def fatal(message: str, code: int = 2) -> NoReturn:
     sys.exit(code)
 
 
+def run_main(main: Callable[[], int | bool | None], name: str) -> int:
+    """Run a monitor's ``main`` under the exit-code contract: 0 nothing new, 1 new items, 2 error.
+
+    Workflows read 1 as "new content", so an error must never exit 1.
+    ``None`` maps to 0 and a bool to 0 or 1; an int passes through.
+    """
+    try:
+        result = main()
+    except SystemExit as exc:
+        if exc.code is None or isinstance(exc.code, int):
+            raise
+        # Reason: sys.exit("message") exits 1, which would read as "new items".
+        fatal(f"::error::{name}: {exc.code}")
+    except Exception as exc:  # noqa: BLE001
+        fatal(f"::error::{name} crashed: {type(exc).__name__}: {exc}")
+    return 0 if result is None else int(result)
+
+
 def strip_html_noise(html: str) -> str:
     """Remove <script>/<style> blocks from HTML.
 

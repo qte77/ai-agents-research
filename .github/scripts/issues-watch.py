@@ -31,7 +31,7 @@ from lib.issues_watch import (
     run_verdict,
     skipped_repos,
 )
-from lib.monitor_utils import fatal, fetch_text
+from lib.monitor_utils import fatal, fetch_text, run_main
 
 API = "https://api.github.com/search/issues"
 
@@ -73,13 +73,8 @@ def main() -> int:
 
 
 def run() -> int:
-    """Run main(); any unexpected error exits 2."""
-    try:
-        return main()
-    except SystemExit:
-        raise
-    except Exception as exc:  # noqa: BLE001
-        fatal(f"::error::issues-watch crashed: {type(exc).__name__}: {exc}")
+    """Run main() under the shared exit-code contract (monitor_utils.run_main)."""
+    return run_main(main, "issues-watch")
 
 
 if __name__ == "__main__":
