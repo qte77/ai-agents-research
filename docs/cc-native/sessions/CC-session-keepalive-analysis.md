@@ -3,7 +3,7 @@ title: CC Session Keepalive Across Environments
 source: https://code.claude.com/docs/en/remote-control
 purpose: Actionable techniques to keep CC sessions alive on local machines, in containers, and in GitHub Codespaces.
 created: 2026-03-25
-updated: 2026-11-26
+updated: 2026-12-30
 status: research
 ---
 
@@ -116,7 +116,11 @@ gh codespace create --idle-timeout 240m
 
 ## CC-Internal Keepalive (All Environments)
 
-**`/loop` as keepalive:** `/loop 5m echo keepalive` — keeps session active (unverified).
+**`/loop` as keepalive:** `/loop 5m echo keepalive` keeps the session busy. Neither Anthropic nor GitHub documents whether it keeps a Codespace up. Two documented facts make it plausible: terminal output resets the Codespace idle timer ([source][gh-idle-timeout]), and each loop run writes to the terminal (inference, not tested, checked 2026-12-30). To rely on it:
+
+- Use a fixed interval shorter than the idle timeout (default 30 min). A self-paced `/loop` picks its own delay of up to an hour, so it can outlast the timer.
+- Lead with a bare token (`10m`) or trail with `every 10 minutes`: `/loop 10 minutes …` is read as a self-paced prompt. Both points are covered in [CC-loop-cron-analysis.md](../configuration/CC-loop-cron-analysis.md).
+- No loop gets past the 12h codespace lifetime above.
 
 **Remote Control + tmux:** Best combo for long-running interactive sessions. See [CC-remote-control-analysis.md](../ci-remote/CC-remote-control-analysis.md).
 
