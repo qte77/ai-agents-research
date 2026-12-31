@@ -310,20 +310,19 @@ claude
 
 #### Strata
 
-[Strata][strata] runs `Qwen3.8-Flash-Next` locally (NVIDIA/AMD GPU, 12GB+ VRAM, Windows/Linux,
-one-click installer) and documents the exact CC env var for its Anthropic-compatible endpoint
-verbatim in its own README: "Apps that use Anthropic's API: `http://127.0.0.1:8080/v1/messages`
-(Claude Code: `ANTHROPIC_BASE_URL=http://127.0.0.1:8080`)" ([source][strata]).
+[Strata][strata] runs open-weight models locally, among them Qwen, DeepSeek and Meta Muse-Glimmer families, on NVIDIA, AMD and Intel Arc GPUs (Windows, Linux) and on Apple Silicon (macOS); memory needs depend on the model and pack size (README, read 2026-12-31). It serves an Anthropic Messages endpoint (`POST /v1/messages`), and its [technical reference][strata-details] says to set `ANTHROPIC_BASE_URL` to the server root and `ANTHROPIC_MODEL` to a Claude model name Claude Code knows (Strata ignores the name), plus any `ANTHROPIC_AUTH_TOKEN` value (your API key if you set one on the server; read 2026-12-31).
 
 ```bash
 # After the Strata installer starts the engine on 127.0.0.1:8080
 ANTHROPIC_BASE_URL=http://127.0.0.1:8080 \
+ANTHROPIC_AUTH_TOKEN=local \
+ANTHROPIC_MODEL=claude-sonnet-5 \
 claude
 ```
 
 - Also exposes an OpenAI-compatible endpoint at `/v1` for non-Anthropic clients, and `/v1/responses` for Codex CLI and other OpenAI Responses API clients.
-- Ships a separate Model Context Protocol (MCP) server (`tools/strata_mcp.py`, stdlib-only Python) that lets an agent **manage** Strata itself — install, start, stop, check VRAM/logs, recommend a model size for the host's hardware — via `claude mcp add strata -- python3 /path/to/Strata/tools/strata_mcp.py`. This is setup/ops tooling, not an inference-serving MCP tool; the Anthropic-compatible HTTP endpoint above is what Claude Code actually talks to for inference.
-- MIT, 48,365 stars, 5,453 forks (`gh api`, checked 2026-11-26); created 2026-09-24, so a short track record.
+- Ships a separate Model Context Protocol (MCP) server (`terminal/tools/strata_mcp.py`, one Python file that uses only the standard library, Python 3.10+; [setup page][strata-mcp]) that lets an agent **manage** Strata itself — install, start, stop, read logs and the VRAM and RAM in use, check which model sizes fit the PC, benchmark — via `claude mcp add strata -- python3 /path/to/Strata/terminal/tools/strata_mcp.py`. This is setup/ops tooling, not an inference-serving MCP tool; the HTTP endpoint above is what Claude Code talks to for inference.
+- MIT (`LICENSE`), 72,382 stars, 8,120 forks, release v0.2.48 published 2026-12-31, last push 2026-12-31 (`gh api`, read 2026-12-31); created 2026-09-24, so a short track record.
 
 #### LM Studio & Other OpenAI-Compatible Servers
 
@@ -578,7 +577,9 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 - [OpenRouter — Claude Code Integration][openrouter]
 - [Ollama — Claude Code with Anthropic API Compatibility][ollama-claude]
 - [llama.cpp — Anthropic Messages API][llamacpp-anthropic]
-- [Strata — README (local Qwen3.8-Flash-Next engine, Anthropic/OpenAI-compatible endpoints)][strata]
+- [Strata — README (local model engine, Anthropic/OpenAI-compatible endpoints), read 2026-12-31][strata]
+- [Strata — technical reference, `docs/DETAILS.md` (endpoints, Claude Code settings), read 2026-12-31][strata-details]
+- [Strata — MCP server page, `docs/MCP_SERVER.md`, read 2026-12-31][strata-mcp]
 - [LiteLLM — Claude Code with Non-Anthropic Models][litellm]
 - [claude-code-proxy (GitHub)][cc-proxy]
 - [Olla — Multi-Backend Proxy][olla]
@@ -610,6 +611,8 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 [ollama-claude]: https://ollama.com/blog/claude
 [llamacpp-anthropic]: https://huggingface.co/blog/ggml-org/anthropic-messages-api-in-llamacpp
 [strata]: https://github.com/Niko1221/Strata
+[strata-details]: https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md
+[strata-mcp]: https://github.com/Niko1221/Strata/blob/main/docs/MCP_SERVER.md
 [litellm]: https://docs.litellm.ai/docs/tutorials/claude_non_anthropic_models
 [cc-proxy]: https://github.com/fuergaosi233/claude-code-proxy
 [olla]: https://thushan.github.io/olla/integrations/frontend/claude-code/

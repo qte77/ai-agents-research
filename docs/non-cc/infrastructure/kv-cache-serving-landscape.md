@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-12-26
+updated: 2026-12-31
 status: reference
 ---
 
@@ -144,6 +144,12 @@ paper rows in [Which bottleneck each paper removes](#which-bottleneck-each-paper
   [DeepSeek-V2][mla]) — low-rank latent KV, savings beyond GQA at MHA quality; **shipped** in
   DeepSeek models + increasingly in vLLM/SGLang kernels. **CLA** ([2405.12981][cla]) cross-layer
   sharing — research.
+
+### Looped (recurrent-depth) models
+
+These apply one block of layers several times per token, so a small set of weights acts as a deeper model. Plain serving runs the loops one after another and keeps a separate KV cache for each.
+
+- **FastLoop** ([paper][fastloop-paper], 2026-12-27, preprint; Lamarr Institute, Fraunhofer IAIS, University of Bonn, EPFL and Amazon AGI) — training-free inference library for looped models with a CUDA engine and ports to llama.cpp and MLX; [code][fastloop-repo] under Apache-2.0 per its LICENSE file (2★, no releases, `gh api`, read 2026-12-31; not run here). It runs the loops of consecutive tokens in parallel, keeps per-loop caches only for recent tokens and prefills the prompt with one loop. By the authors' proof, the parallel decoder is exact against sequential decoding with the same windowed cache and prefill, in exact arithmetic (in fp16 or bf16 outputs can differ); the two cache changes are approximations. On Dory1.0-4B (four loops, one A100, batch size one) the authors report decoding 2.1-2.3x faster than sequential four-loop decoding with no significant accuracy loss, which they note is not proof of equivalence, and fewer tokens per second than the dense Qwen models they compare with (read 2026-12-31). The shortcuts are model-specific: in their tests both fail on Ouro, and Huginn and Inkling 2 Mini tolerate the cache window but not the one-loop prefill (Inkling 2 Mini was tested in a reference implementation, not the FastLoop engine); for Huginn the window was tested on GSM8K only, and the paper cites RIPE reporting degraded outputs in other settings. The parallel decoder also speeds up Ouro and Huginn. Inkling 2 Mini is listed under [foundation models](../frameworks/agent-frameworks-infrastructure-landscape.md#5-foundation-models-for-agents).
 
 ### Offload & disaggregation
 
@@ -365,6 +371,7 @@ compute side (inferred here). Check it against your own model, precision and har
 | [Execution-State Capsules][capsules] · [FlashRT][flashrt] | Checkpoint/restore, physical-AI/robotics serving |
 | [FreeToken][freetoken] · [paper][freetoken-paper] | Edge MoE serving with agent-state reuse; repo metadata via `gh api` and abstract page, read 2026-12-04 |
 | [Basalt][basalt] · [Strata][strata] | Local MoE inference engine for Blackwell GPUs and the project it forks; README, `LICENSE`, `docs/running.md`, `docs/api.md`, `docs/configuration/sampling.md` and `gh api`, read 2026-12-14 |
+| [FastLoop][fastloop-paper] · [code][fastloop-repo] | Looped-model inference; abstract page, HTML v1, `LICENSE` and `gh api`, read 2026-12-31 |
 | [Transformer][transformer] · [FlashAttention][flashattn] · [FlashAttention-2][flashattn2] · [GPTQ][gptq] · [SmoothQuant][smoothquant] · [Speculative decoding][specdec] · [Medusa][medusa] · [Sarathi-Serve][sarathi] | Bottleneck table (arXiv abstract pages, read 2026-12-16) |
 | [NVIDIA H100][h100] · [Llama 3.1 70B config mirror][llama-config] | Ridge-point and KV sizing inputs (read 2026-12-16) |
 | [Gu et al. audit][gu-audit] · [PromptPeek][promptpeek] · [InputSnatch][inputsnatch] · [Early Bird][earlybird] | Cache-timing attacks and audits |
@@ -456,3 +463,5 @@ compute side (inferred here). Check it against your own model, precision and har
 [freetoken-paper]: https://arxiv.org/abs/2608.16157
 [basalt]: https://github.com/jesdga95/basalt
 [strata]: https://github.com/Niko1221/Strata
+[fastloop-paper]: https://arxiv.org/abs/2612.43564
+[fastloop-repo]: https://github.com/David-Berghaus/fastloop
