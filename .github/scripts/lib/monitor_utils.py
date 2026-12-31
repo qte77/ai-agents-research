@@ -15,8 +15,8 @@ import urllib.request
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlparse
 from typing import NoReturn
+from urllib.parse import urlparse
 
 # Noise words that match too broadly across docs.
 # Changelog verbs (added, fixed, improved, removed, renamed) are included so
@@ -114,23 +114,33 @@ def build_doc_keywords(docs_dir: Path) -> set[str]:
 
 # Reason: first path segments of github.com that are site sections, not repo owners.
 _GITHUB_NON_OWNERS = frozenset({
-    "about", "apps", "collections", "contact", "customer-stories", "enterprise", "events", "explore",
-    "features", "login", "marketplace", "notifications", "orgs", "pricing", "readme", "resources",
-    "search", "security", "settings", "site", "solutions", "sponsors", "topics", "trending", "users",
+    "about", "account", "apps", "codespaces", "collections", "contact", "copilot", "customer-stories",
+    "dashboard", "enterprise", "events", "explore", "features", "issues", "login", "marketplace", "new",
+    "notifications", "orgs", "pricing", "pulls", "readme", "resources", "search", "security", "settings",
+    "site", "solutions", "sponsors", "topics", "trending", "users",
 })
 # Reason: anchored on the host, so docs.github.com, raw.githubusercontent.com and bare
 # "a/b" doc paths never count; the repo segment stops at the first character a repo
-# name can't hold, and trailing dots and ".git" are stripped after the match.
+# name can't hold, and trailing dots and ".git" are stripped after the match. The
+# optional third group is the next path segment (tree, blob, issues, ...).
 _GITHUB_REPO_RE = re.compile(
-    r"(?<![\w.-])(?:www\.)?github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)/([A-Za-z0-9_.-]+)",
+    r"(?<![\w.-])(?:www\.)?github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)/([A-Za-z0-9_.-]+)"
+    r"(?:/([A-Za-z0-9_.-]+))?",
     re.IGNORECASE,
 )
+_REPO_VIEWS = ("tree", "blob")
 
 
-def extract_repo_slugs(text: str) -> set[str]:
-    """Lowercase ``owner/repo`` slugs of every github.com repository URL in ``text``."""
+def extract_repo_slugs(text: str, repo_pages_only: bool = False) -> set[str]:
+    """Lowercase ``owner/repo`` slugs of every github.com repository URL in ``text``.
+
+    With ``repo_pages_only``, a link counts only when it is the repository root or
+    its ``tree``/``blob`` view: citing one issue does not cover the repository.
+    """
     slugs: set[str] = set()
-    for owner, repo in _GITHUB_REPO_RE.findall(text or ""):
+    for owner, repo, view in _GITHUB_REPO_RE.findall(text or ""):
+        if repo_pages_only and view and view.lower() not in _REPO_VIEWS:
+            continue
         repo = repo.rstrip(".")
         if repo.lower().endswith(".git"):
             repo = repo[:-4]
@@ -139,18 +149,23 @@ def extract_repo_slugs(text: str) -> set[str]:
     return slugs
 
 
-def repo_slug(url: str) -> str:
-    """The ``owner/repo`` slug when ``url`` is a repository page, else "".
+def repo_slug(url: object) -> str:
+    """The ``owner/repo`` slug when ``url`` is a repository root URL, else "".
 
-    Repository pages are the root and its ``tree``/``blob`` views. Issue, pull
-    request and discussion pages give "": a new issue in a cited repo is still a
-    new lead.
+    Only the root counts. Issue, pull request and discussion pages, and paths
+    into a repository (a new plugin folder inside a cited monorepo), give "":
+    they are leads of their own. Malformed or non-string input gives "".
     """
-    host = urlparse(url or "").netloc.lower()
-    if host not in ("github.com", "www.github.com"):
+    if not isinstance(url, str):
         return ""
-    parts = [p for p in urlparse(url).path.split("/") if p]
-    if len(parts) < 2 or (len(parts) > 2 and parts[2] not in ("tree", "blob")):
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return ""
+    if parsed.netloc.lower() not in ("github.com", "www.github.com"):
+        return ""
+    parts = [p for p in parsed.path.split("/") if p]
+    if len(parts) != 2:
         return ""
     slugs = extract_repo_slugs(f"github.com/{parts[0]}/{parts[1]}")
     return next(iter(slugs)) if slugs else ""
@@ -159,15 +174,16 @@ def repo_slug(url: str) -> str:
 def build_doc_slugs(docs_dir: Path, exclude: tuple[str, ...] = ("plans",)) -> set[str]:
     """Repository slugs cited in the markdown under ``docs_dir``.
 
-    Top-level folders in ``exclude`` are skipped: plan rows name open leads,
-    which are not covered yet.
+    Only repository pages count (root, ``tree``, ``blob``). Top-level folders in
+    ``exclude`` are skipped: plan rows name open leads, which are not covered yet.
     """
     slugs: set[str] = set()
     for md_file in sorted(docs_dir.rglob("*.md")):
         rel = md_file.relative_to(docs_dir).parts
         if rel and rel[0] in exclude:
             continue
-        slugs.update(extract_repo_slugs(md_file.read_text(encoding="utf-8", errors="replace")))
+        text = md_file.read_text(encoding="utf-8", errors="replace")
+        slugs.update(extract_repo_slugs(text, repo_pages_only=True))
     return slugs
 
 

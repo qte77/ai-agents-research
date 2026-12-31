@@ -222,7 +222,11 @@ def render_report(
     if entry_bars:
         bars = ", ".join(f"`{t}` {n}" for t, n in sorted(entry_bars.items()))
         lines += ["", f"Entry bar this run (fewest stars among a source's tracked repos): {bars}."]
-    if any(COVERED_MARK in line for line in lines):
+    # Reason: decide from the names marked, not the text: a description may contain the mark.
+    marked = any(it["full_name"].lower() in covered for it in ranked) or (
+        baseline_date is not None and any(name.lower() in covered for name, _ in gains[:top_n])
+    )
+    if marked:
         lines += ["", f"{COVERED_MARK} marks a repo already cited in docs/ (plans left out)."]
     if warnings:
         lines += ["", "## Warnings", ""] + [f"- {w}" for w in warnings]

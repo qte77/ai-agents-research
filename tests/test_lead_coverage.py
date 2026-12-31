@@ -54,7 +54,17 @@ class ExtractRepoSlugsTests(unittest.TestCase):
 
 class RepoSlugOfTests(unittest.TestCase):
     def test_url_to_slug(self):
-        self.assertEqual(mu.repo_slug("https://github.com/A/B/tree/main"), "a/b")
+        self.assertEqual(mu.repo_slug("https://github.com/A/B"), "a/b")
+
+    def test_paths_into_a_repo_are_not_the_repo(self):
+        # Reason: a new plugin folder inside a cited monorepo is a lead of its own.
+        self.assertEqual(mu.repo_slug("https://github.com/a/b/tree/main/plugins/new"), "")
+        self.assertEqual(mu.repo_slug("https://github.com/a/b/blob/main/skills/x/SKILL.md"), "")
+
+    def test_malformed_or_non_string_url_gives_empty(self):
+        self.assertEqual(mu.repo_slug("http://[bad"), "")
+        self.assertEqual(mu.repo_slug(5), "")
+        self.assertEqual(mu.repo_slug(None), "")
 
     def test_root_with_slash_or_fragment(self):
         self.assertEqual(mu.repo_slug("https://github.com/a/b/#readme"), "a/b")
@@ -90,6 +100,10 @@ class BuildDocSlugsTests(unittest.TestCase):
         root = self._tree({"plans/p.md": "https://github.com/lead/open", "non-cc/x.md": "https://github.com/a/b"})
         self.assertEqual(mu.build_doc_slugs(root), {"a/b"})
 
+    def test_issue_citation_does_not_cover_the_repo(self):
+        root = self._tree({"x.md": "https://github.com/a/b/issues/3 and https://github.com/c/d/blob/main/R.md"})
+        self.assertEqual(mu.build_doc_slugs(root), {"c/d"})
+
     def test_non_markdown_ignored(self):
         root = self._tree({"x.json": "https://github.com/a/b"})
         self.assertEqual(mu.build_doc_slugs(root), set())
@@ -115,8 +129,18 @@ class ProcessSourceSlugTests(unittest.TestCase):
         self.assertEqual(self._run(entries, {"a/b"}), ["zzqx"])
 
     def test_entry_without_url_uses_word_test(self):
-        entries = [{"name": "zzqx", "url": "", "description": "novel words"}]
+        entries = [{"name": "zzqx", "url": "", "description": "novel words"},
+                   {"name": "qqzx", "description": "novel words"},
+                   {"name": "xqzq", "url": None, "description": "novel words"}]
+        self.assertEqual(self._run(entries, {"a/b"}), ["zzqx", "qqzx", "xqzq"])
+
+    def test_malformed_url_does_not_fail_the_source(self):
+        entries = [{"name": "zzqx", "url": "http://[bad", "description": "novel words"}]
         self.assertEqual(self._run(entries, {"a/b"}), ["zzqx"])
+
+    def test_path_in_cited_repo_is_not_filtered_by_slug(self):
+        entries = [{"name": "sub", "url": "https://github.com/a/b/tree/main/plugins/new", "description": "novel"}]
+        self.assertEqual(self._run(entries, {"a/b"}), ["sub"])
 
 
 class ExactMatchTests(unittest.TestCase):
@@ -149,6 +173,11 @@ class TrendingMarkTests(unittest.TestCase):
     def test_no_covered_set_means_no_mark_and_no_note(self):
         report = gt.render_report(date(2026, 12, 31), [self._item("a/b")], [], {}, None, [])
         self.assertNotIn(gt.COVERED_MARK, report)
+
+    def test_mark_text_in_a_description_adds_no_note(self):
+        item = dict(self._item("a/b"), description="tool (in docs) of x")
+        report = gt.render_report(date(2026, 12, 31), [item], [], {}, None, [], covered=set())
+        self.assertNotIn("already cited in docs/", report)
 
     def test_note_explains_the_mark_when_any_is_marked(self):
         report = gt.render_report(date(2026, 12, 31), [self._item("a/b")], [], {}, None, [], covered={"a/b"})
