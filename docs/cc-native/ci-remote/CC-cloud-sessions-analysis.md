@@ -3,7 +3,7 @@ title: CC Cloud Sessions (Claude Code on the Web) Analysis
 source: https://code.claude.com/docs/en/claude-code-on-the-web
 purpose: Analysis of Claude Code cloud execution for parallel baseline collection, remote task offloading, and CI-like autonomous runs.
 created: 2026-03-07
-updated: 2026-12-29
+updated: 2026-12-31
 status: assess
 ---
 
@@ -146,6 +146,10 @@ Claude Code v2.1.354 or later and is rolling out gradually ([commands][cc-comman
   "Run /big-bets in the cloud? (beta)", says the run takes about an hour, uploads the repository and that
   Claude works on its own and may use connected tools. In a repository with no commits on the current branch
   it warns that Claude won't see the files; after starting it suggests attaching bills and usage data.
+- **Model hint, observed in the CLI, not in the docs** (2026-12-31): the dialog now also says "/big-bets
+  works best on Opus 5.6". Neither the cloud sessions page, the [commands][cc-commands] page nor the
+  GitHub CHANGELOG (newest entry 2.1.358) names a model for `/big-bets` (all read 2026-12-31). A
+  recommendation does not say which model the run itself uses.
 - **Error messages:** the errors page lists messages for a missing auto mode, an ineligible plan, seat or
   account, a run that couldn't start, seems to have stopped or ended without a results link, and the
   self-hosted upload stop; all point back to the cloud sessions page ([errors][cc-errors]).
@@ -157,7 +161,7 @@ Claude Code v2.1.354 or later and is rolling out gradually ([commands][cc-comman
   2026-12-29). Social posts and in-app notices were not checked. Third-party trackers place an earlier
   feature flag in the binary; that is unverified and not used here.
 - **Not documented:** which model the run uses and what it costs (searched the whole docs site and the
-  Opus 5.6 announcement, 2026-12-29).
+  Opus 5.6 announcement, 2026-12-29; cloud sessions and commands pages re-read 2026-12-31).
 
 ### Environment Configuration
 
@@ -271,6 +275,7 @@ ephemeral vs stateful, checkpoint/restore), see
 - [CC Self-Hosted configuration docs][cc-sh-config] (on-demand runners; read 2026-12-29)
 - [CC changelog][cc-changelog] (2.1.354 default models on runners; read 2026-12-29)
 - [CC changelog on the docs site][cc-changelog-docs] (release dates; read 2026-12-29)
+- [CC cloud sessions docs][cc-cloud], [commands][cc-commands] and the [CC changelog][cc-changelog] (no model named for `/big-bets`; read 2026-12-31)
 - [CC What's new digests][cc-whats-new] and the [claude.com changelog][claude-changelog] (titles and summaries; no `/big-bets` entry; read 2026-12-29)
 - [CC Remote Control docs][cc-rc]
 - [CC Hooks docs][cc-hooks]
