@@ -310,11 +310,12 @@ claude
 
 #### Strata
 
-[Strata][strata] runs open-weight models locally, among them Qwen, DeepSeek and Meta Muse-Glimmer families, on NVIDIA, AMD and Intel Arc GPUs (Windows, Linux) and on Apple Silicon (macOS); memory needs depend on the model and pack size (README, read 2026-12-31). It serves an Anthropic Messages endpoint (`POST /v1/messages`), and its [technical reference][strata-details] says to set `ANTHROPIC_BASE_URL` to the server root and `ANTHROPIC_MODEL` to a Claude model name Claude Code knows (Strata ignores the name), plus `ANTHROPIC_AUTH_TOKEN` or your API key if one is set (read 2026-12-31).
+[Strata][strata] runs open-weight models locally, among them Qwen, DeepSeek and Meta Muse-Glimmer families, on NVIDIA, AMD and Intel Arc GPUs (Windows, Linux) and on Apple Silicon (macOS); memory needs depend on the model and pack size (README, read 2026-12-31). It serves an Anthropic Messages endpoint (`POST /v1/messages`), and its [technical reference][strata-details] says to set `ANTHROPIC_BASE_URL` to the server root and `ANTHROPIC_MODEL` to a Claude model name Claude Code knows (Strata ignores the name), plus any `ANTHROPIC_AUTH_TOKEN` value (your API key if you set one on the server; read 2026-12-31).
 
 ```bash
 # After the Strata installer starts the engine on 127.0.0.1:8080
 ANTHROPIC_BASE_URL=http://127.0.0.1:8080 \
+ANTHROPIC_AUTH_TOKEN=local \
 ANTHROPIC_MODEL=claude-sonnet-5 \
 claude
 ```
