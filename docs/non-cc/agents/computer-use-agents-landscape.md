@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-12-29
+updated: 2026-12-31
 status: reference
 ---
 
@@ -247,7 +247,7 @@ unauthorized writes or code execution as an in-scope vulnerability (read 2026-12
 | ------- | --------------------- | ----- |
 | [OpenCUA][opencucode] ([paper][opencua-paper]) | MIT-licensed models (7B, 32B, 72B), the AgentNet dataset and tools; the abstract of the current version (v3, 2025-10-04) reports 45.0% for the 72B model on OSWorld-Verified (v1, 2025-08-12, predates the 72B result) | authors' claim |
 | [Agent S][agent-s] (Simular) | Apache-2.0 framework; README lists Agent S4 (2026-10-20) and claims 21.3% on OSWorld V2 with an open model, quoting 20.6% for Claude Opus 4.8 and 13.0% for GPT-5.5; the README also claims 72.60% on OSWorld for Agent S3 (2025-12-15) as the first above human performance, and a 2026-08-28 entry saying Simular's production agent Sai tops OSWorld 2.0 with an unexplained "(73%)". The leaderboard file lists Sai with Opus 5 at 41.67% binary and 79.38% partial (no official flag), so the 73% matches neither; we could not reconcile it | vendor claim |
-| [UI-TARS-desktop][ui-tars] (ByteDance) | Apache-2.0 desktop app on UI-TARS models; archived (read-only), about 39,600 stars, last push 2026-10-09 (GitHub API, 2026-11-22), so treat as frozen | documented |
+| UI-TARS-desktop (ByteDance) | Apache-2.0 desktop app on UI-TARS models; archived (read-only), about 39,600 stars, last push 2026-10-09 (GitHub API, 2026-11-22). The repo `bytedance/UI-TARS-desktop` no longer resolves (GitHub API 404, 2026-12-31), so treat it as gone | documented |
 | [Qwen-UI-Agent report][qwenui] | Abstract reports 79.5% on OSWorld-Verified and 40.0% partial-progress on OSWorld-v2 (submitted 2026-07-30) | authors' claim |
 | [DeepSeek V4.1-Flash-1214][ds-news] | Released 2026-12-14; DeepSeek says it cuts end-to-end task time with parallel tool calls at comparable output lengths, so the gain is fewer round trips and less waiting, not fewer tokens, and that it improves long-horizon computer use. The [model card][ds-card] lists MIT licence for the weights and 763B parameters; the [API model table][ds-pricing] lists `deepseek-flash` with 1M context and 384K maximum output (one shared cell, so unclear whether it is per model). The [computer-use guide][ds-guide] needs this model or later, and describes DeepSeek's own harness (DSH) and an MCP server through which other clients can connect. Benchmarks are vendor numbers, in images we did not read | vendor claim; documented (licence, table) |
 | [Nod][nod] (n8n) | Scope note: a personal agent that also drives websites in a browser container, listed here because it acts on apps and sites for the user; whether it works from screenshots was not verified. Apache-2.0 personal agent that runs on your machine with a model you choose; it works Gmail, Calendar, Slack, Notion and websites through a server-side sandbox container and a Chromium browser container, and asks before it acts. README status badge: research preview; created 2026-09-25, about 4,200 stars, latest release `nod-v0.10.0` (GitHub API, read 2026-11-27). The README builds on the Pi agent runtime, agent-browser, Composio and MCP, and runs a trust check on each app action and each website step that can change something. It reports 98% of 226 errands finished (3 runs each) and 0 unsafe actions in those 678 runs, in simulated accounts and sites with one model in October 2026. Whether its browser agent works from screenshots or page structure we did not verify | documented (project); vendor claim (benchmarks) |
@@ -440,7 +440,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | [OSWorld site][osworld-site], [Verified workbook][osworld-verified-xlsx], [OSWorld 2.0][osworld2], [2.0 results file][osworld2-json] | Verified announcement and results, 2.0 results |
 | [OpenCUA][opencucode], [paper][opencua-paper] | Open models, 45.0% claim |
 | [Agent S][agent-s] | README claims, dated |
-| [UI-TARS-desktop][ui-tars] | Archived repo |
+| UI-TARS-desktop repo, no longer public (GitHub API 404, 2026-12-31) | Archived repo |
 | [Qwen-UI-Agent][qwenui] | OSWorld-Verified claim |
 | [n8n Nod][nod] | README, LICENSE and release (GitHub API, read 2026-11-27) |
 | [OSWorld-Science][osworld-science], [cua-speedrun][cua-speedrun], [Safe Autonomy][sacua], [VeriCUA][vericua] | 2026 paper leads |
@@ -487,7 +487,6 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 [opencucode]: https://github.com/xlang-ai/OpenCUA
 [opencua-paper]: https://arxiv.org/abs/2508.09123
 [agent-s]: https://github.com/simular-ai/Agent-S
-[ui-tars]: https://github.com/bytedance/UI-TARS-desktop
 [qwenui]: https://arxiv.org/abs/2607.28227
 [noca]: https://github.com/NVIDIA/NOCA
 [noca-docs]: https://docs.nvidia.com/noca/docs/overview
