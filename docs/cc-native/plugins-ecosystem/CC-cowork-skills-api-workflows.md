@@ -3,7 +3,7 @@ title: Cowork, Skills API & CC Web Programmatic Workflows
 source: https://platform.claude.com/docs/en/build-with-claude/skills-guide
 purpose: API-level analysis of Cowork, Skills API, Chrome extension, and CC Web for programmatic workflow creation, GitHub integration, and multi-repo orchestration.
 created: 2026-03-18
-updated: 2026-11-26
+updated: 2026-12-31
 status: research
 ---
 
@@ -137,7 +137,7 @@ plugin-name/
 | Save output | Automatic | Git branches + PRs |
 | Scheduled tasks | GitHub Actions | `anthropics/claude-code-action@v1` with cron |
 | Monitor | Yes | `/tasks`, web UI, mobile app |
-| Teleport to local | Yes | `claude --teleport` or `/teleport` |
+| Teleport to local | Yes | `claude --teleport` (conversation and branch) or `/teleport` (conversation only) |
 
 **GitHub Actions Integration**:
 

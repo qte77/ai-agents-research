@@ -242,7 +242,7 @@ check_links: ## Check links with lychee
 		lychee --config lychee.toml .
 	fi
 
-check_links_changed: ## Check repo-internal links everywhere, and external links in Markdown changed since LINKS_BASE (everywhere if lychee.toml or Makefile changed)
+check_links_changed: ## Check repo-internal links everywhere, and external URLs that Markdown changes since LINKS_BASE add (everywhere if the link-check setup changed)
 	set -e
 	export PATH="$(LOCAL_BIN):$$PATH"
 	# Reason: a renamed or deleted file breaks links in files the diff does not list
@@ -251,15 +251,16 @@ check_links_changed: ## Check repo-internal links everywhere, and external links
 	list=$$(mktemp)
 	trap 'rm -f "$$list"' EXIT
 	# Reason: a changed config or recipe can break the check for files the diff does not list
-	git diff --name-only "$(LINKS_BASE)" HEAD -- lychee.toml Makefile > "$$list"
+	git diff --name-only "$(LINKS_BASE)" HEAD -- lychee.toml Makefile .github/scripts/added-urls.py .github/scripts/lib/added_urls.py > "$$list"
 	if [ -s "$$list" ]; then
 		echo "Link check setup changed, checking every link: $$(tr '\n' ' ' < "$$list")"
 		lychee --config lychee.toml --no-progress .
 		exit 0
 	fi
-	git diff -z --name-only --diff-filter=d "$(LINKS_BASE)" HEAD -- '*.md' > "$$list"
-	echo "Changed Markdown files: $$(tr -cd '\0' < "$$list" | wc -c)"
-	xargs -0 -r lychee --config lychee.toml --no-progress -- < "$$list"
+	# Reason: only URLs the change adds, so a link already on main that CI runners cannot reach fails no unrelated PR (N547)
+	$(PYTHON) .github/scripts/added-urls.py "$(LINKS_BASE)" > "$$list"
+	echo "Added external URLs: $$(wc -l < "$$list")"
+	if [ -s "$$list" ]; then lychee --config lychee.toml --no-progress - < "$$list"; fi
 
 check_links_report: ## Emit a markdown broken-links report (scheduled link-rot monitor)
 	export PATH="$(LOCAL_BIN):$$PATH"
