@@ -188,7 +188,9 @@ Each entry's detail page shows its categories, maker, whether sign-in is require
 
 ### Publishing to the directory
 
-From [Publish to the directory][publish] (read 2026-12-31):
+From [Publish to the directory][publish] (read 2026-12-31). The directory is one of three distribution routes,
+compared in [CC-plugin-packaging-research.md § Organization management, publishing and marketplaces](CC-plugin-packaging-research.md#organization-management-publishing-and-marketplaces);
+this section covers only the directory.
 
 - **Where:** the developer portal at `claude.ai/directory/manage`, **Submit new**, then **Plugin bundle** (a
   plugin folder in a GitHub repository, which must be public before the listing goes live) or **MCP
@@ -197,11 +199,11 @@ From [Publish to the directory][publish] (read 2026-12-31):
 - **Who:** Pro, Max, Ultra, Team and Enterprise plans; Free accounts can't submit. On Team and Enterprise an
   Owner submits; on Enterprise an Owner can also grant the **Directory** permission through a custom role.
 - **Review:** every plugin bundle version gets automated validation and a security scan. Connector
-  submissions are scanned for policy compliance and approved as Community by default, then published by the
-  submitter; Anthropic may escalate a listing to Verified review.
-- **Verified:** there is no application for a listing's Verified label. An organization can separately
-  request Verified status (paid plan and proven domain; a person at Anthropic decides). Label definitions are
-  under [§ Public Connectors Directory](#public-connectors-directory).
+  submissions are scanned for policy compliance, then the submitter publishes the approved listing. The
+  Community default, escalation to Verified review and the label definitions are under
+  [§ Public Connectors Directory](#public-connectors-directory).
+- **Verified organizations:** separate from a listing's label, an organization can request Verified status
+  (paid plan and proven domain; a person at Anthropic decides).
 - **Desktop extensions:** listings are deprecated and the directory no longer accepts local servers packaged
   as MCPB; a local server is distributed through the directory inside a plugin bundle.
 - **Earlier Console submissions:** existing listings stay, but the Console plugin form is no longer
@@ -263,7 +265,7 @@ the page doesn't say how far the code goes beyond one chatbot.
 - [MCP specification][mcp]
 - [Connectors directory][dir], [connector verification][verif], [submission guide][submit]
 - [Publish to the directory][publish] (read 2026-12-31)
-- [Get started with MCP Apps][mcp-apps], [MCP Apps SDK][ext-apps] (read 2026-12-31; the SDK API home page, reached by redirect from the linked URL)
+- [Get started with MCP Apps][mcp-apps], [MCP Apps SDK][ext-apps] (read 2026-12-31; the SDK link opens its API reference home page)
 - Artifacts as apps: [changelog][artifact-app-log], [help article][artifact-app-help]
 - PandaDoc: [directory page][c-pandadoc], [help article][pandadoc-help], [developer guide][pandadoc-dev]
 - [Cowork plugins & enterprise analysis](CC-cowork-plugins-enterprise-analysis.md)
