@@ -2,7 +2,7 @@
 title: Claude Connectors — MCP-Based Integrations
 purpose: Analysis of Claude's connector ecosystem, capabilities, limitations, and platform availability.
 created: 2026-03-19
-updated: 2026-12-29
+updated: 2026-12-31
 status: assess
 ---
 
@@ -31,7 +31,7 @@ CC version requirements: >=2.1.46 (MCP bridge), >=2.1.63 (opt-out env var), 2.1.
 |------|---------|-------------|----------|
 | Remote MCP servers | Cloud | URL | Custom APIs, cloud tools |
 | MCP Apps | Cloud | URL | Interactive UI (charts, maps, forms) |
-| MCP Bundles (MCPB) | Local | Desktop package | Desktop tools with dependencies |
+| MCP Bundles (MCPB) | Local | Desktop package | Desktop tools with dependencies. Directory listings deprecated (read 2026-12-31, [publishing](#publishing-to-the-directory)) |
 | Self-serve local MCP | Local | npm/PyPI (plugins) | Developer tools, CLI integrations |
 
 ## Platform Availability
@@ -186,6 +186,43 @@ Each entry's detail page shows its categories, maker, whether sign-in is require
 - **Business and CRM entries**: monday.com and Zoho CRM are not covered in [CC-business-api-integrations.md](CC-business-api-integrations.md) (its [CRM section](CC-business-api-integrations.md#crm) covers HubSpot and Salesforce); that doc owns the business-API comparison and this table does not repeat it.
 - **Entries in other docs**: Firecrawl's directory connector (Verified, added July 2026, read 2026-11-25) is analysed in [CC-web-scraping-plugins-analysis.md § Hosted Connector Route](CC-web-scraping-plugins-analysis.md#hosted-connector-route-chatgpt-and-claude); Checkatrade's (Verified, added July 2026, sign-in not required, read 2026-11-25) in [evaluation-data-resources-landscape.md](../../sdlc-lcm/evaluation-data-resources-landscape.md#3-datasets). Submission requirements are in [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md#2-authorize-the-agent-on-behalf-of-a-human-delegated-scoped-auditable).
 
+### Publishing to the directory
+
+From [Publish to the directory][publish] (read 2026-12-31):
+
+- **Where:** the developer portal at `claude.ai/directory/manage`, **Submit new**, then **Plugin bundle** (a
+  plugin folder in a GitHub repository, which must be public before the listing goes live) or **MCP
+  connector** (one remote server's URL, no repository needed). A remote MCP server is submitted as a
+  connector even when a bundled plugin already references it.
+- **Who:** Pro, Max, Ultra, Team and Enterprise plans; Free accounts can't submit. On Team and Enterprise an
+  Owner submits; on Enterprise an Owner can also grant the **Directory** permission through a custom role.
+- **Review:** every plugin bundle version gets automated validation and a security scan. Connector
+  submissions are scanned for policy compliance and approved as Community by default, then published by the
+  submitter; Anthropic may escalate a listing to Verified review.
+- **Verified:** there is no application for a listing's Verified label. An organization can separately
+  request Verified status (paid plan and proven domain; a person at Anthropic decides). Label definitions are
+  under [§ Public Connectors Directory](#public-connectors-directory).
+- **Desktop extensions:** listings are deprecated and the directory no longer accepts local servers packaged
+  as MCPB; a local server is distributed through the directory inside a plugin bundle.
+- **Earlier Console submissions:** existing listings stay, but the Console plugin form is no longer
+  supported. Withdraw and resubmit through the portal, or, where there is no Withdraw button, ask Anthropic
+  by e-mail (address on the page) to move it. Until then the portal can refuse the same repository and folder.
+
+### MCP Apps
+
+From [Get started with MCP Apps][mcp-apps] (read 2026-12-31): an MCP App is interactive UI that an MCP server
+renders inside a Claude conversation, built with the [MCP Apps SDK][ext-apps].
+
+- **Build:** register tools and resources with `registerAppTool()` and `registerAppResource()`, and call
+  `App.connect()` without a transport argument so the SDK detects the host.
+- **Sandbox domain:** for Claude, `ui.domain` is the first 32 hex characters of the SHA-256 of the server
+  URL, followed by `.claudemcpcontent.com`.
+- **Requirements:** app tools, entry points and embedded websites need a remote server. In a directory
+  connector, entry points and embedded websites also need a Verified listing. The side panel, app tools,
+  entry points and embedded websites (in custom connectors) aren't available in every organization.
+- **Authoring help in Claude Code:** `/plugin marketplace add modelcontextprotocol/ext-apps`, then
+  `/plugin install mcp-apps@mcp-apps`, installs the MCP Apps skills plugin for building apps.
+
 ## DeepLearning.AI course: MCP: Build Rich-Context AI Apps with Anthropic
 
 DeepLearning.AI's short course *MCP: Build Rich-Context AI Apps with Anthropic* is listed as
@@ -225,6 +262,8 @@ the page doesn't say how far the code goes beyond one chatbot.
 - [CC MCP docs][cc-mcp-docs]
 - [MCP specification][mcp]
 - [Connectors directory][dir], [connector verification][verif], [submission guide][submit]
+- [Publish to the directory][publish] (read 2026-12-31)
+- [Get started with MCP Apps][mcp-apps], [MCP Apps SDK][ext-apps] (read 2026-12-31; the SDK API home page, reached by redirect from the linked URL)
 - Artifacts as apps: [changelog][artifact-app-log], [help article][artifact-app-help]
 - PandaDoc: [directory page][c-pandadoc], [help article][pandadoc-help], [developer guide][pandadoc-dev]
 - [Cowork plugins & enterprise analysis](CC-cowork-plugins-enterprise-analysis.md)
@@ -244,6 +283,9 @@ the page doesn't say how far the code goes beyond one chatbot.
 [dir]: https://claude.com/marketplace/connectors-plugins
 [verif]: https://claude.com/docs/connectors/verification
 [submit]: https://claude.com/docs/connectors/building/submission
+[publish]: https://claude.com/docs/directory/publish
+[mcp-apps]: https://claude.com/docs/connectors/building/mcp-apps/getting-started
+[ext-apps]: https://apps.extensions.modelcontextprotocol.io/api/index.html
 [c-canva]: https://claude.com/marketplace/connectors/canva
 [c-box]: https://claude.com/marketplace/connectors/box
 [c-monday]: https://claude.com/marketplace/connectors/monday
