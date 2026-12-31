@@ -2,7 +2,7 @@
 title: Architecture - ai-agents-research
 purpose: Document hierarchy, conventions, and downstream consumer relationships for the ai-agents-research repository
 created: 2026-03-22
-updated: 2026-12-29
+updated: 2026-12-31
 status: reference
 ---
 
@@ -139,6 +139,8 @@ for a dated event the doc predicts; once it passes, the entry is reported even i
 **`learnings-aggregator`** (Monday 11:00 UTC, also manual) copies the `AGENT_LEARNINGS.md` files of mapped qte77 repos into `docs/learnings/per-repo/` and opens a PR when any of them changes; its state file is `.github/state/learnings-aggregator-state.json`.
 
 **`reassess-ledger-reminder`** (Monday 17:00 UTC, also manual; plan 0023 row N317) is a reminder like `newsletter-reminder` and fetches nothing. `.github/state/reassess-ledger.jsonl` lists claims parked for a later re-check, one JSON object per line. Each entry has an id, a state, a due date, the claim, the doc that carries it and the source to re-read. There are four states: `hold` (a claim left unconfirmed), `follow-up` (waiting on an outside event), `resubmission` (a dropped lead to re-run through its filter) and `representment` (a correction sent upstream, waiting on its answer). `make reassess` (`.github/scripts/reassess-ledger.py`; `--ledger PATH` reads another ledger, `--today YYYY-MM-DD` previews a later date) lists the due entries; the workflow upserts (then auto-closes) a single `reassess-due` issue. Exit codes: 0 means nothing is due, 1 means entries are due, and 2 means the ledger is missing or invalid, which fails the run. Resolve an entry in the PR that re-checks it: remove it, or move its due date and state on.
+
+**Lead ledger** (plan 0024 row N517) is a state file with no workflow yet. `.github/state/lead-ledger.jsonl` holds one JSON object per lead: its id (the lowercase `owner/repo` for a GitHub repository, otherwise the URL as https with a lowercase host and without `www.`, port 80 or 443, fragment, `utm_*` query keys or trailing slash, and a lowercase path for other github.com pages), its kind (`repo`, `paper`, `product`, `page`), its status (`new` or one of the triage outcomes in [CONTRIBUTING.md § Auto-generated content](../CONTRIBUTING.md#auto-generated-content)), the date it was first seen, and its sightings, each with a date, the monitor or triage that saw it, and the star count for a repository. A triage records each lead it works with `.github/scripts/lead-ledger.py` (`--url`, `--kind`, `--by`, `--stars`, `--status`, `--date YYYY-MM-DD`, `--ledger PATH`); a repeat sighting is appended, or replaces the same source's sighting from the same day. The script exits 0 after recording and 2 on an unreadable, invalid or unwritable ledger, bad input or a date after today, leaving the file unchanged (a missing ledger counts as empty); `make test` checks the committed ledger. The monitors do not write to it yet, and the parked-claim ledger above stays separate.
 
 **`decision-index-reminder`** (Monday 18:00 UTC, also manual; plan 0023 row N356) is a reminder like `newsletter-reminder`: it fetches nothing and opens a single `index-check` issue asking for the week's look at the Artificial Analysis Decision Index, or comments on that issue if it is still open. The site's terms of use restrict automated access, so CI never reads the page; the owner does the check, in a browser or with one read of that single page a week from an agent session (owner decision, 2026-12-18). Closing the issue marks it done. Only a few single results go into the docs, with credit, never tables or score lists.
 
