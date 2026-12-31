@@ -48,8 +48,13 @@ jobs:
           EC: ${{ steps.reconcile.outputs.ec }}
         run: |
           set -euo pipefail
-          # A report always starts with "Plan:"; anything else (no plan, no table) is a tooling error.
-          if [ "$EC" != "0" ] && ! grep -q '^Plan:' reconcile.txt; then
+          # 0 = rows agree, 1 = drift report; anything else (2 = error or crash) is a tooling error.
+          case "$EC" in
+            0|1) ;;
+            *) echo "::error::plan-reconcile exited $EC — not filing an issue"; exit 1 ;;
+          esac
+          # A report always starts with "Plan:"; a 0 or 1 without one is a tooling error too.
+          if ! grep -q '^Plan:' reconcile.txt; then
             echo "::error::plan-reconcile failed without a report — not filing an issue"
             exit 1
           fi

@@ -19,9 +19,10 @@ from __future__ import annotations
 
 import json
 import re
-import unicodedata
 from collections.abc import Sequence
 from datetime import date, timedelta
+
+from lib.monitor_utils import neutralise_cell
 
 TOPICS = ["ai-agents", "agentic-ai", "llm", "mcp-server", "claude-code"]
 # Reason: two queries per source; 9 sources = 18 searches, inside the authenticated
@@ -69,22 +70,8 @@ def is_safe_full_name(name: str) -> bool:
 
 
 def clean_description(text: str | None, max_len: int = 100) -> str:
-    """Neutralise a third-party description for a markdown table cell.
-
-    The result is wrapped in a code span, so GitHub renders no @-mentions,
-    #-references, links or HTML inside it.
-    """
-    if not text or not isinstance(text, str):
-        return ""
-    text = text.replace("`", "").replace("|", "/").replace("<", "").replace(">", "")
-    text = re.sub(r"\s+", " ", text)
-    # Reason: control and format characters (e.g. U+202E) can reorder or hide text.
-    text = "".join(ch for ch in text if unicodedata.category(ch) not in ("Cc", "Cf")).strip()
-    if not text:
-        return ""
-    if len(text) > max_len:
-        text = text[: max_len - 1] + "…"
-    return f"`{text}`"
+    """Neutralise a third-party description; see :func:`lib.monitor_utils.neutralise_cell`."""
+    return neutralise_cell(text, max_len)
 
 
 def merge_items(result_lists: list[list[dict]]) -> dict[str, dict]:
