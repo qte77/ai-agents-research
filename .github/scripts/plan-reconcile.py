@@ -11,6 +11,7 @@ Usage:
 Exit codes:
     0 = every row agrees with live state
     1 = at least one row is flagged (or a reference could not be checked)
+    2 = error (no plan, no remaining-work table, or a crash)
 """
 import argparse
 import json
