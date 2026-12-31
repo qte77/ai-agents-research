@@ -186,7 +186,7 @@ Where gstack locks cognitive *modes* and pm-skills delivers domain *frameworks*,
 
 **Repo**: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | **Stars**: 127.7K (`gh api`, read 2026-12-31) | **License**: MIT | **Release**: 0.6.22, 2026-12-30 (read 2026-12-31)
 
-26 SDLC skills (25 lifecycle skills plus the `using-agent-skills` meta-skill), 10 slash commands and 5 agent personas; the README's table lists six reference checklists, and `references/` holds eight files (repo tree and README, read 2026-12-31; the pack had 19 skills, 7 commands and 3 personas on 2026-11-26). Platform-agnostic: the README has setup notes for Claude Code, Cursor, Gemini CLI, Antigravity CLI, Windsurf and OpenCode, among others, and points to the open skills CLI for other agents. Heavily influenced by [Google's engineering practices](https://google.github.io/eng-practices/) and [Software Engineering at Google](https://abseil.io/resources/swe-book).
+26 SDLC skills (25 lifecycle skills plus the `using-agent-skills` meta-skill), 10 slash commands and 5 agent personas; the README's table lists seven reference checklists, and `references/` holds eight files (repo tree and README, read 2026-12-31; this entry previously listed 19 skills, 7 commands and 3 personas). Platform-agnostic: the README has setup notes for Claude Code, Cursor, Gemini CLI, Antigravity CLI, Windsurf and OpenCode, among others, and offers the open skills CLI as the quickest install path for any agent. Heavily influenced by [Google's engineering practices](https://google.github.io/eng-practices/) and [Software Engineering at Google](https://abseil.io/resources/swe-book).
 
 ### SDLC Phase Mapping
 
@@ -211,7 +211,7 @@ DEFINE       -> PLAN  -> BUILD  -> VERIFY -> REVIEW         -> SHIP
 | Build | `test-driven-development` | Red-Green-Refactor, test pyramid (80/15/5), DAMP over DRY, Beyonce Rule |
 | Build | `context-engineering` | Feed agents the right information at the right time: rules files, context packing, MCP integrations |
 | Build | `source-driven-development` | Bases framework choices on official docs, with citations and unverified points marked |
-| Build | `doubt-driven-development` | Has a fresh context challenge each non-trivial decision before it stands |
+| Build | `doubt-driven-development` | Has a reviewer with a fresh context test each non-trivial decision before it is accepted |
 | Build | `frontend-ui-engineering` | Component architecture, design systems, state management, WCAG 2.1 AA accessibility |
 | Build | `api-and-interface-design` | Contract-first design, Hyrum's Law, One-Version Rule, error semantics, boundary validation |
 | Verify | `browser-testing-with-devtools` | Chrome DevTools MCP for live runtime data: DOM, console, network, performance |
@@ -238,7 +238,7 @@ DEFINE       -> PLAN  -> BUILD  -> VERIFY -> REVIEW         -> SHIP
 | `web-performance-auditor` | Web Performance Engineer | Core Web Vitals audit, run through `/webperf` |
 | `accessibility-auditor` | Accessibility Engineer | WCAG 2.2 AA audit ranked by user impact, run through `/a11y` |
 
-Checklists in the README's table: `definition-of-done.md`, `testing-patterns.md`, `security-checklist.md`, `performance-checklist.md`, `accessibility-checklist.md`, `observability-checklist.md`.
+Checklists in the README's table: `definition-of-done.md`, `testing-patterns.md`, `security-checklist.md`, `performance-checklist.md`, `accessibility-checklist.md`, `observability-checklist.md`, `orchestration-patterns.md`.
 
 ### Google Engineering Practices Embedded
 
@@ -252,7 +252,7 @@ Every skill follows: Frontmatter -> Overview -> When to Use -> Process -> **Rati
 
 Where gstack locks cognitive *modes*, pm-skills delivers domain *frameworks*, and superpowers enforces *TDD methodology*, agent-skills embeds **Google senior-engineer culture** (Hyrum's Law, Beyonce Rule, Chesterton's Fence) into anti-rationalization-guarded workflows across the full SDLC. The anti-rationalization tables (per skill) are a unique contribution — they enumerate excuses agents use to skip steps and provide counter-arguments.
 
-A companion repo, [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) (MIT, 3,386 stars, last push 2026-08-24, `gh api` read 2026-12-31), holds six web-quality skills built on Lighthouse and Core Web Vitals: accessibility, best practices, Core Web Vitals, performance, SEO and a combined audit.
+A separate repo by the same author, [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) (MIT, 3,386 stars, last push 2026-08-24, `gh api` read 2026-12-31), holds six web-quality skills built on Lighthouse and Core Web Vitals: accessibility, best practices, Core Web Vitals, performance, SEO and a combined audit.
 
 Cross-ref: [Addy Osmani: Claude Code Agent Teams](https://addyosmani.com/blog/claude-code-agent-teams/) (referenced in [CC-agent-teams-orchestration.md](../cc-native/agents-skills/CC-agent-teams-orchestration.md))
 
