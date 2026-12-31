@@ -397,6 +397,7 @@ Non-LLM foundation models an agent invokes as a *tool* for one narrow capability
 - [TimesFM (Google Research)](https://github.com/google-research/timesfm) — time-series **forecasting** foundation model (v2.5: ~200M params, up to 16k context, point + quantile forecasts; PyTorch + JAX/Flax, Apache-2.0). Not an agent LLM — an agent calls it for numeric forecasting, exposed for programmatic/agent use via Vertex AI Model Garden and BigQuery ML.
 - [Chronos-3 (Amazon)][chronos3-hf] — time-series forecasting foundation model family in five sizes, 25M to 1.5B parameters (the base model is 473M), Apache-2.0; the [model card][chronos3-hf] says it can be steered with a natural-language description of upcoming events, which an LLM (the card's example uses Claude on Amazon Bedrock) turns into statements the model forecasts with. Card-reported skill for the base model against Chronos-2 (probabilistic, % over Seasonal Naive; fev-bench / GIFT-Eval / TIME): 53.1 / 56.5 / 48.1 versus 47.3 / 51.5 / 44.4; point-forecast MASE skill 42.6 / 35.6 / 38.1 versus 35.5 / 30.2 / 33.8 (Amazon's own figures, read 2026-12-22). The card states no release date.
 - [EpICL][epicl-paper] — tabular foundation model that gives a full posterior, so it separates epistemic from aleatoric uncertainty where current tabular models return only a mean. The [arXiv abstract page][epicl-paper] (submitted 2026-12-02, preprint) reports that it beats Kumo Tabular-L on up to 36 of 38 BeyondArena datasets and helps in batch active learning, average-treatment-effect intervals and Bayes-risk estimation (authors' claims). Code and weights are released ([repo][epicl-gh], BSD-3-Clause code; per the README the weights embed NVIDIA's Kumo-Tabular weights under the OpenMDW License 1.1 and carry that licence; read 2026-12-22). An agent would call it for tabular prediction that must say how sure it is.
+- [Memor (Meta and Carnegie Mellon University)][memor-paper] — vision model for spatial tasks. Its memory is a set of latent scene tokens built from RGB images, not an LLM agent's conversation or fact memory. Task decoders read it for 3D reconstruction, 4D tracking, 3D language grounding, robot navigation and novel view synthesis (the [paper][memor-paper], 2026-12-23, preprint; it mentions an agent using Memor as a tool for grounding). The authors report that at 6B parameters it is the most accurate feed-forward reconstruction model offline and online on their benchmarks (their claim, read 2026-12-31). [facebookresearch/memor][memor-repo] ships an alpha release with a Python API and command-line tools, and links weights (not opened); training scripts and benchmarks are listed as planned. Code and weights are under the FAIR Noncommercial Research License per the LICENSE file; the README plans to move the code, not the weights, to MIT in Q1 2027 (276★, last push 2026-12-24, `gh api`, read 2026-12-31). We did not run it.
 - [LuxTTS](https://github.com/ysharma3501/LuxTTS) — text-to-speech **voice-cloning** model (~150× realtime, 48kHz, sub-1GB VRAM; Apache-2.0). Not an agent LLM — an agent calls it for the speech-output half of a voice loop (agent text → TTS → audio); voice/TTS sits at the edge of this corpus's scope, listed for completeness.
 
 ## 7. RAG & Retrieval Infrastructure
@@ -993,6 +994,13 @@ MemSP (§4) addition, read 2026-12-31:
 | [arXiv:2612.43997][memsp-paper] HTML v1 | Authors and affiliations, method, Table 1 F1 figures, test split, judge-accuracy comparison and framework transfer; results are the authors' own |
 | [ahmedehabb/memory-self-play][memsp-code] LICENSE and `gh api` | Licence (LICENSE), stars and releases |
 
+Memor (§6) addition, read 2026-12-31:
+
+| Source | Content |
+|---|---|
+| [arXiv:2612.38632][memor-paper] abstract page and HTML v1 | Title, authors, method, tasks and the reconstruction claim; results are the authors' own |
+| [facebookresearch/memor][memor-repo] README, LICENSE and `gh api` | Affiliations, release contents, roadmap, licence (LICENSE), stars and last push |
+
 funes entry (§4), moved from the CC memory tooling landscape 2026-12-27 (first read 2026-12-25; metadata and integrations re-read 2026-12-27):
 
 | Source | Content |
@@ -1099,6 +1107,8 @@ MemAP entry (§4) — checked 2026-12-26:
 [memorax-w1-paper]: https://arxiv.org/abs/2612.37536
 [memsp-paper]: https://arxiv.org/abs/2612.43997
 [memsp-code]: https://github.com/ahmedehabb/memory-self-play
+[memor-paper]: https://arxiv.org/abs/2612.38632
+[memor-repo]: https://github.com/facebookresearch/memor
 [memorax-gh]: https://github.com/memorax-ai
 [scriptmem]: https://github.com/memorax-ai/ScriptMem
 [memorax-code]: https://github.com/memorax-ai/memorax-code
