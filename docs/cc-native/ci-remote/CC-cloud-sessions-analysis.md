@@ -112,7 +112,7 @@ claude --cloud "Refactor logger to structured output"
 | Direction | Method | Details |
 | --------- | ------ | ------- |
 | Terminal -> Web | `claude --cloud "prompt"` | Creates new cloud session; runs independently |
-| Web -> Terminal | `/teleport`, `/tp` or `claude --teleport` | Fetches branch, loads conversation history into terminal ([details](#teleport-continuing-a-cloud-session-locally)) |
+| Web -> Terminal | `claude --teleport`, or `/teleport` (`/tp`) in a running session | `claude --teleport` fetches the branch and loads the conversation; `/teleport` loads only the conversation ([details](#teleport-continuing-a-cloud-session-locally)) |
 | Plan -> Execute | `claude --permission-mode plan` then `claude --cloud "Execute plan"` | Plan locally (read-only), execute remotely |
 
 **Teleport requirements**: Clean git state, correct repository (not fork), branch pushed to remote, same Claude.ai account ([source][cc-cloud]).
