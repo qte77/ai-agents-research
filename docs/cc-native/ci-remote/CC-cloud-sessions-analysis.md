@@ -124,7 +124,8 @@ The [platforms and integrations page][cc-platforms] compares the surfaces a sess
 From the teleport section of the [cloud sessions page][cc-cloud] (read 2026-12-31):
 
 - **Ways in:** `claude --teleport` opens a session picker and `claude --teleport <session-id>` resumes one
-  session. Inside a CLI session, `/teleport` or `/tp` opens the same picker. On claude.ai/code, the session
+  session. Inside a CLI session, `/teleport` or `/tp` opens the same picker but loads only the conversation;
+  to get the session's branch too, run `claude --teleport`. On claude.ai/code, the session
   menu's **Open in > Terminal (copy command)** copies the command. Typing `/teleport` inside a cloud session
   replies with that session's command. `--resume` reads this machine's local history and doesn't list cloud
   sessions.
@@ -133,7 +134,7 @@ From the teleport section of the [cloud sessions page][cc-cloud] (read 2026-12-3
 - **SSH host aliases:** if Claude Code can't parse the remote into a hostname (such as
   `git@work:owner/repo.git`), it asks you to confirm, and accepts the checkout when owner and repository name
   match the session's.
-- **Branch fetch:** the fetch never prompts. If git or ssh would ask for a password, key passphrase or new-host
+- **Branch fetch (`claude --teleport`):** the fetch never prompts. If git or ssh would ask for a password, key passphrase or new-host
   confirmation, it fails, and the checkout then works only if the local clone already has the branch. For the
   SSH cases, load the key into `ssh-agent` and run `git fetch` once by hand.
 - **`was not checked out`:** stop any commands Claude is still running in your checkout, then run the git
