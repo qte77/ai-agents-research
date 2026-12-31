@@ -4,7 +4,7 @@ source: https://github.com/HelixDB/helix-db
 purpose: Analysis of HelixDB, a Rust graph-vector database positioned for knowledge graphs and AI-agent memory.
 platform_scope: [claude-code, codex, opencode, cursor]
 created: 2026-09-24
-updated: 2026-12-22
+updated: 2026-12-31
 status: assess
 ---
 
@@ -23,7 +23,9 @@ Stars: 6,341 (read 2026-12-03; 6,315 on 2026-11-26) · License: Apache-2.0 · La
 
 ## Helix Foundry
 
-[Helix Foundry][foundry] is a separate Apache-2.0 repo from the same org (created 2026-10-07, 2,801 stars, pushed 2026-12-22, latest release `local-0.1.12` of 2026-12-20; `gh api` read 2026-12-22) built on HelixDB. Per its README (documented): connect databases, SaaS tools and documents, an ontology agent drafts an ontology, you review and make a version current, and the load goes into HelixDB as one graph that keeps where each value came from (a table row or a document quote). An Explorer shows the graph, and an Analyst answers questions with cited sources. Agents can reach the same graph through a Helix MCP server, and in multi-user deployments (hosted, own cloud, on-prem) an agent gets its own key whose grants limit what it can read (documented, README read 2026-12-22; not tested). It runs hosted or locally with Docker Compose; the local install is single-user with no sign-in. The hosted service and the local stack both use HelixDB as the store, so this is a consumer of the graph-vector layer above, not a separate engine.
+[Helix Foundry][foundry] is a separate Apache-2.0 repo from the same org (created 2026-10-07, 2,868 stars, pushed 2026-12-31, latest release `local-0.1.15` of 2026-12-30; `gh api` read 2026-12-31) built on HelixDB. Per its README (documented): connect databases, SaaS tools and documents, an ontology agent drafts an ontology, you review and make a version current, and the load goes into HelixDB as one graph that keeps where each value came from (a table row or a document quote). An Explorer shows the graph, and an Analyst answers questions with cited sources. Agents can reach the same graph through a Helix MCP server, and in multi-user deployments (hosted, own cloud, on-prem) an agent gets its own key whose grants limit what it can read (documented, README read 2026-12-22; not tested). It runs hosted or locally with Docker Compose; the local install is single-user with no sign-in. The hosted service and the local stack both use HelixDB as the store, so this is a consumer of the graph-vector layer above, not a separate engine.
+
+README re-read 2026-12-31 (documented, not tested): it presents itself as "an open-source alternative to Palantir Foundry's ontology" (the vendor's own framing). Connectors cover databases, warehouses, SaaS tools and document stores, and syncs read only what changed: change capture for PostgreSQL and MySQL where the database allows it, incremental reads from the other connectors. On Helix Cloud, setup can be handed to a coding agent: a one-line prompt naming `foundry.new` has the agent add the Helix MCP, sign the user up and build a first ontology with them. Access control (roles, directory sync, grants per connector, table or document set) is Foundry's; the README says the HelixDB database underneath partitions tenants but has no per-user permissions of its own. The local install reports anonymous usage analytics by default, turned off with `FOUNDRY_TELEMETRY=off` or `DO_NOT_TRACK=1`. On Helix Cloud the model is Helix's Claude, or the user's own key on Foundry Pro.
 
 The local Docker Compose stack runs the public HelixDB image as the shared store, alongside MySQL (`local/README.md`, read 2026-12-03). Not confirmed: the README and `local/README.md` do not mention DuckDB, so a "HelixDB plus DuckDB" description is unverified. Foundry is profiled alongside other ontology tools in [semantic-layers-data-catalog-landscape.md](../infrastructure/semantic-layers-data-catalog-landscape.md#agent-native-ontology-tools-2026-mcp-wave).
 
@@ -37,7 +39,7 @@ The local Docker Compose stack runs the public HelixDB image as the shared store
 |---|---|
 | [HelixDB GitHub repo][repo] (README) | Architecture, query model, SDK versions, `helix chef`, Cloud features (checked 2026-11-26) |
 | [helix-db.com][site] | Cloud plans, pricing, WorkOS sign-in, Database MCP, roadmap (checked 2026-11-26) |
-| [Helix Foundry README][foundry] | Ontology agent, connectors, hosted vs local, licence, agent keys (read 2026-12-22) |
+| [Helix Foundry README][foundry] | Ontology agent, connectors, hosted vs local, licence, agent keys (read 2026-12-22); positioning, change-capture syncs, agent setup, access control, telemetry opt-out and model choice (re-read 2026-12-31) |
 | [HelixDB/helix-db][repo] (repo metadata + releases) | Stars, license, language, created/pushed dates, v3.7.0 release date (checked 2026-11-26 via GitHub API) |
 
 [repo]: https://github.com/HelixDB/helix-db

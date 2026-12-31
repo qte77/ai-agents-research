@@ -2,7 +2,7 @@
 title: Landscape — adjacent projects (§3.2)
 purpose: Related CAD and CAE agent tools and how they check geometry; section 3.2, split out on 2026-11-24
 created: 2026-11-24
-updated: 2026-12-29
+updated: 2026-12-31
 status: reference
 source: https://github.com/qte77/agentic-cax-gauge/blob/e8c210460d3bd3d54335815ade05d425d3c834a3/docs/reference/landscape-adjacent.md
 ---
@@ -220,7 +220,7 @@ hand-derived analytic values or an independent FreeCAD build ("83 / 83 cases pas
 read; the README still said "75 of 76", so its own figures drift fast). That validates *its
 kernel*, not whether an agent's design matches intent — and the README says so itself: "These
 checks do not establish complete geometric or workflow equivalence." The agentic-cax-gauge
-`caxgauge check` command takes its exported STL unchanged.
+`caxgauge check` command takes its exported STL unchanged. Re-checked 2026-12-31: 23,821★, latest release v0.79.0 of 2026-12-31 (`gh api`); the README licence line still reads "MIT OR Apache-2.0, at your option", while the GitHub API reports Apache-2.0 only. Its [MCP guide][solidcraftmcp] now also offers `uvx solidcraft mcp`, which runs without an install first. The project's [showcase][solidcraftshowcase] features SELENE, a rover a community member built entirely through the MCP server, "3,323 editable timeline steps that rebuild with no errors" (the project's claim; not tested). The README's downloads badge reads from the project's own endpoint, so its count is not cited here.
 
 **Added 2026-10-23 — the incumbents' AI race ([Molitor, LinkedIn, 2026-10-23][molitor]).** The
 post's thesis, read at source: "Engineering AI is becoming a vendor war", naming Siemens, PTC,
@@ -941,6 +941,8 @@ an expected value still has to come from the brief.
 [steenkencase]: https://engineer-your-idea.com/en/blog/agentic-cad-room-booking-sign/
 [steenkenrun1]: https://engineer-your-idea.com/en/blog/agentic-cad-pi4-housing/
 [solidcraft]: https://github.com/tangency-labs/solidcraft
+[solidcraftmcp]: https://github.com/tangency-labs/solidcraft/blob/main/docs/mcp.md
+[solidcraftshowcase]: https://github.com/tangency-labs/solidcraft/blob/main/docs/showcase.md
 [solidcraftoracle]: https://raw.githubusercontent.com/tangency-labs/solidcraft/769bea6b0b1c0e765b44e3053e421b8b1ef6fa4e/docs/oracle.md
 [molitor]: https://www.linkedin.com/posts/dirk-molitor_engineering-ai-is-becoming-a-vendor-war-activity-7519290174040809475-23Qp
 [molitor2]: https://www.linkedin.com/posts/dirk-molitor_the-race-to-reshape-product-development-is-ugcPost-7526214240760692736-AiIf/
