@@ -196,7 +196,7 @@ Letta's [Studying Swarm Architectures][letta-swarms] (vendor blog, 2026-12-29, r
 | Metaharness | A persistent orchestrator dispatches isolated workers through delegation tools | [DeepSeek Harness SuperAgent prototype][dsh-superagent] (MIT per `gh api`, read 2026-12-31) |
 | Dynamic Workflows | The orchestrator writes code that spawns ephemeral workers | [Letta Code Dynamic Workflows][letta-workflows] (Letta's own harness; [Letta Code repo][letta-code-gh] Apache-2.0 per `gh api`, read 2026-12-31) |
 
-Letta's "Metaharness" is a coordination pattern inside one harness. It is not the meta-harness of Omnigent in the
+Letta's "Metaharness" is a coordination pattern: one persistent orchestrator that starts and manages worker sessions; the implementation tested runs on DeepSeek Harness alone. It is not the meta-harness of Omnigent in the
 comparison table above, which is a layer over several agent frameworks.
 
 The two tasks were speeding up vLLM decoding for DeepSeek-V4.1-Flash (8 B300 GPUs, 6 hours) and FrontierMemory v1.2, Letta's own benchmark, where a swarm has 60 minutes to turn past trajectories into memory files. Orchestrator and workers used the same model. These are Letta's results, not reproduced by us (read 2026-12-31):
@@ -211,7 +211,7 @@ The two tasks were speeding up vLLM decoding for DeepSeek-V4.1-Flash (8 B300 GPU
 | FrontierMemory pass rate, Gemini 4 Neon | 57.8% | 20.0% | 66.7% |
 
 - **Letta's reading:** Message Board won on average, which Letta puts down to workers messaging each other (SwarmChat was the only tested harness that allowed it); Dynamic Workflows gave tighter cost control but depended on how well the orchestrator wrote its workflow code; Metaharness trailed on both tasks.
-- **Caveats (our reading):** one implementation stands for each architecture, so the two cannot be separated; one harness and one benchmark are Letta's own; per its charts, each decoding cell is the mean of the first three eligible runs, and each FrontierMemory cell is one swarm run scored in three evaluation passes of 15 tasks.
+- **Caveats (our reading):** one implementation stands for each architecture, so the two cannot be separated; one harness and one benchmark are Letta's own; per its charts, each decoding cell is the mean of the first three eligible runs, and each FrontierMemory cell is one swarm run scored in three evaluation passes (out of 45 overall).
 - **Claude Code counterpart:** Letta lists Claude Code under Dynamic Workflows as an example; it was not one of the tested harnesses. See [Dynamic Workflows][cc-workflows].
 
 ## CAMEL framework paper
