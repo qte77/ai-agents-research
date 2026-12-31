@@ -3,7 +3,7 @@ title: KB cleaning, leads and owner-gated carry-over
 status: approved
 issue: "#1071"
 created: 2026-12-25
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 Tracking issue: #1071 (kept from plan 0023). Successor to
@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29, N527 on 2026-12-30, N528 on 2026-12-31. Next free ID: N529.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29, N527 on 2026-12-30, N528 and N529 on 2026-12-31. Next free ID: N530.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -124,7 +124,7 @@ Other carried rows have no source-map line.
 | ~~N514~~ | ~~Changelog monitor permissions (from N510): the workflow grants `issues: write`, which the survey found unused; confirm in the workflow and its script, then remove it~~ | owner (tier 3), then agent | Kept (owner 2026-12-30): since #1711 (N525) the monitor creates and updates the `issues-watch` issue, which needs it; struck in #1714 |
 | ~~N515~~ | ~~Shared issue-triage prompts (from N510): fence and cap the issue title and body in the `gha-issue-triage` prompts and add an author gate; the change belongs in that repository~~ | owner (tier 3) | Done: owner chose an issue there (2026-12-30), filed as qte77/gha-issue-triage#164; that repository implements it |
 | ~~N516~~ | ~~Lead coverage by URL (from N510): look up a lead's URL or repository slug in the corpus instead of the 40% word-overlap test, and mark already-covered repositories in the gh-trending and kalshi-watch reports~~ | owner (tier 3), then agent | Shipped (#1721): owner OK 2026-12-31 ("Combined advice", "All of docs/, repo lookup only", "Count releases + wiki"); a repo main-page link is decided by whether the repo is cited under `docs/`, other entries keep the word test and what it hides is listed in a collapsed table; gh-trending marks cited repos; kalshi-watch dropped, its report has no repository links |
-| N517 | Lead ledger (from N510): extend the reassess ledger to record each lead and its trajectory first, signal records later; this feeds N288 | owner (tier 3), then agent | Owner OK on the format; the ledger in the repo |
+| ~~N517~~ | ~~Lead ledger (from N510): a separate `.github/state/lead-ledger.jsonl` records each lead and its trajectory, filled at triage first, signal records later; this feeds N288~~ | owner (tier 3), then agent | Shipped: owner OK 2026-12-31 ("Separate file, triage-fed"); one line per lead (id = lowercase owner/repo or cleaned URL, kind, status, first_seen, seen[] with date, source and stars), `lead-ledger.py` records a sighting, `make test` checks the file; the monitors writing to it is row N529 |
 | ~~N518~~ | ~~Vendor exam study guides, owner fold-in (2026-12-29): Microsoft Learn's credentials overview and the AI, AB and AZ-401 study guides, plus other vendors' study guides~~ | agent | Shipped in #1702: exam study guides with skill weights and agent topics |
 | N519 | Re-score the open-ontologies substrate cells, because the README they were scored from changed (from N490) | agent | #1697 closed |
 | N520 | Claude Platform docs section map, owner (2026-12-29, "Add a row: map sections"): map the sections of the platform docs site in the first-party docs index | agent | Open |
@@ -136,3 +136,4 @@ Other carried rows have no source-map line.
 | ~~N526~~ | ~~CLI surface diff, owner (2026-12-29, "Add a row" and "Add docs-only check to N526"): a report-only `make cc-surface-diff` that compares a saved `claude --help` dump and the docs page list with the CLI reference, the tools inventory and the docs index, and flags items that appear in the docs but in no changelog; built test-first. A weekly workflow run is a separate tier-3 decision~~ | agent | Shipped in #1712: report-only `make cc-surface-diff` over saved `claude --help`, `llms.txt`, commands page and changelog files, both directions apart plus names in no changelog entry, exit 2 on an empty or blocked input; the gaps it lists are leads, not yet filled. Weekly run still a tier-3 decision |
 | ~~N527~~ | ~~Plan-reconcile exit codes, owner (2026-12-30, "Small follow-up PR"): the plan-reconcile workflow filed a crashed run as plan drift, with a green job, when the report header printed before the crash; its step should fail on any code other than 0 or 1, like the N511 workflows~~ | owner (tier 3), then agent | Shipped: owner OK 2026-12-30; the step fails on any other exit code, or on a 0 or 1 without a report, in #1717 |
 | N528 | rxiv eval summary in the triage PR, owner (2026-12-31, "Add row N528"): the weekly rxiv workflow copies the eval's `summary.md`, which is LLM output, into the triage PR body with only its headings adjusted; neutralise or fence it like the extracts (N512) | owner (tier 3), then agent | Open; ship after N516 and N517 |
+| N529 | Lead ledger fed by the monitors (from N517), owner (2026-12-31, "Separate file, triage-fed": adding lines from the monitors comes later): the community, CC-native and gh-trending monitors add a sighting for each lead they report | owner (tier 3), then agent | Open; after a few triage weeks on the ledger |
