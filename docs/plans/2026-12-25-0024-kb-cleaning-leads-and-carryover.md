@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29, N527 on 2026-12-30, N528 and N529 on 2026-12-31. Next free ID: N530.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29, N527 on 2026-12-30, N528 to N532 on 2026-12-31 (N531 and N532 ship in their own PRs). Next free ID: N533.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
