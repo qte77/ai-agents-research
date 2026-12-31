@@ -305,7 +305,7 @@ make help        # list all recipes grouped by section
 ```
 
 Run `make lint` against any PR that touches docs before requesting review. Its link step checks the whole repo;
-CI checks only the external URLs a PR adds to Markdown files (present at the head, absent at the base), which `make check_links_changed LINKS_BASE=origin/main`
+CI checks only the external URLs a PR adds to Markdown files (in the changed files at the head and not at the base; a URL copied from an unchanged file still counts), which `make check_links_changed LINKS_BASE=origin/main`
 does locally for your commits. If a PR changes `lychee.toml`, the `Makefile` or the added-URL script, CI checks every link instead
 (about five minutes). `lychee` reads `lychee.toml`; `markdownlint-cli2` reads `.markdownlint.json`.
 

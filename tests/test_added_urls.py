@@ -68,6 +68,26 @@ class AddedTests(unittest.TestCase):
         self.assertEqual(au.added(["https://a.example.org/\n"], [" https://a.example.org/ "]), [])
 
 
+class ExcludePathTests(unittest.TestCase):
+    def test_paths_matching_a_pattern_are_dropped(self):
+        pats = ["triage/", "docs/archive/", "docs/research/rxiv-agentic-papers.md"]
+        paths = ["docs/archive/old.md", "triage/x.md", "docs/research/rxiv-agentic-papers.md", "docs/a.md"]
+        self.assertEqual(au.drop_excluded(paths, pats), ["docs/a.md"])
+
+    def test_no_patterns_keeps_everything(self):
+        self.assertEqual(au.drop_excluded(["docs/a.md"], []), ["docs/a.md"])
+
+    def test_patterns_are_regexes_searched_anywhere(self):
+        self.assertEqual(au.drop_excluded(["docs/x/notes.md", "docs/y.md"], [r"x/.*\.md$"]), ["docs/y.md"])
+
+    def test_exclude_path_is_read_from_lychee_toml(self):
+        text = 'exclude = ["a"]\nexclude_path = ["triage/", "docs/archive/"]\n'
+        self.assertEqual(au.exclude_paths(text), ["triage/", "docs/archive/"])
+
+    def test_missing_exclude_path_is_empty(self):
+        self.assertEqual(au.exclude_paths(""), [])
+
+
 class CliTests(unittest.TestCase):
     """Runs the CLI in a scratch git repo with a fake lychee on PATH."""
 
@@ -81,7 +101,7 @@ class CliTests(unittest.TestCase):
         fake.write_text(FAKE_LYCHEE)
         fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
         self.env = {**os.environ, "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}"}
-        for cmd in (["init", "-q", "-b", "main"], ["config", "user.email", "t@t"],
+        for cmd in (["init", "-q", "-b", "main"], ["config", "user.email", "tester"],
                     ["config", "user.name", "t"], ["config", "commit.gpgsign", "false"]):
             self.git(*cmd)
         (self.repo / "docs").mkdir()
@@ -136,6 +156,14 @@ class CliTests(unittest.TestCase):
     def test_non_markdown_changes_are_ignored(self):
         self.write("notes.txt", "https://txt.example.org/\n")
         self.commit("txt")
+        r = self.run_cli()
+        self.assertEqual((r.returncode, r.stdout), (0, ""), r.stderr)
+
+    def test_files_under_exclude_path_are_not_checked(self):
+        (self.repo / "lychee.toml").write_text('exclude_path = ["docs/archive/"]\n')
+        (self.repo / "docs" / "archive").mkdir()
+        self.write("docs/archive/old.md", "[r](https://rxiv.example.org/1)\n")
+        self.commit("archive")
         r = self.run_cli()
         self.assertEqual((r.returncode, r.stdout), (0, ""), r.stderr)
 
