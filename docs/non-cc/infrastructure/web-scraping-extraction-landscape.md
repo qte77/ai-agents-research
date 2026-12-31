@@ -254,27 +254,32 @@ or sign-in:
 | Route | Result |
 |---|---|
 | [yt-dlp][yt-dlp] 2026.12.12, subtitles only | Blocked by YouTube's "Sign in to confirm you're not a bot" check |
-| [youtube-transcript-api][yttapi] (latest release) | Blocked: the library reports that YouTube refuses requests from a cloud-provider IP |
+| [youtube-transcript-api][yttapi] 1.2.6 | Blocked: the library's error says YouTube is blocking requests from this IP and names too many requests or a cloud-provider IP as the usual causes |
 | polyfetch `curl_cffi` tier, watch page | Page returned, but the player status is `LOGIN_REQUIRED` with the same bot check, and no caption tracks |
 | polyfetch Patchright tier (headless Chromium), watch page | Same result as the `curl_cffi` tier |
 
 - **Why.** The youtube-transcript-api README says YouTube "has started blocking most IPs that are
   known to belong to cloud providers". It suggests rotating residential proxies and warns that a
   proxy "doesn't guarantee" access; its cookie authentication is "currently not available"
-  ([README][yttapi], read 2026-12-31). yt-dlp's [PO Token Guide][ytdlp-pot] says that requests
-  without a PO token may get HTTP 403 or lead to "your account or IP address being blocked". Its
-  remedies, browser cookies or PO-token provider plugins, mean signing in or getting past the bot
-  check; we did not test them.
-- **polyfetch-scrape does not help here.** Both of its tiers hit the same check. Its embedded-video
-  recipe says to try yt-dlp first and states that it does not get past a login wall
-  ([scripting cookbook][polyfetch-scripting]).
-- **Routes that need no circumvention.** The block above is tied to cloud IPs, so the next route to
-  try is yt-dlp (subtitles only) from a home connection (not yet tested by us). Copying the
-  transcript from the YouTube page by hand also works. Hosted transcript APIs, channel RSS feeds for
-  new uploads and media.ccc.de for conference talks are covered, as researched on 2026-11-22, in the
-  agentic-cax-gauge [video research § Transcripts][cax-transcripts]. The same section explains why
-  the official YouTube Data API is not a route for other people's videos: `captions.download` needs
-  permission to edit the video.
+  ([README][yttapi], read 2026-12-31). yt-dlp's [PO Token Guide][ytdlp-pot] says YouTube requires a
+  PO token from some clients, for some subtitle requests among others, and that without one,
+  requests for those clients' format URLs may get HTTP 403 or result in "your account or IP address
+  being blocked". It recommends PO-token provider plugins. We did not test them, and the guide does
+  not say they clear the sign-in check.
+- **The two polyfetch-scrape tiers we tested did not help.** `curl_cffi` and headless Patchright hit
+  the same check; its headed mode was not tried. Its embedded-video recipe says to try yt-dlp first
+  and states that the recipe does not bypass a login wall ([scripting cookbook][polyfetch-scripting]).
+- **Routes to try next (none tested by us yet).** The youtube-transcript-api README ties such blocks
+  to cloud-provider IPs, so the next route is yt-dlp (subtitles only) from a home connection. Copying
+  the transcript from the YouTube page by hand is another. media.ccc.de serves subtitles for
+  conference talks it hosts, and channel RSS feeds find new uploads without a login; both are covered
+  in the agentic-cax-gauge [video research § Transcripts][cax-transcripts] (researched 2026-11-22).
+  The same section explains why the official YouTube Data API is not a route for other people's
+  videos: `captions.download` needs permission to edit the video.
+- **Third-party services, terms not reviewed.** The same research records that QuickTube's web form
+  returned auto-generated transcripts from this kind of cloud IP on 2026-11-22, and lists hosted
+  transcript APIs (Supadata, SearchAPI.io) that need a key; it read neither service's terms. Each one
+  receives the video URL.
 
 ## Agent Identity and Vendor Handling
 
