@@ -320,7 +320,7 @@ claude
 ```
 
 - Also exposes an OpenAI-compatible endpoint at `/v1` for non-Anthropic clients, and `/v1/responses` for Codex CLI and other OpenAI Responses API clients.
-- Ships a separate Model Context Protocol (MCP) server (`terminal/tools/strata_mcp.py`, [setup page][strata-mcp]) that lets an agent **manage** Strata itself — install, start, stop, read logs, benchmark — via `claude mcp add strata -- python3 /path/to/Strata/terminal/tools/strata_mcp.py`. This is setup/ops tooling, not an inference-serving MCP tool; the HTTP endpoint above is what Claude Code talks to for inference.
+- Ships a separate Model Context Protocol (MCP) server (`terminal/tools/strata_mcp.py`, one Python file that uses only the standard library, Python 3.10+; [setup page][strata-mcp]) that lets an agent **manage** Strata itself — install, start, stop, read logs and the VRAM and RAM in use, check which model sizes fit the PC, benchmark — via `claude mcp add strata -- python3 /path/to/Strata/terminal/tools/strata_mcp.py`. This is setup/ops tooling, not an inference-serving MCP tool; the HTTP endpoint above is what Claude Code talks to for inference.
 - MIT (`LICENSE`), 72,382 stars, 8,120 forks, release v0.2.48 published 2026-12-31, last push 2026-12-31 (`gh api`, read 2026-12-31); created 2026-09-24, so a short track record.
 
 #### LM Studio & Other OpenAI-Compatible Servers
