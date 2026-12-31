@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-26
+updated: 2026-12-31
 status: reference
 ---
 
@@ -268,7 +268,7 @@ Rows are vendor statements, with exceptions marked; none is an independent test 
 | Akamai | Agentic security framework in Bot & Agent Control: six components (identity and human attribution, user authentication, adaptive trust analysis, edge enforcement, monetization, visibility); partners include Visa, Skyfire, Experian, TollBit; availability not stated | Announced | 2026-06-15 | [press release][akamai-fw] |
 | DataDome | AI agent identification with strength levels: high (Web Bot Auth, token verification, trusted IP lists, reverse DNS), medium (network attribution, client fingerprinting), low (server fingerprinting); four categories (crawler, assistant, autonomous agent, agentic browser); an AI Agent Trust Score (calculation not described) | Documented | docs read 2026-11-18 | [DataDome docs][datadome-id] |
 | Kasada | "AI Agent Trust": directory of recognised crawlers, assistants and agents, per-agent policy, edge enforcement; designed to support Web Bot Auth; no GA details | Announced | 2026-01-21 | [Kasada release][kasada-ait] |
-| HUMAN | AgenticTrust within HUMAN Sightline; a newsroom release on cryptographic verification of Amazon Bedrock AgentCore browser traffic | Announced (release datelined 2025-12-03 and posted 2025-12-16, read 2026-12-26 in a Wayback capture made that day, since the live page `www.humansecurity.com/newsroom/human-delivers-cryptographic-verification-amazon-bedrock-agentcore-browser/` returns 403 to our fetch; the AgenticTrust launch on 2025-07-30 and its place "within HUMAN Sightline" come from search listings; the release does not mention Sightline, and the site navigation lists AgenticTrust beside "HUMAN Sightline Cyberfraud Defense", not under it) | 2025-12-03 | [HUMAN newsroom][human-agentcore] |
+| HUMAN | AgenticTrust within HUMAN Sightline; a newsroom release on cryptographic verification of Amazon Bedrock AgentCore browser traffic | Announced (release datelined 2025-12-03 and posted 2025-12-16, read on the live page 2026-12-31; on 2026-12-26 that page returned 403 and a Wayback capture was read instead; the AgenticTrust launch on 2025-07-30 and its place "within HUMAN Sightline" come from search listings; the release does not mention Sightline, and the site navigation lists AgenticTrust beside "HUMAN Sightline Cyberfraud Defense", not under it) | 2025-12-03 | [HUMAN newsroom][human-agentcore] |
 
 Reading across the rows (our synthesis): the documented vendors converge on identity first (signatures, IP lists, directories) and policy second (allow, challenge or block per agent). For a scraping agent the practical question shifts from "can it get through" to "does it identify itself and follow the published rules". A signed identity is an input to a vendor decision, not an entitlement: Cloudflare's own docs say verified status can be revoked.
 
@@ -394,7 +394,7 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [akamai-fw]: https://www.akamai.com/newsroom/press-release/akamai-unveils-agentic-security-framework-to-power-trusted-ai-driven-interactions-and-commerce
 [datadome-id]: https://docs.datadome.co/docs/ai-agent-identification
 [kasada-ait]: https://www.kasada.io/kasada-launches-ai-agent-trust-to-secure-agentic-commerce/
-[human-agentcore]: https://web.archive.org/web/20261226225808/https://www.humansecurity.com/newsroom/human-delivers-cryptographic-verification-amazon-bedrock-agentcore-browser/
+[human-agentcore]: https://www.humansecurity.com/newsroom/human-delivers-cryptographic-verification-amazon-bedrock-agentcore-browser/
 [proxyway]: https://proxyway.com/research/web-scraping-api-report
 [aicc]: https://arxiv.org/abs/2511.16397
 [proskauer-hiq]: https://newmedialaw.proskauer.com/2022/12/08/hiq-and-linkedin-reach-proposed-settlement-in-landmark-scraping-case/
