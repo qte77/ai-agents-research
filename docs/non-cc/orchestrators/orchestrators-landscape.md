@@ -194,7 +194,10 @@ Letta's [Studying Swarm Architectures][letta-swarms] (vendor blog, 2026-12-29, r
 |---|---|---|
 | Message Board | Agents post to shared channels, run with an orchestrator here | [SwarmChat][swarmchat-gh] (MIT per `gh api`, read 2026-12-31) |
 | Metaharness | A persistent orchestrator dispatches isolated workers through delegation tools | [DeepSeek Harness SuperAgent prototype][dsh-superagent] (MIT per `gh api`, read 2026-12-31) |
-| Dynamic Workflows | The orchestrator writes code that spawns ephemeral workers | [Letta Code Dynamic Workflows][letta-workflows] (Letta's own harness) |
+| Dynamic Workflows | The orchestrator writes code that spawns ephemeral workers | [Letta Code Dynamic Workflows][letta-workflows] (Letta's own harness; [Letta Code repo][letta-code-gh] Apache-2.0 per `gh api`, read 2026-12-31) |
+
+Letta's "Metaharness" is a coordination pattern inside one harness. It is not the meta-harness of Omnigent in the
+comparison table above, which is a layer over several agent frameworks.
 
 The two tasks were speeding up vLLM decoding for DeepSeek-V4.1-Flash (8 B300 GPUs, 6 hours) and FrontierMemory v1.2, Letta's own benchmark, where a swarm has 60 minutes to turn past trajectories into memory files. Orchestrator and workers used the same model. These are Letta's results, not reproduced by us (read 2026-12-31):
 
@@ -328,6 +331,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Agent teams docs][cc-teams-doc] | Teammates, mailboxes, limitations, message trust, checked 2026-11-18 |
 | [CAMEL Framework][camel-2612] | Section 5.7 (GAIA), Appendices B and D; authors' own results (read 2026-12-16) |
 | [Studying Swarm Architectures][letta-swarms] | Letta's comparison of three swarm architectures on two tasks; vendor's own results (read 2026-12-31) |
+| [SwarmChat repo][swarmchat-gh] | Message Board implementation in Letta's study; MIT per `gh api` (read 2026-12-31) |
+| [DeepSeek Harness SuperAgent prototype][dsh-superagent] | Metaharness implementation in Letta's study; MIT per `gh api` (read 2026-12-31) |
+| [Dynamic Workflows docs][letta-workflows] · [Letta Code repo][letta-code-gh] | Dynamic Workflows implementation in Letta's study; Apache-2.0 per `gh api` (read 2026-12-31) |
 | [Why Do Multi-Agent LLM Systems Fail?][mast] | MAST: 1600+ traces, 14 modes, 3 categories |
 | [Why Agentic Workflows Fail][taxonomy-2610] | Stage-by-capability failure taxonomy |
 | [When Agents Coordinate][coord-2608] | Coordination networks over 1,902 runs |
@@ -366,6 +372,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [swarmchat-gh]: https://github.com/Pranjal2041/swarmchat
 [dsh-superagent]: https://github.com/deepseek-ai/dsh-superagent-prototype
 [letta-workflows]: https://docs.letta.com/configuration/workflows
+[letta-code-gh]: https://github.com/letta-ai/letta-code
 [mast]: https://arxiv.org/abs/2503.13657
 [camel-2612]: https://arxiv.org/abs/2612.18082
 [camel-owl]: https://github.com/camel-ai/owl
