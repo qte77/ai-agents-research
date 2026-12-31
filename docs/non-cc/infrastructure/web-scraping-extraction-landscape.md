@@ -246,6 +246,36 @@ The tools with stealth or bypass features are already catalogued in their own se
 
 > **Implementation probes.** Catalog-level findings from polyfetch's probes (the Patchright console limitation and the headed-launch observation) are summarised in this catalog; the detailed point-in-time results of the concrete fallback chain (plain `httpx` → `curl_cffi` → Patchright) stay in the consumer repo, [polyfetch-scrape][polyfetch], because they are specific to that codebase.
 
+## Video transcripts (YouTube)
+
+Tested 2026-12-31 from a GitHub Codespace (a cloud IP) on two public videos, with no cookies, proxies
+or sign-in:
+
+| Route | Result |
+|---|---|
+| [yt-dlp][yt-dlp] 2026.12.12, subtitles only | Blocked by YouTube's "Sign in to confirm you're not a bot" check |
+| [youtube-transcript-api][yttapi] (latest release) | Blocked: the library reports that YouTube refuses requests from a cloud-provider IP |
+| polyfetch `curl_cffi` tier, watch page | Page returned, but the player status is `LOGIN_REQUIRED` with the same bot check, and no caption tracks |
+| polyfetch Patchright tier (headless Chromium), watch page | Same result as the `curl_cffi` tier |
+
+- **Why.** The youtube-transcript-api README says YouTube "has started blocking most IPs that are
+  known to belong to cloud providers". It suggests rotating residential proxies and warns that a
+  proxy "doesn't guarantee" access; its cookie authentication is "currently not available"
+  ([README][yttapi], read 2026-12-31). yt-dlp's [PO Token Guide][ytdlp-pot] says that requests
+  without a PO token may get HTTP 403 or lead to "your account or IP address being blocked". Its
+  remedies, browser cookies or PO-token provider plugins, mean signing in or getting past the bot
+  check; we did not test them.
+- **polyfetch-scrape does not help here.** Both of its tiers hit the same check. Its embedded-video
+  recipe says to try yt-dlp first and states that it does not get past a login wall
+  ([scripting cookbook][polyfetch-scripting]).
+- **Routes that need no circumvention.** The block above is tied to cloud IPs, so the next route to
+  try is yt-dlp (subtitles only) from a home connection (not yet tested by us). Copying the
+  transcript from the YouTube page by hand also works. Hosted transcript APIs, channel RSS feeds for
+  new uploads and media.ccc.de for conference talks are covered, as researched on 2026-11-22, in the
+  agentic-cax-gauge [video research § Transcripts][cax-transcripts]. The same section explains why
+  the official YouTube Data API is not a route for other people's videos: `captions.download` needs
+  permission to edit the video.
+
 ## Agent Identity and Vendor Handling
 
 This section describes how the defending side treats automated traffic. It is a landscape, not a how-to for defeating any vendor. For the publisher's own controls see [ai-crawlers-discoverability-landscape.md](ai-crawlers-discoverability-landscape.md#publisher-side-controls-cloudflare); for the identity standards in context see [agent-identity-auth-landscape.md](../../sdlc-lcm/agent-identity-auth-landscape.md).
@@ -369,6 +399,7 @@ Each tool links to its first-party page inline in the tables above. This catalog
 | [polyfetch-scrape USING.md][polyfetch-using] | Usage contract: tiers, error schema, soft block, session scripting, headed launch, SSRF scope, Patchright console caveat |
 | [polyfetch-scrape CHANGELOG.md][polyfetch-changelog] | Version in which each polyfetch feature shipped (0.3.0 to 0.11.0) |
 | [polyfetch-scrape scripting cookbook][polyfetch-scripting] and [API reference][polyfetch-api] | Recipes and exact signatures |
+| [youtube-transcript-api README][yttapi], [yt-dlp PO Token Guide][ytdlp-pot] | Cloud-IP blocking and remedies (read 2026-12-31) |
 | Patchright README (installed 1.64.4 package metadata, 2026-11-15) | Console API disabled; `Runtime.enable` avoided |
 | [RFC 9421][rfc9421] · [Cloudflare Web Bot Auth][cf-wba] · [signed agents blog][cf-signed-blog] · [signed agents docs][cf-signed-docs] | HTTP Message Signatures; Web Bot Auth mechanism; signed agents (2025-08-28; verified merge 2026-07-01) |
 | [Akamai blog][akamai-wba] · [Akamai framework release][akamai-fw] · [DataDome docs][datadome-id] · [Kasada release][kasada-ait] · [HUMAN newsroom][human-agentcore] | Vendor agent-handling table, 2026-11-18 |
@@ -385,6 +416,10 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [polyfetch-scripting]: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scripting.md
 [polyfetch-api]: https://github.com/qte77/polyfetch-scrape/blob/main/docs/api-reference.md
 [polyfetch-190]: https://github.com/qte77/polyfetch-scrape/issues/190
+[yt-dlp]: https://github.com/yt-dlp/yt-dlp
+[yttapi]: https://github.com/jdepoix/youtube-transcript-api
+[ytdlp-pot]: https://github.com/yt-dlp/yt-dlp/wiki/PO-Token-Guide
+[cax-transcripts]: https://github.com/qte77/agentic-cax-gauge/blob/main/docs/reference/landscape-videos.md#transcripts
 [agent-desktop]: https://github.com/vercel-labs/agent-desktop
 [rfc9421]: https://datatracker.ietf.org/doc/html/rfc9421
 [cf-wba]: https://developers.cloudflare.com/bots/concepts/bot/verified-bots/web-bot-auth/
