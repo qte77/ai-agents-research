@@ -1,0 +1,3 @@
+### Fixed
+
+- Monitors: one shared `neutralise_cell` helper now turns third-party text in monitor report tables into a code span, so a crafted title or description can't ping users, reference issues or add links or HTML. The shared report table used to keep mentions and issue references live. The arXiv index and the Extracts section of the weekly arXiv triage PR neutralise a title, summary, method or finding only when it holds such markup (including www. and e-mail autolinks and owner/repo#N references), turn line breaks into spaces, and link a paper only when its id is an arXiv id. The triage PR body used to quote the LLM extracts raw (N512).

@@ -28,8 +28,13 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+from lib.monitor_utils import ARXIV_ID_RE, neutralise_markup  # noqa: E402
+
 # <server>-<year>-W<week>.jsonl  e.g. arxiv-2026-W22.jsonl
 KEY_RE = re.compile(r"(?P<server>.+)-(?P<year>\d{4})-W(?P<week>\d+)\.jsonl$")
+# Cap for a paper text field that has to be neutralised.
+MAX_FIELD_LEN = 1000
 
 
 def _fatal(message: str) -> None:
@@ -132,6 +137,17 @@ def month_key(record: dict) -> str:
         return "unsorted"
 
 
+def _safe(text: str) -> str:
+    """Paper text as is, or as a code span when it holds markup (N512).
+
+    Titles and extracts come from third-party papers via an LLM, so a crafted one
+    could ping users, reference issues or inject HTML into the committed index.
+    Clean text keeps its wording, so the index reads as prose. Line breaks become
+    spaces, and a field with nothing left gives "".
+    """
+    return neutralise_markup(text, MAX_FIELD_LEN)
+
+
 def _collapse_blank_lines(lines: list[str]) -> str:
     # Collapse consecutive blank lines (MD012): a record with empty `extracted`
     # otherwise leaves two blank lines before the next heading. (#274)
@@ -160,20 +176,23 @@ def render_month(month: str, records: list[dict], index_name: str = "rxiv-agenti
             current_bucket = bucket
             lines += [f"## {bucket}", ""]
         ex = r["extracted"]
-        title = r["title"].replace("|", r"\|")
-        if r["doi"]:
+        title = (_safe(r["title"]) or "(no title)").replace("|", r"\|")
+        if r["doi"] and ARXIV_ID_RE.fullmatch(r["doi"]):
             # Linked heading ends in ')', so MD026 (trailing punctuation) is safe.
             lines.append(f"### [{title}](https://arxiv.org/abs/{r['doi']})")
         else:
             # Plain heading: strip trailing punctuation to satisfy MD026.
             lines.append(f"### {title.rstrip('.,;:! ')}")
         lines.append("")
-        if ex.get("summary"):
-            lines.append(f"- summary: {ex['summary']}")
-        if ex.get("methods"):
-            lines.append(f"- methods: {', '.join(ex['methods'])}")
-        if ex.get("key_findings"):
-            lines.append(f"- findings: {'; '.join(ex['key_findings'])}")
+        summary = _safe(ex.get("summary"))
+        methods = [m for m in map(_safe, ex.get("methods") or []) if m]
+        findings = [f for f in map(_safe, ex.get("key_findings") or []) if f]
+        if summary:
+            lines.append(f"- summary: {summary}")
+        if methods:
+            lines.append(f"- methods: {', '.join(methods)}")
+        if findings:
+            lines.append(f"- findings: {'; '.join(findings)}")
         lines.append("")
     return _collapse_blank_lines(lines)
 
