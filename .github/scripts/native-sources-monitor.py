@@ -6,7 +6,7 @@ and GitHub Discussions (feature-request) for new entries not yet covered by
 existing native docs. Pure HTML/RSS/JSON parsing lives in lib/native_sources.py.
 
 Usage:
-    python native-sources-monitor.py --native-docs-dir PATH [--state-file PATH]
+    python native-sources-monitor.py --native-docs-dir PATH [--docs-root PATH] [--state-file PATH]
 
 Exit codes:
     0 = no new uncovered content
@@ -213,6 +213,8 @@ def main() -> None:
     )
     parser.add_argument("--native-docs-dir", required=True, type=Path,
                         help="Path to docs/cc-native/ directory")
+    parser.add_argument("--docs-root", type=Path, default=Path("docs"),
+                        help="Docs tree searched for cited GitHub repositories (plans excluded); default: docs")
     parser.add_argument("--state-file", type=Path,
                         default=Path(".github/state/native-monitor-state.json"),
                         help="Path to state file tracking previously seen entries")
@@ -226,6 +228,7 @@ def main() -> None:
         fetch_fn=fetch_and_extract,
         docs_dir=args.native_docs_dir,
         state_file=args.state_file,
+        slug_docs_dir=args.docs_root,
         report_title="Native Sources Monitor Report",
         script_name="native-sources-monitor.py",
     )

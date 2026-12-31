@@ -9,7 +9,7 @@ issue body and the new counts are appended to the report as a hidden block,
 so the state travels with the issue. Pure logic lives in lib/gh_trending.py.
 
 Usage:
-    GH_TOKEN=... python gh-trending-monitor.py --prev-body PATH --report PATH
+    GH_TOKEN=... python gh-trending-monitor.py --prev-body PATH --report PATH [--docs-dir docs]
 
 Exit codes:
     0 = report written; nothing new this week and no star gains
@@ -40,7 +40,7 @@ from lib.gh_trending import (
     next_baseline,
     render_report,
 )
-from lib.monitor_utils import fatal, fetch_text, run_main
+from lib.monitor_utils import build_doc_slugs, fatal, fetch_text, run_main
 
 API = "https://api.github.com/search/repositories"
 
@@ -67,6 +67,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--prev-body", type=Path, required=True, help="previous issue body (may be empty)")
     parser.add_argument("--report", type=Path, required=True, help="where to write the markdown report")
+    parser.add_argument("--docs-dir", type=Path, default=Path("docs"),
+                        help="docs folder whose cited repos are marked as covered (default: docs)")
     args = parser.parse_args()
 
     token = os.environ.get("GH_TOKEN", "")
@@ -111,8 +113,14 @@ def main() -> int:
     stars = {name: it["stargazers_count"] for name, it in current.items()}
     gains = compute_gains(stars, state["stars"]) if state else []
 
+    covered = build_doc_slugs(args.docs_dir) if args.docs_dir.is_dir() else set()
+    if not covered:
+        msg = f"no repo links found under {args.docs_dir}, so no repo is marked as covered"
+        print(f"::warning::{msg}")
+        warnings.append(msg)
     report = render_report(
-        today, new_items, gains, current, state["date"] if state else None, warnings, entry_bars=bars
+        today, new_items, gains, current, state["date"] if state else None, warnings, entry_bars=bars,
+        covered=covered,
     )
     budget = min(STATE_MAX_CHARS, ISSUE_BODY_LIMIT - len(report) - 1024)
     base_date, base_stars = next_baseline(today, state, stars)

@@ -144,8 +144,12 @@ def compute_gains(current: dict[str, int], previous: dict[str, int]) -> list[tup
     return sorted([g for g in gains if g[1] > 0], key=lambda g: (-g[1], g[0]))
 
 
-def _link(name: str) -> str:
-    return f"[{name}](https://github.com/{name})"
+COVERED_MARK = "(in docs)"
+
+
+def _link(name: str, covered: set[str] | frozenset[str] = frozenset()) -> str:
+    link = f"[{name}](https://github.com/{name})"
+    return f"{link} {COVERED_MARK}" if name.lower() in covered else link
 
 
 def _cap_note(top_n: int, total: int) -> list[str]:
@@ -164,8 +168,14 @@ def render_report(
     warnings: list[str],
     top_n: int = TOP_N,
     entry_bars: dict[str, int] | None = None,
+    covered: set[str] | None = None,
 ) -> str:
-    """Render the weekly markdown report (without the state block)."""
+    """Render the weekly markdown report (without the state block).
+
+    ``covered`` holds lowercase ``owner/repo`` slugs already cited in docs/; their
+    rows get :data:`COVERED_MARK`. Marking only: nothing is dropped.
+    """
+    covered = covered or set()
     lines = [
         (
             f"Weekly scan of GitHub repository search, run {today.isoformat()}. "
@@ -181,7 +191,7 @@ def render_report(
     ranked = sorted(new_items, key=lambda it: (-it["stargazers_count"], it["full_name"]))[:top_n]
     for it in ranked:
         lines.append(
-            f"| {_link(it['full_name'])} | {it['stargazers_count']} | "
+            f"| {_link(it['full_name'], covered)} | {it['stargazers_count']} | "
             f"{clean_description(it.get('language'), 20)} | {clean_description(it.get('description'))} |"
         )
     if not ranked:
@@ -203,7 +213,7 @@ def render_report(
         for name, gain in gains[:top_n]:
             it = current.get(name, {})
             lines.append(
-                f"| {_link(name)} | +{gain} | {it.get('stargazers_count', '')} | "
+                f"| {_link(name, covered)} | +{gain} | {it.get('stargazers_count', '')} | "
                 f"{str(it.get('created_at', ''))[:10]} | {clean_description(it.get('description'))} |"
             )
         if not gains:
@@ -212,6 +222,12 @@ def render_report(
     if entry_bars:
         bars = ", ".join(f"`{t}` {n}" for t, n in sorted(entry_bars.items()))
         lines += ["", f"Entry bar this run (fewest stars among a source's tracked repos): {bars}."]
+    # Reason: decide from the names marked, not the text: a description may contain the mark.
+    marked = any(it["full_name"].lower() in covered for it in ranked) or (
+        baseline_date is not None and any(name.lower() in covered for name, _ in gains[:top_n])
+    )
+    if marked:
+        lines += ["", f"{COVERED_MARK} marks a repo already cited in docs/ (plans left out)."]
     if warnings:
         lines += ["", "## Warnings", ""] + [f"- {w}" for w in warnings]
     return "\n".join(lines) + "\n"
