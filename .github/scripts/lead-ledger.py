@@ -11,9 +11,13 @@ Usage:
 
 Exit codes:
     0 = sighting recorded; the lead's id is printed
-    2 = ledger unreadable or invalid, or bad input; the file is left unchanged
+    2 = ledger unreadable, invalid or not writable, or bad input (a date after today included);
+        the file is left unchanged
+
+A missing ledger file counts as empty and is created.
 """
 import argparse
+import os
 import sys
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -47,13 +51,24 @@ def main() -> int:
         for err in errors:
             print(f"  {err}", file=sys.stderr)
         return 2
+    today = datetime.now(UTC).date()
+    if args.date and args.date > today:
+        print(f"ERROR: --date {args.date} is after today ({today})", file=sys.stderr)
+        return 2
     try:
-        entries = record(entries, args.url, args.kind, args.by, args.date or datetime.now(UTC).date(),
+        entries = record(entries, args.url, args.kind, args.by.strip(), args.date or today,
                          stars=args.stars, status=args.status)
     except ValueError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
-    args.ledger.write_text(dump_ledger(entries), encoding="utf-8")
+    tmp = args.ledger.with_name(args.ledger.name + ".tmp")
+    try:
+        tmp.write_text(dump_ledger(entries), encoding="utf-8")
+        os.replace(tmp, args.ledger)  # Reason: a failed write must not leave a half-written ledger.
+    except OSError as e:
+        tmp.unlink(missing_ok=True)
+        print(f"ERROR: cannot write {args.ledger}: {e}", file=sys.stderr)
+        return 2
     print(lead_id(args.url))
     return 0
 

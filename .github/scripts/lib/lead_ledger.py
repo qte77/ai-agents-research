@@ -3,7 +3,8 @@
 The ledger is a JSONL file, one object per line, with exactly these fields:
 
 - ``id``: for a GitHub repository, its lowercase ``owner/repo``; for anything else, the cleaned
-  URL from :func:`lead_id` (https, host without ``www.``, no fragment, ``utm_*`` query keys or trailing slash)
+  URL from :func:`lead_id` (https, lowercase host without ``www.``, no port 80 or 443, no fragment,
+  ``utm_*`` query keys or trailing slash; other github.com pages also get a lowercase path)
 - ``kind``: one of KINDS; ``repo`` exactly when the id is an ``owner/repo`` slug
 - ``status``: one of STATUSES
 - ``first_seen``: YYYY-MM-DD, the date of the first sighting
@@ -22,7 +23,7 @@ import copy
 import json
 import re
 from datetime import date
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 
 from lib.monitor_utils import repo_slug
 from lib.reassess_ledger import CONTROL_RE
@@ -36,22 +37,40 @@ DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 def lead_id(url: object) -> str:
     """The ledger id for a URL: a repository root gives ``owner/repo``, any other web URL its
-    cleaned form. Non-web, scheme-less, malformed or non-string input gives ""."""
+    cleaned form. Non-web, scheme-less, malformed or non-string input gives "", and so does a
+    URL whose cleaned form would clean to something else again (``www.www.``, a port on a
+    repository root)."""
     if not isinstance(url, str):
         return ""
-    slug = repo_slug(url.strip())
+    cleaned = _clean(url.strip())
+    # Reason: ids are permanent keys, so an id must give itself back when cleaned again.
+    again = cleaned if "://" in cleaned else f"https://github.com/{cleaned}"
+    return cleaned if cleaned and _clean(again) == cleaned else ""
+
+
+def _clean(url: str) -> str:
+    if "\\" in url:
+        return ""  # Reason: browsers read "\\" as "/", urllib does not, so the host is ambiguous.
+    slug = repo_slug(url)
     if slug:
         return slug
     try:
-        parsed = urlparse(url.strip())
+        parsed = urlsplit(url)
         host = parsed.hostname
+        port = parsed.port
     except ValueError:
         return ""
     if parsed.scheme.lower() not in ("http", "https") or not host:
         return ""
+    host = host.removeprefix("www.")
+    path = parsed.path.rstrip("/")
+    if host == "github.com":
+        path = path.lower()
+    if port not in (None, 80, 443):
+        host = f"{host}:{port}"
     # Reason: a query can name the page (watch?v=, item?id=), so keep it; drop only utm_* trackers.
     query = "&".join(p for p in parsed.query.split("&") if p and not p.lower().startswith("utm_"))
-    return f"https://{host.removeprefix('www.')}{parsed.path.rstrip('/')}" + (f"?{query}" if query else "")
+    return f"https://{host}{path}" + (f"?{query}" if query else "")
 
 
 def _is_slug(value: str) -> bool:
@@ -94,9 +113,9 @@ def _sighting_error(n: int, s: object, kind: str) -> str | None:
     extra = sorted(set(s) - set(SIGHTING_FIELDS))
     missing = [f for f in SIGHTING_FIELDS if f not in s]
     if extra or missing:
-        return f"seen {n}: unknown field '{extra[0]}'" if extra else f"seen {n}: missing field '{missing[0]}'"
+        return f"seen {n}: unknown field {extra[0]!r}" if extra else f"seen {n}: missing field '{missing[0]}'"
     if not _valid_date(s["date"]):
-        return f"seen {n}: bad date '{s['date']}'"
+        return f"seen {n}: bad date {s['date']!r}"
     problem = _text_error("by", s["by"])
     if problem:
         return f"seen {n}: {problem}"
@@ -113,7 +132,7 @@ def _entry_error(obj: dict) -> str | None:
     """The first problem with an entry, or None if it is valid."""
     extra = sorted(set(obj) - set(FIELDS))
     if extra:
-        return f"unknown field '{extra[0]}'"
+        return f"unknown field {extra[0]!r}"
     for f in FIELDS:
         if f not in obj:
             return f"missing field '{f}'"
@@ -126,7 +145,7 @@ def _entry_error(obj: dict) -> str | None:
     if obj["status"] not in STATUSES:
         return f"unknown status '{obj['status']}'"
     if not _valid_date(obj["first_seen"]):
-        return f"bad date '{obj['first_seen']}' in first_seen"
+        return f"bad date {obj['first_seen']!r} in first_seen"
     problem = _id_error(obj["id"], obj["kind"])
     if problem:
         return problem

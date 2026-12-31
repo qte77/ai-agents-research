@@ -48,8 +48,19 @@ class LeadIdTests(unittest.TestCase):
         self.assertNotEqual(a, b)
         self.assertEqual(ll.lead_id(a), a)
 
+    def test_port_and_path_params_tell_leads_apart(self):
+        self.assertEqual(ll.lead_id("https://example.com:8443/a"), "https://example.com:8443/a")
+        self.assertEqual(ll.lead_id("https://example.com:443/a"), "https://example.com/a")
+        self.assertEqual(ll.lead_id("http://example.com:80/a"), "https://example.com/a")
+        self.assertNotEqual(ll.lead_id("https://example.com/doc;v=1"), ll.lead_id("https://example.com/doc;v=2"))
+
+    def test_github_sub_page_path_is_lowercased(self):
+        self.assertEqual(ll.lead_id("https://github.com/Octo/Agent/issues/1"),
+                         "https://github.com/octo/agent/issues/1")
+
     def test_non_web_or_malformed_gives_empty(self):
-        for bad in ("", "ftp://example.com/a", "example.com/a", "http://[bad", None):
+        for bad in ("", "ftp://example.com/a", "example.com/a", "http://[bad", None,
+                    "https://www./a", "https://example.com\\@evil.com/a", "https://[::1]/a"):
             self.assertEqual(ll.lead_id(bad), "", bad)
 
 
@@ -69,11 +80,14 @@ class ParseLedgerTests(unittest.TestCase):
             line(status="maybe"): "unknown status",
             line(first_seen="2026-13-01"): "bad date",
             line(extra="x"): "unknown field",
-            line(id="Octo/Agent"): "id",
-            line(id="https://example.com/post"): "id",
-            line(id="https://example.com/post/", kind="page", seen=[{"date": "2026-12-30", "by": "t", "stars": None}]): "id",
-            line(seen=[]): "seen",
-            line(seen=[{"date": "2026-12-30", "by": "", "stars": 1}]): "by",
+            line(id="Octo/Agent"): "not a lowercase owner/repo slug",
+            line(id="https://example.com/post"): "does not fit kind",
+            line(id="https://example.com/post/", kind="page", seen=[{"date": "2026-12-30", "by": "t", "stars": None}]): "not a cleaned URL",
+            line(seen=[]): "non-empty list",
+            line(seen=[{"date": "2026-12-30", "by": "", "stars": 1}]): "'by' must be",
+            '{"id": "octo/agent"}': "missing field 'kind'",
+            line(seen=[{"date": "2026-12-30", "by": "t", "stars": 1, "x": 1}]): "seen 1: unknown field 'x'",
+            line(seen=[{"date": "2026-12-30\n::error::x", "by": "t", "stars": 1}]): "bad date '2026-12-30\\n",
             line(seen=[{"date": "2026-12-30", "by": "a\nb", "stars": 1}]): "control",
             line(seen=[{"date": "2026-12-30", "by": "t", "stars": -1}]): "stars",
             line(seen=[{"date": "2026-12-30", "by": "t", "stars": True}]): "stars",
@@ -120,6 +134,19 @@ class RecordTests(unittest.TestCase):
         entries = ll.record(entries, url, "repo", "gh-trending", DAY, stars=9)
         self.assertEqual([(s["by"], s["stars"]) for s in entries[0]["seen"]], [("gh-trending", 9), ("triage", 8)])
 
+    def test_repeat_without_status_keeps_it_and_input_is_not_changed(self):
+        url = "https://github.com/octo/agent"
+        first = ll.record([], url, "repo", "triage", date(2026, 12, 24), status="routed")
+        snapshot = json.dumps(first)
+        second = ll.record(first, url, "repo", "gh-trending", DAY, stars=3)
+        self.assertEqual(second[0]["status"], "routed")
+        self.assertEqual(json.dumps(first), snapshot)
+
+    def test_kind_mismatch_on_a_known_lead_raises(self):
+        entries = ll.record([], "https://example.com/a", "page", "triage", DAY)
+        with self.assertRaisesRegex(ValueError, "recorded as kind 'page'"):
+            ll.record(entries, "https://example.com/a", "paper", "triage", DAY)
+
     def test_bad_input_raises(self):
         with self.assertRaises(ValueError):
             ll.record([], "example.com/a", "page", "triage", DAY)
@@ -159,13 +186,14 @@ class CliTests(unittest.TestCase):
             first = self._run(ledger, "--url", "https://github.com/octo/agent", "--kind", "repo",
                               "--by", "gh-trending", "--stars", "7", "--date", "2026-12-24")
             self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertEqual(first.stdout.strip(), "octo/agent")
             second = self._run(ledger, "--url", "https://github.com/octo/agent", "--kind", "repo",
-                               "--by", "triage", "--stars", "9", "--status", "routed", "--date", "2026-12-31")
+                               "--by", " triage ", "--stars", "9", "--status", "routed", "--date", "2026-12-31")
             self.assertEqual(second.returncode, 0, second.stderr)
             entries, errors = ll.parse_ledger(ledger.read_text(encoding="utf-8"))
             self.assertEqual(errors, [])
             self.assertEqual(entries[0]["status"], "routed")
-            self.assertEqual(len(entries[0]["seen"]), 2)
+            self.assertEqual([s["by"] for s in entries[0]["seen"]], ["gh-trending", "triage"])
 
     def test_invalid_ledger_or_input_exits_2_and_leaves_the_file(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -178,6 +206,19 @@ class CliTests(unittest.TestCase):
             bad_url = self._run(ledger, "--url", "example.com/a", "--kind", "page", "--by", "triage")
             self.assertEqual(bad_url.returncode, 2)
             self.assertEqual(ledger.read_text(encoding="utf-8"), "")
+
+
+    def test_write_failure_or_future_date_exits_2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            missing_dir = Path(tmp) / "nodir" / "lead-ledger.jsonl"
+            r = self._run(missing_dir, "--url", "https://example.com/a", "--kind", "page", "--by", "triage")
+            self.assertEqual(r.returncode, 2)
+            self.assertNotIn("Traceback", r.stderr)
+            ledger = Path(tmp) / "lead-ledger.jsonl"
+            r = self._run(ledger, "--url", "https://example.com/a", "--kind", "page", "--by", "triage",
+                          "--date", "2999-01-01")
+            self.assertEqual(r.returncode, 2)
+            self.assertFalse(ledger.exists())
 
 
 if __name__ == "__main__":
