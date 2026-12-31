@@ -65,7 +65,7 @@ See the [monitoring docs][monitoring] for OTel configuration.
 versions, prices, GA or beta status, availability and benchmark numbers, for example
 `4,155 stars (read 2026-11-26)`. The date is when the source was read, not when the doc was edited (for an archived copy, the capture date; see Research Workflow).
 Existing notes are not migrated; use the form when you add or change such a claim. Link liveness is not
-frontmatter: each PR checks the links of the Markdown files it changes, and the weekly link-rot monitor checks every link (see Maintenance).
+frontmatter: each PR checks the external URLs its Markdown changes add, and the weekly link-rot monitor checks every link (see Maintenance).
 
 ### 5. Sources Section (End)
 
@@ -305,8 +305,8 @@ make help        # list all recipes grouped by section
 ```
 
 Run `make lint` against any PR that touches docs before requesting review. Its link step checks the whole repo;
-CI checks external links only in the Markdown files a PR changes, which `make check_links_changed LINKS_BASE=origin/main`
-does locally for your commits. If a PR changes `lychee.toml` or the `Makefile`, CI checks every link instead
+CI checks only the external URLs a PR adds to Markdown files (in the changed files at the head and not at the base; a URL copied from an unchanged file still counts), which `make check_links_changed LINKS_BASE=origin/main`
+does locally for your commits. If a PR changes `lychee.toml`, the `Makefile` or the added-URL script, CI checks every link instead
 (about five minutes). `lychee` reads `lychee.toml`; `markdownlint-cli2` reads `.markdownlint.json`.
 
 **CC surface diff:** `make cc-surface-diff` reads files you saved outside the repo and edits nothing. `CC_HELP` is the output of `claude --help`, `CC_PAGES` the docs page list (<https://code.claude.com/docs/llms.txt>), `CC_COMMANDS` the commands page in Markdown (<https://code.claude.com/docs/en/commands.md>) and `CC_CHANGELOG` the upstream changelog (<https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md>); give at least one of the first three. It compares them with the CLI reference, the tools inventory and the docs index and lists each direction apart, then the flags, subcommands and slash commands that no changelog entry names. For flags, only table rows of the CLI reference count as covered; the changelog check skips single-letter flags, and one name of a subcommand's alias group is enough. Only top-level flags are in `claude --help`, so the CLI reference is expected to list more. It exits 2 when an input is missing or parses to nothing, such as a blocked page. Check each gap at the source before you write it into a doc.

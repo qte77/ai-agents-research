@@ -3,7 +3,7 @@ title: CC Model & Provider Configuration
 source: https://code.claude.com/docs/en/env-vars
 purpose: Reference for configuring Claude Code with alternative models, endpoints, API keys, third-party providers, local models and LLM gateway proxies.
 created: 2026-03-07
-updated: 2026-12-24
+updated: 2026-12-31
 status: reference
 ---
 
@@ -232,7 +232,7 @@ None of these is a Claude model, so pointing CC at them through a gateway carrie
 
 Read first-party 2026-12-10; vendor claims, not verified. None of these is a Claude host.
 
-- **Magalu Cloud AI Hub (Brazil).** Magalu's blog post dated 2026-12-01 headlines an AI Hub with billing in reais ("cobrança em reais"), infrastructure in Brazil and data in Brazil ("dados no Brasil"). The page read did not state the API style, retention, model list or per-token prices, so none is claimed here ([Magalu blog][magalu-hub]). The Terraform provider `MagaluCloud/terraform-provider-mgc` has 40 stars and an MPL-2.0 repo licence (GitHub API); its registry tier was not read.
+- **Magalu Cloud AI Hub (Brazil).** Magalu's blog post dated 2026-12-01 headlines an AI Hub with billing in reais ("cobrança em reais") on managed infrastructure in Brazil. Read again 2026-12-31, it describes an OpenAI-compatible API (point the OpenAI client's `base_url` at the AI Hub endpoint), a zero data-retention policy for hosted and partner models, and a catalogue in region NE1 extended with Alibaba Cloud (DeepSeek, Qwen, GLM, Kimi, Gemma, Maritaca's Sabiazinho, embeddings and rerankers). It gives starting prices per million input tokens in reais, for example R$ 0,46 for Qwen 3.6 35B-A3B and R$ 1,19 off-peak for DeepSeek-V4.1-Flash (vendor figures, read 2026-12-31) ([Magalu blog][magalu-hub]). The Terraform provider `MagaluCloud/terraform-provider-mgc` has 40 stars and an MPL-2.0 repo licence (GitHub API); its registry tier was not read.
 - **Alibaba Cloud Model Studio.** The overview page lists APIs for text, vision, speech, omni and embedding models, shows OpenAI-compatible (Chat Completions, Responses) and Anthropic-compatible (Messages) endpoints, and names Qwen4-Max, Qwen3.7-Plus and Qwen3.8-Flash as featured models. It states no prices: they are not public on that page and sit behind the console. See [alibaba-cloud-agent-stack-analysis.md][alibaba-stack] for AgentRun and governance ([Model Studio overview][alibaba-ms]).
 - **Naver CLOVA Studio (Korea).** The overview describes it as a service of NAVER Cloud Platform using the HyperCLOVA X language model. The page read does not state OpenAI compatibility or rates; it points to a separate product page for pricing, which was not read, so prices are treated as not public here ([CLOVA Studio overview][naver-clova]).
 
@@ -630,7 +630,7 @@ Changelog entries unless marked; see [CC-env-vars-reference](CC-env-vars-referen
 [tf-registry]: https://registry.terraform.io/
 [scw-lz]: https://github.com/scaleway/LandingZone
 [stackit-lz]: https://github.com/stackitcloud/stackit-landing-zone
-[magalu-hub]: https://www.magalu.cloud/blog/mgc-ai-hub-api-modelos-ia-producao-brasil/
+[magalu-hub]: https://magalu.cloud/blog/mgc-ai-hub-api-modelos-ia-producao-brasil/
 [alibaba-ms]: https://www.alibabacloud.com/help/en/model-studio/what-is-model-studio
 [naver-clova]: https://guide.ncloud-docs.com/docs/en/clovastudio-overview
 [alibaba-stack]: ../../non-cc/agents/alibaba-cloud-agent-stack-analysis.md
