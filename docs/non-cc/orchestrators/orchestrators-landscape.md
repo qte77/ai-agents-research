@@ -188,7 +188,7 @@ can be trained into fewer, cheaper agents.
 
 ## Swarm Architectures: Letta's Study (added 2026-12-31)
 
-Letta's [Studying Swarm Architectures][letta-swarms] (vendor blog, 2026-12-29, read 2026-12-31) runs the same task under three ways of coordinating workers, each through one open-source, model-agnostic implementation:
+Letta's [Studying Swarm Architectures][letta-swarms] (vendor blog, 2026-12-29, read 2026-12-31) runs two long-horizon tasks under three ways of coordinating workers, each through one open-source, model-agnostic implementation:
 
 | Architecture | How agents coordinate | Implementation tested |
 |---|---|---|
@@ -208,7 +208,7 @@ The two tasks were speeding up vLLM decoding for DeepSeek-V4.1-Flash (8 B300 GPU
 | FrontierMemory pass rate, Gemini 4 Neon | 57.8% | 20.0% | 66.7% |
 
 - **Letta's reading:** Message Board won on average, which Letta puts down to workers messaging each other (SwarmChat was the only tested harness that allowed it); Dynamic Workflows gave tighter cost control but depended on how well the orchestrator wrote its workflow code; Metaharness trailed on both tasks.
-- **Caveats (our reading):** one implementation stands for each architecture, so the two cannot be separated; one harness and one benchmark are Letta's own; the post states no number of repeated runs per cell.
+- **Caveats (our reading):** one implementation stands for each architecture, so the two cannot be separated; one harness and one benchmark are Letta's own; per its charts, each decoding cell is the mean of the first three eligible runs, and each FrontierMemory cell is one swarm run scored in three evaluation passes of 15 tasks.
 - **Claude Code counterpart:** Letta lists Claude Code under Dynamic Workflows as an example; it was not one of the tested harnesses. See [Dynamic Workflows][cc-workflows].
 
 ## CAMEL framework paper
