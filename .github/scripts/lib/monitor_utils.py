@@ -15,6 +15,7 @@ import urllib.request
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlparse
 from typing import NoReturn
 
 # Noise words that match too broadly across docs.
@@ -109,6 +110,65 @@ def build_doc_keywords(docs_dir: Path) -> set[str]:
         text = md_file.read_text(encoding="utf-8", errors="replace")
         keywords.update(extract_keywords(text))
     return keywords
+
+
+# Reason: first path segments of github.com that are site sections, not repo owners.
+_GITHUB_NON_OWNERS = frozenset({
+    "about", "apps", "collections", "contact", "customer-stories", "enterprise", "events", "explore",
+    "features", "login", "marketplace", "notifications", "orgs", "pricing", "readme", "resources",
+    "search", "security", "settings", "site", "solutions", "sponsors", "topics", "trending", "users",
+})
+# Reason: anchored on the host, so docs.github.com, raw.githubusercontent.com and bare
+# "a/b" doc paths never count; the repo segment stops at the first character a repo
+# name can't hold, and trailing dots and ".git" are stripped after the match.
+_GITHUB_REPO_RE = re.compile(
+    r"(?<![\w.-])(?:www\.)?github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)/([A-Za-z0-9_.-]+)",
+    re.IGNORECASE,
+)
+
+
+def extract_repo_slugs(text: str) -> set[str]:
+    """Lowercase ``owner/repo`` slugs of every github.com repository URL in ``text``."""
+    slugs: set[str] = set()
+    for owner, repo in _GITHUB_REPO_RE.findall(text or ""):
+        repo = repo.rstrip(".")
+        if repo.lower().endswith(".git"):
+            repo = repo[:-4]
+        if repo and owner.lower() not in _GITHUB_NON_OWNERS:
+            slugs.add(f"{owner}/{repo}".lower())
+    return slugs
+
+
+def repo_slug(url: str) -> str:
+    """The ``owner/repo`` slug when ``url`` is a repository page, else "".
+
+    Repository pages are the root and its ``tree``/``blob`` views. Issue, pull
+    request and discussion pages give "": a new issue in a cited repo is still a
+    new lead.
+    """
+    host = urlparse(url or "").netloc.lower()
+    if host not in ("github.com", "www.github.com"):
+        return ""
+    parts = [p for p in urlparse(url).path.split("/") if p]
+    if len(parts) < 2 or (len(parts) > 2 and parts[2] not in ("tree", "blob")):
+        return ""
+    slugs = extract_repo_slugs(f"github.com/{parts[0]}/{parts[1]}")
+    return next(iter(slugs)) if slugs else ""
+
+
+def build_doc_slugs(docs_dir: Path, exclude: tuple[str, ...] = ("plans",)) -> set[str]:
+    """Repository slugs cited in the markdown under ``docs_dir``.
+
+    Top-level folders in ``exclude`` are skipped: plan rows name open leads,
+    which are not covered yet.
+    """
+    slugs: set[str] = set()
+    for md_file in sorted(docs_dir.rglob("*.md")):
+        rel = md_file.relative_to(docs_dir).parts
+        if rel and rel[0] in exclude:
+            continue
+        slugs.update(extract_repo_slugs(md_file.read_text(encoding="utf-8", errors="replace")))
+    return slugs
 
 
 def is_covered(
@@ -306,8 +366,12 @@ def _process_source(
     fetch_fn: Callable[[dict[str, str]], list[dict[str, str]]],
     seen: set[str],
     doc_keywords: set[str],
+    doc_slugs: set[str] | frozenset[str] = frozenset(),
 ) -> tuple[dict, list[str]]:
     """Fetch + filter one source.
+
+    An entry is covered when its URL is a repository page cited in the docs
+    (``doc_slugs``); otherwise the keyword-overlap test decides.
 
     Returns ``(result_dict, fingerprints_of_all_fetched)``. Pure except for the
     injected ``fetch_fn`` (whose exceptions propagate to the caller).
@@ -322,7 +386,10 @@ def _process_source(
     seen_only = source.get("coverage") == "seen-only"
     new_entries = [
         e for e, fp in zip(entries, fingerprints)
-        if fp not in seen and (seen_only or not is_covered(e, doc_keywords))
+        if fp not in seen and (
+            seen_only
+            or not (repo_slug(e.get("url", "")) in doc_slugs or is_covered(e, doc_keywords))
+        )
     ]
     result = {
         "name": source["name"],
@@ -353,7 +420,8 @@ def run_monitor(
         script_name: Script filename for the report footer.
     """
     doc_keywords = build_doc_keywords(docs_dir)
-    print(f"Doc keywords indexed: {len(doc_keywords)}", file=sys.stderr)
+    doc_slugs = build_doc_slugs(docs_dir)
+    print(f"Doc keywords indexed: {len(doc_keywords)}; repos cited: {len(doc_slugs)}", file=sys.stderr)
 
     state = load_state(state_file)
     source_results: list[dict] = []
@@ -364,7 +432,7 @@ def run_monitor(
 
         try:
             result, fingerprints = _process_source(
-                source, fetch_fn, set(state.get(name, [])), doc_keywords
+                source, fetch_fn, set(state.get(name, [])), doc_keywords, doc_slugs
             )
         except SourceSkipped as e:
             # Reason: keep the source's previous state so enabling it later
