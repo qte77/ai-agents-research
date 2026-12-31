@@ -3,7 +3,7 @@ title: Agent Plugins — Cross-Vendor Portable Plugin Standard
 purpose: Assess the Agent Plugins open standard for packaging Agent Skills and MCP servers across AI agent clients
 source: https://agent-plugins.org
 created: 2026-09-24
-updated: 2026-10-02
+updated: 2026-12-31
 status: assess
 ---
 
@@ -58,7 +58,7 @@ down, at packaged Skills/MCP servers rather than prose config files.
 ## Concrete implementation: Mitosis Memory (`mitosis-agent-plugin`)
 
 Found 2026-09-30, updating the "no confirmed client implementations" note below. [Mitosis
-Labs][mitosis-plugin] (org [`OperatingSystem-1`][mitosis-org], analyzed for its Cortex memory product
+Labs][mitosis-plugin] (org [`Private-SuperIntelligence-Labs`][mitosis-org], formerly `OperatingSystem-1`, analyzed for its Cortex memory product
 in [mitosis-cortex-analysis.md][mitosis-cortex]) ships `mitosis-agent-plugin` (MIT, 0★, pushed
 2026-09-20) as a real Agent Plugins 1.0.0 package: "The plugin ships two manifests so the same
 directory loads in clients that implement either format" — `plugin.json`/`mcp.json` at the Agent
@@ -119,7 +119,7 @@ format" problem this standard targets, now with one worked example.
 [site]: https://agent-plugins.org
 [repo]: https://github.com/agentplugins/agent-plugins-spec
 [license]: https://github.com/agentplugins/agent-plugins-spec/blob/main/LICENSE.md
-[mitosis-plugin]: https://github.com/OperatingSystem-1/mitosis-agent-plugin
-[mitosis-skills]: https://github.com/OperatingSystem-1/mitosis-memory-skills
-[mitosis-org]: https://github.com/OperatingSystem-1
+[mitosis-plugin]: https://github.com/Private-SuperIntelligence-Labs/mitosis-agent-plugin
+[mitosis-skills]: https://github.com/Private-SuperIntelligence-Labs/mitosis-memory-skills
+[mitosis-org]: https://github.com/Private-SuperIntelligence-Labs
 [mitosis-cortex]: ../context-memory/mitosis-cortex-analysis.md

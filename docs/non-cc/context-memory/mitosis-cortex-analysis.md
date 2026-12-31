@@ -3,19 +3,21 @@ title: Mitosis Cortex Analysis
 source: https://mitosislabs.ai/developers
 purpose: Analysis of Cortex, Mitosis Labs' hosted knowledge-graph memory system for AI agents, scored against the plan-0009 agent-substrate rubric.
 created: 2026-09-30
-updated: 2026-12-09
+updated: 2026-12-31
 status: assess
 ---
 
 ## What It Is
 
-Cortex is a hosted memory product from **Mitosis Labs** (GitHub org [`OperatingSystem-1`][org], self-described as
-"Autonomous AI agents that persist, reproduce, and evolve" — org profile, 2026-09-30). Per its own developer docs,
+Cortex is a hosted memory product from **Mitosis Labs** (GitHub org `OperatingSystem-1`, self-described as
+"Autonomous AI agents that persist, reproduce, and evolve" — org profile, 2026-09-30). The org has since been
+renamed [`Private-SuperIntelligence-Labs`][org] (profile name "Private SuperIntelligence Labs"; the old repository URLs
+redirect; `gh api` 2026-12-31); whether the Mitosis Labs brand changed as well is not verified. Per its own developer docs,
 Cortex builds "one graph per team, built once at ingest" from connected sources — Google Workspace, WhatsApp,
 GitHub, Notion, Obsidian — and exposes it through four surfaces: a Model Context Protocol (MCP) server, a REST API, a TypeScript SDK, and a
 CLI ([Mitosis developer docs][mitosis-docs], fetched 2026-09-30). Cortex itself is a **closed, hosted service**: the
 docs give no license, no self-hosting path, and no public source repository for the memory engine. The
-`OperatingSystem-1` org does publish MIT-licensed **client-side** integrations that connect an agent to a user's
+same org does publish MIT-licensed **client-side** integrations that connect an agent to a user's
 Cortex — `mitosis-agent-plugin` (MCP server + seven memory skills) and `mitosis-memory-skills` — analyzed for the
 skills/plugins subject (S5) in [agent-plugins-standard-analysis.md § Concrete implementation][mitosis-plugin-entry],
 not here; `openclaw-operator` and `mcp-git-coord` go to the harness subject (S6).
@@ -88,14 +90,14 @@ Scored 2026-09-30, evidence from the developer docs unless noted.
 
 | Source | Content |
 |---|---|
-| [OperatingSystem-1 org profile][org] | Org name, description, blog URL (via `gh api`, 2026-09-30) |
+| [Private-SuperIntelligence-Labs org profile][org] (formerly `OperatingSystem-1`) | Org name, description, blog URL (via `gh api`, 2026-09-30); rename and redirects (`gh api`, 2026-12-31) |
 | [Mitosis developer docs][mitosis-docs] | Architecture, ingest/query model, isolation model, adaptability mechanism (fetched via polyfetch `--show-body`, 2026-09-30) |
 | [Mitosis Labs homepage][mitosis-home] | Product framing (data sources connected, "living knowledge graph") |
 | [Verging Labs][verginglabs], [About][verginglabs-about], [Governance][verginglabs-governance] | Third-party "Agentic Memory Index" benchmark listing Mitosis Cortex (fetched via polyfetch `--show-body`, 2026-09-30). The live site returned 404 on 2026-11-02 and answered again on 2026-12-09 with the same Mitosis figures; About and Governance pages read 2026-12-09 |
 | [CC-memory-tooling-landscape.md § Benchmarks][cc-mem-benchmarks] | LongMemEval/LoCoMo comparison anchors (not the same benchmark as Verging Labs) |
 | [Plan 0009][plan] | Original lead, 91.7%/0.0% claim, x402oracle.com URL (2026-09-29) |
 
-[org]: https://github.com/OperatingSystem-1
+[org]: https://github.com/Private-SuperIntelligence-Labs
 [mitosis-docs]: https://mitosislabs.ai/developers
 [mitosis-home]: https://mitosislabs.ai/
 [verginglabs]: https://verginglabs.com/
