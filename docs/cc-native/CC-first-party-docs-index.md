@@ -2,7 +2,7 @@
 title: CC First-Party Documentation Index
 purpose: Canonical Anthropic URLs for CC, Agent SDK, Anthropic SDK, API, best practices, and the help center.
 created: 2026-03-28
-updated: 2026-12-11
+updated: 2026-12-31
 status: reference
 ---
 
@@ -60,6 +60,7 @@ status: reference
 | Claude Security plugin (vulnerability scan) | <https://code.claude.com/docs/en/claude-security> |
 | Plugin lifecycle | <https://code.claude.com/docs/en/plugin-evals>; [measure](https://code.claude.com/docs/en/plugins/measure), [relevance](https://code.claude.com/docs/en/plugins/relevance), [security and trust](https://code.claude.com/docs/en/plugins/security), [organization](https://code.claude.com/docs/en/plugins/org) |
 | Error reference | <https://code.claude.com/docs/en/errors> |
+| Platforms and integrations (surfaces, integrations table, options for working away from the terminal; read 2026-12-31) | <https://code.claude.com/docs/en/platforms> |
 
 ## Agent SDK (code.claude.com)
 
