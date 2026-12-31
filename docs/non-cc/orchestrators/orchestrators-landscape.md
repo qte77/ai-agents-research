@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-26
+updated: 2026-12-31
 status: assess
 ---
 
@@ -186,6 +186,31 @@ team, as independent agents and as serial agents.
 Read against PyBot: PyBot scaled out with more agents and Git controls, while SmolSwarm claims part of that gain
 can be trained into fewer, cheaper agents.
 
+## Swarm Architectures: Letta's Study (added 2026-12-31)
+
+Letta's [Studying Swarm Architectures][letta-swarms] (vendor blog, 2026-12-29, read 2026-12-31) runs the same task under three ways of coordinating workers, each through one open-source, model-agnostic implementation:
+
+| Architecture | How agents coordinate | Implementation tested |
+|---|---|---|
+| Message Board | Agents post to shared channels, run with an orchestrator here | [SwarmChat][swarmchat-gh] (MIT per `gh api`, read 2026-12-31) |
+| Metaharness | A persistent orchestrator dispatches isolated workers through delegation tools | [DeepSeek Harness SuperAgent prototype][dsh-superagent] (MIT per `gh api`, read 2026-12-31) |
+| Dynamic Workflows | The orchestrator writes code that spawns ephemeral workers | [Letta Code Dynamic Workflows][letta-workflows] (Letta's own harness) |
+
+The two tasks were speeding up vLLM decoding for DeepSeek-V4.1-Flash (8 B300 GPUs, 6 hours) and FrontierMemory v1.2, Letta's own benchmark, where a swarm has 60 minutes to turn past trajectories into memory files. Orchestrator and workers used the same model. These are Letta's results, not reproduced by us (read 2026-12-31):
+
+| Task and model | Message Board | Metaharness | Dynamic Workflows |
+|---|---|---|---|
+| Decoding speedup, Claude Opus 5.5 | +42.3% | +12.6% | +32.8% |
+| Decoding speedup, GPT-6.3 Astra | +41.7% | +19.9% | +35.0% |
+| Decoding speedup, Gemini 4 Neon | +21.4% | +4.8% | +20.4% |
+| FrontierMemory pass rate, Claude Opus 5.5 | 62.2% | 42.2% | 60.0% |
+| FrontierMemory pass rate, GPT-6.3 Astra | 55.6% | 26.7% | 31.1% |
+| FrontierMemory pass rate, Gemini 4 Neon | 57.8% | 20.0% | 66.7% |
+
+- **Letta's reading:** Message Board won on average, which Letta puts down to workers messaging each other (SwarmChat was the only tested harness that allowed it); Dynamic Workflows gave tighter cost control but depended on how well the orchestrator wrote its workflow code; Metaharness trailed on both tasks.
+- **Caveats (our reading):** one implementation stands for each architecture, so the two cannot be separated; one harness and one benchmark are Letta's own; the post states no number of repeated runs per cell.
+- **Claude Code counterpart:** Letta lists Claude Code under Dynamic Workflows as an example; it was not one of the tested harnesses. See [Dynamic Workflows][cc-workflows].
+
 ## CAMEL framework paper
 
 [CAMEL Framework (arXiv 2612.18082)][camel-2612] (preprint, submitted 2026-12-11, by CAMEL-AI.org and many co-authors; read 2026-12-16) is an infrastructure paper for the open-source CAMEL agent framework. It is not the prompt-injection defence CaMeL, which is covered in the [vulnerability landscape](../../sdlc-lcm/agentic-ai-vulnerability-landscape.md). The authors report evaluating the framework on 30+ benchmarks and applications, and state an Apache-2.0 licence and 18,000+ GitHub stars (the authors' own figures; the repo was not checked).
@@ -302,6 +327,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [AgentRun repo][agentrun-gh] · [site][agentrun-site] | README, LICENSE and `gh api` stats; vendor-reported case studies, 2026-11-18 |
 | [Agent teams docs][cc-teams-doc] | Teammates, mailboxes, limitations, message trust, checked 2026-11-18 |
 | [CAMEL Framework][camel-2612] | Section 5.7 (GAIA), Appendices B and D; authors' own results (read 2026-12-16) |
+| [Studying Swarm Architectures][letta-swarms] | Letta's comparison of three swarm architectures on two tasks; vendor's own results (read 2026-12-31) |
 | [Why Do Multi-Agent LLM Systems Fail?][mast] | MAST: 1600+ traces, 14 modes, 3 categories |
 | [Why Agentic Workflows Fail][taxonomy-2610] | Stage-by-capability failure taxonomy |
 | [When Agents Coordinate][coord-2608] | Coordination networks over 1,902 runs |
@@ -336,6 +362,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [cc-sched]: ../../cc-native/ci-remote/CC-web-scheduled-tasks-analysis.md
 [cc-agents-doc]: https://code.claude.com/docs/en/agents
 [cc-teams-doc]: https://code.claude.com/docs/en/agent-teams
+[letta-swarms]: https://www.letta.com/blog/studying-swarm-architectures/
+[swarmchat-gh]: https://github.com/Pranjal2041/swarmchat
+[dsh-superagent]: https://github.com/deepseek-ai/dsh-superagent-prototype
+[letta-workflows]: https://docs.letta.com/configuration/workflows
 [mast]: https://arxiv.org/abs/2503.13657
 [camel-2612]: https://arxiv.org/abs/2612.18082
 [camel-owl]: https://github.com/camel-ai/owl
