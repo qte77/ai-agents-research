@@ -3,7 +3,7 @@ title: Agent Code Analysis Landscape — SCA & DCA for AI Coding Agents
 purpose: Static (SCA) and dynamic (DCA) code analysis for AI coding agents, in both directions (of agent code, and by agents), the tooling, the CI matrix and sandboxing as an analysis boundary.
 status: assess
 created: 2026-07-23
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 ## What It Is
@@ -44,6 +44,7 @@ This landscape cross-references those rather than duplicating them.
 | [Bandit][bandit] | Python AST security linter | CLI / pre-commit / CI (used in this estate's own CI) | Apache-2.0 |
 | [Trivy][trivy] | All-in-one: deps, containers, IaC, secrets, SBOM | CLI / CI action | Apache-2.0 |
 | [agent-audit][agent-audit] | Static analyzer for **agent frameworks** | 66 rules mapped to OWASP Agentic Top 10 (README-reported; the repo description says 51 and the README's per-category table sums differently, so treat the count as unverified); tool-boundary-aware taint (tracks `@tool` params → `eval`/`subprocess`/`cursor.execute`); LangChain/CrewAI/AutoGen/AgentScope | MIT (`gh api` 2026-11-26) |
+| [Skylos][skylos] | Checker for code that agents write: `skylos done` runs the tests itself and checks for deleted or skipped tests and hard-coded test answers (the latter only in added Python, JavaScript and TypeScript lines; other languages are not blocked); also dead-code and security scans, whose depth varies by language and check (repository description) | Hooks for Claude Code, Codex and Cursor; a plugin (hooks stay off on install); CI gate via `skylos cicd init`; runs locally, LLM optional (README, read 2026-12-31) | Apache-2.0 (`LICENSE`; 1,115 stars, v5.14.0 of 2026-12-29, last push 2026-12-31, `gh api` read 2026-12-31) |
 
 **Semgrep Guardian** is the standout for the _analysis-of-agents_ direction: it targets
 Claude Code, Codex, Cursor, GitHub Copilot, VS Code, Windsurf, Kiro, and any MCP client,
@@ -455,6 +456,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Semgrep Guardian docs][guardian] · [announcement blog][guardian-blog] | Agent-generated-code scanner; launch 2026-06-23 (first-party; rule counts unconfirmable, omitted) |
 | [CodeQL][codeql] · [Semgrep][semgrep] · [Bandit][bandit] · [Trivy][trivy] | SCA engines |
 | [agent-audit][agent-audit] | Agent-framework static taint analyzer (repo, MIT) |
+| [Skylos][skylos] (repo, README, `LICENSE`, `docs/done/test-shortcuts.md`; read 2026-12-31) | Checker for agent-written code; the repository description notes that depth varies by language and check; the test-shortcuts doc gives the languages of the hard-coded-answer check |
 | [AgentSight][agentsight] (arXiv:2508.02736) · [VIPER-MCP][viper] (arXiv:2605.21392) | eBPF boundary tracing; hybrid MCP taint+PoC (106 zero-days/67 CVEs, paper-reported) |
 | [Google Cloud — AI-Assisted Vulnerability Management][gcloud-blueprint] | Agents-as-scanner blueprint, 2026-07-16, −7-day TTE, binary-oracle finding (first-party, single source) |
 | [Specular][specula] (`specular-org/Specular`, formerly Specula) | Agentic TLA+ formal-verification bug finder; 792★ (checked 2026-12-07), Apache-2.0 |
@@ -512,6 +514,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [bandit]: https://bandit.readthedocs.io/
 [trivy]: https://trivy.dev/
 [agent-audit]: https://github.com/HeadyZhang/agent-audit
+[skylos]: https://github.com/duriantaco/skylos
 [garak]: https://garak.ai/
 [garak-gh]: https://github.com/NVIDIA/garak
 [pyrit]: https://github.com/microsoft/PyRIT
