@@ -209,6 +209,12 @@ class LikelyCoveredReportTests(unittest.TestCase):
         self.assertNotIn("`n30`", report)
         self.assertIn("_... and 2 more._", report)
 
+    def test_entry_without_a_usable_name_gets_a_placeholder(self):
+        likely = [{"name": "", "reason": "no words to compare"},
+                  {"name": "https://example.com/q", "reason": "no words to compare"}]
+        report, _ = mu.build_report([self._result([], likely)], "T", "x.py")
+        self.assertEqual(report.count("| (no name) | no words to compare |"), 2)
+
     def test_no_likely_covered_means_no_details_block(self):
         report, has_new = mu.build_report([self._result([], [])], "T", "x.py")
         self.assertNotIn("<details>", report)
@@ -228,12 +234,13 @@ class RunMonitorSlugRootTests(unittest.TestCase):
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_text(text)
             (root / "sub").mkdir(parents=True, exist_ok=True)
-            out = io.StringIO()
-            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                 with self.assertRaises(SystemExit):
                     mu.run_monitor([{"name": "s", "description": "d"}], lambda _s: entries, root / "sub",
                                    Path(tmp) / "state.json", "R", "x.py",
                                    slug_docs_dir=root if slug_root else None)
+            self.stderr = err.getvalue()
             return out.getvalue()
 
     def test_repo_cited_outside_the_sub_folder_is_covered(self):
@@ -246,7 +253,13 @@ class RunMonitorSlugRootTests(unittest.TestCase):
         report = self._run({"other/x.md": "no links"}, entries)
         self.assertIn("- Warning: no repo links found", report)
         self.assertNotIn("::warning::", report)
+        self.assertIn("::warning::no repo links found", self.stderr)
         self.assertIn("New uncovered: 1", report)
+
+    def test_cited_repos_give_no_warning(self):
+        entries = [{"name": "zzqx", "url": "https://github.com/a/b", "description": "novel"}]
+        self._run({"other/x.md": "https://github.com/c/d"}, entries)
+        self.assertNotIn("::warning::", self.stderr)
 
     def test_without_slug_root_only_the_sub_folder_counts(self):
         entries = [{"name": "zzqx", "url": "https://github.com/a/b", "description": "novel"}]

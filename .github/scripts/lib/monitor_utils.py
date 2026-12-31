@@ -135,7 +135,8 @@ def extract_repo_slugs(text: str, repo_pages_only: bool = False) -> set[str]:
     """Lowercase ``owner/repo`` slugs of every github.com repository URL in ``text``.
 
     With ``repo_pages_only``, a link counts only when it is the repository root or
-    its ``tree``/``blob`` view: citing one issue does not cover the repository.
+    one of its ``_REPO_VIEWS`` pages (tree, blob, releases, wiki): citing one issue
+    does not cover the repository.
     """
     slugs: set[str] = set()
     for owner, repo, view in _GITHUB_REPO_RE.findall(text or ""):
@@ -176,7 +177,7 @@ def repo_slug(url: object) -> str:
 def build_doc_slugs(docs_dir: Path, exclude: tuple[str, ...] = ("plans",)) -> set[str]:
     """Repository slugs cited in the markdown under ``docs_dir``.
 
-    Only repository pages count (root, ``tree``, ``blob``). Top-level folders in
+    Only repository pages count (root and ``_REPO_VIEWS``). Top-level folders in
     ``exclude`` are skipped: plan rows name open leads, which are not covered yet.
     """
     slugs: set[str] = set()
@@ -335,7 +336,8 @@ def _render_likely_covered(likely: list[dict]) -> list[str]:
         "|-------|--------|",
     ]
     for entry in likely[:30]:
-        lines.append(f"| {_clean_table_cell(entry.get('name', ''), 60)} | {entry.get('reason', '')} |")
+        name = _clean_table_cell(entry.get("name", ""), 60) or "(no name)"
+        lines.append(f"| {name} | {entry.get('reason', '')} |")
     lines.append("")
     if len(likely) > 30:
         lines += [f"_... and {len(likely) - 30} more._", ""]
