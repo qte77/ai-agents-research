@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29, N527 on 2026-12-30, N528 and N529 on 2026-12-31. Next free ID: N530.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29, N527 on 2026-12-30, N528 to N532 on 2026-12-31 (N531 and N532 ship in their own PRs). Next free ID: N533.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
@@ -137,4 +137,5 @@ Other carried rows have no source-map line.
 | ~~N527~~ | ~~Plan-reconcile exit codes, owner (2026-12-30, "Small follow-up PR"): the plan-reconcile workflow filed a crashed run as plan drift, with a green job, when the report header printed before the crash; its step should fail on any code other than 0 or 1, like the N511 workflows~~ | owner (tier 3), then agent | Shipped: owner OK 2026-12-30; the step fails on any other exit code, or on a 0 or 1 without a report, in #1717 |
 | N528 | rxiv eval summary in the triage PR, owner (2026-12-31, "Add row N528"): the weekly rxiv workflow copies the eval's `summary.md`, which is LLM output, into the triage PR body with only its headings adjusted; neutralise or fence it like the extracts (N512) | owner (tier 3), then agent | Open; ship after N516 and N517 |
 | N529 | Lead ledger fed by the monitors (from N517), owner (2026-12-31, "Separate file, triage-fed": adding lines from the monitors comes later): the community, CC-native and gh-trending monitors add a sighting for each lead they report | owner (tier 3), then agent | Open; after a few triage weeks on the ledger |
+| ~~N530~~ | ~~`/big-bets` model hint (owner paste 2026-12-31, fold-in "All three"): the dialog says it "works best on Opus 5.6"; add it as a dated CLI observation, keep "which model the run uses" as not documented~~ | agent | Shipped: owner OK 2026-12-31; dated CLI observation line, model used still not documented, in #1723 |
 | ~~N531~~ | ~~MemSP (arXiv 2612.43997; owner fold-in 2026-12-31, "All three"): add it to the agent memory section next to MemoraX W1, verified facts only~~ | agent | Shipped: owner OK 2026-12-31; entry and Sources table in the frameworks landscape §4, in #1724 |
