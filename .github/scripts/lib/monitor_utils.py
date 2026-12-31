@@ -128,7 +128,7 @@ _GITHUB_REPO_RE = re.compile(
     r"(?:/([A-Za-z0-9_.-]+))?",
     re.IGNORECASE,
 )
-_REPO_VIEWS = ("tree", "blob")
+_REPO_VIEWS = ("tree", "blob", "releases", "wiki")
 
 
 def extract_repo_slugs(text: str, repo_pages_only: bool = False) -> set[str]:
@@ -189,6 +189,12 @@ def build_doc_slugs(docs_dir: Path, exclude: tuple[str, ...] = ("plans",)) -> se
     return slugs
 
 
+def _entry_words(entry: dict[str, str], noise: set[str] | None = None) -> set[str]:
+    """Keywords of an entry's name and description, minus noise words."""
+    entry_text = f"{entry.get('name', '')} {entry.get('description', '')}"
+    return extract_keywords(entry_text) - (DEFAULT_NOISE if noise is None else noise)
+
+
 def is_covered(
     entry: dict[str, str],
     doc_keywords: set[str],
@@ -200,11 +206,7 @@ def is_covered(
     Returns True when overlap exceeds ``threshold`` fraction of entry keywords
     (after removing noise words).
     """
-    if noise is None:
-        noise = DEFAULT_NOISE
-
-    entry_text = f"{entry.get('name', '')} {entry.get('description', '')}"
-    entry_words = extract_keywords(entry_text) - noise
+    entry_words = _entry_words(entry, noise)
 
     if not entry_words:
         return True  # No meaningful keywords to match
@@ -238,6 +240,7 @@ def build_report(
     source_results: list[dict],
     report_title: str,
     script_name: str,
+    warnings: list[str] | None = None,
 ) -> tuple[str, bool]:
     """Build a markdown report of uncovered content.
 
@@ -245,6 +248,7 @@ def build_report(
         source_results: List of per-source result dicts.
         report_title: H2 heading for the report.
         script_name: Script filename shown in the footer.
+        warnings: Run-level warnings, listed under the source count.
 
     Returns:
         (report_text, has_new_content).
@@ -255,6 +259,9 @@ def build_report(
         f"Sources checked: **{len(source_results)}**",
         "",
     ]
+
+    if warnings:
+        lines += [f"- Warning: {w}" for w in warnings] + [""]
 
     skipped = [r["name"] for r in source_results if r.get("skipped")]
     if skipped:
@@ -312,6 +319,27 @@ def _render_source_section(result: dict) -> list[str]:
         if len(new_entries) > 30:
             lines.append(f"_... and {len(new_entries) - 30} more entries._")
             lines.append("")
+    lines += _render_likely_covered(result.get("likely_covered", []))
+    return lines
+
+
+def _render_likely_covered(likely: list[dict]) -> list[str]:
+    """Render the entries the word test hid as a collapsed table, capped at 30 rows."""
+    if not likely:
+        return []
+    lines = [
+        "<details>",
+        f"<summary>Likely covered (hidden by the word test): {len(likely)}</summary>",
+        "",
+        "| Entry | Reason |",
+        "|-------|--------|",
+    ]
+    for entry in likely[:30]:
+        lines.append(f"| {_clean_table_cell(entry.get('name', ''), 60)} | {entry.get('reason', '')} |")
+    lines.append("")
+    if len(likely) > 30:
+        lines += [f"_... and {len(likely) - 30} more._", ""]
+    lines += ["</details>", ""]
     return lines
 
 
@@ -388,8 +416,10 @@ def _process_source(
 ) -> tuple[dict, list[str]]:
     """Fetch + filter one source.
 
-    An entry is covered when its URL is a repository page cited in the docs
-    (``doc_slugs``); otherwise the keyword-overlap test decides.
+    An entry that links a repository's main page is covered only when that repo
+    is cited in the docs (``doc_slugs``). Any other entry falls back to the
+    keyword-overlap test; the new entries it hides are returned under
+    ``likely_covered`` with the reason, so the report can still list them.
 
     Returns ``(result_dict, fingerprints_of_all_fetched)``. Pure except for the
     injected ``fetch_fn`` (whose exceptions propagate to the caller).
@@ -402,18 +432,27 @@ def _process_source(
     # Other sources keep the keyword filter and get no gap check (cc-issues reads a
     # dated window and warns itself when its page cap cuts the window short).
     seen_only = source.get("coverage") == "seen-only"
-    new_entries = [
-        e for e, fp in zip(entries, fingerprints)
-        if fp not in seen and (
-            seen_only
-            or not (repo_slug(e.get("url", "")) in doc_slugs or is_covered(e, doc_keywords))
-        )
-    ]
+    new_entries: list[dict[str, str]] = []
+    likely_covered: list[dict[str, str]] = []
+    for e, fp in zip(entries, fingerprints):
+        if fp in seen:
+            continue
+        slug = repo_slug(e.get("url", ""))
+        if seen_only or (slug and slug not in doc_slugs):
+            new_entries.append(e)
+        elif slug:
+            continue  # Reason: the repo is cited in the docs, an exact match.
+        elif is_covered(e, doc_keywords):
+            reason = "its words appear in the docs" if _entry_words(e) else "no words to compare"
+            likely_covered.append({**e, "reason": reason})
+        else:
+            new_entries.append(e)
     result = {
         "name": source["name"],
         "description": source["description"],
         "total": len(entries),
         "new_entries": new_entries,
+        "likely_covered": likely_covered,
         "gap": seen_only and bool(seen) and bool(entries) and seen.isdisjoint(fingerprints),
     }
     return result, fingerprints
@@ -426,6 +465,7 @@ def run_monitor(
     state_file: Path,
     report_title: str,
     script_name: str,
+    slug_docs_dir: Path | None = None,
 ) -> None:
     """Shared monitor loop: fetch sources, filter, report, exit.
 
@@ -436,10 +476,19 @@ def run_monitor(
         state_file: Path to JSON state file.
         report_title: H2 heading for the report.
         script_name: Script filename for the report footer.
+        slug_docs_dir: Directory searched for cited repositories; defaults to
+            ``docs_dir``. The keyword test always reads ``docs_dir``.
     """
     doc_keywords = build_doc_keywords(docs_dir)
-    doc_slugs = build_doc_slugs(docs_dir)
+    slug_root = docs_dir if slug_docs_dir is None else slug_docs_dir
+    doc_slugs = build_doc_slugs(slug_root)
     print(f"Doc keywords indexed: {len(doc_keywords)}; repos cited: {len(doc_slugs)}", file=sys.stderr)
+    warnings: list[str] = []
+    if not doc_slugs:
+        # Reason: stderr, because the workflows redirect stdout into the committed report.
+        msg = f"no repo links found under {slug_root}, so every repository link is listed"
+        print(f"::warning::{msg}", file=sys.stderr)
+        warnings.append(msg)
 
     state = load_state(state_file)
     source_results: list[dict] = []
@@ -485,7 +534,7 @@ def run_monitor(
     save_state(state_file, state)
     print(f"State saved to {state_file}", file=sys.stderr)
 
-    report, has_new = build_report(source_results, report_title, script_name)
+    report, has_new = build_report(source_results, report_title, script_name, warnings)
     print(report)
 
     # Reason: a run that fetched nothing (every source skipped, failed or empty) is an

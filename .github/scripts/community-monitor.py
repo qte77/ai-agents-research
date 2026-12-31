@@ -8,7 +8,7 @@ duplicates cc-changelog-monitor and its truncated lines made noisy reports.
 Pure parsing lives in lib/community_sources.py.
 
 Usage:
-    python community-monitor.py --community-docs-dir PATH [--state-file PATH]
+    python community-monitor.py --community-docs-dir PATH [--docs-root PATH] [--state-file PATH]
 
 Exit codes:
     0 = no new uncovered content
@@ -54,6 +54,8 @@ def main() -> None:
     )
     parser.add_argument("--community-docs-dir", required=True, type=Path,
                         help="Path to docs/cc-community/ directory")
+    parser.add_argument("--docs-root", type=Path, default=Path("docs"),
+                        help="Docs tree searched for cited GitHub repositories (plans excluded); default: docs")
     parser.add_argument("--state-file", type=Path,
                         default=Path(".github/state/community-monitor-state.json"),
                         help="Path to state file tracking previously seen entries")
@@ -67,6 +69,7 @@ def main() -> None:
         fetch_fn=fetch_and_extract_source,
         docs_dir=args.community_docs_dir,
         state_file=args.state_file,
+        slug_docs_dir=args.docs_root,
         report_title="Community Monitor Report",
         script_name="community-monitor.py",
     )

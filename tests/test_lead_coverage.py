@@ -3,6 +3,8 @@
 Stdlib `unittest`, no deps.
 """
 
+import contextlib
+import io
 import sys
 import tempfile
 import unittest
@@ -108,6 +110,10 @@ class BuildDocSlugsTests(unittest.TestCase):
         root = self._tree({"x.md": "https://github.com/a/b/issues/3 and https://github.com/c/d/blob/main/R.md"})
         self.assertEqual(mu.build_doc_slugs(root), {"c/d"})
 
+    def test_releases_and_wiki_citations_cover_the_repo(self):
+        root = self._tree({"x.md": "https://github.com/a/b/releases/tag/v1 https://github.com/c/d/wiki/Home"})
+        self.assertEqual(mu.build_doc_slugs(root), {"a/b", "c/d"})
+
     def test_non_markdown_ignored(self):
         root = self._tree({"x.json": "https://github.com/a/b"})
         self.assertEqual(mu.build_doc_slugs(root), set())
@@ -123,10 +129,40 @@ class ProcessSourceSlugTests(unittest.TestCase):
         entries = [{"name": "zzqx", "url": "https://github.com/a/b", "description": "wholly novel words"}]
         self.assertEqual(self._run(entries, {"a/b"}), [])
 
-    def test_uncited_repo_falls_back_to_word_test(self):
+    def test_uncited_repo_root_is_listed_even_when_words_match(self):
+        # Reason: a repo root link is an exact fact; the word test must not hide an uncited repo.
         entries = [{"name": "agent", "url": "https://github.com/x/y", "description": "agent memory"}]
-        self.assertEqual(self._run(entries, {"a/b"}, {"agent", "memory"}), [])
-        self.assertEqual(self._run(entries, {"a/b"}), ["agent"])
+        self.assertEqual(self._run(entries, {"a/b"}, {"agent", "memory"}), ["agent"])
+
+    def test_word_hidden_entries_are_kept_as_likely_covered(self):
+        entries = [{"name": "agent", "url": "https://example.com/post", "description": "agent memory"},
+                   {"name": "cited", "url": "https://github.com/a/b", "description": "novel"},
+                   {"name": "fresh", "url": "https://example.com/new", "description": "zzqx qqzx"}]
+        result, _ = mu._process_source({"name": "s", "description": "d"}, lambda _src: entries, set(),
+                                       {"agent", "memory"}, doc_slugs={"a/b"})
+        self.assertEqual([e["name"] for e in result["new_entries"]], ["fresh"])
+        self.assertEqual([e["name"] for e in result["likely_covered"]], ["agent"])
+
+    def test_reason_names_the_ground(self):
+        entries = [{"name": "agent", "url": "https://example.com/a", "description": "agent memory"},
+                   {"name": "the", "url": "https://example.com/b", "description": ""}]
+        result, _ = mu._process_source({"name": "s", "description": "d"}, lambda _src: entries, set(),
+                                       {"agent", "memory"})
+        self.assertEqual([e["reason"] for e in result["likely_covered"]],
+                         ["its words appear in the docs", "no words to compare"])
+
+    def test_seen_only_source_has_no_likely_covered(self):
+        entries = [{"name": "agent", "url": "https://example.com/post", "description": "agent memory"}]
+        result, _ = mu._process_source({"name": "s", "description": "d", "coverage": "seen-only"},
+                                       lambda _src: entries, set(), {"agent", "memory"})
+        self.assertEqual(result["likely_covered"], [])
+
+    def test_seen_entries_are_not_likely_covered_again(self):
+        entries = [{"name": "agent", "url": "https://example.com/post", "description": "agent memory"}]
+        fp = mu.entry_fingerprint(entries[0])
+        result, _ = mu._process_source({"name": "s", "description": "d"}, lambda _src: entries, {fp},
+                                       {"agent", "memory"})
+        self.assertEqual(result["likely_covered"], [])
 
     def test_issue_in_cited_repo_is_not_filtered_by_slug(self):
         entries = [{"name": "zzqx", "url": "https://github.com/a/b/issues/9", "description": "novel words"}]
@@ -145,6 +181,78 @@ class ProcessSourceSlugTests(unittest.TestCase):
     def test_path_in_cited_repo_is_not_filtered_by_slug(self):
         entries = [{"name": "sub", "url": "https://github.com/a/b/tree/main/plugins/new", "description": "novel"}]
         self.assertEqual(self._run(entries, {"a/b"}), ["sub"])
+
+
+class LikelyCoveredReportTests(unittest.TestCase):
+    def _result(self, new, likely):
+        return {"name": "s", "description": "d", "total": len(new) + len(likely),
+                "new_entries": new, "likely_covered": likely}
+
+    def test_collapsed_list_with_neutralised_names(self):
+        likely = [{"name": "@someone closes #1 <b>x</b>", "url": "https://example.com/p"}]
+        report, _ = mu.build_report([self._result([], likely)], "T", "x.py")
+        self.assertIn("<details>", report)
+        self.assertIn("Likely covered (hidden by the word test): 1", report)
+        self.assertIn("`@someone closes #1 bx/b`", report)
+        self.assertNotIn("<b>", report)
+
+    def test_only_likely_covered_entries_do_not_count_as_new(self):
+        # Reason: state is committed only with a triage PR, so entries hidden in a quiet run
+        # are not saved as seen and show up in the next report's list instead.
+        _, has_new = mu.build_report([self._result([], [{"name": "a"}])], "T", "x.py")
+        self.assertFalse(has_new)
+
+    def test_reason_is_shown_and_list_is_capped(self):
+        likely = [{"name": f"n{i}", "reason": "its words appear in the docs"} for i in range(32)]
+        report, _ = mu.build_report([self._result([], likely)], "T", "x.py")
+        self.assertIn("| `n0` | its words appear in the docs |", report)
+        self.assertNotIn("`n30`", report)
+        self.assertIn("_... and 2 more._", report)
+
+    def test_no_likely_covered_means_no_details_block(self):
+        report, has_new = mu.build_report([self._result([], [])], "T", "x.py")
+        self.assertNotIn("<details>", report)
+        self.assertFalse(has_new)
+
+    def test_report_warnings_are_listed(self):
+        report, _ = mu.build_report([self._result([], [])], "T", "x.py", warnings=["no repo links found"])
+        self.assertIn("- Warning: no repo links found", report)
+
+
+class RunMonitorSlugRootTests(unittest.TestCase):
+    def _run(self, files, entries, slug_root=True):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "docs"
+            for rel, text in files.items():
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(text)
+            (root / "sub").mkdir(parents=True, exist_ok=True)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    mu.run_monitor([{"name": "s", "description": "d"}], lambda _s: entries, root / "sub",
+                                   Path(tmp) / "state.json", "R", "x.py",
+                                   slug_docs_dir=root if slug_root else None)
+            return out.getvalue()
+
+    def test_repo_cited_outside_the_sub_folder_is_covered(self):
+        entries = [{"name": "zzqx", "url": "https://github.com/a/b", "description": "novel"}]
+        report = self._run({"other/x.md": "https://github.com/a/b"}, entries)
+        self.assertIn("New uncovered: 0", report)
+
+    def test_no_cited_repos_gives_a_report_warning(self):
+        entries = [{"name": "zzqx", "url": "https://github.com/a/b", "description": "novel"}]
+        report = self._run({"other/x.md": "no links"}, entries)
+        self.assertIn("- Warning: no repo links found", report)
+        self.assertNotIn("::warning::", report)
+        self.assertIn("New uncovered: 1", report)
+
+    def test_without_slug_root_only_the_sub_folder_counts(self):
+        entries = [{"name": "zzqx", "url": "https://github.com/a/b", "description": "novel"}]
+        report = self._run({"other/x.md": "https://github.com/a/b", "sub/y.md": "https://github.com/c/d"},
+                           entries, slug_root=False)
+        self.assertIn("New uncovered: 1", report)
 
 
 class ExactMatchTests(unittest.TestCase):
