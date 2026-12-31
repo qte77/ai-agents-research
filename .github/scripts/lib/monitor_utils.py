@@ -139,6 +139,8 @@ def extract_repo_slugs(text: str, repo_pages_only: bool = False) -> set[str]:
     """
     slugs: set[str] = set()
     for owner, repo, view in _GITHUB_REPO_RE.findall(text or ""):
+        # Reason: a sentence-final dot after a trailing slash is punctuation, not a path.
+        view = view.rstrip(".")
         if repo_pages_only and view and view.lower() not in _REPO_VIEWS:
             continue
         repo = repo.rstrip(".")

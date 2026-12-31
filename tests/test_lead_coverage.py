@@ -100,6 +100,10 @@ class BuildDocSlugsTests(unittest.TestCase):
         root = self._tree({"plans/p.md": "https://github.com/lead/open", "non-cc/x.md": "https://github.com/a/b"})
         self.assertEqual(mu.build_doc_slugs(root), {"a/b"})
 
+    def test_sentence_dot_after_slash_still_counts(self):
+        root = self._tree({"x.md": "see https://github.com/a/b/."})
+        self.assertEqual(mu.build_doc_slugs(root), {"a/b"})
+
     def test_issue_citation_does_not_cover_the_repo(self):
         root = self._tree({"x.md": "https://github.com/a/b/issues/3 and https://github.com/c/d/blob/main/R.md"})
         self.assertEqual(mu.build_doc_slugs(root), {"c/d"})
