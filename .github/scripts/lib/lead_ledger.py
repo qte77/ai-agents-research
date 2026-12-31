@@ -3,7 +3,7 @@
 The ledger is a JSONL file, one object per line, with exactly these fields:
 
 - ``id``: for a GitHub repository, its lowercase ``owner/repo``; for anything else, the cleaned
-  URL from :func:`lead_id` (https, host without ``www.``, no query, fragment or trailing slash)
+  URL from :func:`lead_id` (https, host without ``www.``, no fragment, ``utm_*`` query keys or trailing slash)
 - ``kind``: one of KINDS; ``repo`` exactly when the id is an ``owner/repo`` slug
 - ``status``: one of STATUSES
 - ``first_seen``: YYYY-MM-DD, the date of the first sighting
@@ -49,7 +49,9 @@ def lead_id(url: object) -> str:
         return ""
     if parsed.scheme.lower() not in ("http", "https") or not host:
         return ""
-    return f"https://{host.removeprefix('www.')}{parsed.path.rstrip('/')}"
+    # Reason: a query can name the page (watch?v=, item?id=), so keep it; drop only utm_* trackers.
+    query = "&".join(p for p in parsed.query.split("&") if p and not p.lower().startswith("utm_"))
+    return f"https://{host.removeprefix('www.')}{parsed.path.rstrip('/')}" + (f"?{query}" if query else "")
 
 
 def _is_slug(value: str) -> bool:
@@ -206,8 +208,9 @@ def record(
         if entry["kind"] != kind:
             raise ValueError(f"'{lead}' is recorded as kind '{entry['kind']}', not '{kind}'")
         last = entry["seen"][-1]
-        if (last["date"], last["by"]) == (sighting["date"], by):
-            entry["seen"][-1] = sighting
+        same = [i for i, s in enumerate(entry["seen"]) if (s["date"], s["by"]) == (sighting["date"], by)]
+        if same:
+            entry["seen"][same[0]] = sighting
         elif sighting["date"] < last["date"]:
             raise ValueError(f"sighting {sighting['date']} is older than the last one, {last['date']}")
         else:

@@ -35,9 +35,18 @@ class LeadIdTests(unittest.TestCase):
         self.assertEqual(ll.lead_id("https://github.com/Octo/Agent/"), "octo/agent")
 
     def test_other_urls_are_cleaned(self):
-        self.assertEqual(ll.lead_id("http://WWW.Example.com/Post/?utm=x#top"), "https://example.com/Post")
+        self.assertEqual(ll.lead_id("http://WWW.Example.com/Post/?utm_source=x#top"), "https://example.com/Post")
+        self.assertEqual(ll.lead_id("https://example.com/p?id=7&utm_medium=feed&utm_campaign=w"),
+                         "https://example.com/p?id=7")
         self.assertEqual(ll.lead_id("https://github.com/octo/agent/tree/main/plugins/x"),
                          "https://github.com/octo/agent/tree/main/plugins/x")
+
+    def test_query_that_names_the_page_is_kept(self):
+        a = ll.lead_id("https://www.youtube.com/watch?v=A")
+        b = ll.lead_id("https://www.youtube.com/watch?v=B")
+        self.assertEqual(a, "https://youtube.com/watch?v=A")
+        self.assertNotEqual(a, b)
+        self.assertEqual(ll.lead_id(a), a)
 
     def test_non_web_or_malformed_gives_empty(self):
         for bad in ("", "ftp://example.com/a", "example.com/a", "http://[bad", None):
@@ -103,6 +112,13 @@ class RecordTests(unittest.TestCase):
         entries = ll.record([], "https://github.com/octo/agent", "repo", "gh-trending", DAY, stars=7)
         entries = ll.record(entries, "https://github.com/octo/agent", "repo", "gh-trending", DAY, stars=9)
         self.assertEqual(entries[0]["seen"], [{"date": "2026-12-31", "by": "gh-trending", "stars": 9}])
+
+    def test_same_day_and_source_replaces_even_after_another_source(self):
+        url = "https://github.com/octo/agent"
+        entries = ll.record([], url, "repo", "gh-trending", DAY, stars=7)
+        entries = ll.record(entries, url, "repo", "triage", DAY, stars=8)
+        entries = ll.record(entries, url, "repo", "gh-trending", DAY, stars=9)
+        self.assertEqual([(s["by"], s["stars"]) for s in entries[0]["seen"]], [("gh-trending", 9), ("triage", 8)])
 
     def test_bad_input_raises(self):
         with self.assertRaises(ValueError):
