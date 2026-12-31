@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 ## Summary
@@ -184,28 +184,34 @@ Where gstack locks cognitive *modes* and pm-skills delivers domain *frameworks*,
 
 ## agent-skills (Addy Osmani)
 
-**Repo**: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | **Stars**: 120.6K (checked 2026-11-26) | **License**: MIT
+**Repo**: [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | **Stars**: 127.7K (`gh api`, read 2026-12-31) | **License**: MIT | **Release**: 0.6.22, 2026-12-30 (read 2026-12-31)
 
-19 production-grade SDLC skills, 7 slash commands, 3 agent personas, and 4 reference checklists. Platform-agnostic (Claude Code, Cursor, Gemini CLI, Windsurf, GitHub Copilot). Heavily influenced by [Google's engineering practices](https://google.github.io/eng-practices/) and [Software Engineering at Google](https://abseil.io/resources/swe-book).
+26 SDLC skills (25 lifecycle skills plus the `using-agent-skills` meta-skill), 10 slash commands and 5 agent personas; the README's table lists six reference checklists, and `references/` holds eight files (repo tree and README, read 2026-12-31; the pack had 19 skills, 7 commands and 3 personas on 2026-11-26). Platform-agnostic: the README has setup notes for Claude Code, Cursor, Gemini CLI, Antigravity CLI, Windsurf and OpenCode, among others, and points to the open skills CLI for other agents. Heavily influenced by [Google's engineering practices](https://google.github.io/eng-practices/) and [Software Engineering at Google](https://abseil.io/resources/swe-book).
 
 ### SDLC Phase Mapping
 
 ```text
-DEFINE -> PLAN -> BUILD -> VERIFY -> REVIEW -> SHIP
-/spec    /plan   /build   /test     /review   /ship
-                                    /code-simplify
+DEFINE       -> PLAN  -> BUILD  -> VERIFY -> REVIEW         -> SHIP
+/spec           /plan    /build    /test     /review           /ship
+/constraints                                 /code-simplify
+                                             /webperf, /a11y
 ```
 
-### All 19 Skills
+### All 26 Skills
 
 | Phase | Skill | What It Does |
 |-------|-------|-------------|
+| Meta | `using-agent-skills` | Routes a task to the matching skill and holds the rules every skill shares |
+| Define | `interview-me` | Asks one question at a time until the real requirement is clear, for underspecified asks |
 | Define | `idea-refine` | Structured divergent/convergent thinking to turn vague ideas into concrete proposals |
 | Define | `spec-driven-development` | Write a PRD covering objectives, commands, structure, code style, testing, boundaries before any code |
+| Define | `constraint-driven-development` | Sets a quality bar with default thresholds in a `CONSTRAINTS.md`, and flags agents that silence checks or skip tests |
 | Plan | `planning-and-task-breakdown` | Decompose specs into small verifiable tasks with acceptance criteria and dependency ordering |
 | Build | `incremental-implementation` | Thin vertical slices: implement, test, verify, commit. Feature flags, safe defaults, rollback-friendly |
 | Build | `test-driven-development` | Red-Green-Refactor, test pyramid (80/15/5), DAMP over DRY, Beyonce Rule |
 | Build | `context-engineering` | Feed agents the right information at the right time: rules files, context packing, MCP integrations |
+| Build | `source-driven-development` | Bases framework choices on official docs, with citations and unverified points marked |
+| Build | `doubt-driven-development` | Has a fresh context challenge each non-trivial decision before it stands |
 | Build | `frontend-ui-engineering` | Component architecture, design systems, state management, WCAG 2.1 AA accessibility |
 | Build | `api-and-interface-design` | Contract-first design, Hyrum's Law, One-Version Rule, error semantics, boundary validation |
 | Verify | `browser-testing-with-devtools` | Chrome DevTools MCP for live runtime data: DOM, console, network, performance |
@@ -214,21 +220,25 @@ DEFINE -> PLAN -> BUILD -> VERIFY -> REVIEW -> SHIP
 | Review | `code-simplification` | Chesterton's Fence, Rule of 500, reduce complexity preserving behavior |
 | Review | `security-and-hardening` | OWASP Top 10 prevention, auth patterns, secrets management, dependency auditing |
 | Review | `performance-optimization` | Measure-first: Core Web Vitals targets, profiling workflows, bundle analysis |
+| Review | `accessibility-engineering` | Audits an existing interface against WCAG 2.2 AA with axe-core, pa11y and manual keyboard and screen-reader passes |
 | Ship | `git-workflow-and-versioning` | Trunk-based development, atomic commits, commit-as-save-point pattern |
 | Ship | `ci-cd-and-automation` | Shift Left, Faster is Safer, feature flags, quality gate pipelines |
 | Ship | `deprecation-and-migration` | Code-as-liability mindset, compulsory vs advisory deprecation, zombie code removal |
 | Ship | `documentation-and-adrs` | Architecture Decision Records, API docs, document the "why" |
+| Ship | `observability-and-instrumentation` | Builds in structured logs, RED metrics, OpenTelemetry traces and symptom-based alerts |
 | Ship | `shipping-and-launch` | Pre-launch checklists, feature flag lifecycle, staged rollouts, monitoring setup |
 
-### Agent Personas (3) and Reference Checklists (4)
+### Agent Personas (5) and Reference Checklists
 
 | Agent | Role | Perspective |
 |-------|------|-------------|
 | `code-reviewer` | Senior Staff Engineer | Five-axis code review: "would a staff engineer approve this?" |
 | `test-engineer` | QA Specialist | Test strategy, coverage analysis, Prove-It pattern |
 | `security-auditor` | Security Engineer | Vulnerability detection, threat modeling, OWASP assessment |
+| `web-performance-auditor` | Web Performance Engineer | Core Web Vitals audit, run through `/webperf` |
+| `accessibility-auditor` | Accessibility Engineer | WCAG 2.2 AA audit ranked by user impact, run through `/a11y` |
 
-Checklists: `testing-patterns.md`, `security-checklist.md`, `performance-checklist.md`, `accessibility-checklist.md`.
+Checklists in the README's table: `definition-of-done.md`, `testing-patterns.md`, `security-checklist.md`, `performance-checklist.md`, `accessibility-checklist.md`, `observability-checklist.md`.
 
 ### Google Engineering Practices Embedded
 
@@ -241,6 +251,8 @@ Every skill follows: Frontmatter -> Overview -> When to Use -> Process -> **Rati
 ### Key Differentiator
 
 Where gstack locks cognitive *modes*, pm-skills delivers domain *frameworks*, and superpowers enforces *TDD methodology*, agent-skills embeds **Google senior-engineer culture** (Hyrum's Law, Beyonce Rule, Chesterton's Fence) into anti-rationalization-guarded workflows across the full SDLC. The anti-rationalization tables (per skill) are a unique contribution — they enumerate excuses agents use to skip steps and provide counter-arguments.
+
+A companion repo, [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) (MIT, 3,386 stars, last push 2026-08-24, `gh api` read 2026-12-31), holds six web-quality skills built on Lighthouse and Core Web Vitals: accessibility, best practices, Core Web Vitals, performance, SEO and a combined audit.
 
 Cross-ref: [Addy Osmani: Claude Code Agent Teams](https://addyosmani.com/blog/claude-code-agent-teams/) (referenced in [CC-agent-teams-orchestration.md](../cc-native/agents-skills/CC-agent-teams-orchestration.md))
 
@@ -1029,7 +1041,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [claude-code-best-practice][ccbp] | Community knowledge base |
 | [claude-howto][claude-howto] | Example-driven CC learning guide (10 modules, templates) |
 | [superpowers][superpowers] | Agentic skills framework & dev methodology (338K stars, read 2026-12-14) |
-| [agent-skills][agent-skills] | Google SDLC engineering skill pack (120.6K stars, checked 2026-11-26) |
+| [agent-skills][agent-skills] | Google SDLC engineering skill pack (127.7K stars, read 2026-12-31) |
 | [modern-web-guidance][mwg-repo] · [docs][mwg-docs] · [eval dashboard][mwg-evals] | Browser-vendor web-platform skill, CLI, plugin manifests, eval loop |
 | [caveman][caveman] | Output-voice skill plus local token-saving proxy and CLI (~123K stars, Apache-2.0, v4.2.0, 2026-11-22) |
 | [caveman LICENSE][caveman-license] · [LICENSING.md][caveman-licensing] · [v1.6.0 LICENSE][caveman-v160-license] · [releases][caveman-releases] · [repo API][caveman-api] | Caveman licence history, latest version and repo stats, checked 2026-11-22 |

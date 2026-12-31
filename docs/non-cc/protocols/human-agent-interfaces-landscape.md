@@ -64,7 +64,7 @@ The person and the agent work on the same thing at the same time.
 - **Accessibility checks by agents**: skills and plugins that review interfaces against WCAG (Web Content
   Accessibility Guidelines) are listed in the
   community skills landscape: the [agent-skills](../../cc-community/CC-community-skills-landscape.md#agent-skills-addy-osmani) `frontend-ui-engineering` skill names WCAG 2.1 AA, and the
-  [reference checklists](../../cc-community/CC-community-skills-landscape.md#agent-personas-3-and-reference-checklists-4)
+  [reference checklists](../../cc-community/CC-community-skills-landscape.md#agent-personas-5-and-reference-checklists)
   and [UI and design skills](../../cc-community/CC-community-skills-landscape.md#ui-and-design-skills) sections list accessibility reviews; also in the
   official plugins landscape, where the Cowork `design` plugin (WCAG 2.1 AA audits) is set apart from
   [Frontend Design](../../cc-native/plugins-ecosystem/CC-official-plugins-landscape.md#frontend-design).
