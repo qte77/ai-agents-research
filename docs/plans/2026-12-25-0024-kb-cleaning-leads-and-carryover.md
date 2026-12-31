@@ -13,7 +13,7 @@ all of it. Shipped rows, their history and the design notes for N185, N210 and N
 
 ## Handoff (read first)
 
-- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29, N527 on 2026-12-30, N528 to N542 on 2026-12-31 (N531 and N532 ship in their own PRs; N533 to N539 come from the inbox_2 re-assessment, N540 to N542 from the owner's Claude docs paste); N543 to N548 on 2026-12-31 (owner rechecks and link-check fixes), N549 the same day (links failing on main), N550 to N559 the same day (Osmani and LinkedIn knowledge-graph fold-ins, YouTube transcript routes), and N560 (an org rename found by the link check). Next free ID: N560.
+- **State, 2026-12-25:** 29 rows carried from plan 0023, six new rows (N457 to N462); N463 to N467 added 2026-12-26, N468 to N488 on 2026-12-27, N489 to N501 on 2026-12-28, N502 to N526 on 2026-12-29, N527 on 2026-12-30, N528 to N542 on 2026-12-31 (N531 and N532 ship in their own PRs; N533 to N539 come from the inbox_2 re-assessment, N540 to N542 from the owner's Claude docs paste); N543 to N548 on 2026-12-31 (owner rechecks and link-check fixes), N549 the same day (links failing on main), N550 to N559 the same day (Osmani and LinkedIn knowledge-graph fold-ins, YouTube transcript routes), and N560 (an org rename found by the link check). Next free ID: N561.
 - **Owner decisions, 2026-12-25:** a lean plan with grouped rows; lead details stay in the triage notes outside
   the repo. Owner-only ideas (model comparison, contacts, new projects, the website post, the release) are not
   rows here; they are asked about when due.
