@@ -112,10 +112,38 @@ claude --cloud "Refactor logger to structured output"
 | Direction | Method | Details |
 | --------- | ------ | ------- |
 | Terminal -> Web | `claude --cloud "prompt"` | Creates new cloud session; runs independently |
-| Web -> Terminal | `/teleport` or `claude --teleport` | Fetches branch, loads conversation history into terminal |
+| Web -> Terminal | `claude --teleport`, or `/teleport` (`/tp`) in a running session | `claude --teleport` fetches the branch and loads the conversation; `/teleport` loads only the conversation ([details](#teleport-continuing-a-cloud-session-locally)) |
 | Plan -> Execute | `claude --permission-mode plan` then `claude --cloud "Execute plan"` | Plan locally (read-only), execute remotely |
 
 **Teleport requirements**: Clean git state, correct repository (not fork), branch pushed to remote, same Claude.ai account ([source][cc-cloud]).
+
+The [platforms and integrations page][cc-platforms] compares the surfaces a session can run on (read 2026-12-31).
+
+### Teleport: continuing a cloud session locally
+
+From the teleport section of the [cloud sessions page][cc-cloud] (read 2026-12-31):
+
+- **Ways in:** `claude --teleport` opens a session picker and `claude --teleport <session-id>` resumes one
+  session. Inside a CLI session, `/teleport` or `/tp` opens the same picker but loads only the conversation;
+  to get the session's branch too, run `claude --teleport`. On claude.ai/code, the session
+  menu's **Open in > Terminal (copy command)** copies the command. Typing `/teleport` inside a cloud session
+  replies with that session's command. `--resume` reads this machine's local history and doesn't list cloud
+  sessions.
+- **Sign-in:** a claude.ai subscription sign-in is required. With an API key or Console account, run
+  `claude auth login`. Third-party providers aren't supported.
+- **SSH host aliases:** if Claude Code can't parse the remote into a hostname (such as
+  `git@work:owner/repo.git`), it asks you to confirm, and accepts the checkout when owner and repository name
+  match the session's.
+- **Branch fetch (`claude --teleport`):** the fetch never prompts. If git or ssh would ask for a password, key passphrase or new-host
+  confirmation, it fails, and the checkout then works only if the local clone already has the branch. For the
+  SSH cases, load the key into `ssh-agent` and run `git fetch` once by hand.
+- **`was not checked out`:** stop any commands Claude is still running in your checkout, then run the git
+  commands it prints in your own terminal.
+- **History:** the terminal gets its own copy. Messages that compaction summarized in the cloud session aren't
+  copied, and Claude continues from the summary; the originals stay readable on claude.ai and the mobile app.
+  New local work doesn't appear in the cloud session.
+
+The section doesn't say what happens for a session that has no repository.
 
 ### Find high-value work with `/big-bets`
 
@@ -268,6 +296,7 @@ ephemeral vs stateful, checkpoint/restore), see
 ## References
 
 - [CC Cloud Sessions docs][cc-cloud]
+- [CC platforms and integrations docs][cc-platforms] (read 2026-12-31)
 - [CC Cloud Environments docs][cc-cloud-env] (setup scripts, network secrets, what carries over; read 2026-12-18)
 - [Rethinking Claude Code best practices][cc-rethink] (Anthropic, 2026-12-16)
 - [CC Self-Hosted Environments docs][cc-self-hosted] — plus the [quickstart][cc-sh-quick] and [reference][cc-sh-ref] (read 2026-12-11, re-read 2026-12-29)
@@ -285,6 +314,7 @@ ephemeral vs stateful, checkpoint/restore), see
 [cc-cloud]: https://code.claude.com/docs/en/claude-code-on-the-web
 [cc-cloud-env]: https://code.claude.com/docs/en/cloud-environments
 [cc-commands]: https://code.claude.com/docs/en/commands
+[cc-platforms]: https://code.claude.com/docs/en/platforms
 [cc-errors]: https://code.claude.com/docs/en/errors
 [cc-feature-avail]: https://code.claude.com/docs/en/feature-availability#availability-by-subscription-plan
 [cc-env-vars]: https://code.claude.com/docs/en/env-vars#features-that-need-feature-flag-fetching
