@@ -97,7 +97,8 @@ Existing corpus coverage: [Chrome extension analysis](../../cc-native/plugins-ec
 **What it is (documented).** The [WebMCP repository][webmcp-gh] describes a way for a web page to
 register JavaScript tools, each with a description and a schema, so that an agent (built into the
 browser, in an iframe or in an extension) can call them instead of clicking through the UI. The
-README and spec draft register tools with `window.toolManager.registerTool` (read 2027-01-01). Chrome's [WebMCP docs][webmcp-chrome] call it "a proposed web standard".
+README and spec draft register tools with `window.toolManager.registerTool` (read 2027-01-01).
+Chrome's [WebMCP docs][webmcp-chrome] call it "a proposed web standard".
 
 **Who specifies it (documented).** The spec source ([`index.bs`][webmcp-bs]) is marked `CG-DRAFT`
 and lists editors from Microsoft and Google; the repository sits in the `webmachinelearning` org
