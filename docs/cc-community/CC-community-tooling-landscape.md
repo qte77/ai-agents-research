@@ -4,7 +4,7 @@ purpose: Survey of community developer tools that integrate with Claude Code (co
 status: research
 platform_scope: [claude-code, cursor, codex, gemini-cli, opencode, windsurf, zed, antigravity]
 created: 2026-03-13
-updated: 2026-12-29
+updated: 2027-01-01
 ---
 
 **Details:** Also covers session-workflow enforcement (cc-sessions), session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage).
@@ -150,6 +150,11 @@ Available for Windows (MSI/portable), macOS (DMG/Homebrew), and Linux (deb/rpm/A
 Manages provider configuration **across multiple AI CLIs** from a single GUI (see also [magpie](#magpie-plan-pooling-gateway), which pools plans behind a local gateway). Where RTK optimizes output and GSD orchestrates workflows, CC Switch operates at the **infrastructure layer** — which provider, which model, which API key, across which tools.
 
 Cross-ref: [CC-model-provider-configuration.md](../cc-native/configuration/CC-model-provider-configuration.md) — CC's native provider config
+
+[skillshare][skillshare] (MIT per the LICENSE file; 3,962★, v0.39.0 on 2027-01-01, `gh api` read 2027-01-01) keeps skills, agents,
+rules, MCP definitions and hooks in one source you control: per its README, skills, agents and rules are symlinked (or copied) into each
+CLI, while `sync mcp` and `hooks sync` apply MCP and hook settings. The README describes it as a single Go binary with a `skillshare audit`
+command that scans skills before an agent uses them (vendor claim, not tested here).
 
 ---
 
@@ -597,6 +602,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [ByteRover paper][byterover-paper] | arXiv:2604.01599 — agent-native memory via hierarchical context |
 | [Claude-Mem][claude-mem] | Persistent memory compression system, cross-agent (119.9K stars, v17.0.0; `gh api` checked 2026-11-26) |
 | [CC Switch][cc-switch] | Cross-platform multi-CLI provider management (157.4K stars, checked 2026-11-26) |
+| [runkids/skillshare][skillshare] | Sync model (symlink, copy, MCP and hooks), single binary, audit command (README); LICENSE, stars, release; read 2027-01-01 |
 | [abide][abide] | AGENTS.md rule enforcement via a Jev decision-model question per rule, per edit/turn, across Claude Code/Codex/OpenCode (633 stars, MIT; checked 2026-11-26) |
 | [SWE Refactor Bench (arXiv:2608.23564)][swe-refactor-bench] | 520 agent migrations, 3-stage verification, "Blindness" failure mode (abstract fetched 2026-09-30) |
 | GAO-25-107795 (`gao.gov/products/gao-25-107795`) | Federal legacy-system age (23–60 yrs) and 2019-modernization completion status (fetched 2026-09-30) |
@@ -647,6 +653,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [byterover-paper]: https://arxiv.org/abs/2604.01599
 [claude-mem]: https://github.com/thedotmack/claude-mem
 [cc-switch]: https://github.com/farion1231/cc-switch
+[skillshare]: https://github.com/runkids/skillshare
 [abide]: https://github.com/coldteadotai/abide
 [typesafe-jev]: https://docs.typesafe.ai/
 [swe-refactor-bench]: https://arxiv.org/abs/2608.23564
