@@ -97,7 +97,7 @@ runs:
 
         # A branch left by an earlier run the same day is never reset: fail and say so.
         if ! gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/$BRANCH" -f sha="$BASE_SHA" > /dev/null; then
-          echo "::error::Could not create branch $BRANCH (it may exist from an earlier run today). Merge or close that PR first."
+          echo "::error::Could not create branch $BRANCH (it may exist from an earlier run today). Merge its PR, or delete the branch: closing a PR does not free the name."
           exit 1
         fi
 
@@ -119,7 +119,11 @@ runs:
         COMMIT_OID=$(gh api graphql --input "$RUNNER_TEMP/triage-commit.json" \
           --jq '.data.createCommitOnBranch.commit.oid') || COMMIT_OID=""
         if [ -z "$COMMIT_OID" ] || [ "$COMMIT_OID" = "null" ]; then
-          echo "::error::createCommitOnBranch returned no commit for $BRANCH; the branch still points at ${BASE_SHA:0:7} with no new commit."
+          # Reason: the branch was created above with no commit of its own; remove
+          # it so a rerun today is not blocked by an empty branch.
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" > /dev/null \
+            || echo "::warning::Could not delete the empty branch $BRANCH; delete it before a rerun."
+          echo "::error::createCommitOnBranch returned no commit for $BRANCH; the empty branch was removed."
           exit 1
         fi
         echo "Signed commit ${COMMIT_OID:0:7} on $BRANCH"
@@ -145,8 +149,12 @@ runs:
           mv /tmp/pr-body.trunc /tmp/pr-body.md
         fi
 
-        gh pr create \
+        if ! gh pr create \
           --base main \
           --head "$BRANCH" \
           --title "$TITLE" \
-          --body-file /tmp/pr-body.md
+          --body-file /tmp/pr-body.md; then
+          # Reason: the branch now holds the signed commit, so keep it; say what to do.
+          echo "::error::Opening the PR failed. $BRANCH holds signed commit ${COMMIT_OID:0:7}: open a PR from it by hand, or delete it before a rerun today."
+          exit 1
+        fi

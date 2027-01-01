@@ -17,7 +17,7 @@ description: Non-obvious patterns that prevent repeated mistakes across sprints
 
 - **Context**: Merging several PRs in a row (first seen when the owner approved merges past the signed-commit rule).
 - **Problem**: `main` requires CodeFactor on an up-to-date head (`strict_required_status_checks_policy`). After one PR merges the others are behind, and the merge is refused even though CodeFactor was green on the old head. GitHub's `mergeable_state` lags and can still read `clean` or `unknown` right after a merge, so checking it doesn't help.
-- **Solution**: compare the PR head against `main` (`gh api repos/<o>/<r>/compare/main...<head>` → `behind_by`). If it's behind, update the branch, wait for CodeFactor on the new head, then merge. Recurred on #725, #733, #735, #745, #752–#760. Unsigned bot commits (weekly triage PRs) no longer merge this way (since 2026-11-30): re-apply the bot's diff as a signed commit, check the changed lines against the bot PR, and close the bot PR as superseded (plan 0020, the N125 method).
+- **Solution**: compare the PR head against `main` (`gh api repos/<o>/<r>/compare/main...<head>` → `behind_by`). If it's behind, update the branch, wait for CodeFactor on the new head, then merge. Recurred on #725, #733, #735, #745, #752–#760. Bot triage PRs opened before #1778 carry unsigned commits, which don't merge this way (since 2026-11-30): re-apply the bot's diff as a signed commit, check the changed lines against the bot PR, and close the bot PR as superseded (plan 0020, the N125 method). Since #1778, `create-triage-pr` commits through `createCommitOnBranch`, so new triage PRs are signed and merge normally once their checks have run.
 
 ### CodeFactor stuck "in progress", and bot PRs whose Lint shows `action_required`
 
