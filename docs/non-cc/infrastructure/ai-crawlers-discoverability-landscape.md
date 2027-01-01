@@ -2,7 +2,7 @@
 title: AI Crawlers and Discoverability Landscape
 purpose: Which AI crawlers and fetchers exist, what each robots.txt token controls, publisher-side controls (Cloudflare AI Crawl Control, Content Signals), and what answer engines say on appearing in answers.
 created: 2026-10-24
-updated: 2026-12-14
+updated: 2027-01-01
 status: research
 ---
 
@@ -121,6 +121,7 @@ hypotheses (what is canonical: [§ GEO and AEO](#geo-and-aeo-what-is-canonical))
 - **No standards body owns GEO.** The nearest standards work is the IETF [aipref][aipref] working group: two drafts (`draft-ietf-aipref-vocab-08`, `draft-ietf-aipref-attach-05`), both WG Documents aiming at Proposed Standard as of 2026-11-14. They signal *usage preferences* (training, search, fetch), not visibility or ranking. llms.txt, schema.org, NLWeb and Model Context Protocol (MCP) are existing formats reused for the purpose.
 - **"Agent Experience" is a different thing.** Netlify says it "coined the term in 2025" and defines AX as "the holistic experience AI agents will have as the user of a product or platform" ([Netlify][netlify-ax]): agents as *users* of your product, not your brand appearing in AI answers. Some GEO vendors reuse the words for the latter.
 - **How it differs from classic SEO.** Crawlability, structured data and being cited by others carry over. What changes is the target: inclusion and prominence inside a generated answer instead of a rank on a results page, often with no click to measure. First-party reporting arrived in 2026: Bing's AI Performance report (February), Search Console's generative-AI reports (June) and ChatGPT Business Hub insights (November), each covering only its own engine. Visibility trackers such as [Peec AI][peec] and [Scrunch][scrunch] run their own prompt panels against each engine; their numbers are vendor-specific.
+- **The same letters, a different practice.** Addy Osmani's post [*Agentic Engine Optimization*][osmani-aeo] (2026-04-11, written while at Google Cloud AI) uses the name for making technical documentation usable by coding agents rather than for appearing in AI answers. He proposes token budgets per page type (under about 15K tokens for a quick start, 25K for an API reference, none over 30K without chunking), token counts in llms.txt, skill.md files for capabilities and AGENTS.md as a repository's entry point; the budgets are his proposals, not measured results. He notes that Google Search does not officially recommend llms.txt. He does not claim the term: a repository describing itself as an "Agentic Engine Optimization (AEO) platform", [JoshuaMaddox/agentreach][agentreach], was created on 2026-04-03, a week earlier (`gh api`, read 2027-01-01). His audit tool [addyosmani/agentic-seo][agentic-seo] is MIT, 369 stars, last pushed 2026-04-12 (read 2027-01-01). When a source says "AEO", check which of the two senses it means.
 
 ## What the research shows
 
@@ -219,6 +220,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [OpenAI: Businesses in ChatGPT][oai-businesses] · [Business Hub help][oai-business-help] | Business Hub (beta, 2026-11-10): claim, profile, feed, 28-day insights, limits |
 | [TechRadar (Semrush CMO)][aso-techradar] · [Visualping][aso-visualping] | ASO expansions in vendor usage |
 | [Toolflation (arXiv 2610.28454)][toolflation] · [AX is the New AEO (arXiv 2609.34951)][ax-new-aeo] | Agent-facing optimization research |
+| [Osmani, Agentic Engine Optimization][osmani-aeo] · [agentic-seo][agentic-seo] · [agentreach][agentreach] | Documentation-for-agents sense of AEO; tool licence and stars; earlier use of the name (read 2027-01-01) |
 | Falsification pass, 2026-10-24 | 15 claims re-checked: 14 confirmed, 1 misquote fixed |
 
 [openai-bots]: https://developers.openai.com/api/docs/bots
@@ -270,3 +272,6 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [geo-optimizer]: https://github.com/Auriti-Labs/geo-optimizer-skill
 [geo-seo-claude]: https://github.com/zubair-trabzada/geo-seo-claude
 [gtm-skills]: https://github.com/onvoyage-ai/gtm-engineer-skills
+[osmani-aeo]: https://addyosmani.com/blog/agentic-engine-optimization/
+[agentic-seo]: https://github.com/addyosmani/agentic-seo
+[agentreach]: https://github.com/JoshuaMaddox/agentreach
