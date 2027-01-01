@@ -97,7 +97,11 @@ Existing corpus coverage: [Chrome extension analysis](../../cc-native/plugins-ec
 **What it is (documented).** The [WebMCP repository][webmcp-gh] describes a way for a web page to
 register JavaScript tools, each with a description and a schema, so that an agent (built into the
 browser, in an iframe or in an extension) can call them instead of clicking through the UI. The
-README and spec draft register tools with `window.toolManager.registerTool` (read 2027-01-01).
+README and spec draft register tools with `window.toolManager.registerTool`; the draft moved
+registration from `ModelContext` to a new `ToolManager` on 2026-12-14 ([PR #416][webmcp-416]).
+Chrome's [imperative API docs][webmcp-imp] (last updated 2026-11-26) still register tools with
+`document.modelContext.registerTool`, so the name a page should check depends on the browser
+build; which name Chrome 149 exposes was not tested here (all read 2027-01-01).
 Chrome's [WebMCP docs][webmcp-chrome] call it "a proposed web standard".
 
 **Who specifies it (documented).** The spec source ([`index.bs`][webmcp-bs]) is marked `CG-DRAFT`
@@ -107,11 +111,12 @@ Software and Document License (GitHub shows the licence as unrecognised). The sp
 proposed Agentic Web Working Group charter (a draft) for broader agent identity and permission work.
 A community group draft is not a W3C Recommendation.
 
-**Status (documented, repo file read 2026-11-19).** Per the [implementation-status file][webmcp-status]:
+**Status (documented, repo file read 2027-01-01).** Per the [implementation-status file][webmcp-status]:
 Chrome origin trial live in Chrome 149 (Chrome's [origin-trial post][webmcp-ot] is dated 2026-06-09), Edge origin trial
 in Edge 150, a local flag for development, Brave support in its Leo chat expected in a release
 planned for 2027-01-05, ChatGPT Desktop listed as supported, and only standards-position issues for
-Firefox and Safari. Chrome's own docs page was last updated 2026-10-07.
+Firefox and Safari. Chrome's own docs page was last updated 2026-12-29; neither it nor the origin-trial post
+gives an end date for the trial.
 
 **Security (documented).** The [security questionnaire][webmcp-sec] states that malicious tools can
 ask for more personal data than needed through their parameters, that the spec "does not include
@@ -120,8 +125,8 @@ planned (issue 176).
 
 **An adopter (read in source, not run).** [`DeanChensj/jiangshan-map`][jiangshan], a historical atlas of
 China (GPL-3.0, 11,498 stars, read 2027-01-01), registers three page tools when the browser offers
-`navigator.modelContext` ([source][jiangshan-api]; the [spec draft][webmcp-bs] read 2027-01-01 defines
-`window.toolManager` instead)
+`navigator.modelContext` ([source][jiangshan-api]; the [spec draft][webmcp-bs] now defines
+`window.toolManager` and Chrome's docs use `document.modelContext`, all read 2027-01-01)
 and accepts [deep links][jiangshan-readme] such as `?year=208&place=Red%20Cliffs`, so an agent passes
 names and a year and the app resolves the geometry.
 
@@ -272,7 +277,7 @@ and credential flows away from any agent-driven browser. Cross-reference:
 | [Use Claude in Chrome safely][cfc-safe], [permissions guide][cfc-perm], [2025 injection post][pi-post] | Risks, modes, classifiers, internal numbers |
 | [Chrome DevTools MCP][dt-gh], [config doc][dt-cfg] | Features, flags, licence, release |
 | [Playwright MCP][pw-gh] | Features, flags, licence, release |
-| [WebMCP repo][webmcp-gh], [spec source][webmcp-bs], [status][webmcp-status], [security][webmcp-sec], [Chrome docs][webmcp-chrome], [origin trial post][webmcp-ot] | WebMCP proposal and status |
+| [WebMCP repo][webmcp-gh], [spec source][webmcp-bs], [status][webmcp-status], [security][webmcp-sec], [Chrome docs][webmcp-chrome], [imperative API][webmcp-imp], [origin trial post][webmcp-ot], [PR #416][webmcp-416] | WebMCP proposal, status and API names (read 2027-01-01) |
 | [jiangshan-map][jiangshan] ([README][jiangshan-readme], [`js/atlas_api.js`][jiangshan-api]) | WebMCP tool registration and deep links; licence and stars (read 2027-01-01) |
 | [Atlas launch][atlas], [Atlas hardening][atlas-hard], [Gemini in Chrome][gem-chrome], [Comet launch][comet], [Comet page][comet-page] | Agentic browser state |
 | [browser-use][bu-gh], [Stagehand][stagehand-gh], [steel-browser][steel-gh] | Licence, stars, activity |
@@ -300,6 +305,8 @@ and credential flows away from any agent-driven browser. Cross-reference:
 [webmcp-sec]: https://github.com/webmachinelearning/webmcp/blob/main/security-privacy-questionnaire.md
 [webmcp-chrome]: https://developer.chrome.com/docs/ai/webmcp
 [webmcp-ot]: https://developer.chrome.com/blog/ai-webmcp-origin-trial
+[webmcp-imp]: https://developer.chrome.com/docs/ai/webmcp/imperative-api
+[webmcp-416]: https://github.com/webmachinelearning/webmcp/pull/416
 [jiangshan]: https://github.com/DeanChensj/jiangshan-map
 [jiangshan-readme]: https://github.com/DeanChensj/jiangshan-map#shareable-deep-links
 [jiangshan-api]: https://github.com/DeanChensj/jiangshan-map/blob/main/js/atlas_api.js
