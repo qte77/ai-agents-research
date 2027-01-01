@@ -67,12 +67,16 @@ search, and blocking a search bot does not stop a user's assistant from fetching
   special optimizations necessary", and "You don't need to create new machine readable files, AI
   text files, or markup to appear in these features" ([AI features][google-ai-features]). The controls
   are the ordinary snippet and indexing ones (`nosnippet`, `max-snippet`, `noindex`).
-  Google's [AI optimization guide][google-ai-guide] (announced May 2026, last-updated date unverified) goes
+  Google's [AI optimization guide][google-ai-guide] (announced May 2026; page footer: last updated 2026-12-02, read 2026-12-29) goes
   further and lists what to ignore: llms.txt and similar files "will neither harm nor help your site's
   visibility or rankings in Google Search, as Google Search ignores them"; "Structured data isn't
   required for generative AI search, and there's no special schema.org markup you need to add" (though
-  it advises keeping it for SEO); "There's no requirement to break your content into tiny pieces"; and
-  "No third-party tool has access to our internal ranking or AI systems."
+  it advises keeping it for SEO); and "There's no requirement to break your content into tiny pieces".
+  For local businesses and ecommerce it says "Using products like Merchant Center (such as Merchant
+  Center feeds) and Google Business Profiles can help your products and services to be visible in both
+  AI responses and other Google Search results." On outside tools, Google's
+  [third-party SEO guidance][google-3p-seo] says "Third-party tools don't have access to our internal
+  ranking data." (read 2026-12-29).
   Since 2026-08-31 every site can opt out of AI Overviews and AI Mode in Search Console: "Sites that opt
   out will not receive traffic or impressions from our generative AI features", and the control "will
   not be used as a ranking signal" for ordinary results ([Google][google-ai-optout]). Search Console
@@ -193,6 +197,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | danishashko/geo-aeo-tracker | 334 stars (`gh api` 2026-11-22); no named independent users or measured benefit in its README (criterion 3). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/danishashko/geo-aeo-tracker> |
 | yaojingang/GEOInflow | 865 stars (`gh api` 2026-11-22), repo created 2026-10-26; no named independent users or measured benefit in its README (criterion 3). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/yaojingang/GEOInflow> |
 | dodopayments/dualmark | 125 stars (`gh api` 2026-11-22); its README names only its maker's own site as a user, pre-1.0 (criterion 3). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-22 | <https://github.com/dodopayments/dualmark> |
+| erkamyaman/is-agent-ready | 83 stars (`gh api`, read 2027-01-01), repo created 2026-12-19; a Rust CLI and agent skill that checks a site for Markdown pages, `llms.txt` and other agent-facing files. Its README names no independent users, and its measured result is the maker's own two sites' score on Cloudflare's scanner (criterion 3). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2027-01-01 | <https://github.com/erkamyaman/is-agent-ready> |
 
 ## Sources
 
@@ -217,6 +222,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Peec AI MCP][peec-mcp] · [Profound MCP][profound-mcp] | Vendor MCP access to visibility data |
 | GitHub repos listed in § Tools | Licenses, stars, dates via the GitHub API, 2026-11-14 |
 | arXiv records: [C-SEO Bench][c-seo-bench], [AutoGEO][autogeo], [E-GEO][e-geo], [Kirsten et al.][kirsten-aio], [Chen et al.][chen-shift], [Nestaas et al.][nestaas-aseo], [Pfrommer et al.][pfrommer-rank], [ACES][aces], [Faghih et al.][faghih-tools], [Advertising to Agents][adv-agents] | GEO research findings |
+| [Google: third-party SEO guidance][google-3p-seo] | What outside SEO, AEO and GEO tools can and cannot know (page footer 2026-06-05, read 2026-12-29) |
 | [OpenAI: Businesses in ChatGPT][oai-businesses] · [Business Hub help][oai-business-help] | Business Hub (beta, 2026-11-10): claim, profile, feed, 28-day insights, limits |
 | [TechRadar (Semrush CMO)][aso-techradar] · [Visualping][aso-visualping] | ASO expansions in vendor usage |
 | [Toolflation (arXiv 2610.28454)][toolflation] · [AX is the New AEO (arXiv 2609.34951)][ax-new-aeo] | Agent-facing optimization research |
@@ -275,3 +281,4 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [osmani-aeo]: https://addyosmani.com/blog/agentic-engine-optimization/
 [agentic-seo]: https://github.com/addyosmani/agentic-seo
 [agentreach]: https://github.com/JoshuaMaddox/agentreach
+[google-3p-seo]: https://developers.google.com/search/docs/fundamentals/third-party-seo
