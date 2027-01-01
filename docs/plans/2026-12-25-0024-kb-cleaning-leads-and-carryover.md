@@ -180,5 +180,5 @@ Other carried rows have no source-map line.
 | N570 | skillshare in the community tooling landscape (fold-in 2027-01-01): one source of skills, rules, MCP and hooks synced across CLIs | agent | Shipped in its PR; licence and release re-read |
 | N571 | brainmaxxing in the memory landscape, second-brain vaults (fold-in 2027-01-01): one dated line with its reflect-and-promote loop and last activity | agent | Shipped in its PR; stars and last push via `gh api` |
 | N572 | jiangshan-map in the browser agents landscape, WebMCP (fold-in 2027-01-01): a site that registers page tools and deep links | agent | Shipped in its PR; WebMCP use read in the repo source |
-| N573 | prod-code as a Not-included row in the code tooling landscape (fold-in 2027-01-01) | agent | Shipped in its PR; stars via `gh api` with a read date |
+| ~~N573~~ | ~~prod-code as a Not-included row in the code tooling landscape (fold-in 2027-01-01)~~ | agent | Shipped in its PR: Not-included row (703 stars, read 2027-01-01) |
 | N574 | Roboflow profile in the community plugins landscape (fold-in 2027-01-01): a skills plugin with a hosted OAuth MCP server, and per-repo licences | agent; owner may drop | Shipped in its PR, or dropped by the owner |
