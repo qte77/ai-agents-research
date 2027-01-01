@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Monitor community sources for Claude Code features, tips, and tricks.
 
-Fetches content from community sources (awesome-claude-code,
-awesome-claude-code-plugins) and identifies entries not yet covered
+Fetches content from community sources (awesome-claude-code; awesome-claude-code-plugins
+is archived: listed and skipped, its state kept) and identifies entries not yet covered
 by existing community docs. claudelog.com is not polled: its changelog text
 duplicates cc-changelog-monitor and its truncated lines made noisy reports.
 Pure parsing lives in lib/community_sources.py.
@@ -23,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from lib.community_sources import extract_markdown_entries
-from lib.monitor_utils import fatal, fetch_text, run_main, run_monitor
+from lib.monitor_utils import SourceSkipped, fatal, fetch_text, run_main, run_monitor
 
 SOURCES: list[dict[str, str]] = [
     {
@@ -37,12 +37,17 @@ SOURCES: list[dict[str, str]] = [
         "url": "https://raw.githubusercontent.com/ccplugins/awesome-claude-code-plugins/main/README.md",
         "type": "markdown",
         "description": "Installable plugin registry with marketplace format",
+        # Reason: dormant (same 330 entries, none new since 2026-10-26); archived here, not
+        # removed, so its seen-state stays and deleting this key re-enables it without re-reports.
+        "archived": "no upstream push since 2026-08-12 (checked 2027-01-01)",
     },
 ]
 
 
 def fetch_and_extract_source(source: dict[str, str]) -> list[dict[str, str]]:
-    """Fetch a markdown source and extract its entries."""
+    """Fetch a markdown source and extract its entries; an archived source is skipped."""
+    if source.get("archived"):
+        raise SourceSkipped(f"archived: {source['archived']}")
     content = fetch_text(source["url"])
     return extract_markdown_entries(content)
 
