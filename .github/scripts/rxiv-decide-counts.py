@@ -25,7 +25,8 @@ def main() -> None:
     with args.summary.open("a") as f:
         f.write("\n## Weekly paper runs: decide() share\n\n")
         f.write(dc.table(runs) if runs else "No triage report carries a decide() line yet.\n")
-    note = dc.drift(runs)
+        f.write(f"\nDrift reference: runs from {dc.REFERENCE_SINCE} on (decide_hi 0.90).\n")
+    note = dc.drift(runs, since=dc.REFERENCE_SINCE)
     if note:
         with args.drift.open("a") as f:
             f.write(note)
