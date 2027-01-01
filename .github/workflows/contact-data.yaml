@@ -1,7 +1,8 @@
 ---
 name: Contact Data
 
-# Fails when a new commit holds an email address or phone number. Also runs on main,
+# Fails when a new commit, a new file name, the branch name or the PR title or description holds
+# an email address or phone number (v0.1.9). Also runs on main,
 # because the squash commit's author and message are written only at merge time.
 on:
   push:
@@ -17,4 +18,4 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: qte77/.github/actions/contact-data@8a8697affccf50c3d336cdc85c5932c103af8ccc  # v0.1.6
+      - uses: qte77/.github/actions/contact-data@9b5b41fe203c238a27c04d74c8cc953a92087015  # v0.1.9
