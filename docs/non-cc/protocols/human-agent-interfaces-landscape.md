@@ -58,7 +58,7 @@ The person and the agent work on the same thing at the same time.
   Background multi-step tasks with a final user confirmation, and display glasses,
   were announced at Google I/O 2026 and were not found on the launch page ([I/O post][google-io]). Why it
   matters: confirmation without a screen.
-- **XiaoZhi** ([78/xiaozhi-esp32][xiaozhi]; documented; MIT, 35,571 stars, latest release v2.8.1 of 2026-12-31,
+- **XiaoZhi** ([78/xiaozhi-esp32][xiaozhi]; shipped; MIT, 35,571 stars, latest release v2.8.1 of 2026-12-31,
   read 2027-01-01). Open-source voice firmware for ESP32-family microcontroller boards. The device does offline
   wake-word detection, audio capture with on-device acoustic echo cancellation, Opus audio coding and local tools
   (speaker, lights, servos) exposed over MCP. The cloud does speech understanding and language model generation;
@@ -72,7 +72,8 @@ The person and the agent work on the same thing at the same time.
 - **Muse Gadget SDK** ([meta/muse-gadget-sdk][muse-gadgets]; documented; Apache-2.0, 3,625 stars, its one release
   is the `ble-preview` prerelease of 2026-11-27, read 2027-01-01). Meta's open-source device SDKs for building
   your own Muse hardware on ESP32, Linux, Zephyr and Beken targets; pairing needs an SDK token and the Gadget SDK
-  Terms. For Muse itself see
+  Terms. Why it matters: a personal agent reachable through screens, buttons, sensors and microphones you wire up
+  yourself. For Muse itself see
   [always-on teammate agents](../agents/always-on-teammate-agents-landscape.md#hosted-products).
 - **Be My AI** (Be My Eyes; shipped, read 2026-12-23). AI visual descriptions for blind and low-vision users
   inside the Be My Eyes app, with human support on hand for tougher requests ([Be My AI][be-my-ai]). Why it matters:
@@ -187,9 +188,10 @@ Our own working rules, drawn only partly from the entries above.
 | [Google eyewear launch][google-eyewear] | Features, confirmation before sending, markets |
 | [Android XR at I/O 2026][google-io] | Announced display glasses and background tasks |
 | [Apple accessibility announcement][apple-a11y] | VoiceOver, Voice Control, wheelchair control |
-| [78/xiaozhi-esp32][xiaozhi] | Device and cloud split, transports, licence, releases |
+| [78/xiaozhi-esp32][xiaozhi] | Device and cloud split, licence, releases |
 | [XiaoZhi MCP protocol doc][xiaozhi-mcp] · [firmware source][xiaozhi-src] | `withUserTools` listing filter and `tools/call` handling |
 | [meta/muse-gadget-sdk][muse-gadgets] | Device SDKs, pairing requirements, licence |
+| [raullenchai/esp32-thinks][esp32-thinks] | README, stars, latest release |
 | [Be My AI][be-my-ai] | AI descriptions with human support for tougher requests |
 | [Apple BCI HID reference][apple-bci] | BCI input protocol and actions |
 | [ClinicalTrials.gov][ct] | Trial registry |
