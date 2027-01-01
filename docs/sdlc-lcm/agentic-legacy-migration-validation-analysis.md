@@ -3,7 +3,7 @@ title: Legacy Migration Validation — Locksmith Loop and Shadow Comparison
 purpose: Validating a legacy-code migration without a human-written oracle: Amex Locksmith Loop (COBOL to Java), and shadow-comparing old and new code (Anthropic Rust migration, GitHub Scientist).
 source: https://arxiv.org/abs/2607.28271
 created: 2026-09-24
-updated: 2026-12-26
+updated: 2027-01-01
 status: assess
 ---
 
@@ -81,6 +81,25 @@ Two new projects apply the same "the original is the oracle" idea to agent-writt
 
 **Trajectory:** migration and shrinking tools are converging on the same loop (freeze behavior, let an agent rewrite, replay until nothing differs), with an explicit wall between the agent that writes and the checks that judge it. Evidence is two new repos and one preprint; no independent user report was found.
 
+## A Measured Migration Case: VB6 to C# (added 2027-01-01)
+
+[arXiv:2608.28972][vb6-paper] (v1 2026-08-29, CC BY 4.0; authors from Group Software, UFMG and
+Ontario Tech) migrated 12 features of one Visual Basic 6 ERP system to C# on .NET 10 with Claude
+Code 2.1.96 and Claude Opus 4.6 (1M context), one generation per feature. The first author checked
+both parts: for database operations he ran the original and the migrated feature on the same scenario
+and compared the database state; for business rules he analysed the execution flows of both by hand.
+A second reviewer checked the 160 business rules only and agreed with him at kappa 0.84. Share of the
+331 instructions (160 rules, 171 database operations) migrated equivalently, by feature complexity
+(Table 5): low 92%, medium 81%, high 47%, overall 70%; business rules alone 83%, 85%, 42% and 69%,
+database operations alone 100%, 77%, 51% and 71%. 100 of the 331 instructions were not migrated. Cost per feature (Table 7): $1.66 low, $4.97 medium, $10.23 high (the abstract gives $10.28
+for high; the table is cited here).
+
+How it relates to the methods above: database state was compared by running old and new side by
+side once per scenario, by hand, and business rules were judged by human analysis; neither was the
+automated, repeated comparison of shadow traffic or Witness Search. Limits the paper names: one system, one model and one agent, and only two high-complexity
+features. Each feature had its own three CLAUDE.md files; the [replication package][vb6-zenodo] holds one
+feature's set as an example, not the ERP code.
+
 ## Sources
 
 | Source | Content |
@@ -92,6 +111,7 @@ Two new projects apply the same "the original is the oracle" idea to agent-writt
 | [Anthropic, "Migrating our Messages API to Rust"][anthropic-rust] | Shadow-verification method, loops and reported CPU / latency figures; read 2026-11-27 |
 | [GitHub blog, "Scientist: Measure Twice, Cut Once"][scientist-post] | Control/candidate experiment method; date and author; read 2026-11-27 |
 | [github/scientist][scientist-repo] | README, LICENSE (MIT) and stars via `gh api`; read 2026-11-27 |
+| [arXiv:2608.28972][vb6-paper] · [replication package][vb6-zenodo] | VB6 to C# case study: setup, Tables 5 and 7, limits; package contents (read 2027-01-01) |
 
 [paper-abs]: https://arxiv.org/abs/2607.28271
 [paper-html]: https://arxiv.org/html/2607.28271v1
@@ -101,3 +121,5 @@ Two new projects apply the same "the original is the oracle" idea to agent-writt
 [go-anything]: https://github.com/boracomet/go-anything
 [nanolize]: https://github.com/NVlabs/nanolize
 [nanolize-paper]: https://arxiv.org/abs/2612.10354
+[vb6-paper]: https://arxiv.org/abs/2608.28972
+[vb6-zenodo]: https://zenodo.org/records/21983175
