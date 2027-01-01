@@ -176,7 +176,8 @@ stars, read 2027-01-01), a world-events dashboard, serves [`llms.txt`][wm-llms],
 fetched 2027-01-01). Its MCP server also declares the `io.modelcontextprotocol/skills` extension and
 handles `skills/list` and `skills/get` ([handler source][wm-handler], which leaves the extension out
 for ChatGPT; we did not call the server). MCP's [`ext-skills`][ext-skills] repository puts the extension
-at the Beta stage and marks its proposal, SEP-2640, Final (read 2027-01-01); worldmonitor's README
+at the Beta stage and marks its Specification Enhancement
+Proposal, SEP-2640, Final (read 2027-01-01); worldmonitor's README
 still calls it a draft.
 
 ## Practical checklist (our synthesis)
