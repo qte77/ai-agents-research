@@ -2,7 +2,7 @@
 title: CC Tools Inventory
 purpose: Point-in-time snapshot of all CC built-in tools, slash commands, and configuration surfaces with permission requirements and categories.
 created: 2026-03-27
-updated: 2026-12-29
+updated: 2027-01-01
 status: adopt
 ---
 
@@ -176,7 +176,7 @@ Commands extracted via `grep -oP` from CLI binary. **Documented** commands are l
 | Command | Purpose | Source |
 |---|---|---|
 | `/access` | Read-only list of the verification programs the account is in, such as the [Cyber Verification Program][cvp]; needs a Claude subscription. The commands page says v2.1.334 or later, while the CHANGELOG lists it under v2.1.335 | [commands][commands], [CHANGELOG][changelog] (read 2026-12-29) |
-| `/advisor` | Set or clear the advisor model (`/advisor off`) that the advisor tool — a server-executed API tool — consults mid-task; it turns off on January 5, 2027, when Claude Code is used through Anthropic's own API and apps (Claude Enterprise in AWS Marketplace excepted), and an environment variable turns it back on for now, per the [Claude changelog][advisor-off] (read 2026-12-24); see [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) | [advisor-cc][advisor-cc] |
+| `/advisor` | Set or clear the advisor model (`/advisor off`) that the advisor tool — a server-executed API tool — consults mid-task; it turns off on January 5, 2027 UTC, or January 20 for Enterprise organizations billed through AWS Marketplace and for Claude Platform on AWS and Claude Models on Google Cloud, and `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` turns it back on for now, per the [advisor page][advisor-cc] (read 2027-01-01) and the [Claude changelog][advisor-off]; see [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) | [advisor-cc][advisor-cc] |
 | `/autofix-pr [prompt]` | Start a cloud session that watches the current branch's pull request and pushes fixes for failed checks and review comments; needs `gh`. See [Auto-fix](../ci-remote/CC-github-actions-analysis.md#auto-fix-a-cloud-session-that-watches-one-pull-request) | [commands][commands] (read 2026-12-18) |
 | `/big-bets [area or idea]` | Start a cloud session that ranks the large jobs that could make or save the most money; public beta on Max, Ultra and Team Premium seats, rolling out gradually (v2.1.354+); see [cloud sessions](../ci-remote/CC-cloud-sessions-analysis.md#find-high-value-work-with-big-bets) | [commands][commands] (read 2026-12-29) |
 | `/buddy` | Seasonal return of the virtual pet beside the message box, December 15 through January 3 UTC; Pro, Max or Ultra, and in the terminal v2.1.347+ with fullscreen rendering | [commands][commands] (read 2026-12-29) |
