@@ -3,7 +3,7 @@ title: CC Memory Tooling Landscape
 purpose: Persistent cross-session memory tools for Claude Code (ByteRover, Claude-Mem, MemPalace, MemSearch, Roampal Core), cross-agent and procedural memory tools, and second-brain vault tools.
 status: research
 created: 2026-06-14
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 Persistent-memory tools for Claude Code. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). For non-CC memory *infrastructure* (Mem0, Zep/Graphiti, Cognee, LangMem, A-MEM), see [agent-frameworks-infrastructure-landscape.md § Agent Memory Infrastructure](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure). CC's native memory: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md).
@@ -527,6 +527,8 @@ Evidence levels: **documented** = stated in the project's README or docs; **ship
 
 Adoption note: page quality depends on the agent following the schema or skills, and neither README read cites an independent third-party benchmark; the scale and accuracy numbers above are the authors' own.
 
+**2027-01-01:** [poteto/brainmaxxing][brainmaxxing] (MIT, 3,451 stars, last push 2026-02-27, read 2027-01-01) is a markdown vault for Claude Code, also readable in Obsidian, where a `/reflect` skill writes notes and a [`/meditate` skill][brainmaxxing-meditate] audits them and promotes a pattern to a principle only if it is independent, actionable and evidenced by two or more notes (documented in its skill files, not tested).
+
 ## Benchmarks
 
 Two long-term-memory benchmarks recur in this space. **Most per-framework numbers are vendor self-reported** — each project's own run on the public dataset, with its own LLM/harness — not produced or audited by the benchmark authors, and not directly comparable across rows. Treat as directional.
@@ -579,6 +581,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [ai-memory][ai-memory] | Cross-agent long-term memory (Rust) |
 | [Byterover][byterover] · [paper][byterover-paper] | Agent memory layer (CLI) |
 | [gbrain][gbrain] · [COG-second-brain][cog] | Second-brain vault tools (READMEs, `gh api`, 2026-11-17) |
+| [brainmaxxing][brainmaxxing] · [meditate skill][brainmaxxing-meditate] | Markdown vault with reflect and principle-promotion skills (README, LICENSE, skill files, `gh api`, 2027-01-01) |
 | [claude-mem][claude-mem] · [docs][claude-mem-docs] · [configuration][claude-mem-config] | Cross-agent memory plugin (README, releases, `gh api`, 2026-11-09) |
 | [claude-reflect][claude-reflect] | Correction/preference memory plugin for Claude Code |
 | [Yugabyte home page][yb-home] · [Yugabyte blog][meko-blog] · [Kiro post][meko-kiro] · [mekodata.ai][meko-site] · [ContextCon][contextcon] | Shared agent context layer, decision traces, token claim, hackathon (read 2026-12-16; home page and repo stats read 2026-12-26) |
@@ -620,6 +623,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [claude-reflect]: https://github.com/BayramAnnakov/claude-reflect
 [gbrain]: https://github.com/garrytan/gbrain
 [cog]: https://github.com/huytieu/COG-second-brain
+[brainmaxxing]: https://github.com/poteto/brainmaxxing
+[brainmaxxing-meditate]: https://github.com/poteto/brainmaxxing/blob/main/.agents/skills/meditate/SKILL.md
 [core]: https://github.com/RedPlanetHQ/core
 [core-benchmark]: https://github.com/RedPlanetHQ/core-benchmark
 [cortexdb]: https://github.com/liliang-cn/cortexdb
