@@ -308,9 +308,9 @@ the blog post, and its agent loop is the inner loop listed under
 |---|---|---|---|---|---|
 | Developers misjudge AI's effect | [METR 2025][metr-rct] | Randomized trial | 16 developers, 246 tasks | Forecast +24%, believed +20%, measured 19% slower; marked out of date | Observed, small sample |
 | Same, later | [METR 2026][metr-uplift] | Follow-up with selection problems | 57 developers, 800+ tasks | -18% and -4%, CIs include zero or a speedup; METR calls it unreliable | Observed, METR's own caveat |
-| High adoption comes with more output and worse quality | [Faros 2026][faros-whiplash] ([PDF][faros-whiplash-pdf]), [later report][faros-speed-trap] | Vendor telemetry, within-company correlation | 22,000 developers, 4,000 teams | Incidents per PR +242.7%, later +14.5%; PRs merged without review +31.3%, later +76.3%; code churn +861%; median time in PR review +441.5% (PDF pp. 10, 15, 17, 20) | Observed, correlational, vendor |
+| High adoption comes with more output and worse quality | [Faros 2026][faros-whiplash] ([PDF][faros-whiplash-pdf]), [later report][faros-speed-trap] | Vendor telemetry, within-company correlation | 22,000 developers, 4,000 teams | Incidents per PR +242.7% (PDF p. 20), later +14.5%; PRs merged without review +31.3% (p. 15), later "increased to 76.3%" (no baseline given); first report also: code churn (lines deleted to lines added) +861% (p. 10), median time in PR review +441.5% (p. 17) | Observed, correlational, vendor |
 | Larger batches are harder to review | [DORA 2025][dora-2025] | Survey, June 13 to July 21, 2025 | nearly 5,000 | AI raises throughput and instability; authors hypothesize review of larger batches is part of why | Hypothesis in a survey report |
-| Delegating to AI lowers comprehension | [Anthropic, 2026-01-29][anthropic-skills]; paper [arXiv 2601.20245][shen-tamkin] (Shen, Tamkin) | Randomized trial, mostly junior engineers, learning a new asynchronous library | 52 | Quiz 50% (AI) vs 67% (hand-coding), d = 0.738, p = 0.01 (paper §5.2.2: 4.15 of 27 points, 15.4%); speed difference not significant | Observed, preliminary, authors' caveats |
+| Delegating to AI lowers comprehension | [Anthropic, 2026-01-29][anthropic-skills]; paper [arXiv 2601.20245][shen-tamkin] (Shen, Tamkin) | Randomized trial, mostly junior engineers, learning a new asynchronous library | 52 | Quiz 50% (AI) vs 67% (hand-coding), d = 0.738, p = 0.01 per the post; the paper's v3 (numbers corrected 2026-11-23) gives a 4.15-point gap on a 27-point quiz, 15.4% (§5.2.2); speed difference not significant | Observed, preliminary, authors' caveats |
 | AI frees time for valuable work (counter-evidence) | [DORA 2025][dora-2025] | Survey | nearly 5,000 | Higher adoption goes with more time on valuable work; authors say it may be too early | Survey association |
 
 **Pros of the lens:** it names the mechanism (production gets cheaper, downstream cost grows) and ties it to testable terms (price elasticity, cost share, saturation). **Cons:** code is accumulated and maintained, not consumed, so a bottleneck reading (the scarce input moves from writing to reviewing) fits as well; no elasticity is measured; and "Jevons" is also used for any demand growth, including in executives' posts that give no data, which we treat as rhetoric and do not cite. **Verdict:** a hypothesis lens, not a finding. The measurable claim is narrower: review and comprehension capacity limit what a team can safely merge, and the sources above (correlational, vendor-published or preliminary) point that way without proving a rebound.
@@ -318,14 +318,15 @@ the blog post, and its agent loop is the inner loop listed under
 **Human-cost terms (read 2027-01-01).** Three recent terms name where the review and comprehension
 capacity goes; all three come from essays or a preprint, not from trials of agentic teams.
 
-- **Cognitive surrender** is the title term of a [PsyArXiv preprint][shaw-nave] by Steven Shaw and
-  Gideon Nave (Wharton; posted 2026-01-12; N = 1,372 and 9,593 trials per the OSF record). In
+- **Cognitive surrender** (accepting an AI's answer without checking it) is the title term of a
+  [PsyArXiv preprint][shaw-nave] by Steven Shaw and Gideon Nave (posted 2026-01-12; N = 1,372 and
+  9,593 trials per the OSF record; Osmani places them at Wharton). In
   [Osmani's summary][osmani-surrender] (2026-05-05), participants accepted the AI's wrong answer on 73%
   of the trials where it was wrong. The preprint's PDF was not read here, so that figure and its
   denominator are his, not checked in the paper.
 - **Orchestration tax.** [Osmani][osmani-orch-tax] (2026-05-24) uses it for the cost of running more
-  agents than the people who review and merge their work can absorb, since that capacity is one serial
-  resource; he credits the name to Richard Seroter (a Google I/O panel). He gives no measurement.
+  agents than one person's attention can review and merge, since that attention is a serial resource;
+  he says Richard Seroter gave the problem a name on a Google I/O panel. He gives no measurement.
 - **Review by blast radius.** [Osmani][osmani-review] (2026-06-15): "How much review a change needs
   depends almost entirely on its blast radius"; he also weighs how long the code will live and how many
   people must understand it, and tiers review by risk, not by who or what wrote the change. It is the
@@ -334,8 +335,8 @@ capacity goes; all three come from essays or a preprint, not from trials of agen
 
 The comprehension trial in the table above measures how people learn a new library with AI help
 (skill formation), not the decay of skill they already have; no source here measures skill decay in
-agentic teams. The debt these costs build up is split in the
-[three kinds of debt](#loop-engineering-in-practice) lens above.
+agentic teams. For the debt that unreviewed output leaves behind, see the
+[three kinds of debt](#loop-engineering-in-practice) lens above, which predates these terms.
 
 ### Above the loop: estate engineering (our extension)
 
