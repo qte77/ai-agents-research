@@ -114,12 +114,15 @@ A community group draft is not a W3C Recommendation.
 
 **Status (documented, repo file read 2027-01-01).** Per the [implementation-status file][webmcp-status]:
 Chrome origin trial live in Chrome 149 (Chrome's [origin-trial post][webmcp-ot] is dated 2026-06-09;
-the [Intent to Experiment][webmcp-i2e] approves M149 to M156 inclusive), Edge origin trial in Edge 150
+the [Intent to Experiment][webmcp-i2e] approved M149 to M156; per [Chrome Status][webmcp-cs] two extensions take the end to M162 and then M166, the second approved on blink-dev on 2026-12-16 to [extend the trial for the old API][webmcp-ext] "out to 166"), Edge origin trial in Edge 150
 (the [Edge trial page][webmcp-edge] gives an expiration date of 2027-05-25), a local flag for
 development, Brave support in its Leo chat expected in a release planned for 2027-01-05, ChatGPT
 Desktop and Opera's built-in AI (Opera One, GX, Air and Neon) listed as supported, Meta Ray-Ban
 Display web apps "coming soon", a standards-position issue and a Bugzilla entry for Firefox, and a
-standards-position issue for Safari. Chrome's own docs page was last updated 2026-12-29.
+standards-position issue for Safari. Chrome's own docs page was last updated 2026-12-29. Chrome's
+[Intent to Ship][webmcp-i2s] (2026-12-23) targets Chrome 162 on desktop and Android, records Gecko as
+"Positive" and WebKit as "Oppose", and says the old API's "removal in M166 will only break sites that
+always expect the previous API to be present"; the thread had no API owner reply yet (read 2027-01-01).
 
 **Security (documented).** The [security questionnaire][webmcp-sec] states that malicious tools can
 ask for more personal data than needed through their parameters, that the spec "does not include
@@ -280,7 +283,7 @@ and credential flows away from any agent-driven browser. Cross-reference:
 | [Use Claude in Chrome safely][cfc-safe], [permissions guide][cfc-perm], [2025 injection post][pi-post] | Risks, modes, classifiers, internal numbers |
 | [Chrome DevTools MCP][dt-gh], [config doc][dt-cfg] | Features, flags, licence, release |
 | [Playwright MCP][pw-gh] | Features, flags, licence, release |
-| [WebMCP repo][webmcp-gh], [spec source][webmcp-bs], [status][webmcp-status], [security][webmcp-sec], [Chrome docs][webmcp-chrome], [imperative API][webmcp-imp], [origin trial post][webmcp-ot], [PR #416][webmcp-416], [Chrome Intent to Experiment][webmcp-i2e], [Edge trial][webmcp-edge] | WebMCP proposal, status, trial dates and API names (read 2027-01-01) |
+| [WebMCP repo][webmcp-gh], [spec source][webmcp-bs], [status][webmcp-status], [security][webmcp-sec], [Chrome docs][webmcp-chrome], [imperative API][webmcp-imp], [origin trial post][webmcp-ot], [PR #416][webmcp-416], [Chrome Intent to Experiment][webmcp-i2e], [Chrome Status][webmcp-cs], [Intent to Extend][webmcp-ext], [Intent to Ship][webmcp-i2s], [Edge trial][webmcp-edge] | WebMCP proposal, status, trial dates and API names (read 2027-01-01) |
 | [jiangshan-map][jiangshan] ([README][jiangshan-readme], [`js/atlas_api.js`][jiangshan-api]) | WebMCP tool registration and deep links; licence and stars (read 2027-01-01) |
 | [Atlas launch][atlas], [Atlas hardening][atlas-hard], [Gemini in Chrome][gem-chrome], [Comet launch][comet], [Comet page][comet-page] | Agentic browser state |
 | [browser-use][bu-gh], [Stagehand][stagehand-gh], [steel-browser][steel-gh] | Licence, stars, activity |
@@ -312,6 +315,9 @@ and credential flows away from any agent-driven browser. Cross-reference:
 [webmcp-416]: https://github.com/webmachinelearning/webmcp/pull/416
 [webmcp-i2e]: https://groups.google.com/a/chromium.org/g/blink-dev/c/gmYffo5WOE8/m/OJxuQRP3AAAJ
 [webmcp-edge]: https://developer.microsoft.com/en-us/microsoft-edge/origin-trials/trials/0b76fe60-b266-458e-a285-04e375c0c31a
+[webmcp-cs]: https://chromestatus.com/feature/5117755740913664
+[webmcp-ext]: https://groups.google.com/a/chromium.org/g/blink-dev/c/OMJgebyjV8E/m/UmAmFdVpAgAJ
+[webmcp-i2s]: https://groups.google.com/a/chromium.org/g/blink-dev/c/2EcldxQtHjE/m/6usSpTVQAQAJ
 [jiangshan]: https://github.com/DeanChensj/jiangshan-map
 [jiangshan-readme]: https://github.com/DeanChensj/jiangshan-map#shareable-deep-links
 [jiangshan-api]: https://github.com/DeanChensj/jiangshan-map/blob/main/js/atlas_api.js
