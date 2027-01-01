@@ -2,7 +2,7 @@
 title: AWS Agent Stack Analysis — Bedrock AgentCore, Agents Classic, Quick
 purpose: First-party read of what AWS ships for business and developer agents (services, least-privilege IAM, identity, licences, regions, release status), with Claude availability; no prices.
 created: 2026-11-20
-updated: 2026-12-10
+updated: 2027-01-01
 status: assess
 ---
 
@@ -49,8 +49,8 @@ them today; AWS renames often.
 Claude on AWS has two separate paths. Amazon Bedrock is AWS-managed: CC setup (env variables) is in
 [CC-model-provider-configuration.md § AWS Bedrock][cc-bedrock]; not restated. **Claude Platform on AWS** is
 the Anthropic-managed path, documented separately by [Claude Code][cc-cpoaws]; the corpus tracks which
-features differ in [CC-advisor-tool-analysis.md][cc-advisor] (the advisor tool is available to API callers
-there, not to Claude Code). For an
+features differ in [CC-advisor-tool-analysis.md][cc-advisor] (the advisor tool is available there to API callers
+and, from Claude Code v2.1.300, to Claude Code until its Claude Code turn-off on January 20, 2027 UTC). For an
 AgentCore-hosted agent calling Claude, the documented execution-role actions are `bedrock:InvokeModel` and
 `bedrock:InvokeModelWithResponseStream` ([runtime permissions][ac-perm]).
 
