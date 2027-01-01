@@ -37,7 +37,7 @@ SOURCES: list[dict[str, str]] = [
         "url": "https://raw.githubusercontent.com/ccplugins/awesome-claude-code-plugins/main/README.md",
         "type": "markdown",
         "description": "Installable plugin registry with marketplace format",
-        # Reason: dormant (same 330 entries, none new since 2026-10-26); archived here, not
+        # Reason: dormant (same 330 entries, none new after 2026-09-21); archived here, not
         # removed, so its seen-state stays and deleting this key re-enables it without re-reports.
         "archived": "no upstream push since 2026-08-12 (checked 2027-01-01)",
     },
