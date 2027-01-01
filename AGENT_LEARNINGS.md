@@ -15,9 +15,9 @@ description: Non-obvious patterns that prevent repeated mistakes across sprints
 
 ### A merge refused with "Required status check CodeFactor is expected" means the branch is behind
 
-- **Context**: Merging PRs here past the signed-commit rule (owner-approved), several PRs in a row.
+- **Context**: Merging several PRs in a row (first seen when the owner approved merges past the signed-commit rule).
 - **Problem**: `main` requires CodeFactor on an up-to-date head (`strict_required_status_checks_policy`). After one PR merges the others are behind, and the merge is refused even though CodeFactor was green on the old head. GitHub's `mergeable_state` lags and can still read `clean` or `unknown` right after a merge, so checking it doesn't help.
-- **Solution**: compare the PR head against `main` (`gh api repos/<o>/<r>/compare/main...<head>` → `behind_by`). If it's behind, update the branch, wait for CodeFactor on the new head, then merge. Unsigned bot commits (weekly triage PRs) merge the same way; no owner-signed commit is needed. Recurred on #725, #733, #735, #745, #752–#760.
+- **Solution**: compare the PR head against `main` (`gh api repos/<o>/<r>/compare/main...<head>` → `behind_by`). If it's behind, update the branch, wait for CodeFactor on the new head, then merge. Recurred on #725, #733, #735, #745, #752–#760. Unsigned bot commits (weekly triage PRs) no longer merge this way (since 2026-11-30): re-apply the bot's diff as a signed commit, check the changed lines against the bot PR, and close the bot PR as superseded (plan 0020, the N125 method).
 
 ### CodeFactor stuck "in progress", and bot PRs whose Lint shows `action_required`
 
