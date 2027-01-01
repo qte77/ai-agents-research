@@ -2,7 +2,7 @@
 title: Goal Tracking & Attribution Landscape
 purpose: How an agentic coding fleet ties work to stated goals (top-down cascade, bottom-up attribution), with the qte77 estate as worked reference and the commercial OKR/PM tooling baseline it diverges from.
 created: 2026-06-28
-updated: 2026-11-23
+updated: 2027-01-01
 status: assess
 ---
 
@@ -33,7 +33,7 @@ The substance of this landscape is four first-party implementations at different
 
 [qte77/qte77][qte77] is the meta-orchestration repo:
 
-- `goals.json` — a minimal machine-writable OKR schema (v0.1.0). It currently holds `goals: []`; the human→agent handoff boundary is explicit (humans set goals, orchestrators read them), and the array stays empty until a cockpit/dashboard consumer pressure-tests the schema.
+- `goals.json` — a machine-writable OKR schema. Version 0.3.0 (2026-12-31) holds six goals with eleven key results, one of them achieved, and `STATUS.md` is a rollup generated from it by `scripts/goal_rollup.py` (read 2027-01-01). The human→agent handoff boundary is explicit (humans set goals, orchestrators read them).
 - `docs/cto-handbook-mapping.md` — the OKR home: it maps the [Startup CTO Handbook][cto-map]'s "OKRs / measuring success" chapter onto `goals.json`, under the same *"agents propose, humans decide"* boundary.
 - `docs/architecture.md` — states the `goals → specs → builds → learnings` loop above.
 
