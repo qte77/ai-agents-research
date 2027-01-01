@@ -3,7 +3,7 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 ## Summary
@@ -957,12 +957,12 @@ Two skill sets that encode how an agent should work rather than what it should b
 
 ### mattpocock/skills (Matt Pocock)
 
-**Repo**: [mattpocock/skills][mpskills] | **Stars**: 338,885 (read 2026-12-04) | **License**: MIT (LICENSE file)
+**Repo**: [mattpocock/skills][mpskills] | **Stars**: 364,495 (read 2027-01-01) | **License**: MIT (LICENSE file)
 
 "Skills for Real Engineers", described by its author as his own `.agents` directory. The README splits
 skills by who invokes them: user-invoked skills you type (for example `/grill-me`), and model-invoked
 skills the agent loads itself. It lists 11 user-invoked and 9 model-invoked engineering skills, plus 5
-user-invoked and 2 model-invoked productivity skills (README reference section, counted 2026-12-04).
+user-invoked and 2 model-invoked productivity skills (README reference section, counted 2027-01-01).
 
 - **`/retro`** (engineering, user-invoked): suggests improvements to the agent's environment after a
   session, such as navigation, automated checks, coding standards, steering files and tooling.
@@ -977,7 +977,8 @@ Codex (`codex plugin marketplace add mattpocock/skills`), GitHub Copilot and Gem
 through `npx skills`, and says the skills target failure modes seen
 with "Claude Code, Codex, and other coding agents". A first-run `/setup-matt-pocock-skills` configures the
 issue tracker, triage labels and docs location. The repo also carries a changeset-based release flow, a
-`SCOPE.md` and an `.out-of-scope` folder. Not compared against
+`SCOPE.md` and an `.out-of-scope` folder. Its skills keep a project's shared vocabulary in a `GLOSSARY.md`,
+a convention the README says was earlier named `CONTEXT.md`. Not compared against
 [superpowers](#superpowers-obra--jesse-vincent) or [agent-skills](#agent-skills-addy-osmani) here.
 
 ### ub-mode (Robert C. Martin)
@@ -1066,7 +1067,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [DeadInternetStudios/100x-engineer-skill][x100] | Long-running build-and-review skill (5,572 stars, MIT; README read 2026-12-08) |
 | [erkamyaman/unslop-anything][unslop-repo] | AI-looking-UI detector skill with a CI exit code (565 stars, MIT, v3.3.0; `gh api` checked 2026-11-29) |
 | [UI and design skills cluster][uupm] | ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, jakubkrehel/skills, hallmark, gsap-skills, reanimate, scroll-world, dimensional-drawing: licences from LICENSE files, stars and README host lists (`gh api` and README, read 2026-12-04) |
-| [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (338,885 and 9,227 stars, both MIT; read 2026-12-04) |
+| [mattpocock/skills][mpskills] · [unclebob/ub-mode][ubmode] | Engineering-discipline skill sets (364,495 stars, read 2027-01-01, and 9,227 stars, read 2026-12-04; both MIT) |
 | [scottduncanai/pid-to-knowledge-graph][pidkg-repo] | P&ID-to-knowledge-graph Claude skill (431 stars, MIT, created and last pushed 2026-11-08; `gh api` checked 2026-11-26) |
 | [BBuf/AI-Infra-Auto-Driven-SKILLS][bbuf-skills] | LLM-serving performance skills and evidence rules (1,224 stars, no licence, read 2026-12-08) |
 | [Klotzkette/claude-fuer-deutsches-recht][kk-recht] and the packs in Not included | Legal skill packs: README, NOTICE, LICENSE files and `gh api` stars, dates and contributors (read 2026-12-22) |
