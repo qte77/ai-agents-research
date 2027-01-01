@@ -3,7 +3,7 @@ title: GitHub Copilot CLI Analysis
 source: https://github.com/github/copilot-cli
 purpose: Analysis of GitHub Copilot CLI as a terminal coding agent sharing the agentic harness of the Copilot coding agent, distinct from its cloud surface, plus the Copilot SDK that embeds the same engine.
 created: 2026-06-11
-updated: 2026-12-23
+updated: 2027-01-01
 status: assess
 ---
 
@@ -33,6 +33,23 @@ cost is access control, not a new vendor.
 Default model is **`claude-sonnet-5.5`**; `/model`, `--model` or `COPILOT_MODEL` switches across providers
 (Anthropic, OpenAI, Google), for example to `gpt-5.4` or `gpt-6.2-sol` ([command reference][copilot-cli-ref], read 2026-12-11). The harness plans,
 executes multi-step workflows, and can **delegate to subagent processes**.
+
+**Harness comparison (vendor-reported).** GitHub's [harness evaluation][harness-eval] of 2026-06-25 (read
+2027-01-01) ran Copilot CLI against Claude Code on Claude Sonnet 4.6 and Opus 4.7, and against Codex CLI on GPT-5.4
+and GPT-5.5, with the same model and task in each pair, on SWE-bench Verified, SWE-bench Pro, SkillsBench,
+TerminalBench 2.0 and the internal Windows benchmark Win-Hill. GitHub's headline: task resolution on par, with
+differences it puts within run-to-run variance, and lower token use "across most configurations".
+
+- **Tokens:** per the chart's description, Copilot CLI used fewer tokens with Sonnet 4.6 and Opus 4.7 on every
+  benchmark, and with GPT-5.4 and GPT-5.5 on all but SWE-bench Verified, where the chart description puts it 7% and 4% worse. The post
+  gives per-benchmark figures only in chart images.
+- **Conditions:** medium reasoning effort and matched context window and prompt token limits throughout; no tool
+  search or MCP servers except on TerminalBench 2.0, which ran under default settings (tool search on for Claude
+  Code, GitHub's MCP server for Copilot CLI) and is the post's example of run-to-run variance. Benchmarks under 100
+  tasks report the best of five runs.
+
+The post compares harnesses, not Copilot against raw model API calls, and its models are older than the default
+above.
 
 ### Built-in agents
 
@@ -217,6 +234,7 @@ the hook and ends the turn anyway" ([hooks][goal-copilot-hooks]).
 | [Copilot CLI custom instructions][copilot-cli-instructions] | Instruction files incl. AGENTS.md / CLAUDE.md / GEMINI.md (checked 2026-10-24) |
 | [Using Copilot CLI][copilot-cli-use] | AI Credits in `/usage` (checked 2026-10-24) |
 | [ACP server reference][copilot-acp] | `--acp`, stdio and TCP transports, preview status (read 2026-12-23) |
+| [Harness evaluation post][harness-eval] | Vendor comparison with Claude Code and Codex CLI (2026-06-25, read 2027-01-01) |
 | [microsoft/copilot-sdk][copilot-sdk] | README, MIT licence, languages, auth and BYOK, rename notice, releases (2026-11-20; releases re-read 2026-12-04) |
 | [Changelog: decision models][cl-decision], [programmatic tool calling][cl-ptc], [server-to-server auth GA][cl-s2s] | December 2026 additions (read 2026-12-14) |
 | [Copilot SDK 2.0 post][copilot-sdk-2] | v2.0 architecture changes, breaking changes, vendor benchmark (2026-11-17, read 2026-12-04) |
@@ -224,6 +242,7 @@ the hook and ends the turn anyway" ([hooks][goal-copilot-hooks]).
 [copilot-cli-repo]: https://github.com/github/copilot-cli
 [copilot-cli-ref]: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
 [copilot-sdk]: https://github.com/microsoft/copilot-sdk
+[harness-eval]: https://blog.github.com/ai-and-ml/github-copilot/evaluating-performance-and-efficiency-of-the-github-copilot-agentic-harness-across-models-and-tasks/
 [cl-decision]: https://github.blog/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/
 [cl-ptc]: https://github.blog/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/
 [cl-s2s]: https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/
