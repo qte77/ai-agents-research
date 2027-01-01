@@ -45,7 +45,7 @@ differences it puts within run-to-run variance, and lower token use "across most
   (+7%) and GPT-5.5 (+4%).
 - **Resolution:** the difference in adjusted resolution rate ranged from -8.0 to +7.1 percentage points (chart, read
   2027-01-01).
-- **Conditions:** medium reasoning effort, matched context window and prompt limits, no tool search or MCP servers;
+- **Conditions:** medium reasoning effort, matched context window and prompt token limits, no tool search or MCP servers;
   benchmarks under 100 tasks report the best of five runs. Run-to-run spread is plotted only for TerminalBench 2.0,
   which ran under default settings.
 
