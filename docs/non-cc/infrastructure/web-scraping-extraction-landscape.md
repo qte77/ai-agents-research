@@ -3,7 +3,7 @@ title: Web Scraping and Data Extraction — Tool Landscape
 source: https://github.com/qte77/polyfetch-scrape/blob/main/docs/scraping-landscape.md
 purpose: Single-source-of-truth catalog of scraping, crawling, and extraction tooling for agent/RAG pipelines across the qte77 ecosystem
 created: 2026-04-23
-updated: 2026-12-31
+updated: 2027-01-01
 status: reference
 ---
 
@@ -135,7 +135,7 @@ A third way to feed a rendered page to an LLM, between raw DOM/HTML and vision/s
 | Tool | License | Pricing | Differentiator |
 |------|---------|---------|----------------|
 | [Crawl4AI](https://github.com/unclecode/crawl4ai) | Apache-2.0 | Free | Fully local, no API keys, Markdown/JSON output, MCP server |
-| [Firecrawl](https://www.firecrawl.dev/) | AGPL-3.0 | Free–$333/mo | One API call = clean Markdown; self-hostable |
+| [Firecrawl](https://www.firecrawl.dev/) | AGPL-3.0 | Free–$749/mo, Enterprise custom ([pricing](https://www.firecrawl.dev/pricing), read 2027-01-01) | One API call = clean Markdown; self-hostable, also as a single local binary (below) |
 | [ScrapeGraphAI](https://scrapegraphai.com/) | MIT | Free–$500/mo | Natural language prompts build scraping pipelines |
 | [Jina Reader](https://jina.ai/reader/) | Apache-2.0 | 50K free/mo | HTML→Markdown via SLM (ReaderLM-v2) |
 | [Diffbot](https://www.diffbot.com/) | SaaS | From $299/mo | CV-based auto-extraction; Knowledge Graph API |
@@ -143,6 +143,8 @@ A third way to feed a rendered page to an LLM, between raw DOM/HTML and vision/s
 **When to use what**: Crawl4AI for free local LLM-ready output. Firecrawl for managed/enterprise. Jina for lightweight HTML→Markdown.
 
 **Firecrawl Universal Scrape** (announced 2026-10-08, [Firecrawl blog](https://www.firecrawl.dev/blog/universal-scrape)): the `/scrape` endpoint now also returns third-party provider data, bringing "more of the data your agents need into the `/scrape` endpoint you already use". Provider calls go through Alexandria, Firecrawl's provider layer, via an `alexandria` object (`provider`, `capability`, `options`); the post says "Alexandria has more than 200 providers" (Firecrawl's figures vary by page: "100+" in the [Claude changelog][fc-alex-claude] 2026-09-24 but "550+" on the [Claude integration page][fc-claude-integration] (read 2026-11-24), "550+" in the [ChatGPT blog][fc-alex-chatgpt] 2026-09-29 and its [data-connectors post][fc-data-connectors] dated 2026-10-21; the [catalog][fc-alex-site] gives only per-category counts, no total, so treat the total as unsettled), of which Universal Scrape works with "a growing selection", e.g. Apollo, FullEnrich and Data Legion (people and companies), Fiscal.ai and Benzinga (financial data), Particle (podcasts). Provider calls are "billed in Firecrawl credits at each tool's listed price"; some providers need an org admin to accept their terms first. The post states no GA/beta status. Our reading (not a Firecrawl claim): this moves Firecrawl from scraper toward data broker; the same API key now reaches paid third-party datasets, so budget and data-licensing review belong with the integration. Hosted route (Firecrawl's documentation, read 2026-11-24, not tested): the same Alexandria catalog is reachable from a ChatGPT plugin and a Claude directory connector via Firecrawl-account sign-in (no API key), and from other MCP clients via the hosted OAuth or API-key endpoint. Billing, sign-in, tool counts and evidence levels: [Hosted Connector Route](../../cc-native/plugins-ecosystem/CC-web-scraping-plugins-analysis.md#hosted-connector-route-chatgpt-and-claude).
+
+**Firecrawl Local** (added to the repository 2026-11-11, [PR #5685][fc-local-pr]; [crate `firecrawl-local`][fc-local-crate] 0.1.1, AGPL-3.0, read 2027-01-01): one binary that runs scrape, crawl, map and document parsing on your own machine, with an MCP server and the v2 API on localhost ([README][fc-local-readme]). It is installed with `cargo install` (Rust and a C compiler). Chrome or Chromium is needed only for pages that need JavaScript (and for screenshots), and the MCP server needs Node.js 22 or newer; `init` registers it with several agent clients and backs up each config file first. The pattern is local-first with provenance-marked cloud escalation, so "local" is not offline by default. With `FIRECRAWL_CLOUD` unset, web search, `/v2` routes the binary does not serve, and single-page scrapes the site refuses go to Firecrawl cloud; Alexandria calls do too once you sign in (batch scrape and crawl have no cloud retry). In the [source][fc-local-cloud], the retry also fires when the local fetch fails or times out, and it does not check whether the host is private (our reading of the code, not tested). A page the cloud fetched carries `"source": "firecrawl-cloud"`, and cloud calls carry a random install ID and the calling tool's name. Values: `auto` (the default), `search` (drops the retry and forwards only search routes), `off`; an unrecognised value counts as `off`. Set `off` where URLs or queries must not leave the machine. The crate version is separate from the repository's tags: GitHub's latest release object is v2.11.0 (2026-06-19), with tags continuing well past it (read 2027-01-01).
 
 ## Search APIs
 
@@ -411,6 +413,7 @@ Each tool links to its first-party page inline in the tables above. This catalog
 | Pricing pages: [Exa](https://exa.ai/pricing), [Tavily](https://docs.tavily.com/documentation/api-credits), [Serper](https://serper.dev/), [SerpAPI](https://serpapi.com/pricing), [Brave](https://brave.com/search/api/) | Search API prices, read 2026-11-18 |
 | [Perplexity pricing][pplx-pricing] · [Perplexity Search Service terms][pplx-terms] · [Custom Search JSON API][google-cse] · [Gemini API pricing][gemini-pricing] · [Gemini API terms][gemini-terms] | Search prices, limits, shutdown date and permitted use, read 2026-12-18 |
 | [Firecrawl Alexandria in Claude][fc-alex-claude] · [in ChatGPT and Codex][fc-alex-chatgpt] · [data connectors][fc-data-connectors] · [Claude integration][fc-claude-integration] · [catalog][fc-alex-site] | Provider-count figures, hosted connector route |
+| [Firecrawl Local README][fc-local-readme] · [`cloud.rs`][fc-local-cloud] · [PR #5685][fc-local-pr] · [crate][fc-local-crate] | Local mode scope, cloud hand-off and its settings (read 2027-01-01) |
 | [Proxyway 2025 report][proxyway] · [AICC arXiv 2511.16397][aicc] | Scrape-quality evidence |
 | [hiQ stipulation][hiq-stip] · [Nebius newsroom][nebius-tavily] · [TechCrunch 2024-02-26][tc-meta-bd] · [Proskauer][proskauer-hiq] · [ZwillGen][zwillgen-hiq] · [Farella Braun][fbm-meta] · [TheNextWeb][tnw-serpapi] | Legal note (secondary summaries) |
 
@@ -459,3 +462,7 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [blood-browser]: https://github.com/context-dot-dev/blood-browser
 [blood-browser-bench]: https://github.com/context-dot-dev/blood-browser/blob/main/docs/BENCHMARKS.md
 [blood-lang]: ../../sdlc-lcm/agentic-engineering-disciplines-landscape.md#loop-engineering-in-practice
+[fc-local-readme]: https://github.com/firecrawl/firecrawl/blob/main/apps/local/README.md
+[fc-local-cloud]: https://github.com/firecrawl/firecrawl/blob/main/apps/local/src/cloud.rs
+[fc-local-pr]: https://github.com/firecrawl/firecrawl/pull/5685
+[fc-local-crate]: https://crates.io/crates/firecrawl-local
