@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   bump:
-    uses: qte77/.github/.github/workflows/bump-version.yml@58b6a654ae7a4dddbb115ac661f9968fdc4a6348  # main 2026-12-18 (qte77/.github#94)
+    uses: qte77/.github/.github/workflows/bump-version.yml@9b5b41fe203c238a27c04d74c8cc953a92087015  # v0.1.9
     permissions:
       contents: write
       pull-requests: write
