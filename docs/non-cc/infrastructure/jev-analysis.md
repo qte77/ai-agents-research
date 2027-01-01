@@ -2,7 +2,7 @@
 title: Jev (TypeSafe AI) — System-One Decision Model
 purpose: What Jev is (question types, pricing, limits) and the qte77/feelings measured pilot using it as a pre-CI code-review gate.
 created: 2026-09-30
-updated: 2026-12-23
+updated: 2027-01-01
 status: trial
 ---
 
@@ -28,11 +28,11 @@ weigh multiple factors in one call.
 
 ## Pricing and Limits
 
-Verified at [docs.typesafe.ai/models][typesafe-models] on 2026-09-30 and re-checked 2026-11-26 and 2026-12-23 — re-check before
+Verified at [docs.typesafe.ai/models][typesafe-models] on 2026-09-30 and re-checked 2026-11-26, 2026-12-23 and 2027-01-01 — re-check before
 relying on these:
 
-- Models: `jev-1.16.0` (launched 2026-12-16), `jev-1.14.0` (available from 2026-10-14, read 2026-11-26) and `jev-1.13.0`, all listed and pinnable. Jev 1.16 is TypeSafe's first "LTSafe" (long-term support) model: TypeSafe guarantees it through at least 2028-12-16 and promises at least 12 months' notice before retiring it. The `jev-latest` alias, the default in TypeSafe's client SDKs, still points to `jev-1.14.0`; `jev-preview` now points to `jev-1.16.0` (read 2026-12-23).
-- Input tokens cost $0.042 per million ($42 per billion); output tokens are free. Jev 1.16 costs half that, $0.021 per million, through 2026-12-31 (UTC); the standard rate applies from 2027-01-01 (read 2026-12-23).
+- Models: `jev-1.16.0` (launched 2026-12-16), `jev-1.14.0` (available from 2026-10-14, read 2026-11-26) and `jev-1.13.0`, all listed and pinnable. Jev 1.16 is TypeSafe's first "LTSafe" (long-term support) model: TypeSafe guarantees it through at least 2028-12-16 and promises at least 12 months' notice before retiring it. The `jev-latest` alias, the default in TypeSafe's client SDKs, still points to `jev-1.14.0`; `jev-preview` now points to `jev-1.16.0` (read 2027-01-01).
+- Input tokens cost $0.042 per million ($42 per billion) on all three models; output tokens are free. Jev 1.16's launch discount (half price, $0.021 per million) ran through 2026-12-31 (UTC); TypeSafe says the standard rate applies automatically from 2027-01-01, although the page still shows the discount note (read 2027-01-01).
 - 64k tokens per request (the `state` plus every question combined); 32k tokens for the
   `state` plus the single longest question. A `TypeSafe-Danger-Zone-Long-Context: true` header raises both limits to 262k tokens (slower and less accurate).
 - Independent check of the limit: the [patdown probe][patdown-limits] (2026-09-18, `jev-1.13.0`) had a
