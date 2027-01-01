@@ -260,23 +260,24 @@ The last post already states, three months earlier, the task-uncertainty model o
 "Back pressure" in agent loops means automated signals that push back on bad output before a human
 sees it. The earliest use found is Geoffrey Huntley's [Ralph post][huntley-ralph] (2025-07-14;
 [capture 2025-07-19][huntley-ralph-wb]), whose "phase two" section treats builds, tests, type
-checks and anything else that can reject generated code as back pressure on the loop. This is the
-earliest found in about 14 earlier posts checked, not a confirmed coinage; the word comes from
-mechanics and distributed systems (see
+checks and anything else that can reject generated code as back pressure on the loop. It is the
+earliest agent-loop use found here, not a confirmed coinage; the word is older and also names slowing
+producers when consumers lag in distributed systems (see
 [distributed-systems-concepts-landscape.md](distributed-systems-concepts-landscape.md)). The term has
 since been used in three senses:
 
 | Sense | Source | Meaning |
 |---|---|---|
 | Checks reject bad output | [Huntley, Ralph][huntley-ralph] (2025-07-14) | Failing builds and tests steer the loop instead of a person |
-| Save human feedback time | [Moss, "Don't waste your back pressure"][banay-bp] (banay.me, 2026-01-17) | Every automated signal the agent can read spares a round of human review |
-| Autonomy limited by verification | [Osmani, "Software Factories, Light and Dark"][osmani-factories] (2026-07-20, written while at Google) | Give a loop only as much autonomy as its output can be checked cheaply and reliably |
+| Save human feedback time | [Moss, "Don't waste your back pressure"][banay-bp] (banay.me, 2026-01-17) | Back pressure is the time a person spends giving the agent feedback; automated signals the agent can read save it |
+| Autonomy limited by verification | [Osmani, "Software Factories, Light and Dark"][osmani-factories] (2026-07-20) | Give a loop only as much autonomy as its output can be checked cheaply and reliably |
 
 Osmani's post draws on Dex Horthy's talk, so the third sense is not independent of the HumanLayer
 view above. His reference repository [addyosmani/factory][osmani-factory-repo] (MIT, 500 stars,
 created 2026-08-18, last push 2026-08-21; `gh api`, read 2027-01-01) applies the idea to people as
 well: its stop conditions halt new work when the review queue passes a limit a human sets. It is
-below the adoption bar of the [Not included](#not-included) table, so it is mentioned here only.
+below the corpus adoption bar (about 1,000 stars, a named user or a measured benefit), so it is
+mentioned here only.
 Back pressure as a harness pattern (tests and types governing an unattended loop, one step per run)
 is covered in
 [CC-agentic-harness-patterns-analysis.md](../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md);
