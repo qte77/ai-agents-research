@@ -66,6 +66,28 @@ class DriftTests(unittest.TestCase):
         runs = [_run(f"2026-12-0{i}", d) for i, d in enumerate([90, 88, 89, 84, 83, 85], start=1)]
         self.assertEqual(dc.drift(runs), "")
 
+    def test_runs_before_since_are_not_part_of_the_reference(self):
+        # Reason: a gate change (decide_hi 0.75 -> 0.90, #1234) lowers the share by design;
+        # runs under the old gate must not set the reference (#1753).
+        old = [_run(f"2026-11-0{i}", 90) for i in range(1, 4)]
+        new = [_run(f"2026-12-0{i}", d) for i, d in enumerate([66, 64, 66, 65, 66, 64], start=1)]
+        self.assertIn("decided share", dc.drift(old + new[:3]))
+        self.assertEqual(dc.drift(old + new, since="2026-12-01"), "")
+
+    def test_since_still_needs_enough_runs_after_it(self):
+        old = [_run(f"2026-11-0{i}", 90) for i in range(1, 7)]
+        new = [_run(f"2026-12-0{i}", 60) for i in range(1, 5)]
+        self.assertEqual(dc.drift(old + new, since="2026-12-01"), "")
+
+    def test_since_flags_a_fall_among_later_runs(self):
+        runs = [_run(f"2026-12-0{i}", d) for i, d in enumerate([66, 65, 66, 50, 52, 51], start=1)]
+        message = dc.drift([_run("2026-11-01", 90)] + runs, since="2026-12-01")
+        self.assertIn("0.66", message)
+        self.assertIn("0.51", message)
+
+    def test_reference_since_is_the_first_run_under_the_090_gate(self):
+        self.assertEqual(dc.REFERENCE_SINCE, "2026-12-08")
+
 
 class TableTests(unittest.TestCase):
     def test_markdown_table_lists_each_run_with_its_share(self):

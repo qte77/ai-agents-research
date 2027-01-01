@@ -49,6 +49,10 @@ A curated "awesome list" of Claude Code resources — links, tools, configuratio
 
 A structured plugin registry organized around Claude Code's installable plugin format (`/plugin` command, `.claude-plugin/marketplace.json`).
 
+**Dormant:** no push since 2026-08-12, not archived on GitHub (read 2027-01-01). The weekly community
+monitor listed the same 330 entries, none new after 2026-09-21, and now marks this source archived:
+it stays in the source list and is reported as skipped, with its seen entries kept.
+
 ### Categories (counted 2026-11-26)
 
 Per-heading counts of distinct `./plugins/` links in the README (last pushed 2026-08-12). The README has further headings (for example MCP Servers, AI & Speech, Audio & Media) that list other entry types and carry no such links.

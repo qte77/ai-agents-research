@@ -1,4 +1,5 @@
-# Polls community sources (awesome-claude-code, awesome-claude-code-plugins) for
+# Polls community sources (awesome-claude-code; awesome-claude-code-plugins is archived and
+# shown as skipped, see community-monitor.py) for
 # Claude Code tips and features not yet covered by community docs.
 # Opens a triage PR when new uncovered content is found.
 name: Community Monitor
