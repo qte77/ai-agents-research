@@ -2,7 +2,7 @@
 title: CC Environment Variables Reference
 purpose: Consolidated reference for CLAUDE_CODE_* and related env vars relevant to autonomous agent workflows, including undocumented vars from binary string extraction.
 created: 2026-03-27
-updated: 2026-12-29
+updated: 2027-01-01
 status: adopt
 ---
 
@@ -301,6 +301,7 @@ Cross-ref: [CC-binary-architecture.md](CC-binary-architecture.md), [CC RE landsc
 | Variable | Inferred Purpose | Notes |
 |---|---|---|
 | `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING` | Disable adaptive thinking | String extraction, CC 2.1.87 |
+| `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` | Set to `1` (then restart) to keep the deprecated advisor after it turns off (January 5 or 20, 2027 UTC, by account type); v2.1.353 or later (read 2027-01-01) | Documented: [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) |
 | `CLAUDE_CODE_DISABLE_ADVISOR_TOOL` | Disables the advisor tool entirely — `/advisor` becomes unavailable, any configured `advisorModel` is ignored, and `--advisor` is accepted but has no effect | Documented: [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) |
 | `CLAUDE_CODE_DISABLE_ATTACHMENTS` | Disable file attachments | String extraction, CC 2.1.87 |
 | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` | Disable background tasks | String extraction, CC 2.1.87 |
