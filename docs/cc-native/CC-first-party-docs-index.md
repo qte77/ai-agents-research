@@ -114,9 +114,9 @@ status: reference
 | Observability (OpenTelemetry) | <https://code.claude.com/docs/en/agent-sdk/observability> |
 | Secure deployment | <https://code.claude.com/docs/en/agent-sdk/secure-deployment> |
 | Configuration | <https://code.claude.com/docs/en/agent-sdk/configuration>; [migration guide](https://code.claude.com/docs/en/agent-sdk/migration-guide), [examples](https://code.claude.com/docs/en/agent-sdk/examples), [Claude Code features](https://code.claude.com/docs/en/agent-sdk/claude-code-features), [troubleshooting](https://code.claude.com/docs/en/agent-sdk/troubleshooting) |
-| Input and output | <https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode>; [streaming output](https://code.claude.com/docs/en/agent-sdk/streaming-output), [structured outputs](https://code.claude.com/docs/en/agent-sdk/structured-outputs), [system prompts](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts) |
-| MCP | <https://code.claude.com/docs/en/agent-sdk/mcp>; [hooks](https://code.claude.com/docs/en/agent-sdk/hooks), [plugins](https://code.claude.com/docs/en/agent-sdk/plugins) |
-| Cost tracking | <https://code.claude.com/docs/en/agent-sdk/cost-tracking>; [todo tracking](https://code.claude.com/docs/en/agent-sdk/todo-tracking) |
+| Input and output | [send messages to a running agent](https://code.claude.com/docs/en/agent-sdk/streaming-vs-single-mode), [streaming output](https://code.claude.com/docs/en/agent-sdk/streaming-output), [structured outputs](https://code.claude.com/docs/en/agent-sdk/structured-outputs), [system prompts](https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts) |
+| MCP, hooks and plugins | <https://code.claude.com/docs/en/agent-sdk/mcp>; [hooks](https://code.claude.com/docs/en/agent-sdk/hooks), [plugins](https://code.claude.com/docs/en/agent-sdk/plugins) |
+| Cost and todo tracking | <https://code.claude.com/docs/en/agent-sdk/cost-tracking>; [todo tracking](https://code.claude.com/docs/en/agent-sdk/todo-tracking) |
 | TypeScript V2 session API (marked removed in its page title, read 2027-01-01) | <https://code.claude.com/docs/en/agent-sdk/typescript-v2-preview> |
 
 ## Anthropic SDK (API client)
