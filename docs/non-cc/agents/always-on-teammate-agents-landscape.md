@@ -74,10 +74,12 @@ original with self-rewriting.
 **Memory with undo.** CowAgent documents a [version history][cowagent-history], on by default, for its memory,
 knowledge base, skills and agent settings: you can view diffs, undo a change or restore a file. A
 [Deep Dream][cowagent-dream] run, which overwrites `MEMORY.md`, is recorded as its own version, so it can be undone as a
-whole; an undo fails if the same files changed again later. This addresses one of the four questions for judging a
-memory tool in the memory tooling landscape, whether a wrong retirement can be found and undone
-([CortexDB](../../cc-community/CC-memory-tooling-landscape.md#cortexdb-liliang-cn), which instead marks superseded facts and
-keeps them). *Documented, not tested by us.*
+whole; an undo fails if the same files changed again later (documented, not tested by us). *Our reading:* this bears on
+one of the four questions Lindenberg asks of a memory tool, as quoted under
+[CortexDB](../../cc-community/CC-memory-tooling-landscape.md#cortexdb-liliang-cn): whether a wrong retirement can be
+found and undone. CortexDB marks superseded facts and keeps them, and the [staleness
+lens](../../cc-community/CC-memory-tooling-landscape.md#memory-taxonomy) there describes a tool that never rewrites stored
+text, whereas Deep Dream rewrites the file and relies on the history to get it back.
 
 ## OpenClaw
 
