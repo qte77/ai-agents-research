@@ -71,8 +71,8 @@ The person and the agent work on the same thing at the same time.
   from the list shapes what a client offers the model, but is not access control.
 - **Muse Gadget SDK** ([meta/muse-gadget-sdk][muse-gadgets]; documented; Apache-2.0, 3,625 stars, its one release
   is the `ble-preview` prerelease of 2026-11-27, read 2027-01-01). Meta's open-source device SDKs for building
-  your own Muse hardware on ESP32, Linux, Zephyr and Beken targets; pairing needs an SDK token and the Gadget SDK
-  Terms. Why it matters: a personal agent reachable through screens, buttons, sensors and microphones you wire up
+  your own Muse hardware on ESP32, Linux, Zephyr and Beken targets; pairing needs an SDK token; review the Gadget SDK
+  Terms first. Why it matters: a personal agent reachable through screens, buttons, sensors and microphones you wire up
   yourself. For Muse itself see
   [always-on teammate agents](../agents/always-on-teammate-agents-landscape.md#hosted-products).
 - **Be My AI** (Be My Eyes; shipped, read 2026-12-23). AI visual descriptions for blind and low-vision users
@@ -191,7 +191,7 @@ Our own working rules, drawn only partly from the entries above.
 | [78/xiaozhi-esp32][xiaozhi] | Device and cloud split, licence, releases |
 | [XiaoZhi MCP protocol doc][xiaozhi-mcp] · [firmware source][xiaozhi-src] | `withUserTools` listing filter and `tools/call` handling |
 | [meta/muse-gadget-sdk][muse-gadgets] | Device SDKs, pairing requirements, licence |
-| [raullenchai/esp32-thinks][esp32-thinks] | README, stars, latest release |
+| [raullenchai/esp32-thinks][esp32-thinks] | README, stars |
 | [Be My AI][be-my-ai] | AI descriptions with human support for tougher requests |
 | [Apple BCI HID reference][apple-bci] | BCI input protocol and actions |
 | [ClinicalTrials.gov][ct] | Trial registry |
