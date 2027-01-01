@@ -2,7 +2,7 @@
 title: Software Factory Landscape
 purpose: Disambiguates three unrelated meanings of "software factory" — historical, DevSecOps-vendor, and agentic-AI — and rubric-scores the agentic implementations with concrete artefacts.
 created: 2026-09-30
-updated: 2026-12-25
+updated: 2027-01-01
 status: assess
 ---
 
@@ -254,6 +254,34 @@ Four earlier posts on the same Substack fill in the model above. The live pages 
 | ["Controlling the Uncertainty Machine"][tornhill-uncertainty] (2026-08-20; [capture 2026-12-19][tornhill-uncertainty-wb]) | "Human attention should follow uncertainty": a bug fix needs only evidence (reproduced, fixed, tests pass), a novel feature needs closer involvement while its structure is set up, though not a read of all the code; review effort goes into the end-to-end tests, which the agent writes before the code; a fix found in review is saved as a skill so that it guides later runs; and the remaining rules are enforced by deterministic checks such as linters and scanners | His own practice; names commercial tools among them, including the [CodeHealth MCP server][codescene-mcp] from [CodeScene](../non-cc/infrastructure/code-review-products-landscape.md#static-analysis-incumbents) |
 
 The last post already states, three months earlier, the task-uncertainty model of the dark-factory post; the third is a cognitive-load argument for the review bottleneck in [agentic-engineering-disciplines-landscape.md](agentic-engineering-disciplines-landscape.md).
+
+### Back pressure: how much autonomy the checks can carry (added 2027-01-01)
+
+"Back pressure" in agent loops means automated signals that push back on bad output before a human
+sees it. The earliest use found is Geoffrey Huntley's [Ralph post][huntley-ralph] (2025-07-14;
+[capture 2025-07-19][huntley-ralph-wb]), whose "phase two" section treats builds, tests, type
+checks and anything else that can reject generated code as back pressure on the loop. It is the
+earliest agent-loop use found here, not a confirmed coinage; the word is older and also names slowing
+producers when consumers lag in distributed systems (see
+[distributed-systems-concepts-landscape.md](distributed-systems-concepts-landscape.md)). The term has
+since been used in three senses:
+
+| Sense | Source | Meaning |
+|---|---|---|
+| Checks reject bad output | [Huntley, Ralph][huntley-ralph] (2025-07-14) | Failing builds and tests steer the loop instead of a person |
+| Save human feedback time | [Moss, "Don't waste your back pressure"][banay-bp] (banay.me, 2026-01-17) | Back pressure is the time a person spends giving the agent feedback; automated signals the agent can read save it |
+| Autonomy limited by verification | [Osmani, "Software Factories, Light and Dark"][osmani-factories] (2026-07-20) | Give a loop only as much autonomy as its output can be checked cheaply and reliably |
+
+Osmani's post draws on Dex Horthy's talk, so the third sense is not independent of the HumanLayer
+view above. His reference repository [addyosmani/factory][osmani-factory-repo] (MIT, 500 stars,
+created 2026-08-18, last push 2026-08-21; `gh api`, read 2027-01-01) applies the idea to people as
+well: its stop conditions halt new work when the review queue passes a limit a human sets. It is
+below the corpus adoption bar (about 1,000 stars, a named user or a measured benefit), so it is
+mentioned here only.
+Back pressure as a harness pattern (tests and types governing an unattended loop, one step per run)
+is covered in
+[CC-agentic-harness-patterns-analysis.md](../cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md);
+this section links it rather than repeating it.
 
 ### A practitioner design: versioned factories, signed receipts, one merge gate
 
@@ -534,6 +562,8 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [jwgale/agent-estate-factory][jwgale-aef] | Outside use of the words "estate factory": repo description, README and `gh api` stars (read 2026-12-23) |
 | qte77 public repos: [marketplace][ccp-market], [version check][ccp-vercheck], [lint caller][ccp-lint], [setup hook][ccp-setup], [drift check][ccp-canon], [reusable workflows][qte-gh], [polyfetch-scrape caller][pf-lint], [lint workflow][aar-lint], rulesets ([this repo][aar-rules], [plugins][ccp-rules]), [estate standards][qte-standards], [status sweep][qte-status-sh], [aggregator][aar-learn] | Worked example of the estate factory: files at HEAD, run results and rules via `gh api` (read 2026-12-23) |
 | [Zhang, arXiv 2611.38501v1][zhang-sf] | Single-author preprint: rules carried across 6 repositories; abstract page only (read 2026-12-23) |
+| [Huntley, Ralph][huntley-ralph] · [capture][huntley-ralph-wb] · [Moss][banay-bp] · [Osmani][osmani-factories] | Back pressure: earliest use found and the three senses (read 2027-01-01) |
+| [addyosmani/factory][osmani-factory-repo] | README stop conditions, MIT licence file, `gh api` stars and dates (read 2027-01-01) |
 
 Cross-refs: [agentic-sdlc-patterns.md](agentic-sdlc-patterns.md) (the "no review agent" gap this
 convergence bears on), [mas-design-principles.md](mas-design-principles.md) (12-Factor Agents /
@@ -644,3 +674,8 @@ HumanLayer's separate approval-gate SDK),
 [aar-rules]: https://github.com/qte77/ai-agents-research/rules/13630270
 [aar-learn]: https://github.com/qte77/ai-agents-research/blob/main/.github/workflows/learnings-aggregator.yaml
 [zhang-sf]: https://arxiv.org/abs/2611.38501v1
+[huntley-ralph]: https://ghuntley.com/ralph/
+[huntley-ralph-wb]: https://web.archive.org/web/20250719124242/https://ghuntley.com/ralph/
+[banay-bp]: https://banay.me/dont-waste-your-backpressure/
+[osmani-factories]: https://addyosmani.com/blog/software-factories/
+[osmani-factory-repo]: https://github.com/addyosmani/factory
