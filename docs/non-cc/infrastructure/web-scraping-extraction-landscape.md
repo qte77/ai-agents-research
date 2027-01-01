@@ -219,6 +219,20 @@ Distinct from the source-specific APIs above: general-purpose OCR/VLM tools that
 | [TinyFish](https://www.tinyfish.ai/) | SaaS from $15/mo | Unified search + fetch + browser + agent under one API key |
 | GoWatch | SaaS (YC W25) | AI agent-based web monitoring; pivoting — site down as of 2026-04 |
 
+### Text-to-structure extraction
+
+Fetching and OCR give you text; this step turns that text into records.
+
+- [LangExtract][langextract] (Google) is a Python library that uses a large language model (LLM) to
+  extract structured data from unstructured text from a prompt and a few examples, and maps each
+  extraction to its place in the source text, with an HTML view for review. It splits long documents
+  into chunks processed in parallel and supports Gemini, OpenAI and local models through Ollama
+  ([README][langextract]). The repository also ships an agent skill for writing LangExtract code
+  ([`skills/langextract-usage`][langextract-skill]). Apache-2.0 (`LICENSE`), 40,179 stars, latest
+  release [v1.7.3][langextract-release] of 2026-12-22 (`gh api`, read 2027-01-01). The README says it
+  is "not an officially supported Google product", and health-related use is also subject to
+  Google's Health AI Developer Foundations terms. Documented by the project, not run here.
+
 ## Research and Monitoring Products
 
 | Product | Pricing | Differentiator |
@@ -405,6 +419,7 @@ Each tool links to its first-party page inline in the tables above. This catalog
 
 | Source | Content |
 |---|---|
+| [google/langextract][langextract] · [release v1.7.3][langextract-release] · [agent skill][langextract-skill] | README, `LICENSE`, release and stars via `gh api`, read 2027-01-01 |
 | [polyfetch-scrape USING.md][polyfetch-using] | Usage contract: tiers, error schema, soft block, session scripting, headed launch, SSRF scope, Patchright console caveat |
 | [polyfetch-scrape CHANGELOG.md][polyfetch-changelog] | Version in which each polyfetch feature shipped (0.3.0 to 0.11.0) |
 | [polyfetch-scrape scripting cookbook][polyfetch-scripting] and [API reference][polyfetch-api] | Recipes and exact signatures |
@@ -468,3 +483,6 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [fc-local-cloud]: https://github.com/firecrawl/firecrawl/blob/5aed6b9307f3c9bcd3a8e0d7d5f8747c20ef208a/apps/local/src/cloud.rs
 [fc-local-pr]: https://github.com/firecrawl/firecrawl/pull/5685
 [fc-local-crate]: https://github.com/firecrawl/firecrawl/blob/main/apps/local/Cargo.toml
+[langextract]: https://github.com/google/langextract
+[langextract-release]: https://github.com/google/langextract/releases/tag/v1.7.3
+[langextract-skill]: https://github.com/google/langextract/tree/main/skills/langextract-usage

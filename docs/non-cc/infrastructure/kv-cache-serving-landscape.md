@@ -2,7 +2,7 @@
 title: KV-Cache Serving Landscape — Vendor Prompt Caching & Inference Internals
 purpose: "Survey of KV (key-value) cache mechanisms in LLM serving: vendor prompt-caching APIs (Anthropic, OpenAI, Gemini) and open serving-stack internals such as paging, prefix reuse and offload."
 created: 2026-07-08
-updated: 2026-12-31
+updated: 2027-01-01
 status: reference
 ---
 
@@ -272,6 +272,7 @@ engine such as vLLM, SGLang, LMCache or llama.cpp.
 
 - **FreeToken** ([repo][freetoken] · [arXiv 2608.16157][freetoken-paper], Apache-2.0 per its `LICENSE`, 17,895 stars, pushed 2026-12-04, `gh api`, read 2026-12-04) — a Mixture-of-Experts (MoE) serving engine for personal machines. Per the paper abstract it coordinates weight layout and loading, expert placement, CPU-GPU execution, agent state reuse and memory management, adapting to each machine's resources; the README adds an expert cache and checkpoints that let KV or recurrent state be reused when an agent edits its context, and Anthropic- and OpenAI-compatible APIs. The abstract reports model-size reach (a 35B model on a laptop, a 284B model on a gaming desktop, GLM-5.2 at 753B on one workstation GPU) and gives no throughput or latency figures; the README gives none either. The abstract's author list and the README name no institution, so none is stated here. **Project-reported, early**: releases up to v0.2.3 (2026-11-23, read 2026-12-04); not benchmarked by us.
 - **Basalt** ([repo][basalt], MIT per its `LICENSE`, 7,024 stars, created 2026-10-06, 20 releases from v0.1.0 (2026-10-29) to v0.7.3 (2026-12-11), `gh api`, read 2026-12-14) — a C++/CUDA local inference engine for NVIDIA Blackwell GPUs (compute capability 12.0 on Linux x86-64 with AVX2 and Windows x64; the GB10 in DGX Spark on Arm64; Windows-on-Arm laptops with an integrated Blackwell GPU when built from source). Per the README it keeps what does not fit in VRAM, the experts of an MoE model, in system RAM, can spread a model over several GPUs, and serves the OpenAI and Anthropic APIs on 127.0.0.1 (its API doc lists `/v1/messages` and `/v1/messages/count_tokens`, read 2026-12-14). For agent clients, docs/running.md describes session affinity: with several slots, a request that carries a session id (Claude Code's `x-claude-code-session-id` header is one of those it reads) goes to the slot holding that conversation's K/V, and a session may hold several slots so its parallel subagents share one id; concurrency is off by default (one request at a time unless `--max-running N` is set, read 2026-12-14). The sampling doc says tool calls are decoded under the grammar of the `--grammar` flag; we did not find a statement that every tool call is held to its JSON schema. It runs one model per `.basalt` pack from Hugging Face across ten listed models (Qwen, DeepSeek, Gemma, GLM, ERNIE and others, with listed contexts of 262K to 1M) and turns a speculative drafter on by default for most of them. The README credits it as a fork of [Strata][strata] (MIT, 63,272 stars, `gh api` read 2026-12-14) with kernels adapted from Infernix, ggml/llama.cpp and NInfer. **Project-reported, early**; not benchmarked by us.
+- **Inferrax** ([repo][inferrax], MIT per its `LICENSE`, 1,172 stars, created 2026-12-22, latest release v0.2.0 of 2026-12-28, `gh api`, read 2027-01-01) — a Rust and Metal inference engine and server for Apple Silicon macOS, with OpenAI- and Anthropic-compatible endpoints and `launch` commands for Claude Code, Codex and other agent CLIs. Per the README it loads only the experts each token needs into a capped GPU pool, and saves the prefix KV cache to SSD (files with owner-only `0600` permissions, `32g` cap by default) so long prompts survive a restart. **Maker's figures, one machine** (Apple M5 Max with 64 GiB; the README says M1-M4 coverage is still being verified): a 95B MoE model (Mistral 5 95B-A7B) at 91.1 tokens per second decode with a `19G` expert cap and 23.2 GiB peak RAM, and a 763B one (DeepSeek-V4.1, 1.4-bit) at up to 36.7 tokens per second in its `bench-decode` run (29.8 on the live server) (read 2026-12-29). **Project-reported, early**; not benchmarked by us.
 
 ## Which bottleneck each paper removes
 
@@ -370,6 +371,7 @@ compute side (inferred here). Check it against your own model, precision and har
 | [DistServe][distserve] · [Mooncake][mooncake] · [LMCache][lmcache] | Offload / disaggregation |
 | [Execution-State Capsules][capsules] · [FlashRT][flashrt] | Checkpoint/restore, physical-AI/robotics serving |
 | [FreeToken][freetoken] · [paper][freetoken-paper] | Edge MoE serving with agent-state reuse; repo metadata via `gh api` and abstract page, read 2026-12-04 |
+| [Inferrax][inferrax] | Apple Silicon MoE engine; README, `LICENSE`, releases and stars via `gh api`, read 2027-01-01 |
 | [Basalt][basalt] · [Strata][strata] | Local MoE inference engine for Blackwell GPUs and the project it forks; README, `LICENSE`, `docs/running.md`, `docs/api.md`, `docs/configuration/sampling.md` and `gh api`, read 2026-12-14 |
 | [FastLoop][fastloop-paper] · [code][fastloop-repo] | Looped-model inference; abstract page, HTML v1, `LICENSE` and `gh api`, read 2026-12-31 |
 | [Transformer][transformer] · [FlashAttention][flashattn] · [FlashAttention-2][flashattn2] · [GPTQ][gptq] · [SmoothQuant][smoothquant] · [Speculative decoding][specdec] · [Medusa][medusa] · [Sarathi-Serve][sarathi] | Bottleneck table (arXiv abstract pages, read 2026-12-16) |
@@ -462,6 +464,7 @@ compute side (inferred here). Check it against your own model, precision and har
 [freetoken]: https://github.com/FlashML-org/FreeToken
 [freetoken-paper]: https://arxiv.org/abs/2608.16157
 [basalt]: https://github.com/jesdga95/basalt
+[inferrax]: https://github.com/erfanzar/inferrax
 [strata]: https://github.com/Niko1221/Strata
 [fastloop-paper]: https://arxiv.org/abs/2612.43564
 [fastloop-repo]: https://github.com/David-Berghaus/fastloop
