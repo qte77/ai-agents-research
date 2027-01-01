@@ -120,7 +120,8 @@ planned (issue 176).
 
 **An adopter (read in source, not run).** [`DeanChensj/jiangshan-map`][jiangshan], a historical atlas of
 China (GPL-3.0, 11,498 stars, read 2027-01-01), registers three page tools when the browser offers
-`navigator.modelContext` ([source][jiangshan-api]; the WebMCP README examples use `document.modelContext`)
+`navigator.modelContext` ([source][jiangshan-api]; the [spec draft][webmcp-bs] read 2027-01-01 defines
+`window.toolManager` instead)
 and accepts [deep links][jiangshan-readme] such as `?year=208&place=Red%20Cliffs`, so an agent passes
 names and a year and the app resolves the geometry.
 
