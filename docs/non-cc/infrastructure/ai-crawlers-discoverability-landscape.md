@@ -170,6 +170,15 @@ The broader SEO skill set `AgriciDaniel/claude-seo` is profiled in [CC-community
 star counts in this niche as weak signal. The open-source trackers mostly mirror the commercial ones:
 prompt panels across engines, run with your own API keys.
 
+A site can also publish for agents directly. [`koala73/worldmonitor`][worldmonitor] (AGPL-3.0, 96,737
+stars, read 2027-01-01), a world-events dashboard, serves [`llms.txt`][wm-llms], an
+[agent-skills index][wm-skills], an [API catalog][wm-catalog] and an [agent card][wm-card] (all four
+fetched 2027-01-01). Its MCP server also declares the `io.modelcontextprotocol/skills` extension and
+handles `skills/list` and `skills/get` ([handler source][wm-handler], which leaves the extension out
+for ChatGPT; we did not call the server). MCP's [`ext-skills`][ext-skills] repository puts the extension
+at the Beta stage and marks its proposal, SEP-2640, Final (read 2027-01-01); worldmonitor's README
+still calls it a draft.
+
 ## Practical checklist (our synthesis)
 
 1. Decide the three switches separately: training, AI search, user-triggered fetch.
@@ -221,6 +230,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [TechRadar (Semrush CMO)][aso-techradar] · [Visualping][aso-visualping] | ASO expansions in vendor usage |
 | [Toolflation (arXiv 2610.28454)][toolflation] · [AX is the New AEO (arXiv 2609.34951)][ax-new-aeo] | Agent-facing optimization research |
 | [Osmani, Agentic Engine Optimization][osmani-aeo] · [agentic-seo][agentic-seo] · [agentreach][agentreach] | Documentation-for-agents sense of AEO; tool licence and stars; earlier use of the name (read 2027-01-01) |
+| [worldmonitor][worldmonitor] (README, LICENSE, [handler][wm-handler]) · [llms.txt][wm-llms] · [skills index][wm-skills] · [API catalog][wm-catalog] · [agent card][wm-card] | Agent discovery files fetched; MCP skills extension declared in source; licence and stars (read 2027-01-01) |
+| [MCP `ext-skills`][ext-skills] | Skills extension: Beta stage, SEP-2640 Final, `skills/list` and `skills/get` (read 2027-01-01) |
 | Falsification pass, 2026-10-24 | 15 claims re-checked: 14 confirmed, 1 misquote fixed |
 
 [openai-bots]: https://developers.openai.com/api/docs/bots
@@ -275,3 +286,10 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [osmani-aeo]: https://addyosmani.com/blog/agentic-engine-optimization/
 [agentic-seo]: https://github.com/addyosmani/agentic-seo
 [agentreach]: https://github.com/JoshuaMaddox/agentreach
+[worldmonitor]: https://github.com/koala73/worldmonitor
+[wm-llms]: https://www.worldmonitor.app/llms.txt
+[wm-skills]: https://worldmonitor.app/.well-known/agent-skills/index.json
+[wm-catalog]: https://worldmonitor.app/.well-known/api-catalog
+[wm-card]: https://worldmonitor.app/.well-known/agent-card.json
+[wm-handler]: https://github.com/koala73/worldmonitor/blob/main/api/mcp/handler.ts
+[ext-skills]: https://github.com/modelcontextprotocol/ext-skills
