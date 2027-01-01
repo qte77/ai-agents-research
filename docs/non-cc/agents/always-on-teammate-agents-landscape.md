@@ -23,9 +23,10 @@ Star counts are popularity signals only, not quality or usage.
 - **Open projects** centre on [OpenClaw](#openclaw) (MIT, 396,620 stars, read 2026-12-22, run by a
   501(c)(3) foundation). Eleven more projects in the table pass 12,000 stars, led by Hermes (275,448).
 - **Safety defaults differ.** OpenClaw ships with sandboxing off. The openbot-hub OpenBot runs its agents with full
-  access and no per-action approval. CowAgent's [config][cowagent-config] defaults to full access so that upgraded installs
-  behave as before; only a fresh desktop or mobile client starts in the stricter workspace-write mode, and Docker and
-  source installs stay at full access (read 2027-01-01). Tucano, NanoClaw and the hosted products we read (all but Devin Bots) gate actions or isolate each agent.
+  access and no per-action approval. CowAgent's new installs start in the stricter workspace-write mode: the
+  [Docker compose file][cowagent-compose], the [config template][cowagent-template] and the install script set it.
+  The [code default][cowagent-config] stays full access, so an upgraded install whose config lacks the setting, or a
+  run with no config file, keeps full access (tag 2.3.2, read 2027-01-01). Tucano, NanoClaw and the hosted products we read (all but Devin Bots) gate actions or isolate each agent.
 
 ## Scope and Inclusion Bar
 
@@ -73,7 +74,7 @@ Two other projects build on OpenClaw: [GoClaw](../infrastructure/goclaw-analysis
 (CC BY-NC 4.0 LICENSE file), and [MOSS](moss-self-evolving-agent-analysis.md) extends the TypeScript
 original with self-rewriting.
 
-**Memory with undo.** CowAgent documents a [version history][cowagent-history], on by default, for its memory,
+**Memory with undo.** CowAgent documents a [version history][cowagent-history], on by default when its `dulwich` dependency is installed, for its memory,
 knowledge base, skills and agent settings: you can view diffs, undo a change or restore a file. A
 [Deep Dream][cowagent-dream] run, which overwrites `MEMORY.md`, is recorded as its own version, so it can be undone as a
 whole; an undo fails if the same files changed again later (documented, not tested by us). *Our reading:* this bears on
@@ -166,7 +167,7 @@ Each principle appears in at least two products (documented unless marked).
 | Project repos in the table above | Licence, stars, latest release, README claims (`gh api`, README and LICENSE files, read 2026-12-22; CowAgent below) |
 | [CowAgent repo][cowagent] · [2.0.0 release notes][cowagent-200] | Licence, stars, latest release, channels, memory, external agents, approval points (`gh api`, README and LICENSE files, read 2027-01-01) |
 | [CowAgent version history][cowagent-history] · [Deep Dream][cowagent-dream] | What is versioned, diffs, undo and its limit, nightly distillation (repo docs, read 2027-01-01) |
-| [CowAgent config.py][cowagent-config] | Default permission mode and which installs it applies to (code comment, read 2027-01-01) |
+| [CowAgent config.py][cowagent-config] · [docker-compose.yml][cowagent-compose] · [config-template.json][cowagent-template] | Permission mode: code default full access; compose file, template and install script set workspace-write for new installs (tag 2.3.2, read 2027-01-01) |
 
 [grokbot]: https://grok.com/product/bot
 [grokbot-news]: https://grok.com/news/introducing-grok-bot
@@ -191,7 +192,9 @@ Each principle appears in at least two products (documented unless marked).
 [cowagent-200]: https://github.com/zhayujie/CowAgent/releases/tag/2.0.0
 [cowagent-history]: https://github.com/zhayujie/CowAgent/blob/master/docs/memory/history.mdx
 [cowagent-dream]: https://github.com/zhayujie/CowAgent/blob/master/docs/memory/deep-dream.mdx
-[cowagent-config]: https://github.com/zhayujie/CowAgent/blob/master/config.py
+[cowagent-config]: https://github.com/zhayujie/CowAgent/blob/2.3.2/config.py
+[cowagent-compose]: https://github.com/zhayujie/CowAgent/blob/2.3.2/docker/docker-compose.yml
+[cowagent-template]: https://github.com/zhayujie/CowAgent/blob/2.3.2/config-template.json
 [zeroclaw]: https://github.com/zeroclaw-labs/zeroclaw
 [openmaus]: https://github.com/milind-soni/OpenMausBot
 [nanoclaw]: https://github.com/nanocoai/nanoclaw
