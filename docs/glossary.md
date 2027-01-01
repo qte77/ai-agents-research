@@ -42,6 +42,7 @@ definition first; if one exists, link it, and if not, add the term here with its
 | System-one decision model | — | [system-1-decision-models-landscape.md § What It Is][decision-model] |
 | ICM, MWP | Interpretable Context Methodology; Model Workspace Protocol (the paper abstract's name for it) | [CC-community-skills-landscape.md § RinDig/icm-architect][icm] |
 | Cognitive surrender, orchestration tax, review by blast radius | — | [agentic-engineering-disciplines-landscape.md § Loop engineering in practice][loop-practice] |
+| Harness ratchet (every agent mistake becomes a harness rule) | — | [agentic-engineering-disciplines-landscape.md § Harness building blocks][harness-blocks] |
 
 ## Observability
 
