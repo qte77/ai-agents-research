@@ -463,6 +463,6 @@ Each tool links to its first-party page inline in the tables above. This catalog
 [blood-browser-bench]: https://github.com/context-dot-dev/blood-browser/blob/main/docs/BENCHMARKS.md
 [blood-lang]: ../../sdlc-lcm/agentic-engineering-disciplines-landscape.md#loop-engineering-in-practice
 [fc-local-readme]: https://github.com/firecrawl/firecrawl/blob/main/apps/local/README.md
-[fc-local-cloud]: https://github.com/firecrawl/firecrawl/blob/main/apps/local/src/cloud.rs
+[fc-local-cloud]: https://github.com/firecrawl/firecrawl/blob/5aed6b9307f3c9bcd3a8e0d7d5f8747c20ef208a/apps/local/src/cloud.rs
 [fc-local-pr]: https://github.com/firecrawl/firecrawl/pull/5685
 [fc-local-crate]: https://github.com/firecrawl/firecrawl/blob/main/apps/local/Cargo.toml
