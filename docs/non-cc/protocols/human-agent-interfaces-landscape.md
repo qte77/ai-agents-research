@@ -2,7 +2,7 @@
 title: Human-Agent Interfaces Landscape
 purpose: Map of where people and agents meet, by direction - approval above the agent, voice, glasses and accessibility beside it, agents hiring people below it, and brain-computer interfaces.
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2027-01-01
 status: research
 ---
 
@@ -58,6 +58,23 @@ The person and the agent work on the same thing at the same time.
   Background multi-step tasks with a final user confirmation, and display glasses,
   were announced at Google I/O 2026 and were not found on the launch page ([I/O post][google-io]). Why it
   matters: confirmation without a screen.
+- **XiaoZhi** ([78/xiaozhi-esp32][xiaozhi]; shipped; MIT, 35,571 stars, latest release v2.8.1 of 2026-12-31,
+  read 2027-01-01). Open-source voice firmware for ESP32-family microcontroller boards. The device does offline
+  wake-word detection, audio capture with on-device acoustic echo cancellation, Opus audio coding and local tools
+  (speaker, lights, servos) exposed over MCP. The cloud does speech understanding and language model generation;
+  it also orchestrates external tools, including cloud-side MCP, which the [README][xiaozhi] describes and the firmware
+  repository does not implement. Devices use the hosted xiaozhi.me service by default, or a custom server.
+  Tools registered as user-only, such as reboot and firmware upgrade, are left out of `tools/list` unless the
+  caller sets `withUserTools`; the [protocol doc][xiaozhi-mcp] calls this "a visibility filter, not
+  authorization". Our reading of the [firmware source][xiaozhi-src] at commit 537f1d4: `tools/call` looks a tool up
+  by name without checking the flag, so a server that knows the name can call it. Why it matters: hiding a tool
+  from the list shapes what a client offers the model, but is not access control.
+- **Muse Gadget SDK** ([meta/muse-gadget-sdk][muse-gadgets]; documented; Apache-2.0, 3,625 stars, its one release
+  is the `ble-preview` prerelease of 2026-11-27, read 2027-01-01). Meta's open-source device SDKs for building
+  your own Muse hardware on ESP32, Linux, Zephyr and Beken targets; pairing needs an SDK token; review the Gadget SDK
+  Terms first. Why it matters: a personal agent reachable through screens, buttons, sensors and microphones you wire up
+  yourself. For Muse itself see
+  [always-on teammate agents](../agents/always-on-teammate-agents-landscape.md#hosted-products).
 - **Be My AI** (Be My Eyes; shipped, read 2026-12-23). AI visual descriptions for blind and low-vision users
   inside the Be My Eyes app, with human support on hand for tougher requests ([Be My AI][be-my-ai]). Why it matters:
   an agent as assistive technology with a human fallback.
@@ -155,6 +172,7 @@ Our own working rules, drawn only partly from the entries above.
 | Amazon Mechanical Turk | Fails "alive": the home page states the service permanently closed on 2026-09-30. Reassess: the service reopens. | 2026-12-23 | [mturk.com][mturk] |
 | Payman | Fails "usable artifact" for this section: the home page offers AI agents that handle money for banks and credit unions and shows no product through which agents pay people; docs.paymanai.com did not resolve. Reassess: a product you can sign up for lets agents pay people for work. | 2026-12-23 | [paymanai.com][payman] |
 | Apple accessibility features announced for 2026 (image follow-up questions, natural-language Voice Control, eye-tracking wheelchair control) | Fails "usable artifact": announced for later in 2026, availability not verified. Reassess: Apple's release notes or support pages show them shipped. | 2026-12-23 | [Apple announcement][apple-a11y] |
+| esp32-thinks (voice assistant with your own model endpoints, a patch on the Muse Gadget SDK) | Fails "adopted or proven": 296 stars (`gh api` 2027-01-01), no independent users named in the README, response times self-reported with no baseline. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit. | 2027-01-01 | [raullenchai/esp32-thinks][esp32-thinks] |
 
 ## Sources
 
@@ -170,6 +188,10 @@ Our own working rules, drawn only partly from the entries above.
 | [Google eyewear launch][google-eyewear] | Features, confirmation before sending, markets |
 | [Android XR at I/O 2026][google-io] | Announced display glasses and background tasks |
 | [Apple accessibility announcement][apple-a11y] | VoiceOver, Voice Control, wheelchair control |
+| [78/xiaozhi-esp32][xiaozhi] | Device and cloud split, licence, releases |
+| [XiaoZhi MCP protocol doc][xiaozhi-mcp] · [firmware source][xiaozhi-src] | `withUserTools` listing filter and `tools/call` handling |
+| [meta/muse-gadget-sdk][muse-gadgets] | Device SDKs, pairing requirements, licence |
+| [raullenchai/esp32-thinks][esp32-thinks] | README, stars |
 | [Be My AI][be-my-ai] | AI descriptions with human support for tougher requests |
 | [Apple BCI HID reference][apple-bci] | BCI input protocol and actions |
 | [ClinicalTrials.gov][ct] | Trial registry |
@@ -202,6 +224,11 @@ Our own working rules, drawn only partly from the entries above.
 [google-eyewear]: https://blog.google/innovation-and-ai/technology/xr-ar/google-intelligent-eyewear-on-shelf/
 [google-io]: https://blog.google/products-and-platforms/platforms/android/android-xr-io-2026/
 [apple-a11y]: https://www.apple.com/newsroom/2026/05/apple-unveils-new-accessibility-features-and-updates-with-apple-intelligence/
+[xiaozhi]: https://github.com/78/xiaozhi-esp32
+[xiaozhi-mcp]: https://github.com/78/xiaozhi-esp32/blob/537f1d4c3ea5350f449fc425bca20489f2164332/docs/mcp-protocol.md
+[xiaozhi-src]: https://github.com/78/xiaozhi-esp32/blob/537f1d4c3ea5350f449fc425bca20489f2164332/main/mcp_server.cc
+[muse-gadgets]: https://github.com/meta/muse-gadget-sdk
+[esp32-thinks]: https://github.com/raullenchai/esp32-thinks
 [be-my-ai]: https://www.bemyeyes.com/bme-ai/
 [apple-bci]: https://developer.apple.com/documentation/accessibility/brain-computer-interface-hid-reference-for-connecting-to-apple-platforms
 [ct]: https://clinicaltrials.gov/

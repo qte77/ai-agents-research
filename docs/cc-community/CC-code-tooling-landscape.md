@@ -3,7 +3,7 @@ title: CC Code-Analysis Tooling Landscape
 purpose: Code-understanding tools that integrate with Claude Code (knowledge graphs, semantic LSP, structural search, repo packers) and cross-harness evidence on grep vs. semantic search.
 status: research
 created: 2026-06-14
-updated: 2026-12-29
+updated: 2027-01-01
 ---
 
 Code-analysis and code-context tools for Claude Code: knowledge-graph builders, live-LSP semantic toolkits, structural search/rewrite, and one-shot repository packers. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). They split along **precompute-a-graph** (Graphify, AxiomCode Graph, Graphicle, Code-Review-Graph, codebase-memory-mcp) vs. **live-LSP** (Serena) vs. **on-demand structural search** (ast-grep MCP) vs. **trigram-indexed text search** (tgrep) vs. **local hybrid lexical+semantic search** (zg, XERJ) vs. **embedded semantic search** (cocoindex-code) vs. **one-shot export** (Repomix, code2prompt).
@@ -609,6 +609,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | Qodo open-aware | 503 stars; last push 2025-10-29, outside the 12-month window (`gh api` 2026-11-21). Reassess: a commit or release in the last 12 months, plus 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/qodo-ai/open-aware> |
 | Qodo agents (Commands Playbooks) | 122 stars; last commit on `main` 2025-10-06, outside the 12-month window (`gh api` 2026-11-21). Reassess: a commit or release in the last 12 months, plus 1,000 stars, a named independent user, or a first-party measured benefit | 2026-11-21 | <https://github.com/qodo-ai/agents> |
 | papapitufo/atlas | Criterion 3: 813 stars, MIT, v0.6.0 on 2026-12-12, created 2026-12-07 (`gh api` 2026-12-14); no named independent users and no measured benefit. Concept kept: an `/atlas` command has Claude group code by purpose, a builder adds facts (imports, DB tables, git history), a commit timeline highlights what changed, and hooks log each Claude turn that edits code; it publishes a private Claude artifact by default (the copy contains code), `/atlas local` avoids that (README, read 2026-12-14). Same category as [Floorplan](#floorplan-haydenschmitty). Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2026-12-14 | <https://github.com/papapitufo/atlas> |
+| alex09x/prod-code | Criterion 3: 703 stars, v0.9.3 on 2027-01-01 (`gh api` 2027-01-01); its latencies and a retrieval-benchmark run (no baseline compared, ranking developed on the scored samples) are self-reported, and the README names no independent users. Reassess: 1,000 stars, a named independent user, or a first-party measured benefit | 2027-01-01 | <https://github.com/alex09x/prod-code> |
 
 ## Sources
 
