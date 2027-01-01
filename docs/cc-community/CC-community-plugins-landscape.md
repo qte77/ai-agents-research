@@ -3,7 +3,7 @@ title: CC Community Plugins Landscape
 purpose: Survey of community plugin catalogs — awesome-claude-code (curated resource list) and awesome-claude-code-plugins (installable plugin registry with marketplace format).
 status: research
 created: 2026-03-13
-updated: 2026-12-27
+updated: 2027-01-01
 ---
 
 ## Summary
@@ -304,6 +304,35 @@ catalogue's verification rule, then restored in 0.5.0 — so no settled track re
 itself flags the update-trust model: a marketplace added from this repo follows its `main` branch, "so
 an update brings whatever is there: read the diff before updating if that matters to you."
 
+## Notable Plugin Profile: Roboflow (Computer Vision, Cross-Agent)
+
+**Repo**: [roboflow/computer-vision-skills][rf-skills] | **License**: Apache-2.0 | **Stars**: 63★ (`gh api`, read 2027-01-01) | **Category**: Computer vision
+
+Roboflow, a computer vision platform vendor, ships one official plugin that bundles 14 skills
+(data management, training and evaluation, inference, batch processing, Universe datasets, plans
+and pricing, and more) with a hosted MCP server at `mcp.roboflow.com`. The README splits the two
+jobs: the MCP server gives live, authenticated tools for projects, images, annotations, versions,
+models and Workflows; the skills hold the guidance and playbooks. Sign-in is OAuth into a Roboflow
+Workspace. An API key sent in an `x-api-key` header is the documented fallback for headless
+clients. In Claude Code: `claude plugin marketplace add roboflow/computer-vision-skills`, then
+`claude plugin install roboflow` and `claude mcp login plugin:roboflow:roboflow`. The same plugin is
+listed for Claude, ChatGPT and Codex, Cursor and Microsoft Copilot, and the skills alone install
+with the `npx skills` CLI into `.claude/skills/` ([README][rf-skills]).
+
+The plugin is the agent face of Roboflow's open-source vision stack. Each repo has its own licence
+(all `gh api`, read 2027-01-01):
+
+| Repo | What it is | Licence | Stars, release |
+|---|---|---|---|
+| [supervision][rf-supervision] | Python toolkit around any detector: one `sv.Detections` type for RF-DETR, Ultralytics, Transformers, SAM and others, plus annotators, zones and dataset tools | MIT | 52,395★, 0.34.4 |
+| [rf-detr][rf-detr] | Real-time detection and segmentation model ([arXiv:2511.09554][rf-detr-paper], ICLR 2026) | Apache-2.0 for the `rfdetr` package and the Nano to Large detection, all segmentation and keypoint models; Atto, Femto, Pico, XL and 2XL detection are PML 1.0 (`rfdetr[plus]`), where commercial self-hosting needs Roboflow's Enterprise add-on | 10,478★, 1.14.3 |
+| [inference][rf-inference] | Server to run vision models and Workflows on a machine or edge device | Apache-2.0 core; models under their own licences; `inference/enterprise` is source-available and needs an Enterprise contract for production use (GitHub shows NOASSERTION) | 2,529★, v1.13.0 |
+
+RF-DETR's README reports 48.4 COCO AP50:95 at 2.3 ms for Nano and 56.5 at 6.8 ms for Large. These
+are vendor-reported figures; this corpus has not reproduced them. The README also notes that the
+YOLO models it compares against are AGPL-3.0, which is the licence point for anyone picking a
+detector for a closed product.
+
 ## Ecosystem Observations
 
 1. **Business-function plugins** (Sales, Marketing, Legal) exist only in the ccplugins registry — the awesome-claude-code list is developer-focused
@@ -349,6 +378,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [pbakaus/impeccable][impeccable] (README + `gh api`, 2026-11-12) | Design-vocabulary plugin: commands, 62-rule detector, cross-agent install table |
 | [google/elephant-goldfish-model][egm] (README + `gh api`, 2026-11-12) | Elephant/Goldfish drafter-reviewer spec-review plugin |
 | [explainx.ai post][explainx-mods] · [ruvnet gist][ruvnet-mods] | Community mod catalogs and guides (checked 2026-10-22) |
+| [roboflow/computer-vision-skills][rf-skills] · [supervision][rf-supervision] · [rf-detr][rf-detr] · [inference][rf-inference] (READMEs + `gh api`, read 2027-01-01) | Roboflow plugin: 14 skills + hosted OAuth MCP; per-repo licences; vendor-reported RF-DETR figures |
 | [Mods overview][mods-overview-cc] | First-party: "Mods aren't sandboxed"; `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS` ignored from v2.1.287 |
 | [alexeyw/lot-map][lot-map] (README, LICENSE, PRIVACY.md, CHANGELOG.md, `plugin.json`, `hooks/register.tsx`, `hooks/map.ts` + `gh api`, 2026-11-12) | Live session-map mod: repo stats, license, install, hooked events, privacy claims, source read for network/fs/process calls |
 
@@ -356,6 +386,11 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [explainx-mods]: https://www.explainx.ai/blog/awesome-claude-code-mods-50-open-source-mods-install-guide-2026
 [ruvnet-mods]: https://gist.github.com/ruvnet/a485e930b148185197fc53fd38b429ea
 [mods-overview-cc]: https://code.claude.com/docs/en/plugins/mods/overview
+[rf-skills]: https://github.com/roboflow/computer-vision-skills
+[rf-supervision]: https://github.com/roboflow/supervision
+[rf-detr]: https://github.com/roboflow/rf-detr
+[rf-detr-paper]: https://arxiv.org/abs/2511.09554
+[rf-inference]: https://github.com/roboflow/inference
 [impeccable]: https://github.com/pbakaus/impeccable
 [egm]: https://github.com/google/elephant-goldfish-model
 [acc]: https://github.com/hesreallyhim/awesome-claude-code
