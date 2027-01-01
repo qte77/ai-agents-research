@@ -3,7 +3,7 @@ title: Browser Agents Landscape
 source: https://code.claude.com/docs/en/chrome
 purpose: "Landscape of agents that use websites: agentic browsers, Claude in Chrome vs Chrome DevTools MCP vs Playwright MCP, WebMCP, hosted agent browsers, dated benchmarks, and prompt-injection safety."
 created: 2026-11-19
-updated: 2026-12-12
+updated: 2027-01-01
 status: reference
 ---
 
@@ -97,8 +97,8 @@ Existing corpus coverage: [Chrome extension analysis](../../cc-native/plugins-ec
 **What it is (documented).** The [WebMCP repository][webmcp-gh] describes a way for a web page to
 register JavaScript tools, each with a description and a schema, so that an agent (built into the
 browser, in an iframe or in an extension) can call them instead of clicking through the UI. The
-README examples use `document.modelContext.registerTool`; a declarative form-based API is listed as
-exploration. Chrome's [WebMCP docs][webmcp-chrome] call it "a proposed web standard".
+README and spec draft register tools with `window.toolManager.registerTool` (read 2027-01-01).
+Chrome's [WebMCP docs][webmcp-chrome] call it "a proposed web standard".
 
 **Who specifies it (documented).** The spec source ([`index.bs`][webmcp-bs]) is marked `CG-DRAFT`
 and lists editors from Microsoft and Google; the repository sits in the `webmachinelearning` org
@@ -117,6 +117,13 @@ Firefox and Safari. Chrome's own docs page was last updated 2026-10-07.
 ask for more personal data than needed through their parameters, that the spec "does not include
 normative guidance" against misuse of sensitive tools, and that a hint for consequential actions is
 planned (issue 176).
+
+**An adopter (read in source, not run).** [`DeanChensj/jiangshan-map`][jiangshan], a historical atlas of
+China (GPL-3.0, 11,498 stars, read 2027-01-01), registers three page tools when the browser offers
+`navigator.modelContext` ([source][jiangshan-api]; the [spec draft][webmcp-bs] read 2027-01-01 defines
+`window.toolManager` instead)
+and accepts [deep links][jiangshan-readme] such as `?year=208&place=Red%20Cliffs`, so an agent passes
+names and a year and the app resolves the geometry.
 
 **Our reading.** WebMCP shifts effort from the agent (guess what a page does) to the site author
 (declare it), the same trade MCP made for backends. It only helps on sites that adopt it; today
@@ -266,6 +273,7 @@ and credential flows away from any agent-driven browser. Cross-reference:
 | [Chrome DevTools MCP][dt-gh], [config doc][dt-cfg] | Features, flags, licence, release |
 | [Playwright MCP][pw-gh] | Features, flags, licence, release |
 | [WebMCP repo][webmcp-gh], [spec source][webmcp-bs], [status][webmcp-status], [security][webmcp-sec], [Chrome docs][webmcp-chrome], [origin trial post][webmcp-ot] | WebMCP proposal and status |
+| [jiangshan-map][jiangshan] ([README][jiangshan-readme], [`js/atlas_api.js`][jiangshan-api]) | WebMCP tool registration and deep links; licence and stars (read 2027-01-01) |
 | [Atlas launch][atlas], [Atlas hardening][atlas-hard], [Gemini in Chrome][gem-chrome], [Comet launch][comet], [Comet page][comet-page] | Agentic browser state |
 | [browser-use][bu-gh], [Stagehand][stagehand-gh], [steel-browser][steel-gh] | Licence, stars, activity |
 | [Stagehand caching][sh-cache], [Stagehand reference][sh-ref], [deterministic agent][sh-det], [workflow-use][wfu-gh], [Skyvern][skyvern-gh], [Skyvern code caching][sky-cache], [Playwright test agents][pw-agents] | Record-and-replay mechanisms, licences, stars, releases |
@@ -292,6 +300,9 @@ and credential flows away from any agent-driven browser. Cross-reference:
 [webmcp-sec]: https://github.com/webmachinelearning/webmcp/blob/main/security-privacy-questionnaire.md
 [webmcp-chrome]: https://developer.chrome.com/docs/ai/webmcp
 [webmcp-ot]: https://developer.chrome.com/blog/ai-webmcp-origin-trial
+[jiangshan]: https://github.com/DeanChensj/jiangshan-map
+[jiangshan-readme]: https://github.com/DeanChensj/jiangshan-map#shareable-deep-links
+[jiangshan-api]: https://github.com/DeanChensj/jiangshan-map/blob/main/js/atlas_api.js
 [atlas]: https://openai.com/index/introducing-chatgpt-atlas/
 [atlas-hard]: https://openai.com/index/hardening-atlas-against-prompt-injection/
 [gem-chrome]: https://gemini.google/overview/gemini-in-chrome/
