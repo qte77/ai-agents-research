@@ -3,7 +3,7 @@ title: Always-on Teammate Agents Landscape
 source: https://docs.openclaw.ai/start/why-openclaw
 purpose: "Landscape of always-on teammate agents with their own computer, reached through chat: hosted and open projects, OpenClaw security, use cases, principles, trends."
 created: 2026-12-22
-updated: 2026-12-29
+updated: 2027-01-01
 status: reference
 ---
 
@@ -21,9 +21,12 @@ Star counts are popularity signals only, not quality or usage.
   Cognition Devin Bots): Grok Bot, Claude Duet and dots are bundled into existing paid plans; Muse has a free tier;
   Cue and Claude Tag state no price, and we did not read Devin Bots' plan details.
 - **Open projects** centre on [OpenClaw](#openclaw) (MIT, 396,620 stars, read 2026-12-22, run by a
-  501(c)(3) foundation). Ten more projects in the table pass 12,000 stars, led by Hermes (275,448).
+  501(c)(3) foundation). Eleven more projects in the table pass 12,000 stars, led by Hermes (275,448).
 - **Safety defaults differ.** OpenClaw ships with sandboxing off. The openbot-hub OpenBot runs its agents with full
-  access and no per-action approval. Tucano, NanoClaw and the hosted products we read (all but Devin Bots) gate actions or isolate each agent.
+  access and no per-action approval. CowAgent's new installs start in the stricter workspace-write mode: the
+  [Docker compose file][cowagent-compose], the [config template][cowagent-template] and the install script set it.
+  The [code default][cowagent-config] stays full access, so an upgraded install whose config lacks the setting, or a
+  run with no config file, keeps full access (tag 2.3.2, read 2027-01-01). Tucano, NanoClaw and the hosted products we read (all but Devin Bots) gate actions or isolate each agent.
 
 ## Scope and Inclusion Bar
 
@@ -48,7 +51,7 @@ and coding agents without a persistent chat presence. Related coworker-style age
 
 ## Open and Source-available Projects
 
-All values from `gh api` and the README or LICENSE file, read 2026-12-22. "API: NOASSERTION" means GitHub
+All values from `gh api` and the README or LICENSE file, read 2026-12-22 unless a row gives its own date. "API: NOASSERTION" means GitHub
 could not classify the licence; the LICENSE file is named instead.
 
 | Project | Licence | Stars | Latest release | What the README documents |
@@ -56,6 +59,7 @@ could not classify the licence; the LICENSE file is named instead.
 | [OpenClaw][openclaw] | MIT | 396,620 | v2026.12.18 (2026-12-22) | Assistant on your own computer, reached through Discord, iMessage, Slack, Teams, Telegram, WhatsApp and 20+ more; swappable models and harnesses; see [OpenClaw](#openclaw) |
 | [Hermes Agent][hermes] | MIT (LICENSE file; API: NOASSERTION) | 275,448 | v1.0.8 (2026-12-20) | Self-improving agent with skill creation and many channels; see the [Hermes analysis](hermes-agent-analysis.md) |
 | [nanobot][nanobot] | MIT | 50,932 | v0.5.1 (2026-12-14) | "A fast, self-hosted workspace" reached from the browser, the terminal or 15+ chat apps; one Python gateway and a WebUI |
+| [CowAgent][cowagent] | MIT | 48,668 (read 2027-01-01) | 2.3.2 (2026-12-30) | Agent on your own computer, phone or server, formerly `chatgpt-on-wechat` (`gh api` for the old name returns this repo); the [2.0.0 release notes][cowagent-200] (2026-02-03) describe the move from chat bot to agent assistant. Web console plus international (Telegram, Slack, Discord) and Chinese (WeChat, WeCom, Feishu, DingTalk, QQ) chat apps; background and scheduled tasks with approval points; three-tier memory with a nightly Deep Dream distillation; external agents such as Claude Code and Codex can join its agent teams |
 | [QwenPaw][qwenpaw-repo] | Apache-2.0 | 38,664 | v2.3.1 (2026-12-15) | Personal assistant on AgentScope; see the [QwenPaw analysis](qwenpaw-analysis.md) |
 | [ZeroClaw][zeroclaw] | Apache-2.0 | 33,884 | v0.9.1 (2026-12-13) | Agent runtime as "a single Rust binary"; about 20 LLM providers and 30+ channels; publishes its own comparisons with Hermes and OpenClaw |
 | [OpenMausBot][openmaus] | Apache-2.0 (`enterprise/` source-available) | 33,098 | v0.1.213 (2026-12-20) | Local-first desktop chat over installed `claude`, `codex` and `grok` CLIs; a permission broker turns each risky action into a user decision; optional long-term memory, one bank per bot, through the Hindsight service |
@@ -69,6 +73,16 @@ could not classify the licence; the LICENSE file is named instead.
 Two other projects build on OpenClaw: [GoClaw](../infrastructure/goclaw-analysis.md) is a Go rebuild
 (CC BY-NC 4.0 LICENSE file), and [MOSS](moss-self-evolving-agent-analysis.md) extends the TypeScript
 original with self-rewriting.
+
+**Memory with undo.** CowAgent documents a [version history][cowagent-history], on by default when its `dulwich` dependency is installed, for its memory,
+knowledge base, skills and agent settings: you can view diffs, undo a change or restore a file. A
+[Deep Dream][cowagent-dream] run, which overwrites `MEMORY.md`, is recorded as its own version, so it can be undone as a
+whole; an undo fails if the same files changed again later (documented, not tested by us). *Our reading:* this bears on
+one of the four questions Lindenberg asks of a memory tool, as quoted under
+[CortexDB](../../cc-community/CC-memory-tooling-landscape.md#cortexdb-liliang-cn): whether a wrong retirement can be
+found and undone. CortexDB marks superseded facts and keeps them, and the [staleness
+lens](../../cc-community/CC-memory-tooling-landscape.md#memory-taxonomy) there describes a tool that never rewrites stored
+text, whereas Deep Dream rewrites the file and relies on the history to get it back.
 
 ## OpenClaw
 
@@ -150,7 +164,10 @@ Each principle appears in at least two products (documented unless marked).
 | [OpenClaw repo][openclaw] · [VISION.md][oc-vision] | Channels, update check, name history (read 2026-12-22) |
 | [Why OpenClaw][oc-why] · [sandboxing][oc-sandbox] · [Gateway security][oc-security] · [multiplayer][oc-multi] | Foundation, security model, approvals (read 2026-12-22) |
 | [OpenClaw security advisories][oc-advisories] | 723 published advisories by month (`gh api`, read 2026-12-22) |
-| Project repos in the table above | Licence, stars, latest release, README claims (`gh api`, README and LICENSE files, read 2026-12-22) |
+| Project repos in the table above | Licence, stars, latest release, README claims (`gh api`, README and LICENSE files, read 2026-12-22; CowAgent below) |
+| [CowAgent repo][cowagent] · [2.0.0 release notes][cowagent-200] | Licence, stars, latest release, channels, memory, external agents, approval points (`gh api`, README and LICENSE files, read 2027-01-01) |
+| [CowAgent version history][cowagent-history] · [Deep Dream][cowagent-dream] | What is versioned, diffs, undo and its limit, nightly distillation (repo docs, read 2027-01-01) |
+| [CowAgent config.py][cowagent-config] · [docker-compose.yml][cowagent-compose] · [config-template.json][cowagent-template] | Permission mode: code default full access; compose file, template and install script set workspace-write for new installs (tag 2.3.2, read 2027-01-01) |
 
 [grokbot]: https://grok.com/product/bot
 [grokbot-news]: https://grok.com/news/introducing-grok-bot
@@ -171,6 +188,13 @@ Each principle appears in at least two products (documented unless marked).
 [hermes]: https://github.com/nousresearch/hermes-agent
 [nanobot]: https://github.com/HKUDS/nanobot
 [qwenpaw-repo]: https://github.com/agentscope-ai/QwenPaw
+[cowagent]: https://github.com/zhayujie/CowAgent
+[cowagent-200]: https://github.com/zhayujie/CowAgent/releases/tag/2.0.0
+[cowagent-history]: https://github.com/zhayujie/CowAgent/blob/master/docs/memory/history.mdx
+[cowagent-dream]: https://github.com/zhayujie/CowAgent/blob/master/docs/memory/deep-dream.mdx
+[cowagent-config]: https://github.com/zhayujie/CowAgent/blob/2.3.2/config.py
+[cowagent-compose]: https://github.com/zhayujie/CowAgent/blob/2.3.2/docker/docker-compose.yml
+[cowagent-template]: https://github.com/zhayujie/CowAgent/blob/2.3.2/config-template.json
 [zeroclaw]: https://github.com/zeroclaw-labs/zeroclaw
 [openmaus]: https://github.com/milind-soni/OpenMausBot
 [nanoclaw]: https://github.com/nanocoai/nanoclaw
