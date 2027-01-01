@@ -130,8 +130,9 @@ Two terms that harness explainers use but this corpus had not defined; the other
   makes that mistake again" ([step 5 of his AI adoption post][mitchellh-adoption], 2026-02-05). He
   calls this harness engineering and adds that he does not know of a broadly accepted term for it.
   [Osmani][osmani-harness] (2026-04-19) heads a section "The ratchet: every mistake becomes a rule" and
-  credits the term harness engineering to Vivek Trivedy; Hashimoto's post is dated five weeks before
-  [Trivedy's][lc-anatomy] (LangChain, 2026-03-10), so the first use is unsettled. Osmani also credits
+  credits the term harness engineering to Vivek Trivedy. Hashimoto's post predates both OpenAI's
+  (2026-02-11, in the table above) and [Trivedy's][lc-anatomy] (LangChain, 2026-03-10), so who used
+  the term first is unsettled. Osmani also credits
   Trivedy with *Agent = Model + Harness*, which Trivedy's post states in its summary.
 
 ### Framework, harness, runtime and builder
@@ -222,8 +223,8 @@ One cluster, not seven corroborations: the sources below date from 2026-06-07 to
 - **Risks:** thrashing, overfitting to tests, context drift ([Kilo][kilo-loop]); comprehension debt and uncritical acceptance of output ([Osmani][osmani-loop]); a critic notes a loop around an LLM call is "just a while loop" ([Augment][augment-loop], reporting it). Augment's cost claim for its own review loop is a vendor claim, unmeasured here.
 
 **Later practice note.** [Osmani][osmani-loop-practice] (2026-08-14, outside the cluster above) adds a
-stop rule: the same command a third time with no change from the second means the loop should
-stop. He describes the `/goal` evaluator as checking the transcript against the hard rules you gave
+stop rule: the same command a third time with no change from the second means it is probably time
+to stop. He describes the `/goal` evaluator as checking the transcript against the hard rules you gave
 it, not judging whether the work is good (our reading: a goal still needs tests or a reviewer behind it).
 
 **Vendor stakes:** IBM (Bob is named among the agents), LangChain (LangSmith), Augment (Cosmos), Kilo (Kilo Code), codecentric (consulting) and Data Science Dojo (bootcamps) each promote a product; Anthropic's article describes its own product. No Linear-specific loop material was found in these sources beyond Osmani's passing mention of a Linear board as persistent state, so none is added.
@@ -254,11 +255,11 @@ Our reading: "graph engineering beats loop engineering" is a naming contest, not
 
 The outlook is the authors' forecast, not evidence: none of these directions is measured in the survey, and the KB's coverage shows only that parts of it already ship as separate products.
 
-**Autonomy on two axes (read 2027-01-01).** [Osmani][osmani-autonomy] (2026-07-02) splits agent
-autonomy into two axes, agency and orchestration,
-against Steve Yegge's single ladder. He then folds both axes back into
-one scale from level 0 (Assist) to level 5 (Managed-by-exception orchestration), while still arguing
-that the capabilities do not fit a single ladder. Treat it as a practitioner framing, not a measured
+**Autonomy on two axes (read 2027-01-01).** [Osmani][osmani-autonomy] (2026-07-02) argues that
+current agent capabilities do not fit a single ladder (he contrasts Steve Yegge's) and sets out two
+axes, agency and orchestration. He then maps them onto one six-level climb, from level 0 (Assist)
+to level 5 (Managed-by-exception orchestration), on the grounds that orchestration only comes in
+near the top. Treat it as a practitioner framing, not a measured
 scale; Shapiro's single-ladder levels follow in the next paragraph.
 
 **Harness engineering's Verification axiom — three 2026 data points on its cost (design lens, Lindenberg's *Artificial Engineering*):** Dan Shapiro's zero-indexed six-level framework ([*The Five Levels*][shapiro-five-levels], 2026-01-23) names Level 3 as the rung most teams get stuck on — "Your life is diffs," his own words for the agent generating while a human reviews every line — and Level 4 ("Then you leave for 12 hours, and check to see if the tests pass") as the one the Verification axiom actually describes — machine verification standing in for unread diffs. The jump is not free: METR's randomized controlled trial (16 experienced open-source developers, 246 real tasks, [metr.org][metr-rct], 2025-07-10) found that developers had forecast a 24% speedup, still believed afterwards that AI had made them 20% faster, while the clock measured them 19% *slower* (METR's page lists no confidence interval, reports the clustered-error figures as forthcoming and now marks the results out of date; read 2026-12-10). METR's [February 2026 follow-up][metr-uplift] (57 developers, 143 repos, 800+ tasks) estimates -18% for returning developers (CI -38% to +9%) and -4% for new ones (CI -15% to +9%), where a negative number means slower, and METR calls this "an unreliable signal of the current productivity effect", mainly because developers who would not work without AI dropped out and the pay was cut from $150 to $50 an hour (read 2026-12-10). [Faros AI][faros-whiplash]'s own published telemetry (AI Engineering Report 2026: 22,000 developers, two years, 4,000 teams, analysis as of March 2026; read 2026-12-10) shows the same shape at the fleet level: +242.7% incidents per PR and +54% bugs per developer accompany high AI adoption. This is vendor-published and correlational: per team, Faros compares the two quarters of lowest with the two of highest adoption (weekly active users above 50%) and keeps metrics with a significant Spearman correlation, so it is not a trial, and it measures adoption intensity, not Shapiro's levels. A [later Faros report][faros-speed-trap] (2026-09-18, the most recent 12 months at deeper adoption) gives +14.5% incidents per PR, PRs merged without review up 76.3% (a 31.3% rise in the earlier report; the later post: "That figure has increased to 76.3%") and PR size +71.8%, so quote the 242.7% figure with its date. Lindenberg reads that fleet-level telemetry as the shadow of teams staying parked on Level-3 review load instead of building a Level-4 verifier (Lindenberg, *The Most Expensive Rung on the Ladder*, LinkedIn, 2026-08-08, `linkedin.com/pulse/most-expensive-rung-ladder-andré-lindenberg-l2oqe`; *The Half We Don't Budget For*, LinkedIn, 2026-08-01, `linkedin.com/pulse/half-we-dont-budget-andré-lindenberg-pinxe`).
@@ -461,7 +462,7 @@ Red-Green-Refactor    Given-When-Then          LLM-judge + human       Spec→Pl
 | **BDD** | Dan North ([Introducing BDD][bdd], 2006) | Given-When-Then = LLM-readable executable specs ≈ ideal agent task boundaries (Given=setup, When=action, Then=assert) |
 | **EDD** | **provenance uncertain** — no single coiner; Hamel Husain ([Your AI Product Needs Evals][husain-evals], 2024), LangChain/Dosu (2024) | evals = the regression suite for non-deterministic output. **Husain cautions against strict "eval-first"** — discover failures, *then* write evaluators |
 | **SDD** | category, 2024–25 (Spec-Kit, Kiro, OpenSpec) | spec → plan → tasks → implement *is* the core agentic loop; human review shifts from code to spec. Complements EDD: SDD = *what*, EDD = *how to verify* |
-| siblings | ATDD (Uncle Bob/Farley "executable specifications"), DDD (Eric Evans 2003 — "a trained model is a bounded context"), README-driven (Preston-Werner 2010), contract/schema-driven, prompt-driven (vibe coding, Karpathy 2025; synthesized end-to-end in the Kaggle/Google [*New SDLC With Vibe Coding*][kaggle-sdlc] whitepaper — Osmani/Saboo/Kartakis — which frames the vibe-coding→agentic-engineering arc as *Agent = Model + Harness*, a formula Osmani credits to [Vivek Trivedy][lc-anatomy] of LangChain) | — |
+| siblings | ATDD (Uncle Bob/Farley "executable specifications"), DDD (Eric Evans 2003 — "a trained model is a bounded context"), README-driven (Preston-Werner 2010), contract/schema-driven, prompt-driven (vibe coding, Karpathy 2025; synthesized end-to-end in the Kaggle/Google [*New SDLC With Vibe Coding*][kaggle-sdlc] whitepaper — Osmani/Saboo/Kartakis — which frames the vibe-coding→agentic-engineering arc as *Agent = Model + Harness*, a formula [Osmani credits][osmani-harness] to Vivek Trivedy of LangChain) | — |
 
 **Dave Farley** (Continuous Delivery Ltd; *Continuous Delivery* 2010, *Modern Software Engineering* 2021; courses at `courses.cd.training`) is the throughline authority: TDD as a *design* tool (the *Driven* is load-bearing) with three mindsets (developer/tester/architect); BDD as *outside-in* acceptance testing ("Executable Specifications"); and CD/MSE as **empirical, small-step, fast-feedback** engineering — the same discipline a compounding agent fleet needs. *(davefarley.net carried an expired TLS cert at the 2026-06-23 access; cited from secondary sources.)*
 
@@ -701,7 +702,7 @@ catalogue (Spain) and did not check Dutch publishers.
 | [Dan North — Introducing BDD][bdd] | BDD origin / Given-When-Then |
 | [Hamel Husain — Your AI Product Needs Evals][husain-evals] | EDD primary practitioner reference |
 | [Martin Fowler — SDD tools][fowler-sdd] | Spec-driven development survey |
-| [Kaggle/Google — The New SDLC With Vibe Coding][kaggle-sdlc] | Vibe-coding→agentic-engineering synthesis by Osmani, Saboo and Kartakis; uses *Agent = Model + Harness* (formula: Vivek Trivedy, LangChain) |
+| [Kaggle/Google — The New SDLC With Vibe Coding][kaggle-sdlc] | Vibe-coding→agentic-engineering synthesis by Osmani, Saboo and Kartakis; uses *Agent = Model + Harness* (formula credited to Vivek Trivedy, LangChain) |
 | [Addy Osmani — Loop Engineering][osmani-loop] | Practitioner post (2026-06-07): loop as recursive goal; blocks; maker/checker split; comprehension-debt warning; earliest dated use found |
 | [Anthropic — Getting started with loops][claude-loops] | First-party (2026-06-30): four loop types by hand-off, `/goal`, `/loop`, `/schedule`, token-budget guidance |
 | [LangChain — The Art of Loop Engineering][lc-loop] | Vendor (2026-06-16): four stacked loops; sells LangSmith |
