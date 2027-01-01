@@ -120,7 +120,7 @@ development, Brave support in its Leo chat expected in a release planned for 202
 Desktop and Opera's built-in AI (Opera One, GX, Air and Neon) listed as supported, Meta Ray-Ban
 Display web apps "coming soon", a standards-position issue and a Bugzilla entry for Firefox, and a
 standards-position issue for Safari. Chrome's own docs page was last updated 2026-12-29. Chrome's
-[Intent to Ship][webmcp-i2s] (2026-12-23) targets Chrome 162 on desktop and Android, records Gecko as
+[Intent to Ship][webmcp-i2s] (2026-12-23) targets Chrome 162 on desktop, Android and WebView, records Gecko as
 "Positive" and WebKit as "Oppose", and says the old API's "removal in M166 will only break sites that
 always expect the previous API to be present"; the thread had no API owner reply yet (read 2027-01-01).
 
