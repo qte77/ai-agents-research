@@ -19,6 +19,10 @@ _DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})")
 RECENT_RUNS = 3
 MIN_RUNS = 2 * RECENT_RUNS
 MAX_DROP = 0.10
+# Reason: #1234 (2026-12-03) raised the paper run's decide_hi from 0.75 to 0.90, which lowers
+# the decided share by design; 2026-12-08 is the first run under the new gate. Only runs from
+# this date set the reference (#1753). Move it when the gate changes again.
+REFERENCE_SINCE = "2026-12-08"
 
 
 @dataclass(frozen=True)
@@ -51,9 +55,11 @@ def collect(paths: list[Path]) -> list[RunCounts]:
     return sorted(runs, key=lambda r: r.date)
 
 
-def drift(runs: list[RunCounts]) -> str:
+def drift(runs: list[RunCounts], since: str = "") -> str:
     """Markdown note when each of the last 3 runs' decided share is more than
-    MAX_DROP below the mean of the earlier runs; empty string otherwise."""
+    MAX_DROP below the mean of the earlier runs; empty string otherwise.
+    Runs dated before ``since`` (YYYY-MM-DD) are left out."""
+    runs = [r for r in runs if r.date >= since]
     if len(runs) < MIN_RUNS:
         return ""
     earlier, recent = runs[:-RECENT_RUNS], runs[-RECENT_RUNS:]
