@@ -37,11 +37,11 @@ executes multi-step workflows, and can **delegate to subagent processes**.
 **Harness comparison (vendor-reported).** GitHub's [harness evaluation][harness-eval] of 2026-06-25 (read
 2027-01-01) ran Copilot CLI against Claude Code on Claude Sonnet 4.6 and Opus 4.7, and against Codex CLI on GPT-5.4
 and GPT-5.5, with the same model and task in each pair, on SWE-bench Verified, SWE-bench Pro, SkillsBench,
-TerminalBench 2 and the internal Windows benchmark Win-Hill. GitHub's headline: task resolution on par, with
+TerminalBench 2.0 and the internal Windows benchmark Win-Hill. GitHub's headline: task resolution on par, with
 differences it puts within run-to-run variance, and lower token use "across most configurations".
 
 - **Tokens:** per the chart's description, Copilot CLI used fewer tokens with Sonnet 4.6 and Opus 4.7 on every
-  benchmark, and with GPT-5.4 and GPT-5.5 on all but SWE-bench Verified, where it used 7% and 4% more. The post
+  benchmark, and with GPT-5.4 and GPT-5.5 on all but SWE-bench Verified, where the chart description puts it 7% and 4% worse. The post
   gives per-benchmark figures only in chart images.
 - **Conditions:** medium reasoning effort and matched context window and prompt token limits throughout; no tool
   search or MCP servers except on TerminalBench 2.0, which ran under default settings (tool search on for Claude
