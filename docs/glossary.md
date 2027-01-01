@@ -41,6 +41,8 @@ definition first; if one exists, link it, and if not, add the term here with its
 | Guardrails | — | [agentic-ai-vulnerability-landscape.md § Guardrail layers: a comparison][guardrails] |
 | System-one decision model | — | [system-1-decision-models-landscape.md § What It Is][decision-model] |
 | ICM, MWP | Interpretable Context Methodology; Model Workspace Protocol (the paper abstract's name for it) | [CC-community-skills-landscape.md § RinDig/icm-architect][icm] |
+| Cognitive surrender, orchestration tax, review by blast radius | — | [agentic-engineering-disciplines-landscape.md § Loop engineering in practice][loop-practice] |
+| Harness ratchet (every agent mistake becomes a harness rule) | — | [agentic-engineering-disciplines-landscape.md § Harness building blocks][harness-blocks] |
 
 ## Observability
 
@@ -154,6 +156,7 @@ This page cites only corpus docs; each owner section carries its own sources.
 [rsi]: non-cc/reference/weco-aide-recursive-self-improvement-analysis.md
 [harness-blocks]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#harness-building-blocks
 [agent-kinds]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#framework-harness-runtime-and-builder
+[loop-practice]: sdlc-lcm/agentic-engineering-disciplines-landscape.md#loop-engineering-in-practice
 [harness-context]: cc-native/agents-skills/CC-agentic-harness-patterns-analysis.md#category-1-memory-and-context-5-patterns
 [checkpoint]: non-cc/frameworks/workflow-frameworks-landscape.md#checkpoint-and-resume-matrix
 [otel]: non-cc/protocols/agent-observability-methods-analysis.md#3-opentelemetry-standard-implementation-pattern
