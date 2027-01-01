@@ -40,14 +40,13 @@ and GPT-5.5, with the same model and task in each pair, on SWE-bench Verified, S
 TerminalBench 2 and the internal Windows benchmark Win-Hill. GitHub's headline: task resolution on par, with
 differences it puts within run-to-run variance, and lower token use "across most configurations".
 
-- **Tokens:** median tokens per task ranged from 65% fewer to 7% more for Copilot CLI (chart, read 2027-01-01). By
-  our count it used fewer in 18 of 20 model and benchmark pairs; the exceptions were SWE-bench Verified on GPT-5.4
-  (+7%) and GPT-5.5 (+4%).
-- **Resolution:** the difference in adjusted resolution rate ranged from -8.0 to +7.1 percentage points (chart, read
-  2027-01-01).
-- **Conditions:** medium reasoning effort, matched context window and prompt token limits, no tool search or MCP servers;
-  benchmarks under 100 tasks report the best of five runs. Run-to-run spread is plotted only for TerminalBench 2.0,
-  which ran under default settings.
+- **Tokens:** per the chart's description, Copilot CLI used fewer tokens with Sonnet 4.6 and Opus 4.7 on every
+  benchmark, and with GPT-5.4 and GPT-5.5 on all but SWE-bench Verified, where it used 7% and 4% more. The post
+  gives per-benchmark figures only in chart images.
+- **Conditions:** medium reasoning effort and matched context window and prompt token limits throughout; no tool
+  search or MCP servers except on TerminalBench 2.0, which ran under default settings (tool search on for Claude
+  Code, GitHub's MCP server for Copilot CLI) and is the post's example of run-to-run variance. Benchmarks under 100
+  tasks report the best of five runs.
 
 The post compares harnesses, not Copilot against raw model API calls, and its models are older than the default
 above.
