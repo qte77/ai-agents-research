@@ -85,18 +85,20 @@ Two new projects apply the same "the original is the oracle" idea to agent-writt
 
 [arXiv:2608.28972][vb6-paper] (v1 2026-08-29, CC BY 4.0; authors from Group Software, UFMG and
 Ontario Tech) migrated 12 features of one Visual Basic 6 ERP system to C# on .NET 10 with Claude
-Code 2.1.96 and Claude Opus 4.6 (1M context), one generation per feature. Two people checked
-equivalence by hand, comparing business rules and database operations; a second reviewer on 160
-rules agreed with the first at kappa 0.84. Share of business rules migrated correctly by feature
-complexity (Table 5): low 92%, medium 81%, high 47%, overall 70%; 100 of 331 instructions were not
-migrated. Cost per feature (Table 7): $1.66 low, $4.97 medium, $10.23 high (the abstract gives $10.28
+Code 2.1.96 and Claude Opus 4.6 (1M context), one generation per feature. The first author checked
+both parts: for database operations he ran the original and the migrated feature on the same scenario
+and compared the database state; for business rules he analysed the execution flows of both by hand.
+A second reviewer checked the 160 business rules only and agreed with him at kappa 0.84. Share of the
+331 instructions (160 rules, 171 database operations) migrated equivalently, by feature complexity
+(Table 5): low 92%, medium 81%, high 47%, overall 70%; business rules alone 83%, 85%, 42% and 69%,
+database operations alone 100%, 77%, 51% and 71%. 100 of the 331 instructions were not migrated. Cost per feature (Table 7): $1.66 low, $4.97 medium, $10.23 high (the abstract gives $10.28
 for high; the table is cited here).
 
-How it relates to the methods above: equivalence here was judged by reading the code, not by
-running old and new side by side, so it is the manual counterpart of shadow comparison and Witness
-Search. Limits the paper names: one system, one model and one agent, and only two high-complexity
-features. The [replication package][vb6-zenodo] holds the three CLAUDE.md files used, not the ERP
-code.
+How it relates to the methods above: database state was compared by running old and new side by
+side once per scenario, by hand, and business rules were judged by human analysis; neither was the
+automated, repeated comparison of shadow traffic or Witness Search. Limits the paper names: one system, one model and one agent, and only two high-complexity
+features. Each feature had its own three CLAUDE.md files; the [replication package][vb6-zenodo] holds one
+feature's set as an example, not the ERP code.
 
 ## Sources
 
