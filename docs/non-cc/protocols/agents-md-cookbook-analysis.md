@@ -74,20 +74,21 @@ measurement of what rules repositories actually write. See
 ### Research Papers on Agent Context Files (read 2027-01-01)
 
 Addy Osmani cites these four papers in two posts: [Stop Using /init for AGENTS.md][osmani-agents-md]
-(2026-02-23, written while at Google) and [Audit your Agent files][osmani-audit] (2026-08-27). Each
-paper was read at arXiv; the figures below are the papers' own. Only the first and last study
-AGENTS.md files themselves; the other two bear on what agent context should contain.
+(2026-02-23) and [Audit your Agent files][osmani-audit] (2026-08-27). Each
+paper was read at arXiv; the figures below are the papers' own. Only the first two study
+AGENTS.md files themselves; the last two bear on what agent context should contain.
 
 | Paper | Setup | Result | Limits |
 |---|---|---|---|
-| [Configuration Smells in AGENTS.md Files][smells] (2606.15828; UFMG, IFMG; v5 2026-07-30) | Six smells from 14 grey-literature articles, detected by heuristics (some LLM-based) in 100 popular repos (39 AGENTS.md, 61 CLAUDE.md), checked by hand by one author | At least one smell in 91 of 100 files; lint leakage detected in 62 (58 confirmed), context bloat (200+ lines) in 42, skill leakage in 35 (29 confirmed), conflicting instructions in 28 (16 confirmed) | One checker; the 62/42/35 are detections before false positives were removed; the paper gives skill-leakage precision as 82% in its table and 86% in its text. [Dataset][smells-data] CC BY 4.0 |
+| [Configuration Smells in AGENTS.md Files][smells] (2606.15828; UFMG, IFMG; v5 2026-07-30) | Six smells from 14 grey-literature articles, detected by heuristics (some LLM-based) in 100 popular repos (39 AGENTS.md, 61 CLAUDE.md), checked by hand by one author | At least one smell in 91 of 100 files; lint leakage detected in 62 (58 confirmed), context bloat (200+ lines) in 42, skill leakage in 35 (29 confirmed), conflicting instructions in 28 (16 confirmed) | One checker; 62, 35 and 28 are detections, of which hand checking confirmed 58, 29 and 16, and no confirmed count is given for context bloat; the paper gives skill-leakage precision as 82% in its table and 86% in its text. [Dataset][smells-data] CC BY 4.0 |
 | [On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents][efficiency] (2601.20404; SMU, Heidelberg, Bamberg, King's College London; JAWs 2026) | 10 repos, 124 PRs, each run with and without AGENTS.md by OpenAI Codex (gpt-5.2-codex) | Median run time 98.57 s to 70.34 s (-28.64%); median output tokens 2,925 to 2,440 (-16.58%) | Median total tokens rose 1.29% (mean fell 9.93%); correctness was not measured. [Dataset][efficiency-data] CC BY 4.0 |
-| [What Context Does a Coding Agent Actually Need to Act?][act-context] (2607.09691; Integrallis; 2026-06-19) | 70 multi-file SWE-bench Verified tasks with the files given, Claude Sonnet 4.6 single-shot, plus 45 behaviour probes | Source code answered 27 of 45 probes, natural-language summaries 4; compressed context resolved 25 of 70 at 19,300 tokens per resolve against 19 of 70 at 93,700 for full files | p=0.07, not significant, and the registered hypothesis was null; about code representation, not AGENTS.md. [Code][act-context-code] MIT |
-| [Do Personalized Skills Help Coding Agents?][skills] (2608.10319; UMass Amherst, OpenRefinery.ai; v3 2026-10-28) | 206 replayed sessions from 13 developers, with an LLM developer simulator and an LLM judge | Scores: no skill 65.27, own personalised skill 67.64, another developer's 67.75, generic 68.38; only the generic skill beat no skill (p<.05), and personalised did not differ from another developer's (p=.838) | Simulated developer and judge; only one of eight generator-executor comparisons was significant; no code linked |
+| [What Context Does a Coding Agent Actually Need to Act?][act-context] (2607.09691; Integrallis; 2026-06-19) | 70 multi-file SWE-bench Verified tasks with the files given, Claude Sonnet 4.6 single-shot, plus 45 behaviour probes | Source code answered 27 of 45 probes, natural-language summaries 4; compressed context resolved 25 of 70 at 19,300 tokens per resolve against 19 of 70 at 93,700 for full files | Compressed against full files on tasks resolved: p=0.07, which the authors do not call significant; the registered hypothesis (tiered against keep/drop compression) was null (p=0.754); the compressed context also hinted the edit locations; about code representation, not AGENTS.md. [Code][act-context-code] MIT |
+| [Do Personalized Skills Help Coding Agents?][skills] (2608.10319; UMass Amherst, OpenRefinery.ai; v3 2026-10-28) | 206 sessions from 13 developers, 42 of them held out and replayed over five seeds, with an LLM developer simulator and an LLM judge | Main setting (Table 2): no skill 65.27, own personalised skill 67.64, another developer's 67.75, generic 68.38; only the generic skill beat no skill (p=.003); personalised against no skill p=.084, against generic p=.392, against another developer's p=.838 | Simulated developer and judge; across eight generator-executor settings, personalised beat no skill significantly in one (p=.031); no code linked |
 
 Read together: AGENTS.md files shortened runs (2601.20404) and most popular files carry at least
 one smell (2606.15828), but neither of these two measured whether task results got better. In the
-other two, compressed context and personalised skills gave no significant gain.
+other two, compressed context cut tokens per resolved task but did not resolve significantly more
+tasks, and personalised skills beat no skill significantly in one setting of eight.
 
 ## Corpus Relevance
 
