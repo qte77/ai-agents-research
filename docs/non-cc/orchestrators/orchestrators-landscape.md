@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2026-12-31
+updated: 2027-01-01
 status: assess
 ---
 
@@ -78,6 +78,16 @@ this entry adds only the harness-agnostic fleet-management framing. Evidence lev
 ## Orca (stablyai/orca)
 
 [Orca][orca-gh] (not the unrelated [OrcaReplay](../reference/orcareplay-analysis.md)) is an open-source desktop, mobile and remote-runtime workspace for running a fleet of coding agents on your own Claude Code, Codex or other CLI subscriptions. README-documented features: one parallel git worktree per agent workspace, a GitHub and Linear task view from which a workspace is started per task, hosted "bots" that take a request from Slack, Linear or GitHub and return a pull request, and a coordinator agent that drives worker agents through a CLI (README, read 2026-12-04). It sits in the same management-layer shape as [Orchestrator.inc](#orchestratorinc-agent-orchestrator). MIT (LICENSE file, copyright Lovecast Inc.), latest release `v1.4.290` published 2026-12-04, created 2026-03-17 (`gh api`, read 2026-12-04). `gh api` reports 155,413 stars against 186 watchers and 9,979 forks (read 2026-12-04); that star count is unusually high for a repo under nine months old and was not cross-checked, so treat it as an unverified adoption signal. Evidence level: README-documented, no independent benchmark read.
+
+## firstmate
+
+[firstmate][firstmate-gh] has you talk to one lead agent that runs a crew of coding agents, each in its own tmux window or [Herdr](../frameworks/agent-frameworks-infrastructure-landscape.md#herdr-herdrdev) tab and, by default, its own [treehouse][treehouse-gh] git worktree. Unlike the workspace apps above, there is no app to install: the repository is a folder of instructions, skills and scripts that the lead agent follows. A bash script watches the crew and wakes the lead only when something is actionable, so waiting costs no model tokens (the design as documented in the [architecture doc][firstmate-arch], not measured here), and state is kept on disk so the next session picks it up. It never merges a pull request without your word unless `+yolo` is turned on for that project, in which case the lead merges green, in-scope work itself ([AGENTS.md][firstmate-agents]). The README names Claude Code, Grok, Pi, Oh My Pi, Codex, OpenCode, Cursor and Antigravity, on macOS and Linux. One experimental backend hands worktrees and terminals to the Orca macOS app ([backend doc][firstmate-orca]); that doc links no repository, so this page does not establish that it is the Orca described above.
+
+MIT (LICENSE file); 9,884 stars, no releases or tags, created 2026-06-12, last push 2027-01-01 (`gh api`, read 2027-01-01); the same read shows 27 watchers, and the star count was not cross-checked. Evidence level: documented in the repository, not run here.
+
+## Noodle
+
+[Noodle][noodle-gh] (Go, MIT) makes the scheduler itself a skill: a `schedule` skill reads project state and writes work orders, each agent works in its own git worktree, and stages run as local processes (`max_concurrent` default 4) or in [Sprites](../../cc-native/sandboxing/CC-sandbox-platforms-landscape.md#spritesdev-flyio) cloud sandboxes ([scheduling][noodle-sched] and [runtimes][noodle-runtimes] docs); 4,683 stars, latest release `v0.1.5` of 2026-03-03, last push 2026-03-19 (`gh api`, read 2027-01-01; documented, not run here).
 
 ## OpenHands Agent Canvas (OpenHands/OpenHands)
 
@@ -344,6 +354,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Scaling Swarms to Thousands of Agents][hf-swarms] | Hugging Face PyBot field report: 1,000-agent run, scaling and Git lessons (read 2026-11-27) |
 | [SmolSwarm blog][hf-smolswarm-blog] · [smol-swarm][hf-smolswarm-repo] · [SmolSwarm-9B card][hf-smolswarm-model] · [Legion][hf-legion] | Recipe, training data size, benchmark table, hardware; repo licence, stars and dates via `gh api` (read 2026-12-22) |
 | [stablyai/orca][orca-gh] | README features, LICENSE, `gh api` stars, forks, release, read 2026-12-04 |
+| [firstmate repo][firstmate-gh] · [architecture][firstmate-arch] · [AGENTS.md][firstmate-agents] · [Orca backend][firstmate-orca] · [treehouse][treehouse-gh] | README, LICENSE, supervision, merge authority and backend docs; `gh api` stars, releases, tags and dates (read 2027-01-01) |
+| [Noodle repo][noodle-gh] · [scheduling][noodle-sched] · [runtimes][noodle-runtimes] | README, LICENSE, docs; `gh api` stars, release and last push (read 2027-01-01) |
 | [OpenHands/OpenHands][openhands-gh] · [migration commit][openhands-clear] · [Software Agent SDK][openhands-sdk] · [legacy][openhands-legacy] · [CLI][openhands-cli] · [Enterprise][openhands-ent] | Agent Canvas README, migration commit, licences, `gh api` stars and release, read 2026-12-26 |
 | [OrchestratorInc/agent-orchestrator][oinc] | README description, license, stars and latest release, read 2026-12-03 |
 
@@ -388,6 +400,14 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [hf-legion]: https://github.com/huggingface/legion
 [oinc]: https://github.com/OrchestratorInc/agent-orchestrator
 [orca-gh]: https://github.com/stablyai/orca
+[firstmate-gh]: https://github.com/kunchenguid/firstmate
+[firstmate-arch]: https://github.com/kunchenguid/firstmate/blob/main/docs/architecture.md
+[firstmate-agents]: https://github.com/kunchenguid/firstmate/blob/main/AGENTS.md
+[firstmate-orca]: https://github.com/kunchenguid/firstmate/blob/main/docs/orca-backend.md
+[treehouse-gh]: https://github.com/kunchenguid/treehouse
+[noodle-gh]: https://github.com/poteto/noodle
+[noodle-sched]: https://github.com/poteto/noodle/blob/main/docs/concepts/scheduling.md
+[noodle-runtimes]: https://github.com/poteto/noodle/blob/main/docs/concepts/runtimes.md
 [openhands-gh]: https://github.com/OpenHands/OpenHands
 [openhands-sdk]: https://github.com/OpenHands/software-agent-sdk
 [openhands-clear]: https://github.com/OpenHands/OpenHands/commit/cb9138ca
