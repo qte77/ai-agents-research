@@ -23,7 +23,9 @@ Star counts are popularity signals only, not quality or usage.
 - **Open projects** centre on [OpenClaw](#openclaw) (MIT, 396,620 stars, read 2026-12-22, run by a
   501(c)(3) foundation). Eleven more projects in the table pass 12,000 stars, led by Hermes (275,448).
 - **Safety defaults differ.** OpenClaw ships with sandboxing off. The openbot-hub OpenBot runs its agents with full
-  access and no per-action approval. Tucano, NanoClaw and the hosted products we read (all but Devin Bots) gate actions or isolate each agent.
+  access and no per-action approval. CowAgent's [config][cowagent-config] defaults to full access so that upgraded installs
+  behave as before; only a fresh desktop or mobile client starts in the stricter workspace-write mode, and Docker and
+  source installs stay at full access (read 2027-01-01). Tucano, NanoClaw and the hosted products we read (all but Devin Bots) gate actions or isolate each agent.
 
 ## Scope and Inclusion Bar
 
@@ -164,6 +166,7 @@ Each principle appears in at least two products (documented unless marked).
 | Project repos in the table above | Licence, stars, latest release, README claims (`gh api`, README and LICENSE files, read 2026-12-22; CowAgent below) |
 | [CowAgent repo][cowagent] · [2.0.0 release notes][cowagent-200] | Licence, stars, latest release, channels, memory, external agents, approval points (`gh api`, README and LICENSE files, read 2027-01-01) |
 | [CowAgent version history][cowagent-history] · [Deep Dream][cowagent-dream] | What is versioned, diffs, undo and its limit, nightly distillation (repo docs, read 2027-01-01) |
+| [CowAgent config.py][cowagent-config] | Default permission mode and which installs it applies to (code comment, read 2027-01-01) |
 
 [grokbot]: https://grok.com/product/bot
 [grokbot-news]: https://grok.com/news/introducing-grok-bot
@@ -188,6 +191,7 @@ Each principle appears in at least two products (documented unless marked).
 [cowagent-200]: https://github.com/zhayujie/CowAgent/releases/tag/2.0.0
 [cowagent-history]: https://github.com/zhayujie/CowAgent/blob/master/docs/memory/history.mdx
 [cowagent-dream]: https://github.com/zhayujie/CowAgent/blob/master/docs/memory/deep-dream.mdx
+[cowagent-config]: https://github.com/zhayujie/CowAgent/blob/master/config.py
 [zeroclaw]: https://github.com/zeroclaw-labs/zeroclaw
 [openmaus]: https://github.com/milind-soni/OpenMausBot
 [nanoclaw]: https://github.com/nanocoai/nanoclaw
