@@ -3,7 +3,7 @@ title: CC Web Scraping Plugins — Firecrawl & Playwright MCP vs Built-in Tools
 source: https://docs.firecrawl.dev/mcp-server
 purpose: Evaluate Firecrawl and Playwright MCP plugins for web scraping in Claude Code, compared to built-in WebFetch/WebSearch tools.
 created: 2026-03-12
-updated: 2026-12-27
+updated: 2027-01-01
 status: research
 ---
 
@@ -151,8 +151,9 @@ Checked 2026-11-26: the hosted tools page and the local server README no longer 
 
 - **Free tier**: 1,000 credits per month, no credit card required, described as monthly rather than lifetime (checked 2026-11-26) ([source][firecrawl-pricing])
 - **Rate limits (free)**: 10/min each for scrape, map and search, 2/min for crawl, and 2 concurrent browsers (checked 2026-11-26) ([source][firecrawl-pricing])
-- **Paid tiers** (checked 2026-11-26): Hobby $19 (5,000 credits), Standard $99 (100,000), Growth $399 (500,000), Scale $749 (1,000,000), Enterprise custom; annual billing is cheaper ([source][firecrawl-pricing])
+- **Paid tiers** (monthly billing, read 2027-01-01): Hobby $19 (15,000 credits), Standard $99 (100,000), Growth $399 (500,000), Scale $749 (1,000,000), Enterprise custom; annual billing is cheaper ([source][firecrawl-pricing])
 - **Self-hosted**: No credit cost; requires Docker Compose (5 containers: API, Redis, RabbitMQ, PostgreSQL, Playwright-service) ([source][firecrawl-self-host])
+- **Firecrawl Local** (single binary, no containers): scrape, crawl and map run on your machine, but search and refused pages go to Firecrawl cloud by default; see [Firecrawl Local in the landscape](../../non-cc/infrastructure/web-scraping-extraction-landscape.md#aillm-native-scrapers)
 
 ### Hosted Connector Route (ChatGPT and Claude)
 
@@ -372,7 +373,7 @@ For event scraping across multiple sites:
 | **Search integration** | Yes (WebSearch) | Yes (firecrawl_search) | No |
 | **Cost** | Free (included) | Credits (1,000 free per month, checked 2026-11-26) | Free (local) |
 | **API key required** | No | Yes (REST API, cloud) / OAuth or limited keyless (hosted MCP) / No (self-hosted) | No |
-| **Privacy** | Content → Anthropic | Content → Firecrawl + Anthropic | Content → Anthropic |
+| **Privacy** | Content → Anthropic | Content → Firecrawl + Anthropic ([Local](../../non-cc/infrastructure/web-scraping-extraction-landscape.md#aillm-native-scrapers): hands some requests to the cloud by default) | Content → Anthropic |
 | **Self-QA (localhost)** | No (refuses `localhost` and hostnames without a dot) | No (cloud can't reach localhost) | Yes (local browser) |
 | **Test code generation** | No | No | Yes (--codegen) |
 | **Token efficiency** | Low (a model reads most pages) | Medium (clean markdown) | Good (accessibility tree) |
