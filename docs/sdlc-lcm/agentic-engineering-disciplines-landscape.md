@@ -135,8 +135,8 @@ Two terms that harness explainers use but this corpus had not defined; the other
   the term first is unsettled. Osmani also credits
   Trivedy with *Agent = Model + Harness*, which Trivedy's post states in its summary.
   HumanLayer's [*Skill Issue* post][hl-skill-issue] (Kyle, 2026-03-12, read 2027-01-01), which Osmani
-  cites, also credits the term to Trivedy ("coined by Viv", linking his LangChain post), quotes
-  Hashimoto's ratchet, writes the split as "coding agent = AI model(s) + harness", and files harness
+  cites, also credits the term to Trivedy ("coined by Viv", the name linking his X profile; a figure
+  below it is credited to his LangChain post), quotes Hashimoto, writes the split as "coding agent = AI model(s) + harness", and files harness
   engineering under context engineering, a term it credits to its cofounder Dex's *12-factor agents*.
   It is a secondary source for the term, not its origin.
 
