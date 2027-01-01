@@ -301,7 +301,7 @@ Cross-ref: [CC-binary-architecture.md](CC-binary-architecture.md), [CC RE landsc
 | Variable | Inferred Purpose | Notes |
 |---|---|---|
 | `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING` | Disable adaptive thinking | String extraction, CC 2.1.87 |
-| `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` | Set to `1` (then restart) to keep the deprecated advisor after it turns off (January 5 or 20, 2027 UTC, by account type); v2.1.353 or later (read 2027-01-01) | Documented: [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) |
+| `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR` | Set to `1` (then restart) to keep the deprecated advisor after it turns off (January 5 or 20, 2027 UTC, by account type); on the Anthropic API it also lets the advisor run without the fetched feature flag; v2.1.353 or later (read 2027-01-01) | Documented: [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) |
 | `CLAUDE_CODE_DISABLE_ADVISOR_TOOL` | Disables the advisor tool entirely — `/advisor` becomes unavailable, any configured `advisorModel` is ignored, and `--advisor` is accepted but has no effect | Documented: [CC-advisor-tool-analysis.md](CC-advisor-tool-analysis.md) |
 | `CLAUDE_CODE_DISABLE_ATTACHMENTS` | Disable file attachments | String extraction, CC 2.1.87 |
 | `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` | Disable background tasks | String extraction, CC 2.1.87 |
