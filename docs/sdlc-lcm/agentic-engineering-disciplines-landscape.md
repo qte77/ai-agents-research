@@ -134,6 +134,11 @@ Two terms that harness explainers use but this corpus had not defined; the other
   (2026-02-11, in the table above) and [Trivedy's][lc-anatomy] (LangChain, 2026-03-10), so who used
   the term first is unsettled. Osmani also credits
   Trivedy with *Agent = Model + Harness*, which Trivedy's post states in its summary.
+  HumanLayer's [*Skill Issue* post][hl-skill-issue] (Kyle, 2026-03-12, read 2027-01-01), which Osmani
+  cites, also credits the term to Trivedy ("coined by Viv", linking his LangChain post), quotes
+  Hashimoto's ratchet, writes the split as "coding agent = AI model(s) + harness", and files harness
+  engineering under context engineering, a term it credits to its cofounder Dex's *12-factor agents*.
+  It is a secondary source for the term, not its origin.
 
 ### Framework, harness, runtime and builder
 
@@ -680,7 +685,7 @@ catalogue (Spain) and did not check Dutch publishers.
 | [Shaw and Nave, PsyArXiv][shaw-nave] · [Osmani, *Cognitive surrender*][osmani-surrender] | Preprint naming cognitive surrender (OSF record: posted 2026-01-12, N = 1,372, 9,593 trials; PDF not read); Osmani's summary with the 73% figure (read 2027-01-01) |
 | [Osmani, *Orchestration tax*][osmani-orch-tax] · [Osmani, agentic code review][osmani-review] | Orchestration tax (name credited to Richard Seroter); review effort scaled to blast radius (read 2027-01-01) |
 | [Shen and Tamkin, arXiv 2601.20245][shen-tamkin] | Paper behind the Anthropic skills trial: n = 52, 4.15 of 27 points, d = 0.738, p = 0.01 (v3, read 2027-01-01) |
-| [Mitchell Hashimoto, *My AI adoption journey*][mitchellh-adoption] · [Osmani, agent harness engineering][osmani-harness] · [Vivek Trivedy, *The anatomy of an agent harness*][lc-anatomy] | The harness ratchet and who first used "harness engineering"; *Agent = Model + Harness* (read 2027-01-01) |
+| [Mitchell Hashimoto, *My AI adoption journey*][mitchellh-adoption] · [Osmani, agent harness engineering][osmani-harness] · [Vivek Trivedy, *The anatomy of an agent harness*][lc-anatomy] · [HumanLayer, *Skill Issue*][hl-skill-issue] | The harness ratchet and who first used "harness engineering"; *Agent = Model + Harness* (read 2027-01-01) |
 | [Osmani, practical loop engineering][osmani-loop-practice] · [Osmani, agentic autonomy levels][osmani-autonomy] | Loop stop rule and `/goal` evaluator scope; autonomy on two axes, levels 0–5 (read 2027-01-01) |
 | André Lindenberg — *The Half We Don't Budget For* (LinkedIn, 2026-08-01; `linkedin.com/pulse/half-we-dont-budget-andré-lindenberg-pinxe`) | Design lens: verification-budget asymmetry; Specula as a closing move (LinkedIn — not link-checked) |
 | [Specula (arXiv:2607.25333)][specula-arxiv] | TLA+ trace+invariant verifier; 48 projects, 249 bugs (207 new), 68 confirmed/24 fixed, $19–168/median $57 |
@@ -935,5 +940,6 @@ catalogue (Spain) and did not check Dutch publishers.
 [mitchellh-adoption]: https://mitchellh.com/writing/my-ai-adoption-journey
 [osmani-harness]: https://addyosmani.com/blog/agent-harness-engineering/
 [lc-anatomy]: https://www.langchain.com/blog/the-anatomy-of-an-agent-harness
+[hl-skill-issue]: https://www.humanlayer.dev/blog/skill-issue-harness-engineering-for-coding-agents
 [osmani-loop-practice]: https://addyosmani.com/blog/practical-loop-engineering/
 [osmani-autonomy]: https://addyosmani.com/blog/agentic-autonomy-levels/
