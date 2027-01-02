@@ -61,7 +61,8 @@ The person and the agent work on the same thing at the same time.
 - **XiaoZhi** ([78/xiaozhi-esp32][xiaozhi]; shipped; MIT, 35,571 stars, latest release v2.8.1 of 2026-12-31,
   read 2027-01-01). Open-source voice firmware for ESP32-family microcontroller boards. The device does offline
   wake-word detection, audio capture (with on-device acoustic echo cancellation only on ESP32-S3, ESP32-P4 and
-  ESP32-S31 boards, per the firmware's [audio README][xiaozhi-audio], read 2027-01-02), Opus audio coding and local tools
+  ESP32-S31 boards whose audio codec supplies a playback reference, per the firmware's [audio README][xiaozhi-audio],
+  read 2027-01-02), Opus audio coding and local tools
   (speaker, lights, servos) exposed over MCP. The cloud does speech understanding and language model generation;
   it also orchestrates external tools, including cloud-side MCP, which the [README][xiaozhi] describes and the firmware
   repository does not implement. Devices use the hosted xiaozhi.me service by default, or a custom server.
