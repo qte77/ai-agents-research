@@ -2,7 +2,7 @@
 title: Open Decision Models Landscape — Community Jev Alternatives, Training, Serving and Tools
 purpose: "Open-weight and research Jev alternatives, training and serving your own decision model, and tools built on Jev, scored against the agent substrate rubric."
 created: 2026-12-03
-updated: 2026-12-29
+updated: 2027-01-02
 status: assess
 ---
 
@@ -397,10 +397,11 @@ and edgextract have none yet, so their full entries live here.
 - **typesafe-computer-use** (awlevin) — a macOS computer-use agent whose per-step
   action-selection loop asks the real, hosted TypeSafe Jev model three `Choice` questions (action
   kind, item, site). See [system-1-decision-models-landscape.md § Tool-call gating](system-1-decision-models-landscape.md#3-tool-call-gating).
-- **jev-desktop** (vercel-labs/agent-desktop) — a skill in the agent-desktop repo that drives a
+- **jev-desktop** (vercel-labs/agent-desktop), **removed** — a skill in the agent-desktop repo that drove a
   desktop app from one plain-language goal through TypeSafe's hosted Jev, "without ever reading the
-  accessibility tree" in the agent's own context; needs a repo clone (its scripts "ship in no installed package") and
-  a `TYPESAFE_API_KEY`. See
+  accessibility tree" in the agent's own context; it needed a repo clone and a `TYPESAFE_API_KEY`.
+  Release v1.4.1 (2026-12-09) removed the skill and its scripts and put a decision-models guide in the
+  project docs in their place ([commit][agentdesktop-jev-removal], read 2027-01-02). See
   [web-scraping-extraction-landscape.md § Accessibility-tree page representation][agentdesktop-home].
 - **pg-jev** (realZachi) — **Repo**: [realZachi/pg-jev][pg-jev] | **License**: PostgreSQL License
   (confirmed against `LICENSE`; GitHub's license detector reports `NOASSERTION` — the file matches
@@ -809,6 +810,7 @@ No rubric row: a serving engine over existing decision models, not a new archite
 [agenticow-xref]: ../frameworks/agent-frameworks-infrastructure-landscape.md
 [biodecision]: https://huggingface.co/lighteternal/biodecision-tev1-4b
 [agentdesktop-home]: ../infrastructure/web-scraping-extraction-landscape.md#accessibility-tree-page-representation
+[agentdesktop-jev-removal]: https://github.com/vercel-labs/agent-desktop/commit/6c62073ea9aed24d76280e45b21de7f433606b37
 [abide-home]: ../../cc-community/CC-community-tooling-landscape.md#abide-coldteadotai
 [jevultrafast-home]: ../../cc-native/plugins-ecosystem/CC-web-scraping-plugins-analysis.md#alternative-mcp-options-brief
 [jevgrep-home]: ../../cc-community/CC-code-tooling-landscape.md#jevgrep-dzhng

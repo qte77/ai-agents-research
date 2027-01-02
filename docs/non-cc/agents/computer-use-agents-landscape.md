@@ -3,7 +3,7 @@ title: Computer-Use Agents Landscape
 source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
 purpose: "Landscape of agents that operate a GUI from screen observations: Claude computer use, other vendors' tools, open models, the OSWorld benchmark family, pixel vs accessibility-tree, and safety."
 created: 2026-11-19
-updated: 2026-12-31
+updated: 2027-01-02
 status: reference
 ---
 
@@ -415,7 +415,7 @@ Projects like these that miss the adoption bar (stars and dates from the GitHub 
 | ------ | ------- |
 | [Claude computer use tool docs][claude-cu] | Versions, models, headers, limits, security (read 2026-11-19) |
 | [Claude Code desktop docs][claude-desktop] · [CLI computer use][claude-cli-cu] | Desktop computer use: Code tab plans (Team and Enterprise in public beta), macOS 14, permission tiers, not sandboxed; the CLI on a Mac (read 2026-12-18) |
-| [agent-desktop][agent-desktop] | Accessibility-tree desktop CLI; latest release v1.3.1 published 2026-11-13 (GitHub API, 2026-11-19) |
+| [agent-desktop][agent-desktop] | Accessibility-tree desktop CLI; latest release v1.4.1 published 2026-12-09 (GitHub API, 2027-01-02) |
 | [Claude Help Center release notes][claude-release-notes] | 2026-03-23 launch entry and 2026-11-20 Team and Enterprise beta entry (read 2026-11-29) |
 | [Cowork enterprise analysis][cowork-ent] | Existing corpus coverage of Cowork |
 | [Let Claude use your computer in Cowork][claude-cowork-cu] | Desktop computer use, permissions, background mode, no-sandbox statement, Team and Enterprise beta (read 2026-12-18) |
