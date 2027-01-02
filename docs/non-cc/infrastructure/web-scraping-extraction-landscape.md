@@ -367,13 +367,13 @@ When every live fetch tier fails, an existing public capture can stand in. All f
 - **Raw bytes (`id_`).** A `/web/<timestamp>id_/<url>` form is reported to return the original bytes without the replay toolbar and rewritten links. This was observed 2026-12-09 in polyfetch-scrape#329, and we found no first-party doc for it: observed, unverified.
 - **Save Page Now 2.** The [SPN2 docs](https://docs.google.com/document/d/1Nsv52MvSjbLb2PCpHlat0gkzw0EvtSgpKHu4mk0MnrA/edit) are a Google Doc; the Wayback APIs page we fetched did not link to it. The doc says a capture needs S3-style keys or login cookies, yet it also lists limits for anonymous users: 3 captures per minute and 200 per day, against 7 per minute and 30,000 per day with keys. A single URL can be captured at most 5 times per day (stated in the doc's plain-text export, checked 2026-12-10). `if_not_archived_within` defaults to 1 hour, so a recent capture is returned instead of a new crawl. It is documented as a POST to `/save` that returns a `job_id`, polled at `/save/status/<job_id>`. The doc also shows a GET `/save/<url>` form. Anonymous `GET /save/<url>` answering 302 was observed 2026-12-09 and is not documented as an anonymous route.
 - **Verdict on anonymous saves.** Unclear, leaning supported: the doc contradicts itself on anonymous use. Treat a save as publishing the URL to a public archive and as side-effecting; keep it out of default fetch paths.
-- **Site-owner opt-out.** The [removal help page](https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/) says to email `info@archive.org` with the URLs and period, and gives no guarantee of the outcome. It does not mention robots.txt.
+- **Site-owner opt-out.** The [removal help page](https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/) says to email the Internet Archive with the URLs and period, and gives no guarantee of the outcome. It does not mention robots.txt.
 
 ### Site-owner controls per archive
 
 | Archive | Control | Status |
 |---|---|---|
-| Wayback Machine | Email request to `info@archive.org` (above) | Checked 2026-12-10; no guarantee |
+| Wayback Machine | Email request to the Internet Archive (above) | Checked 2026-12-10; no guarantee |
 | Wayback Machine | robots.txt, user-agent `ia_archiver` | Whether it is honoured today: unverified |
 | Common Crawl | robots.txt token `CCBot`, honours `Crawl-delay`; opt-out registry | [FAQ](https://commoncrawl.org/faq), checked 2026-12-10 |
 | Arquivo.pt, archive.today | Not researched | Unverified |
