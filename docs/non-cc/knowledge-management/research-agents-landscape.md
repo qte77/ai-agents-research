@@ -66,6 +66,15 @@ Literature search, paper analysis, and discovery (assistive, not autonomous cond
 - [Perplexity Academic][perplexity-academic] — academic deep research generating 100+ cited studies in minutes.
 - [Gemini Notebook][notebooklm] (formerly NotebookLM, renamed 2026-07-16) — Gemini research assistant with Deep
   Research, data tables, multimodal sources (read 2027-01-02).
+  - [notebooklm-py][notebooklm-py] (teng-lin) — unofficial Python library, CLI, MCP server, REST server and
+    agent skill for Gemini Notebook: bulk source import (URLs, PDFs, YouTube, Drive), research queries, and
+    generating and downloading audio overviews, video, slides, quizzes, flashcards, mind maps and reports. The
+    README says it uses undocumented Google APIs, is not affiliated with Google, and may break when those APIs
+    change; rate limits apply. Sign-in is a browser login through Playwright, imported browser cookies, or a
+    long-lived master token that mints cookies without a browser (meant for servers, CI and the remote MCP
+    connector), so treat that token like a Google account credential. Whether Google's terms allow this use was
+    not checked; verify before relying on it. MIT (LICENSE file); 20,714 stars, created 2026-01-07, latest
+    release v0.8.8 of 2026-12-31 (`gh api`, read 2027-01-02). Evidence level: README-documented, not run here.
 - [Open Notebook (lfnovo)][open-notebook] — self-hosted open-source alternative to Gemini Notebook (Python, Next.js,
   SurrealDB, LangChain; runs with Docker). Its README lists 20+ model providers, cloud or local (Ollama, LM Studio,
   any OpenAI-compatible server), and podcast generation with 1–4 speakers. MIT, 43,287 stars, v1.16.0 released
@@ -212,6 +221,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [SciSpace][scispace] | Copilot reading assistant over 270M+ papers |
 | [Perplexity Academic][perplexity-academic] | Academic deep research |
 | [Gemini Notebook][notebooklm] · [rename post][gemini-notebook-rename] · [sources help][gemini-notebook-sources] | Formerly NotebookLM; Gemini research assistant with Deep Research (read 2027-01-02) |
+| [notebooklm-py][notebooklm-py] | Unofficial Gemini Notebook API, CLI and MCP server: features, sign-in options, caveats; licence and release via `gh api` (read 2027-01-02) |
 | [Web of Science Research Assistant][wos-research-assistant] | Agentic reviews over WoS Core Collection |
 | [ResearchRabbit][researchrabbit] | Citation-network visualization |
 | [Litmaps][litmaps] | Interactive citation maps |
@@ -279,6 +289,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [notebooklm]: https://notebook.google/
 [gemini-notebook-rename]: https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/
 [gemini-notebook-sources]: https://support.google.com/gemininotebook/answer/16215270
+[notebooklm-py]: https://github.com/teng-lin/notebooklm-py
 [open-notebook]: https://github.com/lfnovo/open-notebook
 [openai-math]: https://github.com/openai/math
 [judge-agent-withdrawn]: https://arxiv.org/abs/2603.25780

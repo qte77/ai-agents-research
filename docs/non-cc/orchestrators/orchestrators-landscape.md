@@ -2,7 +2,7 @@
 title: Multi-Agent Orchestrators — Landscape
 purpose: Cross-cut of the five orchestrator analyses by coordination pattern, state hand-off and escalation, with a Claude Code primitives table and multi-agent failure modes grounded in papers.
 created: 2026-11-18
-updated: 2027-01-01
+updated: 2027-01-02
 status: assess
 ---
 
@@ -108,6 +108,56 @@ which its README says is "**not** an open source license", limited to 30 days a 
   current product.
 - Same shape as Orca and Orchestrator.inc above: a workspace over several coding agents rather than a new agent.
   Evidence level: README-documented, not run here.
+
+## DS Bot (Fei-Craft/DS-Bot)
+
+[DS Bot][dsbot-gh] ([site][dsbot-site]) turns [DeepSeek Harness](../coding-agents/deepseek-harness-analysis.md)
+into a team of long-lived bots: each bot keeps one continuous conversation, a Main Bot creates and manages the
+others, and bots work together in group chats with a shared memory, working folder, task board and to-do list.
+It ships as a desktop app that bundles a pinned DeepSeek Harness, as a DeepSeek Harness plugin, or in Docker
+(README, read 2027-01-02). Points that matter for this landscape:
+
+- **Coding-agent CLIs as bots.** The README lists 24 built-in CLIs, Claude Code and Codex CLI among them, that
+  can join the team as bots using their own tools; DS Bot's shared connectors are not passed into them.
+- **Workers.** In Router mode a bot keeps talking while tasks run in separate worker sessions, up to 4 per bot
+  and 8 per team.
+- **Isolation is limited.** A private bot's folder, memory and history are hidden from other bots, and sending
+  messages out or writing outside its folder needs approval, but the README says this is not an OS sandbox:
+  shell and network access still apply.
+- **Local API.** Off by default; when turned on it listens on `127.0.0.1:17830` and serves REST with
+  server-sent events, MCP over Streamable HTTP and an optional OpenAI-compatible adapter, so other local agents
+  can call the bots with scoped, revocable bearer tokens.
+- **Unsigned builds.** The README tells users how to get past the OS warning for an unsigned app; weigh that
+  before installing.
+
+Apache-2.0 (LICENSE file); 11,270 stars, created 2026-10-07; latest stable release v0.5.0 of 2026-12-31, newer
+builds are prereleases (v0.5.1-alpha.2 of 2027-01-01) (`gh api`, read 2027-01-02). Young project. Evidence level:
+README-documented, not run here.
+
+## ruflo (ruvnet/ruflo)
+
+[ruflo][ruflo-gh] (formerly claude-flow; `ruvnet/claude-flow` resolves to this repository) calls itself "an agent
+meta-harness for Claude Code and Codex". It has two install routes with very different reach (README, read
+2027-01-02): Claude Code plugins from its marketplace, which add commands, skills and agents but no files to the
+project; or its CLI `init`, which writes `.claude/`, `CLAUDE.md`, hooks, settings and an MCP server into the
+project and adds a daemon. The README says the plugin route's mods run with your account's
+permissions and their code should be reviewed first. Other MCP clients reach it through its MCP server.
+
+- **Self-claims, unverified.** The repository description calls it "The original agent harness". The README
+  lists 98 agents, 60+ commands and 30 skills for the CLI route, claims 89% accurate task routing, and links a
+  benchmark gist by the author in which ruflo beats LangGraph, AutoGen and CrewAI on cold start, single turn and
+  memory use by 1.3x to 1953x. None of this was reproduced here.
+- **Comparison with Claude Code.** The README's "with vs without" table lists Claude Code's memory as
+  session-only; Claude Code keeps knowledge across sessions in `CLAUDE.md` and auto memory (see
+  [CC memory system](../../cc-native/context-memory/CC-memory-system-analysis.md)), so read that table as
+  marketing.
+- **Commercial links.** The README opens with links to the author's hosted products (ruPro and ruOS at
+  cognitum.one).
+
+MIT (LICENSE file); 86,001 stars, created 2025-06-02, latest release v3.88.30 of 2027-01-02, with several
+releases a day (`gh api`, read 2027-01-02). Its stream-chaining wiki page is cited in
+[CC stream-json protocol](../../cc-native/configuration/CC-stream-json-protocol.md). Evidence level:
+README-documented, not run here.
 
 ## Claude Code Primitives vs Non-CC Equivalents
 
@@ -343,6 +393,8 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [CAMEL Framework][camel-2612] | Section 5.7 (GAIA), Appendices B and D; authors' own results (read 2026-12-16) |
 | [Studying Swarm Architectures][letta-swarms] | Letta's comparison of three swarm architectures on two tasks; vendor's own results (read 2026-12-31) |
 | [SwarmChat repo][swarmchat-gh] | Message Board implementation in Letta's study; MIT per `gh api` (read 2026-12-31) |
+| [DS Bot repo][dsbot-gh] · [site][dsbot-site] | README, LICENSE and `gh api` releases (read 2027-01-02) |
+| [ruflo repo][ruflo-gh] | README, repository description, LICENSE and `gh api` releases; self-reported counts and benchmarks (read 2027-01-02) |
 | [DeepSeek Harness SuperAgent prototype][dsh-superagent] | Metaharness implementation in Letta's study; MIT per `gh api` (read 2026-12-31) |
 | [Dynamic Workflows docs][letta-workflows] · [Letta Code repo][letta-code-gh] | Dynamic Workflows implementation in Letta's study; Apache-2.0 per `gh api` (read 2026-12-31) |
 | [Why Do Multi-Agent LLM Systems Fail?][mast] | MAST: 1600+ traces, 14 modes, 3 categories |
@@ -415,3 +467,6 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [openhands-legacy]: https://github.com/OpenHands/legacy
 [openhands-cli]: https://github.com/OpenHands/OpenHands-CLI
 [openhands-ent]: https://github.com/OpenHands/enterprise
+[dsbot-gh]: https://github.com/Fei-Craft/DS-Bot
+[dsbot-site]: https://dsbot.app
+[ruflo-gh]: https://github.com/ruvnet/ruflo
