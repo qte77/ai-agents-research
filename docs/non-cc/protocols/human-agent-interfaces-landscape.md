@@ -2,7 +2,7 @@
 title: Human-Agent Interfaces Landscape
 purpose: Map of where people and agents meet, by direction - approval above the agent, voice, glasses and accessibility beside it, agents hiring people below it, and brain-computer interfaces.
 created: 2026-12-23
-updated: 2027-01-01
+updated: 2027-01-02
 status: research
 ---
 
@@ -60,7 +60,8 @@ The person and the agent work on the same thing at the same time.
   matters: confirmation without a screen.
 - **XiaoZhi** ([78/xiaozhi-esp32][xiaozhi]; shipped; MIT, 35,571 stars, latest release v2.8.1 of 2026-12-31,
   read 2027-01-01). Open-source voice firmware for ESP32-family microcontroller boards. The device does offline
-  wake-word detection, audio capture with on-device acoustic echo cancellation, Opus audio coding and local tools
+  wake-word detection, audio capture (with on-device acoustic echo cancellation only on ESP32-S3, ESP32-P4 and
+  ESP32-S31 boards, per the firmware's [audio README][xiaozhi-audio], read 2027-01-02), Opus audio coding and local tools
   (speaker, lights, servos) exposed over MCP. The cloud does speech understanding and language model generation;
   it also orchestrates external tools, including cloud-side MCP, which the [README][xiaozhi] describes and the firmware
   repository does not implement. Devices use the hosted xiaozhi.me service by default, or a custom server.
@@ -227,6 +228,7 @@ Our own working rules, drawn only partly from the entries above.
 [xiaozhi]: https://github.com/78/xiaozhi-esp32
 [xiaozhi-mcp]: https://github.com/78/xiaozhi-esp32/blob/537f1d4c3ea5350f449fc425bca20489f2164332/docs/mcp-protocol.md
 [xiaozhi-src]: https://github.com/78/xiaozhi-esp32/blob/537f1d4c3ea5350f449fc425bca20489f2164332/main/mcp_server.cc
+[xiaozhi-audio]: https://github.com/78/xiaozhi-esp32/blob/537f1d4c3ea5350f449fc425bca20489f2164332/main/audio/README.md
 [muse-gadgets]: https://github.com/meta/muse-gadget-sdk
 [esp32-thinks]: https://github.com/raullenchai/esp32-thinks
 [be-my-ai]: https://www.bemyeyes.com/bme-ai/
