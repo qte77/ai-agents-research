@@ -2,7 +2,7 @@
 title: Agent Transports and Local IPC
 purpose: Compare the channels agents, tools and clients use to talk on one machine and across machines, with their documented users and security properties
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2027-01-02
 status: research
 ---
 
@@ -33,7 +33,7 @@ allows custom ones ([transports][mcp-transports], read 2026-12-23).
 
 ## Transports and Their Documented Users
 
-All entries read 2026-12-23. "Documented" means the vendor or specification says so.
+All entries read 2026-12-23 unless dated otherwise. "Documented" means the vendor or specification says so.
 
 | Transport | When agents use it | Documented users | Status | Why it matters for agents |
 |---|---|---|---|---|
@@ -45,6 +45,7 @@ All entries read 2026-12-23. "Documented" means the vendor or specification says
 | **HTTP across machines** | Remote tool servers and remote agents | [MCP Streamable HTTP][mcp-http]; [A2A][a2a-spec] JSON-RPC and HTTP+JSON (REST) bindings | Documented | Passes ordinary web infrastructure; needs TLS and authentication |
 | **gRPC** (remote procedure calls over HTTP/2) | Typed, streaming calls between services | [A2A][a2a-spec] gRPC binding; [AutoGen distributed runtime][autogen-grpc] (experimental, and the repository is archived) | Documented | Schema-first alternative to JSON over HTTP |
 | **Publish/subscribe message broker** | Asynchronous, decoupled agent-to-agent events | [Dapr Agents][dapr-agents] (pub/sub through Dapr) | Documented | The sender does not call the receiver directly |
+| **WebSocket or MQTT to a device** (custom MCP transport) | A backend calls tools on a microcontroller that opens the connection itself (on WebSocket, only for a voice session); the device is the MCP server | [XiaoZhi firmware][xiaozhi-mcp] (read 2027-01-02; details in [Human-Agent Interfaces](human-agent-interfaces-landscape.md)) | Shipped (v2.8.1, read 2027-01-02) | JSON-RPC inside a `type: "mcp"` message, sent as JSON text over WebSocket (beside the binary audio) or on the MQTT control topics, never over the UDP audio channel; MQTT [supports TLS][xiaozhi-udp]. The firmware accepts 2024-11-05 and [2026-07-28][xiaozhi-src]; its protocol doc reports hardware tests only for the older (our reading) |
 
 **Coverage limits**: the A2A v1.0.1 specification text defines JSON-RPC, gRPC, HTTP+JSON and custom
 bindings, and we found no stdio or Unix socket binding in it ([spec][a2a-spec], read 2026-12-23). The ACP
@@ -102,6 +103,7 @@ separate messaging layer for carrying A2A and MCP traffic, not covered in detail
 | [Claude Code VS Code settings][vscode-settings] | IDE server address, lock file and token |
 | [AutoGen distributed agent runtime][autogen-grpc] · [repository][autogen-repo] | gRPC host and workers; archive status |
 | [Dapr Agents core concepts][dapr-agents] | Pub/sub subscriptions for agents |
+| [XiaoZhi MCP protocol][xiaozhi-mcp] · [MQTT + UDP protocol][xiaozhi-udp] · [firmware source][xiaozhi-src] | MCP over WebSocket and MQTT on a device; supported protocol versions |
 
 [jsonrpc]: https://www.jsonrpc.org/specification
 [mcp-transports]: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports
@@ -115,3 +117,6 @@ separate messaging layer for carrying A2A and MCP traffic, not covered in detail
 [autogen-grpc]: https://microsoft.github.io/autogen/stable/user-guide/core-user-guide/framework/distributed-agent-runtime.html
 [autogen-repo]: https://github.com/microsoft/autogen
 [dapr-agents]: https://docs.dapr.io/developing-ai/dapr-agents/dapr-agents-core-concepts/
+[xiaozhi-mcp]: https://github.com/78/xiaozhi-esp32/blob/537f1d4c3ea5350f449fc425bca20489f2164332/docs/mcp-protocol.md
+[xiaozhi-udp]: https://github.com/78/xiaozhi-esp32/blob/537f1d4c3ea5350f449fc425bca20489f2164332/docs/mqtt-udp.md
+[xiaozhi-src]: https://github.com/78/xiaozhi-esp32/blob/537f1d4c3ea5350f449fc425bca20489f2164332/main/mcp_server.cc
