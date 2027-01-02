@@ -3,12 +3,12 @@ title: CC Community Skills Landscape
 purpose: Survey of community-built Claude Code skill libraries, such as gstack, pm-skills, agent-skills, caveman and last30days, with what each one is for.
 status: research
 created: 2026-03-13
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 ## Summary
 
-Nine community skill libraries demonstrate distinct models for packaging CC capabilities: gstack enforces cognitive mode-switching through role-locked skills, pm-skills delivers professional frameworks as installable plugins, claude-code-best-practice curates a knowledge index of CC patterns and open questions, claude-howto delivers example-driven learning with production-ready templates, superpowers enforces a complete TDD-driven development methodology with subagent orchestration, agent-skills encodes Google engineering practices across the full SDLC, caveman compresses agent output via telegraphic-speech intensity levels, and last30days fans out real-time social research across 14+ platforms with engagement-scored synthesis, and agent-native packages composable cross-agent meta-skills installed à la carte via the `@agent-native/skills` CLI. Two later additions (2026-09-30, scored against the [agent substrate rubric][rubric]): coleam00/excalidraw-diagram-skill (a single diagram-generation skill with no license file) and cloudflare/security-audit-skill (a six-phase audit skill with adversarial validation and a JSON-schema-verified findings trail — the strongest `Traceable` score in this set). A third addition (2026-10-06, not rubric-scored — every skills·* cell is already filled in the census, so a new row would not move one): cathrynlavery/diagram-design, an editorial diagram-generation skill (44 diagram types by live file count; the README tagline says 42) spanning five hosts (Claude Code, Codex, GitHub Copilot, Factory Droid, Pi). A fourth addition (2026-10-11, also not rubric-scored — a new diagram/illustration row does not move a filled skills census cell): wheresryan22/anatomy, a Claude Code Agent Skill that turns a technical idea into an audited, interactive isometric SVG/WebGL/3D figure of a real machine. A fifth (2026-11-14, not rubric-scored): GoogleChrome/modern-web-guidance, a browser-vendor skill that retrieves current web-platform guides on demand through a bundled CLI, packaged as plugins for Claude Code and other hosts. A sixth (2026-11-25, not rubric-scored): scottduncanai/pid-to-knowledge-graph, a single-domain skill that turns piping and instrumentation diagram (P&ID) PDFs into a process knowledge graph. A seventh (2026-11-29, not rubric-scored): erkamyaman/unslop-anything, a rule-based detector for AI-looking UI and UX in app code. An eighth (2026-12-04, not rubric-scored): a UI and design skills cluster (ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, jakubkrehel/skills, hallmark, gsap-skills, reanimate and others) and two engineering-discipline skill sets, mattpocock/skills and unclebob/ub-mode.
+Nine community skill libraries demonstrate distinct models for packaging CC capabilities: gstack enforces cognitive mode-switching through role-locked skills, pm-skills delivers professional frameworks as installable plugins, claude-code-best-practice curates a knowledge index of CC patterns and open questions, claude-howto delivers example-driven learning with production-ready templates, superpowers enforces a complete TDD-driven development methodology with subagent orchestration, agent-skills encodes Google engineering practices across the full SDLC, caveman compresses agent output via telegraphic-speech intensity levels, and last30days fans out real-time social research across 14+ platforms with engagement-scored synthesis, and agent-native packages composable cross-agent meta-skills installed à la carte via the `@agent-native/skills` CLI. Two later additions (2026-09-30, scored against the [agent substrate rubric][rubric]): coleam00/excalidraw-diagram-skill (a single diagram-generation skill with no license file) and cloudflare/security-audit-skill (a six-phase audit skill with adversarial validation and a JSON-schema-verified findings trail — the strongest `Traceable` score in this set). A third addition (2026-10-06, not rubric-scored — every skills·* cell is already filled in the census, so a new row would not move one): cathrynlavery/diagram-design, an editorial diagram-generation skill (44 diagram types by live file count; the README tagline says 42) spanning five hosts (Claude Code, Codex, GitHub Copilot, Factory Droid, Pi). A fourth addition (2026-10-11, also not rubric-scored — a new diagram/illustration row does not move a filled skills census cell): wheresryan22/anatomy, a Claude Code Agent Skill that turns a technical idea into an audited, interactive isometric SVG/WebGL/3D figure of a real machine. A fifth (2026-11-14, not rubric-scored): GoogleChrome/modern-web-guidance, a browser-vendor skill that retrieves current web-platform guides on demand through a bundled CLI, packaged as plugins for Claude Code and other hosts. A sixth (2026-11-25, not rubric-scored): scottduncanai/pid-to-knowledge-graph, a single-domain skill that turns piping and instrumentation diagram (P&ID) PDFs into a process knowledge graph. A seventh (2026-11-29, not rubric-scored): erkamyaman/unslop-anything, a rule-based detector for AI-looking UI and UX in app code. An eighth (2026-12-04, not rubric-scored): a UI and design skills cluster (ui-ux-pro-max-skill, taste-skill, open-design, emilkowalski/skills, jakubkrehel/skills, hallmark, gsap-skills, reanimate and others) and two engineering-discipline skill sets, mattpocock/skills and unclebob/ub-mode. A ninth (2027-01-02, not rubric-scored): blader/humanizer for prose, Donchitos/Claude-Code-Game-Studios as a game-making template, a skill builder (Skill_Seekers), Google's Gemini API skills, wondelai/skills, and two catalogs listed as pointers (agency-agents, agentic-awesome-skills).
 
 ## gstack (Garry Tan)
 
@@ -752,6 +752,16 @@ collections, already covered in
 condition (the API reports NOASSERTION), so it is source-available rather than OSI open source. All three
 pass the star, liveness and artifact tests, so the omission is scope, not the pruning rule.
 
+## Writing skills
+
+### blader/humanizer
+
+**Repo**: [blader/humanizer][humanizer] | **Stars**: 86,678 (`gh api` read 2027-01-02) | **License**: MIT (licence API read 2027-01-02) | **Version**: v5.0.2 (2026-12-19)
+
+One skill that rewrites English prose that reads as machine-written. It checks 26 patterns drawn from Wikipedia's "Signs of AI writing", ordered strongest first, and fires the weaker ones only when other tells are nearby; it can instead only point them out, or match your voice from a writing sample. Installs with `npx skills add blader/humanizer`; the README names Claude Code, Codex, Cursor and Claude Desktop. The README says it "isn't built to bypass AI detectors" (README read 2027-01-02). It is the prose counterpart of [heydamir/unslop][unslop] (UI) and the [unslop-anything](#erkamyamanunslop-anything) detector (app code).
+
+**Evidence level:** the README cites a community blind comparison in which AI judges preferred an earlier version's rewrite in 16 of 16 pairs, and itself notes that every judge came from one model family and that AI detectors still flagged most rewrites. No independent evaluation found (README only). The README carries a sponsor banner.
+
 ## Media skills
 
 ### kajisho5/ffmpeg-skill
@@ -862,6 +872,14 @@ A harness (`ga`) and a set of skills with which a coding agent turns a topic int
 **Repo**: [gamedev-skills/awesome-gamedev-agent-skills][gamedevskills] | **Stars**: 18,515 (`gh api` read 2026-12-27) | **License**: Apache-2.0 (licence API read 2026-12-27) | **Version**: v3.1.0 (2026-12-20)
 
 82 game-development skills over 12 engines (Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox and others) behind a router skill that picks what a project needs. The README names Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode as hosts, among others. Evidence level: the project's own selection check (410 requests to three model sessions that saw only skill names and descriptions) reports 96.85% of picked skills as expected and 99.21% of needed skills found, and the README says the tested 3.0.0 descriptions were tuned on most of those requests, so the figures are self-measured and in-sample. Adoption check (read 2026-12-27): created 2026-06-24, 2,006 forks, 90 watchers. Compare [opengame](#nexu-ioopengame) (studio app with templates) and [Game-Anything](#hkudsgame-anything) (games for learning).
+
+### Donchitos/Claude-Code-Game-Studios
+
+**Repo**: [Donchitos/Claude-Code-Game-Studios][ccgamestudios] | **Stars**: 45,547 (`gh api` read 2027-01-02) | **License**: MIT (licence API read 2027-01-02) | **Version**: v1.3.0 (2026-11-09)
+
+A Claude Code project template: open Claude Code in a copy of the repo, say `/prototype` with a one-line idea, answer one round of genre questions, approve a one-page brief, and get a browser game that opens with a double-click. Before handover a headless browser presses a few keys to check it opens and responds, fixes text and frozen screens in one round and marks each brief line built, missing, broken or not assessed; the handover card ends "Not yet played by a person". The game can then be tuned, shared, grown into a Vite and TypeScript project one feature at a time, or cut to a release list. The README counts 75 skills and 49 agents, with hooks, permission rules and per-category rubrics; web is the default engine, and Godot 4, Unity and Unreal are configurable (README read 2027-01-02).
+
+**Evidence level:** the README's own tests: in a blind comparison on three ideas the question-made brief beat a hand-written one all three times, while the games from both briefs tied, and one game was grown through six stories ("one game, not yet a pattern"). It says the engine route has not had such a test. Claude Code is the only host it names. Last push 2026-11-09.
 
 ### jub0t/Concat
 
@@ -1003,6 +1021,37 @@ Grok, Claude Code and Cursor paths. **Caveat**: the skill text instructs the gat
 runs them; an agent only follows them if it is told and the companion tools are installed. The companion
 repos' own adoption is small (108 to 264 stars), so the 1,000-star bar is met by the skill, not the tools.
 
+## Skill builders, vendor skill packs and catalogs
+
+Read 2027-01-02 from each repo's README, LICENSE file and `gh api`. Agent targets are what each README states, not tested here.
+
+### yusufkaraaslan/Skill_Seekers
+
+**Repo**: [yusufkaraaslan/Skill_Seekers][skillseekers] | **Stars**: 15,593 (`gh api` read 2027-01-02) | **License**: MIT (licence API read 2027-01-02) | **Version**: v3.11.0 (2026-11-27)
+
+A Python CLI (`pip install skill-seekers`) that turns a source into a skill whose `SKILL.md` points to the relevant examples, API details and source material. Sources include documentation sites, GitHub repos, local code, PDF, Word, EPUB and PowerPoint files, notebooks, OpenAPI specs, video and Confluence, Notion, Slack or Discord exports. `package --target` builds for Claude, Gemini, OpenAI, LangChain, LlamaIndex and other targets, and `install-agent` copies a skill into Codex, Cursor, Copilot and other agents' skill folders. AI enhancement is optional (`--enhance-level 0` skips it), and its `context` command answers from local Markdown without running a model. A local web workspace (`skill-seekers ui`, port 8770) is in beta (README read 2027-01-02). Fetching a documentation site is scraping, so the site's terms apply; see the [web scraping landscape's legal note](../non-cc/infrastructure/web-scraping-extraction-landscape.md#legal-and-terms-note).
+
+### google-gemini/gemini-skills
+
+**Repo**: [google-gemini/gemini-skills][geminiskills] | **Stars**: 9,020 (`gh api` read 2027-01-02) | **License**: Apache-2.0 (licence API read 2027-01-02) | **Version**: no releases; last push 2026-12-18
+
+Google's own skills for building on the Gemini API: six skills for the API and SDK, a shell CLI, embeddings and retrieval-augmented generation (RAG), the Live API, a video model and a world model, each named after the models it covers. The README's install paths include `npx skills add`, the Context7 skills CLI, a Claude Code plugin marketplace (`/plugin marketplace add google-gemini/gemini-skills`), Cursor, Codex and Antigravity. Like [modern-web-guidance](#googlechromemodern-web-guidance), it is a vendor shipping current API knowledge as a skill because a model's training data goes stale.
+
+**Evidence level:** the README says the skill raised correct, best-practice API code to 87% with Gemini 3 Flash and 96% with Gemini 3.1 Pro in Google's own evaluation; that is a vendor claim, not reproduced here, and it measures Gemini models, not Claude.
+
+### wondelai/skills
+
+**Repo**: [wondelai/skills][wondelai] | **Stars**: 5,170 (`gh api` read 2027-01-02) | **License**: MIT (licence API read 2027-01-02) | **Version**: v1.11.0 (2026-12-25)
+
+67 skills that turn frameworks from named business, marketing, UX and software books (for example Jobs to Be Done, Refactoring UI, Clean Code and Designing Data-Intensive Applications) into agent instructions, plus guided projects; installed as Claude Code plugin collections (`/plugin marketplace add wondelai/skills`) or through skills.sh (README read 2027-01-02). The frameworks come from the credited books; the README states no measured benefit. Low priority: a packaging of known methods, not a new one.
+
+**Catalogs (pointers only).** Both pass the star bar, but neither states a measured benefit, so they are listed as places to find skills, not as recommendations.
+
+| Repo | Licence | Stars (read 2027-01-02) | What it is (README) |
+|------|---------|-------------------------|---------------------|
+| [msitarzewski/agency-agents][agencyagents] | MIT | 179,626 | A roster of agent personas ("285 agents across every division" per README), installable into Claude Code, Cursor, Codex, Gemini CLI and others, also through a desktop app; subagent personas rather than skills; no releases |
+| [sickn33/agentic-awesome-skills][aaskills] | MIT for original code, CC BY 4.0 for original writing, third-party terms for imported skills (README) | 56,299 | A library of 4,098+ `SKILL.md` skills for Claude Code, Codex, Cursor and Gemini CLI, with a searchable catalog and a read-only MCP server (AAS Core); v23.10.0 (2027-01-02) |
+
 ## Cross-References
 
 - [CC-skills-adoption-analysis.md](../cc-native/agents-skills/CC-skills-adoption-analysis.md) — native skills format and adoption
@@ -1037,6 +1086,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 |---|---|
 | [forcedotcom/sf-skills][sf-skills] | README, LICENSE, repo tree and latest release (`gh api` read 2026-12-10) |
 | [heydamir/unslop][unslop], [awesome-gamedev-agent-skills][gamedevskills], [jub0t/Concat][concat], [janestreet/agent_skills][janestreetskills] | READMEs, licence API, repo metadata and latest releases (`gh api` read 2026-12-27) |
+| [Skill_Seekers][skillseekers], [gemini-skills][geminiskills], [agency-agents][agencyagents], [humanizer][humanizer], [Claude-Code-Game-Studios][ccgamestudios], [agentic-awesome-skills][aaskills], [wondelai/skills][wondelai] | READMEs, licence API, repo metadata and latest releases (`gh api` read 2027-01-02) |
 | [gstack][gstack] | Founder/engineering workflow skills |
 | [pm-skills][pm-skills] | Product management skill framework |
 | [claude-code-best-practice][ccbp] | Community knowledge base |
@@ -1153,3 +1203,10 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [sf-skills]: https://github.com/forcedotcom/sf-skills
 [kk-recht]: https://github.com/Klotzkette/claude-fuer-deutsches-recht
 [graph-libs]: ../non-cc/infrastructure/graph-databases-query-languages-landscape.md#in-memory-graph-analysis-libraries
+[skillseekers]: https://github.com/yusufkaraaslan/Skill_Seekers
+[geminiskills]: https://github.com/google-gemini/gemini-skills
+[agencyagents]: https://github.com/msitarzewski/agency-agents
+[humanizer]: https://github.com/blader/humanizer
+[ccgamestudios]: https://github.com/Donchitos/Claude-Code-Game-Studios
+[aaskills]: https://github.com/sickn33/agentic-awesome-skills
+[wondelai]: https://github.com/wondelai/skills
