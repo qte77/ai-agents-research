@@ -326,14 +326,14 @@ into `.claude/skills/` ([README][rf-skills]). The ChatGPT and Codex package diff
 ChatGPT versions of a few files ([AUTHORING.md][rf-skills-authoring]).
 
 The plugin is the agent face of Roboflow's open-source vision stack. Each repo has its own licence
-(all `gh api`, read 2027-01-01):
+(`gh api`, read 2027-01-01; trackers 2027-01-02):
 
 | Repo | What it is | Licence | Stars, release |
 |---|---|---|---|
 | [supervision][rf-supervision] | Python toolkit around any detector: one `sv.Detections` type for RF-DETR, Ultralytics, Transformers, SAM and others, plus annotators, zones and dataset tools | MIT | 52,395★, 0.34.4 |
 | [rf-detr][rf-detr] | Real-time detection and segmentation model ([arXiv:2511.09554][rf-detr-paper], ICLR 2026) | Apache-2.0 for the `rfdetr` package and the Nano to Large detection, all segmentation models and the keypoint model (preview); Atto, Femto, Pico, XL and 2XL detection are [PML 1.0][rf-pml] (`rfdetr[plus]`): any use needs a Roboflow platform plan or agreement in good standing, and commercial self-hosting needs the Enterprise add-on | 10,478★, 1.14.3 |
 | [inference][rf-inference] | Server to run vision models and Workflows on a machine or edge device | Apache-2.0 core; models under their own licences; the enterprise folders (`inference/enterprise`, `inference_cli/lib/enterprise`) are source-available and need an Enterprise contract for production use (GitHub shows NOASSERTION) | 2,529★, v1.13.0 |
-| [trackers][rf-trackers] | Multi-object tracking library: re-implementations of SORT, ByteTrack, OC-SORT, BoT-SORT, C-BIoU and McByte from their papers behind one `update()` call, for any detector that outputs boxes; takes and returns `sv.Detections`, and a `trackers track` CLI runs detection and tracking on a video or stream. The README reports its own scores on MOT17, SportsMOT, SoccerNet and DanceTrack and contrasts its licence with AGPL-3.0 trackers such as BoxMOT | Apache-2.0 | 4,045★, 2.7.3 (read 2027-01-02) |
+| [trackers][rf-trackers] | Multi-object tracking library: re-implementations of SORT, ByteTrack, OC-SORT, BoT-SORT, C-BIoU and McByte from their papers behind one `update()` call, for any detector that outputs boxes (McByte needs torch, SAM and Cutie, which are not installed by default); takes and returns `sv.Detections`, and a `trackers track` CLI runs detection and tracking on a video or stream (detection needs the `detection` extra). The README reports its own scores on MOT17, SportsMOT, SoccerNet and DanceTrack and contrasts its licence with AGPL-3.0 trackers such as BoxMOT | Apache-2.0 | 4,045★, 2.7.3 (read 2027-01-02) |
 
 RF-DETR's README reports 48.4 COCO AP50:95 at 2.3 ms for Nano and 56.5 at 6.8 ms for Large, without
 naming the hardware in that table. These are vendor-reported figures; this corpus has not reproduced them. The README also notes that the
