@@ -2,7 +2,7 @@
 title: GitHub Copilot Cloud Agent Analysis
 purpose: Analysis of Copilot on github.com (cloud agent, automations, MCP configuration, custom instructions, automatic code review, responsible-use mitigations) as the cloud counterpart to the Copilot CLI.
 created: 2026-10-24
-updated: 2026-12-27
+updated: 2027-01-02
 status: assess
 ---
 
@@ -115,8 +115,9 @@ the CLI side is in [github-copilot-cli-analysis.md](github-copilot-cli-analysis.
 - **Effort tiers by plan ([docs][fusion]):** Standard on every plan including Free; High and Max only
   on Pro+, Max, Business and Enterprise. The changelog says "all Copilot plans" without that split.
 - **Billing:** each model used is billed at its own standard rate, with no separate Fusion charge; High
-  and Max may use more AI credits than Standard. A 30% discount on model costs for paid plans runs
-  "through December 31, 2026" per the docs; the changelog says only "for a limited time".
+  and Max may use more AI credits than Standard. The 30% launch discount on model costs for paid plans
+  ran "through December 31, 2026"; the docs no longer mention it and state only the per-model standard
+  rate (read 2027-01-02).
 - **Surfaces:** the changelog lists VS Code, the Copilot app, the CLI and JetBrains, with others
   "coming soon"; the docs list more (Visual Studio, github.com and GitHub Mobile), and a
   [2026-11-17 entry][cl-fusion-up] adds github.com and Visual Studio availability, with the production
