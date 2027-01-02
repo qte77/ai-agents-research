@@ -72,7 +72,9 @@ Literature search, paper analysis, and discovery (assistive, not autonomous cond
     README says it uses undocumented Google APIs, is not affiliated with Google, and may break when those APIs
     change; rate limits apply. Sign-in is a browser login through Playwright, imported browser cookies, or a
     long-lived master token that mints cookies without a browser (meant for servers, CI and the remote MCP
-    connector), so treat that token like a Google account credential. Whether Google's terms allow this use was
+    connector). The project says both the cookie file and the master token are account-equivalent and advises a
+    dedicated account. Its REST server is labelled experimental, and the README recommends the library for
+    prototypes, research and personal projects. Whether Google's terms allow this use was
     not checked; verify before relying on it. MIT (LICENSE file); 20,714 stars, created 2026-01-07, latest
     release v0.8.8 of 2026-12-31 (`gh api`, read 2027-01-02). Evidence level: README-documented, not run here.
 - [Open Notebook (lfnovo)][open-notebook] — self-hosted open-source alternative to Gemini Notebook (Python, Next.js,
