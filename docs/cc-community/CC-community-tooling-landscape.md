@@ -460,7 +460,7 @@ Not scored. Each flagged name's outcome (folded, covered or dropped, with a reas
 | Tool | Stars | Licence | What the repo describes |
 |---|---|---|---|
 | [claude-code-infrastructure-showcase][infra-showcase] | 10,058 | MIT | Reference library, not an app: auto-activating skills via hooks, modular skills, agents, a dev-docs system that survives context resets |
-| [QualityLayer (formerly Claude CodePro)][codepro] | 2,152 | Source-available commercial ("QualityLayer"), not OSI | Plan, implement and verify workflow across coding agents |
+| [QualityLayer (formerly Claude CodePro and Pilot Shell)][codepro] | 2,152 | Source-available commercial ("QualityLayer"), not OSI | Plan, implement and verify workflow across coding agents |
 | [skill-codex][skill-codex] | 1,479 | MIT | Claude Code skill that delegates prompts to Codex |
 | [claude-codex-settings][codex-settings] | 1,214 | Apache-2.0 | Shared Claude Code, Codex and Cursor configs, plugins and hooks |
 | [claude-code-docs (ericbuess)][docs-mirror] | 1,005 | MIT (per `LICENSE`) | Local mirror of the official Claude Code docs |
