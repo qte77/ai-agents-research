@@ -3,7 +3,7 @@ title: Research Agents & Discovery Platforms Landscape
 purpose: Catalog of autonomous research agents, scientific-domain models and literature platforms for research automation, mapped to Claude Code's bundled /deep-research harness.
 status: research
 created: 2026-06-14
-updated: 2026-12-27
+updated: 2027-01-02
 ---
 
 Survey of agents and platforms for autonomous scientific discovery, literature search, and paper analysis. Restored from `docs/archive/landscape-research-agents.md` (archived 2026-04-23) and trimmed to the durable catalog; project-specific integration notes were dropped. For agent *frameworks* and infrastructure see [agent-frameworks-infrastructure-landscape.md](../frameworks/agent-frameworks-infrastructure-landscape.md); for evaluation tooling see [evaluation-data-resources-landscape.md](../../sdlc-lcm/evaluation-data-resources-landscape.md).
@@ -64,8 +64,9 @@ Literature search, paper analysis, and discovery (assistive, not autonomous cond
 - [Liner][liner] — AI research search over 200M+ sources with line-by-line citations and Scholar Mode.
 - [SciSpace][scispace] — Copilot reading assistant over 270M+ papers, 100+ languages.
 - [Perplexity Academic][perplexity-academic] — academic deep research generating 100+ cited studies in minutes.
-- [NotebookLM][notebooklm] — Gemini 3 research assistant with Deep Research, data tables, multimodal sources.
-- [Open Notebook (lfnovo)][open-notebook] — self-hosted open-source alternative to NotebookLM (Python, Next.js,
+- [Gemini Notebook][notebooklm] (formerly NotebookLM, renamed 2026-07-16) — Gemini research assistant with Deep
+  Research, data tables, multimodal sources (read 2027-01-02).
+- [Open Notebook (lfnovo)][open-notebook] — self-hosted open-source alternative to Gemini Notebook (Python, Next.js,
   SurrealDB, LangChain; runs with Docker). Its README lists 20+ model providers, cloud or local (Ollama, LM Studio,
   any OpenAI-compatible server), and podcast generation with 1–4 speakers. MIT, 43,287 stars, v1.16.0 released
   2026-11-29 (README and `gh api`, read 2026-12-26).
@@ -210,7 +211,7 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 | [Liner][liner] | AI research search with line-by-line citations |
 | [SciSpace][scispace] | Copilot reading assistant over 270M+ papers |
 | [Perplexity Academic][perplexity-academic] | Academic deep research |
-| [NotebookLM][notebooklm] | Gemini research assistant with Deep Research |
+| [Gemini Notebook][notebooklm] · [rename post][gemini-notebook-rename] · [sources help][gemini-notebook-sources] | Formerly NotebookLM; Gemini research assistant with Deep Research (read 2027-01-02) |
 | [Web of Science Research Assistant][wos-research-assistant] | Agentic reviews over WoS Core Collection |
 | [ResearchRabbit][researchrabbit] | Citation-network visualization |
 | [Litmaps][litmaps] | Interactive citation maps |
@@ -275,7 +276,9 @@ Entries removed under the [pruning rule](../../../CONTRIBUTING.md#pruning-entrie
 [liner]: https://app.liner.com/
 [scispace]: https://scispace.com/
 [perplexity-academic]: https://www.perplexity.ai/academic
-[notebooklm]: https://notebooklm.google/
+[notebooklm]: https://notebook.google/
+[gemini-notebook-rename]: https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/
+[gemini-notebook-sources]: https://support.google.com/gemininotebook/answer/16215270
 [open-notebook]: https://github.com/lfnovo/open-notebook
 [openai-math]: https://github.com/openai/math
 [judge-agent-withdrawn]: https://arxiv.org/abs/2603.25780

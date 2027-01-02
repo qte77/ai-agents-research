@@ -595,7 +595,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [rtk-ai/rtk#839][rtk-839] | Independent benchmark findings |
 | [GSD repository][gsd-repo] · [GSD Core][gsd-core] | Meta-prompting + context engineering framework; archived, README points to GSD Core (`gh api` 2026-11-21) |
 | [everything-claude-code][ecc] | Agent/skill/hook framework (311K stars, checked 2026-11-26) |
-| [context-mode][context-mode] | Tool-output sandbox plugin: README, LICENSE (Elastic License 2.0), v2.2.20 release (`gh api` checked 2026-12-13); README bench still dated 2026-11-01 on the 2.0.0-next.23 pre-release |
+| [context-mode][context-mode] | Tool-output sandbox plugin: README, LICENSE (Elastic License 2.0), v2.2.26 release of 2026-12-31 (`gh api` read 2027-01-02); README bench still dated 2026-11-01 on the 2.0.0-next.23 pre-release |
 | [Headroom][headroom] | Compression proxy: README benchmark table, Apache-2.0 LICENSE, v0.45.0 release (`gh api` 2026-11-22) |
 | [TokenEconomizer][tokeneconomizer] · [paper][tokeneconomizer-paper] | Cross-session cost control plugin: README, `plugin/hooks/hooks.json`, v0.1.0 release (Apache-2.0; read 2026-11-09) |
 | [ByteRover CLI][byterover] | Portable memory layer for coding agents (MCP, context trees) |
