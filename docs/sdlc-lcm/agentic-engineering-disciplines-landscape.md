@@ -596,15 +596,16 @@ Separately, Anthropic's [customer-story index][claude-customers] is vendor marke
 ### Course: DeepLearning.AI, *Adapting Teamwork for AI-Assisted Software Development*
 
 DeepLearning.AI lists this as a short course: beginner level, 1h20m, with 8 video lessons and 1 graded
-assignment, marked PRO (as listed on 2027-01-02; the page shows "Updated Dec 16, 2026"). It was built
+assignment, marked PRO (read 2027-01-02; the page shows "Updated Dec 16, 2026"). It was built
 with Microsoft and is taught by Adrián González Sánchez, a Senior AI & Search Product Manager at
 Microsoft. The live page returns 403 to automated clients, so we read it through a Wayback Machine
 capture we made on 2027-01-02 ([capture][dlai-teamwork-capture]); the lessons were not read, and the
 page does not list the lesson titles. The page:
 
-- starts from the claim that faster code writing has helped individuals more than teams: with more
-  code arriving, integration, testing, merging, coordination and deciding what to build next become
-  the new bottlenecks (the course's claim, not checked here);
+- starts from the claim that faster code writing has raised individual output, while teams that have
+  not changed their process have not got the full benefit: with more code arriving, integration,
+  testing, merging, coordination and deciding what to build next become the new bottlenecks (the
+  course's claim, not checked here);
 - compares team setups (specialised roles against more generalist developers), ways of passing work
   (sequential handoffs against parallel AI-assisted work) and development styles (prompt-driven,
   spec-driven and test-driven, as in the [§2 ladder](#2-the--driven-development-ladder));
@@ -612,11 +613,12 @@ page does not list the lesson titles. The page:
   from its symptoms to a cause;
 - ends with a teamwork evaluation framework, applied to a case study in which one team builds three
   features, each with a different setup;
-- is aimed at anyone who works on or leads a software team that uses coding agents.
+- targets people on or leading software teams with coding agents who want to reorganise how the
+  team works; it recommends knowing the software development process.
 
-It is a course, not a study: it gives no measured results. Its bottleneck list matches the review and
-coordination bottlenecks in the interview study above and the [delivery metrics](#delivery-metrics-for-agentic-work)
-section.
+It is a course, not a study: the course page gives no measured results. Its bottlenecks (integration,
+merging, coordination) differ from the interview study above, which names reviewing AI output first;
+merge time is one of the Copilot metrics under [delivery metrics](#delivery-metrics-for-agentic-work).
 
 ## Diverge and converge
 
