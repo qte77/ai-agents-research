@@ -179,6 +179,8 @@ Besides the local `firecrawl-mcp` server and the plugin, Firecrawl ships hosted 
 | Billing/auth | Built-in | Optional | Removed |
 | Infra | Managed | Docker (5 containers) | Docker (Redis + API + workers) |
 
+The table leaves out Firecrawl Local, a single binary without containers: it runs scrape, crawl and map on your machine and, by default, sends search, routes it does not serve and single-page scrapes the site refuses to Firecrawl cloud ([details in the landscape](../../non-cc/infrastructure/web-scraping-extraction-landscape.md#aillm-native-scrapers)).
+
 **Key gap**: Fire-engine (anti-bot, IP rotation) and `/agent` + `/browser` endpoints are **cloud-exclusive**. Self-hosted is effectively scrape + crawl + map with Playwright rendering. [firecrawl-simple][firecrawl-simple] is a community fork ([devflowinc][firecrawl-simple]) that strips billing, AI, and heavy dependencies — scrape + crawl only ([source][firecrawl-self-host], [source][firecrawl-simple]).
 
 ### Limitations
