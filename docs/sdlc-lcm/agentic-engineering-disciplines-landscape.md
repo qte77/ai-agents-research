@@ -593,6 +593,33 @@ This is a vendor-authored interview study of Anthropic's own enterprise customer
 
 Separately, Anthropic's [customer-story index][claude-customers] is vendor marketing: it lists 299 stories, filterable by industry, product (including Claude Code), size, partner and geography (read 2026-12-04). One example, [Zendesk][claude-zendesk-story], states that customers' custom agents ran 1 million times in the first seven weeks of early access, a vendor-reported figure; the passages read do not define a run (read 2026-12-04).
 
+### Course: DeepLearning.AI, *Adapting Teamwork for AI-Assisted Software Development*
+
+DeepLearning.AI lists this as a short course: beginner level, 1h20m, with 8 video lessons and 1 graded
+assignment, marked PRO (read 2027-01-02; the page shows "Updated Dec 16, 2026"). It was built
+with Microsoft and is taught by Adrián González Sánchez, a Senior AI & Search Product Manager at
+Microsoft. The live page returns 403 to automated clients, so we read it through a Wayback Machine
+capture we made on 2027-01-02 ([capture][dlai-teamwork-capture]); the lessons were not read, and the
+page does not list the lesson titles. The page:
+
+- starts from the claim that faster code writing has raised individual output, while teams that have
+  not changed their process have not got the full benefit: with more code arriving, integration,
+  testing, merging, coordination and deciding what to build next become the new bottlenecks (the
+  course's claim, not checked here);
+- compares team setups (specialised roles against more generalist developers), ways of passing work
+  (sequential handoffs against parallel AI-assisted work) and development styles (prompt-driven,
+  spec-driven and test-driven, as in the [§2 ladder](#2-the--driven-development-ladder));
+- covers which decisions people keep and which can be handed to AI, and how to trace a bottleneck
+  from its symptoms to a cause;
+- ends with a teamwork evaluation framework, applied to a case study in which one team builds three
+  features, each with a different setup;
+- targets people on or leading software teams with coding agents who want to reorganise how the
+  team works; it recommends knowing the software development process.
+
+It is a course, not a study: the course page gives no measured results. Its bottlenecks (integration,
+merging, coordination) differ from the interview study above, which names reviewing AI output first;
+merge time is one of the Copilot metrics under [delivery metrics](#delivery-metrics-for-agentic-work).
+
 ## Diverge and converge
 
 Many agentic workflows widen first (several angles, candidates or attempts) and then narrow (merge, verify,
@@ -761,6 +788,7 @@ catalogue (Spain) and did not check Dutch publishers.
 | [LangChain — The Art of Loop Engineering][lc-loop] | Vendor (2026-06-16): four stacked loops; sells LangSmith |
 | [DeepLearning.AI *Loop Engineering with LangChain Deep Agents* course page, Wayback capture][dlai-loop-capture] | Format, level, length, teachers and four-loop outline (§1 Loop engineering in practice); captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
 | [DeepLearning.AI *Context Engineering* course page, Wayback capture][dlai-ce-capture] | Format, level, length, instructors and module topics (§1, after the late-2026 vendor view); captured and read 2026-12-12; summarised, not quoted (the site's terms allow personal, non-commercial use only) |
+| [DeepLearning.AI *Adapting Teamwork for AI-Assisted Software Development* course page, Wayback capture][dlai-teamwork-capture] | Format, level, length, instructor, partner, outcomes and audience (Rollout and governance, after the interview study); captured and read 2027-01-02; summarised, not quoted beyond the update date (the site's terms allow personal, non-commercial use only) |
 | [IBM Think — Loop engineering][ibm-loop] | Vendor (2026-07-17): goal/action/observation/adjustment; names IBM Bob among the agents |
 | [Anthropic (claude.dev) — Unhobbling agent harnesses][unhobbling] | First-party (2026-12-08; Anthropic's developer blog, per claude.com's navigation and the page metadata): removing harness structure; vendor-reported benchmark cost figures |
 | [swyx — Loopcraft: the art of stacking loops, Wayback capture][swyx-loopcraft] | Newsletter (2026-06-12; live URL 404 on 2026-12-14, capture of 2026-06-25 read 2026-12-14): stacking loops |
@@ -928,6 +956,7 @@ catalogue (Spain) and did not check Dutch publishers.
 [arxiv-harness-study]: https://arxiv.org/abs/2609.00006
 [dlai-loop-capture]: https://web.archive.org/web/20261212163305/https://www.deeplearning.ai/courses/loop-engineering-with-langchain-deep-agents
 [dlai-ce-capture]: https://web.archive.org/web/20261212163217/https://www.deeplearning.ai/courses/context-engineering
+[dlai-teamwork-capture]: https://web.archive.org/web/20270102174610/https://www.deeplearning.ai/courses/adapting-teamwork-for-ai-assisted-software-development
 [lc-graph]: https://www.langchain.com/blog/3-years-of-graph-engineering-with-langgraph
 [langgraph-repo]: https://github.com/langchain-ai/langgraph
 [graph-eng-survey]: https://arxiv.org/abs/2608.21156
