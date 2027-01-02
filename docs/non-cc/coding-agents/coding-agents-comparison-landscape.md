@@ -461,7 +461,7 @@ Prices and allowances are vendor claims as read on 2026-11-22 and change; "not d
   output on Copilot, against $5.00 and $30.00 on [OpenAI's standard tier][openai-pricing]. The Copilot
   page lists no batch tier. With FedRAMP-authorized models enforced, "Copilot requests processed with
   this enforcement in place include a 10% increase on AI credits consumption"
-  ([FedRAMP models][copilot-fedramp]).
+  ([FedRAMP models][copilot-fedramp]); OpenAI's pricing page states the same 10% for FedRAMP.
 - **Cost controls are mostly usage displays.** Spend caps are documented by Claude Code (Console
   workspaces), Copilot (a budget in dollars), Cursor (a monthly additional-usage limit), Zed (a
   monthly limit), OpenCode Console (workspace and per-member budgets) and, for legacy credit plans, Windsurf (a monthly budget cap). Codex's pricing page

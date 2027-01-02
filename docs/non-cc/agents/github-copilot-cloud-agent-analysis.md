@@ -115,9 +115,10 @@ the CLI side is in [github-copilot-cli-analysis.md](github-copilot-cli-analysis.
 - **Effort tiers by plan ([docs][fusion]):** Standard on every plan including Free; High and Max only
   on Pro+, Max, Business and Enterprise. The changelog says "all Copilot plans" without that split.
 - **Billing:** each model used is billed at its own standard rate, with no separate Fusion charge; High
-  and Max may use more AI credits than Standard. The 30% launch discount on model costs for paid plans
-  ran "through December 31, 2026"; the docs no longer mention it and state only the per-model standard
-  rate (read 2027-01-02).
+  and Max may use more AI credits than Standard. The [changelog][cl-fusion] gives paid plans a 30%
+  discount on model costs "for a limited time"; the docs dated it "Through December 31, 2026"
+  ([archived copy, 2026-12-24][fusion-wb]). The [live docs][fusion] no longer mention it and state only the
+  per-model standard rate (read 2027-01-02).
 - **Surfaces:** the changelog lists VS Code, the Copilot app, the CLI and JetBrains, with others
   "coming soon"; the docs list more (Visual Studio, github.com and GitHub Mobile), and a
   [2026-11-17 entry][cl-fusion-up] adds github.com and Visual Studio availability, with the production
@@ -312,6 +313,7 @@ skills either one assesses.
 [cl-fusion-local]: https://github.blog/changelog/2026-10-28-github-copilot-fusion-now-supports-selection-of-local-models/
 [cl-fusion-up]: https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/
 [fusion]: https://docs.github.com/en/copilot/concepts/models/copilot-fusion
+[fusion-wb]: https://web.archive.org/web/20261224130328/https://docs.github.com/en/copilot/concepts/models/copilot-fusion
 [cl-office]: https://github.blog/changelog/2026-12-09-create-and-edit-word-excel-and-powerpoint-files-in-the-github-copilot-app/
 [cl-severity]: https://github.blog/changelog/2026-12-09-filter-comments-by-severity-in-copilot-code-review-ga/
 [cl-depscan]: https://github.blog/changelog/2026-12-03-copilot-code-review-dependency-scans/

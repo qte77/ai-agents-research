@@ -454,34 +454,42 @@ rests on SEBoK.
 
 ### Delivery metrics for agentic work
 
-**Have DORA-style metrics been updated for agentic coding? Only in part (read 2027-01-02).** The main
-frameworks add AI and agent signals next to their existing delivery metrics. None of them redefines
-those metrics for fleets of coding agents.
+**Have DORA-style metrics been updated for agentic coding? Only in part (read 2027-01-02).** The DORA,
+DX and GitHub sources read here add AI and agent signals next to their existing delivery metrics. None
+of them defines new versions of those metrics for fleets of coding agents; DX says to count
+agent-authored pull requests in a team's pull request throughput.
 
 - **DORA keeps its five metrics.** The [metrics guide][dora-metrics-guide] says "DORA has identified
   five software delivery performance metrics". The fifth, deployment rework rate, came in 2024, when the
-  researchers tested whether change fail rate stood in for rework ([history][dora-metrics-history]). It
-  was not added for AI.
-- **DORA's advice on agent use is to balance it, not to add a metric.** A post on the DORA site
+  researchers tested whether change fail rate stood in for rework ([history][dora-metrics-history]). The
+  history page gives rework as the reason and does not mention AI.
+- **A post on the DORA site advises outcome metrics over token counts.** The post
   ([Conaway, 2026-06-02][dora-tokenmaxxing]; one author's post, not a study) argues against token
-  leaderboards: "You don’t need a new, highly gameable metric". It says "company-wide aggregates are
-  meaningless, and individual scores are harmful", and suggests measuring token use by team, application
-  or use case instead.
+  leaderboards: "You don’t need a new, highly gameable metric to understand if generative AI is making
+  your team better". It suggests looking at existing outcome metrics, paired with indicators such as
+  "cost per accepted change and code rework rates". It says "company-wide aggregates are meaningless,
+  and individual scores are harmful", and asks what measuring token use by team, application or use
+  case instead might show.
 - **DORA's ROI report adds one leading indicator.** The [2026 ROI report][dora-roi] ([PDF][dora-roi-pdf],
   p. 45) says to monitor "experiment frequency, which is how often teams leverage agents to explore new
   solutions", next to deployment frequency.
-- **No new DORA survey data for 2026.** Per press reports, DORA will not run its annual survey this year
-  ([LeadDev, 2026-10-26][leaddev-dora]). The [DORA 2025 report][dora-2025] is still the latest dataset.
+- **No new DORA survey data for 2026.** DORA did not run its annual survey in 2026, per
+  [LeadDev (2026-10-26)][leaddev-dora], which cites a DORA LinkedIn post from September 2026 (not read
+  here). The [DORA 2025 report][dora-2025] is the latest annual report listed on DORA's
+  [research page][dora-research] (read 2027-01-02).
 - **DX names agent metrics directly.** The [DX Core 4][dx-core4] "encapsulates DORA, SPACE, and DevEx".
   DX's [AI Measurement Framework][dx-ai-framework] (PDF, table 1) marks some metrics as "Metrics for
   autonomous AI agents", among them human-equivalent hours (HEH) of work and "Agent hourly rate (HEH / AI
-  spend)". These are vendor definitions, not validated benchmarks.
-- **GitHub counts agent-authored pull requests.** The Copilot usage metrics API
+  spend)". It says to "treat agents as extensions of the developers and teams that oversee their work",
+  so a team's pull request throughput includes pull requests authored by agents. These are vendor
+  definitions, not validated benchmarks.
+- **GitHub counts pull requests authored by Copilot cloud agent.** The Copilot usage metrics API
   ([fields][gh-metrics-fields]) has `pull_requests.total_created_by_copilot`,
   `pull_requests.total_merged_created_by_copilot` and
-  `pull_requests.median_minutes_to_merge_copilot_authored`. Review-time figures leave out any pull
-  request "created by a bot, including Copilot cloud agent", so review times describe human-authored
-  work only.
+  `pull_requests.median_minutes_to_merge_copilot_authored`, all for pull requests created by Copilot
+  cloud agent. Review-time figures leave out any pull request "created by a bot, including Copilot cloud
+  agent", so those review times cover only pull requests a person opened (which may still hold
+  agent-written code).
 
 **Gap:** none of the sources above defines rework caused by agents or review load per agent-authored
 change, and none has survey data after 2025 on how the five DORA metrics move under heavy agent use. The
@@ -718,9 +726,9 @@ catalogue (Spain) and did not check Dutch publishers.
 | [Dan Shapiro — The Five Levels][shapiro-five-levels] | Zero-indexed six-level AI-dev framework; Level 3 "your life is diffs" / Level 4 spec-manager |
 | [METR — Measuring the Impact of Early-2025 AI][metr-rct] | RCT: 16 developers, 246 tasks; forecast 24% faster, believed 20% faster afterwards, measured 19% slower; marked out of date by METR (read 2026-12-10) |
 | [DORA metrics guide][dora-metrics-guide] · [history][dora-metrics-history] · [tokenmaxxing post][dora-tokenmaxxing] · [ROI report][dora-roi] ([PDF][dora-roi-pdf]) | Five delivery metrics (guide updated 2026-01-05), the 2024 fifth metric, one author's post on token use (2026-06-02), experiment frequency as a leading metric (PDF p. 45); read 2027-01-02 |
-| [LeadDev — What's next for DORA][leaddev-dora] | Press report (2026-10-26) that DORA will not run its annual survey this year; secondary source; read 2027-01-02 |
+| [LeadDev — What's next for DORA][leaddev-dora] · [DORA research page][dora-research] | Press report (2026-10-26) that DORA did not run its annual survey in 2026, citing a DORA LinkedIn post from September 2026; secondary source. The research page lists annual reports up to 2025; both read 2027-01-02 |
 | [DX Core 4][dx-core4] · [DX AI Measurement Framework][dx-ai-framework] | Vendor frameworks: Core 4 scope, agent metrics marked in table 1 (HEH, agent hourly rate); read 2027-01-02 |
-| [GitHub Copilot usage metrics API fields][gh-metrics-fields] | Agent-authored pull request counts and merge time; review times exclude bot pull requests; read 2027-01-02 |
+| [GitHub Copilot usage metrics API fields][gh-metrics-fields] | Counts and merge time for pull requests authored by Copilot cloud agent; review times exclude bot pull requests; read 2027-01-02 |
 | [Faros AI — The Acceleration Whiplash][faros-whiplash] | Telemetry, correlational: 22K developers/4K teams/2yr; +242.7% incidents per PR, +54% bugs/developer (analysis as of March 2026; read 2026-12-10) |
 | [Shaw and Nave, PsyArXiv][shaw-nave] · [Osmani, *Cognitive surrender*][osmani-surrender] | Preprint naming cognitive surrender (OSF record: posted 2026-01-12, N = 1,372, 9,593 trials; PDF not read); Osmani's summary with the 73% figure (read 2027-01-01) |
 | [Osmani, *Orchestration tax*][osmani-orch-tax] · [Osmani, agentic code review][osmani-review] | Orchestration tax (name credited to Richard Seroter); review effort scaled to blast radius (read 2027-01-01) |
@@ -873,6 +881,7 @@ catalogue (Spain) and did not check Dutch publishers.
 [dora-roi]: https://dora.dev/ai/roi/report/
 [dora-roi-pdf]: https://services.google.com/fh/files/misc/dora-roi-of-ai-assisted-software-development-2026.pdf
 [leaddev-dora]: https://leaddev.com/reporting/whats-next-for-dora
+[dora-research]: https://dora.dev/research/
 [dx-core4]: https://getdx.com/research/measuring-developer-productivity-with-the-dx-core-4/
 [dx-ai-framework]: https://getdx.com/uploads/ai-measurement-framework.pdf
 [gh-metrics-fields]: https://docs.github.com/en/copilot/reference/copilot-usage-metrics/metrics-api-fields
