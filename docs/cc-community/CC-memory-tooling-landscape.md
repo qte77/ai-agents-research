@@ -3,7 +3,7 @@ title: CC Memory Tooling Landscape
 purpose: Persistent cross-session memory tools for Claude Code (ByteRover, Claude-Mem, MemPalace, MemSearch, Roampal Core), cross-agent and procedural memory tools, and second-brain vault tools.
 status: research
 created: 2026-06-14
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 Persistent-memory tools for Claude Code. Split out of [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) (which keeps the cross-tool comparison table). For non-CC memory *infrastructure* (Mem0, Zep/Graphiti, Cognee, LangMem, A-MEM), see [agent-frameworks-infrastructure-landscape.md § Agent Memory Infrastructure](../non-cc/frameworks/agent-frameworks-infrastructure-landscape.md#4-agent-memory-infrastructure). CC's native memory: [CC-memory-system-analysis.md](../cc-native/context-memory/CC-memory-system-analysis.md).
@@ -463,6 +463,22 @@ Cross-ref: [CC-remote-access-landscape.md](../cc-native/ci-remote/CC-remote-acce
 
 ---
 
+## PowerContext (OceanBase)
+
+**Repo**: [oceanbase/powercontext][powercontext] | **License**: Apache-2.0 | **Stars**: 3,523 | **Version**: powercontext-v1.6.5 (2026-12-31) | created 2025-11-10 (`gh api`, read 2027-01-02)
+
+PowerContext, from the `oceanbase` GitHub organisation, is a context server for agents. It turns conversations, documents and work records into memory that can be searched, updated and traced back to its source, kept per team, project or user ("Scopes"), and brings it to the agent when needed ([README][powercontext]). Agents reach it through hooks, MCP, a Python SDK, or a model gateway that their requests pass through and that injects context. Generated experiences and skills are recalled only after review, and a "Dream" step proposes memory and prompt revisions that take effect after you approve them. It can generate memories with an existing Codex, Claude Code, Copilot or other subscription instead of a separate model API, though embedding still needs its own model. Install is `uv tool install` on Python 3.11 or newer; macOS and Linux are supported, Windows is experimental.
+
+### CC Integration
+
+The project's docs mark the Claude Code plugin `community`; per the README, only the Codex integration is officially maintained. `powercontext setup claude-code` installs the plugin at user scope with `SessionStart` and `UserPromptSubmit` hooks for capture and recall plus a `powercontext` MCP server. The docs say both must work, and that a plugin newer than the server can turn recall off without blocking Claude Code ([Claude Code docs][powercontext-cc]).
+
+### Token claim
+
+The repo description says "25% ~ 90%" token savings. The README benchmark is narrower: on 24 SWE-bench Pro tasks the project ran itself, with Codex CLI and an OpenAI model (not Claude Code), gateway mode with code retrieval, guidance and memory used 32.57% fewer tokens than the same gateway with those features off, memory generation included, and both solved the same 16 tasks ([benchmark doc][powercontext-bench], export 2026-11-10). The steering text alone gave 27.12%. The stated 15.42% lower cost assumes cache hits carry over to memory generation; without that assumption, the benchmark doc says, "a reduction is not established". Treat it as a vendor-run result on one agent, not evidence for Claude Code.
+
+---
+
 ## Roampal Core (roampal-ai)
 
 **Repo**: [roampal-ai/roampal-core][roampal-core] | **PyPI**: [`roampal`][roampal-pypi] | **Stars**: 53 | **Forks**: 8 (checked 2026-11-26) | **License**: Apache-2.0 | **Version**: v0.6.0 (2026-09-26)
@@ -596,6 +612,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [Leviathan][leviathan] | Deep memory + full-text index for agents over large datasets (README, `gh api`, 2026-11-12) |
 | [MemPalace][mempalace] | Agent memory tool |
 | [memsearch][memsearch] · [CC docs][memsearch-docs] | Zilliz memory search (CC integration) |
+| [PowerContext][powercontext] · [Claude Code docs][powercontext-cc] · [benchmark doc][powercontext-bench] | Context server with Scopes, reviewed recall and a gateway; vendor-run token benchmark on Codex (README, docs, `gh api`, 2027-01-02) |
 | [roampal-core][roampal-core] · [PyPI][roampal-pypi] | Outcome-based memory MCP server (CC integration) |
 | [LangMem][langmem] · [concepts][langmem-concepts] | LangChain long-term memory |
 | [Mem0][mem0] · [paper][mem0-paper] | Memory layer for agents |
@@ -664,3 +681,6 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [yb-home]: https://www.yugabyte.com/
 [invalidate]: https://github.com/chopratejas/invalidate
 [contextcon]: https://www.hackerearth.com/challenges/hackathon/contextcon-remember-everything/
+[powercontext]: https://github.com/oceanbase/powercontext
+[powercontext-cc]: https://github.com/oceanbase/powercontext/blob/master/docs/en/docs/integrations/claude-code.md
+[powercontext-bench]: https://github.com/oceanbase/powercontext/blob/master/docs/benchmarks/token-savings/README.md

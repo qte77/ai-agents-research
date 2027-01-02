@@ -3,7 +3,7 @@ title: CC Community Plugins Landscape
 purpose: Survey of community plugin catalogs — awesome-claude-code (curated resource list) and awesome-claude-code-plugins (installable plugin registry with marketplace format).
 status: research
 created: 2026-03-13
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 ## Summary
@@ -333,6 +333,7 @@ The plugin is the agent face of Roboflow's open-source vision stack. Each repo h
 | [supervision][rf-supervision] | Python toolkit around any detector: one `sv.Detections` type for RF-DETR, Ultralytics, Transformers, SAM and others, plus annotators, zones and dataset tools | MIT | 52,395★, 0.34.4 |
 | [rf-detr][rf-detr] | Real-time detection and segmentation model ([arXiv:2511.09554][rf-detr-paper], ICLR 2026) | Apache-2.0 for the `rfdetr` package and the Nano to Large detection, all segmentation models and the keypoint model (preview); Atto, Femto, Pico, XL and 2XL detection are [PML 1.0][rf-pml] (`rfdetr[plus]`): any use needs a Roboflow platform plan or agreement in good standing, and commercial self-hosting needs the Enterprise add-on | 10,478★, 1.14.3 |
 | [inference][rf-inference] | Server to run vision models and Workflows on a machine or edge device | Apache-2.0 core; models under their own licences; the enterprise folders (`inference/enterprise`, `inference_cli/lib/enterprise`) are source-available and need an Enterprise contract for production use (GitHub shows NOASSERTION) | 2,529★, v1.13.0 |
+| [trackers][rf-trackers] | Multi-object tracking library: re-implementations of SORT, ByteTrack, OC-SORT, BoT-SORT, C-BIoU and McByte from their papers behind one `update()` call, for any detector that outputs boxes; takes and returns `sv.Detections`, and a `trackers track` CLI runs detection and tracking on a video or stream. The README reports its own scores on MOT17, SportsMOT, SoccerNet and DanceTrack and contrasts its licence with AGPL-3.0 trackers such as BoxMOT | Apache-2.0 | 4,045★, 2.7.3 (read 2027-01-02) |
 
 RF-DETR's README reports 48.4 COCO AP50:95 at 2.3 ms for Nano and 56.5 at 6.8 ms for Large, without
 naming the hardware in that table. These are vendor-reported figures; this corpus has not reproduced them. The README also notes that the
@@ -384,7 +385,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [pbakaus/impeccable][impeccable] (README + `gh api`, 2026-11-12) | Design-vocabulary plugin: commands, 62-rule detector, cross-agent install table |
 | [google/elephant-goldfish-model][egm] (README + `gh api`, 2026-11-12) | Elephant/Goldfish drafter-reviewer spec-review plugin |
 | [explainx.ai post][explainx-mods] · [ruvnet gist][ruvnet-mods] | Community mod catalogs and guides (checked 2026-10-22) |
-| [roboflow/computer-vision-skills][rf-skills] · [supervision][rf-supervision] · [rf-detr][rf-detr] · [inference][rf-inference] (READMEs + `gh api`, read 2027-01-01) | Roboflow plugin: 14 skills + hosted OAuth MCP; per-repo licences; vendor-reported RF-DETR figures |
+| [roboflow/computer-vision-skills][rf-skills] · [supervision][rf-supervision] · [rf-detr][rf-detr] · [inference][rf-inference] (READMEs + `gh api`, read 2027-01-01) · [trackers][rf-trackers] (README + `gh api`, read 2027-01-02) | Roboflow plugin: 14 skills + hosted OAuth MCP; per-repo licences; vendor-reported RF-DETR figures |
 | [Mods overview][mods-overview-cc] | First-party: "Mods aren't sandboxed"; `CLAUDE_CODE_ENABLE_FUNCTION_HOOKS` ignored from v2.1.287 |
 | [alexeyw/lot-map][lot-map] (README, LICENSE, PRIVACY.md, CHANGELOG.md, `plugin.json`, `hooks/register.tsx`, `hooks/map.ts` + `gh api`, 2026-11-12) | Live session-map mod: repo stats, license, install, hooked events, privacy claims, source read for network/fs/process calls |
 
@@ -399,6 +400,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [rf-pml]: https://github.com/roboflow/rf-detr_plus/blob/main/LICENSE
 [rf-skills-authoring]: https://github.com/roboflow/computer-vision-skills/blob/main/AUTHORING.md
 [rf-inference]: https://github.com/roboflow/inference
+[rf-trackers]: https://github.com/roboflow/trackers
 [impeccable]: https://github.com/pbakaus/impeccable
 [egm]: https://github.com/google/elephant-goldfish-model
 [acc]: https://github.com/hesreallyhim/awesome-claude-code

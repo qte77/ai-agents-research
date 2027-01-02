@@ -7,7 +7,7 @@ created: 2026-03-13
 updated: 2027-01-02
 ---
 
-**Details:** Also covers session-workflow enforcement (cc-sessions), session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage).
+**Details:** Also covers session-workflow enforcement (cc-sessions), session transcript export (claude-code-transcripts) and session-log browsers (claude-code-log, Omnilogue, claude-usage), git worktree management (Worktrunk) and a JetBrains IDE panel (CC GUI).
 
 ## RTK (Rust Token Killer)
 
@@ -509,6 +509,16 @@ installed, and no benchmark or named user was found there.
 
 [erkamyaman/sleepytoken][sleepytoken] (MIT, 1,466 stars, created 2026-12-08, v1.1.0 on 2026-12-14; `gh api`, read 2026-12-14) schedules coding agents to work when a subscription's usage window would otherwise go unused. It reads the user's agent sessions, notes, TODO comments and issues, picks ideas, turns each into a `SPEC.md` by questioning itself, then builds on a branch named `sleepytoken/<date>-<task>`. Per the README it never pushes: prompts forbid it, `git push`, `gh` and publishing are blocked at the tool level for Claude Code, and Codex runs with `--sandbox workspace-write`. It drives the user's own installed agents (`claude -p`, `codex exec`, `agy -p`) and hands a task to another agent when one hits its limit, returning when the window resets. The same GitHub account (erkamyaman) also publishes rust-anything and unslop-anything. Evidence level: README-documented; not run here. **Trajectory:** unattended overnight loops keyed to usage-window resets; see [loop engineering](../sdlc-lcm/agentic-engineering-disciplines-landscape.md). Whether such use is within each plan's terms was not checked; verify before relying on it.
 
+## Worktrunk (git worktrees for parallel agents)
+
+[max-sixty/worktrunk][worktrunk] (MIT OR Apache-2.0, both licence files in the repo; 13,245 stars, created 2025-10-17, v0.86.0 on 2026-12-30; `gh api`, read 2027-01-02) is a Rust CLI, `wt`, that makes git worktrees as easy to use as branches, so several coding agents can each work in their own checkout. Worktrees are addressed by branch name and their paths come from a template. `wt switch -c -x claude feat` creates the branch and worktree and starts Claude Code in it, `wt list` shows every worktree with its status, and `wt merge` squashes, rebases and fast-forwards onto the default branch, then removes the worktree. It also runs hooks on create and around merges and can write commit messages with an LLM. It installs through Homebrew, Cargo and other package managers ([README][worktrunk]).
+
+Its Claude Code plugin ([agent integration docs][worktrunk-agents]) adds a configuration skill, shows in `wt list` which worktrees have a running session, and adds a `/wt-switch-create` skill and a `/wt-diff` pane. Its `WorktreeCreate` and `WorktreeRemove` hooks send the worktrees that agents create with `isolation: "worktree"` through `wt` instead of plain `git worktree add`. The docs note that the Claude desktop app doesn't run those hooks, so its worktree sessions bypass `wt`. The plugins for Codex, Copilot CLI, OpenCode, Pi, oh-my-pi and Antigravity do less, because those CLIs expose fewer hooks. Evidence level: README- and docs-documented; not installed here.
+
+## CC GUI (JetBrains panel for Claude Code, Codex and other CLIs)
+
+[zhukunpenglinyutong/jetbrains-cc-gui][ccgui] (MIT, 8,155 stars, created 2025-11-20, v0.7.4 on 2026-12-28; `gh api`, read 2027-01-02) is an IntelliJ IDEA plugin, installed from the [JetBrains Marketplace][ccgui-market], that puts a chat panel in front of agent CLIs. The README lists Claude Code, OpenAI Codex, Grok CLI, Kimi CLI, OpenCode, PI CLI, OMP CLI and DeepSeek Harness. Its listed features are `@file` references, image input, conversation rewind, slash-command skills, MCP servers, permission controls, a diff view, session history with search and export, usage statistics, and provider management that the README calls compatible with [CC Switch](#cc-switch-farion1231). The README also says the project endorses "MITNC (MIT + NO CLAUDE)", another project's licence, but has not adopted it so that developers who use Claude Code can keep contributing; the licence is still MIT. Evidence level: README-documented; not installed here.
+
 ## Detailed Tool Landscapes
 
 Per-tool entries for three categories have moved to focused topic docs; the cross-tool comparison below still covers all of them:
@@ -591,6 +601,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 | [safe-anything][safe-anything] | Agent and code security scanner: README, MIT `LICENSE`, `gh api` record and release (read 2026-12-04); self-reported claims only |
 | [genspark-ai/genoffice][genoffice] | README, LICENSE file and `gh api` record (read 2026-12-16) |
 | [fastsh][fastsh] · [sleepytoken][sleepytoken] | READMEs, MIT licence files, `gh api` records and releases; fastsh `src/runner_win.rs` (read 2026-12-14); benchmark figures are the authors' own |
+| [Worktrunk][worktrunk] · [agent integration docs][worktrunk-agents] · [CC GUI][ccgui] · [JetBrains Marketplace listing][ccgui-market] | READMEs, licence files, Worktrunk's agent integration page, `gh api` records and releases (read 2027-01-02) |
 | [RTK repository][rtk-repo] | CLI proxy, hook integration, benchmarks |
 | [rtk-ai/rtk#839][rtk-839] | Independent benchmark findings |
 | [GSD repository][gsd-repo] · [GSD Core][gsd-core] | Meta-prompting + context engineering framework; archived, README points to GSD Core (`gh api` 2026-11-21) |
@@ -694,3 +705,7 @@ Entries removed under the [pruning rule](../../CONTRIBUTING.md#pruning-entries-w
 [genoffice]: https://github.com/genspark-ai/genoffice
 [sleepytoken]: https://github.com/erkamyaman/sleepytoken
 [graph-libs]: ../non-cc/infrastructure/graph-databases-query-languages-landscape.md#in-memory-graph-analysis-libraries
+[worktrunk]: https://github.com/max-sixty/worktrunk
+[worktrunk-agents]: https://worktrunk.dev/claude-code/
+[ccgui]: https://github.com/zhukunpenglinyutong/jetbrains-cc-gui
+[ccgui-market]: https://plugins.jetbrains.com/plugin/29342-cc-gui-claude-or-codex-
