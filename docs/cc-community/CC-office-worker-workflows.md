@@ -2,7 +2,7 @@
 title: Office Worker Workflows & Multi-Agent Orchestration
 purpose: End-to-end office workflow patterns (invoices, documents, email, financial reporting) and multi-agent orchestrators (Vibe Kanban, Conductor, tmux tools) for parallel business task execution.
 created: 2026-03-26
-updated: 2026-12-11
+updated: 2027-01-02
 status: research
 ---
 
@@ -136,7 +136,7 @@ CC-first for high ROI MVP, but these extend the pattern:
 - [CC-office-document-skills.md](../cc-native/plugins-ecosystem/CC-office-document-skills.md) — Document skills ecosystem (4 layers)
 - [CC-business-api-integrations.md](../cc-native/plugins-ecosystem/CC-business-api-integrations.md) — Business MCP servers (payments, accounting, CRM, ERP)
 - [CC-connectors-overview.md](../cc-native/plugins-ecosystem/CC-connectors-overview.md) — Built-in connectors, including Microsoft 365
-- [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) — RTK, Pilot Shell, ruflo
+- [CC-community-tooling-landscape.md](CC-community-tooling-landscape.md) — RTK, QualityLayer (formerly Pilot Shell)
 - [CC-community-skills-landscape.md](CC-community-skills-landscape.md) — Skill libraries and organizational frameworks
 
 ## Sources
