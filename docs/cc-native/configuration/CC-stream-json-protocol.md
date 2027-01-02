@@ -2,7 +2,7 @@
 title: CC stream-json Protocol Reference
 purpose: Partially documented NDJSON event format for --output-format stream-json, including event types, stream chaining, and community parsers.
 created: 2026-04-04
-updated: 2026-11-26
+updated: 2027-01-02
 status: research
 ---
 
@@ -83,7 +83,7 @@ claude -p --output-format stream-json "First task" \
 | [format-claude-stream][formatter] | Stream-json to text formatter |
 | [GitHub #24596][gh-24596] | Missing event type docs |
 | [GitHub #24594][gh-24594] | Undocumented input-format |
-| [ruvnet/ruflo wiki][ruflo] | Stream chaining documentation |
+| [ruvnet/ruflo wiki][ruflo] | Stream chaining documentation; the page was removed from the wiki on 2026-05-25 (wiki git history, read 2027-01-02) and the link now opens the wiki home |
 
 [parser]: https://github.com/udhaykumarbala/claude-code-parser
 [formatter]: https://github.com/Khan/format-claude-stream

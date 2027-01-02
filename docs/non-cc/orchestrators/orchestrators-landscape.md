@@ -115,15 +115,18 @@ which its README says is "**not** an open source license", limited to 30 days a 
 into a team of long-lived bots: each bot keeps one continuous conversation, a Main Bot creates and manages the
 others, and bots work together in group chats with a shared memory, working folder, task board and to-do list.
 It ships as a desktop app that bundles a pinned DeepSeek Harness, as a DeepSeek Harness plugin, or in Docker
-(README, read 2027-01-02). Points that matter for this landscape:
+(README, read 2027-01-02). The README says it is not an official DeepSeek product. Points that matter for this
+landscape:
 
 - **Coding-agent CLIs as bots.** The README lists 24 built-in CLIs, Claude Code and Codex CLI among them, that
   can join the team as bots using their own tools; DS Bot's shared connectors are not passed into them.
-- **Workers.** In Router mode a bot keeps talking while tasks run in separate worker sessions, up to 4 per bot
-  and 8 per team.
+- **Workers.** In Router mode, offered on a built-in model bot, the bot keeps talking while tasks run in separate
+  worker sessions, up to 4 per bot and 8 per team.
 - **Isolation is limited.** A private bot's folder, memory and history are hidden from other bots, and sending
   messages out or writing outside its folder needs approval, but the README says this is not an OS sandbox:
   shell and network access still apply.
+- **Docker runs with full access.** The Docker image offers one permission preset, Full access: every bot
+  command runs without asking, and the container is the only sandbox (`docker/README.md`, `SECURITY_MODEL.md`).
 - **Local API.** Off by default; when turned on it listens on `127.0.0.1:17830` and serves REST with
   server-sent events, MCP over Streamable HTTP and an optional OpenAI-compatible adapter, so other local agents
   can call the bots with scoped, revocable bearer tokens.
@@ -138,26 +141,29 @@ README-documented, not run here.
 
 [ruflo][ruflo-gh] (formerly claude-flow; `ruvnet/claude-flow` resolves to this repository) calls itself "an agent
 meta-harness for Claude Code and Codex". It has two install routes with very different reach (README, read
-2027-01-02): Claude Code plugins from its marketplace, which add commands, skills and agents but no files to the
-project; or its CLI `init`, which writes `.claude/`, `CLAUDE.md`, hooks, settings and an MCP server into the
+2027-01-02): Claude Code plugins from its marketplace, which add commands, skills, agents and runtime mods (and,
+with `ruflo-core`, an MCP server) but no files to the project; or its CLI `init`, which writes `.claude/`,
+`CLAUDE.md`, hooks, settings and an MCP server into the
 project and adds a daemon. The README says the plugin route's mods run with your account's
 permissions and their code should be reviewed first. Other MCP clients reach it through its MCP server.
 
 - **Self-claims, unverified.** The repository description calls it "The original agent harness". The README
   lists 98 agents, 60+ commands and 30 skills for the CLI route, claims 89% accurate task routing, and links a
   benchmark gist by the author in which ruflo beats LangGraph, AutoGen and CrewAI on cold start, single turn and
-  memory use by 1.3x to 1953x. None of this was reproduced here.
+  memory use by 1.3x to 1953x. That benchmark ran v3.8.0 with a stub model, so it measures framework overhead
+  only, and its CrewAI single-turn figures are proxied lower bounds. None of this was reproduced here.
 - **Comparison with Claude Code.** The README's "with vs without" table lists Claude Code's memory as
   session-only; Claude Code keeps knowledge across sessions in `CLAUDE.md` and auto memory (see
-  [CC memory system](../../cc-native/context-memory/CC-memory-system-analysis.md)), so read that table as
-  marketing.
+  [CC memory system](../../cc-native/context-memory/CC-memory-system-analysis.md)), so that row is inaccurate.
 - **Commercial links.** The README opens with links to the author's hosted products (ruPro and ruOS at
   cognitum.one).
+- **Security advisories.** The repository has published 13 security advisories: 2 critical (among them
+  command execution through `browser_open` and an unauthenticated remote code execution in the MCP bridge's
+  docker-compose default), 4 high, 6 medium and 1 low, 12 of them since 2026-11-05; all list fixes in versions
+  older than the current release (`gh api`, read 2027-01-02). Stay on a current version.
 
 MIT (LICENSE file); 86,001 stars, created 2025-06-02, latest release v3.88.30 of 2027-01-02, with several
-releases a day (`gh api`, read 2027-01-02). Its stream-chaining wiki page is cited in
-[CC stream-json protocol](../../cc-native/configuration/CC-stream-json-protocol.md). Evidence level:
-README-documented, not run here.
+releases a day (`gh api`, read 2027-01-02). Evidence level: README-documented, not run here.
 
 ## Claude Code Primitives vs Non-CC Equivalents
 
