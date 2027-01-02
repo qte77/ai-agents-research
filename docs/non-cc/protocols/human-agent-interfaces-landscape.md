@@ -45,6 +45,16 @@ The person and the agent work on the same thing at the same time.
   [Gemini Live API][gemini-live] let the user cut in while the agent talks; see the realtime voice entries under
   [LLM orchestration and routing](../frameworks/agent-frameworks-infrastructure-landscape.md#2-llm-orchestration--routing)
   and, for coding agents, [input by harness](../coding-agents/coding-agents-comparison-landscape.md#input-by-harness).
+- **MiniCPM-o 5.5** ([OpenBMB/MiniCPM-o][minicpm-o]; THUNLP and ModelBest; open weights released 2026-12-29
+  per the README; Apache-2.0 for code and weights per the [model licence section][minicpm-license]; 28,496 stars,
+  read 2027-01-02). A 35B-parameter mixture-of-experts model (3B active) that the README calls a full-duplex
+  omni-modal agent model: it keeps taking in live video and audio while it speaks, reasons and calls tools, and
+  the user can cut in mid-answer. It does not do computer use end to end by itself; the README pairs it with
+  [CPM-o Desktop][cpm-o-desktop] (Apache-2.0), where it stays the live front end and hands computer use and long
+  tasks to background models or agents such as Claude Code or Codex. Vendor-reported, not reproduced: best
+  scores among omni-modal models under 100B parameters (76.6 on Omni-StreamingEval, 86.4 on FDB v1.5, 60.0 on
+  FDB v3), and real-time local use on an M4 iPad in 7.58 GiB of memory. The model card was not read here. Why it
+  matters: an open-weights counterpart to the speech-to-speech APIs above that can run on the device.
 - **Meta Ray-Ban Display and Meta Neural Band** (Meta; shipped, read 2026-12-23). Glasses with an in-lens
   display and Meta AI, controlled with a wristband that reads muscle signals (electromyography, EMG). This is not
   a brain-computer interface. On sale in the US from 2025-09-30 ([launch post][meta-display]); expansion to the
@@ -185,6 +195,7 @@ Our own working rules, drawn only partly from the entries above.
 | [OpenAI Agents SDK: human in the loop][oai-hitl] | Tool approval, interruptions, resume |
 | [OpenAI Realtime guide][oai-realtime] | Speech-to-speech models and tools |
 | [Gemini Live API][gemini-live] | Turn-based and full-duplex voice models |
+| [OpenBMB/MiniCPM-o][minicpm-o] · [model licence][minicpm-license] · [CPM-o Desktop][cpm-o-desktop] | MiniCPM-o 5.5 features, vendor-reported scores, licence; `gh api` (read 2027-01-02) |
 | [Meta Ray-Ban Display launch][meta-display] | Glasses, wristband, US sale date |
 | [Meta Connect 2026][meta-connect] | Muse on glasses announcement, new countries |
 | [Google eyewear launch][google-eyewear] | Features, confirmation before sending, markets |
@@ -259,3 +270,6 @@ Our own working rules, drawn only partly from the entries above.
 [rentahuman-terms]: https://rentahuman.ai/terms
 [mturk]: https://www.mturk.com/
 [payman]: https://paymanai.com/
+[minicpm-o]: https://github.com/OpenBMB/MiniCPM-o
+[minicpm-license]: https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/project_en.md#model-license
+[cpm-o-desktop]: https://github.com/OpenBMB/CPM-o-Desktop
