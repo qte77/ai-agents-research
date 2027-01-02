@@ -61,6 +61,7 @@ and lifecycle. Pointers only; see [the hub index](README.md).
 |---|---|---|
 | [goal-tracking-attribution-landscape.md § Core vs context](../sdlc-lcm/goal-tracking-attribution-landscape.md#core-vs-context-classifying-work-moore) | Moore's core/context × mission-critical grid applied to issues, PRs, milestones, agent runs and time spent; related models | sdlc-lcm |
 | [agentic-engineering-disciplines-landscape.md § Vendor interview study: Anthropic, "Working with AI"](../sdlc-lcm/agentic-engineering-disciplines-landscape.md#vendor-interview-study-anthropic-working-with-ai) | Anthropic's interview study of companies using AI: where value came from, staffing effects, bottlenecks and the limits the study states; Claude customer stories as vendor case material | sdlc-lcm |
+| [agentic-engineering-disciplines-landscape.md § Delivery metrics for agentic work](../sdlc-lcm/agentic-engineering-disciplines-landscape.md#delivery-metrics-for-agentic-work) | Whether DORA, DX and GitHub metrics were updated for agent work: five DORA metrics kept, experiment frequency, agent hourly rate, agent-authored pull request counts | sdlc-lcm |
 
 ## Identity, licences and lifecycle
 
