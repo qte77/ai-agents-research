@@ -2,7 +2,7 @@
 title: Coding Agents and Harnesses Compared
 purpose: "Coding agents compared from docs and source: input, media, web tools, voice and vision, configuration, CLI surface, billing, compaction, app builders; each cell sourced and dated."
 created: 2026-11-22
-updated: 2026-12-27
+updated: 2027-01-02
 status: assess
 ---
 
@@ -455,6 +455,13 @@ Prices and allowances are vendor claims as read on 2026-11-22 and change; "not d
   OpenCode Console ("at cost", plus a purchase fee) say so; Zed states +10% on hosted models;
   Cursor and Windsurf (Devin Desktop) state API list price for usage beyond their allowance. All
   are vendor claims.
+- **Copilot's per-model rates are not always the provider's rates (read 2027-01-02).** GitHub's
+  [models and pricing page][copilot-models-pricing] lists a rate per 1M tokens for each model. In one
+  row checked against the provider, GPT-5.6 Sol up to 272K tokens of context costs $4.00 input and $20.00
+  output on Copilot, against $5.00 and $30.00 on [OpenAI's standard tier][openai-pricing]. The Copilot
+  page lists no batch tier. With FedRAMP-authorized models enforced, "Copilot requests processed with
+  this enforcement in place include a 10% increase on AI credits consumption"
+  ([FedRAMP models][copilot-fedramp]); OpenAI's pricing page states the same 10% for FedRAMP.
 - **Cost controls are mostly usage displays.** Spend caps are documented by Claude Code (Console
   workspaces), Copilot (a budget in dollars), Cursor (a monthly additional-usage limit), Zed (a
   monthly limit), OpenCode Console (workspace and per-member budgets) and, for legacy credit plans, Windsurf (a monthly budget cap). Codex's pricing page
@@ -730,6 +737,7 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 | [Gemini CLI: token caching][gemini-cache] | Caching, `/stats` |
 | [Copilot CLI: BYOK models][copilot-byok] | Provider types, `baseUrl` |
 | [Copilot: individual billing][copilot-billing] | AI credits, budget, dashboard |
+| [Copilot: models and pricing][copilot-models-pricing] · [FedRAMP models][copilot-fedramp] · [OpenAI API pricing][openai-pricing] | Per-model Copilot rates, one row compared with OpenAI standard tier; 10% uplift with FedRAMP enforcement (read 2027-01-02) |
 | [VS Code: language models][vscode-lm] | BYOK, Custom Endpoint, thinking effort |
 | [Cursor: models and pricing][cursor-pricing] | Pool, list price, BYOK rate, usage display |
 | [Cursor: API keys][cursor-keys] | Providers, chat-only limit |
@@ -912,6 +920,9 @@ page, with its denominator as the page tables give it (all read 2026-11-29).
 [gemini-cache]: https://geminicli.com/docs/cli/token-caching/
 [copilot-byok]: https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-byok-models
 [copilot-billing]: https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing
+[copilot-models-pricing]: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
+[copilot-fedramp]: https://docs.github.com/en/copilot/concepts/enterprise/fedramp-models
+[openai-pricing]: https://developers.openai.com/api/docs/pricing
 [vscode-lm]: https://code.visualstudio.com/docs/copilot/customization/language-models
 [cursor-pricing]: https://cursor.com/docs/models-and-pricing
 [grok-build-pricing]: https://docs.grok.com/build/agents-window/models-and-pricing
