@@ -115,8 +115,8 @@ the CLI side is in [github-copilot-cli-analysis.md](github-copilot-cli-analysis.
 - **Effort tiers by plan ([docs][fusion]):** Standard on every plan including Free; High and Max only
   on Pro+, Max, Business and Enterprise. The changelog says "all Copilot plans" without that split.
 - **Billing:** each model used is billed at its own standard rate, with no separate Fusion charge; High
-  and Max may use more AI credits than Standard. The [changelog][cl-fusion] gives paid plans a 30%
-  discount on model costs "for a limited time"; the docs dated it "Through December 31, 2026"
+  and Max may use more AI credits than Standard. The [changelog][cl-fusion] gave paid plans a 30%
+  discount on model costs ("For a limited time"); the docs dated it "Through December 31, 2026"
   ([archived copy, 2026-12-24][fusion-wb]). The [live docs][fusion] no longer mention it and state only the
   per-model standard rate (read 2027-01-02).
 - **Surfaces:** the changelog lists VS Code, the Copilot app, the CLI and JetBrains, with others
